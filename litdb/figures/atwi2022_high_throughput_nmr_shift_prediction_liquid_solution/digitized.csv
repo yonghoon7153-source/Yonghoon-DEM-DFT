@@ -1,0 +1,129 @@
+state,quantity,unit,value,condition,kind,source,note
+FF1 GAFF,배위수 Mg–O(DME),개,2.31,1:18 Mg(TFSI)2/DME · 298.15 K,인쇄,그림 2c,거리 분포 적분 · 산소를 셈
+FF1 GAFF,배위수 Mg–O(TFSI),개,3.68,1:18 Mg(TFSI)2/DME · 298.15 K,인쇄,그림 2c,거리 분포 적분 · 산소를 셈
+FF2 OPLS,배위수 Mg–O(DME),개,4.0,1:18 Mg(TFSI)2/DME · 298.15 K,인쇄,그림 2c,거리 분포 적분 · 산소를 셈
+FF2 OPLS,배위수 Mg–O(TFSI),개,2.17,1:18 Mg(TFSI)2/DME · 298.15 K,인쇄,그림 2c,거리 분포 적분 · 산소를 셈
+FF3 분극 OPLS,배위수 Mg–O(DME),개,5.63,1:18 Mg(TFSI)2/DME · 298.15 K,인쇄,그림 2c,거리 분포 적분 · 산소를 셈
+FF3 분극 OPLS,배위수 Mg–O(TFSI),개,0.36,1:18 Mg(TFSI)2/DME · 298.15 K,인쇄,그림 2c,거리 분포 적분 · 산소를 셈
+FF1,두 자리로 붙은 DME 산소의 몫,%,90.73,같음,인쇄,그림 S6,
+FF1,두 자리로 붙은 TFSI 의 몫,%,24.17,같음,인쇄,그림 S6,
+FF2,두 자리로 붙은 DME 산소의 몫,%,97.84,같음,인쇄,그림 S6,
+FF2,두 자리로 붙은 TFSI 의 몫,%,0.14,같음,인쇄,그림 S6,
+FF3,두 자리로 붙은 DME 산소의 몫,%,99.96,같음,인쇄,그림 S6,
+FF3,두 자리로 붙은 TFSI 의 몫,%,0.49,같음,인쇄,그림 S6,
+FF1,느린 DME 수,개/Mg,1.17,같음,인쇄,그림 S9a,잰 값 3.0 은 본문 ref 18
+FF2,느린 DME 수,개/Mg,1.86,같음,인쇄,그림 S9a,잰 값 3.0 은 본문 ref 18
+FF3,느린 DME 수,개/Mg,2.58,같음,인쇄,그림 S9a,잰 값 3.0 은 본문 ref 18
+FF1,확산 계수 Mg,1e-9 m2/s,0.02,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF2,확산 계수 Mg,1e-9 m2/s,0.16,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF3,확산 계수 Mg,1e-9 m2/s,0.18,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+실험,확산 계수 Mg,1e-9 m2/s,0.24,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF1,확산 계수 TFSI,1e-9 m2/s,0.02,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF2,확산 계수 TFSI,1e-9 m2/s,0.18,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF3,확산 계수 TFSI,1e-9 m2/s,0.28,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+실험,확산 계수 TFSI,1e-9 m2/s,0.25,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF1,확산 계수 DME (평균),1e-9 m2/s,0.86,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF2,확산 계수 DME (평균),1e-9 m2/s,0.93,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF3,확산 계수 DME (평균),1e-9 m2/s,0.75,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+실험,확산 계수 DME (평균),1e-9 m2/s,1.1,298.15 K · DME 의 실험은 자유 DME,판독,그림 S10,figure-read ≈ · SI 의 벡터 점 중심 (±0.01)
+FF1,확산 계수 Mg (분포의 평균),1e-9 m2/s,0.17,298.15 K · 2 ns 간격,판독,그림 S9c,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 값과 다름
+FF2,확산 계수 Mg (분포의 평균),1e-9 m2/s,0.36,298.15 K · 2 ns 간격,판독,그림 S9c,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 값과 다름
+FF3,확산 계수 Mg (분포의 평균),1e-9 m2/s,0.37,298.15 K · 2 ns 간격,판독,그림 S9c,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 값과 다름
+FF1,확산 계수 TFSI (분포의 평균),1e-9 m2/s,0.21,298.15 K · 2 ns 간격,판독,그림 S9b,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 값과 다름
+FF2,확산 계수 TFSI (분포의 평균),1e-9 m2/s,0.51,298.15 K · 2 ns 간격,판독,그림 S9b,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 값과 다름
+FF3,확산 계수 TFSI (분포의 평균),1e-9 m2/s,0.6,298.15 K · 2 ns 간격,판독,그림 S9b,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 값과 다름
+FF1,확산 계수 DME (분포의 평균),1e-9 m2/s,1.22,298.15 K · 2 ns 간격,판독,그림 S9a,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 평균과 다름
+FF2,확산 계수 DME (분포의 평균),1e-9 m2/s,1.34,298.15 K · 2 ns 간격,판독,그림 S9a,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 평균과 다름
+FF3,확산 계수 DME (분포의 평균),1e-9 m2/s,1.07,298.15 K · 2 ns 간격,판독,그림 S9a,figure-read ≈ · SI 의 벡터 곡선을 적분 (±0.01) · 그림 S10 의 평균과 다름
+배치 1,25Mg 이동,ppm,-0.809,wB97X/def2-TZVP · PCM · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 1,25Mg 이동,ppm,0.283,wB97X/def2-TZVP · SMD · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 1,25Mg 이동,ppm,3.644,wB97X/def2-TZVP · 진공 · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 1,MD 속 몫,%,81.274,FF3,원자료,엑셀 (그림 3) = 저장소 mg_shifts.csv,그림 3 의 막대 높이
+배치 2,25Mg 이동,ppm,-4.741,wB97X/def2-TZVP · PCM · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 2,25Mg 이동,ppm,-4.649,wB97X/def2-TZVP · SMD · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 2,25Mg 이동,ppm,3.209,wB97X/def2-TZVP · 진공 · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 2,MD 속 몫,%,11.499,FF3,원자료,엑셀 (그림 3) = 저장소 mg_shifts.csv,그림 3 의 막대 높이
+배치 3,25Mg 이동,ppm,-6.016,wB97X/def2-TZVP · PCM · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 3,25Mg 이동,ppm,2.784,wB97X/def2-TZVP · SMD · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 3,25Mg 이동,ppm,1.789,wB97X/def2-TZVP · 진공 · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 3,MD 속 몫,%,3.021,FF3,원자료,엑셀 (그림 3) = 저장소 mg_shifts.csv,그림 3 의 막대 높이
+배치 4,25Mg 이동,ppm,-15.559,wB97X/def2-TZVP · PCM · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 4,25Mg 이동,ppm,-3.982,wB97X/def2-TZVP · SMD · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 4,25Mg 이동,ppm,24.491,wB97X/def2-TZVP · 진공 · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 4,MD 속 몫,%,2.436,FF3,원자료,엑셀 (그림 3) = 저장소 mg_shifts.csv,그림 3 의 막대 높이
+배치 5,25Mg 이동,ppm,-6.785,wB97X/def2-TZVP · PCM · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 5,25Mg 이동,ppm,-6.196,wB97X/def2-TZVP · SMD · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 5,25Mg 이동,ppm,0.478,wB97X/def2-TZVP · 진공 · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 5,MD 속 몫,%,0.963,FF3,원자료,엑셀 (그림 3) = 저장소 mg_shifts.csv,그림 3 의 막대 높이
+배치 6,25Mg 이동,ppm,-6.45,wB97X/def2-TZVP · PCM · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 6,25Mg 이동,ppm,-5.815,wB97X/def2-TZVP · SMD · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 6,25Mg 이동,ppm,5.542,wB97X/def2-TZVP · 진공 · 기준 Mg(H2O)6,인쇄,표 S5,구조 하나
+배치 6,MD 속 몫,%,0.561,FF3,원자료,엑셀 (그림 3) = 저장소 mg_shifts.csv,그림 3 의 막대 높이
+잰 봉우리,25Mg 이동 (봉우리 꼭대기),ppm,-0.71,기준 5 M MgCl2 · 14.1 T,인쇄,p.6,
+잰 봉우리,25Mg 반높이,ppm,0.83 / -2.13,같음,인쇄,p.6,폭 2.961 (p.7)
+배치 1,7Li 이동,ppm,-1.215,wB97X/def2-TZVP · PCM (THF) · 기준 Li(H2O)5,인쇄,p.7,구조 하나
+배치 1,MD 속 몫 (Li),%,46.15,FF3 · 1:18 LiTFSI/DME,원자료,엑셀 (그림 6) = 저장소 li_computed_shifts.csv,
+배치 2,7Li 이동,ppm,-1.338,wB97X/def2-TZVP · PCM (THF) · 기준 Li(H2O)5,인쇄,p.7,구조 하나
+배치 2,MD 속 몫 (Li),%,33.094,FF3 · 1:18 LiTFSI/DME,원자료,엑셀 (그림 6) = 저장소 li_computed_shifts.csv,
+배치 3,7Li 이동,ppm,-0.669,wB97X/def2-TZVP · PCM (THF) · 기준 Li(H2O)5,원자료,엑셀 (그림 6),구조 하나
+배치 3,MD 속 몫 (Li),%,19.96,FF3 · 1:18 LiTFSI/DME,원자료,엑셀 (그림 6) = 저장소 li_computed_shifts.csv,
+배치 4,7Li 이동,ppm,-1.158,wB97X/def2-TZVP · PCM (THF) · 기준 Li(H2O)5,인쇄,p.7,구조 하나
+배치 4,MD 속 몫 (Li),%,0.435,FF3 · 1:18 LiTFSI/DME,원자료,엑셀 (그림 6) = 저장소 li_computed_shifts.csv,
+배치 5,7Li 이동,ppm,-1.176,wB97X/def2-TZVP · PCM (THF) · 기준 Li(H2O)5,인쇄,p.7,구조 하나
+배치 5,MD 속 몫 (Li),%,0.205,FF3 · 1:18 LiTFSI/DME,원자료,엑셀 (그림 6) = 저장소 li_computed_shifts.csv,
+배치 6,7Li 이동,ppm,-0.544,wB97X/def2-TZVP · PCM (THF) · 기준 Li(H2O)5,원자료,엑셀 (그림 6),구조 하나
+배치 6,MD 속 몫 (Li),%,0.105,FF3 · 1:18 LiTFSI/DME,원자료,엑셀 (그림 6) = 저장소 li_computed_shifts.csv,
+잰 봉우리,7Li 이동,ppm,-1.193,기준 1 M LiCl · 14.1 T,인쇄,p.7,폭 0.026
+유기 분자 100개,13C MAE,ppm,4.92,wB97X/def2-TZVP · 클로로포름 · TMS · 보정 없음,인쇄,그림 S4 · 표 S11,
+유기 분자 100개,13C RMSE,ppm,6.2,같음,인쇄,그림 S4,
+유기 분자 100개,1H MAE,ppm,0.3,같음,인쇄,그림 S4 · 표 S11,
+유기 분자 100개,1H RMSE,ppm,0.57,같음,인쇄,그림 S4,
+유기 분자 100개,13C 직선,-,y = 1.05x + 0.92,같음 (x 잰 값 · y 계산값),인쇄,그림 S3a,R2 1.00
+유기 분자 100개,1H 직선,-,y = 0.99x - 0.05,같음,인쇄,그림 S3b,R2 0.96 으로 인쇄 · 되살린 점에서는 r = 0.96 (r2 = 0.92)
+풀지 않은 덩어리 ↔ 푼 덩어리,25Mg MAD,ppm,37.568,PBE1PBE/def2-TZVP · PCM,인쇄,그림 S16,UFF 를 거치면 36.753
+이산화 탄소,13C 이동 (잰 값),ppm,124.99,CDCl3 · TMS · 298 K,인쇄,표 S1 의 7번,
+이산화 탄소,13C 이동 (계산),ppm,132.9,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+에틸렌,13C 이동 (잰 값),ppm,123.13,CDCl3 · TMS · 298 K,인쇄,표 S1 의 23번,
+에틸렌,13C 이동 (계산),ppm,131.9 (또는 132.0),wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+에틸렌 글리콜 CH2,13C 이동 (잰 값),ppm,63.79,CDCl3 · TMS · 298 K,인쇄,표 S1 의 24번,
+에틸렌 글리콜 CH2,13C 이동 (계산),ppm,68.2,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+DME CH2,13C 이동 (잰 값),ppm,71.84,CDCl3 · TMS · 298 K,인쇄,표 S1 의 19번,
+DME CH2,13C 이동 (계산),ppm,74.7 / 74.8,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+DME CH3,13C 이동 (잰 값),ppm,59.08,CDCl3 · TMS · 298 K,인쇄,표 S1 의 19번,
+DME CH3,13C 이동 (계산),ppm,60.1 / 61.2,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03) · 잰 값이 59.08 로 같은 메톡시아세토나이트릴의 점 60.1 이 섞임 · 같은 값이 둘인 61.2 를 DME 로 봄
+다이글라임 CH2,13C 이동 (잰 값),ppm,70.51,CDCl3 · TMS · 298 K,인쇄,표 S1 의 16번,
+다이글라임 CH2,13C 이동 (계산),ppm,73.4 / 74.6,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03) · 네 탄소가 둘씩 갈림
+다이글라임 CH3,13C 이동 (잰 값),ppm,59.01,CDCl3 · TMS · 298 K,인쇄,표 S1 의 16번,
+다이글라임 CH3,13C 이동 (계산),ppm,61.1,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+메탄올,13C 이동 (잰 값),ppm,50.41,CDCl3 · TMS · 298 K,인쇄,표 S1 의 32번,
+메탄올,13C 이동 (계산),ppm,53.7 또는 54.1,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+에탄올 CH2,13C 이동 (잰 값),ppm,58.28,CDCl3 · TMS · 298 K,인쇄,표 S1 의 21번,
+에탄올 CH2,13C 이동 (계산),ppm,62.6,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+다이에틸 에터 CH2,13C 이동 (잰 값),ppm,65.91,CDCl3 · TMS · 298 K,인쇄,표 S1 의 15번,
+다이에틸 에터 CH2,13C 이동 (계산),ppm,70.1,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+프로필렌 CH=,13C 이동 (잰 값),ppm,133.91,CDCl3 · TMS · 298 K,인쇄,표 S1 의 37번,
+프로필렌 CH=,13C 이동 (계산),ppm,146.0,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+아세트알데하이드 C=O,13C 이동 (잰 값),ppm,199.93,CDCl3 · TMS · 298 K,인쇄,표 S1 의 48번,
+아세트알데하이드 C=O,13C 이동 (계산),ppm,211.4,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+아세트산 에틸 C=O,13C 이동 (잰 값),ppm,171.36,CDCl3 · TMS · 298 K,인쇄,표 S1 의 22번,
+아세트산 에틸 C=O,13C 이동 (계산),ppm,180.7,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+아세트산 에틸 OCH2,13C 이동 (잰 값),ppm,60.49,CDCl3 · TMS · 298 K,인쇄,표 S1 의 22번,
+아세트산 에틸 OCH2,13C 이동 (계산),ppm,63.7,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+말레산 무수물 C=O,13C 이동 (잰 값),ppm,164.58,CDCl3 · TMS · 298 K,인쇄,표 S1 의 45번,
+말레산 무수물 C=O,13C 이동 (계산),ppm,174.1,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+DMF C=O (#17),13C 이동 (잰 값),ppm,162.62,CDCl3 · TMS · 298 K,인쇄,표 S1 의 17번,
+DMF C=O (#17),13C 이동 (계산),ppm,171.0,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+폼산 C=O,13C 이동 (잰 값),ppm,166.22,CDCl3 · TMS · 298 K,인쇄,표 S1 의 49번,
+폼산 C=O,13C 이동 (계산),ppm,168.7,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+N-메틸폼아마이드 C=O,13C 이동 (잰 값),ppm,166.49,CDCl3 · TMS · 298 K,인쇄,표 S1 의 55번,
+N-메틸폼아마이드 C=O,13C 이동 (계산),ppm,168.5,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+N-에틸폼아마이드 C=O,13C 이동 (잰 값),ppm,164.92,CDCl3 · TMS · 298 K,인쇄,표 S1 의 95번,
+N-에틸폼아마이드 C=O,13C 이동 (계산),ppm,168.8,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+아세트하이드라자이드 C=O,13C 이동 (잰 값),ppm,171.23,CDCl3 · TMS · 298 K,인쇄,표 S1 의 100번,
+아세트하이드라자이드 C=O,13C 이동 (계산),ppm,180.0,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+아크릴산 C=O,13C 이동 (잰 값),ppm,171.95,CDCl3 · TMS · 298 K,인쇄,표 S1 의 81번,
+아크릴산 C=O,13C 이동 (계산),ppm,174.0,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+아세트산 C=O,13C 이동 (잰 값),ppm,175.99,CDCl3 · TMS · 298 K,인쇄,표 S1 의 2번,
+아세트산 C=O,13C 이동 (계산),ppm,180.9,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)
+프로피온아마이드 C=O,13C 이동 (잰 값),ppm,177.68,CDCl3 · TMS · 298 K,인쇄,표 S1 의 94번,
+프로피온아마이드 C=O,13C 이동 (계산),ppm,182.2,wB97X/def2-TZVP · PCM 클로로포름,판독,그림 S3a,figure-read ≈ · SI 의 벡터 원 중심 (±0.03)

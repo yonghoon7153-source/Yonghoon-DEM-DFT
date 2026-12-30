@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 36편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 37편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -33,10 +33,11 @@
 | `tasaki2010_li_sei_salts_solubility_dmc_ec_dissolution_heat` | 리튬 SEI 염 아홉이 DMC · EC 에 녹는 열 (엔탈피) 을 고전 MD 로 셈했다 — DMC 에서 LiF +16.58 · Li₂CO₃ +31.61 은 흡열, 메틸 탄산 리튬 −3.95 · LiEDC −21.65 kcal/mol 은 발열이다. 잰 용해도의 차례는 실험 오차 안에서 맞지만 차이의 크기는 로그로 10–25 | MD | 2026-12-30 | 🖼 32 |
 | `yildirim2015_lif_naf_defect_thermodynamics_ion_migration_sei` | NaF 와 LiF 결정 속에서 이온이 뛰는 장벽 (PBE · NEB) — 양이온 빈자리 V_Na′ 1.08 ↔ V_Li′ 0.75 eV, 끼인 이온의 밀어내기 0.56 ↔ 0.27 eV 로, 중성 F 빈자리만 빼면 같은 결함끼리 NaF 가 0.21–0.33 eV 높다. 다만 표에 인쇄된 전도도 (S/cm) 는 되셈하면 단 | DFT | 2026-12-30 | 🖼 38 |
 
-## 기체 · NMR · XPS · 비교할 실험 (8편)
+## 기체 · NMR · XPS · 비교할 실험 (9편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `atwi2022_high_throughput_nmr_shift_prediction_liquid_solution` | NMR 이동 셈의 절차와 오차 — 고전 MD 로 이온 껍질을 뽑아 DFT 로 차폐를 구한다. 유기 분자 100개 (TMS 기준) 에서 ¹³C 평균 오차가 4.92 ppm 이고 카보닐 (중성 · 열두 탄소) 은 figure-read ≈ 2.0–9.5 ppm 높게 나와 [판독], 절대 이동으로는 카보네이트 C=O 의 2 pp | DFT+MD | 2026-12-31 | 🖼 63 |
 | `dahbi2016_hard_carbon_pf6_fec_surface_layer_xps` | 하드카본의 첫 사이클 뒤 표면을 HAXPES 로 보면 NaPF₆/PC 에 FEC 를 넣은 쪽의 인 신호가 준다. 저자는 '더 얇은 막' 으로 읽는다 — 그러나 두께 값이 없어 얇아진 것과 인만 준 것이 안 갈리고, 배정표의 P 1s · O 1s 는 두 줄씩 본문 · 그림과 거꾸로다 — Dahbi 외 (ChemElectro | exp | 2026-12-31 | 🖼 40 |
 | `ebadi2019_li_metal_carbonate_interface_xps_core_level_dft` | 리튬 금속 (100) 판 위 카보네이트 넷과 그 분해물의 C 1s · O 1s 를 PBE-D3 로 셈해 XPS 와 견줬다 — 탄산염이 가장 낮은 탄소보다 약 5 eV 높다는 간격은 실험과 맞지만 C–O 탄소는 약 1–2.4 eV 높게 나오고 (판독), 봉우리는 용매마다 다른 탄소를 284.8 eV 에 맞춰 통째로 옮긴 것 | DFT | 2026-12-31 | 🖼 43 |
 | `jin2017_fec_sei_silicon_nmr_dnp_assignment` | FEC 를 넣은 리튬 · 실리콘 나노선 셀의 분해물을 NMR 로 배정한 논문 — 용액에서 VC (¹H 7.77 · ¹³C 132.9 ppm) 와 HC(=O)CH₂OR, 전극에서 산소 둘이 붙은 탄소 (¹³C 103 ppm) 를 잡았다. VC 는 표준 시료와 J 로 묶여 단단하지만, LEDC (¹H 4.30) · 34 pp | exp | 2026-12-30 | 🖼 52 |

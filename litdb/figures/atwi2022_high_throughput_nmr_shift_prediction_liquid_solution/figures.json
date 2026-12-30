@@ -1,0 +1,1637 @@
+{
+ "slug": "atwi2022_high_throughput_nmr_shift_prediction_liquid_solution",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Scheme of the computational framework used to calculate NMR chemical shifts in solution as implemented in the MISPR high-throughput infrastructure. Structure of individual components of the liquid solution are first input to an ESP workflow, in which optimization, frequency and partial charges calculations are performed. Optimized structures and computed charges are then fed to a CMD workflow to build the initial system configuration using the input concentrations (C), equilibrate it and derive its structural properties. Atomic clusters of interest are automatically extracted, categorized and sorted based on their frequency of occurrence in solution. Top clusters are then subjected to an NMR workflow, which consists of sequential optimization, frequency and NMR calculation steps. All data collected are saved to a computational database and compared with experimental measurements",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    48.0,
+    560.0,
+    350.0
+   ],
+   "w": 2184,
+   "h": 1259,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "MISPR 틀의 흐름: 분자 하나씩 ESP → 고전 MD → 덩어리 분류 → 위쪽 배치 → DFT 최적화 · 진동수 · NMR → 데이터베이스"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Structural properties of Mg(TFSI)2 in DME at 298.15 K using FF1 (GAFF), FF2 (non-polarizable OPLS) and FF3 (polarizable OPLS). a,b, RDF of Mg2+–O (DME; a) and Mg2+–O (TFSI−; b). c, Coordination numbers with Mg2+ with the corresponding type of structure: SSIPs, CIPs and AGGs. d, Corresponding types of coordination with oxygen atoms of DME and TFSI−.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    48.0,
+    560.0,
+    394.0
+   ],
+   "w": 2184,
+   "h": 1442,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장 셋의 Mg–O 거리 분포와 배위수 (DME / TFSI: FF1 2.31/3.68 · FF2 4.0/2.17 · FF3 5.63/0.36)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Predicted 25Mg NMR chemical shifts using the NMR computational protocol and the experimental NMR spectrum along with the corresponding predicted solvation structures of 1:18 Mg(TFSI)2 in DME solution. DFT calculations are performed at the ωB97X/def2-TZVP level of theory using PCM. The solvation structures correspond to a cation coordinated by: (i) three DME molecules, (ii) and (iii) two DME molecules and one TFSI−coordinating through a nitrogen and oxygen atom, respectively, (iv) two DME molecules, (v) two DME molecules and two TFSI− anions coordinating through oxygen atoms, and (vi) two DME molecules and one TFSI−coordinating through an oxygen and a nitrogen atom.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    48.0,
+    560.0,
+    288.0
+   ],
+   "w": 2184,
+   "h": 1000,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "잰 ²⁵Mg 스펙트럼 위에 배치 여섯의 계산 이동과 몫을 막대로 얹은 그림 (ωB97X/def2-TZVP · PCM)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Strip plot of the computed and experimental 13C NMR chemical shifts assigned to CH3 of DME coordinated to Mg2+ (‘bound CH3’) and CH3 of free DME (‘free CH3’). Results from each DFT functional (B3LYP, M06-2X, PBE1PBE, and ωB97X/def2-TZVP) are shown with the basis sets in the following order: 6-31+G*, 6-311++G** and def2-TZVP. The numbers correspond to the configurations arranged in descending order of their frequency of occurrence.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    48.0,
+    297.0,
+    264.0
+   ],
+   "w": 1088,
+   "h": 900,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DME 의 CH₃ ¹³C ((DMSO)₂ 의 큰 쪽 분자 + 39.5 기준): 범함수 넷 × 기저 셋 × 배치 여섯과 자유 DME 의 계산값, 잰 두 선"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Effect of multiple conformers on predicted chemical shifts. a,b, The plot shows the difference between the Boltzmann average chemical shift from multiple conformers of configuration 1 (a) and configuration 2 (b), and the DFT-calculated chemical shift of the first conformer as a function of the number of optimizations performed. Shaded areas correspond to the 95% confidence intervals. In the Boltzmann equation, pi and ΔGi are the Boltzmann weight and the formation energy of structure i relative to the most stable configuration predicted by DFT, respectively, R is the universal gas constant, and T is the temperature taken as 298.15 K. The observed chemical shift δ is thus the weighted average of the chemical shifts δi of each structure.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    48.0,
+    560.0,
+    264.0
+   ],
+   "w": 2184,
+   "h": 900,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "배치 1 (a) 과 2 (b) 에서 낱구조 수를 늘릴 때 볼츠만 평균이 첫 구조의 값에서 옮겨 가는 크기 (²⁵Mg −1.2 · +4.4 ppm)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 | Structural analysis of 1:18 Li(TFSI) in DME solution at 298.15 K. a, RDF between Li+–O (DME) and Li+–O (TFSI−). b, Predicted 7Li NMR chemical shifts for the top six Li+ configurations in the solution using the NMR computational protocol and the experimental NMR spectrum; the computed frequency of occurrence of each configuration is shown on the right y axis. c, The corresponding structure of the top configurations with the type of coordinating atoms are located underneath. DFT calculations are performed at the ωB97X/def2-TZVP level of theory using the PCM solvation model.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    48.0,
+    560.0,
+    445.0
+   ],
+   "w": 2184,
+   "h": 1655,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "LiTFSI/DME: Li–O 거리 분포 · ⁷Li 스펙트럼과 배치 여섯의 계산 이동 · 배치마다 붙은 산소"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 9,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure 1 (a) Structure of an NMR MongoDB document in the MISPR database and (b) 3D representation of the corresponding structure",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    84.0,
+    546.0,
+    446.0
+   ],
+   "w": 2000,
+   "h": 1509,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "NMR 문서 하나의 JSON 꼴 ((DMSO)₄ · ωB97X/def2-TZVP · SMD)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 19,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Figure 2 Code snippet for running the NMR DFT workflow in the MISPR infrastructure",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.0,
+    546.0,
+    720.0
+   ],
+   "w": 2000,
+   "h": 2734,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "유기 분자 100개를 제출한 파이썬 조각 (최적화 · 진동수 · NMR 의 Gaussian 키워드 · 클로로포름)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 20,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure 3 Computed chemical shifts of (a) 13C and (b) 1H obtained from the NMR workflow versus experimental data. R2 indicates the correlation coefficient. Calculations are performed in a chloroform solvent at the ωB97X/def2-TZVP level of theory and referenced to tetramethylsilane",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    310.0
+   ],
+   "w": 2042,
+   "h": 1026,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 계산 ↔ 잰 이동 (TMS 기준 · ¹³C 직선 1.05x + 0.92 · ¹H 0.99x − 0.05)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 20,
+   "file": "fig_S4.png",
+   "caption": "Supplementary Figure 4 Distribution of error associated with (a) 13C and (b) 1H chemical shift predictions in a chloroform solvent at the ωB97X/def2-TZVP level of theory and referenced to tetramethylsilane",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    318.0,
+    552.0,
+    556.0
+   ],
+   "w": 2042,
+   "h": 992,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "같은 자료의 오차 분포 (TMS 기준 · ¹³C MAE 4.92 · RMSE 6.20 / ¹H 0.30 · 0.57 ppm)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 21,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Figure 5 Structures and configurations of the penam β-lactam antibiotics",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    495.0
+   ],
+   "w": 2042,
+   "h": 1797,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "페남 β-락탐 입체 이성질체 넷의 구조"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 23,
+   "file": "fig_S6.png",
+   "caption": "Supplementary Figure 6 Percentage of bidentate bonds to Mg2+ from oxygen atoms of DME and TFSI as obtained from FF1 (GAFF), FF2 (non-polarizable OPLS), and FF3 (polarizable OPLS) force fields The results in Supplementary Figure 6 indicate that DME and TFSI- tend to coordinate with Mg2+",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    323.0
+   ],
+   "w": 2042,
+   "h": 1080,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "Mg 에 두 자리로 붙은 몫 (DME / TFSI) 을 힘장마다"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 24,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Figure 7 Most probable configurations of Mg2+ along with their frequency of occurrence in solution as obtained from FF1 (GAFF), FF2 (non-polarizable OPLS), and FF3 (polarizable OPLS) force fields. Each configuration is defined by the number and type of coordinating atoms from TFSI- and DME. ‘b’ refers to oxygen atoms belonging to a specie coordinating in a bidentate configuration",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    714.0
+   ],
+   "w": 2042,
+   "h": 2709,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장마다 가장 흔한 배치 여섯의 몫과 붙은 원자 목록"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 25,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Figure 8 The most common first solvation structures of Mg(TFSI)2 in DME as predicted from CMD simulations using FF1 (GAFF), FF2 (non-polarizable OPLS), and FF3 (polarizable OPLS) force fields",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    645.0
+   ],
+   "w": 2042,
+   "h": 2422,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장마다 배치 여섯의 구조 그림"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 26,
+   "file": "fig_S9.png",
+   "caption": "Supplementary Figure 9 Distribution of diffusion coefficients of (a) DME, (b) TFSI-, and (c) Mg2+ in a 1:18 Mg(TFSI)2 in DME electrolyte at 298.15 K obtained from CMD simulations using FF1 (GAFF), FF2 (non-polarizable OPLS), and FF3 (polarizable OPLS) force fields",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    720.0
+   ],
+   "w": 2042,
+   "h": 2734,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DME · TFSI · Mg 확산 계수의 분포와 느린 DME 수 (1.17 · 1.86 · 2.58) · 2 ns 간격으로 본 분포의 평균은 이온도 DME 도 그림 S10 의 평균과 다르다"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 27,
+   "file": "fig_S10.png",
+   "caption": "Supplementary Figure 10 CMD predicted and experimental diffusion coefficients of 1:18 Mg(TFSI)2 in DME at 298.15 K using FF1 (GAFF), FF2 (non-polarizable OPLS), and FF3 (polarizable OPLS) force fields. The experimental diffusion coefficient for DME corresponds to DME in the bulk rather than Mg2+ - coordinating solvent molecules",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    313.0
+   ],
+   "w": 2042,
+   "h": 1039,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장 셋의 확산 계수와 잰 값 · 빠른 DME 와 느린 DME"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 29,
+   "file": "fig_S11.png",
+   "caption": "Supplementary Figure 11 DFT benchmarking results of 25Mg NMR chemical shifts corresponding to predicted solvation structures of 1:18 Mg(TFSI)2 in DME solution using FF3 (polarizable OPLS). DFT calculations are performed using the PCM solvation model. For color code of the configurations, please refer to Fig 3. The lines and bars correspond to the experimental NMR spectrum and the DFT predictions, respectively. The numbers correspond to the configurations arranged in a descending order of their frequency of occurrence",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    669.0
+   ],
+   "w": 2042,
+   "h": 2522,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "²⁵Mg 이동의 수준 열두 가지 비교 (몫 막대 + 잰 스펙트럼)"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 30,
+   "file": "fig_S12.png",
+   "caption": "Supplementary Figure 12 Strip plot of the computed and experimental 13C NMR chemical shifts assigned to CH2 of DME coordinated to Mg2+ (labeled Bound CH2) and CH2 of free DME (labeled Free CH2). Results from each DFT functional (B3LYP, M06-2X, PBE1PBE, and ωB97X) are shown with the basis sets in the following order: 6-31+G*, 6-311++G**, and def2-TZVP. The numbers correspond to the configurations arranged in a descending order of their frequency of occurrence",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    389.0
+   ],
+   "w": 2042,
+   "h": 1355,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DME 의 CH₂ ¹³C 를 수준 열두 가지로 견줌"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 30,
+   "file": "fig_S13.png",
+   "caption": "Supplementary Figure 13 Strip plot of the computed and experimental 1H NMR chemical shifts assigned to CH3 of DME coordinated to Mg2+ (labeled Bound CH3) and CH3 of free DME (labeled Free CH3). Results from each DFT functional (B3LYP, M06-2X, PBE1PBE, and ωB97X) are shown with the basis sets in the following order: 6-31+G*, 6-311++G**, and def2-TZVP. The numbers correspond to the configurations arranged in a descending order of their frequency of occurrence",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    390.0,
+    552.0,
+    711.0
+   ],
+   "w": 2042,
+   "h": 1338,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DME 의 CH₃ ¹H 를 수준 열두 가지로 견줌 (붙은 CH₃ 의 잰 선 4.10)"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 31,
+   "file": "fig_S14.png",
+   "caption": "Supplementary Figure 14 Strip plot of the computed and experimental 1H NMR chemical shifts assigned to CH2 of DME coordinated to Mg2+ (labeled Bound CH2) and CH2 of free DME (labeled Free CH2). Results from each DFT functional (B3LYP, M06-2X, PBE1PBE, and ωB97X) are shown with the basis sets in the following order: 6-31+G*, 6-311++G**, and def2-TZVP. The numbers correspond to the configurations arranged in a descending order of their frequency of occurrence",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    375.0
+   ],
+   "w": 2042,
+   "h": 1297,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DME 의 CH₂ ¹H 를 수준 열두 가지로 견줌"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 32,
+   "file": "fig_S15.png",
+   "caption": "Supplementary Figure 15 Box plot of the wall time required to calculate the 25Mg NMR chemical shifts of CMD- predicted solvation structures of 1:18 Mg(TFSI)2 in DME. Results from each DFT functional (B3LYP, M06-2X, PBE1PBE, and ωB97X) are shown with the basis sets in the following order: 6-31+G*, 6-311++G**, and def2-TZVP",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    552.0,
+    417.0
+   ],
+   "w": 2042,
+   "h": 1472,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "²⁵Mg 계산에 든 시간 (범함수 넷 × 기저 셋)"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 32,
+   "file": "fig_S16.png",
+   "caption": "Supplementary Figure 16 Effect of geometry optimization on the DFT predicted 25Mg NMR chemical shifts of 33 random clusters extracted from CMD simulations of a 1:18 Mg(TFSI)2 in DME solution along with the mean absolute deviation. Calculations are performed at the PBE1PBE/def2-TZVP level of theory with the PCM solvation model. UFF corresponds to clusters that were locally minimized prior to the optimizations at the higher level of theory",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    418.0,
+    552.0,
+    709.0
+   ],
+   "w": 2042,
+   "h": 1214,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "구조를 풀지 않은 덩어리와 푼 덩어리의 ²⁵Mg 이동 (MAD 37.568 · UFF 를 거치면 36.753)"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 33,
+   "file": "fig_S17.png",
+   "caption": "Supplementary Figure 17 Difference between the original CMD structures from FF3 and the DFT-optimized structures at the ωB97X/def2-TZVP level of theory and using the PCM solvation model",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    78.0,
+    552.0,
+    664.0
+   ],
+   "w": 2042,
+   "h": 5163,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 33,
+     "bbox": [
+      62.0,
+      78.0,
+      552.0,
+      664.0
+     ]
+    },
+    {
+     "page": 34,
+     "bbox": [
+      62.0,
+      66.0,
+      552.0,
+      719.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "배치 여섯의 MD 구조와 DFT 로 푼 구조 (Mg–O · Mg–N 거리)"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 35,
+   "file": "fig_S18.png",
+   "caption": "Supplementary Figure 18 Comparison of (a) 13C and (b) 1H NMR chemical shift predictions using PCM and SMD implicit solvation models. 13C shifts are obtained at ωB97X/def2-TZVP while 1H chemical shifts are obtained at M06- 2X/def2-TZVP. The numbers correspond to the configurations arranged in a descending order of their frequency of occurrence",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    64.0,
+    600.0,
+    348.0
+   ],
+   "w": 2242,
+   "h": 1184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "PCM ↔ SMD 의 ¹³C · ¹H 비교"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 35,
+   "file": "fig_S19.png",
+   "caption": "Supplementary Figure 19 Atom types of DME and TFSI-",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    349.0,
+    552.0,
+    681.0
+   ],
+   "w": 2042,
+   "h": 1384,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DME 와 TFSI 의 원자 이름표"
+  },
+  {
+   "key": "tS1_p10",
+   "kind": "table",
+   "label": "S1",
+   "page": 10,
+   "file": "tab_S1_p10.png",
+   "caption": "Supplementary Table 1 Details of the library used for the NMR calculations along with the experimental measurements made in chloroform solvent at 298 K and referenced to tetramethylsilane 13C NMR spectra frequency (MHz) 1H NMR spectra frequency (MHz) 13C NMR chemical shift (ppm) 1H NMR chemical shift (ppm) Molecule InChI Molecule 2D representation",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    60.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5167,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.10"
+  },
+  {
+   "key": "tS1_p11",
+   "kind": "table",
+   "label": "S1 (p11)",
+   "page": 11,
+   "file": "tab_S1_p11.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.11"
+  },
+  {
+   "key": "tS1_p12",
+   "kind": "table",
+   "label": "S1 (p12)",
+   "page": 12,
+   "file": "tab_S1_p12.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.12"
+  },
+  {
+   "key": "tS1_p13",
+   "kind": "table",
+   "label": "S1 (p13)",
+   "page": 13,
+   "file": "tab_S1_p13.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.13"
+  },
+  {
+   "key": "tS1_p14",
+   "kind": "table",
+   "label": "S1 (p14)",
+   "page": 14,
+   "file": "tab_S1_p14.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.14"
+  },
+  {
+   "key": "tS1_p15",
+   "kind": "table",
+   "label": "S1 (p15)",
+   "page": 15,
+   "file": "tab_S1_p15.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.15"
+  },
+  {
+   "key": "tS1_p16",
+   "kind": "table",
+   "label": "S1 (p16)",
+   "page": 16,
+   "file": "tab_S1_p16.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.16"
+  },
+  {
+   "key": "tS1_p17",
+   "kind": "table",
+   "label": "S1 (p17)",
+   "page": 17,
+   "file": "tab_S1_p17.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    1300.0
+   ],
+   "w": 3671,
+   "h": 5184,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.17"
+  },
+  {
+   "key": "tS1_p18",
+   "kind": "table",
+   "label": "S1 (p18)",
+   "page": 18,
+   "file": "tab_S1_p18.png",
+   "caption": "Supplementary Table 1 (이어짐)",
+   "rotated_deg": 0,
+   "bbox": [
+    24.0,
+    56.0,
+    905.0,
+    720.0
+   ],
+   "w": 3671,
+   "h": 2767,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개의 InChI · 원자 번호 · 잰 ¹³C · ¹H 이동 (클로로포름 · TMS) — SI p.18"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 21,
+   "file": "tab_S2.png",
+   "caption": "Supplementary Table 2 Mean absolute deviation between experimental and theoretical 13C and 1H shifts for penam β-lactams 1-4 in chloroform using B3LYP/6-311+G(2d, p) and the PCM solvation model",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    512.0,
+    552.0,
+    713.0
+   ],
+   "w": 2042,
+   "h": 1039,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 21,
+     "bbox": [
+      62.0,
+      512.0,
+      552.0,
+      713.0
+     ]
+    },
+    {
+     "page": 22,
+     "bbox": [
+      62.0,
+      68.0,
+      552.0,
+      116.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "β-락탐의 평균 절대 차 · B3LYP/6-311+G(2d,p)"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 22,
+   "file": "tab_S3.png",
+   "caption": "Supplementary Table 3 Mean absolute deviation between experimental and theoretical 13C and 1H shifts for penam β-lactams 1-4 in chloroform using ωB97X/def2-TZVP and the PCM solvation model",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    128.0,
+    552.0,
+    360.0
+   ],
+   "w": 2042,
+   "h": 967,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "β-락탐의 평균 절대 차 · ωB97X/def2-TZVP"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 22,
+   "file": "tab_S4.png",
+   "caption": "Supplementary Table 4 Computed density of 1:18 Mg(TFSI)2 in DME at 298.15 K using different force fields compared to experimental density",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    375.0,
+    552.0,
+    546.0
+   ],
+   "w": 2042,
+   "h": 713,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장마다의 밀도와 잰 밀도 1.046 g/ml"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 27,
+   "file": "tab_S5.png",
+   "caption": "Supplementary Table 5 DFT predicted chemical shifts for 1:18 Mg(TFSI)2 in DME solution along with deviations (δexp - δDFT) from experimental data",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    690.0,
+    552.0,
+    722.0
+   ],
+   "w": 2042,
+   "h": 1960,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 27,
+     "bbox": [
+      62.0,
+      690.0,
+      552.0,
+      722.0
+     ]
+    },
+    {
+     "page": 28,
+     "bbox": [
+      62.0,
+      68.0,
+      552.0,
+      506.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "배치 여섯과 자유 DME 의 ²⁵Mg (PCM · SMD · 진공) · ¹³C · ¹H 이동과 차"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 35,
+   "file": "tab_S6.png",
+   "caption": "Supplementary Table 6 Functional form of the force fields",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    681.0,
+    552.0,
+    722.0
+   ],
+   "w": 2042,
+   "h": 1264,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 35,
+     "bbox": [
+      62.0,
+      681.0,
+      552.0,
+      722.0
+     ]
+    },
+    {
+     "page": 36,
+     "bbox": [
+      62.0,
+      68.0,
+      552.0,
+      330.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장의 함수 꼴"
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 36,
+   "file": "tab_S7.png",
+   "caption": "Supplementary Table 7 FF1 (GAFF) bonded and non-bonded parameters",
+   "rotated_deg": 0,
+   "bbox": [
+    14.0,
+    344.0,
+    596.0,
+    715.0
+   ],
+   "w": 2426,
+   "h": 3156,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 36,
+     "bbox": [
+      14.0,
+      344.0,
+      596.0,
+      715.0
+     ]
+    },
+    {
+     "page": 37,
+     "bbox": [
+      14.0,
+      66.0,
+      596.0,
+      452.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "FF1 (GAFF) 매개변수"
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 37,
+   "file": "tab_S8.png",
+   "caption": "Supplementary Table 8 FF2 (non-polarizable OPLS) non-bonded parameters",
+   "rotated_deg": 0,
+   "bbox": [
+    14.0,
+    453.0,
+    596.0,
+    645.0
+   ],
+   "w": 2426,
+   "h": 801,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "FF2 (분극 없는 OPLS) 비결합 매개변수"
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 37,
+   "file": "tab_S9.png",
+   "caption": "Supplementary Table 9 FF3 (polarizable OPLS) non-bonded parameters",
+   "rotated_deg": 0,
+   "bbox": [
+    14.0,
+    661.0,
+    596.0,
+    718.0
+   ],
+   "w": 2426,
+   "h": 980,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 37,
+     "bbox": [
+      14.0,
+      661.0,
+      596.0,
+      718.0
+     ]
+    },
+    {
+     "page": 38,
+     "bbox": [
+      14.0,
+      66.0,
+      596.0,
+      244.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "FF3 (분극 OPLS) 비결합 매개변수와 분극률 · Mg 와 Li 의 값"
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 38,
+   "file": "tab_S10.png",
+   "caption": "Supplementary Table 10 FF2 (non-polarizable OPLS) and FF3 (polarizable OPLS) bonded parameters",
+   "rotated_deg": 0,
+   "bbox": [
+    14.0,
+    245.0,
+    596.0,
+    718.0
+   ],
+   "w": 2426,
+   "h": 2531,
+   "dpi": 300,
+   "src": "si.pdf",
+   "parts": [
+    {
+     "page": 38,
+     "bbox": [
+      14.0,
+      245.0,
+      596.0,
+      718.0
+     ]
+    },
+    {
+     "page": 39,
+     "bbox": [
+      14.0,
+      66.0,
+      596.0,
+      200.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "FF2 · FF3 의 결합 매개변수"
+  },
+  {
+   "key": "tS11",
+   "kind": "table",
+   "label": "S11",
+   "page": 40,
+   "file": "tab_S11.png",
+   "caption": "Supplementary Table 11 Comparison between our work and other approaches in the literature",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    84.0,
+    908.0,
+    674.0
+   ],
+   "w": 3659,
+   "h": 2459,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 도구 크롭에 설명이 빠지거나 표가 쪽째 잘려 300 dpi 로 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "이 논문과 앞선 세 논문의 오차 (Accuracy) 견줌"
+  },
+  {
+   "key": "txt_p4_start_geometry",
+   "kind": "text",
+   "label": "p4_start_geometry",
+   "page": 4,
+   "file": "txt_p4_start_geometry.png",
+   "caption": "DFT 는 UFF 로 줄인 구조가 아니라 MD 에서 뽑은 구조에서 출발한다",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    303.0,
+    298.0,
+    379.7
+   ],
+   "w": 1084,
+   "h": 321,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DFT 는 UFF 로 줄인 구조가 아니라 MD 에서 뽑은 구조에서 출발한다"
+  },
+  {
+   "key": "txt_p4_organic_set_lactam",
+   "kind": "text",
+   "label": "p4_organic_set_lactam",
+   "page": 4,
+   "file": "txt_p4_organic_set_lactam.png",
+   "caption": "분자 100개 · β-락탐 시험과 두 수준이 가르지 못한 짝",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    303.0,
+    559.0,
+    592.0
+   ],
+   "w": 1085,
+   "h": 1205,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "분자 100개 · β-락탐 시험과 두 수준이 가르지 못한 짝"
+  },
+  {
+   "key": "txt_p5_force_field_density_cn",
+   "kind": "text",
+   "label": "p5_force_field_density_cn",
+   "page": 5,
+   "file": "txt_p5_force_field_density_cn.png",
+   "caption": "밀도 · 거리 분포 · 배위수와 SSIP · CIP · AGG",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    484.6,
+    298.0,
+    694.0
+   ],
+   "w": 1084,
+   "h": 873,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "밀도 · 거리 분포 · 배위수와 SSIP · CIP · AGG"
+  },
+  {
+   "key": "txt_p5_diffusion_ff3_choice",
+   "kind": "text",
+   "label": "p5_diffusion_ff3_choice",
+   "page": 5,
+   "file": "txt_p5_diffusion_ff3_choice.png",
+   "caption": "느린 DME 수 · 확산 오차 · FF3 을 고른 까닭과 값",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    191.0,
+    559.0,
+    466.0
+   ],
+   "w": 1085,
+   "h": 1147,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "느린 DME 수 · 확산 오차 · FF3 을 고른 까닭과 값"
+  },
+  {
+   "key": "txt_p5_failures",
+   "kind": "text",
+   "label": "p5_failures",
+   "page": 5,
+   "file": "txt_p5_failures.png",
+   "caption": "실패한 계산의 종류와 되살린 비율 (78 · 86.3 · 97 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    579.8,
+    559.0,
+    694.0
+   ],
+   "w": 1085,
+   "h": 477,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "실패한 계산의 종류와 되살린 비율 (78 · 86.3 · 97 %)"
+  },
+  {
+   "key": "txt_p6_mg25_reading",
+   "kind": "text",
+   "label": "p6_mg25_reading",
+   "page": 6,
+   "file": "txt_p6_mg25_reading.png",
+   "caption": "²⁵Mg −0.809 ↔ −0.71 · 반높이 0.83 과 −2.13 · 배치의 차례 · 0.51 M · 수준에 따라 결론이 갈림",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    282.0,
+    298.0,
+    620.5
+   ],
+   "w": 1084,
+   "h": 1411,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "²⁵Mg −0.809 ↔ −0.71 · 반높이 0.83 과 −2.13 · 배치의 차례 · 0.51 M · 수준에 따라 결론이 갈림"
+  },
+  {
+   "key": "txt_p6_levels_recommended",
+   "kind": "text",
+   "label": "p6_levels_recommended",
+   "page": 6,
+   "file": "txt_p6_levels_recommended.png",
+   "caption": "¹³C · ¹H 의 수준 고르기와 권고",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    282.0,
+    559.0,
+    551.0
+   ],
+   "w": 1085,
+   "h": 1121,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "¹³C · ¹H 의 수준 고르기와 권고"
+  },
+  {
+   "key": "txt_p6_conformer",
+   "kind": "text",
+   "label": "p6_conformer",
+   "page": 6,
+   "file": "txt_p6_conformer.png",
+   "caption": "낱구조 하나만 쓰는 틀과 볼츠만 평균의 차 (배치 1 은 최대 1.2 ppm)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    555.0,
+    559.0,
+    751.0
+   ],
+   "w": 1085,
+   "h": 818,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "낱구조 하나만 쓰는 틀과 볼츠만 평균의 차 (배치 1 은 최대 1.2 ppm)"
+  },
+  {
+   "key": "txt_p7_conformer_config2",
+   "kind": "text",
+   "label": "p7_conformer_config2",
+   "page": 7,
+   "file": "txt_p7_conformer_config2.png",
+   "caption": "배치 2 의 4.4 ppm 과 \"should be done whenever possible\"",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    461.0,
+    298.0,
+    603.0
+   ],
+   "w": 1084,
+   "h": 593,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "배치 2 의 4.4 ppm 과 \"should be done whenever possible\""
+  },
+  {
+   "key": "txt_p7_li7_reading",
+   "kind": "text",
+   "label": "p7_li7_reading",
+   "page": 7,
+   "file": "txt_p7_li7_reading.png",
+   "caption": "Li 의 배치 여섯 · ⁷Li −1.215 ↔ −1.193 · 배치 3 의 풀이 · 폭 0.026 과 2.961 ppm",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    461.0,
+    559.0,
+    751.0
+   ],
+   "w": 1085,
+   "h": 1210,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "Li 의 배치 여섯 · ⁷Li −1.215 ↔ −1.193 · 배치 3 의 풀이 · 폭 0.026 과 2.961 ppm"
+  },
+  {
+   "key": "txt_p8_limits",
+   "kind": "text",
+   "label": "p8_limits",
+   "page": 8,
+   "file": "txt_p8_limits.png",
+   "caption": "저자가 적은 한계: 첫 껍질만 · 계산 값은 그대로 · 계마다 수준 시험",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    113.0,
+    298.0,
+    358.0
+   ],
+   "w": 1084,
+   "h": 1022,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "저자가 적은 한계: 첫 껍질만 · 계산 값은 그대로 · 계마다 수준 시험"
+  },
+  {
+   "key": "txt_p8_defaults_skip_opt",
+   "kind": "text",
+   "label": "p8_defaults_skip_opt",
+   "page": 8,
+   "file": "txt_p8_defaults_skip_opt.png",
+   "caption": "기본 설정: MD 네 단계 · 90 % 규칙 · 정성이면 최적화를 건너뛰어도 됨 · 기본 수준 ωB97X/def2-TZVP",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    648.0,
+    293.0,
+    749.0
+   ],
+   "w": 1085,
+   "h": 1276,
+   "dpi": 300,
+   "src": "main.pdf",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      38.0,
+      648.0,
+      293.0,
+      749.0
+     ]
+    },
+    {
+     "page": 8,
+     "bbox": [
+      299.0,
+      51.0,
+      559.0,
+      256.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "기본 설정: MD 네 단계 · 90 % 규칙 · 정성이면 최적화를 건너뛰어도 됨 · 기본 수준 ωB97X/def2-TZVP"
+  },
+  {
+   "key": "txt_p8_rdf_diffusion_eq",
+   "kind": "text",
+   "label": "p8_rdf_diffusion_eq",
+   "page": 8,
+   "file": "txt_p8_rdf_diffusion_eq.png",
+   "caption": "g(r) 와 확산 계수의 식",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    262.0,
+    559.0,
+    433.0
+   ],
+   "w": 1085,
+   "h": 714,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "g(r) 와 확산 계수의 식"
+  },
+  {
+   "key": "txt_p9_dft_shielding_reference",
+   "kind": "text",
+   "label": "p9_dft_shielding_reference",
+   "page": 9,
+   "file": "txt_p9_dft_shielding_reference.png",
+   "caption": "DFT 수준 · D3 · THF 연속 용매 · δ = σ_ref − σ · 기준 덩어리와 39.5 · 4.7 ppm",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    262.0,
+    298.0,
+    642.0
+   ],
+   "w": 1084,
+   "h": 1584,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DFT 수준 · D3 · THF 연속 용매 · δ = σ_ref − σ · 기준 덩어리와 39.5 · 4.7 ppm"
+  },
+  {
+   "key": "txt_p9_md_protocol",
+   "kind": "text",
+   "label": "p9_md_protocol",
+   "page": 9,
+   "file": "txt_p9_md_protocol.png",
+   "caption": "힘장의 출처와 MD 조건 (NPT 2 ns → 500.15 K → 298.15 K → NVT 50 ns)",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    51.0,
+    559.0,
+    334.0
+   ],
+   "w": 1085,
+   "h": 1180,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "힘장의 출처와 MD 조건 (NPT 2 ns → 500.15 K → 298.15 K → NVT 50 ns)"
+  },
+  {
+   "key": "txt_p9_conformer_sampling",
+   "kind": "text",
+   "label": "p9_conformer_sampling",
+   "page": 9,
+   "file": "txt_p9_conformer_sampling.png",
+   "caption": "낱구조 15개를 고른 법과 평균을 만든 법",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    338.0,
+    559.0,
+    491.0
+   ],
+   "w": 1085,
+   "h": 638,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "낱구조 15개를 고른 법과 평균을 만든 법"
+  },
+  {
+   "key": "txt_p9_experiment_data",
+   "kind": "text",
+   "label": "p9_experiment_data",
+   "page": 9,
+   "file": "txt_p9_experiment_data.png",
+   "caption": "NMR 조건 · 기준 물질 · 자료 공개",
+   "rotated_deg": 0,
+   "bbox": [
+    299.0,
+    494.0,
+    559.0,
+    748.0
+   ],
+   "w": 1085,
+   "h": 1059,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "NMR 조건 · 기준 물질 · 자료 공개"
+  },
+  {
+   "key": "txt_sp7_geometry_reference",
+   "kind": "text",
+   "label": "sp7_geometry_reference",
+   "page": 7,
+   "file": "txt_sp7_geometry_reference.png",
+   "caption": "구조 최적화의 몫 37.6 ppm · 연결이 안 바뀌었다는 말 · 물 덩어리 기준",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    122.0,
+    552.0,
+    718.0
+   ],
+   "w": 2042,
+   "h": 2484,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "구조 최적화의 몫 37.6 ppm · 연결이 안 바뀌었다는 말 · 물 덩어리 기준"
+  },
+  {
+   "key": "txt_sp8_reference_solvation",
+   "kind": "text",
+   "label": "sp8_reference_solvation",
+   "page": 8,
+   "file": "txt_sp8_reference_solvation.png",
+   "caption": "DMSO 이합체 · DME 이합체 기준 · PCM ↔ SMD ↔ 진공",
+   "rotated_deg": 0,
+   "bbox": [
+    62.0,
+    68.0,
+    552.0,
+    612.0
+   ],
+   "w": 2042,
+   "h": 2267,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-31 듀엣2 SIB-35: 근거 문단을 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-31 듀엣2 (SIB-35): 자른 뒤 모음으로 열어 가장자리와 설명을 확인 · 원 쪽 그림도 읽음",
+   "meaning": "DMSO 이합체 · DME 이합체 기준 · PCM ↔ SMD ↔ 진공"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ]
+}
