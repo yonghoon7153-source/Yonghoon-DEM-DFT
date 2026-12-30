@@ -1,0 +1,66 @@
+set +H
+A5_REPO='<계정>/<저장소>'
+# 수영 3D 단계 ⑤ 준비 · 전단 도구가 카드에서도 같은 답을 내는지 — 카드 한 장 · 두 시간 안쪽 · 개발 자료 (등록 런이 아니다)
+A5_DIR="$HOME/suyoung3d_stage5_card_check_20261231"
+A5_COMMIT=fc9c6960d3afaa50074fdaaa20899ce30dc84ec3
+mkdir -p "$A5_DIR" "$A5_DIR/logs"
+cat > "$A5_DIR/check.sh" <<'A5_CHECK_END'
+# 카드에서 전단 도구를 확인한다 · 개발 자료 · physics_result false
+#   (1) 답을 아는 시험 21 개 (프로세서에서 넘은 선 그대로)  (2) 등록 침대 (활물질 4 um 54 알 · 얇은 판 3 칸) 가 카드에 들어가고 400 걸음을 도나 (8 칸 · 12 칸)
+set -u
+RUN=$(cd "$(dirname "$0")" && pwd)
+PY=$HOME/gpu-venv/bin/python
+WHERE=${A5_WHERE:-cuda}
+export TI_SKIP_VERSION_CHECK=ON TI_FAST_MATH=0 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
+export TI_OFFLINE_CACHE_FILE_PATH=$RUN/ticache SUYOUNG_SCRIPTS=$RUN/code/scripts
+mkdir -p "$TI_OFFLINE_CACHE_FILE_PATH" "$RUN/out"
+cd "$RUN" || exit 3
+echo "=== 시작 $(date '+%F %T') · $WHERE · $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2> /dev/null | head -n 1)"
+if grep -q "^ON $WHERE: 21 tests, 0 wrong numbers, 0 crashes" tests.txt 2> /dev/null; then echo "(1) 이미 통과"; else
+  GPU_MEM_GB=6 "$PY" code/docs/data/suyoung_3d_shear_dev_20261230/on_card.py "$WHERE" ${A5_TESTS:-} > tests.txt 2>&1
+fi
+grep '^ON \|^FAIL\|^ERROR' tests.txt
+if [ "$WHERE" = cuda ]; then ARCH="--arch cuda --gpu-mem-gb 22"; else ARCH="--arch cpu --threads 2"; fi
+BED="--seed 101 --d-am 4 --n-am 54 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mu-plate 1 --transfer double --list-fraction ${A5_LISTS:-0.5}"
+MAT="--sigma-y-se 0.426 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap"
+LID="--mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 10 --servo-mean-frames 40 --damp-hold 0.05 --target-gpa 0.3 --hold-steps 14000"
+WAY="--stage-a-gpa 0.1 --stage-a-steps 140000 --stage-speed 0.25 --state-every-steps 0"
+for c in ${A5_CELLS:-8 12}; do
+  if grep -q '"status": "MAX_FRAMES"' "fit$c.txt" 2> /dev/null; then echo "(2) $c 칸 이미 돌았음"; continue; fi
+  rm -rf "out/fit$c"
+  "$PY" code/scripts/suyoung_3d_shear_dev.py RUN $ARCH --out "out/fit$c" --name "fit$c" --cells "$c" $BED $MAT $LID $WAY --max-frames ${A5_FRAMES:-20} > "fit$c.txt" 2>&1
+  echo "(2) $c 칸 · 종료 $? · $(grep -o '"status": "[^"]*"\|"s_per_step": [0-9.]*' "fit$c.txt" | tr '\n' ' ')"
+  rm -f "out/fit$c"/*.npz
+done
+tar -czf shear_card_return.tgz tests.txt fit*.txt out/fit*/*.json out/fit*/*.jsonl
+echo "=== 끝 $(date '+%F %T') · shear_card_return.tgz"
+A5_CHECK_END
+cat > "$A5_DIR/sums" <<'A5_SUMS_END'
+4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d  code/scripts/suyoung_3d_engine_v2.py
+76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de  code/scripts/suyoung_3d_am_benchmark.py
+3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22  code/scripts/suyoung_3d_stage4_dev.py
+e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  code/scripts/additives.py
+c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a  code/scripts/suyoung_3d_shear_dev.py
+88cd2bf0b8f47ccc2b32f2eda983ef778e9eb33e9ef1fef523ac4b112cda8676  code/scripts/test_suyoung_3d_shear_dev.py
+0f5369890d423d8a39971ccee534393484cc1c37f6351ad39a77da94c36bae8b  code/scripts/test_suyoung_3d_engine_v2.py
+b0e2bbb926a64f9a92ddb319f651dbfd04a0efd40986d6dc0af3a4bd1e8bca21  code/docs/data/suyoung_3d_shear_dev_20261230/on_card.py
+162f943837561f4dcda6f774bef8262f8a252fb75380d4546af5fc408ef32286  check.sh
+A5_SUMS_END
+a5_right(){ (cd "$A5_DIR" && sha256sum -c --quiet sums > /dev/null 2>&1); }
+a5_get(){
+  while read -r s f; do
+    case "$f" in code/*) mkdir -p "$A5_DIR/$(dirname "$f")"
+      curl -fsSL --retry 3 --max-time 120 -o "$A5_DIR/$f" "https://raw.githubusercontent.com/$A5_REPO/$A5_COMMIT/${f#code/}" || return 1;; esac
+  done < "$A5_DIR/sums"
+}
+a5_check(){
+  a5_right || a5_get
+  if a5_right; then echo "✅ 파일 9 개 · 지문 맞음"; else echo "⛔ 코드를 받지 못했거나 지문이 다름 (블록이 깨졌으면 처음부터 다시 붙이기) — 내지 않음"; return 1; fi
+  if "$HOME/gpu-venv/bin/python" -c 'import numpy, taichi' > /dev/null 2>&1; then echo "✅ 파이썬 (numpy · taichi)"; else echo "⛔ gpu-venv 에 taichi 가 없음 — 내지 않음"; return 1; fi
+  echo "· 이 계정이 지금 쓰는 카드 줄:"; squeue -u "$USER" -t RUNNING -o '    %.10i %.14j %.10M %b' | head -n 8
+}
+a5_send(){
+  if [ -n "$(squeue -h -u "$USER" -n a5_card -o %i 2> /dev/null)" ]; then echo "· 이미 낸 잡이 있음 — 새로 내지 않음"; return; fi
+  a5_check && (cd "$A5_DIR" && sbatch --job-name=a5_card --partition=rtx3090 --qos=rtx3090-5 -N 1 --gres=gpu:rtx3090:1 --cpus-per-task=4 --mem=32G --time=03:00:00 --output=logs/%x_%j.out --wrap "bash check.sh")
+}
+a5_check && echo "내는 줄 (따로): a5_send"
