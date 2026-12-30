@@ -7599,5 +7599,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "tasaki2010_li_sei_salts_solubility_dmc_ec_dissolution_heat": {
+  "figures": 32,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
