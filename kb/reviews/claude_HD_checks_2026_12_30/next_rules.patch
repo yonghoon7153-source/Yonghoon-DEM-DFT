@@ -427,7 +427,7 @@ index fac178b..1b3fe11 100644
          rc, _, e, raw = page(**k); ok(rc == 1 and word in e and not raw, f"⛔음성: {name} → 짓지 않는다")
      rc, _, e, raw = page(change=lambda d: d["SMD18_차_eV"].update(cell=0.004, pvdf=0.0004)); ok(rc == 0 and raw and "⚠ cell: SMD18 로 바꾸면 +0.0040 eV 다르다" in e and "⚠ pvdf" not in e, "두 물 모형이 0.001 eV 넘게 다르면 짓되 알린다")
 diff --git a/tools/zn/lines/order_page.py b/tools/zn/lines/order_page.py
-index c05e170..24dfacc 100644
+index 8b1f1ea..63589e2 100644
 --- a/tools/zn/lines/order_page.py
 +++ b/tools/zn/lines/order_page.py
 @@ -70,7 +70,10 @@ def selftest():
