@@ -1,17 +1,18 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 913
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 914
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 704건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 705건)
 - 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-30 · `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` — HC 처분표 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12…
 - 2026-12-30 · `kb/reviews/codex_HC_prompt_li2s_cathode_doping_stage2_2026_12_30.md` — HC 프롬프트 — Li₂S 양극 도핑: UMA 순위를 읽었다 — 위 다섯을 DFT 로 확인하는 2 단계의 규칙이 맞나 · 시작하기 전에 무엇을 고치나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 62303282…
 - 2026-12-30 · `kb/reviews/codex_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — Codex HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO (59 잡 일괄 착수 보류 · 1 단계 선발은 유지) · P0 둘 (판독기가 보류를 순서에 넣는다 · 끝점보다 낮은 안장점을 받는다) · P1 여섯 · Q1–Q10 · 수령 2026-12-30 10:52 (사용자가 붙여 넣음 · 증거 Z…
+- 2026-12-30 · `kb/projects/b2o3_oxygen_check_line_2026_12_30.md` — B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 줄이 준비됐다 · 결과 0 건
 - 2026-12-30 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 눈금 단계가 끝나 올라왔다 (12-30 08:59 · 멈출 사유 없음…
 - 2026-12-30 · `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계의 첫 줄 — kgy 에서 큰 셀의 가장 낮은 배치를 UMA 로 다시 찾기 · 돌고 있다 (12-30 14:23 시작) · 결과 0 건
 - 2026-12-30 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
@@ -26,7 +27,6 @@
 - 2026-12-30 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d5…
 - 2026-12-30 · `kb/projects/zn_step4b_double_starts_2026_12_30.md` — Zn 배터리 4 단계 — 한 종 (coo_w4_out1) 을 시작 수 두 배로 한 번 더 도는 줄 (gabia) · 도는 중 (12-30 10:48:21 KST 시작 · 단일점 44 부…
 - 2026-12-29 · `kb/methodology/gabia_coexist_exceptions_archive_2026_12_29.md` — gabia 에서 GPU pw.x 와 UMA 를 같이 돌린 예외의 기록 (2026-09 – 12 · 모두 소멸) · 보관 — 살아 있는 예외 0 건
-- 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -723,7 +723,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (136)
+## projects/ (137)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -732,6 +732,7 @@
 - `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용)  (2026-12-02 · ✅ 최종 인계 ZIP 보냄 12-02 (sha256 a25b7682……)
 - `kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md` — b2o3 B·O 배치 12a/12b (띠틈 · DOS/PDOS) — kgy 로 당겨 돌리기 검토 · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 개정 7 비준 (12-01 · 운영값 · 도구 지문 · 상한 230 …)
 - `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-28 · ✅ 끝 (2026-12-28) — 2 번 후보 이완 판정 = 카드 개…)
+- `kb/projects/b2o3_oxygen_check_line_2026_12_30.md` — B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄  (2026-12-30 · 줄이 준비됐다 · 결과 0 건)
 - `kb/projects/cascade_bundle3c_axis7_blocks_2026_12_01.md` — cascade 묶음 3C 축 ⑦ — 결과 전 도구 · 봉인 1 단계 · 붙여넣기 블록 (gabia 구조 받기 → bvlain CPU)  (2026-12-01 · 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0…)
 - `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄  (2026-12-30 · 눈금 단계가 끝나 올라왔다 (12-30 08:59 · 멈출 사유 없음…)
 - `kb/projects/cascade_pipeline_fixes_2026_08_19.md` — cascade 파이프라인 수정 목록 — codex 교차리뷰용 (2026-08-19 전수 정독 산물)  (2026-08-19 · 진행 — 진단 확정, 수정 미착수 (내일 codex 교차리뷰 예정))

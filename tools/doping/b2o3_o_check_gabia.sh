@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# b2o3_o_check_gabia.sh [start|watch|stop|upload] — gabia 의 GPU 한 장에서 B2O3 셀의 산소가 P 옆인 구조 (6월 · 원고의 모델) 와 B 옆인 구조를 같은 과정으로 만들어 견준다 (UMA → DFT 단일점을 이은 이완).
+#   start (안 적으면 이것)  기계 · 지문 · 비준 · 유사퍼텐셜 · UMA 와 pw.x 를 한 번씩 확인하고 시작한다. CPU 에서 도는 Zn 계산과는 같이 돌아도 된다 — GPU 와 코어 서넛만 쓴다.
+#                           세웠거나 꺼진 뒤 이어 돌릴 때도 같은 줄이다 (끝난 것은 다시 안 돈다)
+#   watch                   화면 (watch -n 30 으로 부른다) — 에너지는 안 찍는다
+#   stop                    세운다 — 돌던 UMA 과제 (많아야 셋 · 어닐이면 하나에 한두 시간) 와 단일점 하나는 다음에 처음부터 다시 한다        upload  결과를 저장소의 새 폴더 하나로 올린다 (GitHub 아이디 · 토큰을 묻는다)
+#   붙이는 줄 = kb/projects/b2o3_oxygen_check_line_2026_12_30.md · 규칙 = db/properties/b2o3_oxygen_check_estimand_2026_12_30.json
+# 도는 차례는 도구 (tools/doping/b2o3_o_check.py) 가 정한다: next 가 UMA · DFT · STOP · END 가운데 하나를 내고, 여기서는 그것을 하나씩 한다. UMA 와 pw.x 를 같이 띄우지 않는다. (뼈대 = metal_site_gabia.sh)
+# ⛔ 못 하는 것: 판정하지 않는다 (저장소에서 읽는다) · 묻고 멈출 때 (STOP) 대신 고르지 않는다 · 도는 중에 다른 잡이 GPU 에 붙는 것은 못 막는다 · 계산 폴더를 지우지 않는다.
+set +H; set -o pipefail; export GIT_TERMINAL_PROMPT=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+T=ocheck; IN=db/inputs/b2o3_o_check_2026_12_30; WORKERS=3      # UMA 일꾼 셋이 GPU 한 장을 나눠 쓴다 (128 원자라 하나로는 GPU 가 논다)
+PINS="5e14556f05a162ef001d3859f8a4c5a09852f89afb615454c5956e4892616cff  tools/doping/b2o3_o_check.py
+ce8857d2d4ac6a4cd326907e050f502648c4b5bce954cda71d7f12836860bc02  tools/doping/metal_site.py
+ea16d0ca23c61ed8c1c9430dcebf1cc818c64f3096fd4dc03cfc89bdcfa977d4  tools/doping/b2o3_anneal.py
+d12e120ffc4b78358e856341b030a36c8f7e9e5c5f4087746998bfebbce5e2cf  tools/doping/run_anneal.py
+f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05  tools/doping/_provenance.py
+ba7c2888509ba01f537c8162156395e44dc41433e87492d0f50170983e2e98bb  tools/doping/li2s_stage0_run.py
+5b5ee674f88871329af1ccb72301a32ec18d4419255e2927db2f854e3618fa7b  tools/doping/li2s_screen.py
+9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py
+5e9b4b1fc922c80c19dc489a370ce086dca186e3417073d04eb5494a5546c2a0  tools/doping/run_li2s_stage0_kgy.sh
+40306eaea0ed76d733d9fd46c8c9cff920bdc71f79de9d1107385433e1200163  tools/sei/build_neb_inputs.py
+fbf62b7ec9744fed9309d9684901e1ee2e4bb40904cb91c3ec4994fc3cf7a464  tools/sei/electronic_class.py
+de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53  tools/lib/qe_gpu_runtime.sh
+ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  tools/zn/zn_collect.py
+cad0a930ea80bc24b90b4b3120174db6f3ec29ecedf878f6d291618e9c674402  db/properties/b2o3_oxygen_check_estimand_2026_12_30.json
+7fd2ba9f876d714a527be1804013dc70908e9f14c411a50feec8f2df52dbbec7  db/inputs/b2o3_o_check_2026_12_30/SHA256SUMS"
+M=/data/work/repo; K=/data/work; A=/data/apps        # gabia 의 저장소 · 작업 자리 · 프로그램 자리
+PY=$A/miniforge3/envs/uma/bin/python; PWX=$A/qe-7.4.1-gpu/bin/pw.x; PPD=$K/pseudo
+R=$K/runs/b2o3_o_check_2026_12_30; ME=$K/b2o3_o_check_gabia.sh; G=$R.log      # G = 러너의 기록 (실행 폴더 밖 · 폴더를 만들기 전에도 쓴다)
+
+stop() { echo "⛔ $1"; exit 1; }          # 붙이는 줄이 이어서 '화면을 그대로 보내 주세요' 를 찍는다
+short() { echo "${1/#$HOME/\~}"; }
+has() { tmux has-session -t "=$1" 2> /dev/null; }
+say() { echo "[$(date '+%m-%d %H:%M:%S')] $1" >> "$G/runner.log"; }
+drv() { local c=$1; shift; OMP_NUM_THREADS=${NT:-2} OPENBLAS_NUM_THREADS=${NT:-2} HF_HUB_OFFLINE=${ONLINE:-1} "$PY" "$D/tools/doping/b2o3_o_check.py" "$c" --run "$R" "$@"; }
+tools() { D=$(cat "$G/TOOLS" 2> /dev/null) && ( cd "$D" && sha256sum -c --quiet PINS ) || stop "풀어 둔 도구의 지문이 다르다 ($(short "$G"))"; }
+gpu_free() { eval "$(sed -n '/^GPU_RESTRICTED_MSG=/,/^_gpu_gate_note()/p' "$D/tools/doping/run_li2s_stage0_kgy.sh" | sed '$d')"; _gpu_free_q; }      # Li2S 러너의 것 그대로 (합계 8 GB 아래 · 1 GB 넘는 계산 없음)
+pw() (            # $1 = 폴더 — x.in → x.out. 실행 환경은 바이너리에게 묻는다 (그 환경이 UMA 의 python 에 새지 않게 괄호 안에서)
+  cd "$1" && source "$D/tools/lib/qe_gpu_runtime.sh" && qe_gpu_require "$PWX" > qe_env.log || exit 9
+  export OMP_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+  [ -n "$PIDF" ] && echo $BASHPID > "$PIDF"                      # exec 뒤에는 mpirun 의 번호다 — 7 시간 넘게 안 끝나면 이것만 끊는다
+  exec "$QE_GPU_MPIRUN" --oversubscribe -np 1 "$PWX" -nk 1 -in x.in > x.out 2> x.err
+)
+prep() {          # 여기까지는 아무 계산도 시작하지 않는다 (확인만)
+  local i F REV
+  echo "== ① 기계"
+  for i in "$PY" "$PWX"; do [ -x "$i" ] || stop "$(short "$i") 가 없다 — 이 줄이 맞는 기계인가"; done
+  i=$(df -Pk "$K" | awk 'NR == 2 { print int($4 / 1048576) }'); [[ $i =~ ^[0-9]+$ ]] && [ "$i" -ge "${MIN_GB:-20}" ] || stop "디스크가 모자란다 (빈 곳 ${i:-?} GB)"
+  F=$(awk '/^MemAvailable:/ { print int($2 / 1048576) }' /proc/meminfo); [ "${F:-0}" -ge "${MIN_MEM:-20}" ] || stop "남은 메모리가 모자란다 (${F:-?} GB) — CPU 에서 도는 계산이 메모리를 많이 쓰고 있다"
+  echo "   빈 디스크 $i GB · 남은 메모리 $F GB · GPU $(nvidia-smi --query-gpu=name,memory.used --format=csv,noheader 2> /dev/null | head -n 1)"
+  echo "== ② 파일 풀기 · 지문 · 비준"
+  F="$(printf '%s\n' "$PINS" | awk '$2 !~ /SHA256SUMS$/ { print $2 }' | tr '\n' ' ')$IN db/governance/decisions.json"
+  REV=$(git -C "$M" rev-parse --verify -q 'FETCH_HEAD^{commit}') || stop "저장소 사본에 받은 판이 없다 ($(short "$M"))"
+  D=$K/ocheck_tools/${REV:0:12}; mkdir -p "$D" "$G" && git -C "$M" archive "$REV" $F | tar -x -C "$D" || stop "필요한 파일을 못 풀었다"
+  printf '%s\n' "$PINS" > "$D/PINS"; i=$(cat "$G/TOOLS" 2> /dev/null)
+  if [ "$i" != "$D" ] && cmp -s "$i/PINS" "$D/PINS" && ! ( cd "$D" && sha256sum -c --quiet PINS ) > /dev/null 2>&1; then          # 이어 돌리는데 다른 일 때문에 공용 도구가 바뀌었다 → 처음에 푼 것을 그대로 쓴다 (원장만 새것)
+    tar -c -C "$i" $(awk '{ print $2 }' "$D/PINS") | tar -x -C "$D" && echo "   공용 도구가 그 사이에 바뀌었다 — 처음 시작할 때 푼 것으로 이어 돈다"
+  fi
+  ( cd "$D" && sha256sum -c --quiet PINS ) || stop "지문이 안 맞는다 — 시작하지 않았다"
+  "$PY" "$D/tools/doping/b2o3_o_check.py" check --approved --inp "$D/$IN" || stop "비준이나 입력이 안 맞는다 — 시작하지 않았다"
+  echo "   판: $(git -C "$M" --no-pager log -1 --format='%h %s' "$REV" | cut -c1-100)"
+  echo "== ③ 유사퍼텐셜 · 실행 폴더"
+  drv init --inp "$D/$IN" --pp "$PPD" || stop "실행 폴더를 못 만들었다"
+  echo "$D" > "$G/TOOLS" || stop "기록 폴더에 못 쓴다"
+  echo "== ④ UMA 와 pw.x 를 한 번씩 — 검사용 (GPU 1–2 분 · 결과로 쓰지 않는다)"
+  gpu_free || stop "GPU 가 비어 있지 않다 — $GPU_WHY"
+  drv door 2> "$G/door.err" || { grep -qi 'offline\|LocalEntryNotFound' "$G/door.err" && echo "   모델 파일이 이 기계의 사본에 없다 — 한 번 받는다" && ONLINE=0 drv door 2> "$G/door.err"; } || { tail -n 3 "$G/door.err"; stop "UMA 확인이 안 됐다"; }
+  for i in 0 1; do F=$(drv probe --step $i) && pw "$F" || break; done; drv probe --step 2 || { tail -n 3 "$R"/probe/*/x.err 2> /dev/null; stop "pw.x 확인이 안 됐다"; }
+}
+arm() {
+  rm -f "$G"/STOPPED.txt "$G"/PAUSED.txt "$G"/END.txt "$R/STOP"
+  tmux new-session -d -s $T "PATH=$(printf %q "$PATH") exec bash '$ME' run" && sleep 1 && { has $T || [ -e "$G/END.txt" ] || [ -e "$G/STOPPED.txt" ]; } || stop "tmux 를 못 띄웠다"
+}
+fin() { say "$2"; printf '%s\n%s\n' "$(date '+%m-%d %H:%M:%S')" "$2" > "$G/$1.txt"; rm -f "$G/runner.pid" "$G/now.txt"; exit 0; }
+
+case "${1:-start}" in
+  start)
+    echo "gabia — GPU run (UMA → DFT · 하나씩 · 모두 48 GPU 시간 안) · 다른 프로그램은 건드리지 않는다"
+    has $T && stop "tmux $T 가 이미 있다 — 새로 시작하지 않는다 (watch 줄로 본다)"
+    prep; arm; echo "✅ 시작했다 — 저절로 이어지고 저절로 끝난다. 볼 때:"
+    echo "watch -n 30 'bash $ME watch'";;
+  run)
+    tools; echo $$ > "$G/runner.pid"; say "러너 시작"
+    ( while kill -0 $$ 2> /dev/null; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2> /dev/null | head -n 1 >> "$G/gpumem.txt"; sleep 60; done ) > /dev/null 2>&1 &
+    last=; same=0
+    while :; do
+      [ -e "$R/STOP" ] && fin PAUSED "잠깐 멈춤 — 시작 줄로 이어 돈다"
+      s=$(drv next 2>> "$G/err.log") || fin STOPPED "다음 할 일을 못 정했다 — ${s:-$(tail -n 1 "$G/err.log")}"
+      [ "$s" = "$last" ] && same=$((same + 1)) || same=0; last=$s; m=9; [[ $s == DFT* ]] && m=25          # DFT 는 도구가 단일점마다 세어 멈춘다 (SCF 두세 번 · 끊긴 것 네 번) — 여기는 그 바깥의 마지막 울타리
+      [ $same -ge $m ] && fin STOPPED "같은 자리에서 $((same + 1)) 번 되풀이했다 ($s)"
+      case "$s" in STOP*) fin STOPPED "${s#STOP }";; END*) fin END "${s#END }";; UMA*|DFT*) ;; *) fin STOPPED "모르는 답 ($s)";; esac
+      t0=$(date +%s)
+      until gpu_free; do
+        [ -e "$R/STOP" ] && fin PAUSED "잠깐 멈춤 — 시작 줄로 이어 돈다"
+        [ $(( $(date +%s) - t0 )) -ge 21600 ] && fin STOPPED "GPU 가 6 시간 동안 안 비었다 — $GPU_WHY"
+        echo "GPU 가 비기를 기다린다 — $GPU_WHY" > "$G/now.txt"; sleep "${GPU_POLL:-60}"
+      done
+      echo "$s $(date +%s)" > "$G/now.txt"
+      if [[ $s == UMA* ]]; then
+        say "$s 개"; drv uma --workers $WORKERS >> "$G/uma.log" 2>&1; rc=$?
+        [ $rc = 0 ] || { x=$(grep -a '^⛔' "$G/uma.log" | tail -n 1); [ $rc = 3 ] && fin STOPPED "${x#⛔ }"; say "UMA 가 코드 $rc 로 끝났다 — $(tail -n 1 "$G/uma.log" | cut -c1-200)"; sleep "${RETRY_WAIT:-30}"; }
+      else
+        j=${s#DFT }; d=$(drv prep --job "$j" 2>> "$G/err.log") || fin STOPPED "$d"
+        if [ -d "$d" ]; then
+          L=$(drv left 2>> "$G/err.log") && [[ $L =~ ^[0-9]+$ ]] || fin STOPPED "상한까지 남은 시간을 못 냈다"
+          say "$j"; t0=$(date +%s); rm -f "$G/pw.pid"; PIDF="$G/pw.pid" pw "$d" & p=$!; cut=0
+          while kill -0 $p 2> /dev/null; do
+            n=$(( $(date +%s) - t0 ))                        # 멈추라고 했거나 상한에 닿았으면 pw.x 가 스스로 닫게 한다 (그 단일점은 다음에 처음부터)
+            { [ -e "$R/STOP" ] || [ $n -ge "$L" ]; } && [ -d "$d/tmp" ] && : > "$d/tmp/x.EXIT"
+            if [ $n -ge "${HANG:-25200}" ] && [ -s "$G/pw.pid" ]; then      # pw.x 는 6 시간이면 스스로 닫는다 — 7 시간이면 굳은 것이다
+              x=$(cat "$G/pw.pid"); [ $cut = 0 ] && { say "$j: 7 시간이 지나도 안 끝나 끊는다"; kill -TERM "$x"; cut=$n; }
+              [ $n -ge $((cut + ${HANG_KILL:-60})) ] && kill -KILL $(pgrep -P "$x") "$x" 2> /dev/null
+            fi
+            sleep "${POLL:-5}"
+          done
+          wait $p; rc=$?; rm -f "$G/pw.pid"; [ $rc = 0 ] || say "$j: pw.x 가 코드 $rc 로 끝났다$(grep -av '^[[:space:]]*$' "$d/x.err" 2> /dev/null | tail -n 1 | cut -c1-160 | sed 's/^/ — /')"
+        fi
+        x=$(drv "done" --job "$j" 2>> "$G/err.log") || fin STOPPED "${x#⛔ }"; say "$x"
+      fi
+    done;;
+  watch)
+    echo "══ B2O3 산소 자리의 확인 (UMA · DFT) · gabia · $(date '+%m-%d %H:%M:%S') ══"
+    if has $T; then x="[진행] $(cut -d' ' -f1-2 "$G/now.txt" 2> /dev/null)"
+    elif [ -e "$G/END.txt" ]; then x="[끝] $(tail -n +2 "$G/END.txt") — 올리는 줄을 붙인다"; elif [ -e "$G/STOPPED.txt" ]; then x="[멈춤] $(tail -n +2 "$G/STOPPED.txt")"
+    elif [ -e "$G/PAUSED.txt" ]; then x="[잠깐 멈춤] 시작 줄로 이어 돈다"; else x="[꺼짐] 시작하지 않았거나 끊겼다 — 이 화면을 보내 주세요"; fi
+    echo "상태     $x"
+    D=$(cat "$G/TOOLS" 2> /dev/null) && [ -e "$R/run.json" ] && drv status 2>&1 | tail -n 40
+    j=$(ls -t "$R"/dft/*/x.out 2> /dev/null | head -n 1)
+    [ -s "$G/pw.pid" ] && [ -n "$j" ] && echo "DFT      $(basename "$(dirname "$j")") · SCF 반복 $(grep -ac 'estimated scf accuracy' "$j") · 정확도 $(grep -a 'estimated scf accuracy' "$j" | tail -n 1 | awk '{ print $5 }') Ry (문턱 1e-8$(grep -q "maxstep = 15$" "${j%out}in" 2> /dev/null && echo " · 앞데우기라 15 번에서 끊고 이어 간다")) · $(( ($(date +%s) - $(cat "${j%x.out}T0" 2> /dev/null || date +%s)) / 60 )) 분째"
+    has $T && ! [ -s "$G/pw.pid" ] && echo "UMA      $(grep -av '^[[:space:]]*$' "$G/uma.log" 2> /dev/null | tail -n 1 | cut -c1-110)"
+    [ -s "$G/gpumem.txt" ] && echo "GPU      $(tail -n 1 "$G/gpumem.txt") MiB 지금 · $(sort -n "$G/gpumem.txt" | tail -n 1) MiB 최대"
+    echo "기록"; tail -n 4 "$G/runner.log" 2> /dev/null | cut -c1-150 | sed 's/^/  /';;
+  stop)
+    has $T || { echo "✅ 도는 러너가 없다"; exit 0; }
+    : > "$R/STOP"; echo "   멈추라고 적었다 — 몇 분 안에 멈춘다 (돌던 것은 다음에 처음부터 다시 한다)"
+    for i in $(seq "${STOP_WAIT:-180}"); do has $T || { echo "✅ 멈췄다 — 이어 돌릴 때는 시작한 줄을 다시 붙인다"; exit 0; }; sleep 5; done
+    stop "아직 안 멈췄다 — watch 줄로 본다";;
+  upload)
+    has $T && stop "아직 돈다 — 끝난 뒤에 (먼저 올리고 싶으면 멈추는 줄을 붙인다)"
+    tools; echo "== 묶기 · 누출 검사 (CPU 1 분 안팎) → 커밋 → push"; drv upload --repo "$M";;
+  *) stop "할 일은 start · watch · stop · upload 가운데 하나다";;
+esac
