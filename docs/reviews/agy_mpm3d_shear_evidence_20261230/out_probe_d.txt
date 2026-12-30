@@ -1,0 +1,81 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+
+==============================================================================
+D1. B2: Unsaturated Stage B extension (longer=True, exact mult-20) -> s['p_last'] EMA reset bug
+==============================================================================
+  1) Pure PathSchedule (servo_mean_frames=10, servo_kp=2.0, exact mult-20 hold 100 -> 200):
+     At step 100 (after frame with p=0.33): straight p_last=0.303000 (EMA) vs resumed p_last=0.330000 (RAW!)
+     Frame 5 lid_v: straight=+0.00005000 vs resumed=+0.00050000 (ratio=+10.00x!)
+     EXACT_EQUAL = False
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  2) Real run_bed (4-cell block + plates, servo_kp=1.0, servo_mean_frames=10, eff 100->200, opt 121->242):
+     EXACT_ALL_FRAMES = False
+     saved p_last at end_stage_B = 0.116532 (prev frame raw p_lid = 0.116532)
+     FIRST DIFF at frame 56 (step 1132): {'lid_v': (0.002807012204987269, -0.004654717317381389), 'lid_height_um': (0.9856351084998871, 0.9846451116634136), 'p_lid_gpa': (0.3553000290464917, 0.5078177207807582), 'p_inside_gpa': (0.3849851834732076, 0.3911089305626936), 'porosity': (-0.01457424900577653, -0.015594337649883272)}
+     Final frame diff: h_full=0.987215 vs h_ext=0.983410, p_lid=0.20309 vs 0.35315, p_mean_B=0.36452 vs 0.40462
+
+==============================================================================
+D2. MB30A-P204 (p_lid vs p_inside on composite bed) & C1 shared-plate-colour load check at 0.25 GPa
+==============================================================================
+Composite bed: n_am=3, n_se=13, por0=0.6434
+[Taichi] Starting on arch=x64
+  [no_shear] status=OK
+    [MB30A-P204] Stage A (0.1 GPa): p_lid=0.0664, p_flr=0.0634, p_in=0.0686 (p_in - p_lid = +3.25% mean, +12.95% last-10; por_end=0.4657)
+    [MB30A-P204] Stage B (0.3 GPa): p_lid=0.2743, p_flr=0.3041, p_in=0.2939 (p_in - p_lid = +7.13% mean, +0.15% last-10; por_end=0.3943)
+[Taichi] Starting on arch=x64
+  [shear_0p08] status=OK
+    [MB30A-P204] Stage A (0.1 GPa): p_lid=0.0661, p_flr=0.0631, p_in=0.0676 (p_in - p_lid = +2.23% mean, +12.65% last-10; por_end=0.4654)
+    [MB30A-P204] Stage B (0.3 GPa): p_lid=0.2789, p_flr=0.3072, p_in=0.2955 (p_in - p_lid = +5.95% mean, -0.76% last-10; por_end=0.3923)
+
+  Direct shared-plate-colour (n_colours=(3, 13, 1)) load balance check at ~0.25 GPa:
+[Taichi] Starting on arch=x64
+    h=3.151 um (12.60c), p_lid=0.0000, sum_body_lid=0.0401 (err=+4006527316628417912024676171776.00%), p_flr=0.0000, sum_body_flr=0.0000 (err=+0.00%), p_in=0.0160, phi=0.3509
+
+==============================================================================
+D3. Clean C2 sweeps (mu_plate, small contact area, compressed granular bed)
+==============================================================================
+1) Clean mu_plate sweep on gently-loaded 6-cell SE block (tau_y=0.2460 GPa):
+  -- target = 0.30 GPa --
+[Taichi] Starting on arch=x64
+    mu_plate=0.1: ratio= 0.045 (bed=0.0036/lid=0.0805) | p_lid=0.302, tau_lid=0.0231 (mu*p=0.0302, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.2: ratio= 0.088 (bed=0.0071/lid=0.0805) | p_lid=0.301, tau_lid=0.0580 (mu*p=0.0603, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.5: ratio= 0.228 (bed=0.0183/lid=0.0805) | p_lid=0.299, tau_lid=0.1541 (mu*p=0.1497, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.8: ratio= 0.503 (bed=0.0405/lid=0.0805) | p_lid=0.305, tau_lid=0.2354 (mu*p=0.2444, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=1.0: ratio= 1.079 (bed=0.0869/lid=0.0805) | p_lid=0.303, tau_lid=0.2491 (mu*p=0.3029, tau_y=0.2460)
+  -- target = 0.10 GPa --
+[Taichi] Starting on arch=x64
+    mu_plate=0.2: ratio= 0.028 (bed=0.0022/lid=0.0811) | p_lid=0.068, tau_lid=0.0361 (mu*p=0.0136, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.5: ratio= 0.049 (bed=0.0040/lid=0.0811) | p_lid=0.066, tau_lid=0.0594 (mu*p=0.0332, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=1.0: ratio= 0.066 (bed=0.0054/lid=0.0811) | p_lid=0.070, tau_lid=0.0676 (mu*p=0.0698, tau_y=0.2460)
+
+2) Clean small plate contact area (mu_plate=1.0, gentle press to 0.30 GPa box avg):
+[Taichi] Starting on arch=x64
+  pillar_100pct     : ratio= 1.019 (bed=0.0816/lid=0.0801) | phi=1.003 p_lid=0.304 p_in=0.301 tau_lid=0.2538
+[Taichi] Starting on arch=x64
+  pillar_44pct      : ratio= 0.780 (bed=0.0638/lid=0.0818) | phi=0.496 p_lid=0.159 p_in=0.167 tau_lid=0.0235
+[Taichi] Starting on arch=x64
+  pillar_25pct      : ratio= 0.888 (bed=0.0726/lid=0.0818) | phi=0.279 p_lid=0.103 p_in=0.097 tau_lid=0.0098
+[Taichi] Starting on arch=x64
+  single_SE_sphere  : ratio= 0.848 (bed=0.0680/lid=0.0802) | phi=0.257 p_lid=0.058 p_in=0.053 tau_lid=0.0027
+
+3) Clean granular bed (3 AM + 13 SE, mu_plate=1.0, plate_cells=3) compressed to 0.02, 0.05, 0.10, 0.30 GPa:
+[Taichi] Starting on arch=x64
+  target=0.02 GPa: ratio= 0.219 (bed=0.0177/lid=0.0808) | phi=0.361 h=3.065 um p_lid=0.0000 p_in=0.0016 tau_lid=0.0000 tau/p=0.000
+[Taichi] Starting on arch=x64
+  target=0.05 GPa: ratio= 0.216 (bed=0.0173/lid=0.0803) | phi=0.364 h=3.038 um p_lid=0.0000 p_in=0.0018 tau_lid=0.0000 tau/p=0.000
+[Taichi] Starting on arch=x64
+  target=0.10 GPa: ratio= 0.214 (bed=0.0173/lid=0.0809) | phi=0.367 h=3.016 um p_lid=0.0000 p_in=0.0018 tau_lid=0.0000 tau/p=0.000
+[Taichi] Starting on arch=x64
+  target=0.30 GPa: ratio= 0.210 (bed=0.0169/lid=0.0807) | phi=0.371 h=2.984 um p_lid=0.0000 p_in=0.0021 tau_lid=0.0000 tau/p=0.000
+
+PROBE D COMPLETE.

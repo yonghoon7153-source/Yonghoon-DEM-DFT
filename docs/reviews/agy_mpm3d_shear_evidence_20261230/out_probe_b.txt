@@ -1,0 +1,148 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+
+==============================================================================
+B2. Resume invariance (every phase + mid-frame shear + frame_steps==n + extend Stage B) & sneaky changes
+==============================================================================
+[Taichi] Starting on arch=x64
+Reference run: 39 frames, final step=771
+  Stage A starts after step 400, active shear frame end=420, mid-frame shear end=480, post-shear frame end=500
+  Load B first frame end=552, Stage B active shear frame end=692
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 1_mid_load_A                          : stopped_step= 394 (fsteps=14), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 2_mid_stageA_active_shear             : stopped_step= 410 (fsteps=10), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 3_mid_stageA_shear_end_frame_early    : stopped_step= 463 (fsteps= 3), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 4_mid_stageA_shear_end_frame_late     : stopped_step= 478 (fsteps=18), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 5_mid_stageA_post_shear               : stopped_step= 492 (fsteps=12), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 6_mid_load_B                          : stopped_step= 544 (fsteps=12), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 7_mid_stageB_active_shear             : stopped_step= 683 (fsteps=11), EXACT_ALL_FRAMES=True , FINAL_PHYS_EQ=True 
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 8_LAST_SUBSTEP_OF_FRAME_stageA_shear  : stopped_step= 420 (fsteps=20), EXACT_ALL_FRAMES=False, FINAL_PHYS_EQ=True 
+      FIRST DIFF: frame_idx=20 step=420 -> {'side_v': ([0.09133464187657764, 0.0], [0.0, 0.0]), 'stage': ('A', None), 'nodes_two': (96, 0), 'nodes_one': (112, 0), 'list_use': (0.5555555555555556, 0.0)}
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+
+  cut 9a_EXTEND_STAGE_B (hold_steps 120->200, non-mult-20 eff=99, mean=5): EXACT_ALL_FRAMES=False
+      FIRST DIFF at frame 38 (step 772): {'steps': (772, 771), 'lid_height_um': (0.9840714305670226, 0.9839704474926037), 'p_lid_gpa': (0.7979737169777799, 0.8390522578615422), 'p_inside_gpa': (0.5220432051548972, 0.5140889182806215), 'porosity': (-0.016186395558500655, -0.01629068489632335)}
+      Final frame diff: h_straight=0.990635 vs h_ext=0.990635, p_lid=0.55311 vs 0.53024, p_mean_B=0.33676 vs 0.33676
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  cut 9b_EXTEND_STAGE_B_EXACT_MULT20 (eff 100->200, opt 121->242, mean=5): EXACT_ALL_FRAMES=True
+
+  Sneaky-change refusal audit on resume (WITHOUT --allow-change, resuming from end_load_A):
+[Taichi] Starting on arch=x64
+    [OK]    mu_floor            : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    mu_lid              : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    mu_plate            : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    plate_cells         : REFUSED (STATE_OF_ANOTHER_BED)
+[Taichi] Starting on arch=x64
+    [OK]    a_gpa               : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    a_steps             : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    a_shear             : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    b_shear             : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    stage_speed         : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    shear_angle         : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    servo_mean_frames   : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    servo_kp            : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    slow_at             : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    slow_factor         : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    damp_hold           : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    target_gpa          : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    hold_steps          : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    platen_mach         : REFUSED (STATE_WITH_OTHER_RULES)
+[Taichi] Starting on arch=x64
+    [OK]    transfer            : REFUSED (STATE_WITH_OTHER_RULES)
+  Summary: 19/19 sneaky changes refused without --allow-change.
+
+  Finished Stage A protection WITH --allow-change='force' at end_load_B:
+[Taichi] Starting on arch=x64
+    [REFUSED even w/ reason] a_gpa                      : STAGE_IS_OVER
+[Taichi] Starting on arch=x64
+    [REFUSED even w/ reason] a_steps                    : STAGE_IS_OVER
+[Taichi] Starting on arch=x64
+    [REFUSED even w/ reason] a_shear                    : STAGE_IS_OVER
+[Taichi] Starting on arch=x64
+    [ALLOWED w/ reason] stage_speed (affects B too)     : accepted (recorded in receipt.changed)
+[Taichi] Starting on arch=x64
+    [ALLOWED w/ reason] servo_mean_frames (affects B)   : accepted (recorded in receipt.changed)
+[Taichi] Starting on arch=x64
+    [ALLOWED w/ reason] mu_plate (affects B)            : accepted (recorded in receipt.changed)
+
+==============================================================================
+B1. README COMMON arithmetic audit & 4-arm equivalence (fresh vs branched)
+==============================================================================
+README COMMON audit (cells=8, lx=20 um, sigma_y_se=0.426, mach=0.01, slow_factor=0.25, servo_kp=10, mean=40):
+  dt=1.658457e-04, v_wall=0.060890, v_slow=v_side=0.015222
+  a_steps_eff=231062 (opt 140000), b_steps_eff=23106 (opt 14000)
+  firm=33.930 vs SERVO_TOO_FIRM limit (2*40-1)=79 -> OK
+  STAGE_TOO_SHORT max bed height: Stage A (shear=1.0) <= 11.667 um; Stage B (shear=0.1) <= 11.667 um
+  NOTE: At start (lz=18 um > 11.67 um), FRESH Arm 2 from step 0 would be REFUSED by STAGE_TOO_SHORT!
+  Rayleigh damp_hold=0.05 per_step: no_plate=1.762487e-04, with_plate(H+2*plate)=1.691988e-04 (ratio=0.9600)
+
+Toy composite bed: n_am=3, n_se=13, por0=0.6434, z_lid0-z_floor=3.101 um
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  Arm 1 (smooth) vs Arm 3 (rough) differing settings keys: ['friction']
+  Arm 1 vs Arm 3 n_colours: [3, 13, 2] vs [3, 13, 2]; damping_per_step equal? True; v_wall equal? True
+  Arm 2 (low) branched vs fresh: frames count 349 vs 349, EXACT EQUAL = True
+  Arm 4 (high) branched vs fresh: frames count 349 vs 349, EXACT EQUAL = True
+
+  4-arm stage summary (toy bed):
+  Arm1 smooth : loadA= 4660 stA=2422 (p=0.0927, sh=0.0000, porA=0.3742) | loadB=  380 stB= 646 (p=0.2273, sh=0.0000, porB=0.3496, phiB=0.6482)
+  Arm2 low    : loadA= 2660 stA=2422 (p=0.0663, sh=0.0800, porA=0.4654) | loadB= 1220 stB= 646 (p=0.2849, sh=0.0000, porB=0.3918, phiB=0.6060)
+  Arm3 rough  : loadA= 2660 stA=2422 (p=0.0665, sh=0.0000, porA=0.4657) | loadB= 1220 stB= 646 (p=0.2814, sh=0.0000, porB=0.3937, phiB=0.6041)
+  Arm4 high   : loadA= 2660 stA=2422 (p=0.0665, sh=0.0000, porA=0.4657) | loadB= 1220 stB= 646 (p=0.2751, sh=0.0300, porB=0.3917, phiB=0.6061)
+
+==============================================================================
+B3. Load sag direction & sensitivity on composite bed (0.1 GPa Stage A -> 0.3 GPa Stage B)
+==============================================================================
+[Taichi] Starting on arch=x64
+  no_shear (kp=5)           : pA_lid=0.0772 pA_in=0.0781 porA_end=0.4627 phiA_end=0.5365 | loadB=1140 porB_end=0.3960 phiB_end=0.6018
+[Taichi] Starting on arch=x64
+  sh=0.12 spd=4x_slow kp=5  : pA_lid=0.0773 (active=0.0000, in=0.0444, low=0.0000) porA_end=0.4627 phiA_end=0.5365 | loadB=1140 porB_end=0.3960 phiB_end=0.6018
+[Taichi] Starting on arch=x64
+  sh=0.12 spd=2x_slow kp=5  : pA_lid=0.0773 (active=0.0000, in=0.0304, low=0.0000) porA_end=0.4629 phiA_end=0.5363 | loadB=1160 porB_end=0.3952 phiB_end=0.6025
+[Taichi] Starting on arch=x64
+  sh=0.12 spd=1x_slow kp=5  : pA_lid=0.0773 (active=0.0433, in=0.0393, low=0.0000) porA_end=0.4619 phiA_end=0.5373 | loadB=1160 porB_end=0.3943 phiB_end=0.6035
+[Taichi] Starting on arch=x64
+  sh=0.12 spd=0.5x_slow kp=5: pA_lid=0.0769 (active=0.0694, in=0.0697, low=0.0000) porA_end=0.4575 phiA_end=0.5416 | loadB=1060 porB_end=0.3945 phiB_end=0.6033
+[Taichi] Starting on arch=x64
+  sh=0.12 spd=1x_slow kp=10m40: pA_lid=0.0644 (active=0.0141, in=0.0185, low=0.0000) porA_end=0.4601 phiA_end=0.5391 | loadB=1160 porB_end=0.3939 phiB_end=0.6041
+[Taichi] Starting on arch=x64
+  sh=0.12 spd=0.5x kp=10m40 : pA_lid=0.0642 (active=0.0525, in=0.0499, low=0.0000) porA_end=0.4572 phiA_end=0.5420 | loadB=1060 porB_end=0.3971 phiB_end=0.6010
+
+PROBE B COMPLETE.

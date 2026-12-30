@@ -1,0 +1,119 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+
+==============================================================================
+C1. Plate-excluded readings on known-answer small cases (HOLD criterion #4: >5% error)
+==============================================================================
+1) Solid SE block (6 cells) + 3-cell plates at ~0.30 GPa:
+[Taichi] Starting on arch=x64
+  h_tool=0.98998 vs h_actual_plate_inner=0.99163 um (diff=-0.166%)
+  por_tool=-0.01012 vs ex=-0.01012 | phi_tool=1.00185 vs ex=1.00185 (true_geom=1.00000)
+  p_lid=0.2861, p_flr=0.2882, p_in=0.3133 (ex=0.3132), sum(lid_by_body)=0.3047, sum(flr_by_body)=0.3058
+  beyond_floor_pct=[0.0, 0.0], beyond_lid_pct=[0.0, 0.0]
+
+2) 1-layer flat SE slabs (2, 3, 4, 5, 6, 8 cells high) + 3-cell plates at ~0.30 GPa (pure steady-state frame):
+[Taichi] Starting on arch=x64
+  slab 2c: h=0.3288 (act=0.3303, diff=-0.44%) | phi=1.0063 | p_lid=0.2507 p_in=0.2919 (+16.42%) | body_lid=0.2446 (-2.43%) body_flr=0.2447 (-2.28%) | beyond=[0.00%, 0.00%]
+[Taichi] Starting on arch=x64
+  slab 3c: h=0.4941 (act=0.4959, diff=-0.35%) | phi=1.0040 | p_lid=0.2849 p_in=0.2000 (-29.79%) | body_lid=0.2969 (+4.22%) body_flr=0.3063 (-4.88%) | beyond=[0.00%, 0.00%]
+[Taichi] Starting on arch=x64
+  slab 4c: h=0.6594 (act=0.6612, diff=-0.26%) | phi=1.0029 | p_lid=0.2804 p_in=0.3027 (+7.95%) | body_lid=0.2972 (+5.99%) body_flr=0.3087 (-1.74%) | beyond=[0.00%, 0.00%]
+[Taichi] Starting on arch=x64
+  slab 5c: h=0.8248 (act=0.8263, diff=-0.18%) | phi=1.0021 | p_lid=0.3042 p_in=0.2547 (-16.27%) | body_lid=0.3046 (+0.14%) body_flr=0.3013 (+1.28%) | beyond=[0.00%, 0.00%]
+[Taichi] Starting on arch=x64
+  slab 6c: h=0.9901 (act=0.9915, diff=-0.15%) | phi=1.0017 | p_lid=0.3128 p_in=0.3189 (+1.96%) | body_lid=0.3038 (-2.88%) body_flr=0.3028 (-1.53%) | beyond=[0.00%, 0.00%]
+[Taichi] Starting on arch=x64
+  slab 8c: h=1.3207 (act=1.3226, diff=-0.14%) | phi=1.0016 | p_lid=0.3055 p_in=0.2956 (-3.26%) | body_lid=0.3066 (+0.36%) body_flr=0.3020 (+0.41%) | beyond=[0.00%, 0.00%]
+
+3) Two spheres (AM + SE) between 3-cell plates: (a) side-by-side, (b) stacked vertically:
+[Taichi] Starting on arch=x64
+  side_by_side      : h=0.9000 (act=0.8991, diff=+0.11%) | phi=0.30899 (ex=0.30899)
+      p_lid=0.2770, sum_body_lid=0.2678 (diff=-3.32%), p_flr=0.2779, sum_body_flr=0.2778 (diff=-0.02%)
+      p_in=0.2983 (ex=0.2983), share_in=[np.float64(0.8983), np.float64(0.1017), np.float64(0.0)], am_lid=0.9051, am_flr=0.8971, beyond_lid=[np.float64(0.0), np.float64(0.0), np.float64(0.0)]%
+[Taichi] Starting on arch=x64
+  stacked_AM_on_SE  : h=1.9000 (act=1.8928, diff=+0.38%) | phi=0.24465 (ex=0.24465)
+      p_lid=0.0000, sum_body_lid=0.0316 (diff=+3162170976514853611155119669248.00%), p_flr=0.0424, sum_body_flr=0.0425 (diff=+0.16%)
+      p_in=0.0381 (ex=0.0381), share_in=[np.float64(0.5405), np.float64(0.4595), np.float64(0.0)], am_lid=1.0000, am_flr=0.0000, beyond_lid=[np.float64(0.0), np.float64(0.0), np.float64(0.0)]%
+
+4) High local-stress AM pillar (1/9 box area -> ~2.7 GPa local stress at ~0.3 GPa box avg) between 3-cell plates:
+[Taichi] Starting on arch=x64
+  p_lid=0.2684, sum_body_lid=0.2714, p_in=0.2889 GPa (ratio p_in/p_lid=1.0767)
+  h_tool=1.3968 um vs h_pillar_surf=1.4882 um (diff=-6.14%) | h_pillar_pts=1.4896 um | surf_past_span=[bot:+0.187c, top:+0.178c] | plate_inner_indent=[bot:+0.056c, top:+0.073c] | beyond_flr=0.00%, beyond_lid=0.00%
+
+5) Multi-grain composite bed with SHARED plate colour (n_colours[-1]=1) + UNLOAD with plates:
+[Taichi] Starting on arch=x64
+[Taichi] Starting on arch=x64
+  [shared_plate_1col] status=OK, exit=0, n_colours=[2, 6, 2], n_frames=263, b_frames=9, u_frames=39
+      end_stageB: h=1.311 um (5.24c), p_lid=0.5527, p_in=0.2033, am_share_lid=0.9655, am_share_flr=0.9946, am_share_in=0.9917
+      UNLOAD: detached=True, detach_step=339, recontacts=0, final_p_lid=0.000000, final_p_in=0.000060, final_h=1.878 um (start_h=2.817 um)
+[Taichi] Starting on arch=x64
+  [two_plate_2col_unload] status=OK, exit=0, n_colours=[2, 6, 2], n_frames=263, b_frames=9, u_frames=39
+      end_stageB: h=1.311 um (5.24c), p_lid=0.5527, p_in=0.2033, am_share_lid=0.9655, am_share_flr=0.9946, am_share_in=0.9917
+      UNLOAD: detached=True, detach_step=339, recontacts=0, final_p_lid=0.000000, final_p_in=0.000060, final_h=1.878 um (start_h=2.817 um)
+[Taichi] Starting on arch=x64
+  Direct shared-colour check (n_colours=(2,8,1), h=3.061 um = 15.3c): p_lid=0.0000, sum_body_lid=0.0199 (err=+1985338490622812495944389492736.00%), p_flr=0.0000, sum_body_flr=0.0000 (err=+0.00%)
+      p_in=0.0080 (ex=0.0080), phi=0.36113 (ex=0.36113), h_tool=3.0613 (act=2.8440)
+
+==============================================================================
+C2. Plate shear transfer (bed_shear / lid_shear) failure regimes
+==============================================================================
+1) Small mu_plate sweep on solid SE block (tau_y=0.2460 GPa; stick threshold mu*p >= tau_y -> mu>=0.82 at 0.3 GPa, mu>=2.46 at 0.1 GPa):
+  -- target_gpa = 0.30 GPa --
+[Taichi] Starting on arch=x64
+    mu_plate=0.1: ratio= 0.057 (bed=0.0034/lid=0.0596) | p_lid=0.289, tau_lid=0.0284 (mu*p=0.0289, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.2: ratio= 0.124 (bed=0.0074/lid=0.0596) | p_lid=0.290, tau_lid=0.0568 (mu*p=0.0580, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.5: ratio= 0.288 (bed=0.0172/lid=0.0596) | p_lid=0.289, tau_lid=0.1384 (mu*p=0.1447, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.8: ratio= 0.339 (bed=0.0202/lid=0.0596) | p_lid=0.283, tau_lid=0.1609 (mu*p=0.2266, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=1.0: ratio= 0.339 (bed=0.0202/lid=0.0596) | p_lid=0.283, tau_lid=0.1617 (mu*p=0.2829, tau_y=0.2460)
+  -- target_gpa = 0.10 GPa --
+[Taichi] Starting on arch=x64
+    mu_plate=0.2: ratio= 0.039 (bed=0.0023/lid=0.0600) | p_lid=0.026, tau_lid=0.0181 (mu*p=0.0052, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=0.5: ratio= 0.048 (bed=0.0029/lid=0.0600) | p_lid=0.026, tau_lid=0.0228 (mu*p=0.0128, tau_y=0.2460)
+[Taichi] Starting on arch=x64
+    mu_plate=1.0: ratio= 0.042 (bed=0.0025/lid=0.0600) | p_lid=0.025, tau_lid=0.0235 (mu*p=0.0249, tau_y=0.2460)
+
+2) Small plate contact area (mu_plate=1.0, plate_cells=3, box-avg target=0.30 GPa):
+[Taichi] Starting on arch=x64
+  pillar_100pct     : ratio= 0.474 (bed=0.0279/lid=0.0588) | phi=1.004 p_lid=0.311 p_in=0.262 tau_lid=0.2476
+[Taichi] Starting on arch=x64
+  pillar_44pct      : ratio= 0.698 (bed=0.0431/lid=0.0618) | phi=0.490 p_lid=0.150 p_in=0.160 tau_lid=0.0170
+[Taichi] Starting on arch=x64
+  pillar_25pct      : ratio= 0.866 (bed=0.0536/lid=0.0619) | phi=0.276 p_lid=0.118 p_in=0.097 tau_lid=0.0072
+[Taichi] Starting on arch=x64
+  single_SE_sphere  : ratio= 0.880 (bed=0.0549/lid=0.0623) | phi=0.256 p_lid=0.058 p_in=0.052 tau_lid=0.0020
+
+3) Sparse / granular bed (composite toy bed, mu_plate=1.0, plate_cells=3) across 0.02 -> 0.30 GPa:
+[Taichi] Starting on arch=x64
+  target=0.02 GPa: ratio= 0.108 (bed=0.0091/lid=0.0841) | phi=0.395 h=2.800 um p_lid=0.0121 tau_lid=0.0007 tau/p=0.054
+[Taichi] Starting on arch=x64
+  target=0.05 GPa: ratio= 0.126 (bed=0.0107/lid=0.0845) | phi=0.399 h=2.774 um p_lid=0.0085 tau_lid=0.0005 tau/p=0.058
+[Taichi] Starting on arch=x64
+  target=0.10 GPa: ratio= 0.130 (bed=0.0110/lid=0.0844) | phi=0.400 h=2.764 um p_lid=0.0089 tau_lid=0.0004 tau/p=0.044
+[Taichi] Starting on arch=x64
+  target=0.30 GPa: ratio= 0.124 (bed=0.0105/lid=0.0843) | phi=0.402 h=2.754 um p_lid=0.0088 tau_lid=0.0004 tau/p=0.048
+
+4) plate_cells = 2 vs 3 vs 4 across sub-cell offsets (-0.45, 0.0, +0.25) at servo-held 300 MPa:
+[Taichi] Starting on arch=x64
+  plate_cells=2 off=-0.45: ratio=0.8745 (bed=0.0704/lid=0.0806) | p_lid=0.2839, body_lid=0.2816, tau_lid/tau_y=0.994
+[Taichi] Starting on arch=x64
+  plate_cells=2 off=+0.00: ratio=0.7464 (bed=0.0605/lid=0.0810) | p_lid=0.2803, body_lid=0.2802, tau_lid/tau_y=0.989
+[Taichi] Starting on arch=x64
+  plate_cells=2 off=+0.25: ratio=0.6513 (bed=0.0527/lid=0.0808) | p_lid=0.2874, body_lid=0.2902, tau_lid/tau_y=0.919
+[Taichi] Starting on arch=x64
+  plate_cells=3 off=-0.45: ratio=1.0381 (bed=0.0836/lid=0.0805) | p_lid=0.2855, body_lid=0.2843, tau_lid/tau_y=0.980
+[Taichi] Starting on arch=x64
+  plate_cells=3 off=+0.00: ratio=1.0911 (bed=0.0883/lid=0.0809) | p_lid=0.2797, body_lid=0.2837, tau_lid/tau_y=1.010
+[Taichi] Starting on arch=x64
+  plate_cells=3 off=+0.25: ratio=1.0182 (bed=0.0823/lid=0.0808) | p_lid=0.2877, body_lid=0.2832, tau_lid/tau_y=1.004
+[Taichi] Starting on arch=x64
+  plate_cells=4 off=-0.45: ratio=1.0053 (bed=0.0810/lid=0.0806) | p_lid=0.2834, body_lid=0.2839, tau_lid/tau_y=1.003
+[Taichi] Starting on arch=x64
+  plate_cells=4 off=+0.00: ratio=1.0618 (bed=0.0860/lid=0.0810) | p_lid=0.2841, body_lid=0.2842, tau_lid/tau_y=1.024
+[Taichi] Starting on arch=x64
+  plate_cells=4 off=+0.25: ratio=0.9973 (bed=0.0806/lid=0.0808) | p_lid=0.2838, body_lid=0.2839, tau_lid/tau_y=1.008
+
+PROBE C COMPLETE.

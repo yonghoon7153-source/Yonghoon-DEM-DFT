@@ -1,0 +1,9 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+red: finished shear measured anew after a restart: Program.test_a_finished_shear_stays_finished: AssertionError: True is not false
+red: servo looks at the last frame after all: Stages.test_the_servo_may_look_at_a_running_mean: AssertionError: 0.00014933718750054434 != 0.00012913589843804586 within 1e-15 delta (2.0201289062498484e-05 difference)
+red: servo that clatters not refused: Stages.test_the_command_line_hands_everything_on: AssertionError: Tuples differ: (4, ['a.json', 'a.part1.state_stopped_step_0.npz', 'a.part1.frames.jsonl']) != (2, [])
+red: wall without friction at its limit: NodeLaw.test_a_wall_without_friction_is_never_at_its_limit: AssertionError: Tuples differ: (1.0, 0.0) != (0.0, 0.0)
+red: damping booked before the walls answer: Damping.test_a_block_at_rest_loses_nothing: AssertionError: np.float64(0.06383967439833863) not less than or equal to 0.0001
+red: damping booked before the walls answer: Book: AssertionError: np.float64(0.17456593950133062) not less than or equal to 0.02
+red: plates counted as solid: Plates.test_no_reading_counts_the_plates: AssertionError: 0.6819174923016017 != np.float64(0.23517065344868335) within 1e-06 delta (np.float64(0.4467468388529183) difference)
+red: friction of the plates left out of the loads: Plates.test_loads_by_grain: AssertionError: np.float64(0.005516440026972806) not less than or equal to 0.0001

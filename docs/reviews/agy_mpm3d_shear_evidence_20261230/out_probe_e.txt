@@ -1,0 +1,14 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+1) Granular bed (3 AM + 13 SE, mu_plate=1.0, plate_cells=3) shear transfer via PathProgram (0.10 & 0.30 GPa):
+[Taichi] Starting on arch=x64
+  Stage A: d_lid_sh=0.1000, d_bed_sh=0.0270, ratio=0.2701 | active p_lid=0.0351, p_in=0.0345, tau_lid=0.0089 (tau/p=0.254) | end phi=0.5313, h=2.078 um (8.31c)
+  Stage B: d_lid_sh=0.0500, d_bed_sh=0.0470, ratio=0.9408 | active p_lid=0.2654, p_in=0.2784, tau_lid=0.0387 (tau/p=0.146) | end phi=0.6144, h=1.793 um (7.17c)
+
+2) Shared plate colour (n_colours=(3, 13, 1)) load balance at settled 0.30 GPa (resumed from end_stage_B):
+[Taichi] Starting on arch=x64
+  h=1.793 um (7.17c), plate_colours=[16, 16], shared_nodes=0
+  p_lid=0.3046, sum_body_lid=0.3039 (err=-0.25%)
+  p_flr=0.3034, sum_body_flr=0.3036 (err=+0.09%)
+  p_in=0.2976, phi=0.6144, plate_entries_zero=True
+
+PROBE E COMPLETE.
