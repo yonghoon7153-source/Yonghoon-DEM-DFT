@@ -1,0 +1,850 @@
+{
+ "slug": "guo2026_se_particle_size_cam_fraction_coupling_ncm90_lammps_packing",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "note": "도구 크롭 열 장을 모두 손으로 다시 자르고 식 셋과 근거 문단을 더했다. 도구의 fig_4 는 Fig. 5 의 그림이었다. PDF 가장자리의 내려받기 표시는 넣지 않았다.",
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Electrochemical impedance characterization and eﬀective conductivity analysis of composite cathodes with diﬀerent CAM/SSE ratios and particle size conditions. (a,d) Nyquist plots of composite cathodes prepared with ﬁne particle size LPSC (D50 = 0.5–1 μm) and coarse particle size LPSC (D50 = 3–5 μm) at diﬀerent NCM90 volume fractions (80, 70, 60, and 50 vol %). Eﬀective electronic conductivity and ionic conductivity of composite cathodes in ﬁne particle (b) and coarse particle. (e) LPSC systems calculated from impedance decoupling contributions. Comparative analysis of electronic conductivity (c) and ionic conductivity (f) of electrolytes with two diﬀerent particle sizes LPSC as a function of active material volume fraction.",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    63,
+    559,
+    349
+   ],
+   "w": 2480,
+   "h": 1391,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Three-dimensional microstructure model of composite cathode based on LAMMPS molecular dynamics simulations and analysis of lith- ium ion transport pathways. Three-dimensional particle packing models constructed using ﬁne particle size LPSC (a) and coarse particle size LPSC (b). Visualization of lithium ion migration pathways and tortuosity analysis corresponding to the ﬁne particle size (c) and coarse particle size (d) systems.",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    63,
+    559,
+    289
+   ],
+   "w": 2480,
+   "h": 1099,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. In situ electrochemical impedance spectra and relaxation time distribution analysis during the ﬁrst charging process of composite cathodes with 50 vol % NCM90 and 60 vol % NCM90 in a ﬁne particle size LPSC system. (a, b) In situ Nyquist plots of EIS at diﬀerent charging voltage nodes; (c, d) corresponding DRT analysis results; (e, f) DRT equivalent surface plots for the two ratios.",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    63,
+    559,
+    624
+   ],
+   "w": 2126,
+   "h": 2338,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Rate performance and electrochemical kinetics of composite cathodes with 50 vol % NCM90 and 60 vol % NCM90 in fine particle size LPSC systems. (a) Rate performance curve. (b,c) Charge-discharge curves and dQ/dV curves for the 50 vol % NCM90 at different rates. (d,e) Charge-discharge curves and dQ/dV curves for the 60 vol % NCM90 ratio at corresponding rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     63,
+     559,
+     728
+    ],
+    [
+     49,
+     79,
+     559,
+     112
+    ]
+   ],
+   "w": 2126,
+   "h": 2922,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구가 Fig. 4 대신 8 쪽의 Fig. 5 그림을 잘랐다. 7 쪽 그림과 8 쪽 캡션을 위아래로 이어 붙임",
+   "manual_crop": "두 쪽 (그림 p.7 · 캡션 p.8) 을 한 장으로",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Microstructural morphology and XPS spectra of the composite cathodes with 50 vol % NCM90 and 60 vol % NCM90 in the ﬁne-particle LPSC system. (a,b) SEM images of the surface before cycling. (c,d) FIB-SEM cross-sectional images after cycling. (e,f) S 2p XPS spectra of the com- posite cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    146,
+    559,
+    567
+   ],
+   "w": 2126,
+   "h": 1755,
+   "dpi": 300,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. I-t curves of LPSC-NCM90 composite cathodes with different LPSC particle sizes and NCM90 contents. (a) fine LPSC, (b) coarse LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    78,
+    512,
+    533
+   ],
+   "w": 1780,
+   "h": 1896,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "캡션 끝 줄까지 · 가장자리의 내려받기 표시와 쪽 번호를 빼고 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. The particle size distribution of (a) fine LPSC, (b) coarse LPSC.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    74,
+    512,
+    288
+   ],
+   "w": 1780,
+   "h": 892,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "캡션 끝 줄까지 · 가장자리의 내려받기 표시와 쪽 번호를 빼고 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. The first cycle of ASSBs employing various composite cathodes. composite cathodes with fine LPSC (a) and coarse LPSC (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    78,
+    518,
+    310
+   ],
+   "w": 1805,
+   "h": 967,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "캡션 끝 줄까지 · 가장자리의 내려받기 표시와 쪽 번호를 빼고 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Cycling performance of composite cathodes with different NCM90 volume fractions at 50 vol.% and 60 vol.% over 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    90,
+    512,
+    325
+   ],
+   "w": 1780,
+   "h": 980,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "캡션 끝 줄까지 · 가장자리의 내려받기 표시와 쪽 번호를 빼고 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Cycling performance of composite cathodes with different NCM90 volume fractions at 50 vol.% and 60 vol.% at 10 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    85,
+    72,
+    512,
+    311
+   ],
+   "w": 1780,
+   "h": 996,
+   "dpi": 300,
+   "src": "si.pdf",
+   "recrop": "캡션 끝 줄까지 · 가장자리의 내려받기 표시와 쪽 번호를 빼고 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "toc",
+   "kind": "figure",
+   "label": "TOC",
+   "page": 1,
+   "file": "fig_toc.png",
+   "caption": "그림 초록 (TOC): 위 줄 굵은 LPSC · 아래 줄 가는 LPSC · 왼쪽 SSE 가 적은 양극 · 오른쪽 알맞은 비 — 붉은 빛 = 임피던스 hotspot / 국소 과전압 (모식도)",
+   "rotated_deg": 0,
+   "bbox": [
+    314,
+    254,
+    557,
+    390
+   ],
+   "w": 1182,
+   "h": 662,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "도구가 자르지 않은 그림 초록",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "eq_1",
+   "kind": "equation",
+   "label": "1",
+   "page": 2,
+   "file": "eq_1.png",
+   "caption": "식 (1): V_i = m_i/ρ_i — 부피 몫을 질량과 이론 밀도로 셈",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    610.8,
+    295,
+    696
+   ],
+   "w": 1026,
+   "h": 355,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식 번호 · 기호 · 끝 줄 확인"
+  },
+  {
+   "key": "eq_2",
+   "kind": "equation",
+   "label": "2",
+   "page": 2,
+   "file": "eq_2.png",
+   "caption": "식 (2): NCM90 부피 몫 = V_NCM/(V_NCM + V_LPSC) × 100 % — 기공을 넣지 않은 고체 가운데의 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     697,
+     295,
+     748
+    ],
+    [
+     313,
+     66,
+     559,
+     88
+    ]
+   ],
+   "w": 1026,
+   "h": 317,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식 번호 · 기호 · 끝 줄 확인"
+  },
+  {
+   "key": "eq_3",
+   "kind": "equation",
+   "label": "3",
+   "page": 2,
+   "file": "eq_3.png",
+   "caption": "식 (3): σ_i = L/(R_I A) — 유효 전도도의 정의와 기호",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    291,
+    559,
+    396
+   ],
+   "w": 1026,
+   "h": 438,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 식 번호 · 기호 · 끝 줄 확인"
+  },
+  {
+   "key": "txt_p1_abstract_tradeoff",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract_tradeoff.png",
+   "caption": "초록: LAMMPS 와 여러 배율 분석이 이온 길과 전자 길의 상충을 보였다는 주장 · 2C 뒤 65.8 % 회복",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    253,
+    559,
+    466
+   ],
+   "w": 2126,
+   "h": 888,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_materials_blending",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_materials_blending.png",
+   "caption": "2.1 재료: 구입 분말 두 등급 (∼0.5–1 · ∼3–5 µm) · dry-blending · 부피비 네 조성 (50:50 = 74.3 wt %) · 부피는 이론 밀도로 셈",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    511,
+    295,
+    621
+   ],
+   "w": 1026,
+   "h": 459,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_cell_pressures",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_cell_pressures.png",
+   "caption": "2.2 셀: 분리막 180 MPa · 양극 240 MPa · Li–In 100 MPa · 구동 150 MPa (저압 시험 10 MPa)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    90,
+    559,
+    180
+   ],
+   "w": 1026,
+   "h": 375,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_electrochem_conditions",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_electrochem_conditions.png",
+   "caption": "2.3 전기화학: 30 °C · 1.9–3.8 V (Li–In 기준) · EIS 1 MHz–0.1 Hz 10 mV · DC 분극 5 mV · in situ EIS 0.1 C",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    183,
+    559,
+    291.8
+   ],
+   "w": 1026,
+   "h": 454,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_lammps_model",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_lammps_model.png",
+   "caption": "2.4 LAMMPS: 30 × 30 × 100 µm 주기 상자 · hybrid/overlay (Hertz + 접선 이력 · shifted-force LJ) · 300 K NPT z 방향 · 1 fs × 500,000 걸음 · 굴곡도 = 길 길이 ÷ 시작과 끝의 곧은 거리",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    399,
+    559,
+    609
+   ],
+   "w": 1026,
+   "h": 876,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_ecm_minnmann",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_ecm_minnmann.png",
+   "caption": "EIS 를 등가회로로 풀어 이온 · 전자 몫을 가름 (Minnmann 외 [25] 를 따름)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    394.6,
+    295,
+    473
+   ],
+   "w": 1026,
+   "h": 327,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (문장의 처음부터)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_sigma_trends",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_sigma_trends.png",
+   "caption": "굵은 LPSC 는 전자, 가는 LPSC 는 이온 전도도가 크다는 서술과 까닭 풀이 (직접 접촉 · 빈틈 메움 · 피복)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    472,
+    295,
+    704
+   ],
+   "w": 1026,
+   "h": 968,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_psd_lammps",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_psd_lammps.png",
+   "caption": "입자 배치가 길을 정한다는 문단: 입도 D50 · D90 과 LAMMPS 모델 — 입도는 실측 분포에서 · 냉간 가압에 맞춘 응력 경계와 탄성 접촉 (값 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     703.8,
+     295,
+     748
+    ],
+    [
+     313,
+     372,
+     559,
+     560.4
+    ]
+   ],
+   "w": 1026,
+   "h": 982,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (왼쪽 단의 문단 처음부터 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_tortuosity_porosity",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_tortuosity_porosity.png",
+   "caption": "모사 결과: 굴곡도 6.360 ↔ 3.914 · 기공률 35.76 ↔ 19.56 % · 빈틈 메움과 피복으로 푼 까닭 (숫자 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     560,
+     559,
+     748
+    ],
+    [
+     49,
+     318,
+     295,
+     450.5
+    ]
+   ],
+   "w": 1026,
+   "h": 1349,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_first_cycle",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_first_cycle.png",
+   "caption": "첫 회차: 굵은 LPSC 가 전체로 용량이 낮다 · 가는 LPSC 50 vol % 184.07 mAh/g (87.45 %) · 60 vol % 179.47 (84.71 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    450,
+    295,
+    627
+   ],
+   "w": 1026,
+   "h": 738,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_fine_sse_only",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_fine_sse_only.png",
+   "caption": "뒤의 시험을 가는 SSE 하나의 두 조성 (50 · 60 vol %) 으로 좁힌 까닭",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     626,
+     295,
+     748
+    ],
+    [
+     313,
+     318,
+     559,
+     374
+    ]
+   ],
+   "w": 1026,
+   "h": 755,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p5_drt_50vol",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_drt_50vol.png",
+   "caption": "50 vol %: 3.6–3.7 V 에서 임피던스가 조금만 는다는 서술 · 60 vol % 의 큰 처음 반원 · 낮은 주파수 봉우리를 CEI 두꺼워짐으로 읽는 문장",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     681,
+     559,
+     748
+    ],
+    [
+     49,
+     648,
+     295,
+     748
+    ],
+    [
+     313,
+     648,
+     559,
+     748
+    ],
+    [
+     49,
+     65,
+     295,
+     120.4
+    ]
+   ],
+   "w": 1026,
+   "h": 1382,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (4 · 5 · 6 쪽을 이어 붙임 · 끝 줄에서 다음 문장의 첫 토막을 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_lowfreq_hotspots",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_lowfreq_hotspots.png",
+   "caption": "60 vol %: 높은 전압에서 낮은 주파수 봉우리가 빨리 커지고 hotspot 이 흩어져 있다는 서술",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    64.6,
+    295,
+    374
+   ],
+   "w": 1026,
+   "h": 1290,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (첫 줄에서 앞 문장의 끝 토막을 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_rate_recovery",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_rate_recovery.png",
+   "caption": "율속: 19.2 mg cm⁻² · 0.25C → 2C → 0.33C · 65.8 % 와 43.11 % 의 분모",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    373,
+    295,
+    726
+   ],
+   "w": 1026,
+   "h": 1471,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p6_cycling_retention",
+   "kind": "text",
+   "label": "",
+   "page": 6,
+   "file": "txt_p6_cycling_retention.png",
+   "caption": "수명: 0.33C 100 회 66.2 ↔ 58.4 % (Fig. S4) · 10 MPa 에서 14.3 % 차 (Fig. S5)",
+   "rotated_deg": 0,
+   "bbox": [
+    313,
+    395.2,
+    559,
+    605
+   ],
+   "w": 1026,
+   "h": 875,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (첫 줄에서 앞 문장의 끝 토막을 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p8_surface_and_section",
+   "kind": "text",
+   "label": "",
+   "page": 8,
+   "file": "txt_p8_surface_and_section.png",
+   "caption": "사이클 전 표면 SEM (60 vol % 에 처음부터 기공 · 미세 균열이 많다) 과 사이클 뒤 FIB-SEM 단면 서술",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     313,
+     604.2,
+     559,
+     748
+    ],
+    [
+     49,
+     596,
+     295,
+     740
+    ],
+    [
+     313,
+     596,
+     559,
+     740
+    ],
+    [
+     49,
+     65,
+     295,
+     98.6
+    ]
+   ],
+   "w": 1026,
+   "h": 1979,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (6 쪽의 문단 처음부터 8 · 9 쪽까지 이어 붙임 · 끝 줄에서 다음 문장의 첫 토막을 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_porosity_after_cycling",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_porosity_after_cycling.png",
+   "caption": "사이클 뒤 FIB-SEM 단면 기공률 9.43 ↔ 18.93 % 와 풀이",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    64.6,
+    295,
+    286
+   ],
+   "w": 1026,
+   "h": 923,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (첫 줄에서 앞 문장의 끝 토막을 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_xps",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_xps.png",
+   "caption": "S 2p XPS 서술: PS₄³⁻ 161.3 · 162.7 eV · P₂Sₓ 164.1 eV · 황산염 167.6 eV",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    285,
+    295,
+    440
+   ],
+   "w": 1026,
+   "h": 647,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_threshold_statement",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_threshold_statement.png",
+   "caption": "빈틈 메움에 뚜렷한 문턱이 있다는 문장 (*suggests a clear threshold behavior*)",
+   "rotated_deg": 0,
+   "bbox": [
+    49,
+    439,
+    295,
+    649
+   ],
+   "w": 1026,
+   "h": 876,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p9_conclusion",
+   "kind": "text",
+   "label": "",
+   "page": 9,
+   "file": "txt_p9_conclusion.png",
+   "caption": "결론: 굴곡도 상충 · 제안된 열화 사슬은 앞으로 확인해야 한다는 유보 · 설계 지침 셋",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     49,
+     681,
+     295,
+     749
+    ],
+    [
+     313,
+     65,
+     559,
+     517
+    ]
+   ],
+   "w": 1026,
+   "h": 2181,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ]
+}

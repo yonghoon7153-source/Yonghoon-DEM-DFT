@@ -1,0 +1,748 @@
+figure,series,x_name,x,y_name,y,unit,error,note
+Fig.1c,fine,NCM90 vol%,50,sigma_e,0.085,mS/cm,0.01,별표 중심
+Fig.1f,fine,NCM90 vol%,50,sigma_ion,1.17,mS/cm,0.01,별표 중심
+Fig.1c,fine,NCM90 vol%,60,sigma_e,0.32,mS/cm,0.01,별표 중심
+Fig.1f,fine,NCM90 vol%,60,sigma_ion,0.61,mS/cm,0.01,별표 중심
+Fig.1c,fine,NCM90 vol%,70,sigma_e,1.11,mS/cm,0.01,별표 중심
+Fig.1f,fine,NCM90 vol%,70,sigma_ion,0.28,mS/cm,0.01,별표 중심
+Fig.1c,fine,NCM90 vol%,80,sigma_e,1.41,mS/cm,0.01,별표 중심
+Fig.1f,fine,NCM90 vol%,80,sigma_ion,0.01,mS/cm,0.01,축에 닿음 · 0.02 이하
+Fig.1c,coarse,NCM90 vol%,50,sigma_e,0.25,mS/cm,0.01,별표 중심
+Fig.1f,coarse,NCM90 vol%,50,sigma_ion,1.06,mS/cm,0.01,별표 중심
+Fig.1c,coarse,NCM90 vol%,60,sigma_e,0.62,mS/cm,0.01,별표 중심
+Fig.1f,coarse,NCM90 vol%,60,sigma_ion,0.5,mS/cm,0.01,별표 중심
+Fig.1c,coarse,NCM90 vol%,70,sigma_e,1.75,mS/cm,0.01,별표 중심
+Fig.1f,coarse,NCM90 vol%,70,sigma_ion,0.08,mS/cm,0.01,별표 중심
+Fig.1c,coarse,NCM90 vol%,80,sigma_e,2.8,mS/cm,0.01,별표 중심
+Fig.1f,coarse,NCM90 vol%,80,sigma_ion,0.005,mS/cm,0.01,축에 닿음 · 0.02 이하
+Fig.1b,fine,NCM90 vol%,0,sigma_ion,4.6,mS/cm,0.02,막대 끝 · 본문에 값 없음
+Fig.1e,coarse,NCM90 vol%,0,sigma_ion,6.3,mS/cm,0.03,막대 끝 · 본문에 값 없음
+Fig.1a,fine,NCM90 vol%,50,낮은 주파수 끝 Z',640,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1a,fine,NCM90 vol%,60,낮은 주파수 끝 Z',157,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1a,fine,NCM90 vol%,70,낮은 주파수 끝 Z',43,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1a,fine,NCM90 vol%,80,낮은 주파수 끝 Z',32.3,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1d,coarse,NCM90 vol%,50,낮은 주파수 끝 Z',198.8,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1d,coarse,NCM90 vol%,60,낮은 주파수 끝 Z',78.9,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1d,coarse,NCM90 vol%,70,낮은 주파수 끝 Z',28.4,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1d,coarse,NCM90 vol%,80,낮은 주파수 끝 Z',19,ohm,2-3 %,눈금 맞춤 눈 판독 · fine 50 은 닫히지 않은 끝점
+Fig.1d,coarse,NCM90 vol%,70,높은 주파수 시작점 Z',11,ohm,1,안쪽 그림 · 표지가 겹쳐 보이는 가장 왼쪽 점
+Fig.1d,coarse,NCM90 vol%,80,높은 주파수 시작점 Z',11,ohm,1,안쪽 그림 · 표지가 겹쳐 보이는 가장 왼쪽 점
+Fig.S1a,fine,NCM90 vol%,50,정상 전류 (5 mV),7.53e-06,A,2.3e-7,R = V/I = 664 ohm
+Fig.S1a,fine,NCM90 vol%,60,정상 전류 (5 mV),3.18e-05,A,2.3e-7,R = V/I = 157 ohm
+Fig.S1a,fine,NCM90 vol%,70,정상 전류 (5 mV),0.0001115,A,2.3e-7,R = V/I = 44.8 ohm
+Fig.S1a,fine,NCM90 vol%,80,정상 전류 (5 mV),0.0001502,A,2.3e-7,R = V/I = 33.3 ohm
+Fig.S1b,coarse,NCM90 vol%,50,정상 전류 (5 mV),0.0002509,A,2.3e-6,R = V/I = 19.9 ohm
+Fig.S1b,coarse,NCM90 vol%,60,정상 전류 (5 mV),0.0002851,A,2.3e-6,R = V/I = 17.5 ohm
+Fig.S1b,coarse,NCM90 vol%,70,정상 전류 (5 mV),0.0006385,A,2.3e-6,R = V/I = 7.83 ohm
+Fig.S1b,coarse,NCM90 vol%,80,정상 전류 (5 mV),0.00183,A,2.3e-6,R = V/I = 2.73 ohm
+Fig.S2a,fine,누적 %,10,입경,0.71,um,0.03,누적 점선 · 가중 기준과 재는 법은 원문에 없음
+Fig.S2a,fine,누적 %,50,입경,0.91,um,0.03,누적 점선 · 가중 기준과 재는 법은 원문에 없음
+Fig.S2a,fine,누적 %,90,입경,1.35,um,0.03,누적 점선 · 가중 기준과 재는 법은 원문에 없음
+Fig.S2b,coarse,누적 %,10,입경,2.2,um,0.1,누적 점선 · 가중 기준과 재는 법은 원문에 없음
+Fig.S2b,coarse,누적 %,50,입경,2.97,um,0.1,누적 점선 · 가중 기준과 재는 법은 원문에 없음
+Fig.S2b,coarse,누적 %,90,입경,3.6,um,0.1,누적 점선 · 가중 기준과 재는 법은 원문에 없음
+Fig.S3a,fine,NCM90 vol%,50,충전 끝,182.8,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3a,fine,NCM90 vol%,50,방전 끝 (1.9 V),177.6,mAh/g,0.7,
+Fig.S3a,fine,NCM90 vol%,50,3.8 V 에 닿는 용량,172.3,mAh/g,1,
+Fig.S3a,fine,NCM90 vol%,60,충전 끝,181.8,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3a,fine,NCM90 vol%,60,방전 끝 (1.9 V),175.8,mAh/g,0.7,
+Fig.S3a,fine,NCM90 vol%,60,3.8 V 에 닿는 용량,170.5,mAh/g,1,
+Fig.S3a,fine,NCM90 vol%,70,충전 끝,173.2,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3a,fine,NCM90 vol%,70,방전 끝 (1.9 V),164.7,mAh/g,0.7,
+Fig.S3a,fine,NCM90 vol%,70,3.8 V 에 닿는 용량,156.0,mAh/g,1,
+Fig.S3a,fine,NCM90 vol%,80,충전 끝,158.8,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3a,fine,NCM90 vol%,80,방전 끝 (1.9 V),149.7,mAh/g,0.7,
+Fig.S3a,fine,NCM90 vol%,80,3.8 V 에 닿는 용량,135.7,mAh/g,1,
+Fig.S3b,coarse,NCM90 vol%,50,충전 끝,183.1,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3b,coarse,NCM90 vol%,50,방전 끝 (1.9 V),171.2,mAh/g,0.7,
+Fig.S3b,coarse,NCM90 vol%,50,3.8 V 에 닿는 용량,166.5,mAh/g,1,
+Fig.S3b,coarse,NCM90 vol%,60,충전 끝,165.9,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3b,coarse,NCM90 vol%,60,방전 끝 (1.9 V),161.6,mAh/g,0.7,
+Fig.S3b,coarse,NCM90 vol%,60,3.8 V 에 닿는 용량,149,mAh/g,1,
+Fig.S3b,coarse,NCM90 vol%,70,충전 끝,160.5,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3b,coarse,NCM90 vol%,70,방전 끝 (1.9 V),157.1,mAh/g,0.7,
+Fig.S3b,coarse,NCM90 vol%,70,3.8 V 에 닿는 용량,142.5,mAh/g,1,
+Fig.S3b,coarse,NCM90 vol%,80,충전 끝,147.6,mAh/g,0.7,3.8 V 평탄의 끝
+Fig.S3b,coarse,NCM90 vol%,80,방전 끝 (1.9 V),141.0,mAh/g,0.7,
+Fig.S3b,coarse,NCM90 vol%,80,3.8 V 에 닿는 용량,122.5,mAh/g,1,
+Fig.4a,50 vol% NCM90 (fine),회차,1,방전 용량,180.2,mAh/g,0.3,0.25C
+Fig.4a,50 vol% NCM90 (fine),회차,2,방전 용량,177.8,mAh/g,0.3,0.25C
+Fig.4a,50 vol% NCM90 (fine),회차,3,방전 용량,175.6,mAh/g,0.3,0.25C
+Fig.4a,50 vol% NCM90 (fine),회차,4,방전 용량,175.5,mAh/g,0.3,0.25C
+Fig.4a,50 vol% NCM90 (fine),회차,5,방전 용량,164.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,6,방전 용량,161.8,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,7,방전 용량,159.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,8,방전 용량,159.3,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,9,방전 용량,149.6,mAh/g,0.3,0.5C
+Fig.4a,50 vol% NCM90 (fine),회차,10,방전 용량,147.8,mAh/g,0.3,0.5C
+Fig.4a,50 vol% NCM90 (fine),회차,11,방전 용량,145.6,mAh/g,0.3,0.5C
+Fig.4a,50 vol% NCM90 (fine),회차,12,방전 용량,141.3,mAh/g,0.3,0.5C
+Fig.4a,50 vol% NCM90 (fine),회차,13,방전 용량,127.4,mAh/g,0.3,1C
+Fig.4a,50 vol% NCM90 (fine),회차,14,방전 용량,123.9,mAh/g,0.3,1C
+Fig.4a,50 vol% NCM90 (fine),회차,15,방전 용량,122.3,mAh/g,0.3,1C
+Fig.4a,50 vol% NCM90 (fine),회차,16,방전 용량,118.5,mAh/g,0.3,1C
+Fig.4a,50 vol% NCM90 (fine),회차,17,방전 용량,100.6,mAh/g,0.3,2C
+Fig.4a,50 vol% NCM90 (fine),회차,18,방전 용량,98.8,mAh/g,0.3,2C
+Fig.4a,50 vol% NCM90 (fine),회차,19,방전 용량,97.3,mAh/g,0.3,2C
+Fig.4a,50 vol% NCM90 (fine),회차,20,방전 용량,95.2,mAh/g,0.3,2C
+Fig.4a,50 vol% NCM90 (fine),회차,21,방전 용량,118.7,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,22,방전 용량,117.7,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,23,방전 용량,116.6,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,24,방전 용량,114.2,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,25,방전 용량,116.1,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,26,방전 용량,117.7,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,27,방전 용량,118.2,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,28,방전 용량,117.7,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,29,방전 용량,115.0,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,30,방전 용량,112.6,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,31,방전 용량,110.1,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,32,방전 용량,111.1,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,33,방전 용량,110.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,34,방전 용량,109.6,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,35,방전 용량,110.1,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,36,방전 용량,107.7,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,37,방전 용량,108.0,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,38,방전 용량,107.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,39,방전 용량,106.9,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,40,방전 용량,106.1,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,41,방전 용량,105.5,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,42,방전 용량,105.0,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,43,방전 용량,104.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,44,방전 용량,104.8,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,45,방전 용량,104.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,46,방전 용량,105.1,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,47,방전 용량,104.4,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,48,방전 용량,104.2,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,49,방전 용량,104.7,mAh/g,0.3,0.33C
+Fig.4a,50 vol% NCM90 (fine),회차,50,방전 용량,104.3,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,1,방전 용량,167.0,mAh/g,0.3,0.25C
+Fig.4a,60 vol% NCM90 (fine),회차,2,방전 용량,165.3,mAh/g,0.3,0.25C
+Fig.4a,60 vol% NCM90 (fine),회차,3,방전 용량,164.3,mAh/g,0.3,0.25C
+Fig.4a,60 vol% NCM90 (fine),회차,4,방전 용량,163.0,mAh/g,0.3,0.25C
+Fig.4a,60 vol% NCM90 (fine),회차,5,방전 용량,97.4,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,6,방전 용량,95.8,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,7,방전 용량,93.9,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,8,방전 용량,92.1,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,9,방전 용량,54.0,mAh/g,0.3,0.5C
+Fig.4a,60 vol% NCM90 (fine),회차,10,방전 용량,51.9,mAh/g,0.3,0.5C
+Fig.4a,60 vol% NCM90 (fine),회차,11,방전 용량,53.5,mAh/g,0.3,0.5C
+Fig.4a,60 vol% NCM90 (fine),회차,12,방전 용량,53.0,mAh/g,0.3,0.5C
+Fig.4a,60 vol% NCM90 (fine),회차,13,방전 용량,25.9,mAh/g,0.3,1C
+Fig.4a,60 vol% NCM90 (fine),회차,14,방전 용량,25.8,mAh/g,0.3,1C
+Fig.4a,60 vol% NCM90 (fine),회차,15,방전 용량,26.1,mAh/g,0.3,1C
+Fig.4a,60 vol% NCM90 (fine),회차,16,방전 용량,26.3,mAh/g,0.3,1C
+Fig.4a,60 vol% NCM90 (fine),회차,17,방전 용량,8.6,mAh/g,0.3,2C
+Fig.4a,60 vol% NCM90 (fine),회차,18,방전 용량,9.1,mAh/g,0.3,2C
+Fig.4a,60 vol% NCM90 (fine),회차,19,방전 용량,9.6,mAh/g,0.3,2C
+Fig.4a,60 vol% NCM90 (fine),회차,20,방전 용량,10.0,mAh/g,0.3,2C
+Fig.4a,60 vol% NCM90 (fine),회차,21,방전 용량,72.0,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,22,방전 용량,68.4,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,23,방전 용량,66.8,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,24,방전 용량,66.9,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,25,방전 용량,67.1,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,26,방전 용량,67.4,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,27,방전 용량,67.4,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,28,방전 용량,64.8,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,29,방전 용량,65.6,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,30,방전 용량,67.4,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,31,방전 용량,66.9,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,32,방전 용량,66.8,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,33,방전 용량,66.5,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,34,방전 용량,66.3,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,35,방전 용량,66.3,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,36,방전 용량,66.0,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,37,방전 용량,66.0,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,38,방전 용량,65.7,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,39,방전 용량,65.5,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,40,방전 용량,64.1,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,41,방전 용량,63.0,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,42,방전 용량,65.2,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,43,방전 용량,64.9,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,44,방전 용량,64.6,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,45,방전 용량,64.4,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,46,방전 용량,64.2,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,47,방전 용량,64.1,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,48,방전 용량,63.8,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,49,방전 용량,63.6,mAh/g,0.3,0.33C
+Fig.4a,60 vol% NCM90 (fine),회차,50,방전 용량,63.4,mAh/g,0.3,0.33C
+Fig.4b,50 vol% NCM90 (fine),율,0.25C,방전 끝 (1.9 V),177.7,mAh/g,0.7,
+Fig.4b,50 vol% NCM90 (fine),율,1C,방전 끝 (1.9 V),124.1,mAh/g,0.7,
+Fig.4b,50 vol% NCM90 (fine),율,2C,방전 끝 (1.9 V),97.0,mAh/g,0.7,
+Fig.4d,60 vol% NCM90 (fine),율,0.25C,방전 끝 (1.9 V),156.6,mAh/g,0.7,
+Fig.4d,60 vol% NCM90 (fine),율,0.33C,방전 끝 (1.9 V),97.6,mAh/g,0.7,
+Fig.4d,60 vol% NCM90 (fine),율,0.5C,방전 끝 (1.9 V),54,mAh/g,0.7,
+Fig.4d,60 vol% NCM90 (fine),율,2C,방전 끝 (1.9 V),8.6,mAh/g,0.7,
+Fig.4b,50 vol% NCM90 (fine),율,0.25C,3.8 V 에 닿는 용량,173,mAh/g,1,충전 끝 182
+Fig.4d,60 vol% NCM90 (fine),율,0.25C,3.8 V 에 닿는 용량,51,mAh/g,1,충전 끝 157
+Fig.S4,50 vol% NCM90 (fine),회차,1,방전 용량,195.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,2,방전 용량,194.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,3,방전 용량,192.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,4,방전 용량,190.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,5,방전 용량,189.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,6,방전 용량,187.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,7,방전 용량,186.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,8,방전 용량,185.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,9,방전 용량,183.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,10,방전 용량,181.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,11,방전 용량,181.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,12,방전 용량,178.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,13,방전 용량,178.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,14,방전 용량,178.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,15,방전 용량,177.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,16,방전 용량,173.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,17,방전 용량,173.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,18,방전 용량,173.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,19,방전 용량,173.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,20,방전 용량,171.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,21,방전 용량,171.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,22,방전 용량,170.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,23,방전 용량,169.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,24,방전 용량,168.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,25,방전 용량,167.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,26,방전 용량,166.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,27,방전 용량,165.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,28,방전 용량,165.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,29,방전 용량,164.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,30,방전 용량,163.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,31,방전 용량,162.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,32,방전 용량,162.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,33,방전 용량,161.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,34,방전 용량,160.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,35,방전 용량,159.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,36,방전 용량,159.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,37,방전 용량,158.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,38,방전 용량,156.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,39,방전 용량,157.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,40,방전 용량,156.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,41,방전 용량,156.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,42,방전 용량,155.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,43,방전 용량,154.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,44,방전 용량,154.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,45,방전 용량,153.5,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,46,방전 용량,152.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,47,방전 용량,152.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,48,방전 용량,151.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,49,방전 용량,150.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,50,방전 용량,152.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,51,방전 용량,149.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,52,방전 용량,149.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,53,방전 용량,148.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,54,방전 용량,144.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,55,방전 용량,144.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,56,방전 용량,147.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,57,방전 용량,146.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,58,방전 용량,146.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,59,방전 용량,145.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,60,방전 용량,145.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,61,방전 용량,145.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,62,방전 용량,144.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,63,방전 용량,143.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,64,방전 용량,143.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,65,방전 용량,143.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,66,방전 용량,142.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,67,방전 용량,142.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,68,방전 용량,141.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,69,방전 용량,141.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,70,방전 용량,140.7,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,71,방전 용량,140.2,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,72,방전 용량,139.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,73,방전 용량,139.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,74,방전 용량,138.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,75,방전 용량,138.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,76,방전 용량,138.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,77,방전 용량,137.0,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,78,방전 용량,136.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,79,방전 용량,135.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,80,방전 용량,135.8,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,81,방전 용량,135.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,82,방전 용량,135.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,83,방전 용량,135.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,84,방전 용량,134.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,85,방전 용량,134.3,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,86,방전 용량,128.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,87,방전 용량,133.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,88,방전 용량,133.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,89,방전 용량,132.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,90,방전 용량,132.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,91,방전 용량,132.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,92,방전 용량,132.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,93,방전 용량,132.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,94,방전 용량,131.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,95,방전 용량,131.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,96,방전 용량,131.6,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,97,방전 용량,131.4,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,98,방전 용량,131.1,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,99,방전 용량,130.9,mAh/g,0.5,0.33C
+Fig.S4,50 vol% NCM90 (fine),회차,100,방전 용량,130.7,mAh/g,1,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,1,방전 용량,188.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,2,방전 용량,186.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,3,방전 용량,184.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,4,방전 용량,182.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,5,방전 용량,181.1,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,6,방전 용량,179.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,7,방전 용량,178.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,8,방전 용량,176.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,9,방전 용량,175.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,10,방전 용량,174.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,11,방전 용량,173.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,12,방전 용량,172.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,13,방전 용량,171.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,14,방전 용량,170.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,15,방전 용량,169.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,16,방전 용량,168.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,17,방전 용량,167.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,18,방전 용량,166.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,19,방전 용량,165.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,20,방전 용량,164.1,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,21,방전 용량,164.1,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,22,방전 용량,163.1,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,23,방전 용량,162.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,24,방전 용량,161.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,25,방전 용량,160.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,26,방전 용량,160.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,27,방전 용량,159.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,28,방전 용량,158.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,29,방전 용량,157.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,30,방전 용량,157.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,31,방전 용량,156.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,32,방전 용량,155.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,33,방전 용량,154.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,34,방전 용량,154.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,35,방전 용량,153.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,36,방전 용량,152.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,37,방전 용량,152.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,38,방전 용량,151.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,39,방전 용량,150.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,40,방전 용량,150.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,41,방전 용량,149.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,42,방전 용량,149.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,43,방전 용량,148.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,44,방전 용량,147.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,45,방전 용량,147.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,46,방전 용량,145.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,47,방전 용량,143.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,48,방전 용량,143.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,49,방전 용량,142.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,50,방전 용량,142.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,51,방전 용량,141.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,52,방전 용량,141.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,53,방전 용량,140.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,54,방전 용량,140.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,55,방전 용량,139.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,56,방전 용량,139.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,57,방전 용량,137.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,58,방전 용량,134.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,59,방전 용량,130.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,60,방전 용량,131.1,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,61,방전 용량,130.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,62,방전 용량,129.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,63,방전 용량,128.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,64,방전 용량,128.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,65,방전 용량,127.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,66,방전 용량,127.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,67,방전 용량,126.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,68,방전 용량,125.7,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,69,방전 용량,125.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,70,방전 용량,124.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,71,방전 용량,123.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,72,방전 용량,123.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,73,방전 용량,122.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,74,방전 용량,121.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,75,방전 용량,121.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,76,방전 용량,120.8,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,77,방전 용량,120.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,78,방전 용량,119.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,79,방전 용량,119.3,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,80,방전 용량,118.6,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,81,방전 용량,117.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,82,방전 용량,116.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,83,방전 용량,116.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,84,방전 용량,115.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,85,방전 용량,115.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,86,방전 용량,115.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,87,방전 용량,114.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,88,방전 용량,114.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,89,방전 용량,114.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,90,방전 용량,113.9,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,91,방전 용량,113.4,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,92,방전 용량,113.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,93,방전 용량,112.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,94,방전 용량,112.2,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,95,방전 용량,112.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,96,방전 용량,111.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,97,방전 용량,111.0,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,98,방전 용량,110.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,99,방전 용량,110.5,mAh/g,0.5,0.33C
+Fig.S4,60 vol% NCM90 (fine),회차,100,방전 용량,110.0,mAh/g,1,0.33C
+Fig.S5,50 vol% NCM90 (fine),회차,1,방전 용량,176.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,2,방전 용량,176.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,3,방전 용량,175.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,4,방전 용량,175.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,5,방전 용량,175.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,6,방전 용량,175.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,7,방전 용량,175.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,8,방전 용량,174.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,9,방전 용량,174.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,10,방전 용량,174.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,11,방전 용량,174.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,12,방전 용량,174.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,13,방전 용량,173.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,14,방전 용량,173.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,15,방전 용량,173.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,16,방전 용량,173.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,17,방전 용량,172.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,18,방전 용량,172.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,19,방전 용량,172.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,20,방전 용량,172.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,21,방전 용량,172.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,22,방전 용량,171.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,23,방전 용량,171.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,24,방전 용량,171.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,25,방전 용량,171.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,26,방전 용량,171.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,27,방전 용량,170.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,28,방전 용량,170.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,29,방전 용량,170.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,30,방전 용량,170.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,31,방전 용량,169.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,32,방전 용량,169.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,33,방전 용량,169.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,34,방전 용량,169.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,35,방전 용량,169.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,36,방전 용량,169.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,37,방전 용량,168.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,38,방전 용량,168.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,39,방전 용량,168.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,40,방전 용량,168.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,41,방전 용량,167.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,42,방전 용량,167.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,43,방전 용량,167.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,44,방전 용량,167.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,45,방전 용량,167.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,46,방전 용량,166.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,47,방전 용량,166.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,48,방전 용량,166.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,49,방전 용량,166.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,50,방전 용량,165.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,51,방전 용량,165.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,52,방전 용량,165.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,53,방전 용량,163.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,54,방전 용량,165.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,55,방전 용량,165.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,56,방전 용량,164.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,57,방전 용량,164.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,58,방전 용량,164.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,59,방전 용량,164.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,60,방전 용량,163.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,61,방전 용량,163.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,62,방전 용량,163.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,63,방전 용량,163.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,64,방전 용량,162.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,65,방전 용량,162.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,66,방전 용량,162.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,67,방전 용량,162.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,68,방전 용량,161.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,69,방전 용량,161.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,70,방전 용량,161.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,71,방전 용량,161.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,72,방전 용량,160.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,73,방전 용량,160.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,74,방전 용량,160.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,75,방전 용량,160.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,76,방전 용량,160.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,77,방전 용량,159.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,78,방전 용량,159.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,79,방전 용량,159.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,80,방전 용량,156.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,81,방전 용량,158.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,82,방전 용량,158.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,83,방전 용량,158.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,84,방전 용량,157.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,85,방전 용량,157.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,86,방전 용량,157.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,87,방전 용량,156.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,88,방전 용량,156.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,89,방전 용량,156.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,90,방전 용량,154.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,91,방전 용량,154.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,92,방전 용량,154.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,93,방전 용량,154.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,94,방전 용량,154.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,95,방전 용량,153.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,96,방전 용량,153.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,97,방전 용량,152.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,98,방전 용량,152.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,99,방전 용량,152.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,50 vol% NCM90 (fine),회차,100,방전 용량,151.8,mAh/g,1,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,1,방전 용량,166.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,2,방전 용량,165.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,3,방전 용량,163.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,4,방전 용량,161.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,5,방전 용량,160.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,6,방전 용량,158.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,7,방전 용량,157.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,8,방전 용량,154.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,9,방전 용량,153.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,10,방전 용량,150.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,11,방전 용량,150.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,12,방전 용량,149.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,13,방전 용량,147.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,14,방전 용량,147.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,15,방전 용량,146.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,16,방전 용량,146.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,17,방전 용량,146.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,18,방전 용량,146.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,19,방전 용량,145.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,20,방전 용량,145.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,21,방전 용량,145.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,22,방전 용량,144.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,23,방전 용량,144.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,24,방전 용량,144.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,25,방전 용량,143.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,26,방전 용량,143.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,27,방전 용량,143.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,28,방전 용량,143.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,29,방전 용량,142.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,30,방전 용량,142.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,31,방전 용량,142.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,32,방전 용량,142.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,33,방전 용량,142.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,34,방전 용량,142.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,35,방전 용량,142.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,36,방전 용량,141.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,37,방전 용량,141.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,38,방전 용량,141.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,39,방전 용량,141.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,40,방전 용량,141.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,41,방전 용량,141.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,42,방전 용량,141.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,43,방전 용량,141.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,44,방전 용량,141.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,45,방전 용량,141.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,46,방전 용량,140.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,47,방전 용량,140.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,48,방전 용량,140.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,49,방전 용량,140.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,50,방전 용량,140.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,51,방전 용량,140.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,52,방전 용량,140.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,53,방전 용량,140.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,54,방전 용량,140.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,55,방전 용량,140.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,56,방전 용량,139.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,57,방전 용량,139.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,58,방전 용량,139.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,59,방전 용량,139.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,60,방전 용량,139.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,61,방전 용량,138.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,62,방전 용량,138.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,63,방전 용량,138.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,64,방전 용량,138.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,65,방전 용량,138.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,66,방전 용량,137.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,67,방전 용량,137.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,68,방전 용량,137.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,69,방전 용량,137.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,70,방전 용량,136.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,71,방전 용량,136.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,72,방전 용량,136.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,73,방전 용량,135.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,74,방전 용량,135.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,75,방전 용량,135.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,76,방전 용량,135.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,77,방전 용량,134.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,78,방전 용량,134.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,79,방전 용량,133.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,80,방전 용량,133.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,81,방전 용량,133.0,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,82,방전 용량,132.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,83,방전 용량,132.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,84,방전 용량,131.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,85,방전 용량,131.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,86,방전 용량,130.5,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,87,방전 용량,130.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,88,방전 용량,129.6,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,89,방전 용량,129.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,90,방전 용량,128.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,91,방전 용량,128.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,92,방전 용량,127.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,93,방전 용량,127.4,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,94,방전 용량,126.8,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,95,방전 용량,126.1,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,96,방전 용량,125.7,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,97,방전 용량,125.2,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,98,방전 용량,124.3,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,99,방전 용량,123.9,mAh/g,0.5,10 MPa · 율은 원문에 없음
+Fig.S5,60 vol% NCM90 (fine),회차,100,방전 용량,119.9,mAh/g,1,10 MPa · 율은 원문에 없음
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.1,중간 반원 오른쪽 끝 Z',47.6,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.1,중간 주파수 DRT 봉우리 높이,12.6,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.1,그 봉우리의 완화 시간,0.79,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.1,가장 느린 봉우리 높이 (1.5-5 s),3.2,ohm,0.3,
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.2,중간 반원 오른쪽 끝 Z',40.3,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.2,중간 주파수 DRT 봉우리 높이,9.2,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.2,그 봉우리의 완화 시간,0.53,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.2,가장 느린 봉우리 높이 (1.5-5 s),2.1,ohm,0.3,
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.3,중간 반원 오른쪽 끝 Z',39.0,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.3,중간 주파수 DRT 봉우리 높이,8.6,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.3,그 봉우리의 완화 시간,0.5,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.3,가장 느린 봉우리 높이 (1.5-5 s),2.4,ohm,0.3,
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.4,중간 반원 오른쪽 끝 Z',39.5,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.4,중간 주파수 DRT 봉우리 높이,8.7,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.4,그 봉우리의 완화 시간,0.48,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.4,가장 느린 봉우리 높이 (1.5-5 s),3.0,ohm,0.3,
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.5,중간 반원 오른쪽 끝 Z',42.4,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.5,중간 주파수 DRT 봉우리 높이,10.4,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.5,그 봉우리의 완화 시간,0.62,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.5,가장 느린 봉우리 높이 (1.5-5 s),3.4,ohm,0.3,
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.6,중간 반원 오른쪽 끝 Z',54.2,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.6,중간 주파수 DRT 봉우리 높이,16.5,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.6,그 봉우리의 완화 시간,1.0,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.6,가장 느린 봉우리 높이 (1.5-5 s),3.5,ohm,0.3,
+Fig.3a,50 vol% NCM90 (fine),전압 V (Li-In),3.7,중간 반원 오른쪽 끝 Z',66.2,ohm,0.5,반원 뒤 골의 자리
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.7,중간 주파수 DRT 봉우리 높이,21.9,ohm,0.3,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.7,그 봉우리의 완화 시간,1.3,ms,10 %,
+Fig.3c,50 vol% NCM90 (fine),전압 V (Li-In),3.7,가장 느린 봉우리 높이 (1.5-5 s),14.9,ohm,0.3,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.1,중간 반원 오른쪽 끝 Z',1607,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.1,중간 주파수 DRT 봉우리 높이,485,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.1,그 봉우리의 완화 시간,3.4,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.1,가장 느린 봉우리 높이 (1.5-5 s),967,ohm,5,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.2,중간 반원 오른쪽 끝 Z',644,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.2,중간 주파수 DRT 봉우리 높이,314,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.2,그 봉우리의 완화 시간,0.4,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.2,가장 느린 봉우리 높이 (1.5-5 s),517,ohm,5,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.3,중간 반원 오른쪽 끝 Z',534,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.3,중간 주파수 DRT 봉우리 높이,359,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.3,그 봉우리의 완화 시간,0.26,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.3,가장 느린 봉우리 높이 (1.5-5 s),92,ohm,5,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.4,중간 반원 오른쪽 끝 Z',574,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.4,중간 주파수 DRT 봉우리 높이,440,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.4,그 봉우리의 완화 시간,0.29,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.4,가장 느린 봉우리 높이 (1.5-5 s),75,ohm,5,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.5,중간 반원 오른쪽 끝 Z',604,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.5,중간 주파수 DRT 봉우리 높이,361,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.5,그 봉우리의 완화 시간,0.31,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.5,가장 느린 봉우리 높이 (1.5-5 s),97,ohm,5,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.6,중간 반원 오른쪽 끝 Z',649,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.6,중간 주파수 DRT 봉우리 높이,397,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.6,그 봉우리의 완화 시간,0.32,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.6,가장 느린 봉우리 높이 (1.5-5 s),62,ohm,5,
+Fig.3b,60 vol% NCM90 (fine),전압 V (Li-In),3.7,중간 반원 오른쪽 끝 Z',681,ohm,10,반원 뒤 골의 자리
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.7,중간 주파수 DRT 봉우리 높이,401,ohm,5,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.7,그 봉우리의 완화 시간,0.32,ms,10 %,
+Fig.3d,60 vol% NCM90 (fine),전압 V (Li-In),3.7,가장 느린 봉우리 높이 (1.5-5 s),66,ohm,5,
+Fig.2a,fine,가로 30 um 기준,30,그려진 상자의 높이,100.1,um,0.1,원근 카메라를 모서리에 맞춤 (잔차 0.02-0.2 화소)
+Fig.2b,coarse,가로 30 um 기준,30,그려진 상자의 높이,100.1,um,0.1,원근 카메라를 모서리에 맞춤 (잔차 0.02-0.2 화소)
+Fig.2c,fine,가로 30 um 기준,30,그려진 상자의 높이,101.0,um,0.1,원근 카메라를 모서리에 맞춤 (잔차 0.02-0.2 화소)
+Fig.2d,coarse,가로 30 um 기준,30,그려진 상자의 높이,100.7,um,0.2,원근 카메라를 모서리에 맞춤 (잔차 0.02-0.2 화소)
+Fig.2c,fine,길의 꼭짓점 번호,1,원그림 화소 (x;y),960.0;111.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,2,원그림 화소 (x;y),963.2;118.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,3,원그림 화소 (x;y),963.2;130.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,4,원그림 화소 (x;y),958.0;135.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,5,원그림 화소 (x;y),950.8;138.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,6,원그림 화소 (x;y),948.0;134.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,7,원그림 화소 (x;y),956.2;132.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,8,원그림 화소 (x;y),950.8;138.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,9,원그림 화소 (x;y),946.2;141.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,10,원그림 화소 (x;y),946.2;150.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,11,원그림 화소 (x;y),940.8;158.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,12,원그림 화소 (x;y),937.5;163.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,13,원그림 화소 (x;y),930.0;165.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,14,원그림 화소 (x;y),930.0;175.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,15,원그림 화소 (x;y),930.5;222.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,16,원그림 화소 (x;y),927.0;231.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,17,원그림 화소 (x;y),926.5;245.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,18,원그림 화소 (x;y),927.5;251.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,19,원그림 화소 (x;y),928.8;262.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,20,원그림 화소 (x;y),930.0;298.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,21,원그림 화소 (x;y),937.0;313.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,22,원그림 화소 (x;y),943.0;326.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,23,원그림 화소 (x;y),946.2;332.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,24,원그림 화소 (x;y),961.2;352.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,25,원그림 화소 (x;y),971.2;355.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,26,원그림 화소 (x;y),966.2;363.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,27,원그림 화소 (x;y),967.0;368.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,28,원그림 화소 (x;y),971.2;371.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,29,원그림 화소 (x;y),973.8;377.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,30,원그림 화소 (x;y),975.5;388.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,31,원그림 화소 (x;y),983.0;394.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,32,원그림 화소 (x;y),980.2;403.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,33,원그림 화소 (x;y),980.0;453.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,34,원그림 화소 (x;y),984.5;458.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,35,원그림 화소 (x;y),982.5;465.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,36,원그림 화소 (x;y),982.5;510.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,37,원그림 화소 (x;y),978.8;523.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,38,원그림 화소 (x;y),978.0;528.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,39,원그림 화소 (x;y),973.2;538.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,40,원그림 화소 (x;y),961.8;528.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,41,원그림 화소 (x;y),970.5;527.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,42,원그림 화소 (x;y),970.5;535.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,43,원그림 화소 (x;y),964.5;535.8,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,44,원그림 화소 (x;y),963.0;530.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,45,원그림 화소 (x;y),969.5;538.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,46,원그림 화소 (x;y),969.0;546.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,47,원그림 화소 (x;y),970.5;552.5,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,48,원그림 화소 (x;y),970.2;635.0,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,49,원그림 화소 (x;y),974.5;641.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,50,원그림 화소 (x;y),980.5;646.2,px,1,투영 좌표
+Fig.2c,fine,길의 꼭짓점 번호,51,원그림 화소 (x;y),978.0;655.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,1,원그림 화소 (x;y),1602.5;68.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,2,원그림 화소 (x;y),1577.0;73.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,3,원그림 화소 (x;y),1562.8;82.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,4,원그림 화소 (x;y),1558.0;127.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,5,원그림 화소 (x;y),1589.8;136.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,6,원그림 화소 (x;y),1574.8;141.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,7,원그림 화소 (x;y),1560.5;152.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,8,원그림 화소 (x;y),1557.5;169.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,9,원그림 화소 (x;y),1560.0;188.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,10,원그림 화소 (x;y),1556.0;204.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,11,원그림 화소 (x;y),1547.5;222.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,12,원그림 화소 (x;y),1599.2;232.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,13,원그림 화소 (x;y),1610.0;262.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,14,원그림 화소 (x;y),1623.0;273.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,15,원그림 화소 (x;y),1604.8;278.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,16,원그림 화소 (x;y),1586.5;286.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,17,원그림 화소 (x;y),1589.5;304.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,18,원그림 화소 (x;y),1567.5;310.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,19,원그림 화소 (x;y),1538.2;293.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,20,원그림 화소 (x;y),1547.2;309.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,21,원그림 화소 (x;y),1543.8;323.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,22,원그림 화소 (x;y),1516.5;349.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,23,원그림 화소 (x;y),1515.8;384.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,24,원그림 화소 (x;y),1470.0;400.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,25,원그림 화소 (x;y),1468.2;418.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,26,원그림 화소 (x;y),1452.8;422.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,27,원그림 화소 (x;y),1447.5;454.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,28,원그림 화소 (x;y),1440.0;463.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,29,원그림 화소 (x;y),1458.0;454.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,30,원그림 화소 (x;y),1468.0;455.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,31,원그림 화소 (x;y),1482.5;460.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,32,원그림 화소 (x;y),1492.0;462.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,33,원그림 화소 (x;y),1496.8;465.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,34,원그림 화소 (x;y),1494.5;481.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,35,원그림 화소 (x;y),1487.0;475.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,36,원그림 화소 (x;y),1458.8;456.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,37,원그림 화소 (x;y),1459.5;470.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,38,원그림 화소 (x;y),1465.0;514.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,39,원그림 화소 (x;y),1478.8;520.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,40,원그림 화소 (x;y),1471.2;522.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,41,원그림 화소 (x;y),1476.2;557.5,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,42,원그림 화소 (x;y),1474.0;570.0,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,43,원그림 화소 (x;y),1488.0;579.2,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,44,원그림 화소 (x;y),1504.8;602.8,px,1,투영 좌표
+Fig.2d,coarse,길의 꼭짓점 번호,45,원그림 화소 (x;y),1494.0;607.5,px,1,투영 좌표
+Fig.2c,fine,,,그린 길의 투영 길이 비,1.23,,0.05,길 671.6 / 곧은 거리 544.0 화소
+Fig.2d,coarse,,,그린 길의 투영 길이 비,1.79,,0.05,길 984.1 / 곧은 거리 549.6 화소
+Fig.5e,,,,SOx 넓이,182,화소.eV,5 %,
+Fig.5e,,,,PS4 넓이,422,화소.eV,5 %,중심선 아래 전체에서 P2Sx 를 뺌
+Fig.5e,,,,P2Sx 넓이,27,화소.eV,20 %,봉우리 자리 164.2 eV
+Fig.5f,,,,SOx 넓이,191,화소.eV,5 %,
+Fig.5f,,,,PS4 넓이,652,화소.eV,5 %,중심선 아래 전체에서 P2Sx 를 뺌
+Fig.5f,,,,P2Sx 넓이,52,화소.eV,20 %,봉우리 자리 163.5 eV
+Fig.5c,,회색값 문턱,35,문턱보다 어두운 넓이,2.2,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5c,,회색값 문턱,45,문턱보다 어두운 넓이,4.1,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5c,,회색값 문턱,55,문턱보다 어두운 넓이,10.1,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5c,,회색값 문턱,60,문턱보다 어두운 넓이,16.4,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5d,,회색값 문턱,35,문턱보다 어두운 넓이,2.2,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5d,,회색값 문턱,45,문턱보다 어두운 넓이,4.2,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5d,,회색값 문턱,55,문턱보다 어두운 넓이,8.9,%,,실린 사진 · 밝기 보정 이력 모름
+Fig.5d,,회색값 문턱,60,문턱보다 어두운 넓이,14.2,%,,실린 사진 · 밝기 보정 이력 모름

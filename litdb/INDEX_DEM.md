@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 533편 · 생성 2026-12-30
+> digest 534편 · 생성 2026-12-30
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -82,7 +82,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 | `tupek2021_apic_grid_transfer_momentum_preserving_frictional_contact` | APIC 격자 전달을 접촉에만 쓰는 마찰 접촉 방법 (물체 내부는 유한요소) — 3D 충돌 그림에서 붙는 틈은 눈에 거의 보이지 않지만 틈을 숫자로 재지 않았고 까닭은 저자도 not yet fully understood 라고 적었다 · 떨어짐은 전달을 한 번 더 걸어 (N = 1) 되살린다 · 소성 · 압밀 · 탈압 시험 | MPM 접촉 방법 (contact · friction) — APIC 격자 전달은 접촉에만, 물체 내부는 라그 | 2026-12-24 | 🖼 51 |
 
-## 접촉역학 · 소성 (DEM 이론) (124편)
+## 접촉역학 · 소성 (DEM 이론) (125편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -130,6 +130,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `gonzalez2012_nonlocal_contact_confined_granular` | 비국소(nonlocal) 접촉 정식화 — 구속된 입상계에서 "접촉은 서로 독립"이라는 Hertz 가정을 깨다 — Gonzalez & Cuitiño (J. Mech. Phys. Solids 2012) | DEM 접촉이론 (해석적 비국소 탄성 contact formulation + 자체 FEM 검증 + Tatar | 2026-08-25 | — |
 | `gonzalez2019_loading_unloading_contact_law_bonding_strength_die_compaction` | 결합이 있는 탄소성 구의 누름–뺌 접촉식 — 상태 변수 둘 (a_P · a_B) 로 뺄 때의 힘 끊김을 없애 DEM 탈압 접촉식 후보가 된다 · ⚠ 국소 접촉 · 마찰 없음 · 같은 크기 구 전제라 누름식은 상대밀도 0.8–0.85 가 어림 한계이고, 제하식은 겹침 1.1 % 까지만 유한요소와 견줬으며, 계산에 넣은 결합 | contact law (탄소성 구 · 멱법칙 굳음 · adhesive solid bridge · 누름–뺌)  | 2026-12-27 | 🖼 72 |
 | `greenwood1966_constriction_resistance_microcontact_cluster_real_area` | 미세접촉 군집의 협착 저항 = 평행 항 ρ/2Σa + 상호작용 항 (미세접촉의 수 · 크기가 아니라 군집의 크기 = Holm 반지름 α 로 정해지는 ≈ ρ/2α) — 정전기 대응 · 자기 저항 ρ/4a · 점 상호 저항 ρ/2πs · 연립방정식 (3) · 최소 발열 시행 전류 상한 (식 4) · '접촉끼리 독립' 은 군집 | theory + numerical (constriction resistance of a cluster of  | 2026-11-13 | 🖼 39 |
+| `guo2026_se_particle_size_cam_fraction_coupling_ncm90_lammps_packing` | Li₆PS₅Cl 두 크기 (D50 0.90 ↔ 3.04 µm) × NCM90 부피 몫 50–80 % — 가는 SE 가 네 조성 모두에서 첫 용량이 크고 (178 ↔ 171 · 176 ↔ 162 · 165 ↔ 157 · 150 ↔ 141 mAh/g [판독]) 이온 전도도가 높고 전자 전도도는 낮다 (50–70 vol% 에서 | experiment + DEM (LAMMPS hybrid/overlay = Hertz contact + 접선 | 2026-12-30 | 🖼 34 |
 | `haervig2017_jkr_adhesion_rolling_reduced_stiffness_dem` | 강성을 낮춘 접착 DEM 에서 JKR 접착을 다시 맞추는 규칙 — 분리 에너지 일정 ⇒ γ_mod = γ(E_mod/E)^{2/5} (부록 A: γ^{5/3}/E^{2/3} 불변) · 구름 저항은 (a/a₀)^{3/2} 만 바꿈 · 충돌 시간 ∝ (E/E_mod)^{2/5} · 대가 = 떼는 힘이 (E_mod/E)^{2/ | DEM theory (adhesive JKR contact · simplified JKR + Hertz sp | 2026-11-13 | 🖼 65 |
 | `hamasaki2022_single_parallel_contact_mwcnt_conductivity` | Electrical conductivity of a single parallel contact between carbon nanotubes — Hamasaki (Nanoscale 2022) · TEM 안에서 두 MWCNT 의 나란한 겹침 길이를 바꿔 가며 잰 접합 저항 — 짧은 겹침은 R ∝ 1/x (G ∝ 길이) · 계 | exp (in-situ TEM nanomanipulation · two-terminal I–V vs over | 2026-11-03 | 🖼 8 |
 | `harthong2009_high_density_compaction_dem_voronoi_contact_law` | 고밀도 압밀 DEM 의 접촉 법칙에 입자마다의 국소 상대밀도 (Voronoï 셀) 를 넣어 '소성 비압축' 강성을 더하다 — 단순 입방 (SC) 격자의 입자마다 FE (MDEM · ABAQUS · 3D) 에서 곡선 맞춤한 식 (10) (계수 함수 5 개 · 인쇄 숫자 10 개) → BCC · 무작위 15 입자 (YADE) | DEM 접촉 법칙 (입자마다 FE = MDEM (ABAQUS, 3D, 1/8 구 2차 사면체 1200 요소  | 2026-11-12 | 🖼 46 |

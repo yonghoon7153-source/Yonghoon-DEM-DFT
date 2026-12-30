@@ -7364,5 +7364,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "guo2026_se_particle_size_cam_fraction_coupling_ncm90_lammps_packing": {
+  "figures": 34,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
