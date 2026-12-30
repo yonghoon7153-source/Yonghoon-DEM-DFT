@@ -1,0 +1,444 @@
+state,core,N,medium,quantity,unit,value,condition,kind,source,note
+EC 한 분자,EC,1,vacuum,dG (표의 이름표는 -dG),eV,0.26,중성과 음이온을 저마다 푼 구조 · 고리 닫힘 · 이온 없음 · G · 온도 미기재,인쇄,Table 1 p.3,
+EC 한 분자,EC,1,PCM 90.5,dG (표의 이름표는 -dG),eV,-1.62,중성과 음이온을 저마다 푼 구조 · 고리 닫힘 · 이온 없음 · G · 온도 미기재,인쇄,Table 1 p.3,
+EC 한 분자,EC,1,vacuum,-EA,eV,0.31,중성과 음이온을 저마다 푼 구조 · 고리 닫힘 · 이온 없음 · E,인쇄,Table 1 p.3,
+EC 한 분자,EC,1,PCM 90.5,-EA,eV,-1.48,중성과 음이온을 저마다 푼 구조 · 고리 닫힘 · 이온 없음 · E,인쇄,Table 1 p.3,
+EC 한 분자,EC,1,vacuum,E_LUMO,eV,-0.61,중성과 음이온을 저마다 푼 구조 · 고리 닫힘 · 이온 없음 · 궤도 에너지,인쇄,Table 1 p.3,
+EC 한 분자,EC,1,PCM 90.5,E_LUMO,eV,-0.21,중성과 음이온을 저마다 푼 구조 · 고리 닫힘 · 이온 없음 · 궤도 에너지,인쇄,Table 1 p.3,
+외삽 (N → 무한),EC,inf,vacuum,E_LUMO,eV,-3.38,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),EC,inf,vacuum,-EA,eV,-2.49,식 (7) 로 외삽한 a0 · 수직 E · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),EC,inf,PCM 90.5,E_LUMO,eV,-1.94,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),EC,inf,PCM 90.5,-EA,eV,-1.90,식 (7) 로 외삽한 a0 · 수직 E · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),Li+,inf,PCM 90.5,E_LUMO,eV,-1.57,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),Li+,inf,PCM 90.5,-EA,eV,-1.56,식 (7) 로 외삽한 a0 · 수직 E · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),TFSI-,inf,vacuum,E_LUMO,eV,-3.16,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),TFSI-,inf,vacuum,-EA,eV,-1.90,식 (7) 로 외삽한 a0 · 수직 E · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),TFSI-,inf,PCM 90.5,E_LUMO,eV,-2.03,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),TFSI-,inf,PCM 90.5,-EA,eV,-2.07,식 (7) 로 외삽한 a0 · 수직 E · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),Li-TFSI,inf,PCM 90.5,E_LUMO,eV,-1.73,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),Li-TFSI,inf,PCM 90.5,-EA,eV,-1.76,식 (7) 로 외삽한 a0 · 수직 E · 고리 닫힘,인쇄,Table 2 p.4,
+외삽 (N → 무한),EC,inf,vacuum,HOMO-LUMO gap,eV,2.59,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 차 · 고리 닫힘,인쇄,Table 3 p.5,
+외삽 (N → 무한),EC,inf,PCM 90.5,HOMO-LUMO gap,eV,5.91,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 차 · 고리 닫힘,인쇄,Table 3 p.5,
+외삽 (N → 무한),Li+,inf,PCM 90.5,HOMO-LUMO gap,eV,5.84,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 차 · 고리 닫힘,인쇄,Table 3 p.5,
+외삽 (N → 무한),TFSI-,inf,PCM 90.5,HOMO-LUMO gap,eV,5.89,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 차 · 고리 닫힘,인쇄,Table 3 p.5,
+외삽 (N → 무한),Li-TFSI,inf,PCM 90.5,HOMO-LUMO gap,eV,6.39,식 (7) 로 외삽한 a0 · 닫힌 껍질의 궤도 에너지 차 · 고리 닫힘,인쇄,Table 3 p.5,
+EC 한 분자,EC,1,vacuum,-EA,eV,1.06,재인용 (원문 ref 2 = Jankowski 2017),인쇄,p.2,
+EC 한 분자,EC,1,vacuum,E_LUMO,eV,-0.38,재인용 (원문 ref 2 = Jankowski 2017),인쇄,p.2,
+EC 한 분자,EC,1,연속 용매 (물 유전율),-EA,eV,-0.65,재인용 (원문 ref 2 = Jankowski 2017),인쇄,p.2,
+EC 한 분자,EC,1,연속 용매 (물 유전율),E_LUMO,eV,0.06,재인용 (원문 ref 2 = Jankowski 2017),인쇄,p.2,
+EC 환원 전위,EC,inf,PCM 90.5,E_r vs Li+/Li,eV (원문 단위),0.5,표 2 의 PCM 값에서 1.39 eV 를 뺌 · 고리 닫힘 · 이온 없음,인쇄,p.7,
+EC 환원 전위 실험,EC,,,E_r vs Li+/Li,eV (원문 단위),1.36,재인용 (원문 ref 25 = Zhang 2001),인쇄,p.8,
+MD 장면 100 개 평균,EC,1,vacuum,E_LUMO,eV,-0.80,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,2,vacuum,E_LUMO,eV,-1.16,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01 · 빨간 원에 일부 가려 윗변에서 셈
+MD 장면 100 개 평균,EC,5,vacuum,E_LUMO,eV,-1.62,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,10,vacuum,E_LUMO,eV,-1.92,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,15,vacuum,E_LUMO,eV,-2.10,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,20,vacuum,E_LUMO,eV,-2.23,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,25,vacuum,E_LUMO,eV,-2.31,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,1,vacuum,-EA,eV,0.27,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,2,vacuum,-EA,eV,-0.10,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,5,vacuum,-EA,eV,-0.54,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,10,vacuum,-EA,eV,-0.85,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,15,vacuum,-EA,eV,-1.05,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,20,vacuum,-EA,eV,-1.22,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,25,vacuum,-EA,eV,-1.33,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01 · 빨간 네모에 일부 가려 윗변에서 셈
+MD 장면 100 개 평균,EC,1,PCM 90.5,E_LUMO,eV,-0.57,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,2,PCM 90.5,E_LUMO,eV,-0.79,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,5,PCM 90.5,E_LUMO,eV,-1.03,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,10,PCM 90.5,E_LUMO,eV,-1.19,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,15,PCM 90.5,E_LUMO,eV,-1.29,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,20,PCM 90.5,E_LUMO,eV,-1.35,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,25,PCM 90.5,E_LUMO,eV,-1.40,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,1,PCM 90.5,-EA,eV,-1.07,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,2,PCM 90.5,-EA,eV,-1.19,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,5,PCM 90.5,-EA,eV,-1.35,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,10,PCM 90.5,-EA,eV,-1.43,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,15,PCM 90.5,-EA,eV,-1.49,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,20,PCM 90.5,-EA,eV,-1.54,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,25,PCM 90.5,-EA,eV,-1.58,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,TFSI-,1,vacuum,E_LUMO,eV,1.44,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,2,vacuum,E_LUMO,eV,1.17,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,5,vacuum,E_LUMO,eV,0.61,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,10,vacuum,E_LUMO,eV,-0.01,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,15,vacuum,E_LUMO,eV,-0.43,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,20,vacuum,E_LUMO,eV,-0.66,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,1,vacuum,-EA,eV,2.39,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,2,vacuum,-EA,eV,2.01,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,5,vacuum,-EA,eV,1.43,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,10,vacuum,-EA,eV,0.86,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,15,vacuum,-EA,eV,0.49,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,20,vacuum,-EA,eV,0.28,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,1,PCM 90.5,E_LUMO,eV,-0.59,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,2,PCM 90.5,E_LUMO,eV,-0.71,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,5,PCM 90.5,E_LUMO,eV,-0.94,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,10,PCM 90.5,E_LUMO,eV,-1.11,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,15,PCM 90.5,E_LUMO,eV,-1.23,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,20,PCM 90.5,E_LUMO,eV,-1.32,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,1,PCM 90.5,-EA,eV,-0.99,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,2,PCM 90.5,-EA,eV,-1.09,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,5,PCM 90.5,-EA,eV,-1.26,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,10,PCM 90.5,-EA,eV,-1.38,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,15,PCM 90.5,-EA,eV,-1.48,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,TFSI-,20,PCM 90.5,-EA,eV,-1.54,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.02
+MD 장면 100 개 평균,Li+,1,vacuum,E_LUMO,eV,-5.39,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,2,vacuum,E_LUMO,eV,-4.56,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,4,vacuum,E_LUMO,eV,-3.66,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,10,vacuum,E_LUMO,eV,-4.20,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,15,vacuum,E_LUMO,eV,-3.88,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,20,vacuum,E_LUMO,eV,-3.76,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,1,vacuum,-EA,eV,-4.11,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,2,vacuum,-EA,eV,-3.11,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,4,vacuum,-EA,eV,-2.37,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,10,vacuum,-EA,eV,-2.94,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,15,vacuum,-EA,eV,-2.77,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,20,vacuum,-EA,eV,-2.73,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,1,PCM 90.5,E_LUMO,eV,-0.99,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,2,PCM 90.5,E_LUMO,eV,-1.19,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,4,PCM 90.5,E_LUMO,eV,-1.33,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,10,PCM 90.5,E_LUMO,eV,-1.42,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,15,PCM 90.5,E_LUMO,eV,-1.43,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01 · 두 기호가 닿아 저마다의 바깥 변에서 셈
+MD 장면 100 개 평균,Li+,20,PCM 90.5,E_LUMO,eV,-1.46,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01 · 두 기호가 닿아 저마다의 바깥 변에서 셈
+MD 장면 100 개 평균,Li+,1,PCM 90.5,-EA,eV,-1.35,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,2,PCM 90.5,-EA,eV,-1.49,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,4,PCM 90.5,-EA,eV,-1.58,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,10,PCM 90.5,-EA,eV,-1.59,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li+,15,PCM 90.5,-EA,eV,-1.58,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01 · 두 기호가 닿아 저마다의 바깥 변에서 셈
+MD 장면 100 개 평균,Li+,20,PCM 90.5,-EA,eV,-1.60,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01 · 두 기호가 닿아 저마다의 바깥 변에서 셈
+MD 장면 100 개 평균,Li-TFSI,1,vacuum,E_LUMO,eV,-2.19,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,2,vacuum,E_LUMO,eV,-1.85,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,5,vacuum,E_LUMO,eV,-1.90,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,10,vacuum,E_LUMO,eV,-2.25,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,15,vacuum,E_LUMO,eV,-2.52,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,20,vacuum,E_LUMO,eV,-2.54,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,1,vacuum,-EA,eV,-0.75,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,2,vacuum,-EA,eV,-0.62,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,5,vacuum,-EA,eV,-0.75,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,10,vacuum,-EA,eV,-1.07,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,15,vacuum,-EA,eV,-1.31,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,20,vacuum,-EA,eV,-1.36,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,1,PCM 90.5,E_LUMO,eV,-1.06,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,2,PCM 90.5,E_LUMO,eV,-1.18,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,5,PCM 90.5,E_LUMO,eV,-1.27,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,10,PCM 90.5,E_LUMO,eV,-1.37,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,15,PCM 90.5,E_LUMO,eV,-1.43,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,20,PCM 90.5,E_LUMO,eV,-1.44,닫힌 껍질의 궤도 에너지 · MD 구조,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,1,PCM 90.5,-EA,eV,-1.36,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,2,PCM 90.5,-EA,eV,-1.45,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,5,PCM 90.5,-EA,eV,-1.51,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,10,PCM 90.5,-EA,eV,-1.57,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,15,PCM 90.5,-EA,eV,-1.61,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,20,PCM 90.5,-EA,eV,-1.60,수직 · E · 구조 고정 · 고리 닫힘,판독,Fig. 1 p.4,figure-read ±0.01
+MD 장면 100 개 평균,EC,1,PCM 90.5,HOMO-LUMO gap,eV,7.99,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,2,PCM 90.5,HOMO-LUMO gap,eV,7.70,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,5,PCM 90.5,HOMO-LUMO gap,eV,7.34,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,10,PCM 90.5,HOMO-LUMO gap,eV,7.10,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,15,PCM 90.5,HOMO-LUMO gap,eV,6.95,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,20,PCM 90.5,HOMO-LUMO gap,eV,6.85,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,25,PCM 90.5,HOMO-LUMO gap,eV,6.78,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,1,vacuum,HOMO-LUMO gap,eV,7.45,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,2,vacuum,HOMO-LUMO gap,eV,6.95,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,5,vacuum,HOMO-LUMO gap,eV,6.10,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,10,vacuum,HOMO-LUMO gap,eV,5.50,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,15,vacuum,HOMO-LUMO gap,eV,5.13,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,20,vacuum,HOMO-LUMO gap,eV,4.95,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,EC,25,vacuum,HOMO-LUMO gap,eV,4.77,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,1,PCM 90.5,HOMO-LUMO gap,eV,6.88,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,2,PCM 90.5,HOMO-LUMO gap,eV,6.74,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,5,PCM 90.5,HOMO-LUMO gap,eV,6.69,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,10,PCM 90.5,HOMO-LUMO gap,eV,6.64,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,15,PCM 90.5,HOMO-LUMO gap,eV,6.57,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,20,PCM 90.5,HOMO-LUMO gap,eV,6.54,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,1,vacuum,HOMO-LUMO gap,eV,5.01,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,2,vacuum,HOMO-LUMO gap,eV,4.93,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,5,vacuum,HOMO-LUMO gap,eV,5.21,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,10,vacuum,HOMO-LUMO gap,eV,5.20,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,15,vacuum,HOMO-LUMO gap,eV,4.88,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+MD 장면 100 개 평균,Li-TFSI,20,vacuum,HOMO-LUMO gap,eV,4.72,닫힌 껍질 계산의 궤도 에너지 차,판독,Fig. 4 p.5,figure-read ±0.01
+도수 분포에서 셈,EC,1,PCM 90.5,E_LUMO 평균,eV,-0.56,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,1,PCM 90.5,E_LUMO 표준 편차,eV,0.34,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -2.05 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.70 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.43 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.35 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.26 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.17 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.09 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -1.00 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.91 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.83 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.74 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.65 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.56 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.48 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.39 eV 의 막대,개,19,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.30 eV 의 막대,개,22,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,E_LUMO = -0.21 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,25,PCM 90.5,E_LUMO 평균,eV,-1.40,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,25,PCM 90.5,E_LUMO 표준 편차,eV,0.24,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -2.04 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.87 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.78 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.70 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.61 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.52 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.43 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.35 eV 의 막대,개,17,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.26 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.17 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.09 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -1.00 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,E_LUMO = -0.91 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,1,vacuum,E_LUMO 평균,eV,-0.79,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,1,vacuum,E_LUMO 표준 편차,eV,0.20,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.96 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.52 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.44 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.26 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.17 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.09 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -1.00 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -0.91 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -0.82 eV 의 막대,개,16,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -0.74 eV 의 막대,개,42,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -0.65 eV 의 막대,개,24,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,E_LUMO = -0.56 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,25,vacuum,E_LUMO 평균,eV,-2.31,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,25,vacuum,E_LUMO 표준 편차,eV,0.40,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -3.22 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -3.13 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.96 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.87 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.78 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.70 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.61 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.52 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.44 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.35 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.26 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.17 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.09 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -2.00 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -1.91 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -1.83 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -1.74 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -1.65 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -1.48 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,E_LUMO = -1.39 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,1,PCM 90.5,-EA 평균,eV,-1.05,막대 높이로 센 개수 99,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,1,PCM 90.5,-EA 표준 편차,eV,0.21,막대 높이로 센 개수 99,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.88 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.69 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.62 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.56 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.49 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.36 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.29 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.23 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.16 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.10 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -1.03 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -0.97 eV 의 막대,개,18,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -0.90 eV 의 막대,개,22,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,PCM 90.5,-EA = -0.84 eV 의 막대,개,16,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,25,PCM 90.5,-EA 평균,eV,-1.57,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,25,PCM 90.5,-EA 표준 편차,eV,0.20,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -2.08 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.95 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.88 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.82 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.75 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.69 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.62 eV 의 막대,개,16,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.56 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.49 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.43 eV 의 막대,개,12,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.36 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.29 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.23 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,PCM 90.5,-EA = -1.10 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,1,vacuum,-EA 평균,eV,0.27,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,1,vacuum,-EA 표준 편차,eV,0.05,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,1,vacuum,-EA = -0.01 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,-EA = 0.12 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,-EA = 0.19 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,-EA = 0.25 eV 의 막대,개,61,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,-EA = 0.32 eV 의 막대,개,32,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,1,vacuum,-EA = 0.38 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,EC,25,vacuum,-EA 평균,eV,-1.33,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read · 막대 폭 0.07–0.11 eV
+도수 분포에서 셈,EC,25,vacuum,-EA 표준 편차,eV,0.29,막대 높이로 센 개수 100,판독,Fig. 2 p.4,figure-read ±0.02
+도수 분포의 막대,EC,25,vacuum,-EA = -2.01 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.95 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.88 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.82 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.75 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.69 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.62 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.56 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.49 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.43 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.36 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.29 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.23 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.16 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.10 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -1.03 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -0.97 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -0.90 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -0.84 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -0.77 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포의 막대,EC,25,vacuum,-EA = -0.58 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 2 p.4,figure-read ±1
+도수 분포에서 셈,Li-TFSI,1,PCM 90.5,E_LUMO 평균,eV,-1.06,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,1,PCM 90.5,E_LUMO 표준 편차,eV,0.43,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -2.34 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -2.12 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -2.02 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.91 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.80 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.69 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.58 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.47 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.36 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.25 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.15 eV 의 막대,개,12,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -1.04 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -0.93 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -0.82 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -0.71 eV 의 막대,개,19,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,E_LUMO = -0.60 eV 의 막대,개,19,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,20,PCM 90.5,E_LUMO 평균,eV,-1.44,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,20,PCM 90.5,E_LUMO 표준 편차,eV,0.31,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -2.34 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -2.12 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.91 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.80 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.69 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.58 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.47 eV 의 막대,개,12,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.36 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.25 eV 의 막대,개,19,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.15 eV 의 막대,개,17,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -1.04 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -0.92 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,E_LUMO = -0.82 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,1,vacuum,E_LUMO 평균,eV,-2.19,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,1,vacuum,E_LUMO 표준 편차,eV,0.60,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -3.62 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -3.51 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -3.40 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -3.29 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -3.08 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.97 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.86 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.75 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.64 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.53 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.42 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.31 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.21 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -2.10 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.99 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.88 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.77 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.66 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.55 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.45 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.34 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.23 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.12 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,E_LUMO = -1.01 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,20,vacuum,E_LUMO 평균,eV,-2.54,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,20,vacuum,E_LUMO 표준 편차,eV,0.49,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.92 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.81 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.70 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.37 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.26 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.16 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -3.05 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.94 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.83 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.72 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.61 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.50 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.40 eV 의 막대,개,12,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.29 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.18 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -2.07 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -1.96 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -1.85 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -1.74 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,E_LUMO = -1.53 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,1,PCM 90.5,-EA 평균,eV,-1.35,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,1,PCM 90.5,-EA 표준 편차,eV,0.36,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -2.50 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -2.24 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -2.16 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -2.07 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.98 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.90 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.81 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.72 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.63 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.54 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.46 eV 의 막대,개,14,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.37 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.28 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.20 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.11 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -1.02 eV 의 막대,개,25,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,PCM 90.5,-EA = -0.94 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,20,PCM 90.5,-EA 평균,eV,-1.61,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,20,PCM 90.5,-EA 표준 편차,eV,0.25,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -2.33 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -2.24 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -2.07 eV 의 막대,개,2,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.98 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.89 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.81 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.72 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.63 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.54 eV 의 막대,개,17,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.46 eV 의 막대,개,14,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.37 eV 의 막대,개,14,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.29 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.20 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.11 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,PCM 90.5,-EA = -1.02 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,1,vacuum,-EA 평균,eV,-0.77,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,1,vacuum,-EA 표준 편차,eV,0.33,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.61 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.52 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.44 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.35 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.26 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.17 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.09 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -1.00 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.91 eV 의 막대,개,13,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.83 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.74 eV 의 막대,개,7,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.65 eV 의 막대,개,6,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.56 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.48 eV 의 막대,개,14,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.39 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,1,vacuum,-EA = -0.30 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포에서 셈,Li-TFSI,20,vacuum,-EA 평균,eV,-1.41,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read · 막대 폭 0.09–0.11 eV
+도수 분포에서 셈,Li-TFSI,20,vacuum,-EA 표준 편차,eV,0.32,막대 높이로 센 개수 110,판독,Fig. 3 p.5,figure-read ±0.02
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -2.50 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -2.33 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -2.24 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -2.07 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.98 eV 의 막대,개,4,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.89 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.81 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.72 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.63 eV 의 막대,개,10,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.54 eV 의 막대,개,8,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.46 eV 의 막대,개,11,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.37 eV 의 막대,개,18,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.28 eV 의 막대,개,16,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.20 eV 의 막대,개,5,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.11 eV 의 막대,개,12,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -1.02 eV 의 막대,개,9,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -0.94 eV 의 막대,개,1,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1
+도수 분포의 막대,Li-TFSI,20,vacuum,-EA = -0.76 eV 의 막대,개,3,막대 가운데 값,판독,Fig. 3 p.5,figure-read ±1

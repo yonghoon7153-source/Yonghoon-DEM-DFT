@@ -7568,5 +7568,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "eilmes2022_explicit_hybrid_solvent_ec_reduction_potential": {
+  "figures": 32,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
