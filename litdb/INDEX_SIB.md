@@ -1,11 +1,15 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 0편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 1편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-_아직 카드가 없다 — 첫 카드가 태그를 달고 들어오면 여기에 표가 생긴다._
+## 환원 전위 · 분해 경로 (DFT) (1편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `kumar2016_ec_vc_fec_reduction_na_ion_sei_dft` | EC–Na⁺ 에 전자 하나를 넣는 자유 에너지는 연속 용매 속 −52.65 kcal/mol, C_E–O_C 고리 열림 장벽은 4.50 kcal/mol 이다 — 다만 가장 낮은 상태는 전자가 EC 가 아니라 소듐에 앉은 꼴이고, 첨가제 이합체와 용매화 값은 기체 상태다 — Kumar et al. (Chem. Mater. 2 | DFT | 2026-12-30 | 🖼 34 |

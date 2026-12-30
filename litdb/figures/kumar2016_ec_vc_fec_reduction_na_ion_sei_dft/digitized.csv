@@ -1,0 +1,121 @@
+state,quantity,unit,gas,solution,phase_unstated,source,note
+E0,G vs E0 + e,kcal/mol,,0.0,,Fig. 2,EC-Na+ 닫힌 꼴 · 기준
+EA1,G vs E0 + e,kcal/mol,,-52.65,,Fig. 2,1e 상태 A (전자가 Na 에)
+EB1,G vs E0 + e,kcal/mol,,-51.61,,Fig. 2,1e 상태 B (전자가 카보닐에)
+EA2,G vs E0 + e,kcal/mol,,-48.14,,Fig. 2,C_E-O_C 전이 상태 (A) · 장벽 4.50 본문
+EB2,G vs E0 + e,kcal/mol,,-42.3,,Fig. 2,C_E-O_C 전이 상태 (B) · 장벽 9.31 본문
+E3,G vs E0 + e,kcal/mol,,-82.24,,Fig. 2,열린 꼴 1e
+EB3,G vs E0 + e,kcal/mol,,-132.84,,Fig. 2,2e · C_C-O_C 열림 · 장벽 없음
+EB4,G vs E0 + e,kcal/mol,,-133.58,,Fig. 2,EB3 - CO · 본문 단계값 -0.78
+EB5,G vs E0 + e,kcal/mol,,-126.67,,Fig. 2,EB3 - CO2 · 본문 단계값 6.17
+E4,G vs E0 + e,kcal/mol,,-188.28,,Fig. 2,2e · NaCO3(-) + C2H4
+V0,G vs V0 + e,kcal/mol,,0.0,,Fig. 4,VC-Na+ · 기준
+VB1,G vs V0 + e,kcal/mol,,-55.96,,Fig. 4,1e 상태 B
+VB2,G vs V0 + e,kcal/mol,,-54.83,,Fig. 4,C_C-O_C 전이 상태 · 장벽 1.13
+VB3,G vs V0 + e,kcal/mol,,-57.49,,Fig. 4,C_C-O_C 열림
+VB4,G vs V0 + e,kcal/mol,,-96.04,,Fig. 4,VB3 - CO
+VB5,G vs V0 + e,kcal/mol,,-69.82,,Fig. 4,VB3 - CO2 · 본문 단계값 -12.32
+VB6,G vs V0 + e,kcal/mol,,-38.12,,Fig. 4,C_E-O_C 전이 상태 · 장벽 17.84
+VB7,G vs V0 + e,kcal/mol,,-71.81,,Fig. 4,C_E-O_C 열림
+VB8,G vs V0 + e,kcal/mol,,-63.88,,Fig. 4,VB7 - C2H2
+VB9,G vs V0 + e,kcal/mol,,-158.69,,Fig. 4,VB7 + e
+VB10,G vs V0 + e,kcal/mol,,-171.35,,Fig. 4,VB9 - C2H2
+VB11,G vs V0 + e,kcal/mol,,-97.96,,Fig. 4,2e · C_C-O_C 열림
+VB12,G vs V0 + e,kcal/mol,,-156.42,,Fig. 4,VB11 - CO · 본문 단계값 -58.56
+VB13,G vs V0 + e,kcal/mol,,-139.73,,Fig. 4,VB11 - CO2
+VA1,G vs V0 + e,kcal/mol,,-50.55,,p.5 본문,상태 A · 그림 4 에 없음
+VA1 -> TS,barrier C_E-O_C,kcal/mol,,8.34,,p.5 본문,
+VA1 -> 열린 꼴,dG,kcal/mol,,-21.25,,p.5 본문,
+5a,reduction dG (FEC-Na+),kcal/mol,,-51.01,,Fig. 5,상태 A (Na 자리로 가른 카드 판독)
+5b,reduction dG (FEC-Na+),kcal/mol,,-51.54,,Fig. 5,상태 A (Na 자리로 가른 카드 판독)
+5c,reduction dG (FEC-Na+),kcal/mol,,-53.97,,Fig. 5,상태 A (Na 자리로 가른 카드 판독)
+5d,reduction dG (FEC-Na+),kcal/mol,,-58.46,,Fig. 5,상태 B (Na 자리로 가른 카드 판독)
+5e,reduction dG (FEC-Na+),kcal/mol,,-57.03,,Fig. 5,상태 B (Na 자리로 가른 카드 판독)
+5f,reduction dG (FEC-Na+),kcal/mol,,-57.49,,Fig. 5,상태 B (Na 자리로 가른 카드 판독)
+F0,G vs F0 + e,kcal/mol,,0.0,,Fig. 6,FEC-Na+ · 기준
+FB1,G vs F0 + e,kcal/mol,,-58.47,,Fig. 6,1e 상태 B (5d)
+FB1 (파랑),G vs F0 + e,kcal/mol,,-57.49,,Fig. 6,5f 에서
+FB2 (파랑),G vs F0 + e,kcal/mol,,-56.46,,Fig. 6,C_C-O_C 전이 상태 · 본문 장벽 0.96
+FB3,G vs F0 + e,kcal/mol,,-65.2,,Fig. 6,C_C-O_C 열림 · C-F 도 끊긴 그림
+FB4,G vs F0 + e,kcal/mol,,-109.19,,Fig. 6,FB3 - CO2
+FB5,G vs F0 + e,kcal/mol,,-94.96,,Fig. 6,FB3 - CO - NaF
+FB6,G vs F0 + e,kcal/mol,,-89.56,,Fig. 6,- CO - HF
+FB7,G vs F0 + e,kcal/mol,,-41.64,,Fig. 6,C_E-O_C 전이 상태 · 장벽 16.83
+FB8,G vs F0 + e,kcal/mol,,-78.16,,Fig. 6,C_E-O_C 열림
+FB9,G vs F0 + e,kcal/mol,,-75.05,,Fig. 6,FB8 - C2H3F · 본문 단계값 3.14
+FB10,G vs F0 + e,kcal/mol,,-184.81,,Fig. 6,FB8 + e - C2H3F
+FB11,G vs F0 + e,kcal/mol,,-104.73,,Fig. 6,2e · C_C-O_C 열림
+FB12,G vs F0 + e,kcal/mol,,-203.53,,Fig. 6,FB11 - CO2 - F(-)
+FB13,G vs F0 + e,kcal/mol,,-174.25,,Fig. 6,FB11 - CO - F(-)
+3a,dG,kcal/mol,,,-54.89,Fig. 3,2 E3 -> Na2BDC
+3b,dG,kcal/mol,,,-43.81,Fig. 3,2 E3 -> Na2EDC + C2H4
+3c,dG,kcal/mol,,,-35.46,Fig. 3,E3 + e -> NaCO3(-) + C2H4 · 그림 2 로는 -106.04
+3d,dG,kcal/mol,,,-52.42,Fig. 3,닫힌 고리 EC-Na (이름표 없음 · 1e 꼴로 읽음) + E3 -> NaCO3(CH2)2CO2(CH2)2ONa · 본문에 말 없음
+3e,dG,kcal/mol,,,-122.96,Fig. 3,E4 + EC-Na+ -> Na2EDC + C2H4 · 본문은 3f 라 부름
+3f,dG,kcal/mol,,,-121.79,Fig. 3,E4 + EC-Na+ -> Na2CO3 + EC + C2H4 · 본문은 3e 라 부름
+(EC)2Na+,formation dG (EC 하나 더함),kcal/mol,-18.7,,,Table 1,Fig. 7 설명으로 기체 상태
+(EC)2Na+,reduction dG,kcal/mol,-64.06,,,Table 1,
+(EC)3Na+,formation dG (EC 하나 더함),kcal/mol,-8.22,,,Table 1,Fig. 7 설명으로 기체 상태
+(EC)3Na+,reduction dG,kcal/mol,-56.75,,,Table 1,
+(EC)4Na+,formation dG (EC 하나 더함),kcal/mol,10.23,,,Table 1,Fig. 7 설명으로 기체 상태
+(EC)4Na+,reduction dG,kcal/mol,-54.12,,,Table 1,
+(EC)2Na+PC,formation dG (PC 하나 더함),kcal/mol,-8.08,,,Table 2,
+(EC)2Na+PC,reduction dG of EC,kcal/mol,-55.76,,,Table 2,
+(EC)2Na+VC,formation dG (VC 하나 더함),kcal/mol,-5.13,,,Table 2,
+(EC)2Na+VC,reduction dG of EC,kcal/mol,-58.88,,,Table 2,
+(EC)2Na+FEC,formation dG (FEC 하나 더함),kcal/mol,-5.15,,,Table 2,
+(EC)2Na+FEC,reduction dG of EC,kcal/mol,-59.86,,,Table 2,
+EC-Na-EC (i),reduction dG · 상태 A,kcal/mol,-64.06,,,Fig. 8b · 9,
+EC-Na-EC (ii),reduction dG · 상태 B (EC 쪽),kcal/mol,-64.45,,,Fig. 8b,
+EC-Na-PC (i),reduction dG · 상태 A,kcal/mol,-65.11,,,Fig. 8b · 9,
+EC-Na-PC (ii),reduction dG · 상태 B (EC 쪽),kcal/mol,-65.93,,,Fig. 8b,
+EC-Na-VC (i),reduction dG · 상태 A,kcal/mol,-68.94,,,Fig. 8b · 9,
+EC-Na-VC (ii),reduction dG · 상태 B (EC 쪽),kcal/mol,-66.94,,,Fig. 8b,
+EC-Na-FEC (i),reduction dG · 상태 A,kcal/mol,-69.55,,,Fig. 8b · 9,
+EC-Na-FEC (ii),reduction dG · 상태 B (EC 쪽),kcal/mol,-67.83,,,Fig. 8b,
+EC-Na-PC (iii),reduction dG · 상태 B (첨가제 쪽),kcal/mol,-64.82,,,Fig. 9,
+EC-Na-VC (iii),reduction dG · 상태 B (첨가제 쪽),kcal/mol,-73.48,,,Fig. 9,
+EC-Na-FEC (iii),reduction dG · 상태 B (첨가제 쪽),kcal/mol,-77.68,,,Fig. 9,
+EC-Na-EC,EC 의 C_E-O_C 전이 상태 G,kcal/mol,-60.92,,,Fig. 9,
+EC-Na-EC,EC 열린 꼴 G,kcal/mol,-99.48,,,Fig. 9,
+EC-Na-EC,barrier EC C_E-O_C,kcal/mol,3.14,,,Fig. 10a,
+EC-Na-EC,dG EC C_E-O_C,kcal/mol,-35.42,,,Fig. 10b,
+EC-Na-PC,EC 의 C_E-O_C 전이 상태 G,kcal/mol,-60.17,,,Fig. 9,
+EC-Na-PC,EC 열린 꼴 G,kcal/mol,-101.46,,,Fig. 9,
+EC-Na-PC,barrier EC C_E-O_C,kcal/mol,4.94,,,Fig. 10a,
+EC-Na-PC,dG EC C_E-O_C,kcal/mol,-36.36,,,Fig. 10b,
+EC-Na-VC,EC 의 C_E-O_C 전이 상태 G,kcal/mol,-64.36,,,Fig. 9,
+EC-Na-VC,EC 열린 꼴 G,kcal/mol,-101.85,,,Fig. 9,
+EC-Na-VC,barrier EC C_E-O_C,kcal/mol,4.58,,,Fig. 10a,
+EC-Na-VC,dG EC C_E-O_C,kcal/mol,-32.91,,,Fig. 10b,
+EC-Na-FEC,EC 의 C_E-O_C 전이 상태 G,kcal/mol,-64.77,,,Fig. 9,
+EC-Na-FEC,EC 열린 꼴 G,kcal/mol,-102.56,,,Fig. 9,
+EC-Na-FEC,barrier EC C_E-O_C,kcal/mol,4.78,,,Fig. 10a,
+EC-Na-FEC,dG EC C_E-O_C,kcal/mol,-33.01,,,Fig. 10b,
+EC-Na-PC,첨가제의 C_E-O_C 전이 상태 G,kcal/mol,-59.66,,,Fig. 9,
+EC-Na-PC,첨가제 열린 꼴 G,kcal/mol,-98.49,,,Fig. 9,
+EC-Na-PC,barrier 첨가제 C_E-O_C,kcal/mol,5.45,,,Fig. 10a,
+EC-Na-PC,dG 첨가제 C_E-O_C,kcal/mol,-33.38,,,Fig. 10b,
+EC-Na-VC,첨가제의 C_E-O_C 전이 상태 G,kcal/mol,-59.9,,,Fig. 9,
+EC-Na-VC,첨가제 열린 꼴 G,kcal/mol,-86.4,,,Fig. 9,
+EC-Na-VC,barrier 첨가제 C_E-O_C,kcal/mol,9.04,,,Fig. 10a,
+EC-Na-VC,dG 첨가제 C_E-O_C,kcal/mol,-17.46,,,Fig. 10b,
+EC-Na-FEC,첨가제의 C_E-O_C 전이 상태 G,kcal/mol,-61.79,,,Fig. 9,
+EC-Na-FEC,첨가제 열린 꼴 G,kcal/mol,-96.79,,,Fig. 9,
+EC-Na-FEC,barrier 첨가제 C_E-O_C,kcal/mol,7.76,,,Fig. 10a,
+EC-Na-FEC,dG 첨가제 C_E-O_C,kcal/mol,-27.24,,,Fig. 10b,
+EC-Na-VC (iii),첨가제의 C_C-O_C 전이 상태 G,kcal/mol,-72.51,,,Fig. 9,장벽 0.97 본문
+EC-Na-VC (iii),첨가제 C_C-O_C 열린 꼴 G,kcal/mol,-76.3,,,Fig. 9,본문 단계값 -2.82
+EC-Na-FEC (iii),첨가제 C_C-O_C 열린 꼴 G,kcal/mol,-77.68,,,Fig. 9,닫힌 꼴과 같은 값이 인쇄됨
+Na2BDC,bond dissociation dG C2-O1,kcal/mol,,,57.65,Fig. S1,OH 없음
+Na2BDC,bond dissociation dG C2-O1,kcal/mol,,,46.98,Fig. S1,OH 있음
+Li2BDC,bond dissociation dG C2-O1,kcal/mol,,,67.66,Fig. S1,OH 있음
+Na2BDC,bond dissociation dG C1-O1,kcal/mol,,,77.5,Fig. S1,OH 없음
+Na2BDC,bond dissociation dG C1-O1,kcal/mol,,,4.82,Fig. S1,OH 있음
+Li2BDC,bond dissociation dG C1-O1,kcal/mol,,,3.92,Fig. S1,OH 있음
+Na2EDC,bond dissociation dG C2-O1,kcal/mol,,,75.56,Fig. S1,OH 없음
+Na2EDC,bond dissociation dG C2-O1,kcal/mol,,,61.62,Fig. S1,OH 있음
+Li2EDC,bond dissociation dG C2-O1,kcal/mol,,,68.27,Fig. S1,OH 있음
+Na2EDC,bond dissociation dG C1-O1,kcal/mol,,,59.08,Fig. S1,OH 없음
+Na2EDC,bond dissociation dG C1-O1,kcal/mol,,,-9.62,Fig. S1,OH 있음
+Li2EDC,bond dissociation dG C1-O1,kcal/mol,,,7.43,Fig. S1,OH 있음
