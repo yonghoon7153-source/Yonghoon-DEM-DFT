@@ -1,0 +1,239 @@
+state,quantity,unit,value,condition,kind,source,note
+C3H4O3 + e- <-> C3H4O3-,k,s-1,5e12,반응 1 · 300 K,인쇄,Table I p.5,출처 표시 없음
+C3H4O3 + e- <-> C3H4O3-,E_A,kJ/mol,65.27,반응 1 · 전위 항을 뺀 값,인쇄,Table I p.5,참고 12 (Wang 2001) 의 값
+C3H4O3 + e- + Li+ <-> LiC3H4O3,k,s-1,5e12,반응 2 · 300 K,인쇄,Table I p.5,출처 표시 없음
+C3H4O3 + e- + Li+ <-> LiC3H4O3,E_A,kJ/mol,42.68,반응 2 · 전위 항을 뺀 값,인쇄,Table I p.5,참고 12 (Wang 2001) 의 값
+C3H4O3- + e- <-> CO3(2-) + C2H4,k,s-1,5e12,반응 3 · 300 K,인쇄,Table I p.5,출처 표시 없음
+C3H4O3- + e- <-> CO3(2-) + C2H4,E_A,kJ/mol,275.31,반응 3 · 전위 항을 뺀 값,인쇄,Table I p.5,참고 12 (Wang 2001) 의 값
+LiC3H4O3 + e- <-> LiCO3- + C2H4,k,s-1,5e12,반응 4 · 300 K,인쇄,Table I p.5,출처 표시 없음
+LiC3H4O3 + e- <-> LiCO3- + C2H4,E_A,kJ/mol,53,반응 4 · 전위 항을 뺀 값,인쇄,Table I p.5,chosen
+C3H4O3- + Li+ <-> LiC3H4O3,k,s-1,1e13,반응 5 · 300 K,인쇄,Table I p.5,출처 표시 없음
+C3H4O3- + Li+ <-> LiC3H4O3,E_A,kJ/mol,40,반응 5 · 전위 항을 뺀 값,인쇄,Table I p.5,chosen
+CO3(2-) + Li+ <-> LiCO3-,k,s-1,1e13,반응 6 · 300 K,인쇄,Table I p.5,출처 표시 없음
+CO3(2-) + Li+ <-> LiCO3-,E_A,kJ/mol,40,반응 6 · 전위 항을 뺀 값,인쇄,Table I p.5,chosen
+2 LiC3H4O3 -> (CH2OCO2Li)2 + C2H4,k,s-1,1e13,반응 7 · 300 K,인쇄,Table I p.5,출처 표시 없음
+2 LiC3H4O3 -> (CH2OCO2Li)2 + C2H4,E_A,kJ/mol,5,반응 7 · 전위 항을 뺀 값,인쇄,Table I p.5,chosen
+LiCO3- + Li+ + C3H4O3 -> (CH2OCO2Li)2,k,s-1,1e13,반응 8 · 300 K,인쇄,Table I p.5,출처 표시 없음
+LiCO3- + Li+ + C3H4O3 -> (CH2OCO2Li)2,E_A,kJ/mol,80,반응 8 · 전위 항을 뺀 값,인쇄,Table I p.5,chosen
+LiCO3- + Li+ -> Li2CO3,k,s-1,1e13,반응 9 · 300 K,인쇄,Table I p.5,출처 표시 없음
+LiCO3- + Li+ -> Li2CO3,E_A,kJ/mol,70,반응 9 · 전위 항을 뺀 값,인쇄,Table I p.5,chosen
+Li(a) <-> V(a) + Li+(s) + e-(a),k,s-1,1e13,반응 10 · 300 K,인쇄,Table I p.5,출처 표시 없음
+Li(a) <-> V(a) + Li+(s) + e-(a),E_A,kJ/mol,30,반응 10 · 전위 항을 뺀 값,인쇄,Table I p.5,출처 표시 없음
+Li+(s) <-> Li+(s*),k,s-1,1e13,반응 11 · 300 K,인쇄,Table I p.5,출처 표시 없음
+Li+(s) <-> Li+(s*),E_A,kJ/mol,30,반응 11 · 전위 항을 뺀 값,인쇄,Table I p.5,출처 표시 없음
+Li+(s*) <-> Li+(e),k,s-1,1e13,반응 12 · 300 K,인쇄,Table I p.5,출처 표시 없음
+Li+(s*) <-> Li+(e),E_A,kJ/mol,30,반응 12 · 전위 항을 뺀 값,인쇄,Table I p.5,출처 표시 없음
+PF6-(s*) <-> PF6-(e),k,s-1,1e13,반응 13 · 300 K,인쇄,Table I p.5,출처 표시 없음
+PF6-(s*) <-> PF6-(e),E_A,kJ/mol,30,반응 13 · 전위 항을 뺀 값,인쇄,Table I p.5,출처 표시 없음
+C3H4O3(s*) <-> C3H4O3(e),k,s-1,1e13,반응 14 · 300 K,인쇄,Table I p.5,출처 표시 없음
+C3H4O3(s*) <-> C3H4O3(e),E_A,kJ/mol,30,반응 14 · 전위 항을 뺀 값,인쇄,Table I p.5,출처 표시 없음
+C3H4O3,mu0,kJ/mol,0,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+PF6-,mu0,kJ/mol,0,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+Li+,mu0,kJ/mol,10,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+e-,mu0,kJ/mol,0,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+C3H4O3-,mu0,kJ/mol,-33.93,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+CO3(2-),mu0,kJ/mol,256.44,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+LiC3H4O3,mu0,kJ/mol,-574.63,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+LiCO3-,mu0,kJ/mol,-780.48,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+C2H4,mu0,kJ/mol,0,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+(CH2OCO2Li)2,mu0,kJ/mol,-1386.91,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+Li2CO3,mu0,kJ/mol,-1399,kMC 종,인쇄,Table II p.6,전자의 기준 · 온도 · 매질 미기재
+C3H4O3-,J (이웃 결합 에너지),kJ/mol,22,이웃 = LC,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+C3H4O3-,J (이웃 결합 에너지),kJ/mol,22,이웃 = LEDC,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+C3H4O3-,J (이웃 결합 에너지),kJ/mol,22,이웃 = 음극 면,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+CO3(2-),J (이웃 결합 에너지),kJ/mol,22,이웃 = LC,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+CO3(2-),J (이웃 결합 에너지),kJ/mol,22,이웃 = LEDC,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+CO3(2-),J (이웃 결합 에너지),kJ/mol,22,이웃 = 음극 면,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+LiC3H4O3,J (이웃 결합 에너지),kJ/mol,8,이웃 = LC,인쇄,Table II p.6,가정 (p.5)
+LiC3H4O3,J (이웃 결합 에너지),kJ/mol,27,이웃 = LEDC,인쇄,Table II p.6,가정 (p.5)
+LiC3H4O3,J (이웃 결합 에너지),kJ/mol,29,이웃 = 음극 면,인쇄,Table II p.6,가정 (p.5)
+LiCO3-,J (이웃 결합 에너지),kJ/mol,27,이웃 = LC,인쇄,Table II p.6,가정 (p.5)
+LiCO3-,J (이웃 결합 에너지),kJ/mol,3,이웃 = LEDC,인쇄,Table II p.6,가정 (p.5)
+LiCO3-,J (이웃 결합 에너지),kJ/mol,29,이웃 = 음극 면,인쇄,Table II p.6,가정 (p.5)
+C2H4,J (이웃 결합 에너지),kJ/mol,5,이웃 = LC,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+C2H4,J (이웃 결합 에너지),kJ/mol,5,이웃 = LEDC,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+C2H4,J (이웃 결합 에너지),kJ/mol,5,이웃 = 음극 면,인쇄,Table II p.6,출처 표시 없음 (p.5 의 가정은 LiC3H4O3 · LiCO3- 를 두고 한 말)
+LiC3H4O3,k_des,s-1,5e7,,인쇄,Table II p.6,출처 표시 없음
+C2H4,k_des,s-1,5e7,,인쇄,Table II p.6,출처 표시 없음
+Li(a),mu0,kJ/mol,-11.65,연속체 종,인쇄,Table III p.6,참고 25
+Li(a),C0,mol/m3,c_max,연속체 종,인쇄,Table III p.6,
+e-(a),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+e-(a),C0,mol/m3,1,연속체 종,인쇄,Table III p.6,
+V(a),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+V(a),C0,mol/m3,c_max,연속체 종,인쇄,Table III p.6,
+Li+(s),C0,mol/m3,1000,연속체 종,인쇄,Table III p.6,
+Li+(s*),mu0,kJ/mol,10,연속체 종,인쇄,Table III p.6,출처 표시 없음
+Li+(s*),C0,mol/m3,Gamma/sigma,연속체 종,인쇄,Table III p.6,
+PF6-(s*),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+PF6-(s*),C0,mol/m3,Gamma/sigma,연속체 종,인쇄,Table III p.6,
+V(s*),mu0,kJ/mol,-1,연속체 종,인쇄,Table III p.6,출처 표시 없음
+V(s*),C0,mol/m3,Gamma/sigma,연속체 종,인쇄,Table III p.6,
+C3H4O3(s*),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+C3H4O3(s*),C0,mol/m3,Gamma/sigma,연속체 종,인쇄,Table III p.6,
+Li+(e),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+Li+(e),C0,mol/m3,1200,연속체 종,인쇄,Table III p.6,
+PF6-(e),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+PF6-(e),C0,mol/m3,1200,연속체 종,인쇄,Table III p.6,
+C3H4O3(e),mu0,kJ/mol,0,연속체 종,인쇄,Table III p.6,출처 표시 없음
+C3H4O3(e),C0,mol/m3,15000,연속체 종,인쇄,Table III p.6,
+모형 전체,c_max,mol/m3,16100,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,T,K,300,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,D_a Li,m2/s,1e-14,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,rho_SEI,ohm m,5e5,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,C_DL a|s,F/m2,0.2,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,C_DL s*|e,F/m2,10,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,eps_s,-,0.58,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,c_e Li+,mol/m3,1200,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,c_a Li(0),mol/m3,0,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,R_a,m,3e-6; 10e-6,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,sigma,mol-1,6.022e23,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,Gamma,m-2,1/DeltaL^2,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,C-rate,-,0.1,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,r_s,-,5,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,DeltaL,m,6e-10,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,E_cut,V,0,,인쇄,Table IV p.6,출처 표시 없음
+모형 전체,E_SEI (specific),J/m,1e12,,인쇄,Table IV p.6,두께를 맞추려고 고른 값 (p.4) · 단위는 J/(mol m) 여야 식 15 와 맞음
+모형 전체,D (surface),m2/s,1e-13,,인쇄,Table IV p.6,출처 표시 없음
+R1 3 um,전극 전위,V,0.565,무차원 용량 0.02,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.546,무차원 용량 0.05,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.45,무차원 용량 0.1,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.268,무차원 용량 0.2,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.183,무차원 용량 0.3,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.117,무차원 용량 0.5,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.101,무차원 용량 0.7,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.069,무차원 용량 1.0,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.04,무차원 용량 1.2,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.5,무차원 용량 0.02,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.358,무차원 용량 0.05,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.232,무차원 용량 0.1,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.152,무차원 용량 0.2,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.12,무차원 용량 0.3,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.101,무차원 용량 0.5,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.082,무차원 용량 0.7,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.036,무차원 용량 1.0,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,전극 전위,V,0.549,무차원 용량 0.04,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.291,무차원 용량 0.07,판독,Figure 4 p.7,figure-read ± 0.01 V
+R2 10 um,전극 전위,V,0.182,무차원 용량 0.15,판독,Figure 4 p.7,figure-read ± 0.01 V
+R1 3 um,0 V 에 닿는 무차원 용량,-,1.27,0 V,판독,Figure 4 p.7,figure-read ± 0.01
+R2 10 um,0 V 에 닿는 무차원 용량,-,1.05,0 V,판독,Figure 4 p.7,figure-read ± 0.01
+R1 3 um,안쪽 막 평균 두께,nm,0.4,무차원 용량 0.02,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,0.8,무차원 용량 0.05,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,5.9,무차원 용량 0.1,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,15.5,무차원 용량 0.2,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,21.2,무차원 용량 0.3,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,26.3,무차원 용량 0.5,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,28.6,무차원 용량 0.7,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,30.6,무차원 용량 1.0,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,31.9,무차원 용량 1.2,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R1 3 um,안쪽 막 평균 두께,nm,32.4,무차원 용량 1.28,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,1.2,무차원 용량 0.02,판독,Figure 5 p.7,figure-read ± 0.6 nm (가파른 자리)
+R2 10 um,안쪽 막 평균 두께,nm,8.7,무차원 용량 0.05,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,16.6,무차원 용량 0.1,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,22.8,무차원 용량 0.2,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,25.6,무차원 용량 0.3,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,28.3,무차원 용량 0.5,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,29.8,무차원 용량 0.7,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,31.9,무차원 용량 1.0,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,32.3,무차원 용량 1.05,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,12.5,무차원 용량 0.07,판독,Figure 5 p.7,figure-read ± 0.3 nm
+R2 10 um,안쪽 막 평균 두께,nm,20.5,무차원 용량 0.15,판독,Figure 5 p.7,figure-read ± 0.3 nm
+kMC 격자,옆 변의 자리 수,자리,80,R1 · R2 의 0.55 · 0.525 · 0 V 장면,판독,Figure 6 p.8,figure-read · 표면 무늬의 주기를 푸리에 변환으로 셈 (79.9) · z 쪽은 투영한 변의 길이가 같아 80 으로 읽음
+R1 3 um,부피 몫 LC,-,0.042,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R1 3 um,부피 몫 LEDC,-,0.052,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R1 3 um,부피 몫 porous SEI,-,0.222,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R1 3 um,부피 몫 electrolyte,-,0.104,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R2 10 um,부피 몫 LC,-,0.012,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R2 10 um,부피 몫 LEDC,-,0.017,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R2 10 um,부피 몫 porous SEI,-,0.057,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R2 10 um,부피 몫 electrolyte,-,0.333,0 V · 흑연 0.58,판독,Figure 7 p.8,figure-read ± 0.003
+R1 3 um,Q des,1e-7 mol/m2/s,0.87,무차원 용량 0.034,판독,Figure 8 p.8,figure-read ± 0.01
+R1 3 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.01,무차원 용량 0.034,판독,Figure 8 p.8,축에 닿은 표식이라 0–0.01 · figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q 'LC' (검정),1e-7 mol/m2/s,0.005,무차원 용량 0.034,판독,Figure 8 p.8,축에 닿은 표식이라 0–0.01 · figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q des,1e-7 mol/m2/s,0.36,무차원 용량 0.1,판독,Figure 8 p.8,figure-read ± 0.01
+R1 3 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.108,무차원 용량 0.1,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q 'LC' (검정),1e-7 mol/m2/s,0.065,무차원 용량 0.1,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q des,1e-7 mol/m2/s,0.26,무차원 용량 0.2,판독,Figure 8 p.8,figure-read ± 0.01
+R1 3 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.079,무차원 용량 0.2,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q 'LC' (검정),1e-7 mol/m2/s,0.044,무차원 용량 0.2,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q des,1e-7 mol/m2/s,0.1,무차원 용량 0.4,판독,Figure 8 p.8,figure-read ± 0.01
+R1 3 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.033,무차원 용량 0.4,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,Q 'LC' (검정),1e-7 mol/m2/s,0.018,무차원 용량 0.4,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q des,1e-7 mol/m2/s,0.66,무차원 용량 0.05,판독,Figure 8 p.8,figure-read ± 0.01
+R2 10 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.206,무차원 용량 0.05,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q 'LC' (검정),1e-7 mol/m2/s,0.133,무차원 용량 0.05,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q des,1e-7 mol/m2/s,0.52,무차원 용량 0.07,판독,Figure 8 p.8,figure-read ± 0.01
+R2 10 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.159,무차원 용량 0.07,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q 'LC' (검정),1e-7 mol/m2/s,0.101,무차원 용량 0.07,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q des,1e-7 mol/m2/s,0.34,무차원 용량 0.1,판독,Figure 8 p.8,figure-read ± 0.01
+R2 10 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.105,무차원 용량 0.1,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q 'LC' (검정),1e-7 mol/m2/s,0.063,무차원 용량 0.1,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q des,1e-7 mol/m2/s,0.2,무차원 용량 0.15,판독,Figure 8 p.8,figure-read ± 0.01
+R2 10 um,Q 'LEDC' (주황),1e-7 mol/m2/s,0.064,무차원 용량 0.15,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R2 10 um,Q 'LC' (검정),1e-7 mol/m2/s,0.034,무차원 용량 0.15,판독,Figure 8 p.8,figure-read ± 0.01 · 이름표는 원문대로 (그림 7 · 9 와 뒤바뀐 것으로 나옴 · 카드 되셈 · 카드 4-6)
+R1 3 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.4,무차원 용량 0.1,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.14,무차원 용량 0.1,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC des (C),1e-3 mol/m2/s,3.8,무차원 용량 0.1,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.3,무차원 용량 0.2,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.12,무차원 용량 0.2,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC des (C),1e-3 mol/m2/s,4.2,무차원 용량 0.2,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,6.1,무차원 용량 0.5,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LC (B),1e-3 mol/m2/s,0.95,무차원 용량 0.5,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC des (C),1e-3 mol/m2/s,5.0,무차원 용량 0.5,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,5.7,무차원 용량 0.9,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC LC (B),1e-3 mol/m2/s,0.81,무차원 용량 0.9,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC des (C),1e-3 mol/m2/s,5.4,무차원 용량 0.9,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.8,무차원 용량 0.05,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.19,무차원 용량 0.05,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,3.9,무차원 용량 0.05,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.6,무차원 용량 0.1,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.18,무차원 용량 0.1,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,4.2,무차원 용량 0.1,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.1,무차원 용량 0.2,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.05,무차원 용량 0.2,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,4.7,무차원 용량 0.2,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,5.5,무차원 용량 0.5,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,0.86,무차원 용량 0.5,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,5.3,무차원 용량 0.5,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,5.9,무차원 용량 0.9,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,0.86,무차원 용량 0.9,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,5.3,무차원 용량 0.9,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.7,무차원 용량 0.07,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.18,무차원 용량 0.07,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,4.0,무차원 용량 0.07,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LEDC (A),1e-4 mol/m2/s,7.5,무차원 용량 0.15,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC LC (B),1e-3 mol/m2/s,1.12,무차원 용량 0.15,판독,Figure 9 p.9,figure-read ± 5 %
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,4.4,무차원 용량 0.15,판독,Figure 9 p.9,figure-read ± 5 %
+R1 3 um,lambda_kMC des (C),1e-3 mol/m2/s,7.0,무차원 용량 0.03,판독,Figure 9 p.9,figure-read ± 10 % (평탄역 자리 · 내려가는 중)
+R2 10 um,lambda_kMC des (C),1e-3 mol/m2/s,6.6,무차원 용량 0.01,판독,Figure 9 p.9,figure-read ± 10 % (평탄역 자리 · 내려가는 중)
+R1 3 um · 용량 0.04,표면 몫 V,-,0.495,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R1 3 um · 용량 0.04,표면 몫 EC,-,0.331,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R1 3 um · 용량 0.04,표면 몫 PF6-,-,0.149,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R1 3 um · 용량 0.04,표면 몫 Li+,-,0.0135,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.001
+R2 10 um · 용량 0.02,표면 몫 V,-,0.497,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.02,표면 몫 EC,-,0.333,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.02,표면 몫 PF6-,-,0.145,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.02,표면 몫 Li+,-,0.014,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.001
+R2 10 um · 용량 0.05,표면 몫 V,-,0.503,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.05,표면 몫 EC,-,0.337,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.05,표면 몫 PF6-,-,0.134,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.05,표면 몫 Li+,-,0.0156,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.001
+R2 10 um · 용량 0.07,표면 몫 V,-,0.505,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.07,표면 몫 EC,-,0.338,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.07,표면 몫 PF6-,-,0.130,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.07,표면 몫 Li+,-,0.0161,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.001
+R2 10 um · 용량 0.1,표면 몫 V,-,0.507,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.1,표면 몫 EC,-,0.340,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.1,표면 몫 PF6-,-,0.125,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.1,표면 몫 Li+,-,0.017,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.001
+R2 10 um · 용량 0.15,표면 몫 V,-,0.509,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.15,표면 몫 EC,-,0.341,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.15,표면 몫 PF6-,-,0.121,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 0.15,표면 몫 Li+,-,0.0176,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.001
+R1 3 um · 용량 1.2,표면 몫 V,-,0.514,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R1 3 um · 용량 1.2,표면 몫 EC,-,0.344,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R1 3 um · 용량 1.2,표면 몫 PF6-,-,0.113,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R1 3 um · 용량 1.2,표면 몫 Li+,-,0.02,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 1.0,표면 몫 V,-,0.514,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 1.0,표면 몫 EC,-,0.345,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 1.0,표면 몫 PF6-,-,0.113,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002
+R2 10 um · 용량 1.0,표면 몫 Li+,-,0.02,흡착 자리 s*,판독,Figure 10 p.9,figure-read ± 0.002

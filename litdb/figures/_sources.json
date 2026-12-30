@@ -7714,5 +7714,12 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "roeder2017_multiscale_sei_film_growth_kmc_continuum": {
+  "figures": 43,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
