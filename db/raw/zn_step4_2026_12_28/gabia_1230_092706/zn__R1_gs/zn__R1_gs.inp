@@ -1,0 +1,8 @@
+# zn__R1_gs - Zn binder clusters, stage 4 - start zn__R1_gs.xyz sha256 2bee600debe25c71
+! r2SCAN-3c TightSCF
+%pal nprocs 4 end
+%maxcore 2500
+%geom MaxIter 200 end
+* xyz 2 1
+  Zn     0.00000000     0.00000000     0.00000000
+*

@@ -1,0 +1,11 @@
+# w1__A1_fq - Zn binder clusters, stage 4 - start w1__A1_fq.xyz sha256 2e5b0e14d9dde479
+! r2SCAN-3c TightSCF Freq SMD(WATER)
+%pal nprocs 8 end
+%maxcore 2500
+%geom MaxIter 200 end
+* xyz 2 1
+  Zn     0.19156020     0.06691456     0.12972678
+  O      1.26761174     1.32349654     0.98568261
+  H      1.33602505     1.21385326     1.95488328
+  H      2.18124963     1.37583209     0.64214530
+*

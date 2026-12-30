@@ -1,0 +1,9 @@
+# zn__R1_rz - Zn binder clusters, stage 4 - start zn__R1_rz.xyz sha256 6be242e589e24ea9
+! r2SCAN-3c TightSCF SMD(WATER)
+%pal nprocs 4 end
+%maxcore 2500
+%geom MaxIter 200 end
+%cpcm radius[30] 1.39 end
+* xyz 2 1
+  Zn     0.00000000     0.00000000     0.00000000
+*
