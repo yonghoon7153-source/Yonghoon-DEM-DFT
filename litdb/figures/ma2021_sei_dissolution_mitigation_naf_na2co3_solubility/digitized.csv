@@ -1,0 +1,206 @@
+state,quantity,unit,value,condition,kind,source,note
+LiF,용해도,g/L,1.34,H2O,인쇄,tab_1,문헌 [35] 재인용
+LiF,용해도,mg/L,0.157,PC · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+LiF,용해도,mg/L,0.066,EC:DEC 1:1 · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+Li2CO3,용해도,g/L,13.0,H2O,인쇄,tab_1,문헌 [35] 재인용
+Li2CO3,용해도,mg/L,0.160,PC · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+Li2CO3,용해도,mg/L,0.135,EC:DEC 1:1 · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+NaF,용해도,g/L,41.3,H2O,인쇄,tab_1,문헌 [35] 재인용
+NaF,용해도,mg/L,8.617,PC · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+NaF,용해도,mg/L,3.057,EC:DEC 1:1 · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+Na2CO3,용해도,g/L,307,H2O,인쇄,tab_1,문헌 [35] 재인용
+Na2CO3,용해도,mg/L,6.603,PC · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+Na2CO3,용해도,mg/L,3.648,EC:DEC 1:1 · 염 없음 · 온도 미기재,인쇄,tab_1,ICP-OES · 이 논문이 잼
+1 M NaPF6 PC · 첨가물 없음,첫 환원 용량,µAh,226,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 43 (셀 셋의 표준 편차)
+1 M NaPF6 PC · NaF 10 mg/mL,첫 환원 용량,µAh,149,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 13 (셀 셋의 표준 편차)
+1 M NaPF6 PC · Na2CO3 10 mg/mL,첫 환원 용량,µAh,278,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 31 (셀 셋의 표준 편차)
+1 M NaPF6 PC · Na 금속 60 mg/mL 24 h,첫 환원 용량,µAh,252,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 39 (셀 셋의 표준 편차)
+1 M NaPF6 EC:PC · 첨가물 없음,첫 환원 용량,µAh,46,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 3 (셀 셋의 표준 편차)
+1 M NaPF6 EC:PC · NaF 10 mg/mL,첫 환원 용량,µAh,66,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 26 (셀 셋의 표준 편차)
+1 M NaPF6 EC:PC · Na2CO3 10 mg/mL,첫 환원 용량,µAh,62,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 31 (셀 셋의 표준 편차)
+1 M NaPF6 EC:PC · Na 금속 60 mg/mL 24 h,첫 환원 용량,µAh,39,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 15 (셀 셋의 표준 편차) · 그림끼리 안 맞아 쓰지 않음
+1 M NaPF6 EC:DEC · 첨가물 없음,첫 환원 용량,µAh,108,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 15 (셀 셋의 표준 편차)
+1 M NaPF6 EC:DEC · NaF 10 mg/mL,첫 환원 용량,µAh,22,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 0.1 (셀 셋의 표준 편차)
+1 M NaPF6 EC:DEC · Na2CO3 10 mg/mL,첫 환원 용량,µAh,282,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 25 (셀 셋의 표준 편차)
+1 M NaPF6 EC:DEC · Na 금속 60 mg/mL 24 h,첫 환원 용량,µAh,67,C-BA@Pt · 30 °C · 10 µA,인쇄,tab_S1,± 6 (셀 셋의 표준 편차)
+1 M NaPF6 PC · 첨가물 없음,손실 빠르기,µAh/h,1.135,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.018 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 PC · NaF 10 mg/mL,손실 빠르기,µAh/h,0.872,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.095 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 PC · Na2CO3 10 mg/mL,손실 빠르기,µAh/h,0.887,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.020 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 PC · Na 금속 60 mg/mL 24 h,손실 빠르기,µAh/h,1.494,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.130 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:PC · 첨가물 없음,손실 빠르기,µAh/h,0.494,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.022 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:PC · NaF 10 mg/mL,손실 빠르기,µAh/h,0.790,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.020 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:PC · Na2CO3 10 mg/mL,손실 빠르기,µAh/h,0.757,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.009 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:PC · Na 금속 60 mg/mL 24 h,손실 빠르기,µAh/h,0.809,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.010 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h) · 그림끼리 안 맞아 쓰지 않음
+1 M NaPF6 EC:DEC · 첨가물 없음,손실 빠르기,µAh/h,0.335,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.017 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:DEC · NaF 10 mg/mL,손실 빠르기,µAh/h,0.393,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.018 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:DEC · Na2CO3 10 mg/mL,손실 빠르기,µAh/h,0.639,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.027 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 EC:DEC · Na 금속 60 mg/mL 24 h,손실 빠르기,µAh/h,0.355,C-BA@Pt · 30 °C · 쉼 50 → 30 → 15 → 5 h,인쇄,tab_S2 · fig_3–6,± 0.018 · 표의 단위는 µAh 로 인쇄됨 (그림 7b 는 µAh/h)
+1 M NaPF6 PC · 첨가물 없음,5 h 쉰 뒤의 손실,µAh,5.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 1.4 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · 첨가물 없음,15 h 쉰 뒤의 손실,µAh,15.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 4.7 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · 첨가물 없음,30 h 쉰 뒤의 손실,µAh,31.0,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 7.6 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · 첨가물 없음,50 h 쉰 뒤의 손실,µAh,57.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 23.5 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · 첨가물 없음,5 h 쉰 뒤의 손실,µAh,3.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 1.7 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · 첨가물 없음,15 h 쉰 뒤의 손실,µAh,8.0,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 3.9 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · 첨가물 없음,30 h 쉰 뒤의 손실,µAh,16.2,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 5.6 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · 첨가물 없음,50 h 쉰 뒤의 손실,µAh,24.3,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 4.0 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 첨가물 없음,5 h 쉰 뒤의 손실,µAh,1.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 첨가물 없음,15 h 쉰 뒤의 손실,µAh,4.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 1.9 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 첨가물 없음,30 h 쉰 뒤의 손실,µAh,7.2,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 3.0 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 첨가물 없음,50 h 쉰 뒤의 손실,µAh,17.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_3 (b),오차 막대 ± 8.0 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · NaF,5 h 쉰 뒤의 손실,µAh,3.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 2.4 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · NaF,15 h 쉰 뒤의 손실,µAh,9.9,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 4.7 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · NaF,30 h 쉰 뒤의 손실,µAh,23.7,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 6.4 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · NaF,50 h 쉰 뒤의 손실,µAh,52.7,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 10.6 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · NaF,5 h 쉰 뒤의 손실,µAh,2.6,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · NaF,15 h 쉰 뒤의 손실,µAh,8.8,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 2.1 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · NaF,30 h 쉰 뒤의 손실,µAh,21.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 6.6 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · NaF,50 h 쉰 뒤의 손실,µAh,40.3,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 15.4 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · NaF,5 h 쉰 뒤의 손실,µAh,2.2,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · NaF,15 h 쉰 뒤의 손실,µAh,5.1,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 1.7 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · NaF,30 h 쉰 뒤의 손실,µAh,9.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 3.6 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · NaF,50 h 쉰 뒤의 손실,µAh,20.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_4 (b),오차 막대 ± 6.4 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na2CO3,5 h 쉰 뒤의 손실,µAh,4.3,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 1.9 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na2CO3,15 h 쉰 뒤의 손실,µAh,11.5,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 8.9 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na2CO3,30 h 쉰 뒤의 손실,µAh,23.8,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 19.1 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na2CO3,50 h 쉰 뒤의 손실,µAh,45.2,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 43.9 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · Na2CO3,5 h 쉰 뒤의 손실,µAh,3.0,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · Na2CO3,15 h 쉰 뒤의 손실,µAh,9.8,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 3.5 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · Na2CO3,30 h 쉰 뒤의 손실,µAh,23.6,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 6.0 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · Na2CO3,50 h 쉰 뒤의 손실,µAh,37.7,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 12.4 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na2CO3,5 h 쉰 뒤의 손실,µAh,2.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na2CO3,15 h 쉰 뒤의 손실,µAh,6.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 2.3 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na2CO3,30 h 쉰 뒤의 손실,µAh,12.4,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 4.7 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na2CO3,50 h 쉰 뒤의 손실,µAh,32.6,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_5 (b),오차 막대 ± 32.9 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na 금속,5 h 쉰 뒤의 손실,µAh,3.7,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 1.6 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na 금속,15 h 쉰 뒤의 손실,µAh,13.8,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 4.8 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na 금속,30 h 쉰 뒤의 손실,µAh,32.2,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 9.4 · 읽기 오차 ± 0.3
+1 M NaPF6 PC · Na 금속,50 h 쉰 뒤의 손실,µAh,82.3,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 10.9 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:PC · Na 금속,5 h 쉰 뒤의 손실,µAh,3.7,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),읽기 오차 ± 0.3 · 그림끼리 안 맞아 쓰지 않음
+1 M NaPF6 EC:PC · Na 금속,15 h 쉰 뒤의 손실,µAh,9.8,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 1.9 · 읽기 오차 ± 0.3 · 그림끼리 안 맞아 쓰지 않음
+1 M NaPF6 EC:PC · Na 금속,30 h 쉰 뒤의 손실,µAh,23.3,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 5.0 · 읽기 오차 ± 0.3 · 그림끼리 안 맞아 쓰지 않음
+1 M NaPF6 EC:PC · Na 금속,50 h 쉰 뒤의 손실,µAh,40.9,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 14.0 · 읽기 오차 ± 0.3 · 그림끼리 안 맞아 쓰지 않음
+1 M NaPF6 EC:DEC · Na 금속,5 h 쉰 뒤의 손실,µAh,1.2,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na 금속,15 h 쉰 뒤의 손실,µAh,3.0,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 1.2 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na 금속,30 h 쉰 뒤의 손실,µAh,11.3,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 9.2 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · Na 금속,50 h 쉰 뒤의 손실,µAh,15.6,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (b),오차 막대 ± 1.4 · 읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 100 µL,5 h 쉰 뒤의 손실,µAh,1.5,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 100 µL,15 h 쉰 뒤의 손실,µAh,2.9,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 100 µL,30 h 쉰 뒤의 손실,µAh,5.1,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 100 µL,50 h 쉰 뒤의 손실,µAh,8.8,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 100 µL,50 h 손실 ÷ 첫 환원 용량,%,22,같음,판독,fig_2,읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 150 µL,5 h 쉰 뒤의 손실,µAh,2.0,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 150 µL,15 h 쉰 뒤의 손실,µAh,4.2,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 150 µL,30 h 쉰 뒤의 손실,µAh,7.7,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 150 µL,50 h 쉰 뒤의 손실,µAh,13.9,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 150 µL,50 h 손실 ÷ 첫 환원 용량,%,27,같음,판독,fig_2,읽기 오차 ± 0.3
+1 M NaPF6 EC:DEC · 300 µL,5 h 쉰 뒤의 손실,µAh,3.0,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 300 µL,15 h 쉰 뒤의 손실,µAh,7.1,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 300 µL,30 h 쉰 뒤의 손실,µAh,14.2,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 300 µL,50 h 쉰 뒤의 손실,µAh,39.7,C-BA@Pt · 0.1–2.0 V · 0.1 V 에서 멈추고 쉼,판독,fig_S5,읽기 오차 ± 0.2
+1 M NaPF6 EC:DEC · 300 µL,50 h 손실 ÷ 첫 환원 용량,%,42,같음,인쇄,fig_2,42 % 는 글에도 인쇄 (p.3)
+1 M NaPF6 EC:DEC · 짧은 쉼 먼저 (5 → 15 → 30 → 50 h),5 h 쉼의 몫,µAh,5.7,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 짧은 쉼 먼저 (5 → 15 → 30 → 50 h),15 h 쉼의 몫,µAh,7.1,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 짧은 쉼 먼저 (5 → 15 → 30 → 50 h),30 h 쉼의 몫,µAh,6.9,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 짧은 쉼 먼저 (5 → 15 → 30 → 50 h),50 h 쉼의 몫,µAh,8.5,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 짧은 쉼 먼저 (5 → 15 → 30 → 50 h),네 쉼의 손실 합,µAh,28,C-BA@Pt,인쇄,fig_S4,오차 막대 ± 3.5 (판독)
+1 M NaPF6 EC:DEC · 긴 쉼 먼저 (50 → 30 → 15 → 5 h),50 h 쉼의 몫,µAh,17.4,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 긴 쉼 먼저 (50 → 30 → 15 → 5 h),30 h 쉼의 몫,µAh,7.7,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 긴 쉼 먼저 (50 → 30 → 15 → 5 h),15 h 쉼의 몫,µAh,5.2,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 긴 쉼 먼저 (50 → 30 → 15 → 5 h),5 h 쉼의 몫,µAh,1.6,C-BA@Pt,판독,fig_S4,쌓은 막대의 칸 높이 · ± 0.1
+1 M NaPF6 EC:DEC · 긴 쉼 먼저 (50 → 30 → 15 → 5 h),네 쉼의 손실 합,µAh,32,C-BA@Pt,인쇄,fig_S4,오차 막대 ± 19.5 (판독)
+1 M NaPF6 PC · C-BA@Pt,1 h 쉰 뒤의 손실 (CV),µAh,0.21,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 PC · C-BA@Pt,5 h 쉰 뒤의 손실 (CV),µAh,1.19,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 PC · C-BA@Pt,10 h 쉰 뒤의 손실 (CV),µAh,3.4,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 PC · C-BA@Pt,15 h 쉰 뒤의 손실 (CV),µAh,3.73,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 EC:DEC · C-BA@Pt,1 h 쉰 뒤의 손실 (CV),µAh,0.09,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 EC:DEC · C-BA@Pt,5 h 쉰 뒤의 손실 (CV),µAh,0.41,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 EC:DEC · C-BA@Pt,10 h 쉰 뒤의 손실 (CV),µAh,1.34,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 EC:DEC · C-BA@Pt,15 h 쉰 뒤의 손실 (CV),µAh,1.58,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 PC · C-SP@Pt,24 h 쉰 뒤의 손실 (CV),µAh,0.6,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 EC:DEC · C-SP@Pt,24 h 쉰 뒤의 손실 (CV),µAh,0.94,0.5 mV/s · 셀 하나,판독,fig_S3,± 0.02 · 재는 법은 그림 설명 (CV) 대로 · SI p.3 e 는 정전류 절차
+1 M NaPF6 PC,50 h 손실 ÷ 첫 환원 용량,%,25,C-BA@Pt · 150 µL,판독,fig_S6 (b),오차 막대 ± 19 · 글은 20–50 %
+1 M NaPF6 EC:PC,50 h 손실 ÷ 첫 환원 용량,%,52,C-BA@Pt · 150 µL,판독,fig_S6 (b),오차 막대 ± 6 · 글은 20–50 %
+1 M NaPF6 EC:DEC,50 h 손실 ÷ 첫 환원 용량,%,16,C-BA@Pt · 150 µL,판독,fig_S6 (b),오차 막대 ± 14 · 글은 20–50 %
+1 M NaPF6 PC,1 회까지의 누적 환원 용량,µAh,226,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 PC,5 회까지의 누적 환원 용량,µAh,285,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 PC,6 회까지의 누적 환원 용량,µAh,293,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 PC,25 회까지의 누적 환원 용량,µAh,356,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:DEC,1 회까지의 누적 환원 용량,µAh,108,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:DEC,5 회까지의 누적 환원 용량,µAh,145,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:DEC,6 회까지의 누적 환원 용량,µAh,153,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:DEC,25 회까지의 누적 환원 용량,µAh,219,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:PC,1 회까지의 누적 환원 용량,µAh,46,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:PC,5 회까지의 누적 환원 용량,µAh,65,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:PC,6 회까지의 누적 환원 용량,µAh,69,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 EC:PC,25 회까지의 누적 환원 용량,µAh,115,C-BA@Pt,판독,fig_S6 (a),± 1 · 6 회에 쉰 뒤의 큰 환원이 안 보임
+1 M NaPF6 PC,50 h 쉰 바로 뒤 (6 회) 의 환원 용량,µAh,65,C-BA@Pt,판독,fig_3 (a) · fig_S8,± 1
+1 M NaPF6 EC:PC,50 h 쉰 바로 뒤 (6 회) 의 환원 용량,µAh,28,C-BA@Pt,판독,fig_3 (a) · fig_S8,± 1
+1 M NaPF6 EC:DEC,50 h 쉰 바로 뒤 (6 회) 의 환원 용량,µAh,24,C-BA@Pt,판독,fig_3 (a) · fig_S8,± 1
+1 M NaPF6 PC,15 h 쉰 뒤 첫 훑기의 환원 봉우리,V vs Na+/Na,0.94,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02 · 전류 figure-read ≈ -0.025 mA
+1 M NaPF6 EC:PC,15 h 쉰 뒤 첫 훑기의 환원 봉우리,V vs Na+/Na,0.85,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02 · 전류 figure-read ≈ -0.041 mA
+1 M NaPF6 EC:DEC,15 h 쉰 뒤 첫 훑기의 환원 봉우리,V vs Na+/Na,0.75,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02 · 전류 figure-read ≈ -0.0064 mA
+물,환원 전위,V vs Na+/Na,1.1,저자의 말 (ca.),인쇄,fig_S1,측정이 아니라 설명
+1 M NaPF6 EC:DEC,상대 함량 C 1s -C-C-,%,13,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 C 1s -CF2,%,6,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 C 1s -C-O-,%,3,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 C 1s -CO2/-CO3,%,4,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 O 1s CO/CO2,%,12,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 Na 2s Na+,%,15,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 F 1s NaF,%,3,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 F 1s NaxPOyFz,%,10,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 P 2p -POyFz,%,16,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 EC:DEC,상대 함량 P 2p -PF6,%,18,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 C 1s -C-C-,%,16,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 C 1s -CF2,%,0,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 C 1s -C-O-,%,8,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 O 1s CO/CO2,%,5,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 Na 2s Na+,%,13,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 F 1s NaF,%,3,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 F 1s -CF2,%,23,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 P 2p -POyFz,%,7,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,상대 함량 P 2p -PF6,%,25,C-SP@Cu · CV 10 회 · 2.0 V · DMC 로 씻음 · 1090 eV,인쇄,fig_S9,저자의 이름표
+1 M NaPF6 PC,결합 에너지 F 1s -CF2 이름표 봉우리,eV,688.25,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 PC,결합 에너지 F 1s NaF 이름표 어깨,eV,684.9,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 NaF + PC,결합 에너지 F 1s 큰 봉우리,eV,687.4,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 NaF + PC,결합 에너지 F 1s NaF,eV,684.5,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 EC:DEC,결합 에너지 F 1s NaxPOyFz,eV,687.1,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 EC:DEC,결합 에너지 F 1s NaF,eV,684.5,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 NaF + EC:DEC,결합 에너지 F 1s NaxPOyFz,eV,686.95,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 NaF + EC:DEC,결합 에너지 F 1s NaF,eV,684.4,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_8,± 0.1–0.2
+1 M NaPF6 PC · EC:DEC,결합 에너지 C 1s 점선 C-C,eV,284.9,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 PC · EC:DEC,결합 에너지 C 1s 점선 C-O,eV,286.5,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 PC · EC:DEC,결합 에너지 C 1s 점선 C=O,eV,289.9,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 PC · EC:DEC,결합 에너지 C 1s 점선 CF2,eV,293.1,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 네 시료,결합 에너지 C 1s 점선 C-C,eV,285.0,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S11,± 0.1–0.2
+1 M NaPF6 네 시료,결합 에너지 C 1s 점선 C-O,eV,286.4,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S11,± 0.1–0.2
+1 M NaPF6 네 시료,결합 에너지 C 1s 점선 C=O,eV,289.6,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S11,± 0.1–0.2
+1 M NaPF6 네 시료,결합 에너지 C 1s 점선 CF2,eV,293.4,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S11,± 0.1–0.2
+1 M NaPF6 PC · EC:DEC,결합 에너지 O 1s -CO · -CO2,eV,531.7,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 PC,결합 에너지 Na 2s Na+,eV,64.1,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 EC:DEC,결합 에너지 Na 2s Na+,eV,63.8,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 NaF + PC,결합 에너지 Na 2s Na+,eV,63.5,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S11,± 0.1–0.2
+1 M NaPF6 NaF + EC:DEC,결합 에너지 Na 2s Na+,eV,63.8,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S11,± 0.1–0.2
+1 M NaPF6 PC,결합 에너지 P 2p NaPF6,eV,139.3,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 EC:DEC,결합 에너지 P 2p NaPF6,eV,139.7,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 PC,결합 에너지 P 2p PF3 (2p3/2) 이름표 1,eV,134.1,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 EC:DEC,결합 에너지 P 2p PF3 (2p3/2) 이름표 1,eV,134.3,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 PC,결합 에너지 P 2p PF3 (2p3/2) 이름표 2,eV,127.7,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+1 M NaPF6 EC:DEC,결합 에너지 P 2p PF3 (2p3/2) 이름표 2,eV,127.2,1090 eV · C-C 285 eV 로 맞춤 · C-SP@Cu,판독,fig_S10,± 0.1–0.2
+Na2O,결합 에너지 O 1s,eV,529.70,보이지 않았다는 봉우리,인쇄,fig_S10,캡션
+SEI 의 C-C,결합 에너지 C 1s,eV,285,보정 기준,인쇄,txt_sp4_xps_method,SI p.4
+1 M NaPF6 PC,첫 훑기의 환원 봉우리,V vs Na+/Na,0.65,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02
+1 M NaPF6 EC:PC,첫 훑기의 환원 봉우리,V vs Na+/Na,0.50,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02
+1 M NaPF6 EC:DEC,첫 훑기의 환원 봉우리 (앞),V vs Na+/Na,1.24,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02
+1 M NaPF6 EC:DEC,첫 훑기의 환원 봉우리 (뒤),V vs Na+/Na,0.77,0.5 mV/s · C-BA@Pt · 두 극,판독,fig_S1,± 0.02
+1 M NaPF6 EC:DEC,50 h 쉼에서 가장 낮은 셀 전압,V vs Na+/Na,1.30,C-BA@Pt · 두 극,판독,fig_1,± 0.01
+1 M NaPF6 EC:DEC,50 h 쉼 끝의 셀 전압,V vs Na+/Na,1.46,C-BA@Pt · 두 극,판독,fig_1,± 0.01
+1 M NaPF6 PC,F 1s 높이 비 NaF ÷ 큰 봉우리,,0.25,1090 eV · C-SP@Cu,판독,fig_8,± 0.05 · 바탕 안 뺌
+1 M NaPF6 NaF + PC,F 1s 높이 비 NaF ÷ 큰 봉우리,,0.75,1090 eV · C-SP@Cu,판독,fig_8,± 0.05 · 바탕 안 뺌
+1 M NaPF6 EC:DEC,F 1s 높이 비 NaF ÷ 큰 봉우리,,0.49,1090 eV · C-SP@Cu,판독,fig_8,± 0.05 · 바탕 안 뺌
+1 M NaPF6 NaF + EC:DEC,F 1s 높이 비 NaF ÷ 큰 봉우리,,0.44,1090 eV · C-SP@Cu,판독,fig_8,± 0.05 · 바탕 안 뺌
+1 M NaPF6 PC · Na 금속,첫 환원 용량,µAh,190,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_S7 (c),± 2 · 표 S1 은 252
+1 M NaPF6 EC:PC · Na 금속,첫 환원 용량,µAh,33,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_S7 (c),± 2 · 표 S1 은 39
+1 M NaPF6 EC:PC · Na 금속,첫 환원 용량,µAh,32,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_7 (a),± 2 · 표 S1 은 39
+1 M NaPF6 EC:PC · Na 금속,첫 환원 용량,µAh,15,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_S8 (c),± 1 · 표 S1 은 39
+1 M NaPF6 EC:PC · Na 금속,50 h 쉰 바로 뒤 (6 회) 의 환원 용량,µAh,10,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (a),± 1 · 그림 S8c 는 약 15 · 그림 6b 의 손실 40.9 보다 작음
+1 M NaPF6 EC:PC · Na 금속,30 h 쉰 바로 뒤 (11 회) 의 환원 용량,µAh,8,C-BA@Pt · 30 °C · 긴 쉼 먼저,판독,fig_6 (a),± 1 · 그림 S8c 는 약 6 · 그림 6b 의 손실 23.3 보다 작음

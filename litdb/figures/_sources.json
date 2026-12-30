@@ -7620,5 +7620,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "ma2021_sei_dissolution_mitigation_naf_na2co3_solubility": {
+  "figures": 42,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
