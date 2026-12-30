@@ -1,0 +1,28 @@
+1 term that sets the key (4x4x4):
+   Zn binding + far hop | escape term absent
+   Al binding + far hop | gap between the two terms >0.20 eV
+   Ga binding + far hop | gap between the two terms >0.20 eV
+   Mg binding + far hop | gap between the two terms >0.20 eV
+   Cl binding + far hop | gap between the two terms >0.20 eV
+   Br binding + far hop | gap between the two terms >0.20 eV
+2 change of the key, 3x3x3 -> 4x4x4 (eV):
+   Zn key +<0.02 | binding +<0.02 | far hop -<0.02
+   Al key -<0.02 | binding -<0.02 | far hop -<0.02
+   Ga key -<0.02 | binding -<0.02 | far hop -<0.02
+   Mg key +0.10-0.20 | binding +0.10-0.20 | far hop -<0.02
+   Cl key +0.05-0.10 | binding +0.05-0.10 | far hop -<0.02
+   Br key +0.05-0.10 | binding +0.05-0.10 | far hop -<0.02
+  order by raw key, 3x3x3: Mg < Zn < Br < Cl < Al < Ga
+  order by raw key, 4x4x4: Zn < Mg < Al < Ga < Br < Cl
+  pairs apart by more than 0.05 eV in both cells that reverse: none
+3 other arrangements close to the lowest (3x3x3):
+   Zn of 9 | within 0.05 / 0.10 / 0.15 eV: 1 / 2 / 3
+   Al of 104 | within 0.05 / 0.10 / 0.15 eV: 1 / 3 / 6
+   Ga of 104 | within 0.05 / 0.10 / 0.15 eV: 1 / 2 / 6
+   Mg of 9 | within 0.05 / 0.10 / 0.15 eV: 0 / 0 / 2
+   Cl of 5 | within 0.05 / 0.10 / 0.15 eV: 0 / 0 / 0
+   Br of 5 | within 0.05 / 0.10 / 0.15 eV: 0 / 0 / 0
+4 ties (< 0.05 eV), 3x3x3: Zn-Mg, Al-Ga, Al-Cl, Ga-Cl, Cl-Br
+4 ties (< 0.05 eV), 4x4x4: Al-Ga, Al-Mg, Al-Br, Ga-Mg, Ga-Br, Cl-Br
+5 (Mg - Zn) energy difference, change with the cell: lowest arrangement 0.05-0.10 | released state 0.02-0.05 eV
+  released vacancy site, same for both: True

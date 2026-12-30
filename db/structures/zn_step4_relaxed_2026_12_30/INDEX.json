@@ -1,0 +1,116 @@
+{
+ "schema": "zn_relaxed/v1",
+ "_설명": "4 단계 (물을 하나씩 떼기) 에서 종마다 자유 에너지가 가장 낮은 구조. 에너지는 여기 없다 — 판독 zn_step4_reading_2026_12_30.json",
+ "세트": "zn_step4_2026_12_28",
+ "봉인": "3e1b7e4be5acaf85c3198458543d84223bf31a484ec4a546648e95d9c1e04e7b",
+ "종": {
+  "h2o": {
+   "파일": "h2o.xyz",
+   "잡": "받은 구조",
+   "파일_sha256": "e453a9705d193b71e00809d780899df420c0fde0e38031dc2f9ee612ad3a7896",
+   "원본_sha256": "db3aa4cb8cfa9c79b9641c584d9ea9d729ab7ea1d9656a42d464cf1df616368c"
+  },
+  "coo_w5": {
+   "파일": "coo_w5.xyz",
+   "잡": "받은 구조",
+   "파일_sha256": "c7a2a323aa3ab5cfba1879078c35dbf61938f16b376288621527cc83b5017df7",
+   "원본_sha256": "210cc516d26993a47f6bb31a536c57ada94649219ff5dff9a703fc67626540d6"
+  },
+  "w6": {
+   "파일": "w6.xyz",
+   "잡": "w6__A3_opt",
+   "파일_sha256": "990b6d87da8c21b2934006322416564ddcb47747a172dd4ada0ec694f0c3aaa9",
+   "원본_sha256": "645a33a41473084ae92cc0dc4273f2fd785bc0714332f60ef5d4664087419b2e"
+  },
+  "w5": {
+   "파일": "w5.xyz",
+   "잡": "w5__B1_opt",
+   "파일_sha256": "5e031afe5e9df8e79e8c7197511da4e6867d823f30e8650cc00116de4a1e1ec3",
+   "원본_sha256": "e00fdca347edf009662319dda60610dd6ae986f3b9d69d30c8c7f83a748ffed1"
+  },
+  "coo_w4": {
+   "파일": "coo_w4.xyz",
+   "잡": "coo_w4__B8_opt",
+   "파일_sha256": "87d5c3206f954d3824e4f56ff1d9e29ee8e2d1b05bdc6fce1ee95a533d472fa3",
+   "원본_sha256": "65ec005547ab69ecd731bc69af813005f3925104daea43e4d108209b8ee053a4"
+  },
+  "w5_out1": {
+   "파일": "w5_out1.xyz",
+   "잡": "w5_out1__A9_opt",
+   "파일_sha256": "8041c04f51601179f18d9c6f299b211d252cc51d775ef2a4dc1cecb8bf89961a",
+   "원본_sha256": "2b851c3c745e170d83df4a6bd068e9be35563c52d8b3000dd5b21ab1c38d295f"
+  },
+  "coo_w4_out1": {
+   "파일": "coo_w4_out1.xyz",
+   "잡": "coo_w4_out1__B14_opt",
+   "파일_sha256": "bfd50d399b334961c08715d285370352ab00aa466f19e3c408f49625c561777d",
+   "원본_sha256": "5c882e46e6854e3dc4a9f580fa6be3bb27fbcc3f029745dee063da982450ed9b"
+  },
+  "w4": {
+   "파일": "w4.xyz",
+   "잡": "w4__A2_opt",
+   "파일_sha256": "6a0ed3fc4fe40c10bc428cae788ee6f86bc22af4260809f63902bd357d285734",
+   "원본_sha256": "428b6427bb530e4077cba7e65d6c4c04c9ddd308137c53c7df84a6aabcdf4a29"
+  },
+  "coo_w3": {
+   "파일": "coo_w3.xyz",
+   "잡": "coo_w3__B20_opt",
+   "파일_sha256": "a01707042154399d94a8797e6d2ee1b03c0ec8e54fedde2af662fa862b341969",
+   "원본_sha256": "ef57e59c62cec3714fa2eb0250cca9b8834d1a1527efa66822def036545e3401"
+  },
+  "w4_out2": {
+   "파일": "w4_out2.xyz",
+   "잡": "w4_out2__A4_opt",
+   "파일_sha256": "0b63b8b2e63b796b64968056df84d7b62fcb888473481358d8e7dbe8b7ba7581",
+   "원본_sha256": "3c864356d2f9d81cba175c88a5e1d10be918d32fca12fadd6d1fe86c8eea33f4"
+  },
+  "coo_w3_out2": {
+   "파일": "coo_w3_out2.xyz",
+   "잡": "coo_w3_out2__A12_opt",
+   "파일_sha256": "ae5821ed4cda95a113a9d43db7ddd4c5d69ec977768ee42185b3f449f34b4ae9",
+   "원본_sha256": "392e39a9c905ac8b10651b60a3fbb2e2ad43505c503d5e04816342a08e418443"
+  },
+  "w3": {
+   "파일": "w3.xyz",
+   "잡": "w3__A3_opt",
+   "파일_sha256": "6c9afa3503296865f830e8bb09536fd9af71ed350a944e299b2910ecd4e6b3b2",
+   "원본_sha256": "a522799f237c2246a3b606e98f3927833880360c6446db0dfe0fdc3e5b572a80"
+  },
+  "coo_w2": {
+   "파일": "coo_w2.xyz",
+   "잡": "coo_w2__A7_opt",
+   "파일_sha256": "ac06a23275e9d614401c313bd2f7d499695e023b70a022124b51c4454e16569a",
+   "원본_sha256": "4a6b1857589ea04ed13362a5e21337fce76e07e26492b4603171ac8aa03bcd7c"
+  },
+  "w2": {
+   "파일": "w2.xyz",
+   "잡": "w2__A1_opt",
+   "파일_sha256": "362c2b461be12f898db29ccba8defccc9d1d2deb9ace56bf3cc03e1bde0ceb9f",
+   "원본_sha256": "d91519202a6fc19a8bd7a81811bb23b7bcd4b41aeaf0e6cc61c98e60d81b3f19"
+  },
+  "coo_w1": {
+   "파일": "coo_w1.xyz",
+   "잡": "coo_w1__A2_opt",
+   "파일_sha256": "aca14599ba04fc6f5f66dbe76aa0a35d966ebcec6b0022aa2df28528de481910",
+   "원본_sha256": "da3a716e231462f83a6f465fcd98f76bdc5b5f22639e4dbce1000b7df58c0e41"
+  },
+  "w1": {
+   "파일": "w1.xyz",
+   "잡": "w1__A1_opt",
+   "파일_sha256": "a2734aab3255b8f04a575a795aceabb10efa8d9d8bf85b81007e9d2e80e1c4f3",
+   "원본_sha256": "f29a366db29e126fca1b29971ac35c810643e61f1a9913838c2d2505317b29dc"
+  },
+  "coo_w0": {
+   "파일": "coo_w0.xyz",
+   "잡": "coo_w0__A1_opt",
+   "파일_sha256": "0b56f8c8c012118511ed376fca2173230d4a4ed2acc9cc85f15142fa2884dc1b",
+   "원본_sha256": "86a870d008bbf91d226f1c7de1c430c18ea4b2b796f7980d6d4031ffe9749ba7"
+  },
+  "zn": {
+   "파일": "zn.xyz",
+   "잡": "받은 구조",
+   "파일_sha256": "8ba842f64c63ccac985a4e711ccffbb4c87a66a90f5c3e52703f31811594d61b",
+   "원본_sha256": "f5fe6127c3803d131fdabdf9bbc0271327a5ec9eecc7febc2a062afbccbf2702"
+  }
+ }
+}

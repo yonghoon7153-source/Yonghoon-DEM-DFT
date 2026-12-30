@@ -1,0 +1,6 @@
+pw.x 7.4 (CPU) memory estimate only, read and stopped; no SCF result. Undoped Li2S supercells, PBE, GBRV, 60/480 Ry, gaussian 0.005 Ry, nosym.
+cell                atoms  electrons  bands  k points          "Estimated max dynamical RAM per process"
+3x3x3 primitive     81     324        194    3x3x3 (14 used)   12.52 GB
+4x4x4 primitive     192    768        460    2x2x2 (8 used)    47.49 GB
+4x4x4 primitive     192    768        460    Gamma             19.77 GB
+For scale: the stage-0 job E4_Zr8c (78 atoms, 3x3x3) printed 11.52 GB and the GPU showed at most 18.0 GB in use while the stage-0 jobs ran (db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s04/gpumem.csv).
