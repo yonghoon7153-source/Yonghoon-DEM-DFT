@@ -1,0 +1,7 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+axis 0 AM_width 0.25 analytical AM inside=0.25000 lid=0.25000 p=.300 solid=1 -> read 0.25000484 0.30000217 GPa 0.999999998 ref_void=-0.00932162
+one step lid and floor, measured AM lid ratio 0.1499934 0.14999341 0.03906526
+mixed signs p_inside=0.222488794 undefined=True
+axis 2 AM_width 0.50 analytical AM inside=0.50000 lid=0.00000 p=.300 solid=1 -> read 0.50000645 0.30000411 GPa 0.999999986 ref_void=-0.00728413
+axis 2 AM_width 0.25 analytical AM inside=0.00000 lid=0.00000 p=.300 solid=1 -> read 0.00000000 0.30000024 GPa 0.999999998 ref_void=-0.00932162

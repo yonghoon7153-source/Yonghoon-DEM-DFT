@@ -1,0 +1,33 @@
+Independent predictions, decimal text; three or more repeats required.
+inside8 {"err": ["0.0499785", "0.0334620"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "8", "rms": "0.00000", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+outside8 {"err": ["0.0500251", "0.0334932"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.00000", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+inside12 {"err": ["0.0746765", "0.0499980"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.00000", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+outside12 {"err": ["0.0746998", "0.0500136"], "few": true, "friction": [false, false], "line": [true, true], "neff": "4", "old": [true, true], "result": "grid", "rms": "0.00000", "se": [[false, false], [false, false]], "speed": false}
+seed0 {"err": ["0.06990", "0.04680"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.000", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+seed1 {"err": ["0.06990000", "0.04680000"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.000000", "runs": 5, "se": [[false, false], [false, false]], "speed": false}
+seed2 {"err": ["0.06990", "0.04680"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.000", "runs": 5, "se": [[false, false], [false, false]], "speed": false}
+seed3 {"err": ["0.06990000", "0.04680000"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.000000", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+seed4 {"err": ["0.06990", "0.04680"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.000", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+seed5 {"err": ["0.06990000", "0.04680000"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.000000", "runs": "box", "se": [[false, false], [false, false]], "speed": false}
+scatter0 {"err": ["0.0745134", "0.0498888"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0.01599", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+scatter1 {"err": ["0.07456", "0.04992"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "scatter", "rms": "0.016", "se": [[false, false], [false, false]], "speed": false}
+scatter2 {"err": ["0.07456466", "0.04992312"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "scatter", "rms": "0.016001", "se": [[false, false], [false, false]], "speed": false}
+missing1 {"err": ["0.0233", "0.0156"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "8", "rms": "0.00", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+missing2 {"err": ["0.0233", "0.0156"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "8", "rms": "0.00", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+missing3 {"result": "HOLD"}
+missing5 {"result": "HOLD"}
+no_base {"result": "HOLD"}
+fallback_pass {"err": ["0.0525", "0.035"], "friction": [false, false], "line": [false, false], "old": [true, true], "result": "12", "rms": "0.00", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+fallback_fail5 {"err": ["0.0840", "0.056"], "few": true, "friction": [false, false], "line": [false, false], "neff": "5", "old": [true, true], "result": "grid", "rms": "0.00", "se": [[false, false], [false, false]], "speed": false}
+fallback_fail6 {"err": ["0.0840", "0.056"], "few": false, "friction": [false, false], "line": [false, false], "neff": "6", "old": [true, true], "result": "grid", "rms": "0.00", "se": [[false, false], [false, false]], "speed": false}
+line_equal {"err": ["0.058250", "0.039000"], "friction": [false, false], "line": [false, false], "old": [true, true], "result": "12", "rms": "0.0000", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+line_under {"err": ["0.0582500000", "0.0390000000"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "12", "rms": "0E-8", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+line_over {"err": ["0.0582500000", "0.0390000000"], "friction": [false, false], "line": [false, false], "old": [true, true], "result": "12", "rms": "0E-8", "runs": 3, "se": [[false, false], [false, false]], "speed": false}
+one_high {"err": ["0.04622416890532784396758684845183304396573721942273736172522523856", "0.03094837059755855647615256806217148008006440442037351257139543869"], "friction": [false, false], "line": [true, true], "old": [true, true], "result": "8", "rms": "0.004919349550499537332100182071208807717969360391145356593395973940", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+limits_equal {"err": ["0.525", "0.35"], "few": true, "friction": [false, false], "line": [false, false], "neff": "4", "old": [true, true], "result": "grid", "rms": "0.00", "se": [[false, false], [false, false]], "speed": false}
+limits_over {"err": ["0.525", "0.35"], "few": true, "friction": [true, true], "line": [false, false], "neff": "4", "old": [true, true], "result": "grid", "rms": "0.00", "se": [[false, false], [false, false]], "speed": true}
+limits_near {"err": ["0.525", "0.35"], "few": true, "friction": [true, true], "line": [false, false], "neff": "4", "old": [true, true], "result": "grid", "rms": "0.00", "se": [[false, false], [false, false]], "speed": true}
+fixed {"err": ["0.000", "0.000"], "friction": [false, false], "line": [false, false], "old": [true, true], "result": "8", "rms": "0.0", "runs": 8, "se": [[true, true], [true, true]], "speed": false}
+no_aux {"err": ["0.0233", "0.0156"], "friction": [null, null], "line": [true, true], "old": [true, true], "result": "8", "rms": "0.00", "runs": 8, "se": [[false, false], [false, false]], "speed": null}
+solid_only {"err": ["0.0233", "0.0156"], "friction": [false, false], "line": [true, true], "old": [true, false], "result": "8", "rms": "0.00", "runs": 8, "se": [[false, false], [false, false]], "speed": false}
+different {"err": ["0.420", "0.28"], "few": true, "friction": [false, false], "line": [true, false], "neff": "4", "old": [true, true], "result": "grid", "rms": "0.00", "se": [[false, false], [false, false]], "speed": false}

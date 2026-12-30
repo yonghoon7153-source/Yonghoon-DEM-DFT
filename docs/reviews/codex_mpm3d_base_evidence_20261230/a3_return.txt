@@ -1,0 +1,10 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+confined: Jref Jtest Jrel_err eq_Y_ratio tauZZ_ref tauZZ_test; shear: same and tauXZ_ref tauXZ_test
+compression 1000 0.60653065971 0.60653092978 4.4526107512e-07 1.0000050696 -13.414952381 -13.414942127
+shear 1000 1 1.0000010318 1.0317718129e-06 1.0000008894 0.24582277456 0.24582298747
+compression 4000 0.60653065971 0.60653384487 5.2514336861e-06 1.0000034606 -13.414952381 -13.414815451
+shear 4000 1 0.99997832764 -2.1672359326e-05 1.0000000212 0.24583440756 0.24583451987
+shell n=200 points=216 p_exact=0.5907783296 p_boundary=0.5907770055 p_integral=0.5907784003 sigma_r_outer=2.29983377e-06 max_dJrel=1.30915682e-07 max_deqrel=8.57650393e-06
+shell n=1000 points=216 p_exact=0.5907783296 p_boundary=0.5907758926 p_integral=0.5907784961 sigma_r_outer=1.25587335e-06 max_dJrel=6.60539274e-07 max_deqrel=9.33436351e-06
+outside_increment_range gamma=1 in one step J=0.9957840324 tau_eq_over_Y=0.9537091368

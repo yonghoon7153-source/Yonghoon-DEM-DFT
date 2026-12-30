@@ -1,0 +1,12 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+w/u 2.0 iter 33 lam/u 1.99999614 lid/u 2.49999614 Tx/u 0.74999884 pair_tau_x/u -0.39999923 final_vx/u [0.19999962 0.34999961]
+combined rows delta_KE -1.996736281 W 2.244860635 pair_rub wall_rub gap stop [5.99998814e-02 1.82968170e+00 3.86300000e-06 2.35191150e+00] energy_residual/u^2 -2.50353178e-08 max_over_own_cone/u 0
+independent lid ratios [0.3 0.3] floor [0.17 0.17]
+w/u 0.1 iter 35 lam/u 1.99999828 lid/u 2.49999828 Tx/u 0.29999979 pair_tau_x/u -0.19999979 final_vx/u [0.0999999 0.1      ]
+combined rows delta_KE -2.317468865 W 0.004696678538 pair_rub wall_rub gap stop [2.06000000e-08 6.14999180e-02 1.71690000e-06 2.26066391e+00] energy_residual/u^2 -2.08287148e-08 max_over_own_cone/u 0
+independent lid ratios [0.28284271 0.3       ] floor [0.17 0.17]
+w/u -2.0 iter 33 lam/u 1.99999614 lid/u 2.49999614 Tx/u -0.74999884 pair_tau_x/u 0.39999923 final_vx/u [-0.19999962 -0.34999961]
+combined rows delta_KE -2.218276918 W 2.247178123 pair_rub wall_rub gap stop [5.99998814e-02 2.05353983e+00 3.86300000e-06 2.35191149e+00] energy_residual/u^2 -1.9343009e-08 max_over_own_cone/u 0
+independent lid ratios [0.3 0.3] floor [0.17 0.17]
+edge: slip speed 0.0 reported slipping 1.0 rub 0.0

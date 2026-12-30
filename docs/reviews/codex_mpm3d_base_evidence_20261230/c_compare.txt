@@ -1,0 +1,97 @@
+windows {'8': 8260, '12': 12380, '14': 14440} yield {'mu05': 0.426, 'mu00': 0.556} runs 14
+actual factors 8 and 12 2.3333333333333335 1.5555555555555556
+gap limits from t {3: 0.028462581254742946, 5: 0.05695745065144777, 8: 0.08456659619450317}
+sets: name expected actual | runs expected actual | changes | errors expected actual (8,12)
+inside8 8 12 | 8 3 | result,runs | 0.0499785,0.033462 0.05005,0.03336666667
+  changes [('result', '8', '12'), ('runs', 8, 3)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+outside8 12 12 | 3 3 | = | 0.0500251,0.0334932 0.05009666667,0.03339777778
+inside12 12 12 | 3 3 | = | 0.0746765,0.049998 0.07478333333,0.04985555556
+outside12 grid 12 | - 3 | result | 0.0746998,0.0500136 0.07480666667,0.04987111111
+  changes [('result', 'grid', '12')]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+seed0 12 12 | 3 3 | = | 0.0699,0.0468 0.07,0.04666666667
+seed1 12 12 | 5 3 | runs | 0.0699,0.0468 0.07,0.04666666667
+  changes [('runs', 5, 3)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.028 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+seed2 12 12 | 5 5 | = | 0.0699,0.0468 0.07,0.04666666667
+seed3 12 12 | 8 5 | runs | 0.0699,0.0468 0.07,0.04666666667
+  changes [('runs', 8, 5)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.056 다르다 → 평균을 ±0.05 안에 두려면 충전 다섯 [짝 하나로 본 어림]']
+seed4 12 12 | 8 8 | = | 0.0699,0.0468 0.07,0.04666666667
+seed5 12 12 | box 8 | runs | 0.0699,0.0468 0.07,0.04666666667
+  changes [('runs', 'box', 8)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.084 다르다 → 평균을 ±0.05 안에 두려면 충전 여덟 [짝 하나로 본 어림]']
+scatter0 12 12 | 3 3 | = | 0.0745134,0.0498888 0.07462,0.04974666667
+scatter1 scatter scatter | - - | = | 0.07456,0.04992 0.07466666667,0.04977777778
+scatter2 scatter scatter | - - | = | 0.07456466,0.04992312 0.07467133333,0.04978088889
+missing1 8 8 | 8 8 | = | 0.0233,0.0156 0.02333333333,0.01555555556
+missing2 8 8 | 8 8 | = | 0.0233,0.0156 0.02333333333,0.01555555556
+missing3 HOLD HOLD | - - | = |  
+missing5 HOLD HOLD | - - | = |  
+no_base HOLD HOLD | - - | = |  
+fallback_pass 12 12 | 3 3 | = | 0.0525,0.035 0.0525,0.035
+fallback_fail5 grid grid | - - | = | 0.084,0.056 0.084,0.056
+fallback_fail6 grid grid | - - | = | 0.084,0.056 0.084,0.056
+line_equal 12 12 | 3 3 | line | 0.05825,0.039 0.05833333333,0.03888888889
+  changes [('line', [False, False], [True, True])]
+line_under 12 12 | 3 3 | = | 0.05825,0.039 0.05833333333,0.03888888889
+line_over 12 12 | 3 3 | line | 0.05825,0.039 0.05833333333,0.03888888889
+  changes [('line', [False, False], [True, True])]
+one_high 8 8 | 8 8 | = | 0.04622416891,0.0309483706 0.0462902979,0.0308601986
+limits_equal grid grid | - - | old,friction,speed | 0.525,0.35 0.525,0.35
+  changes [('old', [True, True], [False, True]), ('friction', [False, False], [False, True]), ('speed', False, True)]
+  side arms {'s202_c8_mu00': {'one': 's202_c8', 'two': 's202_c8_mu00', 'share': 0.04999999999999993, 'solid': 0.0, 'grains': 4.0, 'same_way': 1.0, 'inside': {'share': True, 'solid': True}, 'met': True}, 's202_c8_am025': {'one': 's202_c8', 'two': 's202_c8_am025', 'share': 0.0, 'solid': 0.010000000000000009, 'grains': 0.0, 'same_way': 0.0, 'inside': {'share': True, 'solid': False}, 'met': False}} {'s202_c8_slow': {'one': 's202_c8', 'two': 's202_c8_slow', 'share': 0.025000000000000022, 'solid': 0.0050000000000000044, 'grains': 4.0, 'same_way': 1.0, 'inside': {'share': False, 'solid': False}, 'met': False}}
+limits_over grid grid | - - | old | 0.525,0.35 0.525,0.35
+  changes [('old', [True, True], [False, True])]
+limits_near grid grid | - - | old | 0.525,0.35 0.525,0.35
+  changes [('old', [True, True], [False, True])]
+fixed 8 8 | 8 8 | = | 0,0 0,0
+no_aux 8 8 | 8 8 | = | 0.0233,0.0156 0.02333333333,0.01555555556
+solid_only 8 8 | 8 8 | = | 0.0233,0.0156 0.02333333333,0.01555555556
+different grid grid | - - | = | 0.42,0.28 0.42,0.28
+blind sets 32 discrepancies by field {'result': 2, 'runs': 4, 'line': 2, 'old': 3, 'friction': 1, 'speed': 1}
+pack_.0282 12 12 | 5 3 | runs | 0.0699,0.0468 0.07,0.04666666667
+  changes [('runs', 5, 3)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.028 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+pack_.0565 12 12 | 8 5 | runs | 0.0699,0.0468 0.07,0.04666666667
+  changes [('runs', 8, 5)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.056 다르다 → 평균을 ±0.05 안에 두려면 충전 다섯 [짝 하나로 본 어림]']
+pack_.0843 12 12 | box 8 | runs | 0.0699,0.0468 0.07,0.04666666667
+  changes [('runs', 'box', 8)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.084 다르다 → 평균을 ±0.05 안에 두려면 충전 여덟 [짝 하나로 본 어림]']
+pack_.0847 12 12 | box box | = | 0.0699,0.0468 0.07,0.04666666667
+false_grid_8_low 8 12 | 8 3 | result,runs | 0.0499552,0.0334464 0.05002666667,0.03335111111
+  changes [('result', '8', '12'), ('runs', 8, 3)]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+false_grid_12_high grid 12 | - 3 | result | 0.074793,0.050076 0.0749,0.04993333333
+  changes [('result', 'grid', '12')]
+  actual followup ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+line_switch 12 12 | 3 3 | line | 0.05825,0.039 0.05833333333,0.03888888889
+  changes [('line', [False, False], [True, True])]
+rule_yes_se 8 8 | 8 8 | se | 0.00699466,0.00468312 0.007004666667,0.004669777778
+  allowed to report SE: [True, True] vs actual False {'s101': {'part': 0.06999999999999995, 'left': 0.007004666666666549, 'ratio': 0.10006666666666506, 'met': False}, 's202': {'part': 0.06999999999999995, 'left': 0.007004666666666549, 'ratio': 0.10006666666666506, 'met': False}}
+  changes []
+rule_no_se 8 8 | 8 8 | = | 0.01398,0.00936 0.014,0.009333333333
+n5_fp grid grid | - - | = | 0.0945,0.063 0.0945,0.063
+n5_grid grid grid | - - | = | 0.21,0.14 0.21,0.14
+pack_scatter scatter scatter | - - | = | 0.07456,0.04992 0.07466666667,0.04977777778
+extra 12 discrepancies by field {'runs': 4, 'result': 2, 'line': 1, 'se': 1}
+end share .900 mean P .300 recount P .300 expected_read True actual read
+end share .900 mean P .300 recount P .30036 expected_read True actual READING_DIFFERS: loads by height: share 0.90000, 0.30036 GPa; the frame says 0.9, 0.3
+end share .900 mean P .303 recount P .300 expected_read True actual LOADS_DO_NOT_AGREE: 303.00 MPa inside, 300.00 under the lid: +1.00 %, 1 % allowed
+end share .900 mean P .303 recount P .30036 expected_read True actual READING_DIFFERS: loads by height: share 0.90000, 0.30036 GPa; the frame says 0.9, 0.3
+end share .900 mean P .30300001 recount P .300 expected_read False actual LOADS_DO_NOT_AGREE: 303.00 MPa inside, 300.00 under the lid: +1.00 %, 1 % allowed
+end share .900 mean P .30300001 recount P .30036 expected_read False actual READING_DIFFERS: loads by height: share 0.90000, 0.30036 GPa; the frame says 0.9, 0.3
+end share .901 mean P .300 recount P .300 expected_read True actual READING_DIFFERS: loads by height: share 0.90100, 0.30000 GPa; the frame says 0.9, 0.3
+end share .901 mean P .300 recount P .30036 expected_read True actual READING_DIFFERS: loads by height: share 0.90100, 0.30036 GPa; the frame says 0.9, 0.3
+end share .901 mean P .303 recount P .300 expected_read True actual READING_DIFFERS: loads by height: share 0.90100, 0.30000 GPa; the frame says 0.9, 0.3
+end share .901 mean P .303 recount P .30036 expected_read True actual READING_DIFFERS: loads by height: share 0.90100, 0.30036 GPa; the frame says 0.9, 0.3
+end share .901 mean P .30300001 recount P .300 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30000 GPa; the frame says 0.9, 0.3
+end share .901 mean P .30300001 recount P .30036 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30036 GPa; the frame says 0.9, 0.3
+end share .901001 mean P .300 recount P .300 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30000 GPa; the frame says 0.9, 0.3
+end share .901001 mean P .300 recount P .30036 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30036 GPa; the frame says 0.9, 0.3
+end share .901001 mean P .303 recount P .300 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30000 GPa; the frame says 0.9, 0.3
+end share .901001 mean P .303 recount P .30036 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30036 GPa; the frame says 0.9, 0.3
+end share .901001 mean P .30300001 recount P .300 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30000 GPa; the frame says 0.9, 0.3
+end share .901001 mean P .30300001 recount P .30036 expected_read False actual READING_DIFFERS: loads by height: share 0.90100, 0.30036 GPa; the frame says 0.9, 0.3

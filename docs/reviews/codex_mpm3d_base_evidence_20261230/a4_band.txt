@@ -1,0 +1,10 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+Analytic volume fraction=1, pressure=.300 GPa, AM share=.5 throughout height
+c cells points on_top_cut on_bottom_cut inside recount mean_agrees share_diff verdict
+8 72 9216 0 0 0.30000411 0.29999999 True 6.4689125e-06 read
+8 73 9344 64 64 0.30411375 0.29999999 False 6.4689125e-06 READING_DIFFERS: loads by height: share 0.50000, 0.30000 GPa; the frame says 0.5000064644505622, 0.3041137512446409
+12 108 13824 0 0 0.30000411 0.29999999 True 6.4689125e-06 read
+12 109 13952 0 64 0.30000411 0.29999999 True 6.4689125e-06 read
+14 126 16128 0 0 0.30000411 0.29999999 True 6.46891252e-06 read
+14 127 16256 0 64 0.30236634 0.29999999 True 6.46891253e-06 READING_DIFFERS: loads by height: share 0.50000, 0.30000 GPa; the frame says 0.5000064644505909, 0.30236634301233667

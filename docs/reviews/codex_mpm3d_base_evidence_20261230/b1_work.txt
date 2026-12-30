@@ -1,0 +1,20 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+[Taichi] Starting on arch=x64
+cells=12.000 mu=0.3 steps=4800 late lid/floor MPa 295.926719 295.923582 shear MPa 88.778016 88.777074 tau/Yshear=0.3609578 cap_fraction=1.0000000
+W=0.01985210511 W_relative_error=1.11e-15; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.0017311138 0.073498368 0.92408813 0 0.00032580033 0 0 0 0.00035658747 0.00034343901
+command gamma=0.0800000 mass-slope gamma=0.0107420
+cells=11.550 mu=0.3 steps=4620 late lid/floor MPa 276.600312 276.603065 shear MPa 82.980094 82.980920 tau/Yshear=0.3373844 cap_fraction=1.0000000
+W=0.01781050498 W_relative_error=-2.78e-15; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.0013280266 0.075243476 0.9228217 0 0.00063055703 0 0 0 -2.3756144e-05 -1.8989244e-05
+command gamma=0.0800000 mass-slope gamma=0.0099926
+cells=11.500 mu=0.3 steps=4620 late lid/floor MPa 270.825647 270.822375 shear MPa 81.247694 81.246713 tau/Yshear=0.3303407 cap_fraction=1.0000000
+W=0.01743629267 W_relative_error=-1.55e-15; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.0010616966 0.075507061 0.92281134 0 0.00089808287 0 0 0 -0.00027817878 -0.00027305747
+command gamma=0.0803471 mass-slope gamma=0.0098065
+cells=12.000 mu=1.5 steps=4800 late lid/floor MPa 273.511620 273.496856 shear MPa 232.399671 232.399433 tau/Yshear=0.9449015 cap_fraction=0.0000000
+W=0.04529887601 W_relative_error=-6.66e-16; fractions dK dU rub plastic stop gap pair damp residual reported_residual 0.00033414767 0.21857052 -6.0272139e-17 0.77041097 0.010954367 0 0 0 -0.00027000565 -0.00027464783
+command gamma=0.0800000 mass-slope gamma=0.0408713
+cells=11.550 mu=1.5 steps=4620 late lid/floor MPa 258.797644 258.803618 shear MPa 145.014905 145.014838 tau/Yshear=0.5896084 cap_fraction=0.0000000
+W=0.02899738583 W_relative_error=-8.88e-16; fractions dK dU rub plastic stop gap pair damp residual reported_residual 2.6310629e-05 0.14032132 -6.7513302e-17 0.83413316 0.058109002 0 0 0 -0.0325898 -0.0325864
+command gamma=0.0800000 mass-slope gamma=0.0232362
+cells=11.500 mu=1.5 steps=4620 late lid/floor MPa 251.515293 251.520365 shear MPa 131.820588 131.822232 tau/Yshear=0.5359623 cap_fraction=0.0000000
+W=0.02655277461 W_relative_error=-8.88e-16; fractions dK dU rub plastic stop gap pair damp residual reported_residual 2.4216357e-05 0.12996785 -7.0577323e-17 0.84003487 0.06966186 0 0 0 -0.0396888 -0.039684369
+command gamma=0.0803471 mass-slope gamma=0.0208944

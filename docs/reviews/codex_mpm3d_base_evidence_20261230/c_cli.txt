@@ -1,0 +1,31 @@
+SYNTHETIC ONLY, DEVELOPMENT_DATA_ONLY, physics_result false. No simulation or existing return.
+fixed text 8 8 cli EIGHT 8 rc 0 n 14
+  both-packing max error 8,12: text 0 0 cli 1.865174681e-14 1.243449788e-14
+  actual next ['단계 ⑤ 는 8 칸 · 충전 여덟 (카드 하루)', '두 충전의 몫이 8 칸에서 0.000 다르다', '함께 볼 것: 맞춘 항복의 순수 SE 기공이 8 칸에서도 창 안인지 (단계 ③ 의 8 칸 침대에서 읽는다 · 밖이면 항복을 8 칸에서 다시 맞추고 s202 를 그 값으로 한 번 더)', '함께 잴 것: 접촉 넓이와 되돌아옴은 8 ↔ 12 칸 한 짝으로 따로 (하중보다 격자에 예민하다)']
+inside8 text 8 8 cli TWELVE 3 rc 0 n 14
+  both-packing max error 8,12: text 0.0499785 0.033462 cli 0.05005 0.03336666667
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+outside8 text 12 3 cli TWELVE 3 rc 0 n 14
+  both-packing max error 8,12: text 0.0500251 0.0334932 cli 0.05009666667 0.03339777778
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+inside12 text 12 3 cli TWELVE 3 rc 0 n 14
+  both-packing max error 8,12: text 0.0746765 0.049998 cli 0.07478333333 0.04985555556
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+outside12 text grid - cli TWELVE 3 rc 0 n 14
+  both-packing max error 8,12: text 0.0746998 0.0500136 cli 0.07480666667 0.04987111111
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+fallback_fail6 text grid - cli GRID None rc 1 n 14
+  both-packing max error 8,12: text 0.084 0.056 cli 0.084 0.056
+  actual next ['여러 알갱이가 함께 움직였다 (s101 · 12 → 14 칸 · 6 알갱이 / s202 · 12 → 14 칸 · 6 알갱이): 단계 ⑤ 에서 AM 몫과 SE 압력을 말하지 않는다', '그 말을 하려면 작은 상자에서 16 칸까지 재거나 접촉의 표현을 먼저 고친다']
+slope_022 text grid - cli TWELVE 3 rc 0 n 14
+  both-packing max error 8,12: text 0.075495 0.05033 cli 0.05315333333 0.03543555556
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.000 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+seeds_.0282 text 12 5 cli TWELVE 3 rc 0 n 14
+  both-packing max error 8,12: text 0.0699 0.0468 cli 0.07 0.04666666667
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.028 다르다 → 평균을 ±0.05 안에 두려면 충전 셋 [짝 하나로 본 어림]']
+seeds_.0565 text 12 8 cli TWELVE 5 rc 0 n 14
+  both-packing max error 8,12: text 0.0699 0.0468 cli 0.07 0.04666666667
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.057 다르다 → 평균을 ±0.05 안에 두려면 충전 다섯 [짝 하나로 본 어림]']
+seeds_.0843 text 12 box cli TWELVE 8 rc 0 n 14
+  both-packing max error 8,12: text 0.0699 0.0468 cli 0.07 0.04666666667
+  actual next ['단계 ⑤ 는 12 칸 · 충전 셋에서 시작', '두 충전의 몫이 12 칸에서 0.084 다르다 → 평균을 ±0.05 안에 두려면 충전 여덟 [짝 하나로 본 어림]']

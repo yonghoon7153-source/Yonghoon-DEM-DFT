@@ -1,0 +1,19 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+pressure 0.3 end of shear 855 steps height 0.8550000000000137 gamma 0.09999999999999847
+  uninterrupted OK 0.08550000000000006 0.8550000000000137 0.09999999999999847
+  mid_hold asked again? False hold steps before and after restore 100 100
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+  after_hold asked again? False hold steps before and after restore 200 200
+    expected_extra_steps=0 actual=0 additional_side_travel=0
+pressure 0.303 end of shear 855 steps height 0.8550000000000137 gamma 0.09999999999999847
+  uninterrupted OK 0.08550000000000006 0.8552000000000195 0.09997661365762174
+  mid_hold asked again? True hold steps before and after restore 100 100
+    expected_extra_steps=0 actual=1 additional_side_travel=0.0001
+  after_hold asked again? True hold steps before and after restore 200 0
+    expected_extra_steps=0 actual=1 additional_side_travel=0.0001
+pressure 0.33 end of shear 855 steps height 0.8550000000000137 gamma 0.09999999999999847
+  uninterrupted OK 0.08550000000000006 0.8570000000000046 0.09976662777129475
+  mid_hold asked again? True hold steps before and after restore 100 100
+    expected_extra_steps=0 actual=1 additional_side_travel=0.0001
+  after_hold asked again? True hold steps before and after restore 200 0
+    expected_extra_steps=0 actual=2 additional_side_travel=0.0002

@@ -1,0 +1,17 @@
+Only artificial frames. Repeated decimal strings known before averaging.
+.916 RMS text 0.016 expected scatter judge RMS 0.016000000000004542 actual SCATTER rc 1 next 격자 이야기를 하지 않는다
+.919999999999 RMS text 0.016000000000 expected scatter judge RMS 0.016000000000010717 actual SCATTER rc 1 next 격자 이야기를 하지 않는다
+.92 RMS text 0.016 expected scatter judge RMS 0.01599999999999511 actual TWELVE rc 0 next 단계 ⑤ 는 12 칸 · 충전 셋에서 시작
+.920000000001 RMS text 0.016000000000 expected scatter judge RMS 0.016000000000004344 actual SCATTER rc 1 next 격자 이야기를 하지 않는다
+.93 RMS text 0.016 expected scatter judge RMS 0.016000000000004833 actual SCATTER rc 1 next 격자 이야기를 하지 않는다
+Discreteness controls around exactly .016, no averages.
+.01599999 text 12 direct TWELVE
+.016 text scatter direct SCATTER
+.01600001 text scatter direct SCATTER
+SE condition only
+{'s202': ['0.93', '0.933002', '0.933002'], 's101': ['0.93', '0.933002', '0.933002']} [[True, True], [True, True]] vs False {'s101': {'part': 0.06999999999999995, 'left': 0.007004666666666549, 'ratio': 0.10006666666666506, 'met': False}, 's202': {'part': 0.06999999999999995, 'left': 0.007004666666666549, 'ratio': 0.10006666666666506, 'met': False}}
+Tied worst pairs, share=.90,.94,.94, supported by one or sixteen grains.
+supports 1 16 actual GRID N_eff 8-12/8-14 [1.0, 15.999999999999996] ['몇 알갱이가 만든 차다 (s101 · 8 → 12 칸 · 1 알갱이 / s202 · 8 → 12 칸 · 1 알갱이): 12 칸 · 충전 여덟 · 몫은 충전의 평균으로만 말한다']
+supports 16 1 actual GRID N_eff 8-12/8-14 [15.999999999999996, 1.0] ['여러 알갱이가 함께 움직였다 (s101 · 8 → 12 칸 · 16 알갱이 / s202 · 8 → 12 칸 · 16 알갱이): 단계 ⑤ 에서 AM 몫과 SE 압력을 말하지 않는다', '그 말을 하려면 작은 상자에서 16 칸까지 재거나 접촉의 표현을 먼저 고친다']
+N_eff=5 exactly for five equal nonzero changes even after any normalization
+equal differences 0.0030012 actual 5.000000000000001 many? True
