@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 531편 · 생성 2026-12-30
+> digest 532편 · 생성 2026-12-30
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -472,7 +472,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `sun2026_ml_surrogate_dem_extrusion_lhs_inverse_design` | 압출 DEM 81 경우를 LHS 로 뽑아 ML 대리모형 (SVR · RF · 선형) 을 세우고 SHAP 으로 읽고 역설계까지 — 건식 전극 3D 프린팅 필라멘트 — Sun / Fernandez / Galvez-Aranda / Chehab / Vigneaux / Franco (Energy Storage Materials 2 | ML 대리모형 (scikit-learn 회귀 9 종 · SHAP · Pymoo) on DEM (LIGGGHT | 2026-12-24 | 🖼 44 |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
-## 기타 (105편)
+## 기타 (106편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -485,6 +485,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `boschpadros2014_dem_liggghts_msc_thesis` | Discrete element simulations with LIGGGHTS — Carles Bosch Padrós (Swansea MSc Thesis, 2014) | DEM (LIGGGHTS — methods/validation thesis) | 2026-06-26 | 🖼 4 |
 | `buslik1973_universal_homogeneity_mixing_index` | 혼합물의 균질성을 “조성 표준편차 1%p를 얻는 데 몇 g이 필요한가”로 읽는다 — 필요한 질량 \(W_1\)이 절반이면 균질도 \(H\)는 두 배, 지수 \(H_i\)의 차는 \(\log_{10}2\); 작은 고정 시료가 놓치는 편석 크기를 구별하지만 Lacey 지수와의 직접 비교는 없다 — D. Buslik (Powd | 이론 — 연속된 공간 시료의 조성 통계 · 이항 무작위 혼합 · 등가 편석 덩어리 사고실험 | 2026-11-29 | 🖼 3 |
 | `chandratilleke2012_particle_scale_mixing_index` | 배위수로 정의한 입자 스케일 혼합지수 (PSMI) — 각 입자 + 그와 닿은 이웃 (≈ 7 개) 을 "표본" 으로 삼아 Lacey 꼴로 정규화 · 기준 분산 둘을 이론값 (완전 분리 p(1−p) · 완전 혼합 p(1−p)/7) 으로 고정해 칸 크기 · 표본 수 의존을 없앤다 · 2 날개 수직 믹서 DEM (17,500 개 | DEM (bladed vertical mixer · in-house DEM, elastic + damping | 2026-10-13 | 🖼 21 |
+| `chen2025_medium_nanosized_lpscl_catholyte_size_ncm811_long_cycle` | 볼밀로 줄인 양극 Li₆PS₅Cl 세 크기 (SEM 평균 6.32 · 0.49 · 0.25 µm) 와 탄소 없는 NCM811 양극 — 0.1C 처음 용량은 6.32 → 0.49 µm 에서 늘지 않고 (183.5 ↔ 183.6) 0.25 µm 에서 준다 (176.2 mAh/g), 작은 SE 의 이득은 2C 용량 (128 ↔ | experiment (sulfide SE powder 볼밀 세 크기 6.32 · 0.49 · 0.25 µm  | 2026-12-30 | 🖼 35 |
 | `chibwe2020_nnsi_segregation_index` | 근접이웃 분리지수 (NNSI) — 입상물질 분리(segregation)의 정량화 — Chibwe (Powder Technology 2020) | DEM (LIGGGHTS) — 혼합·분리 지표 제안 + DEM 검증 | 2026-09-19 | 🖼 19 |
 | `choi2024_black_zirconia_cathode_coating_charge_diffusion` | NMC811에 건식 전단 피복한 black ZrO₂−x — white ZrO₂도 가스와 균열을 줄이지만, 흑색층은 광학 갭이 작고 코팅 내부 Li 이동 장벽이 낮아 액계 Li 반쪽전지에서 분극과 용량 손실까지 줄인다; 황화물 복합양극 압밀의 근거는 아니다 — Yoo Jung Choi et al. (J. Mater. Che | 코팅 실험·액계 NMC811∥Li 금속 반쪽전지·ex situ 구조/가스 분석·DFT+U/CI-NEB (DE | 2026-11-29 | 🖼 13 |
 | `choi2026_elastomeric_li_metal_anode` | Choi 2026 (Advanced Energy Materials, DOI 10.1002/aenm.71104) — 친리튬(lithiophilic) 단분자층 + 나노-크럼플/마이크로-오목 탄성 Li metal anode | DEM | 2026-07-28 | — |

@@ -1,0 +1,866 @@
+{
+ "slug": "chen2025_medium_nanosized_lpscl_catholyte_size_ncm811_long_cycle",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a–f) SEM images and the corresponding histograms of the LPSCl particle size distribution: LPSCl-6.32 ± 4.05 µm (b, c), LPSCl-0.49 ± 0.29 µm (d, f), LPSCl-0.25 ± 0.10 µm (e, g). (g) Isothermal nitrogen adsorption curves. (h) EIS profiles at room temperature. (i) XRD patterns. (패널 글자는 캡션과 그림이 다르다: 그림에서는 a·b = 6.32, c·e = 0.49, d·f = 0.25 µm)",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559,
+    371
+   ],
+   "w": 2490,
+   "h": 1532,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Schematic diagram of the ASSBs. (b–d) SEM images and EDX mapping of the solid cathode with LPSCl-6.32, 0.49 and 0.25 µm. (e, f) Initial charge/discharge curves (e) and cycling performance (f). (g) Rate performance. (h) Comparison of the rate performance with previous literature. (i, j) Charge/discharge curves (i) and cyclic performance (j) at 0.3C with 17.8 mg/cm². (k) Extended cyclic performance with 3.1 mg/cm² at 15 C. All at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559,
+    613
+   ],
+   "w": 2490,
+   "h": 2708,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a, b) GITT curves and calculated Li ion diffusion coefficient during initial charge (a) and discharge (b). (c, d) Nyquist plots during the initial cycle, LPSCl-6.32 µm (c) and 0.49 µm (d). (e, f) R_ohm, R_anode–SE (e) and R_CAM–catholyte + R_cathode–SE (f). (g–i) Nyquist plots (g, h) and fitted resistances (i) at the 2nd and 50th cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559,
+    512
+   ],
+   "w": 2490,
+   "h": 2217,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Illustrations of the nanosize effect of catholyte in ASSBs: (a) micrometer-sized catholyte; (b) medium sized nano-catholyte; (c) small sized nano-catholyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    56,
+    559,
+    223
+   ],
+   "w": 2490,
+   "h": 813,
+   "dpi": 350,
+   "src": "main.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. SEM images and corresponding EDX maps of LPSCl-6.32 µm (a), LPSCl-0.49 µm (b) and LPSCl-0.25 µm (c).",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    328,
+    530,
+    717
+   ],
+   "w": 2159,
+   "h": 1892,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. The evolution of charge/discharge curves with LPSCl-6.32 µm (a), 0.49 µm (b) and 0.25 µm (c), at 1C with NCM811 loading of 8.9 mg/cm² under room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    88,
+    530,
+    268
+   ],
+   "w": 2159,
+   "h": 876,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. The evolution of charge/discharge curves with (a) LPSCl-6.32 µm, (b) 0.49 µm and (c) 0.25 µm at different rate with NCM811 loading of 8.9 mg/cm² under room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    270,
+    530,
+    448
+   ],
+   "w": 2159,
+   "h": 866,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. The evolution of charge/discharge curves with LPSCl-0.49 µm catholyte with NCM811 loading of 3.1 mg/cm² at 15 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    448,
+    530,
+    676
+   ],
+   "w": 2159,
+   "h": 1110,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. The polarization of Li-In||NCM811 ASSBs with LPSCl-6.32 µm and LPSCl-0.49 µm catholytes at different depths of charge (a) and discharge (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    72,
+    530,
+    252
+   ],
+   "w": 2159,
+   "h": 875,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Nyquist plots and the corresponding DRT deconvolution of NCM811+LPSCl|LPSCl|NCM811+LPSCl (a, b), Li-In|LPSCl|Li-In (c, d) symmetric cells and Li-In|LPSCl|NCM811+LPSCl (e, f) half-cells. (g) Equivalent circuit model.",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    254,
+    530,
+    708
+   ],
+   "w": 2159,
+   "h": 2208,
+   "dpi": 350,
+   "src": "si.pdf",
+   "recrop": "도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Comparison of rate performance of the ASSBs in this work against previously reported literatures (SI refs 3–12).",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    72,
+    530,
+    318
+   ],
+   "w": 2468,
+   "h": 1367,
+   "dpi": 400,
+   "src": "si.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표와 제목 줄만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 6,
+   "file": "tab_S2.png",
+   "caption": "Table S2. The in-situ EIS fitted resistance values of Li-In||NCM811 cells with LPSCl-6.32 µm and LPSCl-0.49 µm catholytes during the first cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    333,
+    530,
+    557
+   ],
+   "w": 2468,
+   "h": 1245,
+   "dpi": 400,
+   "src": "si.pdf",
+   "recrop": "도구 크롭이 쪽 전체라 표와 제목 줄만 다시 자름",
+   "viewed": true,
+   "viewed_how": "열어서 제목 줄 · 머리 행 · 끝 행 확인"
+  },
+  {
+   "key": "fig_1cd_sem",
+   "kind": "figure",
+   "label": "1d",
+   "page": 2,
+   "file": "fig_1d_lumps.png",
+   "caption": "Fig. 1d 확대: LPSCl-0.25 µm 가루의 SEM (눈금 5 µm). 0.3–0.8 µm 알갱이가 1.5–3 µm 덩이로 붙어 있다 [판독]",
+   "rotated_deg": 0,
+   "bbox": [
+    141.8,
+    238.0,
+    254.6,
+    316.7
+   ],
+   "w": 706,
+   "h": 493,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_1gh",
+   "kind": "figure",
+   "label": "1g,h",
+   "page": 2,
+   "file": "fig_1gh_bet_eis.png",
+   "caption": "Fig. 1g · 1h 확대: 질소 흡착과 비표면적 0.76 · 1.41 · 2.23 m²/g / 면적당 임피던스와 펠릿 두께 0.89 · 1.05 · 0.85 mm",
+   "rotated_deg": 0,
+   "bbox": [
+    358.3,
+    59.0,
+    465.1,
+    234.4
+   ],
+   "w": 668,
+   "h": 1098,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_2bd",
+   "kind": "figure",
+   "label": "2b-d",
+   "page": 3,
+   "file": "fig_2bd_sem_edx.png",
+   "caption": "Fig. 2b–d 확대: 세 양극의 SEM (눈금 50 µm) 과 Ni · S 지도. 6.32 µm 양극에 20–30 µm SE 덩이가 보인다 [판독]",
+   "rotated_deg": 0,
+   "bbox": [
+    207.7,
+    60.4,
+    478.4,
+    152.1
+   ],
+   "w": 1693,
+   "h": 574,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_2f",
+   "kind": "figure",
+   "label": "2f",
+   "page": 3,
+   "file": "fig_2f_cycle.png",
+   "caption": "Fig. 2f 확대: 1C 100 회 수명 (62.6 · 94.4 · 94.9 %)",
+   "rotated_deg": 0,
+   "bbox": [
+    247.3,
+    155.2,
+    478.4,
+    245.7
+   ],
+   "w": 1446,
+   "h": 566,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "fig_2g",
+   "kind": "figure",
+   "label": "2g",
+   "page": 3,
+   "file": "fig_2g_rate.png",
+   "caption": "Fig. 2g 확대: 세 크기의 율속 (0.1 → 2C → 0.5C)",
+   "rotated_deg": 0,
+   "bbox": [
+    128.5,
+    244.0,
+    246.6,
+    336.0
+   ],
+   "w": 739,
+   "h": 575,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 확인"
+  },
+  {
+   "key": "fig_3f_i",
+   "kind": "figure",
+   "label": "3e-i",
+   "page": 4,
+   "file": "fig_3ei_resistance.png",
+   "caption": "Fig. 3e–i 확대: 첫 사이클의 저항 성분 (e, f) 과 2 · 50 회째의 임피던스 (g–i)",
+   "rotated_deg": 0,
+   "bbox": [
+    133.4,
+    259.9,
+    473.4,
+    449.7
+   ],
+   "w": 2127,
+   "h": 1187,
+   "dpi": 450,
+   "src": "main.pdf",
+   "manual_crop": "핵심 패널 확대",
+   "viewed": true,
+   "viewed_how": "열어서 축 · 패널 글자 · 캡션 끝 줄 확인"
+  },
+  {
+   "key": "eq_D",
+   "kind": "equation",
+   "label": "D",
+   "page": 3,
+   "file": "eq_D.png",
+   "caption": "SI p.3 의 확산계수 식 (번호 없음): D = (4/πτ)(m_NCM V_m / M_NCM S)² (ΔE_s/ΔE_t)² · S 는 NCM811 과 LPSCl 의 계면 접촉 넓이로 정의 (넣은 값은 없음)",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    125,
+    530,
+    322
+   ],
+   "w": 1851,
+   "h": 822,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "핵심 식",
+   "viewed": true,
+   "viewed_how": "열어서 기호 · 정의 문장의 끝 줄 확인"
+  },
+  {
+   "key": "txt_p1_abstract",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록 전문: ∼500 nm 가 15C 2400 회를 큰 용량 감소 없이 버틴다고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    236,
+    352,
+    394
+   ],
+   "w": 1272,
+   "h": 659,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (오른쪽 초록 그림의 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p1_hatzell_prior",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_hatzell_prior.png",
+   "caption": "서론: Hatzell 외 [32] 는 LPSCl 을 줄이면 접촉 · 이용률 · 유지율이 좋아진다고 했으나 이온 수송 동역학은 체계적으로 조사되지 않았다고 적는다",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    716.9,
+    295,
+    751
+   ],
+   "w": 1035,
+   "h": 490,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽이 바뀌는 문장이라 조각을 위아래로 이어 붙이고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "bbox_more": [
+    [
+     311,
+     415,
+     559,
+     495.2
+    ]
+   ]
+  },
+  {
+   "key": "txt_p1_claim_medium",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_p1_claim_medium.png",
+   "caption": "서론의 주장: 0.49 µm 가 가장 높은 이용률과 가장 좋은 수명을 낸다",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    540.4,
+    559,
+    643.2
+   ],
+   "w": 1035,
+   "h": 429,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (문장의 처음과 끝에 맞춰 자르고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_size_sigma",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_size_sigma.png",
+   "caption": "크기 · 비표면적 · 전도도 5.9 · 1.8 · 0.6 mS/cm 와 그 까닭 (can be attributed to) · XRD",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    377.5,
+    295,
+    645
+   ],
+   "w": 1035,
+   "h": 1116,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (문장의 처음과 끝에 맞춰 자르고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_uniform",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_uniform.png",
+   "caption": "세 양극 모두 NCM811 이 LPSCl 에 고르게 둘러싸였다고 적는 문장 (suggest)",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    721.9,
+    295,
+    756.5
+   ],
+   "w": 1035,
+   "h": 298,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽이 바뀌는 문장이라 조각을 위아래로 이어 붙이고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "bbox_more": [
+    [
+     311,
+     379,
+     559,
+     412.4
+    ]
+   ]
+  },
+  {
+   "key": "txt_p2_first_capacity",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_first_capacity.png",
+   "caption": "0.1C 처음 용량 183.5 · 183.6 · 176.2 mAh/g 와 그 까닭 (This is because …)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    400.9,
+    559,
+    501
+   ],
+   "w": 1035,
+   "h": 418,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (문장의 처음과 끝에 맞춰 자르고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p2_retention",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p2_retention.png",
+   "caption": "1C 100 회 유지율 62.6 · 94.4 · 94.9 % 와 저자의 정리 (balanced)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    489.8,
+    559,
+    699.8
+   ],
+   "w": 1035,
+   "h": 876,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (문장의 처음과 끝에 맞춰 자르고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p3_rate_loading",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_p3_rate_loading.png",
+   "caption": "율속 다섯 값 (183.6 · 177.2 · 168.1 · 160.7 · 150.2 mAh/g) 과 되돌림 165.7 · 17.8 mg/cm² 의 181.8 · 166.8 · 136.9 mAh/g 와 84.1 % (p.2 → p.3 · 단이 바뀜)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    699.5,
+    559,
+    756.5
+   ],
+   "w": 1035,
+   "h": 880,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽이 바뀌는 문장이라 조각을 위아래로 이어 붙이고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "bbox_more": [
+    [
+     47,
+     621,
+     295,
+     756.5,
+     3
+    ],
+    [
+     311,
+     621,
+     559,
+     633,
+     3
+    ]
+   ]
+  },
+  {
+   "key": "txt_p3_15c",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p3_15c.png",
+   "caption": "15C 2400 회: 처음에 용량이 줄었다가 되돌아온다는 저자의 말 (may be related to the activation of CAM)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    621.4,
+    559,
+    699.4
+   ],
+   "w": 1035,
+   "h": 326,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (문장의 처음과 끝에 맞춰 자르고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_p4_gitt",
+   "kind": "text",
+   "label": "",
+   "page": 3,
+   "file": "txt_p4_gitt.png",
+   "caption": "GITT: 1.10 ↔ 0.55 · 1.04 ↔ 0.41 × 10⁻¹² cm²/s 와 풀이 (confirm)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    733.6,
+    559,
+    756.5
+   ],
+   "w": 1035,
+   "h": 818,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽이 바뀌는 문장이라 조각을 위아래로 이어 붙이고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "bbox_more": [
+    [
+     47,
+     519,
+     295,
+     689,
+     4
+    ]
+   ]
+  },
+  {
+   "key": "txt_p4_circuit",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p4_circuit.png",
+   "caption": "등가회로 네 성분과 R(CAM–SE) · R(양극–분리막) 을 정확히 가르기 어렵다는 유보 · 첫 사이클에서 0.49 µm 쪽 저항이 덜 는다는 문장 (suggesting)",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    733,
+    295,
+    756.5
+   ],
+   "w": 1035,
+   "h": 1102,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽이 바뀌는 문장이라 조각을 위아래로 이어 붙이고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "bbox_more": [
+    [
+     311,
+     519,
+     559,
+     756.5
+    ]
+   ]
+  },
+  {
+   "key": "txt_p5_50cycles",
+   "kind": "text",
+   "label": "",
+   "page": 4,
+   "file": "txt_p5_50cycles.png",
+   "caption": "50 회 뒤 ∼55.0 Ω (2.3 배) ↔ 19.8 Ω (1.3 배)",
+   "rotated_deg": 0,
+   "bbox": [
+    311,
+    744.6,
+    559,
+    756.5
+   ],
+   "w": 1035,
+   "h": 480,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단 (단이나 쪽이 바뀌는 문장이라 조각을 위아래로 이어 붙이고 이웃 문장 조각은 흰색으로 가림)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인",
+   "bbox_more": [
+    [
+     47,
+     232.5,
+     295,
+     332.2,
+     5
+    ]
+   ]
+  },
+  {
+   "key": "txt_p5_summary",
+   "kind": "text",
+   "label": "",
+   "page": 5,
+   "file": "txt_p5_summary.png",
+   "caption": "정리 문단: 접촉 · 전기화학–역학 연동 (presumably) · 너무 작은 SE 의 단점",
+   "rotated_deg": 0,
+   "bbox": [
+    47,
+    332,
+    295,
+    630
+   ],
+   "w": 1035,
+   "h": 1242,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_sip1_ballmill",
+   "kind": "text",
+   "label": "",
+   "page": 1,
+   "file": "txt_sip1_ballmill.png",
+   "caption": "SI: 분말 구입처와 볼밀 조건 (300 mg · ⌀3 mm 공 20 개 · 3500 rpm 2 min + 5 min 쉼 · 3 회 / 30 회)",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    434,
+    530,
+    672
+   ],
+   "w": 1851,
+   "h": 992,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_sip2_cell",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_sip2_cell.png",
+   "caption": "SI: 복합 양극 3 : 7 손 분쇄 · 80 mg 200 MPa → 600 MPa → 100 MPa · 실온",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    370,
+    530,
+    631
+   ],
+   "w": 1851,
+   "h": 1089,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "근거 문단",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  },
+  {
+   "key": "txt_sip2_sigma",
+   "kind": "text",
+   "label": "",
+   "page": 2,
+   "file": "txt_sip2_sigma.png",
+   "caption": "SI: 전도도 시험 80 mg · ⌀10 mm · 600 MPa · 스테인리스 차단전극 (주파수는 다음 쪽 7 MHz–0.1 Hz)",
+   "rotated_deg": 0,
+   "bbox": [
+    86,
+    638,
+    530,
+    705
+   ],
+   "w": 1851,
+   "h": 468,
+   "dpi": 300,
+   "src": "si.pdf",
+   "bbox_more": [
+    [
+     86,
+     76,
+     530,
+     118,
+     3
+    ]
+   ],
+   "manual_crop": "근거 문단 (쪽이 바뀌는 문장이라 두 조각을 위아래로 이어 붙임)",
+   "viewed": true,
+   "viewed_how": "열어서 첫 줄과 끝 줄 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "도구 크롭 열두 장을 손으로 다시 자르고 패널 확대 · 식 · 근거 문단을 더했다. PDF 가장자리의 내려받기 표시는 넣지 않았다."
+}
