@@ -662,5 +662,36 @@
    ],
    "frames": 234
   }
+ },
+ "loose_electrolyte_only_after_stop_1230": {
+  "script": "shellshare.py",
+  "frames": "last five after the drum stopped",
+  "initial_packings": 1,
+  "cv_per_am_9um": {
+   "uncoated_77": 0.63,
+   "x25_77": 0.68,
+   "x50_77": 0.75,
+   "uncoated_146": 0.37,
+   "x50_146": 0.53
+  },
+  "cv_per_am_4um": {
+   "uncoated_77": 0.53,
+   "x25_77": 0.53,
+   "x50_77": 0.59,
+   "uncoated_146": 0.47,
+   "x50_146": 0.67
+  },
+  "cv_if_only_an_equal_shell_is_added_9um": {
+   "x25_77": 0.38,
+   "x50_77": 0.24,
+   "x50_146": 0.15
+  },
+  "loose_electrolyte_touching_am_pct_of_all": {
+   "uncoated_77": 38.7,
+   "x25_77": 39.6,
+   "x50_77": 31.8,
+   "uncoated_146": 39.6,
+   "x50_146": 28.8
+  }
  }
 }
