@@ -1,7 +1,7 @@
 {
-  "as_of_date": "2026-12-29",
-  "generated_at": "2026-12-29 10:22:52",
-  "headline": "서울 평균 16.40억 · 국고채 5년 3.54% — 수도권 입지·금리·규제 브리핑",
+  "as_of_date": "2026-12-30",
+  "generated_at": "2026-12-30 10:11:05",
+  "headline": "서울 평균 16.40억 · 국고채 5년 3.58% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-12) 아파트 평균 매매가 서울 16.40억(-0.10%) · 경기 6.50억(+0.61%).",
     "KB 주간(2026-12-21) 서울 25구 중 17곳, 경기 42시·구 중 27곳 상승 — 서울 25구·경기 15개 규제지역 유지(2026-12-18).",
@@ -12,7 +12,7 @@
       "id": "story-rates-dsr",
       "tag": "금리·대출 규제",
       "headline": "수도권 스트레스 DSR 3.0%p·시가별 6·4·2억 한도 — 주담대 계산기가 달라졌다",
-      "hook": "기준금리 3.25%·신규 COFIX 3.74%·국고채 5년 3.54% 환경에 수도권 3.00%p 스트레스 금리와 집값 구간별 대출 상한(15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억)이 함께 작동합니다.",
+      "hook": "기준금리 3.25%·신규 COFIX 3.74%·국고채 5년 3.58% 환경에 수도권 3.00%p 스트레스 금리와 집값 구간별 대출 상한(15억↓ 6억 · 25억↓ 4억 · 25억↑ 2억)이 함께 작동합니다.",
       "story_arc": [
         {
           "step": "발단",
@@ -81,7 +81,7 @@
       ],
       "bull_vs_bear": "강세론: 입주 물량 감소와 직주근접 선호가 서울 역세권 하단을 지지 / 신중론: 규제지역 LTV 40%·DSR 3.0%p 이중 장벽으로 추격 매수 제한",
       "beginner_tip": "구 평균 추정가만 보지 말고, 상세 패널에서 동별 대표 단지의 실제 참고가격과 본인 예산의 차이를 꼭 대조하세요.",
-      "source_url": "https://www.mk.co.kr/news/politics/12244727",
+      "source_url": "https://www.mk.co.kr/news/realestate/12245812",
       "source_name": "매일경제 부동산"
     },
     {
@@ -200,211 +200,204 @@
     }
   ],
   "comic": {
-    "date": "2026-12-29",
-    "episode_date": "2026-12-29",
-    "title": "신축도 재건축도 아닌 '낀 구축'의 비애",
-    "subtitle": "12월 29일 수도권 부동산 브리핑 · 6컷 시황 만화",
-    "storyline_summary": "서울 15~20년차 아파트값이 6주 연속 하락했다는 소식에 단지를 찾은 민지와 준호가, '얼죽신' 신축과 재건축 기대 구축 사이에 낀 연식의 서러움을 듣고 재건축 버티기를 상상하다 결국 자기 나이부터 '신축'으로 우기며 웃어넘기는 6컷 현실 공감 풍자 만화",
-    "panels": [
-      "1컷(아파트 단지 앞 거리 · 민지·준호): 어, 서울인데도 집값이 6주 연속 내렸대! / 15~20년 된 집인데 왜 이렇게 찬밥이지?",
-      "2컷(공인중개사 사무소 · 준호·중개사): 단지도 멀쩡한데 왜 자꾸 값이 내려요? / 요즘 '얼죽신'이랑 재건축 기대 구축 사이에 낀 연식이라 그래요!",
-      "3컷(만화적 비유 공간 · 낀 아파트·민지): 신입도 임원도 아닌 중간 연식이 죄냐! / 딱 어중간한 틈새에 끼어버렸네…",
-      "4컷(단지 내 산책로 벤치 · 준호·민지): 오! 그럼 깎인 지금 싸게 사서 재건축까지 버티면 되겠네! / 그 연식이 재건축 되려면 한참은 더 기다려야 해…",
-      "5컷(미래 상상 구름컷 · 백발 할아버지 준호): 드디어 재건축이다… 내 무릎도 같이 리모델링해야겠네!",
-      "6컷(노을 진 지하철역 앞 · 준호·민지): 집도 사람도 어중간한 연식이 제일 서럽네… / 우울해하지 마, 우리 나이부터 일단 '신축'으로 우기자!"
-    ]
+    "date": "2026-12-30",
+    "episode_date": "2026-12-30",
+    "title": "한강뷰 꿈꾸다 DSR 3.0%p에 한강 건넌 날",
+    "subtitle": "수도권 스트레스 DSR 3.0%p · 시가별 6·4·2억 한도 · 5년 주기형 실전 편",
+    "storyline_summary": "현금 4억·연봉 1억 신혼부부가 2026-12 수도권 3.0%p 스트레스 DSR과 규제지역 LTV를 계산하며 5년 주기형으로 예산 내 역세권 단지를 찾는 6컷 스토리",
+    "panels": []
   },
   "news": [
     {
-      "title": "DL, 디타워·글래드호텔·아크로 라운지에 연말 장식…“브랜드 접점 확대”",
+      "title": "“이 동네 집값 얼마야?”…올해 가장 많이 본 곳은 강남구, 아파트는 ‘이곳’",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244833",
-      "published": "Tue, 29 Dec 2026 09:59:58",
-      "summary": "공간별 특성 반영한 시즌 연출 2021년 출범 후 브랜드 커뮤니케이션 강화DL㈜이 연말연시를 맞아 그룹 주요 공간을 활용한 브랜드 마케팅을 확대하고 있다. 기존 디타워 중심으로 진..",
+      "url": "https://www.mk.co.kr/news/realestate/12245812",
+      "published": "Wed, 30 Dec 2026 09:52:07",
+      "summary": "서울 자치구 조회수 강남구·관악구 순 헬리오시티·한화포레나당산 등 상위권 실거주 후기 장점은 대중교통, 단점은 주차올해 부동산 이용자들의 관심이 가장 많이 쏠린 서울 지역은 강남구..",
       "origin": "rss"
     },
     {
-      "title": "“인공지능 서비스 국제 공신력 확보”…LH, AI 경영시스템 국제표준 인증 획득",
+      "title": "중랑구 한양수자인사가정파크 74.93㎡ 12억 8천만원… 최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244812",
-      "published": "Tue, 29 Dec 2026 09:47:56",
-      "summary": "비전 AI 기반 유지보수 원스톱 신청 체계 AI기본법 등 제도 선제 대응 전사 AI 거버넌스 표준모델로 확대 활용한국토지주택공사(LH)이 인공지능(AI) 서비스의 국제 공신력을 확..",
+      "url": "https://www.mk.co.kr/news/realestate/12245714",
+      "published": "Wed, 30 Dec 2026 08:58:20",
+      "summary": "MAI 부동산 2026년 12월 29일 국토부 실거래가 시스템에 신규 등록된 서울 중랑구 면목동 한양수자인사가정파크 전용 74.9394㎡가 12억 8,000만 원에 거래되며 최근 ..",
       "origin": "rss"
     },
     {
-      "title": "경기 수원시 팔달구 수원역푸르지오자이 84.99㎡ 10억 9500만원… 최근 3년 신고가",
+      "title": "서초구 우면동 서초네이처힐4단지 84.61㎡ 19억 8천만원 거래… 최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244745",
-      "published": "Tue, 29 Dec 2026 08:56:36",
-      "summary": "경기 수원시 팔달구 고등동 수원역푸르지오자이 전용 84.99㎡가 10억 9,500만 원에 거래되며 최근 3년 신고가를 기록했다. 2026년 12월 28일 국토부 실거래가 시스템에 ..",
+      "url": "https://www.mk.co.kr/news/realestate/12245718",
+      "published": "Wed, 30 Dec 2026 08:58:20",
+      "summary": "MAI 부동산 2026년 12월 29일 국토부 실거래가 시스템에 신규 등록된 서울 서초구 우면동 서초네이처힐4단지 전용 84.61㎡ 거래가 19억 8천만원에 체결되며 동일 단지·동..",
       "origin": "rss"
     },
     {
-      "title": "경기 수원시 권선구 코오롱하늘채 59.94㎡ 5억9천만원… 최근 3년 신고가",
+      "title": "강북구 미아동 삼각산아이원 59.758㎡, 8억 6700만원에 거래… 최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244742",
-      "published": "Tue, 29 Dec 2026 08:53:25",
-      "summary": "경기 수원시 권선구 구운동 코오롱하늘채 전용 59.94㎡가 5억 9,000만 원에 거래되며 최근 3년 신고가를 기록했다. 2026년 12월 28일 국토부 실거래가 시스템에 신규 등..",
+      "url": "https://www.mk.co.kr/news/realestate/12245717",
+      "published": "Wed, 30 Dec 2026 08:58:20",
+      "summary": "MAI 부동산 2026년 12월 29일 국토부 실거래가 시스템에 신규 등록된 서울 강북구 미아동 삼각산아이원 전용 59.758㎡가 8억 6700만원에 거래되며 최근 3년 신고가를 ..",
       "origin": "rss"
     },
     {
-      "title": "李대통령 “대통령 권한으로 할 일 꿈꿔…서울의 사무실과 주택 비우겠다”",
+      "title": "중랑구 건영캐스빌 84.6475㎡ 10억 5천만원 거래…최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/politics/12244727",
-      "published": "Tue, 29 Dec 2026 08:20:35",
-      "summary": "집값 잡을 카드로 공공기관 이전 재차 강조 “해야 할 일인데 용기 없어 망설여…머뭇거림 없이 시행” 174개 기관 지방 이전 계획에 힘 싣기이재명 대통령이 서울 집값 안정과 지역균..",
+      "url": "https://www.mk.co.kr/news/realestate/12245715",
+      "published": "Wed, 30 Dec 2026 08:58:20",
+      "summary": "MAI 부동산 2026년 12월 29일 국토부 실거래가 시스템에 신규 등록된 서울 중랑구 상봉동 건영캐스빌 전용 84.6475㎡가 10억 5,000만 원에 거래되며 동일 단지·동일..",
       "origin": "rss"
     },
     {
-      "title": "세제 개편·재초환·월세 뉴노멀 … 이런 부동산 시장 세계에 또 있나",
+      "title": "중랑구 신내9진흥 49.82㎡ 6억원 거래… 최근 3년 신고가 [MAI부동산]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244164",
-      "published": "Tue, 29 Dec 2026 05:59:00",
+      "url": "https://www.mk.co.kr/news/realestate/12245716",
+      "published": "Wed, 30 Dec 2026 08:58:20",
+      "summary": "MAI 부동산 2026년 12월 29일 국토부 실거래가 시스템에 신규 등록된 서울 중랑구 신내동 신내9진흥 전용 49.82㎡가 6억원에 거래되며 최근 3년 내 신고가를 기록했다. ..",
+      "origin": "rss"
+    },
+    {
+      "title": "[12/30, 매경부동산 추천매물] 인천 도화지구 10%대 독점 약국 상가 등",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12245686",
+      "published": "Wed, 30 Dec 2026 07:48:36",
+      "summary": "◇인천 도화지구 10%대 독점 약국 상가 15억8000만원 ‘아파트 밀집지역 중심상권의 1층 전용 42㎡인 출입구 코너 점포가 융자 6억5000만원, 보증금 3억원, 월 750만원..",
+      "origin": "rss"
+    },
+    {
+      "title": "“5년 전에 판 사람은 아직도 후회” … 부동산, 이제 팔까 좀 더 버틸까",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12245088",
+      "published": "Wed, 30 Dec 2026 05:00:00",
+      "summary": "2027년 부동산시장 전망과 대응 방안2026년은 역대 최강의 부동산정책이 펼쳐진 시기였다. 정부는 2025년 10월 15일 조정대상지역, 투기과열지구, 토지거래허가구역 등 3중 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "원룸도 서울 원룸은 다릅니다…한 달새 25% 뛴 중랑구, 월세 ‘87만원’",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12245429",
+      "published": "Tue, 29 Dec 2026 19:56:31",
+      "summary": "더 팍팍해진 원룸살이 서울 전월세 동시 급등 강남 원룸이 전세 2.7억 서초구 월세 91만원 달해지난달 서울 연립·다세대 원룸의 평균 전세 보증금과 월세가 6개월 만에 함께 올랐다..",
+      "origin": "rss"
+    },
+    {
+      "title": "세제 개편·재초환·월세 뉴노멀…이런 부동산 시장 세계에 또 있나 [부동산 손품노트]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12245370",
+      "published": "Tue, 29 Dec 2026 17:56:43",
       "summary": "손품노트 2026년 결산부동산 손품노트는 올해 70편이 넘는 기사를 통해 매경플러스 독자들과 만났다. 매주 화요일 손품 브리핑으로 시장 흐름을 전했고 서울 주요 지역의 입지를 분석..",
       "origin": "rss"
     },
     {
-      "title": "“9일간 46건 제보 쏟아져”…DL이앤씨 노조, ‘갑질 논란’ 이해욱 회장 고발",
+      "title": "AI가 청약홈 열고 '서초 로또' 신청 … 당첨 확인까지",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244520",
-      "published": "Mon, 28 Dec 2026 19:48:01",
-      "summary": "강요·근로기준법 위반 혐의 “아직 공식 사과·답변 없어” 경영 일선 퇴진 촉구DL이앤씨 노동조합이 직원 수백 명을 심야에 회사로 불러내 ‘갑질’ 논란에 휩싸인 이해욱 DL그룹 회장..",
+      "url": "https://www.mk.co.kr/news/realestate/12245320",
+      "published": "Tue, 29 Dec 2026 17:35:28",
+      "summary": "청약홈에 한 번도 직접 접속하지 않고 서울 서초구 아파트 청약 신청부터 당첨 결과 확인까지 마쳤다. 분양 단지 검색과 입주자모집공고문 분석, 청약 자격 확인은 물론 청약홈 로그인과..",
       "origin": "rss"
     },
     {
-      "title": "세종 스마트시티 '엘 수자인' 오피스텔 분양",
+      "title": "찬바람 맞던 물류센터에 美하인즈 4천억 베팅",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244352",
-      "published": "Mon, 28 Dec 2026 17:30:05",
-      "summary": "세종 스마트시티 국가시범도시 선도지구의 첫 분양 단지인 '세종스마트시티 엘 수자인'(투시도)이 아파트에 이어 오피스텔 분양에 나선다. 전용면적 28~40㎡ 소형 오피스텔 125실을..",
+      "url": "https://www.mk.co.kr/news/realestate/12245313",
+      "published": "Tue, 29 Dec 2026 17:35:25",
+      "summary": "미국계 부동산 투자사 하인즈가 수도권 물류센터 5곳을 한꺼번에 사들였다. 공급 과잉으로 침체됐던 국내 물류센터 시장에서 올해 대형 거래가 이어지면서, 시장이 저점을 통과해 회복세로..",
       "origin": "rss"
     },
     {
-      "title": "땅 닦기 전에 아파트 착공…LH, 1만 가구 닥공 속도전",
+      "title": "더 팍팍해진 원룸살이 … 서울 전월세 동시 급등",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244350",
-      "published": "Mon, 28 Dec 2026 17:30:04",
-      "summary": "한국토지주택공사(LH)가 주택 착공에 필요한 최소한의 여건을 갖춘 원형지 형태 땅에 주택 건설을 착수하는 방식으로 3기 신도시 등 수도권 1만여 가구의 착공을 앞당기기로 했다. 택..",
+      "url": "https://www.mk.co.kr/news/realestate/12245311",
+      "published": "Tue, 29 Dec 2026 17:35:24",
+      "summary": "지난달 서울 연립·다세대 원룸의 평균 전세 보증금과 월세가 6개월 만에 함께 올랐다. 29일 부동산 플랫폼 다방에 따르면 국토교통부 실거래가를 바탕으로 11월 서울 연립·다세대 원..",
       "origin": "rss"
     },
     {
-      "title": "분양 비수기 1월에도 … 내달 역대급 1.6만가구",
+      "title": "잠실주공5단지도 재초환 1조 넘게 부담",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244351",
-      "published": "Mon, 28 Dec 2026 17:30:04",
-      "summary": "통상 분양 비수기로 꼽히는 1월에 전국에서 1만6000가구에 달하는 아파트가 분양에 나선다. 연내 분양을 계획했던 일부 사업장의 일정이 해를 넘긴 데다 경기 과천과 서울 강북 등에..",
+      "url": "https://www.mk.co.kr/news/realestate/12245312",
+      "published": "Tue, 29 Dec 2026 17:35:24",
+      "summary": "재건축초과이익환수제(재초환)에 따라 서울 송파구의 잠실주공5단지 재건축 조합이 1조원이 넘는 재건축 부담금 예정액을 통보받았다. 조합원 1인당 평균으로는 2억7108만원에 달한다...",
       "origin": "rss"
     },
     {
-      "title": "인천 계양에 버스 대신 철도 연결한다",
+      "title": "등록임대 稅혜택 축소 … 결국 헌재 간다",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244349",
-      "published": "Mon, 28 Dec 2026 17:30:03",
-      "summary": "정부가 3기 신도시 첫 입주를 사흘 앞두고 대장홍대선을 인천 계양역까지 연장하는 방안을 내놨다. 당초 입주 시점에 맞춰 구축하기로 했던 고급형 간선급행버스체계(S-BRT)를 철도로..",
+      "url": "https://www.mk.co.kr/news/realestate/12245310",
+      "published": "Tue, 29 Dec 2026 17:35:23",
+      "summary": "정부가 등록임대 아파트를 매각할 때 제공하던 양도소득세 혜택을 축소하자 임대사업자 490여 명이 헌법소원을 냈다. 정부 정책을 믿고 임대 의무를 지켜온 사업자에게 뒤늦게 매각 시한..",
       "origin": "rss"
     },
     {
-      "title": "도로 닦으며 아파트 짓는다…LH 1만가구 공급 속도",
+      "title": "\"로봇주차 시대 지하 5층 주차장 필요할까\" 건축기준 진화해야",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244183",
-      "published": "Mon, 28 Dec 2026 15:30:13",
-      "summary": "고양창릉·왕숙 등 14개 블록 택지조성·주택건설 중복공정 해소 착공 평균 4개월 앞당겨 공사비 119억원 절감 기대한국토지주택공사(LH)가 주택 착공에 필요한 최소한의 여건을 갖춘..",
+      "url": "https://www.mk.co.kr/news/realestate/12245266",
+      "published": "Tue, 29 Dec 2026 17:25:02",
+      "summary": "퇴근길 자동차가 아파트 단지 입구에 멈춰 선다. 운전자가 내리자 두께 11㎝의 납작한 주차로봇 두 대가 차량 밑으로 들어가 바퀴를 들어 올린다. 로봇은 자동차를 기둥 사이 좁은 공..",
       "origin": "rss"
     },
     {
-      "title": "“매물 늘었다는데 내 집은 어디에?”…서울 전월세 절반은 강남 3구",
+      "title": "[포토] LIG D&A, 국방부 청년자문단 초청",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244160",
-      "published": "Mon, 28 Dec 2026 15:14:43",
-      "summary": "서울 전월세 매물 3년 새 20.9% 감소 강남 3구는 14.6% 늘어 전체의 54% 비강남권은 토허제 여파 임대물량 ‘뚝’서울 아파트 전·월세 매물이 강남 3구에 집중되면서 지역..",
+      "url": "https://www.mk.co.kr/news/realestate/12245200",
+      "published": "Tue, 29 Dec 2026 17:10:05",
+      "summary": "",
       "origin": "rss"
     },
     {
-      "title": "“늙지도 젊지도 않고 어중간하면 좀”…15~20년 서울 아파트값 6주 연속 뚝",
+      "title": "과학인재 육성 나선 호반그룹 … 장학금 등 20억 지원",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/economy/12244138",
-      "published": "Mon, 28 Dec 2026 14:54:38",
-      "summary": "‘낀 구축’ 가격 하락세 두드러져 얼죽신 열풍·입주 감소에 신축 선호 ‘재건축 기대감’ 구축, 연일 신고최근 서울 주택시장에서 공급 부족에 따른 희소성 가치 상승으로 신축 아파트 ..",
+      "url": "https://www.mk.co.kr/news/realestate/12245199",
+      "published": "Tue, 29 Dec 2026 17:10:04",
+      "summary": "호반그룹이 올해 장학 사업과 과학인재 육성, 의료·문화예술 지원 등에 약 20억원 규모의 사회공헌·상생 사업을 펼쳤다고 29일 밝혔다. 호반장학재단은 올해 이공계 대학생과 지역 특..",
       "origin": "rss"
     },
     {
-      "title": "“보유세 부담 커졌나”…서울 아파트 월세 매물 전세보다 빠르게 늘어",
+      "title": "“집값만 쳐다보다 또 1년 지났는데”…새해엔 내 집 마련 기회 올까",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244067",
-      "published": "Mon, 28 Dec 2026 13:19:28",
-      "summary": "전세 매물 10% 늘 때 월세 20%↑ 강남·한강벨트 증가폭 두드러져 수요 위축에 월세 적체·가격 하락서울 아파트 임대차 시장에서 월세 매물 증가세가 전세를 크게 앞지르는 것으로 ..",
+      "url": "https://www.mk.co.kr/news/realestate/12245167",
+      "published": "Tue, 29 Dec 2026 16:39:30",
+      "summary": "2027년 확 바뀌는 부동산 제도 실거주 1주택 종부세 공제 14억으로 다주택자 양도세 중과도 한시적 완화 금융 규제로 투기적 수요는 ‘정조준’ 무주택자라면 급매나 청약 검토 해볼..",
       "origin": "rss"
     },
     {
-      "title": "오세훈 “팔지도 않았는데 부담해야 하는 재초환, 폐지해야”",
+      "title": "정몽규 HDC 회장, 부산컨테이너터미널 등서 현장경영",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244065",
-      "published": "Mon, 28 Dec 2026 13:10:35",
-      "summary": "오세훈 서울시장이 시민의 주거비 부담을 늘리고, 주택공급을 막는 재건축초과이익환수제(재초환)를 전면 재검토해야 한다고 강조했다. 오 시장은 28일 서울시청 3층 대회의실에서 전국 ..",
+      "url": "https://www.mk.co.kr/news/realestate/12245134",
+      "published": "Tue, 29 Dec 2026 16:07:53",
+      "summary": "HDC그룹은 정몽규 회장이 지난 28일 경남 창원에 위치한 마산아이포트와 부산신항 부산컨테이너터미널 등을 찾아 현장 경영 행보를 이어갔다고 29일 밝혔다. 이번 계열사 현장 점검은..",
       "origin": "rss"
     },
     {
-      "title": "이도테라원, 군산·울산·평택서 5MW 규모 분산형 태양광 발전사업 추진",
+      "title": "서울시 “한양 수도성곽 세계유산 등재 취소까지 검토”… 유산청에 법·제도 개선 요구",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244064",
-      "published": "Mon, 28 Dec 2026 13:10:25",
-      "summary": "이도테라원은 국내 대표 대형 증권사와 손잡고 전북 군산, 울산, 경기 평택에서 약 5MW 규모의 분산형 태양광 발전사업을 추진한다고 28일 밝혔다. 충남 당진 70MW(메가와트) ..",
+      "url": "https://www.mk.co.kr/news/realestate/12245069",
+      "published": "Tue, 29 Dec 2026 15:29:04",
+      "summary": "“제2의 세운4구역” 주민우려에 국가유산청에 법·제도 개선 요구서울시가 한양도성을 비롯한 한양의 수도성곽 세계유산 등재와 관련해 법·제도 개선을 요구하고 나섰다. 국가유산청이 서울..",
       "origin": "rss"
     },
     {
-      "title": "BS한양 ‘세종스마트시티 엘 수자인’ 오피스텔 125실 분양",
+      "title": "서울 아파트값 34개월만 하락 전환에도…전국 평균은 첫 6억 돌파",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12244031",
-      "published": "Mon, 28 Dec 2026 11:22:57",
-      "summary": "세종 스마트시티 국가시범도시의 첫 분양단지인 ‘세종스마트시티 엘 수자인’이 아파트에 이어 오피스텔 분양에 나선다. 전용면적 28~40㎡ 소형 오피스텔 125실을 공급하며 내년 1월..",
+      "url": "https://www.mk.co.kr/news/economy/12245051",
+      "published": "Tue, 29 Dec 2026 15:09:10",
+      "summary": "KB부동산의 12월 전국 주택가격 동향 서울 아파트 평균 매맷값 16억4037만원 전월比 161만원↓·2024년 3월 이후 첫 하락12월 서울 아파트 평균 매매가격이 2년 9개월 ..",
       "origin": "rss"
     },
     {
-      "title": "내년 1월 전국 1만5878가구 분양...해 넘긴 단지에 물량↑",
+      "title": "집값 잡기 총력전?…세금·공급 진통 속 지방 이전 승부수 [2026 여의섬 결산⑤]",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12243984",
-      "published": "Mon, 28 Dec 2026 10:46:44",
-      "summary": "수도권이 73%...과천에서만 4071가구통상 분양 비수기로 꼽히는 1월에 올해 같은 달보다 70% 넘게 늘어난 아파트 물량이 쏟아진다. 연내 분양을 계획했던 일부 사업장의 일정이..",
+      "url": "https://www.mk.co.kr/news/realestate/12245045",
+      "published": "Tue, 29 Dec 2026 15:02:49",
+      "summary": "여당 반발에 종부세 개편안 수정 정부·서울시 공급 해법 이견에 주택공급 입법도 지연 연말 공공기관 174곳 지방 이전 추진 발표올해 이재명 정부의 부동산 정책은 투기 억제와 실거주..",
       "origin": "rss"
     },
     {
-      "title": "“구축은 이것 때문에 걱정”…서울 아파트 단지 절반은 CCTV 50대 미만",
+      "title": "물류센터 침체 터널 끝났나…美하인즈 5곳 싹쓸이 인수",
       "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12243936",
-      "published": "Mon, 28 Dec 2026 10:03:36",
-      "summary": "서울 아파트의 CCTV 설치 대수가 사용승인 시기에 따라 큰 차이를 보이는 것으로 나타났다. 2021년 이후 사용승인된 단지는 10곳 중 6곳 이상이 CCTV를 150대 넘게 설치..",
-      "origin": "rss"
-    },
-    {
-      "title": "대출 규제 뚫고 청약 흥행할까…새해 첫 달 아파트 1만6000가구 쏟아진다",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12243905",
-      "published": "Mon, 28 Dec 2026 09:29:40",
-      "summary": "새해 첫 달 전국에서 1만6000가구에 육박하는 아파트가 분양될 전망이다. 28일 직방에 따르면 내년 1월 전국 분양 예정 아파트는 총 23개 단지, 1만5878가구로 집계됐다. ..",
-      "origin": "rss"
-    },
-    {
-      "title": "[12/28, 매경부동산 추천매물] 평택 안중역세권 사옥용 빌딩 급매 15억원 등",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12243841",
-      "published": "Mon, 28 Dec 2026 07:48:32",
-      "summary": "[사진]◇아산 용화지구 11.9%대 상가주택 급매가 17억원 ‘주거밀집지역 대로변에 위치한 대지 420㎡, 연면적 756㎡인 건물이 실투자 5억8900만원, 융자 7억원, 보증금 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "부동산 상위 1%는 34억 vs 중간은 1억7000만원…1년새 격차 ‘무려 20배로’",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/economy/12243809",
-      "published": "Sun, 27 Dec 2026 22:17:55",
-      "summary": "부동산 자산 상위 1%에 진입하기 위한 문턱이 34억원까지 높아지며 1년 새 기준선이 4억원이나 뛰었다. 반면 전체 가구의 가운데에 해당하는 중위 가구의 부동산 자산은 오히려 10..",
-      "origin": "rss"
-    },
-    {
-      "title": "李대통령 “집값 경착륙해도 정부 개입 안 할 것…망국적 부동산투기 반드시 청산”",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12243770",
-      "published": "Sun, 27 Dec 2026 18:16:21",
-      "summary": "이재명 대통령이 집값이 급락하더라도 일정 수준까지는 정부가 시장에 개입하지 않겠다는 입장을 밝혔다. 부동산 가격을 떠받치기 위한 인위적인 시장 개입은 거품을 유지하는 결과를 낳을 ..",
+      "url": "https://www.mk.co.kr/news/realestate/12245021",
+      "published": "Tue, 29 Dec 2026 14:33:54",
+      "summary": "미국계 부동산 투자사 하인즈가 수도권 물류센터 5곳을 한꺼번에 사들였다. 공급 과잉으로 침체됐던 국내 물류센터 시장에서 올해 대형 거래가 이어지면서, 시장이 저점을 통과해 회복세로..",
       "origin": "rss"
     }
   ],
@@ -412,29 +405,65 @@
     {
       "channel": "부읽남TV",
       "focus": "거시·시장 분석",
-      "title": "토허제 결국 연장됐다, 앞으로 부동산 시장에 벌어질 일들 [고종완 원장 2부]",
-      "video_id": "0MxLTYKl0MQ",
-      "url": "https://www.youtube.com/watch?v=0MxLTYKl0MQ",
-      "thumbnail": "https://i.ytimg.com/vi/0MxLTYKl0MQ/hqdefault.jpg",
-      "published": "2026-12-28"
+      "title": "내년 경기도 집값 난리 날 거예요, 서울에서 밀려나는 수요 본격화 [고종완 원장 3부]",
+      "video_id": "Uc6inkFieG0",
+      "url": "https://www.youtube.com/watch?v=Uc6inkFieG0",
+      "thumbnail": "https://i.ytimg.com/vi/Uc6inkFieG0/hqdefault.jpg",
+      "published": "2026-12-29"
     },
     {
       "channel": "부읽남TV",
       "focus": "거시·시장 분석",
-      "title": "삼성전자가 심상치 않다? 업계에 이미 소문 퍼졌습니다 [이화진 차장 1부]",
-      "video_id": "aIUOEVJcxaU",
-      "url": "https://www.youtube.com/watch?v=aIUOEVJcxaU",
-      "thumbnail": "https://i.ytimg.com/vi/aIUOEVJcxaU/hqdefault.jpg",
-      "published": "2026-12-28"
+      "title": "강남 압구정도 40% 하락, 급매 나오는 지금 집 사야 할까 [박원갑 수석전문위원 3부]",
+      "video_id": "aAobLxwU1xc",
+      "url": "https://www.youtube.com/watch?v=aAobLxwU1xc",
+      "thumbnail": "https://i.ytimg.com/vi/aAobLxwU1xc/hqdefault.jpg",
+      "published": "2026-12-29"
     },
     {
       "channel": "부읽남TV",
       "focus": "거시·시장 분석",
-      "title": "지금 집값 너무 비싼 거 아닌가요? 기다렸다 집 사도 괜찮을까요 [나무좋아 4부]",
-      "video_id": "aRiGmLnCA04",
-      "url": "https://www.youtube.com/watch?v=aRiGmLnCA04",
-      "thumbnail": "https://i.ytimg.com/vi/aRiGmLnCA04/hqdefault.jpg",
-      "published": "2026-12-28"
+      "title": "상가 토지 들고 계시면 결국 '이렇게' 될 겁니다 [박원갑 수석전문위원]",
+      "video_id": "KcoCqw2rB8Y",
+      "url": "https://www.youtube.com/watch?v=KcoCqw2rB8Y",
+      "thumbnail": "https://i.ytimg.com/vi/KcoCqw2rB8Y/hqdefault.jpg",
+      "published": "2026-12-29"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "강남·마포 거래 절벽인데 정반대 상황… 12억 신고가부터 6억 실수요까지 몰린 ‘이 지역’ 현장 ㅣ 주간부동산",
+      "video_id": "drPYzCRbcls",
+      "url": "https://www.youtube.com/watch?v=drPYzCRbcls",
+      "thumbnail": "https://i.ytimg.com/vi/drPYzCRbcls/hqdefault.jpg",
+      "published": "2026-12-29"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "진짜 답답해 미치겠어요.. 당신이 부자가 될 수 없는 불편한 진실",
+      "video_id": "_7DVDLQTKDM",
+      "url": "https://www.youtube.com/watch?v=_7DVDLQTKDM",
+      "thumbnail": "https://i.ytimg.com/vi/_7DVDLQTKDM/hqdefault.jpg",
+      "published": "2026-12-29"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "\"왜 이런 대책까지 나왔을까요?\" 심각해지는 서울 전세난과 내년 부동산 시장의 향방, 2027년 서울 집값은 어떻게 될까? [주간머니이슈 · 부동산]",
+      "video_id": "BTIMuMyQx-0",
+      "url": "https://www.youtube.com/watch?v=BTIMuMyQx-0",
+      "thumbnail": "https://i.ytimg.com/vi/BTIMuMyQx-0/hqdefault.jpg",
+      "published": "2026-12-29"
+    },
+    {
+      "channel": "땅집고",
+      "focus": "조선일보 현장·임장",
+      "title": "\"마피 9000만원 터졌다\" 분당·안산·평택, 줄줄이 무너진 분양 시장ㅣ추PD가간다 몰아보기",
+      "video_id": "GmvGTs8MjDI",
+      "url": "https://www.youtube.com/watch?v=GmvGTs8MjDI",
+      "thumbnail": "https://i.ytimg.com/vi/GmvGTs8MjDI/hqdefault.jpg",
+      "published": "2026-12-29"
     },
     {
       "channel": "땅집고",
@@ -455,15 +484,6 @@
       "published": "2026-12-28"
     },
     {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "2027년 서울 부동산 시장, 앞으로 미래의 집값을 결정하는 새로운 기준 한 가지!",
-      "video_id": "Hhe7EDrpcFk",
-      "url": "https://www.youtube.com/watch?v=Hhe7EDrpcFk",
-      "thumbnail": "https://i.ytimg.com/vi/Hhe7EDrpcFk/hqdefault.jpg",
-      "published": "2026-12-27"
-    },
-    {
       "channel": "집코노미",
       "focus": "한국경제 부동산",
       "title": "돈 주고 들으면 후회하는 부동산 강의",
@@ -471,24 +491,6 @@
       "url": "https://www.youtube.com/watch?v=aRPuGtzpEfI",
       "thumbnail": "https://i.ytimg.com/vi/aRPuGtzpEfI/hqdefault.jpg",
       "published": "2026-12-27"
-    },
-    {
-      "channel": "땅집고",
-      "focus": "조선일보 현장·임장",
-      "title": "경강선 용인 남사 연장 탈락 이유와 JTX 대안론 #경강선연장 #용인남사 #JTX",
-      "video_id": "7BRMCeNk8OI",
-      "url": "https://www.youtube.com/watch?v=7BRMCeNk8OI",
-      "thumbnail": "https://i.ytimg.com/vi/7BRMCeNk8OI/hqdefault.jpg",
-      "published": "2026-12-27"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "부동산 사이클의 진실? 상승과 하락이 반복되는 진짜 이유 (김경민 교수)",
-      "video_id": "1Xdg8ykEJlg",
-      "url": "https://www.youtube.com/watch?v=1Xdg8ykEJlg",
-      "thumbnail": "https://i.ytimg.com/vi/1Xdg8ykEJlg/hqdefault.jpg",
-      "published": "2026-12-26"
     },
     {
       "channel": "집코노미",
@@ -507,15 +509,6 @@
       "url": "https://www.youtube.com/watch?v=lwHq09b675U",
       "thumbnail": "https://i.ytimg.com/vi/lwHq09b675U/hqdefault.jpg",
       "published": "2026-12-26"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "\"지금부터 대비하셔야 합니다\" 2027년 경기침체 가능성과 지금부터 준비해야 할 것들 [주간머니이슈 · 경제]",
-      "video_id": "UpWHFwaHRbk",
-      "url": "https://www.youtube.com/watch?v=UpWHFwaHRbk",
-      "thumbnail": "https://i.ytimg.com/vi/UpWHFwaHRbk/hqdefault.jpg",
-      "published": "2026-12-24"
     }
   ],
   "kei_inbox": null
