@@ -1,0 +1,328 @@
+state,quantity,unit,value,condition,kind,source,note
+CO @ Na(100),E_ads,eV,-0.25,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO @ Na(110),E_ads,eV,-0.26,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO @ Na(111),E_ads,eV,-0.23,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO @ NaCl(100),E_ads,eV,-0.17,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO @ NaCl(111),E_ads,eV,-0.42,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO2 @ Na(100),E_ads,eV,-0.25,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO2 @ Na(110),E_ads,eV,-0.19,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO2 @ Na(111),E_ads,eV,-0.19,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO2 @ NaCl(100),E_ads,eV,-0.35,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO2 @ NaCl(111),E_ads,eV,-2.02,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),그림 8 의 막대는 약 1.73
+CO3 @ Na(100),E_ads,eV,-8.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO3 @ Na(110),E_ads,eV,-7.98,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO3 @ Na(111),E_ads,eV,-7.90,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO3 @ NaCl(100),E_ads,eV,-0.88,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO3 @ NaCl(111),E_ads,eV,-8.96,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+DMC @ Na(100),E_ads,eV,-0.57,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+DMC @ Na(110),E_ads,eV,-0.56,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+DMC @ Na(111),E_ads,eV,-0.48,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+DMC @ NaCl(100),E_ads,eV,-0.47,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+DMC @ NaCl(111),E_ads,eV,-1.22,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CH3O (methanolate) @ Na(110),E_ads,eV,-3.59,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CH3O (methanolate) @ NaCl(100),E_ads,eV,-0.42,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CH3O (methanolate) @ NaCl(111),E_ads,eV,-4.06,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C2H4O2 (1,2-ethandiolate) @ Na(100)",E_ads,eV,-4.00,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C2H4O2 (1,2-ethandiolate) @ Na(110)",E_ads,eV,-3.74,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C2H4O2 (1,2-ethandiolate) @ Na(111)",E_ads,eV,-3.94,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C2H4O2 (1,2-ethandiolate) @ NaCl(100)",E_ads,eV,-0.60,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C2H4O2 (1,2-ethandiolate) @ NaCl(111)",E_ads,eV,-4.66,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O3 (methyl carbonate) @ Na(100),E_ads,eV,-4.65,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O3 (methyl carbonate) @ Na(110),E_ads,eV,-4.53,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O3 (methyl carbonate) @ Na(111),E_ads,eV,-4.61,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O3 (methyl carbonate) @ NaCl(100),E_ads,eV,-0.50,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O3 (methyl carbonate) @ NaCl(111),E_ads,eV,-5.30,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O2 (methoxymethanolate) @ Na(100),E_ads,eV,-2.46,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O2 (methoxymethanolate) @ Na(110),E_ads,eV,-2.59,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O2 (methoxymethanolate) @ Na(111),E_ads,eV,-2.38,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O2 (methoxymethanolate) @ NaCl(100),E_ads,eV,-0.48,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C2H3O2 (methoxymethanolate) @ NaCl(111),E_ads,eV,-3.49,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C3H6O2 (1,2-propandiolate) @ Na(100)",E_ads,eV,-3.90,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),그림 8 의 막대는 약 3.41
+"C3H6O2 (1,2-propandiolate) @ Na(110)",E_ads,eV,-3.74,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C3H6O2 (1,2-propandiolate) @ Na(111)",E_ads,eV,-3.94,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C3H6O2 (1,2-propandiolate) @ NaCl(100)",E_ads,eV,-0.60,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+"C3H6O2 (1,2-propandiolate) @ NaCl(111)",E_ads,eV,-0.46,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),그림 8 의 막대는 약 4.66
+C4H6O4 (1) @ Na(100),E_ads,eV,-8.14,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (1) @ Na(110),E_ads,eV,-7.92,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (1) @ Na(111),E_ads,eV,-7.81,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (1) @ NaCl(100),E_ads,eV,-0.69,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (1) @ NaCl(111),E_ads,eV,-9.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (2) @ Na(100),E_ads,eV,-7.28,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (2) @ Na(110),E_ads,eV,-7.10,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (2) @ Na(111),E_ads,eV,-3.46,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),원문에 별표가 붙어 있고 별표의 설명은 없음
+C4H6O4 (2) @ NaCl(100),E_ads,eV,-0.65,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C4H6O4 (2) @ NaCl(111),E_ads,eV,-9.19,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6 (propene) @ Na(100),E_ads,eV,-0.11,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6 (propene) @ Na(110),E_ads,eV,-0.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6 (propene) @ Na(111),E_ads,eV,-0.27,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6 (propene) @ NaCl(100),E_ads,eV,-0.37,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6 (propene) @ NaCl(111),E_ads,eV,-0.50,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (1) (1-propanolate-2-yl) @ Na(100),E_ads,eV,-0.76,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (1) (1-propanolate-2-yl) @ Na(110),E_ads,eV,-0.66,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (1) (1-propanolate-2-yl) @ Na(111),E_ads,eV,-1.00,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (1) (1-propanolate-2-yl) @ NaCl(100),E_ads,eV,-0.49,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (1) (1-propanolate-2-yl) @ NaCl(111),E_ads,eV,-0.87,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (2) (2-propanolate-1-yl) @ Na(100),E_ads,eV,-1.86,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (2) (2-propanolate-1-yl) @ Na(110),E_ads,eV,-1.94,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (2) (2-propanolate-1-yl) @ Na(111),E_ads,eV,-2.02,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (2) (2-propanolate-1-yl) @ NaCl(100),E_ads,eV,-0.51,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+C3H6O1 (2) (2-propanolate-1-yl) @ NaCl(111),E_ads,eV,-2.84,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+PO (propylene oxide) @ Na(100),E_ads,eV,-0.42,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+PO (propylene oxide) @ Na(110),E_ads,eV,-0.43,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+PO (propylene oxide) @ Na(111),E_ads,eV,-0.14,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+PO (propylene oxide) @ NaCl(100),E_ads,eV,-0.51,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),그림 8 의 막대는 약 0.23
+PO (propylene oxide) @ NaCl(111),E_ads,eV,-0.93,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 1 (p.3),
+CO @ Na(100),|E_ads|,eV,0.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO @ Na(110),|E_ads|,eV,0.26,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO @ Na(111),|E_ads|,eV,0.22,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO @ NaCl(100),|E_ads|,eV,0.16,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO @ NaCl(111),|E_ads|,eV,0.43,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO2 @ Na(100),|E_ads|,eV,0.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO2 @ Na(110),|E_ads|,eV,0.19,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO2 @ Na(111),|E_ads|,eV,0.19,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO2 @ NaCl(100),|E_ads|,eV,0.35,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO2 @ NaCl(111),|E_ads|,eV,1.73,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO3 @ Na(100),|E_ads|,eV,8.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO3 @ Na(110),|E_ads|,eV,7.97,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO3 @ Na(111),|E_ads|,eV,7.89,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO3 @ NaCl(100),|E_ads|,eV,0.88,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+CO3 @ NaCl(111),|E_ads|,eV,8.95,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propene @ Na(100),|E_ads|,eV,0.10,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propene @ Na(110),|E_ads|,eV,0.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propene @ Na(111),|E_ads|,eV,0.27,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propene @ NaCl(100),|E_ads|,eV,0.36,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propene @ NaCl(111),|E_ads|,eV,0.47,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propandiolate @ Na(100),|E_ads|,eV,3.41,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propandiolate @ Na(110),|E_ads|,eV,3.74,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propandiolate @ Na(111),|E_ads|,eV,3.94,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propandiolate @ NaCl(100),|E_ads|,eV,0.60,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Propandiolate @ NaCl(111),|E_ads|,eV,4.66,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+PO @ Na(100),|E_ads|,eV,0.43,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+PO @ Na(110),|E_ads|,eV,0.41,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+PO @ Na(111),|E_ads|,eV,0.13,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+PO @ NaCl(100),|E_ads|,eV,0.23,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+PO @ NaCl(111),|E_ads|,eV,0.93,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,판독,Fig. 8 (p.5),막대 꼭대기를 픽셀로 잼 · ±0.03
+Na(100) a),E_reaction step 1,eV,-1.62,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+Na(100) a),E_reaction step 2,eV,+1.43,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+Na(100) a),E_reaction total,eV,-0.19,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+Na(100) b),E_reaction step 1,eV,-0.53,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+Na(100) b),E_reaction step 2,eV,+1.18,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+Na(100) b),E_reaction total,eV,+0.65,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+Na(110) a),E_reaction step 1,eV,-0.31,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+Na(110) a),E_reaction step 2,eV,+1.10,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+Na(110) a),E_reaction total,eV,+0.79,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+Na(110) b),E_reaction step 1,eV,-0.39,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+Na(110) b),E_reaction step 2,eV,+1.86,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+Na(110) b),E_reaction total,eV,+1.47,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+Na(111) a),E_reaction step 1,eV,-5.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+Na(111) a),E_reaction step 2,eV,+1.89,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+Na(111) a),E_reaction total,eV,-3.35,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+Na(111) b),E_reaction step 1,eV,-0.74,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+Na(111) b),E_reaction step 2,eV,+1.72,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+Na(111) b),E_reaction total,eV,+0.98,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+NaCl(100) a),E_reaction step 1,eV,+3.02,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+NaCl(100) a),E_reaction step 2,eV,-2.56,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+NaCl(100) a),E_reaction total,eV,+0.46,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+NaCl(100) b),E_reaction step 1,eV,-0.35,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+NaCl(100) b),E_reaction step 2,eV,+0.83,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+NaCl(100) b),E_reaction total,eV,+0.48,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+NaCl(111) a),E_reaction step 1,eV,-1.38,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+NaCl(111) a),E_reaction step 2,eV,+1.92,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+NaCl(111) a),E_reaction total,eV,+0.54,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+NaCl(111) b),E_reaction step 1,eV,-0.94,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 1 = C4H6O4* → CO3* + C3H6O*
+NaCl(111) b),E_reaction step 2,eV,+1.50,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),단계 2 = C3H6O* → PO*
+NaCl(111) b),E_reaction total,eV,+0.56,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 2 (p.6),두 단계의 합
+Na(100) a),E_reaction step 1,eV,+0.81,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 1 = C3H6O2* → C3H6O* + O (표면 산화)
+Na(100) a),E_reaction step 2,eV,+1.43,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 2 = C3H6O* → PO*
+Na(100) a),E_reaction total,eV,+2.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),두 단계의 합
+Na(100) b),E_reaction step 1,eV,+1.06,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 1 = C3H6O2* → C3H6O* + O (표면 산화)
+Na(100) b),E_reaction step 2,eV,+1.18,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 2 = C3H6O* → PO*
+Na(100) b),E_reaction total,eV,+2.24,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),두 단계의 합
+Na(110) a),E_reaction step 1,eV,+1.86,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 1 = C3H6O2* → C3H6O* + O (표면 산화)
+Na(110) a),E_reaction step 2,eV,+1.10,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 2 = C3H6O* → PO*
+Na(110) a),E_reaction total,eV,+2.96,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),두 단계의 합
+Na(110) b),E_reaction step 1,eV,+1.10,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 1 = C3H6O2* → C3H6O* + O (표면 산화)
+Na(110) b),E_reaction step 2,eV,+1.86,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 2 = C3H6O* → PO*
+Na(110) b),E_reaction total,eV,+2.96,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),두 단계의 합
+Na(111) a),E_reaction step 1,eV,+4.78,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 1 = C3H6O2* → C3H6O* + O (표면 산화)
+Na(111) a),E_reaction step 2,eV,+1.89,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 2 = C3H6O* → PO*
+Na(111) a),E_reaction total,eV,+6.67,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),두 단계의 합
+Na(111) b),E_reaction step 1,eV,+4.95,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 1 = C3H6O2* → C3H6O* + O (표면 산화)
+Na(111) b),E_reaction step 2,eV,+1.72,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),단계 2 = C3H6O* → PO*
+Na(111) b),E_reaction total,eV,+6.67,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Table 4 (p.10),두 단계의 합
+a) 진공,E_reaction step 1,eV,1.2,진공의 떨어진 분자 · 중성,인쇄,p.6 본문,둘 다 흡열이거나 0
+a) 진공,E_reaction step 2,eV,0,진공의 떨어진 분자 · 중성,인쇄,p.6 본문,둘 다 흡열이거나 0
+b) 진공,E_reaction step 1,eV,0.3,진공의 떨어진 분자 · 중성,인쇄,p.6 본문,둘 다 흡열이거나 0
+b) 진공,E_reaction step 2,eV,0.8,진공의 떨어진 분자 · 중성,인쇄,p.6 본문,둘 다 흡열이거나 0
+진공 단계,영점 에너지 변화의 가장 큰 값,eV,0.13,단계 하나,인쇄,p.6 본문,
+진공 전체 반응,영점 에너지 변화 (이하),eV,0.03,PO 생성 전체,인쇄,p.6 본문,
+위 길 (a) Na 단계 1,ΔE,eV,-1.6,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Fig. 12 (p.7),표 2 의 Na(100) · NaCl(100) 값과 같음
+위 길 (a) Na 단계 2,ΔE,eV,+1.4,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Fig. 12 (p.7),표 2 의 Na(100) · NaCl(100) 값과 같음
+위 길 (a) NaCl 로 가는 화살표,ΔE,eV,-2.6,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Fig. 12 (p.7),표 2 의 Na(100) · NaCl(100) 값과 같음
+아래 길 (b) Na 단계 1,ΔE,eV,-0.5,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Fig. 12 (p.7),표 2 의 Na(100) · NaCl(100) 값과 같음
+아래 길 (b) Na 단계 2,ΔE,eV,+1.2,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Fig. 12 (p.7),표 2 의 Na(100) · NaCl(100) 값과 같음
+아래 길 (b) NaCl 로 가는 화살표,ΔE,eV,+0.8,진공 판 · RPBE-D3 · 0 K 전자 에너지 · 전하 중성,인쇄,Fig. 12 (p.7),표 2 의 Na(100) · NaCl(100) 값과 같음
+ΔE1 단계 1,ΔE,eV,+1.06,Na(100) · 표면 산화,인쇄,Fig. 15 (p.10),ΔE1 = 표 4 의 b) · ΔE2 = a)
+ΔE1 단계 2,ΔE,eV,+1.18,Na(100) · 표면 산화,인쇄,Fig. 15 (p.10),ΔE1 = 표 4 의 b) · ΔE2 = a)
+ΔE2 단계 1,ΔE,eV,+0.81,Na(100) · 표면 산화,인쇄,Fig. 15 (p.10),ΔE1 = 표 4 의 b) · ΔE2 = a)
+ΔE2 단계 2,ΔE,eV,+1.43,Na(100) · 표면 산화,인쇄,Fig. 15 (p.10),ΔE1 = 표 4 의 b) · ΔE2 = a)
+C4H6O4 (1) @ Na(100),E_ads,eV,-8.14,D3 넣음,인쇄,Table S2 (SI p.3),
+C4H6O4 (1) @ Na(100),E_ads,eV,-7.48,D3 뺌,인쇄,Table S2 (SI p.3),
+C4H6O4 (2) @ Na(100),E_ads,eV,-7.28,D3 넣음,인쇄,Table S2 (SI p.3),
+C4H6O4 (2) @ Na(100),E_ads,eV,-6.71,D3 뺌,인쇄,Table S2 (SI p.3),
+C3H6O1 (1) @ Na(100),E_ads,eV,-0.76,D3 넣음,인쇄,Table S2 (SI p.3),
+C3H6O1 (1) @ Na(100),E_ads,eV,-0.39,D3 뺌,인쇄,Table S2 (SI p.3),
+C3H6O1 (2) @ Na(100),E_ads,eV,-1.86,D3 넣음,인쇄,Table S2 (SI p.3),
+C3H6O1 (2) @ Na(100),E_ads,eV,-1.24,D3 뺌,인쇄,Table S2 (SI p.3),
+PO @ Na(100),E_ads,eV,-0.42,D3 넣음,인쇄,Table S2 (SI p.3),
+PO @ Na(100),E_ads,eV,-0.20,D3 뺌,인쇄,Table S2 (SI p.3),
+CO2 @ Na 면,C 의 Bader 전하,e,+4,,인쇄,p.3 본문,
+CO2 @ NaCl(111),C 의 Bader 전하,e,+1.8,,인쇄,p.3 본문,
+PC 2 min,C 1s 원자 %,atom-%,49.3,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC 2 min,O 1s 원자 %,atom-%,37.6,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC 2 min,Na 1s 원자 %,atom-%,13.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC 2 h,C 1s 원자 %,atom-%,57.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC 2 h,O 1s 원자 %,atom-%,32.5,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC 2 h,Na 1s 원자 %,atom-%,10.5,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 min,C 1s 원자 %,atom-%,40.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 min,O 1s 원자 %,atom-%,32.1,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 min,Cl 2p 원자 %,atom-%,0.65,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 min,Na 1s 원자 %,atom-%,27.2,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 h,C 1s 원자 %,atom-%,24.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 h,O 1s 원자 %,atom-%,36.9,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 h,Cl 2p 원자 %,atom-%,1.18,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 2 h,Na 1s 원자 %,atom-%,38,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 min,C 1s 원자 %,atom-%,46.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 min,O 1s 원자 %,atom-%,33.2,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 min,Cl 2p 원자 %,atom-%,0.17,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 min,Na 1s 원자 %,atom-%,20.6,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 h,C 1s 원자 %,atom-%,31.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 h,O 1s 원자 %,atom-%,36.3,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 h,Cl 2p 원자 %,atom-%,0.5,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC-VC/NaClO4 2 h,Na 1s 원자 %,atom-%,32.3,XPS · 씻은 뒤 · 0.75 M,인쇄,Table 3 (p.9),
+PC/NaClO4 4 min,C 1s 원자 %,atom-%,45.0,XPS · 씻은 뒤 · 0.75 M,인쇄,Table S1 (SI p.2),
+PC/NaClO4 4 min,O 1s 원자 %,atom-%,27.7,XPS · 씻은 뒤 · 0.75 M,인쇄,Table S1 (SI p.2),
+PC/NaClO4 4 min,Cl 2p 원자 %,atom-%,0.55,XPS · 씻은 뒤 · 0.75 M,인쇄,Table S1 (SI p.2),
+PC/NaClO4 4 min,Na 1s 원자 %,atom-%,26.8,XPS · 씻은 뒤 · 0.75 M,인쇄,Table S1 (SI p.2),
+PC 2min,O 1s CO3/R-ONa/C=O 원자 %,atom-%,19.7,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,O 1s C–O 원자 %,atom-%,17.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,Na 1s 원자 %,atom-%,13.1,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,C 1s C=O 원자 %,atom-%,3.3,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,C 1s C–O/R-ONa 원자 %,atom-%,19.4,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,C 1s CO3 (PC) 원자 %,atom-%,4.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,C 1s CO3 원자 %,atom-%,7.2,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2min,"C 1s C–C, C–H 원자 %",atom-%,15.4,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,O 1s CO3/R-ONa/C=O 원자 %,atom-%,22.5,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,O 1s C–O 원자 %,atom-%,9.5,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,Na 1s 원자 %,atom-%,10.5,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,C 1s C=O 원자 %,atom-%,4.4,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,C 1s C–O/R-ONa 원자 %,atom-%,14.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,C 1s CO3 (PC) 원자 %,atom-%,5.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,C 1s CO3 원자 %,atom-%,3.4,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 2h,"C 1s C–C, C–H 원자 %",atom-%,29.3,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,Cl 2p NaCl 원자 %,atom-%,0.6,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,O 1s NaOH 원자 %,atom-%,5.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,O 1s CO3/R-ONa/C=O 원자 %,atom-%,26.2,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,Na 1s 원자 %,atom-%,27.1,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,C 1s C=O 원자 %,atom-%,1.8,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,C 1s C–O/R-ONa 원자 %,atom-%,5.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,C 1s CO3 원자 %,atom-%,6.8,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2min,"C 1s C–C, C–H 원자 %",atom-%,26.5,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,Cl 2p NaCl 원자 %,atom-%,1.1,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,O 1s NaOH 원자 %,atom-%,1.3,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,O 1s CO3/R-ONa/C=O 원자 %,atom-%,35.7,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,Na 1s 원자 %,atom-%,37.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,C 1s C=O 원자 %,atom-%,1.2,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,C 1s C–O/R-ONa 원자 %,atom-%,3.6,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,C 1s CO3 원자 %,atom-%,8.1,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC/NaClO4 2h,"C 1s C–C, C–H 원자 %",atom-%,11.1,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,O 1s C–O 원자 %,atom-%,4.7,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,O 1s NaOH 원자 %,atom-%,3.6,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,O 1s CO3/R-ONa/C=O 원자 %,atom-%,24.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,Na 1s 원자 %,atom-%,20.7,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,C 1s C=O 원자 %,atom-%,1.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,C 1s C–O/R-ONa 원자 %,atom-%,6.3,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,C 1s CO3 원자 %,atom-%,6.8,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2min,"C 1s C–C, C–H 원자 %",atom-%,31.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,Cl 2p NaCl 원자 %,atom-%,0.4,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,O 1s NaOH 원자 %,atom-%,5.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,O 1s CO3/R-ONa/C=O 원자 %,atom-%,31.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,Na 1s 원자 %,atom-%,32.3,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,C 1s C=O 원자 %,atom-%,1.9,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,C 1s C–O/R-ONa 원자 %,atom-%,5.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,C 1s CO3 원자 %,atom-%,8.0,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC-VC/NaClO4 2h,"C 1s C–C, C–H 원자 %",atom-%,16.1,XPS 성분,판독,Fig. 14 (p.9),쌓은 막대의 경계를 픽셀로 잼 · ±0.3 · 원소 합은 표 3 과 0.5 안에서 같음
+PC 담금,"결합 에너지 C 1s C–C, C–H",eV,285.0,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,보정 기준
+PC 담금,결합 에너지 C 1s C–O,eV,286.4,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+PC 담금,결합 에너지 C 1s C=O,eV,287.7,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+PC 담금,결합 에너지 C 1s CO3 (PC),eV,290.4,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+PC 담금,결합 에너지 C 1s Na2CO3,eV,289.3,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 C 1s C–O (알콕사이드 가능),eV,286.3,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 C 1s C=O · (C=O)O,eV,287.5,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 C 1s Na2CO3,eV,289.3,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+PC 담금,결합 에너지 O 1s 첫째,eV,531.3,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+PC 담금,결합 에너지 O 1s 둘째,eV,532.7,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 O 1s NaOH,eV,530.0,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 O 1s 탄산염,eV,531.1,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 O 1s 알콕사이드,eV,531.7,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 Cl 2p NaCl,eV,198.7,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+NaClO4 전해질 담금,결합 에너지 Cl 2p NaClO4,eV,209.5,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,그림의 2p3/2 는 약 208.8–209.0
+모든 시료,결합 에너지 O 1s 창의 Na 오제,eV,524 · 536,C 1s 탄화수소 285.0 eV 보정,인쇄,p.7–8 본문,
+PC 2 min (a),맞춤 성분의 꼭대기 C 1s C–C,eV,284.8,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 min (a),맞춤 성분의 꼭대기 C 1s C–O,eV,286.3,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 min (a),맞춤 성분의 꼭대기 C 1s C=O,eV,287.7,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 min (a),맞춤 성분의 꼭대기 C 1s Na2CO3,eV,289.5,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 min (a),맞춤 성분의 꼭대기 C 1s CO3 (PC),eV,290.4,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 min (a),맞춤 성분의 꼭대기 O 1s Na2CO3/C=O,eV,531.3,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 min (a),맞춤 성분의 꼭대기 O 1s C–O,eV,532.8,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 C 1s C–C,eV,285.1,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 C 1s C–O,eV,286.75,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 C 1s C=O,eV,288.3,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 C 1s Na2CO3,eV,289.7,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 C 1s CO3 (PC),eV,290.2,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 O 1s Na2CO3/C=O,eV,531.75,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC 2 h (b),맞춤 성분의 꼭대기 O 1s C–O,eV,533.4,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 C 1s C–C,eV,285.1,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 C 1s C–O,eV,286.6,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 C 1s Na2CO3,eV,289.7,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 O 1s NaOH,eV,530.1,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 O 1s Na2CO3/C=O,eV,531.4,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 Cl 2p3/2 NaCl,eV,198.8,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 min (c),맞춤 성분의 꼭대기 Cl 2p3/2 NaClO4,eV,208.8,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 C 1s C–C,eV,285.0,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 C 1s C–O,eV,286.6,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 C 1s C=O,eV,288.05,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 C 1s Na2CO3,eV,289.35,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 O 1s Na2CO3/C=O,eV,531.2,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 Cl 2p3/2 NaCl,eV,198.8,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 Cl 2p1/2 NaCl,eV,200.4,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC/NaClO4 2 h (d),맞춤 성분의 꼭대기 Cl 2p3/2 NaClO4,eV,209.0,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 min (e),맞춤 성분의 꼭대기 C 1s C–C,eV,285.0,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 min (e),맞춤 성분의 꼭대기 C 1s C–O,eV,286.6,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 min (e),맞춤 성분의 꼭대기 C 1s Na2CO3,eV,289.7,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 min (e),맞춤 성분의 꼭대기 O 1s NaOH,eV,529.9,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 min (e),맞춤 성분의 꼭대기 O 1s Na2CO3/C=O,eV,531.4,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 C 1s C–C,eV,284.9,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 C 1s C–O,eV,286.3,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 C 1s C=O,eV,288.0,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 C 1s Na2CO3,eV,289.4,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 O 1s NaOH,eV,530.15,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 O 1s Na2CO3/C=O,eV,531.3,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 Cl 2p3/2 NaCl,eV,198.8,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+PC-VC/NaClO4 2 h (f),맞춤 성분의 꼭대기 Cl 2p1/2 NaCl,eV,200.5,C 1s 탄화수소 285 eV 보정,판독,Fig. 13 (p.8),채운 성분의 꼭대기를 픽셀로 잼 · ±0.1
+봉우리 2 (프로펜),머무름 시간,min,8.85,PC + NaClO4 + Na · 1 주,판독,Fig. 6 (p.4),봉우리 1 (공기 · Ar · CO) 은 눈금 위로 넘침 · ±0.02 min
+봉우리 2 (프로펜),MS 세기 (바탕 포함),counts,8.5e8,PC + NaClO4 + Na · 1 주,판독,Fig. 6 (p.4),봉우리 1 (공기 · Ar · CO) 은 눈금 위로 넘침 · ±0.23e7 (픽셀 하나)
+봉우리 3 (PO),머무름 시간,min,17.8,PC + NaClO4 + Na · 1 주,판독,Fig. 6 (p.4),봉우리 1 (공기 · Ar · CO) 은 눈금 위로 넘침 · ±0.02 min
+봉우리 3 (PO),MS 세기 (바탕 포함),counts,3.1e7,PC + NaClO4 + Na · 1 주,판독,Fig. 6 (p.4),봉우리 1 (공기 · Ar · CO) 은 눈금 위로 넘침 · ±0.23e7 (픽셀 하나)
+바탕,MS 세기,counts,1.9e7,PC + NaClO4 + Na · 1 주,판독,Fig. 6 (p.4),봉우리 1 (공기 · Ar · CO) 은 눈금 위로 넘침 · ±0.23e7 (픽셀 하나)
+PC,물 함량,ppm,26.5,칼 피셔 · 세 번 평균,인쇄,p.11 본문,
+0.75 M NaClO4/PC,물 함량,ppm,26.1,칼 피셔 · 세 번 평균,인쇄,p.11 본문,
+0.75 M NaClO4/PC + 10 % VC,물 함량,ppm,31.3,칼 피셔 · 세 번 평균,인쇄,p.11 본문,
+그림 이름표 PC NaClO4+VC (2h),C 1s ÷ Na 1s 넓이 비 × 8.52,—,4.1,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 PC NaClO4+VC (2min.),C 1s ÷ Na 1s 넓이 비 × 8.52,—,6.0,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 PC NaClO4 (2h),C 1s ÷ Na 1s 넓이 비 × 8.52,—,7.7,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 PC NaClO4 (4min.),C 1s ÷ Na 1s 넓이 비 × 8.52,—,2.7,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 PC NaClO4 (2min.),C 1s ÷ Na 1s 넓이 비 × 8.52,—,1.5,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 PC (2h),C 1s ÷ Na 1s 넓이 비 × 8.52,—,1.2,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 PC (2min.),C 1s ÷ Na 1s 넓이 비 × 8.52,—,4.4,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
+그림 이름표 Pristine Na,C 1s ÷ Na 1s 넓이 비 × 8.52,—,1.8,넓은 범위 스펙트럼 · Scofield 인자만 넣음,판독,Fig. S3 (SI p.5),이름표의 차례를 확인하려고 잰 것 · 원자 비로 쓰지 않음
