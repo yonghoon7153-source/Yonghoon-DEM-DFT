@@ -27,6 +27,11 @@ reference 정리 · 정의를 정확하게 · compact) 을 맞췄다 (적용 표
 
 ---
 
+> ⏩ **2026-12-30 — 두 곳을 바꾼다 (제가 10월에 써 드린 문장이다)**: "the O site … was confirmed by DFT" 의 근거는 06-06 의 작은 셀 DFT 인데, 견준 두 구조 가운데 하나가 이완이 끝나지 않은 채 멈췄다. 확인했다고 쓸 수 없으므로 모델이 어떻게 생겼는지로만 적는다. 모델과 거기서 낸 값 (ELF · ICOHP · 띠틈 · V₀) 은 그대로다. 아래 본문 · SI 의 글과 Word 파일 둘은 10-21 판 그대로 두었다.
+> · **본문 2.5 절** — *The anion and Li⁺ arrangements and the dopant sites were selected with … (UMA) machine-learning interatomic potential,[10] and the O site of BO-LPSC₁.₆ was confirmed by DFT.* → **The anion and Li⁺ arrangements and the O site of O-LPSC₁.₆ were selected with the Universal Model for Atoms (UMA) machine-learning interatomic potential;[10] in BO-LPSC₁.₆, B was placed on P sites and O on PS₄ corners.**
+> · **SI** — *the configuration was selected by Ewald pre-screening and UMA relaxation, with the O site confirmed by DFT.* → **the configuration was selected by Ewald pre-screening and UMA relaxation among the arrangements with O on PS₄ corners.**
+> 근거 = `db/properties/b2o3_oxygen_position_audit_2026_12_30.json` · `kb/methodology/b2o3_doping_chemistry.md` §6e–6f.
+
 ## 본문 압축판 — 2.5 절 (2026-10-21 · 약 450 단어 · Word `kb/papers/b2o3_bo_lpsc16_methods_main_2026_10_21.docx`)
 
 > 사용자 10-21 *'본문 압축판, SI 전체판'*. 아래 SI 전체판과 같은 사실만 쓰고 계별 세부 (k 격자 · 문턱 · EOS 점 · 마찰 · 시드 수 · R₀ · ELF/LOBSTER 세부) 와 식 넷을 SI 로 보냈다.

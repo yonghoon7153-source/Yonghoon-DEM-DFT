@@ -15,9 +15,10 @@
   where     (쉬운 판) 붕소가 앉을 수 있는 두 곳 — 손으로 놓은 모식도다. Li 이 늘고 주는 수만 계산한 셀의 화학식에서 센다
   reach     (쉬운 판) 나온 차이의 크기와 결과 전에 그은 선 — gap 과 같은 값의 절댓값
   lean      (쉬운 판) 산소를 둔 곳에 따라 어느 자리가 낮은가 — oxygen 의 묶음 안 최저끼리의 차
-  levels    (보고서판) 자리 × 산소 위치마다 가장 낮은 후보의 에너지 (이완 전)
-  t_result · t_cells · t_around · t_oxygen · t_twelve  (보고서판) 표 — 숫자는 모두 원자료에서 센다
-  t_june    (보고서판) 전자 구조를 계산해 온 6월 구조와 그 뒤에 만든 후보들 — 빠른 모델 (UMA) 의 셀 에너지. 6월 값은 kb/methodology/b2o3_doping_chemistry.md §6g 의 줄에서 읽는다
+  levels    (지금 쓰는 페이지가 없다) 자리 × 산소 위치마다 가장 낮은 후보의 에너지 (이완 전)
+  t_values · t_cells  (보고서판) 표 — 숫자는 모두 원자료에서 센다. 보고서판은 12-30 오후부터 where · gap · t_cells · t_values 넷만 쓴다 (사용자 '값만')
+  t_result · t_around · t_oxygen · t_twelve  지금 쓰는 페이지가 없다 (12-30 낮의 판에 있던 표)
+  t_june    (지금 쓰는 페이지가 없다) 전자 구조를 계산해 온 6월 구조와 그 뒤에 만든 후보들 — 빠른 모델 (UMA) 의 셀 에너지. 6월 값은 kb/methodology/b2o3_doping_chemistry.md §6g 의 줄에서 읽는다
 보고서판은 글 속의 숫자도 본다 (PROSE): 원자료에서 만든 숫자가 글에 없으면 check 가 다르다고 한다. 자료 묶음은 <!-- site_pack --> … <!-- /site_pack --> 자리에 넣는다.
 그림에 찍히는 값은 손으로 적지 않는다. 그리는 부품 (분자 투영 · 글 · 색 섞기) 은 tools/zn/zn_draw.py 것을 쓰고, 색과 결합 문턱만 이 계의 것이다.
 
@@ -479,6 +480,15 @@ def tab_result(raw=RAW):
     return table(["계산", "D (eV/B)", "기준 0.10의 몇 %"], rows, "grid")
 
 
+def tab_values(raw=RAW):
+    """값만 남긴 판의 표 — tab_result 에서 기준에 대한 비율을 뺀 것."""
+    numbers(raw)
+    R = d_rows()
+    rows = [["원자 위치를 이완한 값, k 점 3 × 3 × 1", f"<strong>{sig(R[0][1])}</strong>"], ["k 점을 4 × 4 × 1로 늘린 값", sig(R[1][1])]]
+    rows += [[f"부피 보정, 체적 탄성률 {b[0]} / {b[1]} GPa", sig(d)] for _, d, b in sorted(R[2:], key=lambda t: t[1])]
+    return table(["계산", "D (eV/B)"], rows, "grid")
+
+
 def count(job, raw=RAW):
     el, *_ = relaxed(job, raw)
     return {e: el.count(e) for e in ORDER}
@@ -596,21 +606,13 @@ def tab_june(raw=RAW):
 
 
 def prose(raw=RAW):
-    """보고서판의 글에 있어야 하는 숫자들."""
-    n, R, (g, lo, hi, free) = numbers(raw), d_rows(), placed()
-    J = june(raw)
-    if J["B"] != [(0, 3), (0, 3)] or J["P"] != [(1, 3), (2, 2)]:
-        raise Refuse(f"6월 구조의 이웃이 글과 다르다: {J}")
-    jn = [abs(d) for _, d in J["rows"][1:]]
-    D, cor = R[0][1], [abs(d) for _, d, b in R if b]
-    c = [corner(j, k, raw) for j, k, *_ in PANELS]
-    low = {k: r[0][0] for k, r in n["single_point"].items()}
-    ox = sorted(low[("O-P", s)] - low[("O-B", s)] for s, *_ in SITES)
-    st = sorted(abs(x) for x in n["lean"].values())
-    P = sorted(abs(t["P_GPa"]) for t in json.load(open(READ, encoding="utf-8"))["relaxed"])
-    return [f"B 하나당 {abs(D):.3f} eV", f"{min(cor):.3f}–{max(cor):.3f} eV/B", f"{abs(R[1][1] - D):.4f} eV/B", f"{abs(D) - max(cor):.3f}–{abs(D) - min(cor):.3f} eV/B", f"B₂O₃ 하나당 {g:.2f} eV",
-            f"B₂O₃ 하나당 {g:.3f} eV", f"{lo:.3f}–{hi:.3f} eV", f"B 하나당 {g / 2:.2f} eV", f"{free:.2f} eV 높다", f"{ox[0]:.2f}–{ox[1]:.2f} eV/B", f"{st[0]:.2f}–{st[1]:.2f} eV/B",
-            f"{jn[1]:.2f} eV 낮다", f"{jn[2]:.2f} eV 높다", f"{jn[0]:.2f} eV밖에", f"{min(x[1] for x in c):.1f}–{max(x[1] for x in c):.1f}°", f"{math.floor(min(x[3] for x in c) * 10) / 10:.1f} Å보다 멀다", f"{P[0]:.2f}–{P[-1]:.2f} GPa"]
+    """보고서판의 글에 있어야 하는 숫자들 — 12-30 오후부터 이 판은 두 자리의 차이만 적는다 (사용자 '값만 좀 해서 넣어')."""
+    numbers(raw)
+    R = d_rows()
+    cor = [abs(d) for _, d, b in R if b]
+    if max(abs(d) for _, d, _ in R) >= 0.05:
+        raise Refuse("글은 '여섯 값의 크기가 모두 0.05 eV보다 작다' 고 하는데 그보다 큰 값이 있다")
+    return [f"B 하나당 {abs(R[0][1]):.3f} eV", f"{min(cor):.3f}–{max(cor):.3f} eV"]
 
 
 PROSE = {"b2o3_b_site_report_": prose}
@@ -722,7 +724,7 @@ def inside(t):
 
 
 FIGS = {"around_b": fig_around_b, "gap": fig_gap, "oxygen": fig_oxygen, "where": fig_where, "reach": fig_reach, "lean": fig_lean,
-        "levels": fig_levels, "t_result": tab_result, "t_cells": tab_cells, "t_around": tab_around, "t_oxygen": tab_oxygen, "t_twelve": tab_twelve, "t_june": tab_june}
+        "levels": fig_levels, "t_result": tab_result, "t_cells": tab_cells, "t_around": tab_around, "t_oxygen": tab_oxygen, "t_twelve": tab_twelve, "t_june": tab_june, "t_values": tab_values}
 MARK = re.compile(r"(<!-- site_fig:([a-z_]+) -->\n?)(.*?)(\n?<!-- /site_fig -->)", re.S)
 
 
@@ -951,6 +953,8 @@ def selftest():
     no(lambda: shell(["B", "S", "S"], [[0.5, 0.98, 0.5], *ring[:2]], box, 0), "B 의 이웃이 셋이 아니면 멈춘다")
     q = cells(tab_oxygen())
     chk(q[1:] == [["산소가 B 옆", "−0.107", "0.000", "0.107 (P 자리가 낮다)"], ["산소가 P 옆", "+0.514", "+0.383", "0.131 (Li 자리가 낮다)"], ["산소 위치에 따른 차이", "0.621", "0.383", "–"]], "표 4: 자리 × 산소 위치")
+    q = cells(tab_values())
+    chk([r[1] for r in q[1:]] == ["−0.048", "−0.046", "−0.031", "−0.025", "−0.014", "−0.008"] and [r[:2] for r in cells(tab_result())[1:]] == q[1:] and all(len(r) == 2 for r in q), "값만 남긴 표: D 여섯 · 비율 칸이 없다")
     q = cells(tab_twelve())
     chk(q[1:] == [["P 자리, 산소가 B 옆", "−0.107", "0.000", "+0.095"], ["P 자리, 산소가 P 옆", "+0.514", "+0.558", "+0.599"], ["Li 자리, 산소가 B 옆", "0.000", "+0.508", "+0.730"], ["Li 자리, 산소가 P 옆", "+0.383", "+0.643", "+1.329"]], "표 5: 후보 열둘")
     no(lambda: table(["가", "나"], [["하나"]]), "표의 칸 수가 머리와 다르면 멈춘다")
@@ -985,6 +989,13 @@ def selftest():
     full = PACK.sub(lambda m: m[1] + button() + m[2], refill(page)[0])
     here = "/x/b2o3_b_site_report_2026_12_30.html"
     chk(wrong(here, full) == [], "보고서판: 글 · 표 · 그림 · 자료가 다 맞으면 걸리지 않는다")
+    chk(prose() == ["B 하나당 0.048 eV", "0.008–0.031 eV"], "보고서판 글의 숫자 둘")
+    global d_rows
+    keep, d_rows = d_rows, lambda *a: [("x", -0.051, None)] + keep()[1:]
+    try:
+        no(prose, "글이 '0.05 eV보다 작다' 고 하는데 큰 값이 있으면 멈춘다")
+    finally:
+        d_rows = keep
     for a in prose():
         miss = wrong(here, full.replace(a, "빠짐", 1))
         if miss != [f"글에 '{a}' 가 없다"] and not (miss and all(m.startswith("글에 '") for m in miss)):
