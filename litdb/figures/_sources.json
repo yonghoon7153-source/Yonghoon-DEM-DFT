@@ -7591,5 +7591,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "cresce2017_na_carbonate_electrolyte_solvation_nmr_raman": {
+  "figures": 40,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

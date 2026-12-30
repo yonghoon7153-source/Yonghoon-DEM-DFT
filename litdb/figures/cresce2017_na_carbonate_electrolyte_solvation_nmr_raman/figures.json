@@ -1,0 +1,1014 @@
+{
+ "slug": "cresce2017_na_carbonate_electrolyte_solvation_nmr_raman",
+ "dpi": 350,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Raman spectroscopic analysis of linear carbonates (a) DMC, (b) EMC, and (c) DEC with either 1 M LiFP6 or 1 M NaPF6. Generally, Li–solvent peaks have larger shifts compared to Na–solvent peaks. (d) Enumerates Li+ and Na+ solvation numbers calculated from Raman.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    302,
+    557,
+    718
+   ],
+   "w": 2524,
+   "h": 2023,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "사슬 카보네이트의 라만과 거기서 센 용매화 수 (막대 30개)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 FTIR analysis of the carbonyl region for the linear carbonates DMC (a), EMC (b), and DEC (c) at 5 : 1 solvent : salt mol ratio. PC C=O interactions are plotted for Li+ (d) and Na+ (e) for mol ratios from 15 : 1–5 : 1.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    557,
+    398
+   ],
+   "w": 2524,
+   "h": 1717,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "C=O 적외선 — 사슬형은 봉우리가 갈라지고 PC–Na 는 어깨만"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 FTIR analysis of the PF6− stretch region for the PC–LiFP6 (a), PC–NaPF6 (b), DMC–LiPF6 (c), and DMC–NaPF6 (d) electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    557,
+    408
+   ],
+   "w": 2524,
+   "h": 1766,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "PF6 신축 적외선 — DMC–NaPF6 에만 845 cm⁻¹ 의 뚜렷한 봉우리가 없다"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Shifts of the PF6− P–F stretch upon Na+ binding to PF6− from M05-2X/aug-cc-pvTz DFT calculations with SMD(ether) solvation model for the monodentate (a–c), bidentate (d–f) and tridentate (g–i) Na+–PF6− arrangements.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    420,
+    557,
+    643
+   ],
+   "w": 2524,
+   "h": 1085,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구가 못 자른 그림 (한 쪽에 그림 둘 · 그림이 PNG 하나) 을 캡션까지 손으로 자름",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "한 · 두 · 세 자리로 붙은 PF6 의 P–F 이동 (인쇄값 아홉)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Optimized NaPF6(DMC)n, n = 4 (a and b), n = 5 (c and d) complexes from PBE/6-31+G(d,p) DFT calculations with SMD(ether) solvation model together with the relative free energies expressed in kcal mol−1. The NaPF6 binding is bidentate (a), tridentate (b) and mono-dentate (c and d).",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    474,
+    296,
+    718
+   ],
+   "w": 1434,
+   "h": 1356,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "DMC 덩어리 넷의 구조와 상대 자유 에너지 0 · −0.4 · 12.2 · 12.8"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Measured conductivity differences, at three solvent:salt concentrations, between NaPF6 and LiPF6 in PC (a) and DMC (b) at 20 °C and 60 °C. Na+ and Li+ have similar conductivity in PC, regardless of concentration and temperature. In contrast, low-dielectric DMC shows a significant discrepancy between Li+ and Na+ conductivity, with Li+ higher than Na+.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    557,
+    266
+   ],
+   "w": 2524,
+   "h": 1076,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "PC · DMC 의 전도도 막대 (세로축에 단위 없음)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 ESI-MS solvation analysis of Na+ in four electrolyte solutions containing EC, including (a) EC:PC, (b) EC:EMC, and (c) EC:FEC. (d) Shows similar solvation trends between Li+/Na+ in EC:DME.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    282,
+    557,
+    481
+   ],
+   "w": 2524,
+   "h": 969,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "용액의 EC 몫 ↔ 기체 덩어리의 EC 몫 (Na · Li)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 (a) Diffusion rates of Na+/PF6− in EC:EMC and EC:PC, (b) relative mobility of Na+/PF6− in EC:EMC and EC:PC, (c) diffusion rates of Na+/PF6− vs. Li+/PF6− in EC:EMC, and (d) relative mobility of Na+/PF6− vs. Li+/PF6− in EC:EMC.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    557,
+    393
+   ],
+   "w": 2524,
+   "h": 1693,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "확산 계수와 D_ion/D_EC (Na 333 K · Li 298 K)"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 17O NMR responses of the EC:PC solvent system with 1 M NaPF6. Solid lines and circles mark EC carbonyl and ethereal chemical shifts, dotted lines and open triangles mark PC chemical shifts. Carbonyl and ethereal 17O shifts group together, with carbonyl 17O being upfield from ethereal 17O. PC ether 1 (non-methyl side) shifts more than any other observed 17O shift and may indicate increased solvation participation.",
+   "rotated_deg": 0,
+   "bbox": [
+    299,
+    447,
+    557,
+    718
+   ],
+   "w": 1434,
+   "h": 1506,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "EC:PC 의 ¹⁷O 이동 차 (소금 없는 같은 용매 기준)"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 17O NMR responses of the EC:EMC solvent system with 1 M NaPF6. Solid lines and circles mark EC carbonyl and ethereal chemical shifts, dotted lines and open squares mark EMC chemical shifts. Significant downfield shifting of the EC carbonyl is observed, with EMC carbonyl remains largely unchanged as EC fraction increases. All EC and EMC ethers experience ~1 ppm upfield shifts as EC fraction and solution dielectric increase.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    296,
+    333
+   ],
+   "w": 1434,
+   "h": 1600,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "EC:EMC 의 ¹⁷O 이동 차 — EC 카보닐 −9.7 → −4.9 ppm"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 11,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 23Na chemical shift responses to several EC binary electrolyte solutions. Generally, the more upfield the shift, the weaker the Na+ solvation. EC and PC show great similarity in their effect on the electronic environment of 23Na, with both solvents shifting 23Na about 10 ppm upfield from the NaCl/D2O shift standard. Weaker solvents EMC and FEC shift 23Na further upfield from both EC and PC.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    45,
+    296,
+    345
+   ],
+   "w": 1434,
+   "h": 1667,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "²³Na 이동 (1 M NaCl/D₂O 0 ppm 기준) — DME · EMC · PC · FEC 에 EC 를 섞음"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 11,
+   "file": "fig_12.png",
+   "caption": "Fig. 12 Na-ion cells pairing a hard carbon anode against a Na metal counter electrode. (a) Shows EC:EMC electrolytes, where EC is favored in Na+ solvation, and (b) EC:PC, where PC is favored over EC for Na+ solvation.",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    484,
+    557,
+    718
+   ],
+   "w": 2524,
+   "h": 1139,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "하드카본 ‖ Na 두 극 셀의 용량 (전해질 여덟)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1 Summary of FTIR wavenumber peak separation (in cm−1) between neat carbonyl peak and ion-perturbed carbonyl peak in linear carbonates ranging from relatively dilute (15 : 1) to concentrated (5 : 1) solutions",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    417,
+    296,
+    528
+   ],
+   "w": 1434,
+   "h": 618,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "C=O 봉우리 간격 — Na 18.4–26.5 · Li 29.7–36.7 cm⁻¹"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "(1)",
+   "page": 2,
+   "file": "eq_1_pfg_diffusion.png",
+   "caption": "식 (1) — 기울기 펄스 신호의 줄어듦에서 확산 계수 D",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    574,
+    557,
+    671
+   ],
+   "w": 1429,
+   "h": 540,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "확산 계수의 정의"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "(2)",
+   "page": 9,
+   "file": "eq_2_delta_ppm.png",
+   "caption": "식 (2) — Δppm = δ(전해질) − δ(순수 용매)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    527,
+    296,
+    600
+   ],
+   "w": 1434,
+   "h": 407,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "그림 9 · 10 의 세로축 정의"
+  },
+  {
+   "key": "eqm",
+   "kind": "equation",
+   "label": "mobility (번호 없음)",
+   "page": 7,
+   "file": "eq_p7_relative_mobility.png",
+   "caption": "F 절 — 상대 이동도 = D_ion/D_EC (번호 없는 식)",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    598,
+    557,
+    671
+   ],
+   "w": 1429,
+   "h": 406,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 식 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "그림 8b · 8d 의 세로축 정의"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Optimized NaPF6 solvates from PBE/6-31+G(d,p) DFT with SMD(PC) (a) and SMD(ether) solvation model (b-c). Shifts for the C=O vibrational mode and Raman activity a/a0 upon Na+ complexation are also shown in (b-c).",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    350,
+    547,
+    705
+   ],
+   "w": 2340,
+   "h": 1727,
+   "dpi": 350,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "NaPF6(PC)5 · NaPF6(DMC)4 · 5 의 구조와 C=O · 905 띠의 이동 · a/a0"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Band shifting due to metal coordination to DMC as a function of the distance between the metal cation and DMC carbonyl oxygen. The metal was moved along the C=O bond. The frequency shifts were calculated using the PBE functional with 6-31+G(d,p) basis set. SMD solvation model … as implemented in Gaussian g09 package revision c. A built-in parameter set for dibutylether (ε=3.0473) was used …",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    547,
+    555
+   ],
+   "w": 2340,
+   "h": 2368,
+   "dpi": 350,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "DMC 하나 + Li · Na 의 거리에 따른 띠 이동 · 계산 프로그램과 용매 모형"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Shifts of the PF6- P-F stretch upon Li+ monodentate binding to PF6- from M05-2X/aug-cc-pvTz DFT calculations with SMD(ether) solvation model. The P-F…Li+ angle was constrained to 141°, while Li+…F distance was constrained to 1.99 Å …",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    547,
+    270
+   ],
+   "w": 2340,
+   "h": 983,
+   "dpi": 350,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "Li⁺ 한 자리의 P–F 이동 −2 · 29 · 34 cm⁻¹ (그림 4a–c 의 Na⁺ 값과 같은 숫자)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Relative free energies (ΔG) and energies (ΔE) for the NaPF6(PC)5 solvates surrounded by SMD(PC) implicit solvent model. The monodentate CIP (a), SSIP (b) and bidentate CIP (c) are shown. The bidendate configuration was obtained by constraining the Na…P distance to 3.3 Å to achieve bidentate binding.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    297,
+    547,
+    605
+   ],
+   "w": 2340,
+   "h": 1498,
+   "dpi": 350,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 도구 크롭에 캡션이 빠지거나 쪽째 잘려 캡션 끝 줄까지 다시 자름 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 원 그림을 확대해 읽고, 자른 것을 열어 가장자리와 캡션을 확인",
+   "meaning": "PC 다섯 + NaPF6 의 세 배치 — ΔG 0 · 0.1 · 2.3 kcal/mol"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "초록",
+   "rotated_deg": 0,
+   "bbox": [
+    168,
+    228,
+    557,
+    446
+   ],
+   "w": 1621,
+   "h": 909,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "초록 — 두 이온이 비슷하다는 말과 다르다는 말"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 2,
+   "file": "txt_p2_ec_pc_literature.png",
+   "caption": "서론 — 앞선 계산은 EC 를 PC 보다 앞에 둠 (ref 33 · 34)",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    275.5,
+    296,
+    467
+   ],
+   "w": 1076,
+   "h": 799,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "EC ↔ PC 선호가 계산과 실험에서 반대라는 출발점"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 2,
+   "file": "txt_p2_solution_prep.png",
+   "caption": "방법 — 염 · 용매 · 말리기 · 물 함량",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    505,
+    296,
+    656
+   ],
+   "w": 1076,
+   "h": 630,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "용액 시료의 조건"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 2,
+   "file": "txt_p2_esi_ftir_raman_conditions.png",
+   "caption": "방법 — ESI-MS · FTIR · 라만 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38,
+     666,
+     296,
+     718
+    ],
+    [
+     300,
+     47,
+     557,
+     250.5
+    ]
+   ],
+   "w": 1076,
+   "h": 1080,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "250 °C 질소 · 봉우리 높이 · 128 회 · 785 nm"
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 2,
+   "file": "txt_p2_nmr_conditions.png",
+   "caption": "방법 — ¹⁷O · ²³Na NMR 과 확산 측정 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    250.5,
+    557,
+    586
+   ],
+   "w": 1071,
+   "h": 1399,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "60 °C · 기준 물질 · 자기장"
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 3,
+   "file": "txt_p3_raman_solvation_number.png",
+   "caption": "A — 라만에서 용매화 수를 뽑은 전제",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    48,
+    557,
+    289
+   ],
+   "w": 1071,
+   "h": 1005,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "활성도가 안 변한다는 전제와 EMC · DEC 의 유보"
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 4,
+   "file": "txt_p4_lower_bound.png",
+   "caption": "A — 세는 것은 사이–사이 꼴의 카보닐 배위뿐 · 낮은 쪽 어림",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    48,
+    296,
+    335.5
+   ],
+   "w": 1076,
+   "h": 1198,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "라만 배위수의 한정어와 보정 0.93–0.95"
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 4,
+   "file": "txt_p4_distance_band_shift.png",
+   "caption": "A — 이온–산소 거리와 띠 이동",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    334.5,
+    296,
+    623
+   ],
+   "w": 1076,
+   "h": 1203,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "Na⁺ 2.4–2.5 ↔ Li⁺ 1.9 Å"
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 4,
+   "file": "txt_p4_dft_co_shift.png",
+   "caption": "B — 계산한 C=O 이동과 퍼짐",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    336,
+    557,
+    503
+   ],
+   "w": 1071,
+   "h": 696,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "DMC 21–23 (18–33) · PC 5 (0–13) cm⁻¹"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 5,
+   "file": "txt_p5_pc_ssip_cip_5_6.png",
+   "caption": "C — PC 의 이온쌍과 배위수 5–6 (왼 단 끝 → 오른 단)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38,
+     551,
+     296,
+     718
+    ],
+    [
+     300,
+     419,
+     557,
+     514.5
+    ]
+   ],
+   "w": 1076,
+   "h": 1110,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "SSIP 와 CIP 가 비슷 → 5 와 6 사이"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 5,
+   "file": "txt_p5_dmc_no_845.png",
+   "caption": "C — DMC–NaPF6 에 845 cm⁻¹ 의 뚜렷한 봉우리가 없음",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    515.5,
+    557,
+    718
+   ],
+   "w": 1071,
+   "h": 845,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "뭉침의 적외선 근거"
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 7,
+   "file": "txt_p7_bi_tri_free_energy.png",
+   "caption": "C — 두 · 세 자리 배정과 자유 에너지 1:2",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    48,
+    296,
+    336
+   ],
+   "w": 1076,
+   "h": 1200,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "17 · 18 · 26 / 7 · 10 · 39 · −0.4 · 12.2–12.8"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 7,
+   "file": "txt_p7_conductivity.png",
+   "caption": "D — 전도도 (왼 단 → 오른 단)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38,
+     345.5,
+     296,
+     457
+    ],
+    [
+     300,
+     46,
+     557,
+     179.5
+    ]
+   ],
+   "w": 1076,
+   "h": 1037,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "DMC 의 차를 뭉침으로 읽음과 그 유보"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 7,
+   "file": "txt_p7_esi_pc_over_ec.png",
+   "caption": "E — ESI-MS 의 뜻과 PC 선호",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    241.5,
+    557,
+    532.5
+   ],
+   "w": 1071,
+   "h": 1213,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "가혹한 조건 · 세고 오래가는 결합만 · PC > EC"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 8,
+   "file": "txt_p8_diffusion_transference.png",
+   "caption": "F — 확산 · 이동도 · 운반율 (왼 단 → 오른 단)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38,
+     498.5,
+     296,
+     718
+    ],
+    [
+     300,
+     498.5,
+     557,
+     598
+    ]
+   ],
+   "w": 1076,
+   "h": 1344,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "0.56 ± 0.12 · 0.38 ± 0.09 · 온도가 다름"
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "txt16",
+   "page": 10,
+   "file": "txt_p10_17o_ec_pc.png",
+   "caption": "F — EC:PC 의 ¹⁷O (p.9 왼 단 끝 → p.10 왼 단 → p.10 오른 단 첫머리)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     38,
+     682.5,
+     296,
+     718.5
+    ],
+    [
+     38,
+     359.5,
+     296,
+     718
+    ],
+    [
+     300,
+     45.5,
+     557,
+     108.5
+    ]
+   ],
+   "w": 1076,
+   "h": 1938,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 — 단과 쪽을 넘어 이어지는 문장까지 붙임 (상자 차례: p.9 · p.10 · p.10)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "카보닐에는 두 용매의 차가 안 보이고 PC 의 에터 1 이 움직임 · \"may explain\" 까지"
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "txt17",
+   "page": 10,
+   "file": "txt_p10_23na.png",
+   "caption": "F — ²³Na",
+   "rotated_deg": 0,
+   "bbox": [
+    300,
+    298.5,
+    557,
+    575
+   ],
+   "w": 1071,
+   "h": 1153,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "DME 두 자리 · EC 와 PC 는 같음 · 시간 평균의 유보"
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "txt18",
+   "page": 11,
+   "file": "txt_p11_cells.png",
+   "caption": "G — 하드카본 셀 (p.10 끝 → p.11 왼 단 끝 → p.11 오른 단 → p.12 첫머리)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     300,
+     694.0,
+     557,
+     718.5
+    ],
+    [
+     38,
+     371.5,
+     296,
+     467.5
+    ],
+    [
+     300,
+     48,
+     557,
+     467
+    ],
+    [
+     38,
+     48.5,
+     296,
+     108.5
+    ]
+   ],
+   "w": 1076,
+   "h": 2543,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 — 단과 쪽을 넘어 이어지는 문장까지 붙임 (상자 차례: p.10 · p.11 · p.11 · p.12)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "PC 는 SEI 를 잘 못 만듦 · EC:EMC 는 EC 80 % · EC:PC 1:9 이야기"
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "txt19",
+   "page": 12,
+   "file": "txt_p12_conclusion_cn.png",
+   "caption": "결론 — 배위수 약 3.1 + 약 2.5",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    126,
+    296,
+    450
+   ],
+   "w": 1076,
+   "h": 1350,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "DMC 속 Na⁺ 의 두 수와 PC 의 5–6"
+  },
+  {
+   "key": "txt20",
+   "kind": "text",
+   "label": "txt20",
+   "page": 12,
+   "file": "txt_p12_conclusion_ec_sei.png",
+   "caption": "결론 — EC 와의 결합 · PC 에터 · 셀",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    448.5,
+    296,
+    652
+   ],
+   "w": 1076,
+   "h": 849,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-26: 근거 문단 손 크롭 (쪽 머리글 · 옆 단 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-26): 자른 뒤 모음으로 열어 가장자리를 확인",
+   "meaning": "저자가 더 확인해야 한다고 적은 자리"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
