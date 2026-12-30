@@ -1,0 +1,359 @@
+state,quantity,unit,value,condition,kind,source,note
+sp2 C (하드카본),C 1s,eV,284.6,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+–CH2–CF2– 의 CH2,C 1s,eV,286.2,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+Na–O–(CO)–O–CH2–R 의 CH2,C 1s,eV,287.8,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),밑줄 O · C
+Na–O–(CO)–O–R 의 CO,C 1s,eV,290–287.8,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),밑줄 CO
+Na2CO3,C 1s,eV,290,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+–CF2–,C 1s,eV,291.3,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),그림 7 의 맞춤은 291.5–292.0
+NaF,F 1s,eV,685.3,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaxPOyFz,F 1s,eV,687–689,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaxPFy,F 1s,eV,687–689,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaPF6,F 1s,eV,687–689,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+–CF2–,F 1s,eV,689.0,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),그림 7 의 맞춤은 688.7–688.8 (다른 종과 한 봉우리)
+Na–O–(CO)–O–CH2–R 의 O–CH2,O 1s,eV,533.4,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),본문 · 그림 7a · 9 와 거꾸로
+Na–O–(CO)–O–R 의 CO,O 1s,eV,535.1,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),본문 · 그림 7a · 9 와 거꾸로
+Na2CO3,O 1s,eV,533.4,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaxPOyFz,O 1s,eV,532.0,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),그림 7 에는 이 봉우리가 없음
+Na2O,O 1s,eV,530.6,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),FEC 셀에만
+NaClO4,O 1s,eV,533.4,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaCl,Cl 1s,eV,2821.5,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaClO4,Cl 1s,eV,2833.5,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaxPOyFz,P 1s,eV,2150,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),본문 · 그림 7b 와 거꾸로
+NaxPFy,P 1s,eV,2151,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),본문 · 그림 7b 와 거꾸로
+NaPF6,P 1s,eV,2154,HAXPES 7939 eV · 첫 사이클 뒤 · C–C 284.6,인쇄,표 1 (p.6),
+NaxPFy,P 1s,eV,2150.1,HAXPES 7939 eV · 첫 사이클 뒤,인쇄,p.8,그림 7b 의 화살표와 맞음
+NaxPOyFz,P 1s,eV,2151.6,HAXPES 7939 eV · 첫 사이클 뒤,인쇄,p.8,그림 7b 의 화살표와 맞음
+NaF,F 1s,eV,685–686,HAXPES 7939 eV · 첫 사이클 뒤 · 네 전해질,인쇄,p.7,
+P–F 종,F 1s,eV,687–690,HAXPES 7939 eV · 첫 사이클 뒤,인쇄,p.8,
+NaClO4 PC · –CF2–,C 1s 맞춤 봉우리의 자리,eV,291.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · –CF2–,C 1s 맞춤 봉우리의 높이,px,18,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · –CF2–,C 1s 맞춤 봉우리의 넓이,px·eV,34,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · CO3,C 1s 맞춤 봉우리의 자리,eV,290.1,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · CO3,C 1s 맞춤 봉우리의 높이,px,26,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · CO3,C 1s 맞춤 봉우리의 넓이,px·eV,64,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · O–CH2,C 1s 맞춤 봉우리의 자리,eV,287.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · O–CH2,C 1s 맞춤 봉우리의 높이,px,27,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · O–CH2,C 1s 맞춤 봉우리의 넓이,px·eV,37,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · CH2,C 1s 맞춤 봉우리의 자리,eV,286.3,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · CH2,C 1s 맞춤 봉우리의 높이,px,81,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · CH2,C 1s 맞춤 봉우리의 넓이,px·eV,175,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · sp2 C,C 1s 맞춤 봉우리의 자리,eV,284.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · sp2 C,C 1s 맞춤 봉우리의 높이,px,122,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · sp2 C,C 1s 맞춤 봉우리의 넓이,px·eV,142,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · O–R (이름표),O 1s 맞춤 봉우리의 자리,eV,535.2,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · O–R (이름표),O 1s 맞춤 봉우리의 높이,px,143,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · O–R (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,305,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 자리,eV,533.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 높이,px,230,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,428,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaClO4 PC · –CF2–,F 1s 맞춤 봉우리의 자리,eV,688.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · –CF2–,F 1s 맞춤 봉우리의 높이,px,41,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · NaF,F 1s 맞춤 봉우리의 자리,eV,685.3,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · NaF,F 1s 맞춤 봉우리의 높이,px,54,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · NaClO4,Cl 1s 맞춤 봉우리의 자리,eV,2833.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · NaClO4,Cl 1s 맞춤 봉우리의 높이,px,102,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 53 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaClO4 PC · NaCl,Cl 1s 맞춤 봉우리의 자리,eV,2821.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaClO4 PC · NaCl,Cl 1s 맞춤 봉우리의 높이,px,16,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 53 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · –CF2–,C 1s 맞춤 봉우리의 자리,eV,291.9,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · –CF2–,C 1s 맞춤 봉우리의 높이,px,28,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · –CF2–,C 1s 맞춤 봉우리의 넓이,px·eV,54,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · CO3,C 1s 맞춤 봉우리의 자리,eV,289.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · CO3,C 1s 맞춤 봉우리의 높이,px,14,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · CO3,C 1s 맞춤 봉우리의 넓이,px·eV,34,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · O–CH2,C 1s 맞춤 봉우리의 자리,eV,287.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · O–CH2,C 1s 맞춤 봉우리의 높이,px,37,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · O–CH2,C 1s 맞춤 봉우리의 넓이,px·eV,66,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · CH2,C 1s 맞춤 봉우리의 자리,eV,285.9,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · CH2,C 1s 맞춤 봉우리의 높이,px,57,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · CH2,C 1s 맞춤 봉우리의 넓이,px·eV,152,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · sp2 C,C 1s 맞춤 봉우리의 자리,eV,284.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · sp2 C,C 1s 맞춤 봉우리의 높이,px,195,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · sp2 C,C 1s 맞춤 봉우리의 넓이,px·eV,221,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · O–R (이름표),O 1s 맞춤 봉우리의 자리,eV,535.0,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · O–R (이름표),O 1s 맞춤 봉우리의 높이,px,56,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · O–R (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,167,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 자리,eV,533.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 높이,px,164,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,345,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · CF2 · PF6 · PFy · POyFz,F 1s 맞춤 봉우리의 자리,eV,688.7,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · CF2 · PF6 · PFy · POyFz,F 1s 맞춤 봉우리의 높이,px,210,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · NaF,F 1s 맞춤 봉우리의 자리,eV,685.0,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · NaF,F 1s 맞춤 봉우리의 높이,px,64,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · NaPF6,P 1s 맞춤 봉우리의 자리,eV,2154.0,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · NaPF6,P 1s 맞춤 봉우리의 높이,px,27,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · NaPF6,P 1s 맞춤 봉우리의 넓이,px·eV,47,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · NaxPOyFz,P 1s 맞춤 봉우리의 자리,eV,2151.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · NaxPOyFz,P 1s 맞춤 봉우리의 높이,px,125,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · NaxPOyFz,P 1s 맞춤 봉우리의 넓이,px·eV,233,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC · NaxPFy,P 1s 맞춤 봉우리의 자리,eV,2150.1,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC · NaxPFy,P 1s 맞춤 봉우리의 높이,px,124,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC · NaxPFy,P 1s 맞춤 봉우리의 넓이,px·eV,244,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · –CF2–,C 1s 맞춤 봉우리의 자리,eV,292.0,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · –CF2–,C 1s 맞춤 봉우리의 높이,px,14,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · –CF2–,C 1s 맞춤 봉우리의 넓이,px·eV,33,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · CO3,C 1s 맞춤 봉우리의 자리,eV,289.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · CO3,C 1s 맞춤 봉우리의 높이,px,8,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · CO3,C 1s 맞춤 봉우리의 넓이,px·eV,22,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · O–CH2,C 1s 맞춤 봉우리의 자리,eV,287.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · O–CH2,C 1s 맞춤 봉우리의 높이,px,21,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · O–CH2,C 1s 맞춤 봉우리의 넓이,px·eV,63,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · CH2,C 1s 맞춤 봉우리의 자리,eV,286.2,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · CH2,C 1s 맞춤 봉우리의 높이,px,42,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · CH2,C 1s 맞춤 봉우리의 넓이,px·eV,143,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · sp2 C,C 1s 맞춤 봉우리의 자리,eV,284.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · sp2 C,C 1s 맞춤 봉우리의 높이,px,150,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · sp2 C,C 1s 맞춤 봉우리의 넓이,px·eV,172,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · O–R (이름표),O 1s 맞춤 봉우리의 자리,eV,535.0,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · O–R (이름표),O 1s 맞춤 봉우리의 높이,px,43,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · O–R (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,108,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 자리,eV,533.3,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 높이,px,200,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,493,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · CF2 · PF6 · PFy · POyFz,F 1s 맞춤 봉우리의 자리,eV,688.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · CF2 · PF6 · PFy · POyFz,F 1s 맞춤 봉우리의 높이,px,219,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · NaF,F 1s 맞춤 봉우리의 자리,eV,685.4,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · NaF,F 1s 맞춤 봉우리의 높이,px,160,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · NaPF6,P 1s 맞춤 봉우리의 자리,eV,2153.9,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · NaPF6,P 1s 맞춤 봉우리의 높이,px,27,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · NaPF6,P 1s 맞춤 봉우리의 넓이,px·eV,34,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · NaxPOyFz,P 1s 맞춤 봉우리의 자리,eV,2151.6,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · NaxPOyFz,P 1s 맞춤 봉우리의 높이,px,191,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · NaxPOyFz,P 1s 맞춤 봉우리의 넓이,px·eV,377,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/EC · NaxPFy,P 1s 맞춤 봉우리의 자리,eV,2150.2,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/EC · NaxPFy,P 1s 맞춤 봉우리의 높이,px,141,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/EC · NaxPFy,P 1s 맞춤 봉우리의 넓이,px·eV,285,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · –CF2–,C 1s 맞춤 봉우리의 자리,eV,291.9,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · –CF2–,C 1s 맞춤 봉우리의 높이,px,27,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · –CF2–,C 1s 맞춤 봉우리의 넓이,px·eV,44,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · CO3,C 1s 맞춤 봉우리의 자리,eV,290.0,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · CO3,C 1s 맞춤 봉우리의 높이,px,14,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · CO3,C 1s 맞춤 봉우리의 넓이,px·eV,37,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · O–CH2,C 1s 맞춤 봉우리의 자리,eV,287.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · O–CH2,C 1s 맞춤 봉우리의 높이,px,49,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · O–CH2,C 1s 맞춤 봉우리의 넓이,px·eV,116,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · CH2,C 1s 맞춤 봉우리의 자리,eV,285.7,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · CH2,C 1s 맞춤 봉우리의 높이,px,54,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · CH2,C 1s 맞춤 봉우리의 넓이,px·eV,143,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · sp2 C,C 1s 맞춤 봉우리의 자리,eV,284.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · sp2 C,C 1s 맞춤 봉우리의 높이,px,206,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · sp2 C,C 1s 맞춤 봉우리의 넓이,px·eV,244,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · O–R (이름표),O 1s 맞춤 봉우리의 자리,eV,535.1,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · O–R (이름표),O 1s 맞춤 봉우리의 높이,px,30,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · O–R (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,92,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 자리,eV,533.2,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 높이,px,120,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · O–Na · C=O · Na2CO3 (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,302,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · Na2O (이름표),O 1s 맞춤 봉우리의 자리,eV,530.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · Na2O (이름표),O 1s 맞춤 봉우리의 높이,px,12,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 10·10³ = 30 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · Na2O (이름표),O 1s 맞춤 봉우리의 넓이,px·eV,11,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · CF2 · PF6 · PFy · POyFz,F 1s 맞춤 봉우리의 자리,eV,688.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · CF2 · PF6 · PFy · POyFz,F 1s 맞춤 봉우리의 높이,px,182,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · NaF,F 1s 맞춤 봉우리의 자리,eV,685.2,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · NaF,F 1s 맞춤 봉우리의 높이,px,80,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 20·10³ = 31 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · NaPF6,P 1s 맞춤 봉우리의 자리,eV,2153.8,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · NaPF6,P 1s 맞춤 봉우리의 높이,px,15,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · NaPF6,P 1s 맞춤 봉우리의 넓이,px·eV,30,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · NaxPOyFz,P 1s 맞춤 봉우리의 자리,eV,2151.5,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · NaxPOyFz,P 1s 맞춤 봉우리의 높이,px,79,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · NaxPOyFz,P 1s 맞춤 봉우리의 넓이,px·eV,159,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC/FEC 2 % · NaxPFy,P 1s 맞춤 봉우리의 자리,eV,2149.9,HAXPES 7939 eV · 첫 사이클 뒤,판독,그림 7,±0.1
+NaPF6 PC/FEC 2 % · NaxPFy,P 1s 맞춤 봉우리의 높이,px,46,HAXPES 7939 eV · 첫 사이클 뒤 · 눈금 50·10³ = 38 px,판독,그림 7,±2 px · 같은 선에서만 견줌
+NaPF6 PC/FEC 2 % · NaxPFy,P 1s 맞춤 봉우리의 넓이,px·eV,98,가우스 70 · 로렌츠 30 % 로 되맞춤,판독,그림 7,±20 % · 카드의 되맞춤
+NaPF6 PC,C 1s –CF2– 꼭대기,eV,290.9,SOXPES Mg Kα · (새 전극),판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.2,SOXPES Mg Kα · (새 전극),판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s 하드카본,eV,284.7,SOXPES Mg Kα · (새 전극),판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s –CF2– 꼭대기,eV,290.8,SOXPES Mg Kα · 1.2 V,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.05,SOXPES Mg Kα · 1.2 V,판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s 하드카본,eV,284.6 (어깨),SOXPES Mg Kα · 1.2 V,판독,그림 9a · b,±0.1
+NaPF6 PC,O 1s 꼭대기,eV,532.75,SOXPES Mg Kα · 1.2 V,판독,그림 9c · d,±0.1
+NaPF6 PC,F 1s 큰 봉우리,eV,688.04,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,F 1s NaF,eV,685.7,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,Na 1s,eV,1072.68,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,C 1s –CF2– 꼭대기,eV,291.0,SOXPES Mg Kα · 0.8 V,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.0,SOXPES Mg Kα · 0.8 V,판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s 하드카본,eV,안 보임,SOXPES Mg Kα · 0.8 V,판독,그림 9a · b,±0.1
+NaPF6 PC,O 1s 꼭대기,eV,532.7,SOXPES Mg Kα · 0.8 V,판독,그림 9c · d,±0.1
+NaPF6 PC,F 1s 큰 봉우리,eV,688.36,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,F 1s NaF,eV,684.94,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,Na 1s,eV,1072.63,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,C 1s –CF2– 꼭대기,eV,291.0,SOXPES Mg Kα · 0.6 V,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.0,SOXPES Mg Kα · 0.6 V,판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s 하드카본,eV,안 보임,SOXPES Mg Kα · 0.6 V,판독,그림 9a · b,±0.1
+NaPF6 PC,O 1s 꼭대기,eV,532.6,SOXPES Mg Kα · 0.6 V,판독,그림 9c · d,±0.1
+NaPF6 PC,F 1s 큰 봉우리,eV,688.49,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,F 1s NaF,eV,684.94,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,Na 1s,eV,1072.62,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC,C 1s –CF2– 꼭대기,eV,292.5,SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.5–288 (넓음),SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9a · b,±0.1
+NaPF6 PC,C 1s 하드카본,eV,아주 약함,SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9a · b,±0.1
+NaPF6 PC,O 1s 꼭대기,eV,533.05,SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9c · d,±0.1
+NaPF6 PC/FEC,C 1s –CF2– 꼭대기,eV,291.1,SOXPES Mg Kα · 1.2 V,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC/FEC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.55,SOXPES Mg Kα · 1.2 V,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,C 1s 하드카본,eV,284.5,SOXPES Mg Kα · 1.2 V,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,O 1s 꼭대기,eV,533.0,SOXPES Mg Kα · 1.2 V,판독,그림 9c · d,±0.1
+NaPF6 PC/FEC,F 1s 큰 봉우리,eV,688.97,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,F 1s NaF,eV,685.7,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,Na 1s,eV,1072.69,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,C 1s –CF2– 꼭대기,eV,292.0,SOXPES Mg Kα · 0.8 V,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC/FEC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.6,SOXPES Mg Kα · 0.8 V,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,C 1s 하드카본,eV,안 보임,SOXPES Mg Kα · 0.8 V,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,O 1s 꼭대기,eV,532.9,SOXPES Mg Kα · 0.8 V,판독,그림 9c · d,±0.1
+NaPF6 PC/FEC,F 1s 큰 봉우리,eV,689.03,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,F 1s NaF,eV,685.7,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,Na 1s,eV,1072.77,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,C 1s –CF2– 꼭대기,eV,291.9,SOXPES Mg Kα · 0.6 V,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC/FEC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.7 · 287.8,SOXPES Mg Kα · 0.6 V,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,C 1s 하드카본,eV,안 보임,SOXPES Mg Kα · 0.6 V,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,O 1s 꼭대기,eV,532.85,SOXPES Mg Kα · 0.6 V,판독,그림 9c · d,±0.1
+NaPF6 PC/FEC,F 1s 큰 봉우리,eV,689.06,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,F 1s NaF,eV,685.45,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,Na 1s,eV,1072.79,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터),±0.1
+NaPF6 PC/FEC,C 1s –CF2– 꼭대기,eV,292.6,SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9a · b,±0.1 · 소듐 오제 줄 (Mg Kα 로 291.0) 이 겹칠 수 있음
+NaPF6 PC/FEC,C 1s 가장 큰 봉우리 (하드카본 빼고),eV,286.5–288 (넓음),SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,C 1s 하드카본,eV,아주 약함,SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9a · b,±0.1
+NaPF6 PC/FEC,O 1s 꼭대기,eV,533.25,SOXPES Mg Kα · 첫 사이클 뒤,판독,그림 9c · d,±0.1
+NaPF6 PC,F 1s 큰 봉우리의 높이,pt,98,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC,F 1s NaF 의 높이,pt,6,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),
+NaPF6 PC,NaF ÷ 큰 봉우리,—,0.06,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),높이비
+NaPF6 PC,F 1s 큰 봉우리의 높이,pt,44,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC,F 1s NaF 의 높이,pt,8,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터 · 설명의 색대로),
+NaPF6 PC,NaF ÷ 큰 봉우리,—,0.19,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터 · 설명의 색대로),높이비
+NaPF6 PC,F 1s 큰 봉우리의 높이,pt,24,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC,F 1s NaF 의 높이,pt,10,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터 · 설명의 색대로),
+NaPF6 PC,NaF ÷ 큰 봉우리,—,0.42,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터 · 설명의 색대로),높이비
+NaPF6 PC/FEC,F 1s 큰 봉우리의 높이,pt,87,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC/FEC,F 1s NaF 의 높이,pt,8,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),
+NaPF6 PC/FEC,NaF ÷ 큰 봉우리,—,0.09,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),높이비
+NaPF6 PC/FEC,F 1s 큰 봉우리의 높이,pt,84,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC/FEC,F 1s NaF 의 높이,pt,11,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터 · 설명의 색대로),
+NaPF6 PC/FEC,NaF ÷ 큰 봉우리,—,0.13,SOXPES Mg Kα · 0.8 V,판독,그림 S4 (벡터 · 설명의 색대로),높이비
+NaPF6 PC/FEC,F 1s 큰 봉우리의 높이,pt,53,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC/FEC,F 1s NaF 의 높이,pt,5,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터 · 설명의 색대로),
+NaPF6 PC/FEC,NaF ÷ 큰 봉우리,—,0.10,SOXPES Mg Kα · 0.6 V,판독,그림 S4 (벡터 · 설명의 색대로),높이비
+NaPF6 PC,O 1s 꼭대기의 높이,px,107,SOXPES Mg Kα · 1.2 V,판독,그림 9c,±3 px · 세로 눈금 없음 · 같은 조건 · 시간으로 나눔 (p.6)
+NaPF6 PC/FEC,O 1s 꼭대기의 높이,px,44,SOXPES Mg Kα · 1.2 V,판독,그림 9d,±3 px · 세로 눈금 없음 · 같은 조건 · 시간으로 나눔 (p.6)
+NaPF6 PC,Na 1s 꼭대기의 높이,pt,66,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC/FEC,Na 1s 꼭대기의 높이,pt,21,SOXPES Mg Kα · 1.2 V,판독,그림 S4 (벡터 · 설명의 색대로),세로 눈금 없음
+NaPF6 PC,F 1s 표시선 (CF2 · NaPF6 · NaxPOyFz / NaF),eV,688.8 · 688.2 · 687.5 / NaF 685.2,SOXPES Mg Kα,판독,그림 S4 (벡터),표시선 셋이 0.8 eV 다름
+NaPF6 PC/FEC,F 1s 표시선 (CF2 · NaPF6 · NaxPOyFz / NaF),eV,689.6 · 689.0 · 688.3 / NaF 685.35,SOXPES Mg Kα,판독,그림 S4 (벡터),표시선 셋이 0.8 eV 다름
+두 전해질,O 1s 표시선 (O–R / O–Na · C=O · Na2CO3 / POyFz),eV,534.85 / 532.8 / 532.1,SOXPES Mg Kα,판독,그림 9c · d,
+두 전해질,C 1s 표시선 (CF2 / CO3 / O–CH2 / CH2 / sp2),eV,291.0 / 289.8 / 287.9 / 286.0 / 284.75,SOXPES Mg Kα,판독,그림 9a · b,
+NaPF6 PC · PC/FEC,O 1s 새 봉우리,eV,533.4 · 535.1,SOXPES Mg Kα,인쇄,p.10,그림 9 의 표시선 · 꼭대기와 0.1–0.8 다름
+NaClO4 PC,첫 비가역 용량,mAh/g,42.7,25 mA/g · 0–2 V,인쇄,그림 2 · p.4–5,
+NaClO4 PC,첫 효율,%,85.1,25 mA/g · 0–2 V,인쇄,그림 2,
+NaClO4 PC,첫 가역 용량,mAh/g,244,비가역 × 효율 / (1 − 효율),카드 산술,그림 2,
+NaPF6 PC,첫 비가역 용량,mAh/g,37.0,25 mA/g · 0–2 V,인쇄,그림 2 · p.4–5,
+NaPF6 PC,첫 효율,%,86.7,25 mA/g · 0–2 V,인쇄,그림 2,
+NaPF6 PC,첫 가역 용량,mAh/g,241,비가역 × 효율 / (1 − 효율),카드 산술,그림 2,
+NaPF6 PC/EC,첫 비가역 용량,mAh/g,29.3,25 mA/g · 0–2 V,인쇄,그림 2 · p.4–5,
+NaPF6 PC/EC,첫 효율,%,89.7,25 mA/g · 0–2 V,인쇄,그림 2,
+NaPF6 PC/EC,첫 가역 용량,mAh/g,255,비가역 × 효율 / (1 − 효율),카드 산술,그림 2,
+NaClO4 PC/FEC 2 %,첫 비가역 용량,mAh/g,37.6,25 mA/g · 0–2 V,인쇄,그림 2 · p.4–5,
+NaClO4 PC/FEC 2 %,첫 효율,%,86.1,25 mA/g · 0–2 V,인쇄,그림 2,
+NaClO4 PC/FEC 2 %,첫 가역 용량,mAh/g,233,비가역 × 효율 / (1 − 효율),카드 산술,그림 2,
+NaPF6 PC/FEC 0.5 %,첫 비가역 용량,mAh/g,33.6,25 mA/g · 0–2 V,인쇄,그림 2 · p.4–5,
+NaPF6 PC/FEC 0.5 %,첫 효율,%,88.1,25 mA/g · 0–2 V,인쇄,그림 2,
+NaPF6 PC/FEC 0.5 %,첫 가역 용량,mAh/g,249,비가역 × 효율 / (1 − 효율),카드 산술,그림 2,
+NaPF6 PC/EC/FEC 0.5 %,첫 비가역 용량,mAh/g,34.0,25 mA/g · 0–2 V,인쇄,그림 2 · p.4–5,
+NaPF6 PC/EC/FEC 0.5 %,첫 효율,%,87.9,25 mA/g · 0–2 V,인쇄,그림 2,
+NaPF6 PC/EC/FEC 0.5 %,첫 가역 용량,mAh/g,247,비가역 × 효율 / (1 − 효율),카드 산술,그림 2,
+NaPF6 PC/EC,90 사이클 뒤 유지,%,55,첫 용량에 견줌,인쇄,p.5,
+NaPF6 PC/EC/FEC 0.5 %,90 사이클 뒤 유지,%,82,첫 용량에 견줌,인쇄,p.5,
+NaPF6 PC/FEC 0.5 %,90 사이클 뒤 유지,%,86,첫 용량에 견줌,인쇄,p.5,
+NaPF6 PC/FEC 0.5 %,80 사이클 뒤 용량,mAh/g,217,,인쇄,p.5,그림 6a 는 218
+NaPF6 PC,80 사이클 뒤 용량,mAh/g,107,,인쇄,p.5,그림 6a · 3 은 120–122 · 107 은 89째의 값
+NaPF6 PC,80 사이클 뒤 용량,mAh/g,122,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC,89 사이클 뒤 용량,mAh/g,107,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC,90 사이클 뒤 용량,mAh/g,105,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC,100 사이클 뒤 용량,mAh/g,90,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC/FEC 0.5 %,80 사이클 뒤 용량,mAh/g,218,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC/FEC 2 %,80 사이클 뒤 용량,mAh/g,194,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC/FEC 2 %,90 사이클 뒤 용량,mAh/g,186,,판독,그림 6a,±3 (벡터는 ±1)
+NaPF6 PC,50 사이클 뒤 용량,mAh/g,160,,판독,그림 3,±3 (벡터는 ±1)
+NaPF6 PC/EC,50 사이클 뒤 용량,mAh/g,202,,판독,그림 3,±3 (벡터는 ±1)
+NaPF6 PC/EC/FEC 0.5 %,50 사이클 뒤 용량,mAh/g,226,,판독,그림 3,±3 (벡터는 ±1)
+NaPF6 PC,50 사이클 뒤 용량,mAh/g,182,,판독,그림 4b (다른 셀),±3 (벡터는 ±1)
+NaPF6 PC/FEC 1 %,50 사이클 뒤 용량,mAh/g,204,,판독,그림 4b,±3 (벡터는 ±1)
+NaPF6 PC/VC 1 %,50 사이클 뒤 용량,mAh/g,182,,판독,그림 4b,±3 (벡터는 ±1)
+NaPF6 PC/ES 1 %,50 사이클 뒤 용량,mAh/g,127,,판독,그림 4b,±3 (벡터는 ±1)
+NaPF6 PC/DFEC 1 %,50 사이클 뒤 용량,mAh/g,129,,판독,그림 4b,±3 (벡터는 ±1)
+NaPF6 EC:PC · 받은 그대로,50 사이클 뒤 용량,mAh/g,228,,판독,그림 S3 (벡터),±3 (벡터는 ±1)
+NaPF6 EC:PC · 약 한 달,50 사이클 뒤 용량,mAh/g,202,,판독,그림 S3 (벡터),±3 (벡터는 ±1)
+NaPF6 EC:PC · 1년,50 사이클 뒤 용량,mAh/g,188,,판독,그림 S3 (벡터),±3 (벡터는 ±1)
+NaPF6 PC,첫 효율,%,87.0,그림 4b 의 셀,판독,그림 4b,±0.3
++ FEC 1 %,첫 효율,%,82.5,그림 4b 의 셀,판독,그림 4b,±0.3
++ VC 1 %,첫 효율,%,87.6,그림 4b 의 셀,판독,그림 4b,±0.3
++ DFEC 1 %,첫 효율,%,84.1,그림 4b 의 셀,판독,그림 4b,±0.3
+NaPF6 BC,첫 사이클 용량,mAh/g,250,,판독,그림 4d,±3
+NaPF6 BC/FEC 1 %,첫 사이클 용량,mAh/g,251,,판독,그림 4d,±3
+NaPF6 BC,20 사이클 뒤 용량,mAh/g,216,,판독,그림 4d,±3
+NaPF6 BC/FEC 1 %,20 사이클 뒤 용량,mAh/g,226,,판독,그림 4d,±3
+NaPF6 BC,첫 효율,%,85.8,그림 4d 의 셀,판독,그림 4d,±0.3
+NaPF6 BC/FEC 1 %,첫 효율,%,86.8,그림 4d 의 셀,판독,그림 4d,±0.3
+NaPF6 PC,첫 환원에서 1.2 V 까지의 용량,mAh/g,0.5,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 1.2 V 까지의 용량,mAh/g,0.3,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 1.1 V 까지의 용량,mAh/g,3.1,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 1.1 V 까지의 용량,mAh/g,1.5,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 1.0 V 까지의 용량,mAh/g,11.9,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 1.0 V 까지의 용량,mAh/g,3.9,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 0.9 V 까지의 용량,mAh/g,23.1,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 0.9 V 까지의 용량,mAh/g,6.6,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 0.8 V 까지의 용량,mAh/g,33.1,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 0.8 V 까지의 용량,mAh/g,10.6,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 0.7 V 까지의 용량,mAh/g,41.8,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 0.7 V 까지의 용량,mAh/g,32.1,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 0.6 V 까지의 용량,mAh/g,51.0,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 0.6 V 까지의 용량,mAh/g,50.0,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,첫 환원에서 0.5 V 까지의 용량,mAh/g,61.7,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5
+NaPF6 PC/FEC,첫 환원에서 0.5 V 까지의 용량,mAh/g,62.1,25 mA/g · vs Na/Na+ (두 극),판독,그림 S5 (벡터),±0.5 · 양은 안 적힘 (2 % 곡선과 겹침)
+NaPF6 PC,0.8 V 까지의 용량,mAh/g,35,,인쇄,p.10,그림 S5 는 33
+NaPF6 PC/FEC,0.8 V 까지의 용량,mAh/g,12,,인쇄,p.10,그림 S5 는 10.6
+NaPF6 PC · FEC 0 %,0.8 V 까지의 용량,mAh/g,33.0,,판독,그림 5a 안쪽 그림,±0.5
+NaPF6 PC · FEC 0 %,0.6 V 까지의 용량,mAh/g,50.7,,판독,그림 5a 안쪽 그림,±1
+NaPF6 PC · FEC 0.5 %,0.8 V 까지의 용량,mAh/g,23.1,,판독,그림 5a 안쪽 그림,±0.5
+NaPF6 PC · FEC 0.5 %,0.6 V 까지의 용량,mAh/g,50.8,,판독,그림 5a 안쪽 그림,±1
+NaPF6 PC · FEC 1 %,0.8 V 까지의 용량,mAh/g,17.5,,판독,그림 5a 안쪽 그림,±0.5
+NaPF6 PC · FEC 1 %,0.6 V 까지의 용량,mAh/g,49.8,,판독,그림 5a 안쪽 그림,±1
+NaPF6 PC · FEC 2 %,0.8 V 까지의 용량,mAh/g,10.5,,판독,그림 5a 안쪽 그림,±0.5
+NaPF6 PC · FEC 2 %,0.6 V 까지의 용량,mAh/g,49.5,,판독,그림 5a 안쪽 그림,±1
+NaPF6 PC/EC · FEC 0 %,0.8 V 까지의 용량,mAh/g,31.6,,판독,그림 5b 안쪽 그림,±0.5
+NaPF6 PC/EC · FEC 0.5 %,0.8 V 까지의 용량,mAh/g,21.9,,판독,그림 5b 안쪽 그림,±0.5
+NaPF6 PC/EC · FEC 2 %,0.8 V 까지의 용량,mAh/g,17.6,,판독,그림 5b 안쪽 그림,±0.5
+NaPF6 PC · FEC 0.5 · 1 %,첫 비가역 용량,mAh/g,33.9,2.0 V 의 자리 · 0 % 를 37.0 에 맞춤,판독,그림 5a,±1
+NaPF6 PC · FEC 2 %,첫 비가역 용량,mAh/g,38.7,2.0 V 의 자리 · 0 % 를 37.0 에 맞춤,판독,그림 5a,±1
+NaPF6 PC,dQ/dV 의 꼭대기,V,0.96,넓은 봉우리 (1.05–0.85),판독,그림 S5 (벡터),0.025 V 간격
+NaPF6 PC/FEC,dQ/dV 의 꼭대기,V,0.74,25 mA/g,판독,그림 S5 (벡터),0.025 V 간격
+NaClO4 PC,Rint · 하루 뒤,Ω,110,Na 대칭 셀 · 0.785 cm² · 실온,인쇄,p.2,
+NaClO4 PC,Rint · 안정된 뒤,Ω,300,,인쇄,p.2,
+NaClO4 PC,반원 끝의 가장 낮은 자리 (Re Z) · 하루 뒤,Ω,96,,판독,그림 1,±10
+NaClO4 PC,반원 끝의 가장 낮은 자리 (Re Z) · 마지막 날,Ω,248,3일 (NaPF6 PC 는 4일),판독,그림 1,±10
+NaPF6 PC,Rint · 하루 뒤,Ω,400,Na 대칭 셀 · 0.785 cm² · 실온,인쇄,p.2,
+NaPF6 PC,Rint · 안정된 뒤,Ω,800,,인쇄,p.2,
+NaPF6 PC,반원 끝의 가장 낮은 자리 (Re Z) · 하루 뒤,Ω,319,,판독,그림 1,±10
+NaPF6 PC,반원 끝의 가장 낮은 자리 (Re Z) · 마지막 날,Ω,701,3일 (NaPF6 PC 는 4일),판독,그림 1,±10
+NaPF6 PC/EC,Rint · 하루 뒤,Ω,200,Na 대칭 셀 · 0.785 cm² · 실온,인쇄,p.2,
+NaPF6 PC/EC,Rint · 안정된 뒤,Ω,300,,인쇄,p.2,
+NaPF6 PC/EC,반원 끝의 가장 낮은 자리 (Re Z) · 하루 뒤,Ω,177,,판독,그림 1,±10
+NaPF6 PC/EC,반원 끝의 가장 낮은 자리 (Re Z) · 마지막 날,Ω,249,3일 (NaPF6 PC 는 4일),판독,그림 1,±10
+NaPF6 PC/FEC 2 %,Rint · 하루 뒤,Ω,190,Na 대칭 셀 · 0.785 cm² · 실온,인쇄,p.2,
+NaPF6 PC/FEC 2 %,Rint · 안정된 뒤,Ω,750,,인쇄,p.2,
+NaPF6 PC/FEC 2 %,반원 끝의 가장 낮은 자리 (Re Z) · 하루 뒤,Ω,144,,판독,그림 1,±10
+NaPF6 PC/FEC 2 %,반원 끝의 가장 낮은 자리 (Re Z) · 마지막 날,Ω,513,3일 (NaPF6 PC 는 4일),판독,그림 1,±10
+FEC 없음,TOF-SIMS m/z 19 (F−) 의 높이,px,97,음이온 · 세로 눈금 숫자 없음,판독,그림 10a,칸 안의 비로만
+FEC 2 %,TOF-SIMS m/z 19 (F−) 의 높이,px,131,음이온 · 세로 눈금 숫자 없음,판독,그림 10b,칸 안의 비로만
+FEC 없음,TOF-SIMS m/z 63 (PO2−) 의 높이,px,23,음이온 · 세로 눈금 숫자 없음,판독,그림 10a,칸 안의 비로만
+FEC 2 %,TOF-SIMS m/z 63 (PO2−) 의 높이,px,20,음이온 · 세로 눈금 숫자 없음,판독,그림 10b,칸 안의 비로만
+FEC 없음,TOF-SIMS m/z 79 (PO3−) 의 높이,px,43,음이온 · 세로 눈금 숫자 없음,판독,그림 10a,칸 안의 비로만
+FEC 2 %,TOF-SIMS m/z 79 (PO3−) 의 높이,px,36,음이온 · 세로 눈금 숫자 없음,판독,그림 10b,칸 안의 비로만
+FEC 없음,TOF-SIMS m/z 101 (이름표 없음) 의 높이,px,22,음이온 · 세로 눈금 숫자 없음,판독,그림 10a,칸 안의 비로만
+FEC 2 %,TOF-SIMS m/z 101 (이름표 없음) 의 높이,px,32,음이온 · 세로 눈금 숫자 없음,판독,그림 10b,칸 안의 비로만
+FEC 없음,TOF-SIMS m/z 145 (PF6−) 의 높이,px,23,음이온 · 세로 눈금 숫자 없음,판독,그림 10a,칸 안의 비로만
+FEC 2 %,TOF-SIMS m/z 145 (PF6−) 의 높이,px,38,음이온 · 세로 눈금 숫자 없음,판독,그림 10b,칸 안의 비로만
+TOF-SIMS,m/z → 조각,—,62 [Na2O+],,인쇄,p.10,
+TOF-SIMS,m/z → 조각,—,65 [Na2F+],,인쇄,p.10,
+TOF-SIMS,m/z → 조각,—,107 [Na3F2+],,인쇄,p.10,
+TOF-SIMS,m/z → 조각,—,129 [Na3CO3+],,인쇄,p.10,
+TOF-SIMS,m/z → 조각,—,63 [PO2−],,인쇄,p.10,
+TOF-SIMS,m/z → 조각,—,79 [PO3−],,인쇄,p.10,
+TOF-SIMS,m/z → 조각,—,145 [PF6−],,인쇄,p.10,
+FEC 2 %,그림 10b 의 Na2O+ 화살표가 가리키는 봉우리,m/z,63,왼쪽의 작은 봉우리가 62,판독,그림 10b,가로 눈금 ±0.3

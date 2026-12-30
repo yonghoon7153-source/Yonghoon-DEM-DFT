@@ -7675,5 +7675,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "dahbi2016_hard_carbon_pf6_fec_surface_layer_xps": {
+  "figures": 40,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

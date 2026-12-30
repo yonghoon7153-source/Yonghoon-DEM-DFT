@@ -1,0 +1,1047 @@
+{
+ "slug": "dahbi2016_hard_carbon_pf6_fec_surface_layer_xps",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Nyquist plots for Na/electrolyte/Na cells with 1 mol dm−3 sodium salt dissolved in different solvent mixtures at different storage times: a) NaClO4 in PC, b) NaPF6 in PC, c) NaPF6 PC/EC, and d) NaPF6 in PC/2% FEC.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    552,
+    418
+   ],
+   "w": 2117,
+   "h": 1484,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Na 금속 대칭 셀을 둔 날마다의 임피던스 — 하루 뒤와 안정된 뒤의 차례가 다르다"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Charge/discharge curves (1st cycle, black line; 30th cycle, red line) of hard-carbon electrodes cycled a) NaClO4 in PC, b) NaPF6 in PC, c) NaPF6 in PC/EC, d) NaClO4 in PC/FEC, e) NaPF6 in PC/FEC, and f) NaPF6 in PC/EC/FEC. Inset: expanded portion of galvanostatic charge/discharge curves to compare the difference in polarization.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    552,
+    320
+   ],
+   "w": 2471,
+   "h": 1255,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (350 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "여섯 전해질의 첫 사이클과 30째 사이클 곡선 — FEC 를 넣은 셋에 0.7 V 언저리의 단이 생긴다"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Capacity retention for hard-carbon electrodes with 1 mol dm−3 sodium salt dissolved in different solvent mixtures: a) NaPF6 in PC/0.5% FEC, b) NaPF6 in PC/EC/0.5% FEC, c) NaPF6 in PC/EC, d) NaClO4 in PC/2% FEC (plot indicated by diamond symbols), e) NaPF6 in PC (plot indicated by triangles), and f) NaClO4 in PC.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    510,
+    294,
+    749
+   ],
+   "w": 1390,
+   "h": 1329,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "여섯 전해질의 사이클 유지 — 염마다 FEC 의 양이 다르다 (NaPF6 0.5 % · NaClO4 2 %)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Cycle performance of hard-carbon electrodes in 1 mol dm−3 NaPF6 dissolved in PC (a,b) and BC (c,d) without or with an electrolyte additive (1% FEC, VC, ES, and DFEC addition). Initial charge/discharge curves (a and c) and variation in capacity and Coulombic efficiency (b,d) are shown.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    552,
+    433
+   ],
+   "w": 2117,
+   "h": 1547,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "첨가제 넷 (1 %) 과 용매 BC — PC 에서는 FEC 만 낫고 VC 는 비슷, ES · DFEC 는 나쁘다"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Initial charge/discharge curves of hard-carbon electrodes cycled in 1 mol dm−3 NaPF6 containing 0, 0.5, 1, and 2% of FEC in a) PC and b) PC/EC mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    294,
+    427
+   ],
+   "w": 1217,
+   "h": 1775,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (350 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "FEC 의 양을 바꾼 첫 곡선 — 양이 늘수록 단이 길어진다"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Capacity retention of hard-carbon electrodes cycled in 1 mol dm−3 NaPF6 containing 0, 0.5, 1, and 2% of FEC in a) PC and b) PC/EC.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    582,
+    552,
+    748
+   ],
+   "w": 2471,
+   "h": 808,
+   "dpi": 350,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (350 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "FEC 의 양마다의 유지 — 저자는 0.5 % 가 가장 낫다고 적는다 · PC 에서는 0.5 와 1 % 가 겹치고 2 % 가 그 아래 · PC/EC 에는 1 % 가 없다"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Figure 7. HAXPES results of the C 1s, O 1s, F 1s, Cl 1s, and P 1s regions for hard-carbon electrodes tested in a) NaClO4 in PC, b) NaPF6 in PC, c) NaPF6 in PC/EC, and d) NaPF6 in PC/FEC after the first cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    552,
+    520
+   ],
+   "w": 2823,
+   "h": 2545,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "첫 사이클 뒤 네 전해질의 HAXPES 와 맞춤 봉우리 — 이 카드의 봉우리 자리와 세기는 여기서 읽었다"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Figure 8. First reduction process of hard-carbon electrodes cycled in 1 mol dm−3 NaPF6 in PC (blue) and PC/FEC (red). SOXPES measurements were conducted on the cells cycled by holding electrodes at potentials of 1.2, 0.8, and 0.6 V (vs. Na/Na+).",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    532,
+    294,
+    748
+   ],
+   "w": 1390,
+   "h": 1201,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "첫 환원 곡선과 SOXPES 를 잰 세 자리 — 0.8 V 에서 벌어지고 0.6 V 에서 다시 만난다"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Figure 9. SOXPES spectra of C 1s (a,b) and O 1s (c,d) regions for hard-carbon electrodes cycled in NaPF6 in PC (a,c) and PC/FEC (b,d) during the first charging cycle for cutoff voltages of 1.2, 0.8, and 0.6 V and after the first cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    328,
+    552,
+    749
+   ],
+   "w": 1390,
+   "h": 2340,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "전위마다의 C 1s · O 1s (SOXPES) — 봉우리 전체가 표시선에서 밀려 있는 스펙트럼이 있다"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Figure 10. TOF-SIMS spectra of positive and negative secondary ion mode for hard carbon after one cycle in a) FEC-free and b) 2% FEC NaPF6 PC solutions.",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    62,
+    552,
+    400
+   ],
+   "w": 1390,
+   "h": 1879,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "한 사이클 뒤 바깥 약 1 nm 의 조각 이온 — 세로축에 눈금 숫자가 없다"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1. Summary of the chemical components found by HAXPES measurements; C 1s, F 1s, O 1s, Cl 1s, and P 1s components for the hard-carbon electrode cycled with different electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    464,
+    552,
+    676
+   ],
+   "w": 1384,
+   "h": 1179,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "봉우리 배정표 — P 1s 의 두 줄과 O 1s 의 두 줄이 본문 · 그림 7 과 거꾸로다"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Photographs of sodium metal electrodes in contact with the different solutions after two months.",
+   "rotated_deg": 0,
+   "bbox": [
+    28,
+    60,
+    512,
+    700
+   ],
+   "w": 2018,
+   "h": 2667,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "두 달 담근 Na 금속 사진"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Potential versus test time of sodium stripping and plating of a symmetrical sodium cell at various current rates of 0.1, 0.5, 1.0, 2.0, and 5.0 mA cm−2 in 1.0 mol dm-3 sodium salt dissolved in different solvent mixtures: (a) NaClO4 in PC, (b) NaPF6 in PC, and (c) NaPF6 in PC:2%-FEC.",
+   "rotated_deg": 0,
+   "bbox": [
+    20,
+    14,
+    520,
+    700
+   ],
+   "w": 2084,
+   "h": 2859,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Na 대칭 셀의 전류마다 분극 — NaClO4 는 큰 전류에서 커진다"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: The influence of the aging time of electrolyte on discharge capacities for hard-carbon electrode cycled in 1 mol dm-3 NaPF6 EC:PC; (a) as-received, (b) after approximately one month, and (c) one-year-old after delivering to our laboratory.",
+   "rotated_deg": 0,
+   "bbox": [
+    30,
+    100,
+    520,
+    580
+   ],
+   "w": 2042,
+   "h": 2001,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "글러브 박스에 둔 기간마다의 유지 — 오래 둘수록 나쁘다 · 물의 양은 안 적혀 있다"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: SOXPES spectra of F 1s and Na 1s regions for hard-carbon electrodes cycled in NaPF6 in PC (left) and in PC:FEC (right) at first sodiation with different cut-off voltages: cut-off voltage of 1.2 V (black curve), 0.8 V (red curve), and 0.6 V (blue curve).",
+   "rotated_deg": 0,
+   "bbox": [
+    20,
+    76,
+    520,
+    640
+   ],
+   "w": 2084,
+   "h": 2351,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "전위마다의 F 1s · Na 1s — 배정 표시선이 두 전해질에서 0.8 eV 다르게 그어져 있다"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Proposed scenario of reductive decomposition of NaPF6 PC solution with or without FEC additive.",
+   "rotated_deg": 0,
+   "bbox": [
+    16,
+    196,
+    540,
+    474
+   ],
+   "w": 2184,
+   "h": 1159,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 도구 크롭에 캡션이 빠지거나 잘려 캡션 끝 줄까지 다시 자름 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "첫 환원 곡선 위에 그린 저자의 두 안 — FEC 없는 쪽은 0.8 V 아래를 용매의 분해라 부른다 · 이 그림의 선에서 용량을 읽었다"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "1",
+   "page": 8,
+   "file": "eq_1.png",
+   "caption": "Equation (1): NaPF6 + H2O → NaF + POF3 + 2 HF",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    700,
+    294,
+    722
+   ],
+   "w": 1390,
+   "h": 124,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 식 손 크롭 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "염이 물과 만나는 식"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "2",
+   "page": 8,
+   "file": "eq_2.png",
+   "caption": "Equation (2): POF3 + n Na+ + n e− → NaxPOFy + NaF",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    728,
+    294,
+    748
+   ],
+   "w": 1390,
+   "h": 112,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 식 손 크롭 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "POF3 의 환원 (n · x · y 가 정해지지 않음)"
+  },
+  {
+   "key": "eq3",
+   "kind": "equation",
+   "label": "3",
+   "page": 8,
+   "file": "eq_3.png",
+   "caption": "Equation (3): NaPF6 ⇌ NaF + PF5",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    541,
+    552,
+    562
+   ],
+   "w": 1390,
+   "h": 118,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 식 손 크롭 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "염의 갈라짐 평형"
+  },
+  {
+   "key": "eq4",
+   "kind": "equation",
+   "label": "4",
+   "page": 8,
+   "file": "eq_4.png",
+   "caption": "Equation (4): PF5 + n Na+ + n e− → NaxPFy + NaF",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    562,
+    552,
+    582
+   ],
+   "w": 1390,
+   "h": 112,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 식 손 크롭 (400 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "PF5 의 환원 (n · x · y 가 정해지지 않음)"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 1,
+   "file": "txt_p1_p2_solubility_lewis.png",
+   "caption": "리튬과 소듐 SEI 의 녹는 정도에 대한 서론",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    532,
+    552,
+    748
+   ],
+   "w": 1042,
+   "h": 1430,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 2,
+     "bbox": [
+      44,
+      60,
+      294,
+      184
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Lewis 산도와 녹는 정도가 다르다는 서론의 말 — 이 논문이 잰 것은 아니다"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 2,
+   "file": "txt_p2_interfacial_resistance.png",
+   "caption": "Na 대칭 셀의 계면 저항",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    556,
+    552,
+    700
+   ],
+   "w": 1042,
+   "h": 601,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "하루 뒤 110 · 400 · 200 · 190 Ω, 안정된 뒤 300 · 800 · 300 · 750 Ω"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 4,
+   "file": "txt_p4_irreversible_capacity.png",
+   "caption": "첫 비가역 용량과 효율 (FEC 없는 셋)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    352,
+    552,
+    700
+   ],
+   "w": 1042,
+   "h": 1451,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "42.7 · 37.0 · 29.3 mAh/g 와 첫 효율 85.1 · 86.7 · 89.7 %"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 4,
+   "file": "txt_p4_p5_fec_plateau_irreversible.png",
+   "caption": "FEC 의 단과 비가역 용량",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    699,
+    552,
+    736
+   ],
+   "w": 1042,
+   "h": 784,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 5,
+     "bbox": [
+      44,
+      60,
+      294,
+      208
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "0.7 V 의 단 · 37.6 · 33.6 · 34.0 mAh/g"
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 5,
+   "file": "txt_p5_retention_contamination.png",
+   "caption": "90 사이클 뒤 유지와 전해질의 오염",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    208.6,
+    294,
+    556
+   ],
+   "w": 1042,
+   "h": 1448,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "55 · 82 · 86 % 와 오래 둔 전해질"
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 5,
+   "file": "txt_p5_additives_bc.png",
+   "caption": "다른 첨가제와 BC",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    556,
+    294,
+    748
+   ],
+   "w": 1042,
+   "h": 801,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "VC · ES · DFEC 를 두고 한 말"
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 5,
+   "file": "txt_p5_fec_concentration.png",
+   "caption": "FEC 의 양 · 단 · 80 사이클",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    219.5,
+    552,
+    471
+   ],
+   "w": 1042,
+   "h": 1971,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 5,
+     "bbox": [
+      302,
+      471.8,
+      552,
+      690
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "0.9–0.7 V 의 단이 양과 함께 늘어난다 · 80 사이클 뒤 217 ↔ 107 mAh/g · 0.5 % 가 알맞다"
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 3,
+   "file": "txt_p3_sodium_metal_static_dynamic.png",
+   "caption": "Na 금속의 임피던스와 분극",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    436,
+    294,
+    748
+   ],
+   "w": 1042,
+   "h": 2372,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 3,
+     "bbox": [
+      302,
+      436,
+      552,
+      690
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "서 있을 때와 흐를 때의 차례가 다르다 · FEC 의 몫"
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 6,
+   "file": "txt_p6_haxpes_intensity_scale.png",
+   "caption": "HAXPES 의 깊이와 세기의 눈금",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    458,
+    294,
+    748
+   ],
+   "w": 1042,
+   "h": 1209,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "10 nm 넘는 깊이 · 같은 조건과 시간으로 나눈 세기"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 7,
+   "file": "txt_p7_c1s_o1s_assignment.png",
+   "caption": "C 1s · O 1s 배정",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    446,
+    294,
+    555.5
+   ],
+   "w": 1042,
+   "h": 878,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 7,
+     "bbox": [
+      302,
+      62,
+      552,
+      160
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "287.8 · 290 · 291.3 / 533.4 = 소듐에 붙은 산소 · 535.1 = 알킬에 붙은 산소"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 7,
+   "file": "txt_p7_naf_from_pvdf_and_thickness.png",
+   "caption": "NaClO4 셀의 NaF 와 두께의 근거",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    159,
+    552,
+    291.5
+   ],
+   "w": 1042,
+   "h": 1016,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 7,
+     "bbox": [
+      302,
+      424,
+      552,
+      532
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "PVdF 만이 F 의 원천 · 하드카본 봉우리가 낮으니 더 두껍다"
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 8,
+   "file": "txt_p8_p1s_and_decomposition.png",
+   "caption": "P 1s 배정 (본문)",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    542,
+    294,
+    690
+   ],
+   "w": 1042,
+   "h": 617,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "NaxPFy 2150.1 · NaxPOyFz 2151.6 eV"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 8,
+   "file": "txt_p8_water_pf5.png",
+   "caption": "물 · PF5 의 몫",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    588,
+    552,
+    724
+   ],
+   "w": 1042,
+   "h": 567,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "미량의 물 · PF5 를 환원제라 부른 문장"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 9,
+   "file": "txt_p9_fec_haxpes_thinner.png",
+   "caption": "FEC 를 넣은 셀의 HAXPES",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    294,
+    327
+   ],
+   "w": 1042,
+   "h": 1105,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "530.6 eV 의 새 봉우리 · P 1s 가 약하니 더 얇다"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 9,
+   "file": "txt_p9_onset_plateau_soxpes.png",
+   "caption": "환원의 시작과 단 · SOXPES",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    62,
+    552,
+    304
+   ],
+   "w": 1042,
+   "h": 1009,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "1.2 V 에서 흐르기 시작 · 0.8 V 부터 단 = 전해질 환원의 억제"
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "txt16",
+   "page": 10,
+   "file": "txt_p10_composition_barely_depends.png",
+   "caption": "0.8 V 의 용량과 조성",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    294,
+    472
+   ],
+   "w": 1042,
+   "h": 1709,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "35 ↔ 12 mAh/g · 한 사이클 뒤 C 1s · O 1s HAXPES 의 두께가 다르다는 한 문장 · 조성은 FEC 에 거의 안 달렸다"
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "txt17",
+   "page": 10,
+   "file": "txt_p10_tofsims.png",
+   "caption": "TOF-SIMS 의 깊이와 조각",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    470,
+    294,
+    748
+   ],
+   "w": 1042,
+   "h": 1380,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 10,
+     "bbox": [
+      302,
+      422,
+      552,
+      472
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "약 1 nm · 인 조각은 줄고 F 조각은 는다"
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "txt18",
+   "page": 10,
+   "file": "txt_p10_p11_intact_or_reduced_fec.png",
+   "caption": "FEC 는 그대로인가 환원되나",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    472,
+    552,
+    748
+   ],
+   "w": 1042,
+   "h": 1151,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "그대로인 FEC 의 그물 (모의) · 환원 전위가 PC · EC 보다 높아 먼저 희생 (인용) — 두 안이 함께 있다"
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "txt19",
+   "page": 11,
+   "file": "txt_p11_fec_scenarios_conclusion.png",
+   "caption": "FEC 의 세 안과 결론",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    62,
+    294,
+    317
+   ],
+   "w": 1042,
+   "h": 1284,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 11,
+     "bbox": [
+      44,
+      462,
+      294,
+      512
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "흡착 뒤 환원 · NaPF6 보다 조금 높은 환원 전위 · 무기 막"
+  },
+  {
+   "key": "txt20",
+   "kind": "text",
+   "label": "txt20",
+   "page": 11,
+   "file": "txt_p11_experimental.png",
+   "caption": "실험 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    44,
+    606,
+    294,
+    749
+   ],
+   "w": 1042,
+   "h": 2392,
+   "dpi": 300,
+   "src": "main.pdf",
+   "bbox_more": [
+    {
+     "page": 11,
+     "bbox": [
+      302,
+      60,
+      552,
+      488
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-30 듀엣2 SIB-37: 근거 문단 손 크롭 (300 dpi · 쪽 머리글과 가장자리 글 제외 · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-37): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "전극 · 셀 · 씻기 · HAXPES 보정 · SOXPES"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
