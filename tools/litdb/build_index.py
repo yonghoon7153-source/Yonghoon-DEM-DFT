@@ -11,6 +11,7 @@
   · `INDEX.md`            = SE 축 (사람이 큐레이션, 논평이 붙는다) — 건드리지 않는다
   · `INDEX_DEM.md`        = DEM·MPM 축 (이 도구가 생성)
   · `INDEX_ZN.md`         = Zn 배터리 축 (이 도구가 생성 · 2026-12-21 · topics.json 태그 `Zn-battery`)
+  · `INDEX_SIB.md`        = 소듐 이온전지 축 (이 도구가 생성 · 2026-12-30 · topics.json 태그 `SIB`)
   · `--check`             = 세 인덱스 어디에도 없는 digest 보고 (CI/점검용, 0=깨끗)
 
 표 셀수 검사 (2026-09-22 추가)
@@ -60,6 +61,17 @@ ZN_TOPIC = "Zn-battery"
 def is_zn(p):
     """Zn 축 소속 = topics.json 에 `Zn-battery` 태그 (낱말 · 제목으로 추측하지 않는다)."""
     return ZN_TOPIC in (p.get("topics") or [])
+
+
+# ★ 소듐 이온전지 축 (2026-12-30 신설 · SIB 트랙 — kb/projects/sib_dft_mlip_track_2026_12_30.md)
+#   Zn 축과 같은 꼴의 네 번째 축이다. 소속 = `litdb/topics.json` 의 태그 `SIB` 하나 (사람이 붙인다).
+SIB_INDEX = LITDB / "INDEX_SIB.md"
+SIB_TOPIC = "SIB"
+
+
+def is_sib(p):
+    """소듐 이온전지 축 소속 = topics.json 에 `SIB` 태그 (낱말 · 제목으로 추측하지 않는다)."""
+    return SIB_TOPIC in (p.get("topics") or [])
 
 # ★ SE 입도 효과 · size effect (2026-10-30 신설) — **낱말이 아니라 명시 slug 집합**으로 묶는다.
 #   왜 낱말로 안 묶나: 'psd' · 'size' · 'particle_size' 는 SE 입도와 무관한 카드도 끌고 온다 (실측:
@@ -168,8 +180,8 @@ def rows(papers, track):
     for p in papers:
         if p["track"] != track:
             continue
-        if is_zn(p):
-            continue          # Zn 축 카드는 INDEX_ZN.md 로만 (축을 섞지 않는다)
+        if is_zn(p) or is_sib(p):
+            continue          # Zn · 소듐 축 카드는 INDEX_ZN.md · INDEX_SIB.md 로만 (축을 섞지 않는다)
         title = re.sub(r"\s+", " ", p["title"]).strip()
         title = re.sub(r"^[⭐★🔴🟡✅⬜📄]+\s*", "", title)
         out.append({"id": p["id"], "title": title[:180], "type": p["type"][:60],
@@ -254,38 +266,49 @@ ZN_GROUPS = [
 ]
 
 
-def zn_group_of(pid, title):
+# 소듐 이온전지 축 묶음 — 위에서부터 먼저 맞는 것 (읽기 편의일 뿐 소속은 태그가 정한다).
+SIB_GROUPS = [
+    ("연속체 · COMSOL 모형 (반응식 · 매개변수)",
+     ("continuum", "physics_based", "p2d", "comsol", "growth_model", "newman", "parametrization", "transport_properties")),
+    ("MLIP · MD (전해질 · 계면)",
+     ("mlip", "machine_learning", "neural_network", "interatomic", "_md_", "molecular_dynamics", "aimd", "force_field", "omol")),
+    ("Na⁺ 용매화",
+     ("solvation", "solvated", "coordination")),
+    ("SEI 의 녹음 · 이온 이동",
+     ("solubility", "dissolution", "dissolving", "migration", "diffusion")),
+    ("기체 · NMR · XPS · 비교할 실험",
+     ("gas", "nmr", "xps", "dems", "oems", "spectroscop", "formation_protocol", "additive_exp")),
+    ("환원 전위 · 분해 경로 (DFT)",
+     ("reduction", "decomposition", "redox", "fec", "carbonate", "sei")),
+]
+
+
+def group_in(groups, pid, title):
     t = (pid + " " + title).lower()
-    for name, keys in ZN_GROUPS:
+    for name, keys in groups:
         if any(k in t for k in keys):
             return name
     return "기타"
 
 
-def build_zn(papers, dry=False):
-    """INDEX_ZN.md 생성 — topics.json 의 `Zn-battery` 태그가 붙은 카드만 (track 무관)."""
-    zn = [p for p in papers if is_zn(p)]
+def zn_group_of(pid, title):
+    return group_in(ZN_GROUPS, pid, title)
+
+
+def build_side(papers, mine, groups, head, path, dry=False):
+    """태그로 정하는 축 하나의 인덱스 — 머리말 (head) 뒤에 묶음마다 표를 단다 → (카드 목록, 글)."""
+    own = [p for p in papers if mine(p)]
     figs = D.papers_with_figures()
     by = {}
-    for p in zn:
+    for p in own:
         title = re.sub(r"\s+", " ", p["title"]).strip()
         title = re.sub(r"^[⭐★🔴🟡✅⬜📄]+\s*", "", title)
-        by.setdefault(zn_group_of(p["id"], title), []).append(
+        by.setdefault(group_in(groups, p["id"], title), []).append(
             {"id": p["id"], "title": title[:180], "type": p["type"][:60], "digested": p["digested"]})
-    L = ["# 🔋 LITDB — Zn 배터리 축 인덱스",
-         "",
-         "> **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**",
-         f"> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `{ZN_TOPIC}` (label `Zn 배터리`) · digest {len(zn)}편 · 생성 {time.strftime('%Y-%m-%d')}",
-         "> 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)",
-         "> 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축",
-         "",
-         "왜 따로 두나 — `INDEX.md` 는 argyrodite SE 축, `INDEX_DEM.md` 는 DEM · MPM 축이다. 수계 Zn 전지의",
-         "용매화 · 폴리요오드 · 바인더 문헌은 두 축 어디의 분모에도 맞지 않는다 (사용자 2026-12-21 — 새 축).",
-         "문헌 수치는 소환값 — 우리 값과 섞지 않는다.",
-         ""]
-    if not zn:
+    L = head(len(own))
+    if not own:
         L += ["_아직 카드가 없다 — 첫 카드가 태그를 달고 들어오면 여기에 표가 생긴다._", ""]
-    for g in [g for g, _k in ZN_GROUPS] + ["기타"]:
+    for g in [g for g, _k in groups] + ["기타"]:
         rs = by.get(g)
         if not rs:
             continue
@@ -298,8 +321,45 @@ def build_zn(papers, dry=False):
         L.append("")
     txt = "\n".join(L)
     if not dry:
-        ZN_INDEX.write_text(txt, encoding="utf-8")
-    return zn, txt
+        path.write_text(txt, encoding="utf-8")
+    return own, txt
+
+
+def zn_head(n):
+    return ["# 🔋 LITDB — Zn 배터리 축 인덱스",
+            "",
+            "> **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**",
+            f"> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `{ZN_TOPIC}` (label `Zn 배터리`) · digest {n}편 · 생성 {time.strftime('%Y-%m-%d')}",
+            "> 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)",
+            "> 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축",
+            "",
+            "왜 따로 두나 — `INDEX.md` 는 argyrodite SE 축, `INDEX_DEM.md` 는 DEM · MPM 축이다. 수계 Zn 전지의",
+            "용매화 · 폴리요오드 · 바인더 문헌은 두 축 어디의 분모에도 맞지 않는다 (사용자 2026-12-21 — 새 축).",
+            "문헌 수치는 소환값 — 우리 값과 섞지 않는다.",
+            ""]
+
+
+def sib_head(n):
+    return ["# 🧂 LITDB — 소듐 이온전지 축 인덱스",
+            "",
+            "> **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**",
+            f"> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `{SIB_TOPIC}` · digest {n}편 · 생성 {time.strftime('%Y-%m-%d')}",
+            "> 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)",
+            "> 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축",
+            "",
+            "왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.",
+            "문헌 수치는 소환값 — 우리 값과 섞지 않는다.",
+            ""]
+
+
+def build_zn(papers, dry=False):
+    """INDEX_ZN.md 생성 — topics.json 의 `Zn-battery` 태그가 붙은 카드만 (track 무관)."""
+    return build_side(papers, is_zn, ZN_GROUPS, zn_head, ZN_INDEX, dry)
+
+
+def build_sib(papers, dry=False):
+    """INDEX_SIB.md 생성 — topics.json 의 `SIB` 태그가 붙은 카드만 (track 무관)."""
+    return build_side(papers, is_sib, SIB_GROUPS, sib_head, SIB_INDEX, dry)
 
 
 _AXIS_RE = re.compile(r"^>.*?\baxis:\s*[`*]*([a-z0-9_\-]+)", re.I)
@@ -471,6 +531,22 @@ def selftest():
     chk("Zn 축 음성④: 태그 없는 카드는 INDEX_ZN 에 안 실린다 (dry)",
         "`zz2026_test_zn_card`" not in build_zn([dict(_zp, topics=[])], dry=True)[1])
 
+    # ── 소듐 이온전지 축 — Zn 축과 같은 규칙 · 두 축이 서로 새지 않는다 ──
+    chk("소듐 축 양성: topics 에 `SIB` 가 있으면 소듐 축", is_sib({"topics": ["SIB"]}))
+    chk("소듐 축 음성①: 제목에 sodium 이 있어도 태그가 없으면 아니다",
+        not is_sib({"id": "gao2026_sib_electrolyte_ai_review", "title": "Sodium-ion battery", "topics": []}))
+    chk("소듐 축 음성②: topics 가 None 이어도 예외 없이 아님", not is_sib({"topics": None}))
+    _sp = dict(_zp, id="zz2026_test_sib_fec_reduction", topics=["SIB"])
+    chk("소듐 축 음성③: track 이 dem 이어도 DEM 생성 표에 안 들어간다", rows([_sp], "dem") == [])
+    _own, _txt = build_sib([_sp, _zp], dry=True)
+    chk("소듐 축 양성②: INDEX_SIB 에 그 카드만 실린다 (Zn 카드는 새지 않는다)",
+        [p["id"] for p in _own] == [_sp["id"]] and f"`{_sp['id']}`" in _txt and "`zz2026_test_zn_card`" not in _txt)
+    chk("소듐 축 음성④: Zn 축에도 새지 않는다", f"`{_sp['id']}`" not in build_zn([_sp, _zp], dry=True)[1])
+    chk("소듐 축: 카드가 없으면 빈 표 대신 한 줄", "아직 카드가 없다" in build_sib([_zp], dry=True)[1])
+    chk("소듐 축 묶음: 연속체 · MLIP · 환원이 갈린다",
+        [group_in(SIB_GROUPS, s, "") for s in ("weng2023_continuum_sei_growth_model", "liu2026_mlip_sodium_sei", "kumar2016_ec_reduction_dft")]
+        == [SIB_GROUPS[0][0], SIB_GROUPS[1][0], SIB_GROUPS[5][0]])
+
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
 
@@ -516,33 +592,39 @@ def check():
     se = SE_INDEX.read_text(encoding="utf-8") if SE_INDEX.exists() else ""
     dem = DEM_INDEX.read_text(encoding="utf-8") if DEM_INDEX.exists() else ""
     zn = ZN_INDEX.read_text(encoding="utf-8") if ZN_INDEX.exists() else ""
-    missing = [p for p in papers if p["id"] not in se and p["id"] not in dem and p["id"] not in zn]
+    sib = SIB_INDEX.read_text(encoding="utf-8") if SIB_INDEX.exists() else ""
+    missing = [p for p in papers if all(p["id"] not in t for t in (se, dem, zn, sib))]
     return papers, missing
 
 
-def check_zn_index(papers):
-    """Zn 축 정합 → (태그 있는데 INDEX_ZN.md 에 없는 slug, INDEX_DEM.md 에 새어 든 Zn slug,
+def check_side_index(papers, mine, topic, path):
+    """태그 축 하나의 정합 → (태그 있는데 제 인덱스에 없는 slug, INDEX_DEM.md 에 새어 든 slug,
     topics.json 에 태그만 있고 카드가 없는 slug).  셋 다 비어야 깨끗."""
-    zn_md = ZN_INDEX.read_text(encoding="utf-8") if ZN_INDEX.exists() else ""
+    own_md = path.read_text(encoding="utf-8") if path.exists() else ""
     dem_md = DEM_INDEX.read_text(encoding="utf-8") if DEM_INDEX.exists() else ""
-    zn = [p["id"] for p in papers if is_zn(p)]
-    not_in_zn = [s for s in zn if f"`{s}`" not in zn_md]
-    leaked = [s for s in zn if f"`{s}`" in dem_md]
+    own = [p["id"] for p in papers if mine(p)]
+    not_in = [s for s in own if f"`{s}`" not in own_md]
+    leaked = [s for s in own if f"`{s}`" in dem_md]
     have = {p["id"] for p in papers}
     try:
         import json
         tj = json.loads((LITDB / "topics.json").read_text(encoding="utf-8"))
         tagged = [k for k, v in tj.items() if not k.startswith("_") and isinstance(v, dict)
-                  and ZN_TOPIC in (v.get("topics") or [])]
+                  and topic in (v.get("topics") or [])]
     except Exception:
         tagged = []
     orphan_tags = sorted(s for s in tagged if s not in have)
-    return not_in_zn, leaked, orphan_tags
+    return not_in, leaked, orphan_tags
+
+
+def check_zn_index(papers):
+    return check_side_index(papers, is_zn, ZN_TOPIC, ZN_INDEX)
 
 
 CMP_DFT = LITDB / "comparison_vs_ours.md"
 CMP_DEM = LITDB / "comparison_vs_ours_DEM.md"
 CMP_ZN = LITDB / "comparison_vs_ours_Zn.md"
+CMP_SIB = LITDB / "comparison_vs_ours_SIB.md"
 
 
 def check_comparison(papers):
@@ -558,14 +640,17 @@ def check_comparison(papers):
     zn_md = CMP_ZN.read_text(encoding="utf-8") if CMP_ZN.exists() else ""
     out = {}
     for track, doc, name in (("dft", dft_md, CMP_DFT.name), ("dem", dem_md, CMP_DEM.name)):
-        # Zn 축 카드는 SE · DEM 분모에 넣지 않는다 (아래 'zn' 줄이 따로 센다)
-        want = [p for p in papers if p["track"] == track and not is_zn(p)]
+        # Zn · 소듐 축 카드는 SE · DEM 분모에 넣지 않는다 (아래 'zn' · 'sib' 줄이 따로 센다)
+        want = [p for p in papers if p["track"] == track and not is_zn(p) and not is_sib(p)]
         # 자기 축 문서에 없고 **다른 축 문서에도** 없으면 진짜 미편입
         other = dem_md if track == "dft" else dft_md
         miss = [p for p in want if p["id"] not in doc and p["id"] not in other]
         out[track] = {"doc": name, "n": len(want), "miss": miss}
     want = [p for p in papers if is_zn(p)]
     out["zn"] = {"doc": CMP_ZN.name, "n": len(want), "miss": [p for p in want if p["id"] not in zn_md]}
+    sib_md = CMP_SIB.read_text(encoding="utf-8") if CMP_SIB.exists() else ""
+    want = [p for p in papers if is_sib(p)]
+    out["sib"] = {"doc": CMP_SIB.name, "n": len(want), "miss": [p for p in want if p["id"] not in sib_md]}
     return out
 
 
@@ -666,6 +751,8 @@ def main():
         print(f"→ litdb/INDEX_DEM.md  (DEM 축 {len(dem)}편)")
         zn, _ = build_zn(D.list_papers())
         print(f"→ litdb/INDEX_ZN.md   (Zn 배터리 축 {len(zn)}편)")
+        sib, _ = build_sib(D.list_papers())
+        print(f"→ litdb/INDEX_SIB.md  (소듐 이온전지 축 {len(sib)}편)")
 
     papers, missing = check()
     print(f"=== 정합 점검: digest {len(papers)}편 · 어느 인덱스에도 없는 것 {len(missing)}편")
@@ -688,21 +775,22 @@ def main():
     if not (s_gone or s_miss):
         print("   ✅ 집합 slug 전부 정본에 있음 · SE 축 카드 전부 INDEX.md 절에 있음")
 
-    # ── Zn 배터리 축 (topics.json 태그 `Zn-battery`) — 축이 섞이거나 태그만 남은 것을 조용히 넘기지 않는다 ──
-    z_not, z_leak, z_orph = check_zn_index(papers)
-    n_zn = sum(1 for p in papers if is_zn(p))
-    print(f"\n=== Zn 배터리 축 (태그 `{ZN_TOPIC}`): {n_zn}편 → INDEX_ZN.md")
-    if not ZN_INDEX.exists():
-        print("   ⛔ litdb/INDEX_ZN.md 가 없다 — `python3 tools/litdb/build_index.py` 로 생성")
-    if z_not:
-        print(f"   ⛔ INDEX_ZN.md 에 없는 Zn 카드 {len(z_not)}편 (재생성 필요): " + " · ".join(z_not))
-    if z_leak:
-        print(f"   ⛔ INDEX_DEM.md 에 새어 든 Zn 카드 {len(z_leak)}편 (재생성 필요): " + " · ".join(z_leak))
-    if z_orph:
-        print(f"   ⚠ topics.json 에 태그만 있고 카드가 없는 slug {len(z_orph)}편: " + " · ".join(z_orph))
-    if ZN_INDEX.exists() and not (z_not or z_leak or z_orph):
-        print("   ✅ 태그 카드 전부 INDEX_ZN.md 에 있음 · DEM 축에 섞인 것 없음")
-    zn_bad = (not ZN_INDEX.exists()) or bool(z_not or z_leak)
+    # ── 태그로 정하는 축 둘 (Zn 배터리 · 소듐 이온전지) — 축이 섞이거나 태그만 남은 것을 조용히 넘기지 않는다 ──
+    side_bad = False
+    for name, mine, topic, path in (("Zn 배터리", is_zn, ZN_TOPIC, ZN_INDEX), ("소듐 이온전지", is_sib, SIB_TOPIC, SIB_INDEX)):
+        z_not, z_leak, z_orph = check_side_index(papers, mine, topic, path)
+        print(f"\n=== {name} 축 (태그 `{topic}`): {sum(1 for p in papers if mine(p))}편 → {path.name}")
+        if not path.exists():
+            print(f"   ⛔ litdb/{path.name} 가 없다 — `python3 tools/litdb/build_index.py` 로 생성")
+        if z_not:
+            print(f"   ⛔ {path.name} 에 없는 카드 {len(z_not)}편 (재생성 필요): " + " · ".join(z_not))
+        if z_leak:
+            print(f"   ⛔ INDEX_DEM.md 에 새어 든 카드 {len(z_leak)}편 (재생성 필요): " + " · ".join(z_leak))
+        if z_orph:
+            print(f"   ⚠ topics.json 에 태그만 있고 카드가 없는 slug {len(z_orph)}편: " + " · ".join(z_orph))
+        if path.exists() and not (z_not or z_leak or z_orph):
+            print(f"   ✅ 태그 카드 전부 {path.name} 에 있음 · DEM 축에 섞인 것 없음")
+        side_bad = side_bad or not path.exists() or bool(z_not or z_leak)
 
     cmp_ = check_comparison(papers)
     print("\n=== 비교문서 편입 (트랙별 — 축이 다르므로 분모를 섞지 않는다)")
@@ -718,7 +806,7 @@ def main():
     # ── 표 셀수 (넘치는 칸은 렌더에서 **조용히 사라진다**) ──────────────────
     print("\n=== 표 셀수 점검 (헤더 ≠ 행 → 렌더에서 칸이 버려지거나 밀린다)")
     n_tbl_bad = 0
-    for doc in (CMP_DFT, CMP_DEM, CMP_ZN, SE_INDEX, DEM_INDEX, ZN_INDEX):
+    for doc in (CMP_DFT, CMP_DEM, CMP_ZN, CMP_SIB, SE_INDEX, DEM_INDEX, ZN_INDEX, SIB_INDEX):
         if not doc.exists():
             continue
         bad = check_tables(doc.read_text(encoding="utf-8"))
@@ -734,7 +822,7 @@ def main():
     #   칸이 몇 개든 조용히 통과한다. 실측: INDEX.md 가 ✅ 0건인데 3행이 7·7·8칸이었다.
     print("\n=== 떠 있는 표 행 점검 (어느 헤더에도 안 속한 `|` 행 — 위 검사가 못 보는 자리)")
     n_orph = 0
-    for doc in (CMP_DFT, CMP_DEM, CMP_ZN, SE_INDEX, DEM_INDEX, ZN_INDEX):
+    for doc in (CMP_DFT, CMP_DEM, CMP_ZN, CMP_SIB, SE_INDEX, DEM_INDEX, ZN_INDEX, SIB_INDEX):
         if not doc.exists():
             continue
         orph = check_orphan_rows(doc.read_text(encoding="utf-8"))
@@ -749,7 +837,7 @@ def main():
         print("      위 셀수 검사가 비로소 그 행들을 본다. ⛔ 어느 헤더에 붙일지는 사람이 정한다.")
     # ⚠ 떠 있는 행은 **경고**로 둔다 — 종료코드에 안 넣는다. 지금 실물에 기존 건이 있어서
     #   실패로 바꾸면 무관한 작업이 전부 빨간불이 된다. 고친 뒤 실패로 승격한다.
-    return 1 if (missing or n_tbl_bad or zn_bad) else 0
+    return 1 if (missing or n_tbl_bad or side_bad) else 0
 
 
 if __name__ == "__main__":

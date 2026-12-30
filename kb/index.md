@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 911
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-30 · managed-files: 912
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 702건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 703건)
 - 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-30 · `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` — HC 처분표 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12…
@@ -17,6 +17,7 @@
 - 2026-12-30 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 - 2026-12-30 · `kb/projects/li2s_stage1_kgy_line_2026_12_28.md` — Li₂S 양극 도핑 1 단계 — kgy 에서 UMA 로 후보 44 묶음을 거르는 줄 · 끝 · 올라옴 (12-30 · acb3504e9) · 순위 읽음 — …
 - 2026-12-30 · `kb/projects/li2s_stage2_plan_2026_12_28.md` — Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 승인됨) · 승인됨 (사용자 2026-12-30 12:04 KST '권고대로해')…
+- 2026-12-30 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 개설 (12-30) · 논문 47 편 목록과 논문 에이전트 프롬프트 …
 - 2026-12-30 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-30 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · 승인 (사용자 2026-12-30 09:07 KST) — ibb CP…
 - 2026-12-30 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · 셀룰로스 두 종은 끝나 올라왔다 (12-30 09:07) · I₃⁻ …
@@ -26,7 +27,6 @@
 - 2026-12-29 · `kb/methodology/harness_review_2026_12_27.md` — 하네스 다시 재기 — 우리 규칙 · 지금 상태 · 위키 (DEM 세션의 정리를 참고로) · A · B · C · D 를 다 했다 (6 절)
 - 2026-12-29 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-29 · `kb/reviews/agy_HA_reply_cascade_metal_site_card_2026_12_29.md` — agy (⚑보조) HA 회신 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) — NO-GO · P0 여섯 (배치 셈의 한쪽 빈자리 · Cl 적은 상 · MPS₄ · 폭의 칸 겹침 · 호스트 배치 · 크기 확인) · P1 여섯 · P2 넷 · Q1–Q10 · 수령 2026-12-29 15:31 (사용자가 붙여 넣음 · 증거 Z…
-- 2026-12-29 · `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 12-29 저녁에 3 절 ① 의 권고와 개정 1 의 ㄷ …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -723,7 +723,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (134)
+## projects/ (135)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -829,6 +829,7 @@
 - `kb/projects/sdcp_phaseB_direction_2026_08_06.md` — 🎯 SDCP Phase-B 방향 정리 (2026-08-06)
 - `kb/projects/sdcp_v7c_structure_spectroscopy_report_2026_07_10.md` — SDCP v7c — 구조·분광 판정 보고 (입문자용 완전판)
 - `kb/projects/sei_products_2026_08_06.md` — SEI 분해상 6종 캠페인 — 확산장벽 · 형성전위 · 밴드갭
+- `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍)  (2026-12-30 · 개설 (12-30) · 논문 47 편 목록과 논문 에이전트 프롬프트 …)
 - `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)  (2026-12-23 · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…)
 - `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` — 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건)  (2026-12-09 · 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 …)
 - `kb/projects/symposium_2026_competitive_analysis.md` — 전지기술 심포지엄 2026 — 경쟁 좌표 분석 (이상욱 / 문장혁)

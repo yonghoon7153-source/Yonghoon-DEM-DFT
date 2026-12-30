@@ -84,6 +84,23 @@
 5. **status.tsv 열쇠** — `Zn-1` … `Zn-6` = 1 순위 6 편 (요청 순서: Liu 2025 NML · Choi 2026 AEM · Wei 2022 Energy Adv. · Cao 2025 EES · Wei 2026 ChemSusChem · Zhu 2025 Small) · 발견 검색에서 고른 것은 `Zn-7` 부터 (`N-` 번호와 섞지 않는다).
 6. **값 규율** — 문헌 수치는 소환값 · 우리 db 값과 섞지 않는다. Zn 트랙에는 우리 계산값이 아직 없다 — '우리 값' 칸을 만들지 않는다.
 
+## 🧂 소듐 이온전지 축 — 카드 더하는 법 (2026-12-30)
+
+> 네 번째 축. SIB 트랙의 DFT · MLIP 계산 설계용. 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (프롬프트 §3) · 받을 목록 = `_curation/to_get_sib_2026_12_30.md`.
+> 규칙은 위의 Zn 배터리 축과 같다. 여기는 **다른 것만** 적는다.
+
+1. **태그** `"topics": ["SIB"]` → `python3 tools/litdb/build_index.py` 가 `INDEX_SIB.md` 를 만든다 · `--check` 에서 "소듐 이온전지 축 … ✅" 줄이 나와야 한다.
+2. **카드의 § '계산 설계용 방법'** 에 꼭 채울 칸 (원문에 없으면 `없음`):
+   - code · 판 / 범함수 · 기저 · 분산 보정 / 용매 모형 (유전율 · 반지름)
+   - 덩어리 — Na⁺ 하나에 용매 몇 개 · 음이온이 들었나 · 전하와 스핀 · 구조를 고른 법
+   - 환원 전위 — 정확한 반응식 (전자 수 · Na⁺ 가 붙은 채인가) · 기준 전극과 그 절대값 (Na/Na⁺ · Li/Li⁺ · SHE) · E 인가 G 인가 · 온도와 표준 상태
+   - 분해 반응식 · 생성물 · 기체 · 장벽 (단위 그대로) / 녹는 에너지의 반응식 · 잰 용해도 (단위 · 온도 · 용매)
+   - MLIP — 학습 자료 (무엇을 몇 개 · 어떤 범함수) · 전하를 다루는 법 · 검증 오차 · 상자 · 시간 · 밀도 · 배위수 정의
+   - NMR 이동 (핵 · 기준 물질 · 용매) · XPS 결합 에너지 (보정 기준) / 연속체 논문은 지배 식 · SEI 반응식 · 매개변수 표 (잰 값인가 맞춘 값인가)
+3. **비교** — `comparison_vs_ours_SIB.md` 의 해당 표에 slug 를 백틱으로 단 행을 덧붙인다. 우리 계산값은 아직 없다 — '우리 값' 칸을 만들지 않는다.
+4. **status.tsv 열쇠** — `SIB-1` … `SIB-47` = 받을 목록의 번호. 발견 검색에서 더한 것은 `SIB-48` 부터.
+5. 공개 저장소다 — 카드에는 그 논문 이야기만 쓰고, 어느 원고에 쓰려는지는 적지 않는다.
+
 ## 통합 대상 (흩어져 있던 기존 DB → 점진 흡수)
 - `db/literature/` : argyrodite_computational_littable.csv, argyrodite_dft_littable.csv, refs.json, 개별 MD 7편(damore/fadillah/lee/li/pustorino/sundar/zhao)
 - `db/properties/` : **literature_tensions_audit.json**, oxidation_stability.json, electronic/elastic/eos/diffusion.json

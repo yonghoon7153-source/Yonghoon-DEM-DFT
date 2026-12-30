@@ -7,6 +7,7 @@
     "  ① 무엇을 몇 개 중에서 걸렀나  ② 무슨 잣대(descriptor/gate)로 걸렀나  ③ 우리에게 왜 중요한가.",
     "caution = 이 논문 값을 우리 문맥으로 옮길 때 걸리는 것 (없으면 생략).",
     "Zn-battery (Zn 배터리 · 2026-12-21) 는 축 태그다 — 붙은 slug 는 build_index.py 가 INDEX_ZN.md 로 보내고 SE · DEM 인덱스와 비교 문서의 분모에서 뺀다. slug 항목에 topics: [\"Zn-battery\"] 를 사람이 붙인다 (낱말로 추측하지 않는다).",
+    "SIB (소듐 이온전지 · 2026-12-30) 도 축 태그다 — INDEX_SIB.md 로 가고 규칙은 Zn-battery 와 같다.",
     "space-* 세 주제 (우주배터리 · 2026-11-29) 는 여기에 이름 · 색 · 설명만 있다 — 논문 소속은 _curation/space_reading_list.json 의 slug 가 정하고 웹앱이 합쳐 읽는다 (두 곳에 적지 않는다)."
   ],
   "_topics": {
@@ -44,6 +45,11 @@
       "label": "Zn 배터리",
       "color": "#0f766e",
       "desc": "수계 Zn 전지 (채정 트랙 · 2026-12-21) — Zn–I₂ · ZnSO₄ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA 의 DFT · MD 계산 설계용 문헌 (Zn²⁺ 결합 · 리간드 교환 · 탈용매화 · ESP · 폴리요오드 흡착 · 투과 · 분광 · MD). 이 태그가 붙은 slug 는 INDEX.md · INDEX_DEM.md 가 아니라 INDEX_ZN.md (build_index.py 생성) 와 comparison_vs_ours_Zn.md 에만 실린다. 허브 = kb/projects/zn_battery_mof808_paa_track_2026_12_21.md."
+    },
+    "SIB": {
+      "label": "SIB",
+      "color": "#9a3412",
+      "desc": "소듐 이온전지 (SIB 트랙 · 2026-12-30) — 음극의 SEI 를 다루는 DFT · MLIP 계산 설계용 문헌 (용매 · 첨가제의 환원 전위와 분해 경로 · Na⁺ 용매화 · SEI 성분이 녹는 정도 · 기체 · NMR · XPS 배정 · 연속체 모형의 반응식과 매개변수). 이 태그가 붙은 slug 는 INDEX.md · INDEX_DEM.md 가 아니라 INDEX_SIB.md (build_index.py 생성) 와 comparison_vs_ours_SIB.md 에만 실린다. 허브 = kb/projects/sib_dft_mlip_track_2026_12_30.md."
     }
   },
   "_primer": {
