@@ -1,0 +1,86 @@
+Loaded 22 raw reading JSON files from returned/out/readings/
+
+=== 1. Per-run raw readings vs profile-recomputed inner & whole porosity ===
+run              c   mu    sy   in_raw  in_prof      d_in  wh_raw  wh_all  wh_box  lidMPa  flrMPa bey_f+l    h_um still
+confirm_p1      12  0.5 0.426  11.4500  11.4500 -5.31e-09 11.7752 11.7752 11.9164  299.00  298.95  0.1601 10.0299  True
+confirm_p2      12  0.5 0.426  11.4841  11.4841 +3.05e-09 11.9134 11.9134 12.0544  298.98  298.97  0.1601 10.0456  True
+confirm_p3      12  0.5 0.426  11.4698  11.4698 +3.87e-09 11.8254 11.8254 11.9669  298.99  298.95  0.1605 10.0356  True
+mu00_y40_p1     12  0.0 0.400   6.7794   6.7794 +1.28e-10  7.1233  7.1233  7.2649  299.11  299.11  0.1525  9.5275  True
+mu00_y49_p1     12  0.0 0.490   9.9878   9.9878 -4.17e-09 10.6163 10.6163 10.7174  299.24  299.64  0.1131  9.8998  True
+mu00_y60_p1     12  0.0 0.600  12.4021  12.4021 -3.47e-09 13.3668 13.3668 13.4431  299.06  299.11  0.0882 10.2141  True
+mu05_y33_p1     12  0.5 0.330   6.2436   6.2436 +2.18e-09  6.3889  6.3889  6.5819  299.11  299.07  0.2062  9.4527  True
+mu05_y33_p2     12  0.5 0.330   6.0677   6.0677 +6.51e-09  6.2627  6.2627  6.4580  299.11  299.10  0.2084  9.4400  True
+mu05_y33_p3     12  0.5 0.330   6.2488   6.2488 +7.30e-09  6.3546  6.3546  6.5484  299.12  299.08  0.2070  9.4493  True
+mu05_y40_p1     12  0.5 0.400  10.3111  10.3111 +4.47e-10 10.6752 10.6752 10.8236  299.02  299.00  0.1662  9.9063  True
+mu05_y40_p2     12  0.5 0.400  10.1193  10.1193 +7.51e-09 10.5334 10.5334 10.6804  299.05  299.02  0.1643  9.8906  True
+mu05_y40_p3     12  0.5 0.400  10.2559  10.2559 +1.45e-09 10.5479 10.5479 10.6953  299.11  299.05  0.1647  9.8922  True
+mu05_y49_p1     12  0.5 0.490  14.1706  14.1706 +3.82e-10 14.8510 14.8510 14.9606  299.15  299.26  0.1287 10.3922  True
+mu05_y49_p2     12  0.5 0.490  14.4881  14.4881 -2.90e-09 14.8444 14.8444 14.9559  299.13  299.21  0.1309 10.3913  True
+mu05_y49_p3     12  0.5 0.490  14.1947  14.1947 +6.78e-09 14.7628 14.7628 14.8747  298.92  298.89  0.1313 10.3814  True
+q_cells12       12  0.5 0.400  10.4295  10.4295 +2.69e-08 10.8463 10.8463 11.1255  299.51  299.50  0.3132  4.9568  True
+q_cells16       16  0.5 0.400  10.8082  10.8082 +2.36e-08 11.9653 11.9653 12.1821  299.35  299.35  0.2463  5.0198  True
+q_height20       8  0.5 0.400   6.7500   6.7500 +2.31e-09  6.9713  6.9713  7.1182  298.79  298.75  0.1579 19.0238  True
+q_hold2         12  0.5 0.400  10.1834  10.1834 -8.86e-10 10.5428 10.5428 10.6924  299.55  299.53  0.1672  9.8917  True
+q_side10         8  0.5 0.400   7.7489   7.7489 -5.64e-09  8.0041  8.0041  8.2606  299.38  299.36  0.2788  9.6187  True
+q_side20         8  0.5 0.400   7.3672   7.3672 -7.15e-09  7.7174  7.7174  7.9741  299.39  299.36  0.2782  9.5902  True
+q_slow          12  0.5 0.400  10.2589  10.2589 -5.24e-09 10.5888 10.5888 10.7464  299.02  299.00  0.1763  9.8968  True
+
+=== 2. Primary mu=0.5 yield curve (12 cells/d, p1..p3) ===
+sy=0.33 GPa: inner=6.24358, 6.06768, 6.24878 | mean=6.186680% (sd=0.10309%, span=0.18110%p) | whole=6.33540% | whole_in_box=6.52946%
+sy=0.40 GPa: inner=10.31112, 10.11935, 10.25593 | mean=10.228796% (sd=0.09872%, span=0.19177%p) | whole=10.58549% | whole_in_box=10.73308%
+sy=0.49 GPa: inner=14.17061, 14.48813, 14.19467 | mean=14.284469% (sd=0.17678%, span=0.31751%p) | whole=14.81937% | whole_in_box=14.93038%
+
+mu=0.5 log-linear (inner -> 11.5%):       exact = 0.42627046 GPa -> 3 sig figs = 0.426 GPa
+mu=0.5 linear     (inner -> 11.5%):       exact = 0.42820946 GPa -> 3 sig figs = 0.428 GPa (diff=+0.001939)
+mu=0.5 log-linear (whole -> 11.5%):       exact = 0.41792392 GPa -> 3 sig figs = 0.418 GPa (diff=-0.008347)
+mu=0.5 log-linear (whole_in_box -> 11.5%):exact = 0.41511076 GPa -> 3 sig figs = 0.415 GPa (diff=-0.011160)
+mu=0.5 per-packing log-linear: p1=0.42580, p2=0.42649, p3=0.42648 (mean=0.42626)
+confirm (sy=0.426): inner=11.45003, 11.48405, 11.46981 | mean=11.467964% (delta from 11.5% = -0.032036%p, sd=0.01709%) | whole_mean=11.838024%
+
+=== 3. mu=0.0 sensitivity curve (12 cells/d, p1 only) ===
+mu=0.0 inner: sy=0.49 -> 9.987785%, sy=0.60 -> 12.402086%
+mu=0.0 log-linear (inner -> 11.5%): exact = 0.55627231 GPa -> 3 sig figs = 0.556 GPa (+30.50% vs mu=0.5)
+mu=0.0 linear     (inner -> 11.5%): exact = 0.55889930 GPa -> 3 sig figs = 0.559 GPa
+mu=0.0 log-linear (whole -> 11.5%): exact = 0.52294485 GPa -> 3 sig figs = 0.523 GPa
+
+=== 4. Five qualification checks (exact differences & margins) ===
+  slow   (q_slow - mu05_y40_p1, 12c)              : -0.052196%p | limit=0.5%p | PASS=True | margin=+0.447804%p
+  hold2  (q_hold2 - mu05_y40_p1, 12c)             : -0.127740%p | limit=0.5%p | PASS=True | margin=+0.372260%p
+  side   (q_side20 - q_side10, both 8c)           : -0.381691%p | limit=1.0%p | PASS=True | margin=+0.618309%p
+  height (q_height20 - q_side10, both 8c)         : -0.998948%p | limit=1.0%p | PASS=True | margin=+0.001052%p
+  grid   (q_cells16 - q_cells12, small 5um box)   : +0.378686%p | limit=1.0%p | PASS=True | margin=+0.621314%p
+  grid8  (q_side10[8c] - mu05_y40_p1[12c], 10um)  : -2.562182%p
+  [whole porosity] height (q_height20 - q_side10): -1.032851%p
+  [whole porosity] side   (q_side20 - q_side10):   -0.286706%p
+  [whole porosity] grid   (q_cells16 - q_cells12): +1.118996%p
+  [whole porosity] grid8  (q_side10 - mu05_y40):   -2.671071%p
+
+=== 5. Sensitivity of 0.426 GPa to underlying assumptions ===
+Local slope: d(porosity)/d(ln sy) = 19.9845 %p | d(sy)/d(porosity) = 0.0213 GPa/%p
+  1) Friction mu: 0.5 -> 0.0                  : 0.426 -> 0.5563 GPa (+30.5%)
+  2) Grid 12c -> 8c (-2.562%p)          : 0.426 -> ~0.4846 GPa (+13.7%) [extrapolated]
+  3) Grid 12c -> 16c (+0.379%p, 5um)    : 0.426 -> ~0.4183 GPa (-1.9%)
+  4) Target porosity 10.5% / 11.5% / 12.5%    : 0.4055 (-4.9%) / 0.4263 / 0.4481 (+5.1%) GPa
+  5) Height 10 -> 20 um (-0.999%p)      : 0.426 -> ~0.4481 GPa (+5.1%)
+  6) Inner (cut=2um) vs Whole (incl beyond)   : 0.4263 vs 0.4179 GPa (-1.96%)
+  7) Whole_in_box (excl beyond floor/lid)     : 0.4151 GPa (-2.62%)
+  8) Cut margin sensitivity (cut_um = 0.0, 1.0, 1.5, 2.0, 2.5, 3.0 um):
+     cut=0.0 um: sy=0.41511 GPa (3sig=0.415) | confirm=11.9793% | height_diff=-1.14240%p (abs<=1.0: False) | grid16-12=+1.05662%p
+     cut=1.0 um: sy=0.42582 GPa (3sig=0.426) | confirm=11.5073% | height_diff=-0.93660%p (abs<=1.0: True) | grid16-12=+0.80442%p
+     cut=1.5 um: sy=0.42587 GPa (3sig=0.426) | confirm=11.5231% | height_diff=-0.96129%p (abs<=1.0: True) | grid16-12=+0.61323%p
+     cut=2.0 um: sy=0.42627 GPa (3sig=0.426) | confirm=11.4680% | height_diff=-0.99895%p (abs<=1.0: True) | grid16-12=+0.37869%p
+     cut=2.5 um: sy=0.42715 GPa (3sig=0.427) | confirm=11.4336% | height_diff=-0.92053%p (abs<=1.0: True) | grid16-12=+nan%p
+     cut=3.0 um: sy=0.42743 GPa (3sig=0.427) | confirm=11.4814% | height_diff=-0.92638%p (abs<=1.0: True) | grid16-12=+nan%p
+
+=== 6. Cross-check against judge_stage3.json ===
+  judge_stage3.json top keys: ['arms', 'checks', 'confirm', 'ending', 'label', 'nearest_gpa', 'physics_result', 'value_gpa', 'why']
+  judge_stage3.json verdict : None | yield: None | mu0: None
+  off['confirm'] = {"mean": 11.467963945846021, "each": [11.45003154201989, 11.484052741270235, 11.469807554247936], "met": true}
+  off['ending'] = 'VALUE'
+
+=== 7. Beyond-wall solid & engine_porosity_pct consistency ===
+  Max beyond_floor_pct + beyond_lid_pct       : 0.31317% (solid volume outside [0, h]!)
+  Max |whole_from_profile - whole_pct|        : 9.01e-10 %p
+  Max |engine_porosity_pct - whole_pct|       : 2.54e-12 %p
+  Max |(solid_fraction*100 + whole_pct) - 100|: 0.90558 %p (elastic compression J<1!)
+  Note: whole_pct uses V_0 (undeformed volume), solid_fraction uses V_0*det(F) (deformed volume) — both include points beyond floor/lid!

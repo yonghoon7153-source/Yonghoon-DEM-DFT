@@ -1,0 +1,37 @@
+=== D1: Sonzogni 2024 F'zz split (card L125, Fig 4d) ===
+  Note: card L125 gives F'zz initial=0.0277, final=0.0107 (delta=-0.0170); digitized.csv needed for exact loading-end split.
+
+=== D1 / D4: Affine uniaxial compression F'zz: Branch vectors vs Surface normals ===
+  h/h0 = 0.9: branch F'zz = -0.02764 (MC -0.02764) | facet-normal(unweighted) F'zz = +0.02849 | facet-normal(area-weighted) F'zz = +0.03834
+  h/h0 = 0.8: branch F'zz = -0.05734 (MC -0.05734) | facet-normal(unweighted) F'zz = +0.06111 | facet-normal(area-weighted) F'zz = +0.08292
+  h/h0 = 0.7: branch F'zz = -0.08922 (MC -0.08922) | facet-normal(unweighted) F'zz = +0.09873 | facet-normal(area-weighted) F'zz = +0.13486
+  h/h0 = 0.6: branch F'zz = -0.12337 (MC -0.12337) | facet-normal(unweighted) F'zz = +0.14249 | facet-normal(area-weighted) F'zz = +0.19534
+  h/h0 = 0.5: branch F'zz = -0.15977 (MC -0.15977) | facet-normal(unweighted) F'zz = +0.19387 | facet-normal(area-weighted) F'zz = +0.26546
+
+=== D2-1: Same-speed roll calendering shear (Sonzogni 2024 L136-142, L199) ===
+  low_Cr_13.8%  : Lc=1.55 mm, raw eps*Lc=10.38 um | alpha=0.5 (1/8): s=1.30 um -> gamma=s/hg=0.0173 | alpha=0.75: s=2.92 um -> gamma=0.0389 | alpha=1.0: s=5.19 um -> gamma=0.0692
+  mid_Cr_28.2%  : Lc=2.21 mm, raw eps*Lc=24.35 um | alpha=0.5 (1/8): s=3.04 um -> gamma=s/hg=0.0487 | alpha=0.75: s=6.85 um -> gamma=0.1096 | alpha=1.0: s=12.17 um -> gamma=0.1948
+  high_Cr_42.5% : Lc=2.72 mm, raw eps*Lc=56.31 um | alpha=0.5 (1/8): s=7.04 um -> gamma=s/hg=0.1408 | alpha=0.75: s=15.84 um -> gamma=0.3167 | alpha=1.0: s=28.16 um -> gamma=0.5631
+
+=== D2-2: Differential-speed dry roll shear (Zhang 2026 r=1.6, Gyulai 2023 r=3.33..10) ===
+  Zhang2026_r1.6_1rollLc1.6_h90      : gamma_noslip = 8.21
+  Zhang2026_r1.6_2rollLc1.1_h90      : gamma_noslip = 5.64
+  Zhang2026_r1.6_2rollLc1.1_h120     : gamma_noslip = 4.23
+  Gyulai2023_r3.33_Lc1.6_h100        : gamma_noslip = 17.23
+  Gyulai2023_r3.33_2rollLc1.1_h160   : gamma_noslip = 7.40
+  Gyulai2023_r10_Lc1.6_h100          : gamma_noslip = 26.18
+  Gyulai2023_r10_Lc2.7_h80           : gamma_noslip = 55.23
+
+=== D2-3: Dry roll pressure estimate (Gyulai 2023 line load 230 N/mm / L_c) ===
+  Sonzogni_min_1.55mm (1-roll dh=12um)    : Lc=1.55 mm -> P_avg = 148.4 MPa
+  Sonzogni_max_2.72mm (1-roll dh=37um)    : Lc=2.72 mm -> P_avg = 84.6 MPa
+  2-roll_dh=37um (sqrt(R*dh), R=100mm)    : Lc=1.92 mm -> P_avg = 119.6 MPa
+  2-roll_dh=100um (powder nip)            : Lc=3.16 mm -> P_avg = 72.7 MPa
+  2-roll_dh=300um (feed+nip)              : Lc=5.48 mm -> P_avg = 42.0 MPa
+  2-roll_dh=1000um (loose powder bite)    : Lc=10.00 mm -> P_avg = 23.0 MPa
+
+=== D3 / Stage 5 shear stress requirement vs last-cell plate cap ===
+  Liu 2025 AIF=35.72 deg -> tan(phi)=0.7191 | 100 MPa -> 71.9 MPa, 300 MPa -> 215.7 MPa
+  SE tau_y = 0.426/sqrt(3) = 245.95 MPa | x solid(0.885) = 217.67 MPa
+  Last-cell cap (0.556..0.922 * tau_y): 136.7 .. 226.8 MPa
+  Yoshitomi 2026 nominal shear strain check: (v_x/v_z)*ln(1.8/1.5) = 5*ln(1.2) = 0.9116

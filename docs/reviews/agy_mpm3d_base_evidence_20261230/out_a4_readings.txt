@@ -1,0 +1,19 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.22
+[Taichi] Starting on arch=x64
+=== A4-1: Parallel AM (1/2 area) + SE (1/2 area) columns under smooth rigid lid ===
+  Elastic (eps=0.004, damp=5e-4): p_lid=96.46, p_floor=126.11, p_inside=104.82, p_st4=104.81 MPa
+  AM share: engine=0.857907, st4_loads=0.857914, lid=0.853581, floor=0.865334, analytical(unconfined)=0.863878 (diff=-0.597%p)
+  porosity=35.7430%, solid_fraction=64.1998%, sum=99.9427% (100 - sum = +0.0573%p)
+  behind_um3={'am': 0.0, 'se': 0.0} (beyond_floor=[0.0, 0.0], beyond_lid=[0.0, 0.0])
+
+=== A4-2: Series AM (top half) / SE (bottom half) layers (uniform vertical stress) ===
+  Series (eps=0.05, damp=0.0005): p_lid=2594.71, p_floor=2738.58, p_inside=2693.54, p_lid/p_in=0.96331 [1/(1+d)=0.99950]
+    AM share_inside=0.546855, st4_loads=0.546852 | deformed_vol_share_Vcur=0.515482 (diff=+3.137%p) vs undeformed_st4_am_volume_share_V0=0.515482 (diff=+3.137%p)
+    porosity=-5.2632%, solid_fraction=100.1396%, sum=94.8764% | behind_um3={'am': 0.0, 'se': 0.0}
+  Series (eps=0.05, damp=0.05): p_lid=2568.60, p_floor=2583.21, p_inside=2702.18, p_lid/p_in=0.95056 [1/(1+d)=0.95238]
+
+=== A4-3: Porosity (undeformed V0) vs solid_fraction (deformed V0*detF) under compression ===
+  Compressed full solid block (h=0.9625 um): porosity=-3.8961% (NEGATIVE because V0 > A*h!), solid_fraction=101.4191% (matches ~100% because J=h/h0!)
+
+=== A4-4: Tension edge case (one material in net vertical tension -> share_inside becomes NaN) ===
+  AM compressed (-1%), SE stretched (+0.2%): p_inside=516.61 MPa, share_inside=[nan, nan]

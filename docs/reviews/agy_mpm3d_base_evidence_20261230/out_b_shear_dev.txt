@@ -1,0 +1,56 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.22
+[Taichi] Starting on arch=x64
+=== B1-1: Per-grain load*mu bound & simultaneous pair+wall solve in WallNodes ===
+  grain 0: m= 1.0, j_floor=1.836364, |t_floor|=0.454545, bound(mu*j)=0.918182, viol=0.00e+00, v_after=[0. 0. 0.]
+  grain 1: m=10.0, j_floor=18.363636, |t_floor|=4.545455, bound(mu*j)=9.181818, viol=0.00e+00, v_after=[-0.  0.  0.]
+  pair (0,1): lam=4.545455, rel_n=+3.331e-17, sweeps=2, solved=True
+
+=== B1-2: High mass-ratio AM(M) pushing SE(m) on rough floor (mu_floor=0.5, mu_pair=0.5) ===
+Analytical: AM (+2, 0, -1), SE (0, 0, -1) on floor -> SE pinned (v=0), lam_p=M, j_flr=M+m, v_AM_x=+1.500
+  M/m=     1: sw= 20 solved=True  lam_p/M=1.00000 j_flr/(M+m)=1.00000 |t_flr|/(0.5*j_flr)=0.50000 pen_z=+1.907e-06 v_AM_x=+1.50000
+  M/m=    10: sw=139 solved=True  lam_p/M=1.00000 j_flr/(M+m)=1.00000 |t_flr|/(0.5*j_flr)=0.90909 pen_z=+1.940e-06 v_AM_x=+1.50000
+  M/m=   100: sw=200 solved=False lam_p/M=0.86195 j_flr/(M+m)=0.86331 |t_flr|/(0.5*j_flr)=0.98853 pen_z=+1.381e-01 v_AM_x=+1.56903
+  M/m=  1000: sw=200 solved=False lam_p/M=0.18037 j_flr/(M+m)=0.18119 |t_flr|/(0.5*j_flr)=0.99449 pen_z=+8.196e-01 v_AM_x=+1.90982
+  M/m= 10000: sw=200 solved=False lam_p/M=0.01970 j_flr/(M+m)=0.01980 |t_flr|/(0.5*j_flr)=0.99495 pen_z=+9.803e-01 v_AM_x=+1.99015
+
+=== B1-3: slipping_floor bug (mu_floor=0, mu_lid=0.5) & 1-body floor+lid patch check ===
+  mu_floor=0.0, mu_lid=0.5: s_floor=1.000000, s_floor_slips=1.000000 -> slipping_floor=1.0000 (BUG: 1.0000 for frictionless floor with |t|=0!)
+  1-body floor+lid rough=True: sw=200 solved=False v=[ 0.5  0.  -1. ] floor=199.0000 lid=200.0000
+
+=== B1-4: Work ledger closure in REAL ShearEngine (sim.run(), book_stops=True, transfer='double') ===
+  plastic_SE_d0_height    : w_lid=1.1328e-02 w_side=3.1987e-03 d_plast=2.6390e-03 d_damp=0.000e+00 rem_pre=+0.80% rem_tot=+1.06% d_rem/dW=+1.99% indep_diff=0.0e+00
+     p_lid=856.5 MPa, shear_lid_x=106.6 MPa, shear_flr_x=-102.7 MPa, slip_lid=0.000, slip_flr=0.000, d_damp_during_shear=0.00e+00
+  plastic_SE_d005_height  : w_lid=1.2818e-02 w_side=3.1771e-03 d_plast=2.5665e-03 d_damp=5.553e-03 rem_pre=-30.06% rem_tot=-23.95% d_rem/dW=+0.69% indep_diff=8.7e-19
+     p_lid=859.4 MPa, shear_lid_x=105.9 MPa, shear_flr_x=-101.2 MPa, slip_lid=0.000, slip_flr=0.000, d_damp_during_shear=0.00e+00
+  plastic_SE_d0_load      : w_lid=5.2706e-03 w_side=3.4277e-03 d_plast=1.2520e-03 d_damp=0.000e+00 rem_pre=+0.80% rem_tot=+2.06% d_rem/dW=+3.38% indep_diff=6.5e-19
+     p_lid=583.2 MPa, shear_lid_x=198.4 MPa, shear_flr_x=-207.7 MPa, slip_lid=0.000, slip_flr=0.000, d_damp_during_shear=0.00e+00
+  asym_mu_floor0_lid05    : w_lid=1.1328e-02 w_side=1.1779e-04 d_plast=5.1682e-04 d_damp=0.000e+00 rem_pre=+0.80% rem_tot=+1.44% d_rem/dW=+63.22% indep_diff=3.8e-19
+     p_lid=871.4 MPa, shear_lid_x=3.9 MPa, shear_flr_x=0.0 MPa, slip_lid=0.000, slip_flr=1.000, d_damp_during_shear=0.00e+00
+  2body_AM_on_SE_shear    : w_lid=1.6626e-03 w_side=3.4814e-05 d_plast=2.2143e-04 d_fric=2.0397e-06 d_rub=8.7038e-06 rem=+3.953e-04 (+23.291%)
+
+=== B1-5: Damping shutoff side effect & ShearSchedule keep='load' height-drop strain ===
+  mu_lid=0.0, mu_floor=0.5, side_v=(1e-9*c_p, 0) during vertical press: d_damping=0.000e+00 (SHUT OFF globally!)
+  keep='load' height 0.80 -> 0.640: target after=1.000, way=0.6400, reported shear_after (way/h_final)=1.0000, true int(ds/h(t))=0.8926 (diff=+12.04%)
+
+=== B2: Analytical B-spline & APIC flux cap vs live ShearEngine last-cell shear limit ===
+   off   cont_N2  APIC_2ppc  cont_top_pt
+ +0.45    0.9988     1.0000       0.9550
+ +0.25    0.9688     1.0000       0.8750
+ +0.00    0.8750     0.9219       0.7188
+ -0.25    0.7188     0.7500       0.5000
+ -0.45    0.5487     0.5560       0.3200
+
+Live ShearEngine verification (SE sy=0.426 -> tau_y=0.24595 GPa, mu=2.0 -> sticking walls, 6c vs 12c):
+cells    off  lid_cell p_lid_GPa tau_lid/ty tau_flr/ty slip_lid slip_flr
+    6  +0.25     6.250    1.2829     1.0235     1.0116   0.0000   0.0000
+    6  +0.00     6.000    1.3402     1.0048     1.0010   0.0000   0.0000
+    6  -0.25     5.750    1.3803     0.8717     0.8801   0.0000   0.0000
+    6  -0.45     5.550    1.3524     0.7071     0.7166   0.0000   0.0000
+   12  +0.25    12.250    0.6768     1.0079     0.9875   0.0000   0.0000
+   12  +0.00    12.000    0.7078     0.9888     0.9810   0.0000   0.0000
+   12  -0.25    11.750    0.7713     0.8453     0.8648   0.0000   0.0000
+   12  -0.45    11.550    0.7997     0.6799     0.6903   0.0000   0.0000
+
+Stage-5 operating regime check: p ~ 300 MPa (SE tau_y = 246 MPa), mu_lid = 0.5 vs 1.0 at off = -0.45:
+  mu_wall=0.5 off=-0.45: p_lid= 314.5 MPa | mu*p= 157.3 MPa vs tau_y=246.0 MPa | tau_lid= 157.3 MPa (tau_lid/tau_y=0.639) | slip_lid=1.000 bed_shear=0.0057
+  mu_wall=1.0 off=-0.45: p_lid= 314.2 MPa | mu*p= 314.2 MPa vs tau_y=246.0 MPa | tau_lid= 160.6 MPa (tau_lid/tau_y=0.653) | slip_lid=0.000 bed_shear=0.0079

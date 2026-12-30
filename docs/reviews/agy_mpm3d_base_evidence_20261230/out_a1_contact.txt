@@ -1,0 +1,63 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.22
+[Taichi] Starting on arch=x64
+=== A1-1: Hand-solvable 2-body stick, slip, separating, gap allowance ===
+  head_on_stick  : lam=1.000000 |tau|=0.000000 pen=0.00e+00 comp=0.00e+00 cone=0.00e+00 |dp|=0.00e+00 dKE=-1.000000 sw=1 unslv=0
+  oblique_stick  : lam=1.000000 |tau|=0.400000 pen=0.00e+00 comp=0.00e+00 cone=0.00e+00 |dp|=0.00e+00 dKE=-1.160000 sw=1 unslv=0
+  oblique_slip   : lam=1.000000 |tau|=0.500000 pen=0.00e+00 comp=0.00e+00 cone=0.00e+00 |dp|=0.00e+00 dKE=-2.750000 sw=1 unslv=0
+  separating     : lam=0.000000 |tau|=0.000000 pen=0.00e+00 comp=0.00e+00 cone=0.00e+00 |dp|=0.00e+00 dKE=+0.000000 sw=1 unslv=0
+  with_gap_0.5   : lam=0.750000 |tau|=0.000000 pen=0.00e+00 comp=0.00e+00 cone=0.00e+00 |dp|=0.00e+00 dKE=-0.937500 sw=1 unslv=0
+
+=== A1-2: 3-body coaxial pinch AM(M) - SE(m) - AM(M) across mass ratio M/m ===
+Exact analytical solution: v_AM0 = v_SE = v_AM2 = 0, lam_01 = lam_12 = M, lam_02 = 0, pen = 0
+      M/m   sw unslv solved   lam01/M   lam12/M     v_AM0      v_SE     v_AM2   max_pen       chg
+        1   12     0   True  1.000000  1.000000 +0.000000 -0.000000 -0.000000 1.788e-07  3.58e-07
+       10   77     0   True  1.000000  1.000000 +0.000000 -0.000000 -0.000000 8.866e-07  9.75e-07
+       50  200     1  False  0.999630  0.999637 +0.000370 -0.000363 -0.000363 7.333e-04  7.48e-04
+      100  200     1  False  0.981130  0.981317 +0.018870 -0.018683 -0.018683 3.755e-02  3.79e-02
+      300  200     1  False  0.734937  0.735818 +0.265063 -0.264182 -0.264182 5.292e-01  5.31e-01
+     1000  200     1  False  0.328876  0.329546 +0.671124 -0.670454 -0.670454 1.342e+00  1.34e+00
+     3000  200     1  False  0.124516  0.124807 +0.875484 -0.875193 -0.875193 1.751e+00  1.75e+00
+    10000  200     1  False  0.039113  0.039209 +0.960887 -0.960791 -0.960791 1.922e+00  1.92e+00
+    30000  200     1  False  0.013212  0.013245 +0.986788 -0.986755 -0.986755 1.974e+00  1.97e+00
+   100000  200     1  False  0.003982  0.003992 +0.996018 -0.996008 -0.996008 1.992e+00  1.99e+00
+
+=== A1-2b: Same 3-body pinch when AM0-AM2 pair IS active at the shared node (allow=0 vs allow=0.5) ===
+  M/m=10000 allow_02=0.0: sw=  2 unslv=0 lam01/M=0.00000 lam02/M=1.00000 lam12/M=0.00000 v_AM0=+0.00000 max_pen=0.000e+00
+  M/m=10000 allow_02=0.2: sw=200 unslv=1 lam01/M=0.00399 lam02/M=0.89603 lam12/M=0.00400 v_AM0=+0.09999 max_pen=2.000e-01
+  M/m=10000 allow_02=0.5: sw=200 unslv=1 lam01/M=0.00997 lam02/M=0.74006 lam12/M=0.01000 v_AM0=+0.24996 max_pen=4.999e-01
+  M/m=10000 allow_02=1.0: sw=200 unslv=1 lam01/M=0.01995 lam02/M=0.48013 lam12/M=0.02000 v_AM0=+0.49993 max_pen=9.998e-01
+
+=== A1-3: 2-body + rigid floor pinch AM(M) pushing SE(m) onto floor (v=-1) ===
+Exact analytical solution: v_SE = v_AM = 0, lam_pair = M, b_floor_SE = M + m, pen = 0
+      M/m   sw unslv   lam_p/M  flr/(M+m)      v_SE      v_AM   max_pen       chg
+        1   21     0  0.999999   1.000000 +0.000000 -0.000001 9.537e-07  9.54e-07
+       10  146     0  0.999999   0.999999 +0.000000 -0.000001 9.955e-07  9.96e-07
+      100  200     1  0.861947   0.863314 +0.000000 -0.138053 1.381e-01  1.38e-01
+      300  200     1  0.484300   0.486013 +0.000000 -0.515700 5.157e-01  5.16e-01
+     1000  200     1  0.180369   0.181187 +0.000000 -0.819631 8.196e-01  8.20e-01
+     3000  200     1  0.064171   0.064483 +0.000000 -0.935829 9.358e-01  9.36e-01
+    10000  200     1  0.019702   0.019800 +0.000000 -0.980298 9.803e-01  9.80e-01
+    30000  200     1  0.006611   0.006644 +0.000000 -0.993389 9.934e-01  9.93e-01
+   100000  200     1  0.001988   0.001998 +0.000000 -0.998012 9.980e-01  9.98e-01
+
+=== A1-4: 3-body oblique frictional pinch AM(M) - SE(m) - AM(M) ===
+Exact solution: v_SE=(0,0,0), lam01=lam12=M, |tau|=0.5M, v_AM0=(+0.3,0,0), v_AM2=(-0.3,0,0)
+  M/m=     1: sw= 12 unslv=0 lam01/M=1.00000 tau0/0.5M=1.00000 v_AM0=(+0.3000,+0.0000) cone=0.00e+00 tang=0.00e+00 |dp|=0.00e+00 dKE=-1.550e+00
+  M/m=    10: sw= 77 unslv=0 lam01/M=1.00000 tau0/0.5M=1.00000 v_AM0=(+0.3000,+0.0000) cone=0.00e+00 tang=0.00e+00 |dp|=0.00e+00 dKE=-1.550e+01
+  M/m=   100: sw=200 unslv=1 lam01/M=0.98113 tau0/0.5M=0.98113 v_AM0=(+0.3094,+0.0189) cone=0.00e+00 tang=0.00e+00 |dp|=2.56e-14 dKE=-1.544e+02
+  M/m=  1000: sw=200 unslv=1 lam01/M=0.32888 tau0/0.5M=0.32888 v_AM0=(+0.6356,+0.6711) cone=0.00e+00 tang=0.00e+00 |dp|=7.65e-13 dKE=-7.860e+02
+  M/m= 10000: sw=200 unslv=1 lam01/M=0.03911 tau0/0.5M=0.03911 v_AM0=(+0.7804,+0.9609) cone=0.00e+00 tang=0.00e+00 |dp|=1.97e-12 dKE=-1.077e+03
+
+=== A1-5: Single body touching BOTH floor AND lid simultaneously (closed_form L618 bug) ===
+  1-body floor+lid (v_lid=-1.0): sw=1 unslv=0 solved=True v_z=-1.000000 (violates floor v_z>=0!) floor_imp=0.000000 lid_imp=1.000000 max_pen=1.000000
+
+=== A1-6: Dynamic real Engine composite 3-body pinches (max_sweeps=200 vs 5000) ===
+  AM-SE(2cell)-AM film     (max_sw= 200): p_lid=3213.84 p_flr=3205.68 p_in=3303.65 MPa | am_sh=0.6752 | se_dz=0.1652 um | 3b_nodes=  768 iter=  768 unslv=   0 maxM/m(3b)=    69.1 w_chg=0.00e+00 rem=-1.31e-01
+  AM-SE(2cell)-AM film     (max_sw=5000): p_lid=3213.84 p_flr=3205.68 p_in=3303.65 MPa | am_sh=0.6752 | se_dz=0.1652 um | 3b_nodes=  768 iter=  768 unslv=   0 maxM/m(3b)=    69.1 w_chg=0.00e+00 rem=-1.31e-01
+    -> delta(200 vs 5000): p_lid=+0.000%, p_in=+0.000%, am_sh=+0.000%p
+  AM-on-SE(0.75c)-floor    (max_sw= 200): p_lid= 906.76 p_flr= 766.58 p_in= 932.88 MPa | am_sh=1.0000 | se_dz=0.0436 um | 3b_nodes=  576 iter=  576 unslv=   0 maxM/m(3b)=     2.3 w_chg=0.00e+00 rem=-1.91e-02
+  AM-on-SE(0.75c)-floor    (max_sw=5000): p_lid= 906.76 p_flr= 766.58 p_in= 932.88 MPa | am_sh=1.0000 | se_dz=0.0436 um | 3b_nodes=  576 iter=  576 unslv=   0 maxM/m(3b)=     2.3 w_chg=0.00e+00 rem=-1.91e-02
+    -> delta(200 vs 5000): p_lid=+0.000%, p_flr=+0.000%, p_in=+0.000%
+  4-sphere AM+SE pinch     (max_sw= 200): p_lid= 635.10 p_flr= 145.71 p_in= 266.52 MPa | am_sh=0.8583 | se_dz=1.3247 um | 3b_nodes= 3562 iter= 3562 unslv=   0 maxM/m(3b)=24177215.7 w_chg=0.00e+00 rem=-2.33e-02
+  4-sphere AM+SE pinch     (max_sw=5000): p_lid= 635.10 p_flr= 145.71 p_in= 266.52 MPa | am_sh=0.8583 | se_dz=1.3247 um | 3b_nodes= 3562 iter= 3562 unslv=   0 maxM/m(3b)=24177215.7 w_chg=0.00e+00 rem=-2.33e-02
+    -> delta(200 vs 5000): p_lid=+0.000%, p_in=+0.000%, am_sh=+0.000%p

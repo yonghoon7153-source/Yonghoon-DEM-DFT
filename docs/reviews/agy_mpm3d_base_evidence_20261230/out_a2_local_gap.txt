@@ -1,0 +1,24 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.22
+[Taichi] Starting on arch=x64
+=== A2-1: Two axis-aligned flat boxes (curvature=0, slope=0) approaching ===
+  touch_rule=local_gap : first_impulse_at_true_gap = -0.0000 cells | 10MPa_transmitted_at_true_gap = -0.0000 cells
+  touch_rule=none      : first_impulse_at_true_gap = +2.0000 cells | 10MPa_transmitted_at_true_gap = +1.8368 cells
+
+=== A2-2: Two 45-degree tilted flat slabs (all 4 faces marked) — interior vs edge bias ===
+  45-deg parallel slabs (local_gap, m=0.70c): interior_gap=+0.4480c (normal_err=8.73 deg, lead=0.41c, unmarked=0) | any_gap=+0.4480c
+  45-deg parallel slabs (local_gap, m=0.25c): interior_gap=+0.4380c (normal_err=11.87 deg, lead=0.43c, unmarked=0) | any_gap=+0.4380c
+  45-deg parallel slabs (none     , m=0.70c): interior_gap=+1.9981c (normal_err=0.95 deg, lead=0.00c, unmarked=0) | any_gap=+1.9981c
+
+=== A2-2b: Flat tilted slab approaching horizontal flat box (30-deg & 45-deg wedge, curvature=0) ===
+  30.0-deg flat-on-flat wedge: first_impulse_at_true_gap=-0.0509 cells (p_lead_at_touch=0.0149 cells vs EDGE_LEAD*2*sin(th/2)=0.1216 cells)
+  45.0-deg flat-on-flat wedge: first_impulse_at_true_gap=-0.0005 cells (p_lead_at_touch=0.0000 cells vs EDGE_LEAD*2*sin(th/2)=0.1799 cells)
+
+=== A2-3: Flattened plastic SE spheres — frozen initial b_tip = 0.35*dx/R_0 bias ===
+  cells= 8: b_tip=0.0875c (pair 2*b_tip=0.1750c) | re-approach first-impulse true gap: frozen=+0.0199c vs b_tip=0:-0.1764c (shift=+0.1963c)
+           at h=1.35 um: p_lid frozen=38.47 vs b_tip=0:35.87 MPa (+7.22%) | p_in frozen=37.89 vs b_tip=0:32.66 MPa (+16.01%) | center_gap frz=-0.360c vs upd=-0.402c
+  cells=12: b_tip=0.0583c (pair 2*b_tip=0.1167c) | re-approach first-impulse true gap: frozen=-0.1961c vs b_tip=0:-0.2801c (shift=+0.0840c)
+           at h=1.35 um: p_lid frozen=39.66 vs b_tip=0:38.39 MPa (+3.30%) | p_in frozen=37.53 vs b_tip=0:36.08 MPa (+4.01%) | center_gap frz=-0.546c vs upd=-0.568c
+
+=== A2-4: Unmarked pairs (p_wa==0 -> p_allow=0) early-touch test ===
+  intact_markers       (true gap ~0.77 cells): unmarked=   0, pair_impulse_sum=0.0000e+00
+  marker_hole(p_wb=0)  (true gap ~0.77 cells): unmarked= 128, pair_impulse_sum=4.6787e-11

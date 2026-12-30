@@ -1,0 +1,38 @@
+=== Stage 4 plan lines from make_suyoung_3d_stage4_block.plan() ===
+grids: [8, 12, 14]
+lines: {'left_over': 0.05, 'scatter': 0.016, 'repeats_lost': 2, 'old': {'share': 0.05, 'solid': 0.01}, 'friction': {'share': 0.05, 'solid': 0.01}, 'speed': {'share': 0.025, 'solid': 0.005}, 'se_part': 0.1, 'few_grains': 5, 'mean': 0.05}
+read_if: {'recount': 0.001, 'inside': 0.01}
+
+Case                                       | Official             | Indep(exact)         | Indep(round)         | Mismatches
+---------------------------------------------------------------------------------------------------------------------------------------
+C01_clean_EIGHT                            | EIGHT/p=8/m=None/se=False | EIGHT/p=8/m=None/se=False | EIGHT/p=8/m=None/se=False | MATCH
+C02_boundary_8_exact_vs_rounded_2.33       | TWELVE/p=3/m=None/se=False | TWELVE/p=3/m=None/se=False | EIGHT/p=8/m=None/se=False | RD.ending:TWELVE!=EIGHT; RD.packings:3!=8
+C03_boundary_12_exact_vs_rounded_1.56      | TWELVE/p=3/m=None/se=False | TWELVE/p=3/m=None/se=False | GRID/p=8/m=False/se=False | RD.ending:TWELVE!=GRID; RD.packings:3!=8
+C04_inline_edge_exact_2over9_vs_0.22       | TWELVE/p=3/m=None/se=False | TWELVE/p=3/m=None/se=False | GRID/p=8/m=False/se=False | RD.ending:TWELVE!=GRID; RD.packings:3!=8
+C05_out_of_line_flips_to_GRID              | GRID/p=8/m=False/se=False | GRID/p=8/m=False/se=False | GRID/p=8/m=False/se=False | MATCH
+C06_all_zero_diff_and_zero_scatter         | EIGHT/p=8/m=None/se=True | EIGHT/p=8/m=None/se=True | EIGHT/p=8/m=None/se=True | NOTE_in_line={'s101': False, 's202': False}
+C07_scatter_exactly_0.016                  | SCATTER/p=8/m=None/se=False | SCATTER/p=8/m=None/se=False | SCATTER/p=8/m=None/se=False | MATCH
+C08_scatter_just_below_0.016               | TWELVE/p=3/m=None/se=False | TWELVE/p=3/m=None/se=False | TWELVE/p=3/m=None/se=False | MATCH
+C09_repeats_lost_2_allowed                 | EIGHT/p=8/m=None/se=False | EIGHT/p=8/m=None/se=False | EIGHT/p=8/m=None/se=False | MATCH
+C10_repeats_lost_3_HOLD                    | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | MATCH
+C11_base_missing_HOLD                      | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | MATCH
+C12_fit_NO_ROOM_HOLD                       | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | MATCH
+C13_old_line_exact_0.05_and_0.01           | GRID/p=8/m=False/se=False | GRID/p=8/m=False/se=False | GRID/p=8/m=False/se=False | EX.old_ok:{'s101': True, 's202': False}!={'s202': True, 's101': True}
+C14_GRID_worst_pair_8_14_FEW_vs_12_14_MANY | GRID/p=8/m=False/se=False | GRID/p=None/m=True/se=False | GRID/p=None/m=True/se=False | EX.packings:8!=None; EX.many:False!=True; RD.packings:8!=None
+C15_GRID_worst_pair_8_14_MANY_vs_12_14_FEW | GRID/p=None/m=True/se=False | GRID/p=8/m=False/se=False | GRID/p=8/m=False/se=False | EX.packings:None!=8; EX.many:True!=False; RD.packings:None!=8
+C16_TWELVE_packings_gap_0.0282_vs_0.028    | TWELVE/p=3/m=None/se=False | TWELVE/p=3/m=None/se=False | TWELVE/p=5/m=None/se=False | RD.packings:3!=5
+C17_TWELVE_packings_gap_0.0842_vs_0.084    | TWELVE/p=8/m=None/se=False | TWELVE/p=8/m=None/se=False | TWELVE/p=None/m=None/se=False | RD.packings:8!=None
+C18_exact_arm_boundaries_and_SE_10pct      | EIGHT/p=8/m=None/se=True | EIGHT/p=8/m=None/se=True | EIGHT/p=8/m=None/se=True | MATCH
+C19_NaN_in_base_run_HOLD                   | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | HOLD/p=None/m=None/se=False | MATCH
+
+=== Extra: why_not_read() edge-case crash tests ===
+  end_p_inside_zero          -> CRASH: ZeroDivisionError: division by zero
+  mean_p_lid_zero            -> CRASH: ZeroDivisionError: division by zero
+  recount_pressure_0.2pct    -> returned: 'READING_DIFFERS: loads by height: share 0.90000, 0.30060 GPa; the frame says 0.9, 0.3'
+  normal_pass                -> returned: None
+
+=== Extra: EIGHT with large between-packing gap (0.10) ===
+  ending: EIGHT | packings: 8 | enough: None
+  next: ['단계 ⑤ 는 8 칸 · 충전 여덟 (카드 하루)', '두 충전의 몫이 8 칸에서 0.100 다르다: 여덟으로도 평균이 ±0.05 안에 들지 않을 수 있다 → 상자도 키운다 [짝 하나로 본 어림]']
+
+Total cases with discrepancies/notes: 9 / 19
