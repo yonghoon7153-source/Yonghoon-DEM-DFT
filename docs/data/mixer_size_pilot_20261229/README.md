@@ -116,6 +116,8 @@
 - 앞선 코팅 논문은 비코팅을 막자로 섞고 코팅만 고에너지 장비에 돌렸다: `nakamura2020_dry_coating_ncm_li3ps4_core_shell` L36 · `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` L34 · `kim2024_optimal_cathode_composite_mechanical_mixing_se_coverage` L264 (이 논문은 다른 혼합기의 대조가 일부 있다).
 - **먼저 볼 것 = SE 없이 돌린 활물질의 SEM 과 입도.**  무른 SE 껍질은 활물질이 받는 압축 응력을 줄인다고 보고된다 (펠릿을 누를 때 · `nakamura2020_dry_coating_ncm_li3ps4_core_shell` L146) → SE 없이 돌리면 활물질끼리 바로 부딪쳐 코팅할 때보다 더 상할 수 있다 [추정].  깨졌으면 이 대조는 장비의 몫을 크게 본 것이다.  SE 와 함께 돌렸을 때는 두 논문 모두 깨지지 않았다 (`nakamura2020_dry_coating_ncm_li3ps4_core_shell` L84 · `kim2024_optimal_cathode_composite_mechanical_mixing_se_coverage` L86).
 
+**작은 SE 를 코팅하지 않고 섞기만 한 조건도 넣는다** (1저자 12-30 *"조건 하나 더 넣기"* · 두 반박 창이 함께 권함): 큰 SE 와 섞는 코팅 조건에는 코팅에 쓴 작은 SE 가 함께 들어간다 → 같은 양의 작은 SE 를 입히지 않고 섞은 짝이 있어야 좋아진 까닭이 코팅인지 작은 SE 인지 가른다.
+
 ### 2-5. 드럼을 멈춘 뒤 (12-30 아침 · 작은 모델 · 멈추고 280,303 걸음 · 끝 세 장 평균)
 
 | 섞는 법 | 뭉침 (%) | 접촉 (%) | 활물질 (9 µm) 하나가 지닌 SE 의 변동계수 |
