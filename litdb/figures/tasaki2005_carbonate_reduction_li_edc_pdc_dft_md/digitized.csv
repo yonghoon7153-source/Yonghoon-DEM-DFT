@@ -1,0 +1,27 @@
+state,quantity,unit,gas,solution,source,note
+Li-EDC gauche - trans,dE (B3LYP/6-311+G(2d;p)//HF/6-31G(d)),kcal/mol,-24.16,,Fig. 4 (p.7) printed,gas-phase molecule
+Li-EDC gauche - trans,dE (COMPASS),kcal/mol,-34.78,,Fig. 4 (p.7) printed,force-field minimization
+Li-PDC gauche - trans,dE (B3LYP/6-311+G(2d;p)//HF/6-31G(d)),kcal/mol,-20.77,,Fig. 4 (p.7) printed,gas-phase molecule
+Li-PDC gauche - trans,dE (COMPASS),kcal/mol,-31.96,,Fig. 4 (p.7) printed,force-field minimization
+Li-EDC on graphite edge (panel a),dE_ad (eq 17; COMPASS),kcal/mol,-7.24,,Fig. 9 (p.10) printed,single molecule; panel orientation differs between text and caption
+Li-PDC on graphite edge (panel a),dE_ad (eq 17; COMPASS),kcal/mol,-6.57,,Fig. 9 (p.10) printed,single molecule; panel orientation differs between text and caption
+Li-EDC on graphite edge (panel b),dE_ad (eq 17; COMPASS),kcal/mol,-7.07,,Fig. 9 (p.10) printed,single molecule; panel orientation differs between text and caption
+Li-PDC on graphite edge (panel b),dE_ad (eq 17; COMPASS),kcal/mol,-6.1,,Fig. 9 (p.10) printed,single molecule; panel orientation differs between text and caption
+Li-EDC,first g(r) maximum position Csp3-Csp3,A,,,Fig. 5 (p.8) figure-read ~3.9,g ~1.25; +-0.1 A
+Li-PDC,g(r) shoulder position Csp3-Csp3,A,,,Fig. 5 (p.8) figure-read ~4.3,g ~0.9; +-0.1 A; text prints 4.2 A
+Li-PDC,first g(r) maximum position Csp3-Csp3,A,,,Fig. 5 (p.8) figure-read ~5.1,g ~1.15; +-0.2 A
+EC closed anion,dG11,eV,0.846,-1.760,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 0.846; solution -1.760; e- at rest in vacuum; no Li+
+PC closed anion,dG11,eV,0.759,-1.642,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 0.759; solution -1.642; e- at rest in vacuum; no Li+
+VC closed anion,dG11,eV,0.448,-1.324,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 0.449; solution -1.324; e- at rest in vacuum; no Li+; solution value out of line with EC/PC (gas-to-solution dE shift 0.8 eV smaller)
+EC open anion,dG1,eV,-0.518,-3.203,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas -0.518; solution -3.203; e- at rest in vacuum; no Li+
+PC open anion,dG1,eV,-0.352,-3.181,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas -0.415; solution -3.181; e- at rest in vacuum; no Li+
+VC open anion,dG1,eV,-0.276,-2.727,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas -0.276; solution -2.727; e- at rest in vacuum; no Li+
+DMC anion (no bond broken),dG1,eV,1.133,-1.586,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 1.133; solution -1.586; e- at rest in vacuum; no Li+; solution value out of line with EMC/DEC (gas-to-solution shift 1.0 eV larger)
+EMC anion (no bond broken),dG1,eV,1.036,-0.634,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 1.040; solution -0.634; e- at rest in vacuum; no Li+
+DEC anion (no bond broken),dG1,eV,1.108,-0.569,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 1.469; solution -0.569; e- at rest in vacuum; no Li+
+EC open dianion,dG2,eV,3.233,-2.997,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 3.233; solution -2.998; e- at rest in vacuum; no Li+
+PC open dianion,dG2,eV,3.112,-2.678,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 3.112; solution -2.678; e- at rest in vacuum; no Li+
+VC open dianion,dG2,eV,2.484,-3.815,Table 3 (p.5) printed,recomputed from SI G rows (Ha x 27.2114): gas 2.484; solution -3.815; e- at rest in vacuum; no Li+
+TFPC closed anion,dG11,eV,0.279,-1.963,SI Table 2 (SI p.11; 13) card arithmetic from G rows,
+TFPC open anion,dG1,eV,-1.030,-3.403,SI Table 2 (SI p.11; 13) card arithmetic from G rows,gas G row is 0.14 eV above E+(H-E)-TS; rows give -1.172
+TFPC open dianion,dG2,eV,1.763,-3.769,SI Table 2 (SI p.11; 13) card arithmetic from G rows,text p.6 prints -3.768
