@@ -49,7 +49,7 @@ def read(out):
     for f in sorted(Path(out).glob("*.json")):
         rec = json.loads(f.read_text())
         q = rec["parts"][-1]
-        told, frames = q["schedule"], R.E.read_frames(f)
+        told, frames = q.get("schedule") or {}, [json.loads(line) for line in open(f.parent / q["frames"])] if q["frames"] and (f.parent / q["frames"]).is_file() else []      # the parts before it lie with the pressed bed
         if not told.get("stops"):
             print(f.stem, rec["status"])
             continue
