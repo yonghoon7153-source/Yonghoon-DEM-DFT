@@ -1,0 +1,211 @@
+state,quantity,unit,value,condition,kind,source,note
+EC,전자 친화도 (ΔSCF),eV,1.40,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table 1,양수 = 전자를 받으면 안정 · V 아님
+EC,전자 친화도 (ΔSCF),eV,1.40,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · PBE,인쇄,Table 1,같음
+EC + Li+,전자 친화도 (ΔSCF),eV,1.76,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table 1,양수 = 전자를 받으면 안정 · V 아님
+EC + Li+,전자 친화도 (ΔSCF),eV,1.75,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · PBE,인쇄,Table 1,같음
+VC,전자 친화도 (ΔSCF),eV,1.69,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table 1,양수 = 전자를 받으면 안정 · V 아님
+VC,전자 친화도 (ΔSCF),eV,1.68,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · PBE,인쇄,Table 1,같음
+VC + Li+,전자 친화도 (ΔSCF),eV,2.04,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table 1,양수 = 전자를 받으면 안정 · V 아님
+VC + Li+,전자 친화도 (ΔSCF),eV,2.00,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · PBE,인쇄,Table 1,같음
+FEC,전자 친화도 (ΔSCF),eV,1.74,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table 1,양수 = 전자를 받으면 안정 · V 아님
+FEC,전자 친화도 (ΔSCF),eV,1.74,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · PBE,인쇄,Table 1,같음
+FEC + Li+,전자 친화도 (ΔSCF),eV,2.10,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table 1,양수 = 전자를 받으면 안정 · V 아님
+FEC + Li+,전자 친화도 (ΔSCF),eV,2.06,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · PBE,인쇄,Table 1,같음
+Li-3EC1FEC − Li-4EC,궤적 평균 에너지 차,kcal/mol,5.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) + Li+,인쇄,p.3 글,오차 안 적힘 · 에너지 (자유 에너지 아님)
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.45 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,2.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.6 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,4.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.7 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,6.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.8 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,8.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.9 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,9.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.0 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,14.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.3 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OH 늘리기 · Li+ 없음,ΔA,kcal/mol,16.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.5 Å,판독,Fig. 3 분홍,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.55 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,0.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.65 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,1.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.8 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,1.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.9 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,1.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.0 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,2.0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.1 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,2.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.3 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 없음,ΔA,kcal/mol,2.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.5 Å,판독,Fig. 3 파랑,2.3 Å 부터 평평 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,0.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.6 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,2.0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.7 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,3.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.8 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,4.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.9 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,5.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.0 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,6.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.1 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 O1 에,ΔA,kcal/mol,7.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.3 Å,판독,Fig. 3 초록,끝까지 오름 · 꼭대기 없음
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.51 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,0.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.6 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,0.85,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.7 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,1.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.8 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,1.2,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 1.9 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,0.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.0 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CC–OF 늘리기 · Li+ 가 OF 에,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.1 Å,판독,Fig. 3 갈색,꼭대기 1.8 Å · 이어서 LiF
+FEC− · CF–F 늘리기,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.51 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,0.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.55 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,0.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.6 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,1.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.7 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,1.95,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.8 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,2.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.9 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,2.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 2.0 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,2.8,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 2.1 Å,판독,Fig. 4a 남색,끝까지 오름
+FEC− · CF–F 늘리기,ΔA,kcal/mol,2.96,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 2.2 Å,판독,Fig. 4a 남색,끝까지 오름
+중성 FEC · CF–F 늘리기,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.45 Å,판독,Fig. 4a 분홍,끝까지 오름 (1.8 Å 까지만)
+중성 FEC · CF–F 늘리기,ΔA,kcal/mol,2.0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.55 Å,판독,Fig. 4a 분홍,끝까지 오름 (1.8 Å 까지만)
+중성 FEC · CF–F 늘리기,ΔA,kcal/mol,4.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.6 Å,판독,Fig. 4a 분홍,끝까지 오름 (1.8 Å 까지만)
+중성 FEC · CF–F 늘리기,ΔA,kcal/mol,8.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.7 Å,판독,Fig. 4a 분홍,끝까지 오름 (1.8 Å 까지만)
+중성 FEC · CF–F 늘리기,ΔA,kcal/mol,13.2,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 1.8 Å,판독,Fig. 4a 분홍,끝까지 오름 (1.8 Å 까지만)
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 1.45 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,0.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 1.5 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,3.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 1.6 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,7.65,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 1.7 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,6.8,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 1.8 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,0.8,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 1.9 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,-4.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 2.0 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,-16.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 2.3 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+dF-FEC 라디칼 · CE–O2 늘리기,ΔA,kcal/mol,-20.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ3 = 2.5 Å,판독,Fig. 4b,CO2 + CH2CHO 꼴
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 2.78 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 2.8 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,1.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 2.9 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,2.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 2.95 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,4.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.0 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,7.0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.05 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,8.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.1 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,7.8,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.15 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,4.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.2 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,-0.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.3 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,-5.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.4 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,-8.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.5 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,-11.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.6 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,-12.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.7 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · CH–OH + CF–OF 합 늘리기,ΔA,kcal/mol,-14.3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ4 = 3.8 Å,판독,Fig. 5,CH–OH 가 끊김 · 끝점에서도 내려가는 중
+FEC− · H–F 줄이기,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 2.3 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,0.45,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 2.2 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,1.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 2.1 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,3.2,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 2.0 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,3.9,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.9 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,3.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.8 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,3.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.7 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,3.4,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.6 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,4.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.4 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,4.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.3 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,5.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.2 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,5.0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.15 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,4.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.1 Å,판독,Fig. 7,꼭대기 둘
+FEC− · H–F 줄이기,ΔA,kcal/mol,4.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ5 = 1.05 Å,판독,Fig. 7,꼭대기 둘
+VC + oE-EC−,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 3.3 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,0.5,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 3.0 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,4.1,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.7 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,6.8,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.5 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,7.9,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.4 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,8.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.3 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,7.7,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.2 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,1.1,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.0 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,-9.9,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 1.8 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,-19.2,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 1.6 Å,판독,Fig. 8 남색,
+VC + oE-EC−,ΔA,kcal/mol,-19.9,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 1.5 Å,판독,Fig. 8 남색,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 3.3 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,2.3,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 3.0 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,7.2,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.7 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,12.5,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.5 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,20.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.3 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,25.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.2 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,25.0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.1 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,17.7,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 2.0 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,3.3,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 1.8 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,-8.0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 1.6 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CF 공격,ΔA,kcal/mol,-9.1,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ6 = 1.5 Å,판독,Fig. 8 분홍,
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 3.3 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,1.5,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 3.0 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,5.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 2.7 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,10.3,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 2.5 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,17.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 2.3 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,21.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 2.2 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,20.1,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 2.1 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,12.2,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 2.0 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,-3.0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 1.8 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,-13.7,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 1.6 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+FEC + oE-EC− · CH 공격,ΔA,kcal/mol,-14.7,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · ξ6 = 1.5 Å,판독,Fig. 8 초록,본문은 17.5 (부호 없이)
+dF-FEC + FEC (CF),ΔA,kcal/mol,0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 3.3 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,1.9,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 3.0 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,11.3,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 2.5 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,19.5,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 2.3 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,31.9,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 2.1 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,39.2,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 2.0 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,39.4,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 1.9 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,32.4,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 1.8 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,21.0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 1.6 Å,판독,Fig. S4,벡터 점에서 읽음
+dF-FEC + FEC (CF),ΔA,kcal/mol,19.8,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · ξ = 1.5 Å,판독,Fig. S4,벡터 점에서 읽음
+FEC− · CC–OF · Li+ 없음,ΔA,kcal/mol,2.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.5 Å 에서의 값,인쇄,p.4 글,장벽 아님
+FEC− · CC–OF · Li+ 가 OF 에,ΔA,kcal/mol,1.8,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · 활성화 자유 에너지,인쇄,p.4 글,그림의 점은 figure-read ≈ 1.4–1.5
+FEC− · CC–OF · Li+ 가 O1 에,ΔA,kcal/mol,7.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · ξ1 = 2.3 Å 에서의 값,인쇄,p.4 글,장벽 아님
+FEC− · CF–F,ΔA,kcal/mol,3,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · ξ2 = 2.2 Å 에서의 값,인쇄,p.4 글,장벽 아님
+dF-FEC → CO2,ΔA,kcal/mol,7.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · 활성화 자유 에너지,인쇄,p.5 글,
+dF-FEC → CO2,ΔA,kcal/mol,< −20,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · 반응 자유 에너지,인쇄,p.5 글,
+FEC− · 허리 (CH–OH),ΔA,kcal/mol,8.7,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · 활성화 자유 에너지,인쇄,p.5 글,
+FEC− → HF,ΔA,kcal/mol,5.1,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음 · 활성화 자유 에너지,인쇄,p.6 글,
+FEC + oE-EC− · CH,ΔA,kcal/mol,17.5,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · 반응 자유 에너지 · 부호 없이 인쇄,인쇄,p.6 글,그림 8 은 figure-read ≈ −14.7
+FEC + oE-EC− · CF,ΔA,kcal/mol,9.0,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · 반응 자유 에너지 · 부호 없이 인쇄,인쇄,p.6 글,그림 8 은 figure-read ≈ −9.1
+FEC + oE-EC− · CH,ΔA,kcal/mol,22,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 장면에 보임 (글에 없음) · 활성화 자유 에너지,인쇄,p.6 글,
+FEC + oE-EC− · CF,ΔA,kcal/mol,26,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · 활성화 자유 에너지,인쇄,p.6 글,
+dF-FEC + FEC,ΔA,kcal/mol,40,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · 활성화 자유 에너지,인쇄,p.7 글,
+dF-FEC + FEC,ΔA,kcal/mol,20,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음 · 반응 자유 에너지,인쇄,p.7 글,
+FEC− → 허리 CH–OH 끊긴 꼴,궤적 평균 에너지 차,kcal/mol,-29.5,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음,인쇄,p.5 글,에너지 · 오차 안 적힘
+FEC− → 허리 CF–OF 끊긴 꼴,궤적 평균 에너지 차,kcal/mol,-16.6,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음,인쇄,p.5 글,에너지 · 오차 안 적힘
+FEC− → HF + CO + dCO-VC−,궤적 평균 에너지 차,kcal/mol,-3.0,PBE · CPMD · 353 K · 31 EC + FEC 1 (15.24 Å) · Li+ 는 글에 없음,인쇄,p.6 글,에너지 · 오차 안 적힘
+FEC + oE-EC− · CC 공격,궤적 평균 에너지 차,kcal/mol,10.6,PBE · CPMD · 353 K · 상자의 분자 수는 글에 없음 · Li+ 는 글에 없음,인쇄,p.7 글,에너지 · 오차 안 적힘
+FEC− · WC (CH–OH) 전이 상태,ΔE (EC + FEC− 기준),kcal/mol,14.0,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S2,
+FEC− · WF (CF–OF) 전이 상태,ΔE (EC + FEC− 기준),kcal/mol,20.6,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S2,
+EC− + FEC (다시 푼 EC−),ΔE (EC + FEC− 기준),kcal/mol,7.9,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S2,
+*EC− + FEC (중성 EC 의 구조),ΔE (EC + FEC− 기준),kcal/mol,20.2,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S2,
+FEC− · SF (CC–OF) 전이 상태,ΔE (FEC− 기준),kcal/mol,1.0,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,판독,Fig. S1,벡터 선의 자리에서 읽음 (±0.1)
+FEC− · SF 산물 (F 떨어짐),ΔE (FEC− 기준),kcal/mol,1.0,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,판독,Fig. S1,벡터 선의 자리에서 읽음 (±0.1)
+FEC− · WC 산물,ΔE (FEC− 기준),kcal/mol,-20.2,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,판독,Fig. S1,벡터 선의 자리에서 읽음 (±0.1)
+FEC− · WF 산물,ΔE (FEC− 기준),kcal/mol,-15.9,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,판독,Fig. S1,벡터 선의 자리에서 읽음 (±0.1)
+FEC− · WC 전이 상태,ΔE (FEC− 기준),kcal/mol,13.9,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,판독,Fig. S1,벡터 선의 자리에서 읽음 (±0.1)
+FEC− · WF 전이 상태,ΔE (FEC− 기준),kcal/mol,20.7,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,판독,Fig. S1,벡터 선의 자리에서 읽음 (±0.1)
+중성 FEC · O1,자연 전하 (NPA),e,-0.603,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+FEC 음이온 · O1,자연 전하 (NPA),e,-0.809,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+중성 FEC · OF,자연 전하 (NPA),e,-0.510,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+FEC 음이온 · OF,자연 전하 (NPA),e,-0.637,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+중성 FEC · Oc,자연 전하 (NPA),e,-0.496,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+FEC 음이온 · Oc,자연 전하 (NPA),e,-0.615,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+중성 FEC · CH,자연 전하 (NPA),e,0.987,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,칸 이름 CH 와 Cc 가 서로 바뀐 것으로 읽힘 (카드 해석)
+FEC 음이온 · CH,자연 전하 (NPA),e,0.634,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,칸 이름 CH 와 Cc 가 서로 바뀐 것으로 읽힘 (카드 해석)
+중성 FEC · CF,자연 전하 (NPA),e,0.467,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+FEC 음이온 · CF,자연 전하 (NPA),e,0.461,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+중성 FEC · Cc,자연 전하 (NPA),e,-0.099,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,칸 이름 CH 와 Cc 가 서로 바뀐 것으로 읽힘 (카드 해석)
+FEC 음이온 · Cc,자연 전하 (NPA),e,-0.102,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,칸 이름 CH 와 Cc 가 서로 바뀐 것으로 읽힘 (카드 해석)
+중성 FEC · F,자연 전하 (NPA),e,-0.372,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+FEC 음이온 · F,자연 전하 (NPA),e,-0.448,덩어리 · PCM (EC · 89.78) · aug-cc-pVTZ · 전자 에너지 · B3LYP,인쇄,Table S1,
+Li2EDC 40 + LiF 5,F 둘레 Li 의 배위수,개,3.3,PBE · 353 K · 17.95 Å · 자름 거리 안 적힘,인쇄,p.7 글,
+Li2EDC 40 + LiF 10,F 둘레 Li 의 배위수,개,3.3,PBE · 353 K · 17.95 Å · 자름 거리 안 적힘,인쇄,p.7 글,
+Li2EDC 40 + LiF 20,F 둘레 Li 의 배위수,개,3.5,PBE · 353 K · 17.95 Å · 자름 거리 안 적힘,인쇄,p.7 글,
+Li2EDC 40 + LiF 5,띠틈 평균,eV,4.0,PBE · 장면 7 개 평균 · 단위는 글에 없음,인쇄,p.8 글,
+Li2EDC 40 + LiF 10,띠틈 평균,eV,4.1,PBE · 장면 7 개 평균 · 단위는 글에 없음,인쇄,p.8 글,
+Li2EDC 40 + LiF 20,띠틈 평균,eV,4.0,PBE · 장면 7 개 평균 · 단위는 글에 없음,인쇄,p.8 글,
+Li2EDC 40 + LiF 10,F–Li 평균 거리,Å,1.86,PBE · 353 K,인쇄,p.8 글 · SI p.5,
+LiF 분자,F–Li 거리,Å,1.56,,인쇄,p.8 글,
+LiF 덩어리 / 리튬이 든 규소,F–Li 평균 거리,Å,1.78,PBE · 353 K,인쇄,p.9 글,
+Li2EDC 40 + LiF 10,F–Li g(r) 첫 봉우리,Å,1.81,PBE · 353 K,판독,Fig. S6,벡터 곡선
+Li2EDC 40 + LiF 10,F–Li CN(r),개,0.4,r = 1.4 Å,판독,Fig. 9b 빨강,거리 축이 그림 S6 과 0.3 Å 어긋남
+Li2EDC 40 + LiF 10,F–Li CN(r),개,1.3,r = 1.5 Å,판독,Fig. 9b 빨강,거리 축이 그림 S6 과 0.3 Å 어긋남
+Li2EDC 40 + LiF 10,F–Li CN(r),개,2.2,r = 1.6 Å,판독,Fig. 9b 빨강,거리 축이 그림 S6 과 0.3 Å 어긋남
+Li2EDC 40 + LiF 10,F–Li CN(r),개,3.1,r = 1.8 Å,판독,Fig. 9b 빨강,거리 축이 그림 S6 과 0.3 Å 어긋남
+Li2EDC 40 + LiF 10,F–Li CN(r),개,3.3,r = 2.0 Å,판독,Fig. 9b 빨강,거리 축이 그림 S6 과 0.3 Å 어긋남
+Li2EDC 40 + LiF 10,F–Li CN(r),개,3.4,r = 2.5 Å,판독,Fig. 9b 빨강,거리 축이 그림 S6 과 0.3 Å 어긋남
+Li2EDC 40,Li–O2 CN(r),개,1.9,LiF 없음 · r = 2.0 Å,판독,Fig. 9b 남색,범례를 따름 (캡션은 반대)
+Li2EDC 40 + LiF 10,Li–O2 CN(r),개,1.7,LiF 10 · r = 2.0 Å,판독,Fig. 9b 자홍,범례를 따름 (캡션은 반대)
+Li2EDC 40,Li–O2 CN(r),개,3.1,LiF 없음 · r = 2.2 Å,판독,Fig. 9b 남색,범례를 따름 (캡션은 반대)
+Li2EDC 40 + LiF 10,Li–O2 CN(r),개,2.8,LiF 10 · r = 2.2 Å,판독,Fig. 9b 자홍,범례를 따름 (캡션은 반대)
+Li2EDC 40,Li–O2 CN(r),개,3.6,LiF 없음 · r = 2.4 Å,판독,Fig. 9b 남색,범례를 따름 (캡션은 반대)
+Li2EDC 40 + LiF 10,Li–O2 CN(r),개,3.3,LiF 10 · r = 2.4 Å,판독,Fig. 9b 자홍,범례를 따름 (캡션은 반대)
+LiF / Li2EDC 계면,계면 Li 의 F 배위수,개,1.4,r = 2.5 Å,판독,Fig. 10b 파랑,
+Li2EDC 16 개 덩어리 → LiF,붙음 에너지 (Li2EDC 하나마다),kcal/mol,-5.2,PBE · 353 K · EC 72 · 궤적 평균 총에너지의 차 · 평균 낸 구간 안 적힘,인쇄,p.9 글,에너지 (자유 에너지 아님)
+LiF 64 개 덩어리 → 흑연 (H 마감),붙음 에너지 (덩어리 전체),kcal/mol,+18.7,PBE · 353 K · EC 60,인쇄,p.9 글 · SI p.8,양수 = 안 붙음
+Li2EDC 16 개,붙은 것 − 떨어진 것 (상자 전체),kcal/mol,-103,1–6 ps 구간 평균 ±20 (두 쪽 다 내려가는 중),판독,Fig. S8b,벡터 궤적을 좌표로 되읽음 · 오차 = 1 ps 토막 평균의 표준 오차
+Li2EDC 16 개,붙은 것 − 떨어진 것 (상자 전체),kcal/mol,-0.4,9–13 ps 구간 평균 ±10,판독,Fig. S8b,벡터 궤적을 좌표로 되읽음 · 오차 = 1 ps 토막 평균의 표준 오차
+Li2EDC 16 개,붙은 것 − 떨어진 것 (상자 전체),kcal/mol,-84.1,14–21.8 ps 구간 평균 ±5 (붙은 쪽이 내려앉은 뒤),판독,Fig. S8b,벡터 궤적을 좌표로 되읽음 · 오차 = 1 ps 토막 평균의 표준 오차
+Li2EDC 1 개,붙은 것 − 떨어진 것 (상자 전체),kcal/mol,-0.7,5–11.9 ps 구간 평균 ±5,판독,Fig. S8a,벡터 궤적을 좌표로 되읽음 · 오차 = 1 ps 토막 평균의 표준 오차
+LiF 64 개 / 흑연,붙은 것 − 떨어진 것 (상자 전체),kcal/mol,+19.8,7–14.2 ps 구간 평균 ±7,판독,Fig. S10,벡터 궤적을 좌표로 되읽음 · 오차 = 1 ps 토막 평균의 표준 오차

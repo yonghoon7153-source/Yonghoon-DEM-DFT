@@ -1,0 +1,1204 @@
+{
+ "slug": "okuno2016_fec_reductive_decomposition_lif_glue_dft",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Molecular structures of (a) ethylene carbonate (EC), (b) vinylene carbonate (VC), and (c) fluoroethylene carbonate (FEC) with the atomic labels used throughout this paper, along with structures of (d) oE-EC−, (e) dF-FEC and (f) dilithium ethylene dicarbonate (Li2EDC).",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    293,
+    277
+   ],
+   "w": 1117,
+   "h": 1037,
+   "dpi": 320,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "원자 이름표 — 어깨 = 카보닐 쪽 C–O (CC–OH · CC–OF), 허리 = 알킬 쪽 C–O (CH–OH · CF–OF). Li2EDC 에서는 O1 이 사슬 속 에테르 산소, O2 가 끝 산소다"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Supercell structures of (a) 31EC molecules and one FEC additive (FEC/EC system), (b) 40Li2EDC molecule aggregate with 10LiF molecules, and (c) 16Li2EDC molecule aggregate on the LiF amorphous aggregate (Li64F64) with 72EC molecules.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    293,
+    294
+   ],
+   "w": 1117,
+   "h": 1112,
+   "dpi": 320,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "상자 셋의 구성과 크기 (15.24 Å · 17.95 Å · 16.43 × 50.75 × 16.43 Å)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Free energy profiles, ΔA, for the one-electron reductive decomposition of FEC− along the mechanical constraint ξ1 of the CC–OH (pink) and CC–OF bonds (blue, green and brown).",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    508,
+    293,
+    719
+   ],
+   "w": 1395,
+   "h": 1173,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "어깨 결합을 늘릴 때의 ΔA 넷 — Li+ 가 OF 에 붙은 것만 꼭대기가 있고 나머지 셋은 꼭대기가 없다 (둘은 끝까지 오르고 이온 없는 CC–OF 는 2.3 Å 부터 평평)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 (a) Free energy profiles, ΔA, for the one-electron reductive decomposition of neutral FEC and the FEC− anion along the mechanical constraint ξ2 of their CF–F bonds. (b) Free energy profile for the decomposition of the dF-FEC neutral radical into CO2 and CH2COH along the mechanical constraint ξ3 of the CE–O2 bond distance in dF-FEC.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    293,
+    343
+   ],
+   "w": 1395,
+   "h": 1662,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "(a) CF–F 를 늘릴 때 음이온과 중성의 ΔA (b) dF-FEC 가 CO2 를 내놓는 ΔA (장벽 7.7)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Free energy profile, ΔA, for cleavage of the “waist” bonds of the FEC− anion. The mechanical constraint, ξ4, was set as the sum of the lengths of the ‘waist’ bonds CH–OH and CF–OF bonds.",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    44,
+    554,
+    231
+   ],
+   "w": 1395,
+   "h": 1040,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "허리 결합 (알킬 쪽 C–O) 의 ΔA — 장벽 8.7, 끝점 ξ4 = 3.8 Å 에서 −14"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Snapshot of the equilibrium product state for the two-electron reductive decomposition of FEC.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    293,
+    184
+   ],
+   "w": 1117,
+   "h": 623,
+   "dpi": 320,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "둘째 전자 뒤의 산물 장면 — F− · CO · OCH2CHO− 꼴"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Free energy profile, ΔA, for the elimination of HF from the FEC− anion along the mechanical constraint ξ5 of the H–F distance as indicated.",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    44,
+    554,
+    195
+   ],
+   "w": 1395,
+   "h": 840,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "HF 가 떨어지는 길의 ΔA — 꼭대기 둘 (1.9 Å · 1.2 Å)"
+  },
+  {
+   "key": "s1",
+   "kind": "scheme",
+   "label": "1",
+   "page": 7,
+   "file": "sch_1.png",
+   "caption": "Scheme 1 Reactions between VC and oE-EC−, and between FEC (CH and CF) and oE-EC−.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    293,
+    199
+   ],
+   "w": 1255,
+   "h": 775,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "고리가 열린 EC 음이온 라디칼이 VC 와 FEC 를 공격하는 반응 셋의 산물"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 Free energy profiles, ΔA, of the binding reactions between neutral FEC and the oE-EC− anion radical along the mechanical constraint, ξ6, of the distance between the target atom in FEC and the CE• in oE-EC−. The profile of the reaction between oE-EC− and VC is also depicted for comparison.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    215,
+    293,
+    447
+   ],
+   "w": 1395,
+   "h": 1290,
+   "dpi": 400,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (400 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "VC · FEC (CF) · FEC (CH) 가 EC 음이온 라디칼과 붙는 ΔA — 본문 17.5 와 그림 −14.7 의 어긋남을 보는 자리 · CH 쪽 장면 둘에 Li+ (흐린 분홍 공) 가 보인다"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 8,
+   "file": "fig_9.png",
+   "caption": "Fig. 9 (a) Snapshot of the equilibrium structure around the F atom in a Li2EDC aggregate containing LiF. (b) Red line denotes the coordination numbers (CNs) from each F atom to the Li+ ions in the system with 10LiF molecules in 40Li2EDC. Blue (pink) solid and dashed lines denote CNs of each Li atom to O2 and O1 of Li2EDC, respectively, with (without) 10LiF in 40Li2EDC molecules.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    44,
+    293,
+    383
+   ],
+   "w": 1255,
+   "h": 1695,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "F 하나에 Li 3.3 개 · 캡션의 with / without 이 범례와 반대이고 F–Li 곡선의 거리가 그림 S6 과 어긋난다"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 8,
+   "file": "fig_10.png",
+   "caption": "Fig. 10 (a) Snapshot of the equilibrium structure of the interface between the LiF and Li2EDC layers. (b) The coordination number (CN) of the interfacial Li+ ion in Li2EDC to F atoms (blue), Li atoms in the LiF layer (gray), and O atoms in the Li2EDC layer (red).",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    440,
+    554,
+    718
+   ],
+   "w": 1255,
+   "h": 1390,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "LiF 층과 Li2EDC 층 사이의 F–Li–O 다리와 계면 Li 의 배위수"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 9,
+   "file": "fig_11.png",
+   "caption": "Fig. 11 Schematic picture of SEI formation by the adsorption of organic SFC aggregates to the LiF components, rather than directly to the electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    42,
+    608,
+    293,
+    718
+   ],
+   "w": 1117,
+   "h": 490,
+   "dpi": 320,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "저자의 그림 풀이 (약도 · 값 없음)"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 9,
+   "file": "fig_12.png",
+   "caption": "Fig. 12 Snapshots of the equilibrium structures of a LiF aggregate interfaced with (a) a lithiated silicon anode, and (b) a H-capped graphite anode, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    44,
+    554,
+    279
+   ],
+   "w": 1117,
+   "h": 1045,
+   "dpi": 320,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "규소에는 Li–F 결합이 생기고 흑연에는 안 생긴 장면 — 규소 쪽 붙음 에너지는 없다"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Calculated electron affinity (in eV) of EC, VC and FEC molecules, and those coordinating to a Li+ ion in the EC solution (labelled EC/VC/FEC with Li+). We used CBC-DFT calculations at the PCM-B3LYP and PCM-PBE/aug-cc-pVTZ levels.",
+   "rotated_deg": 0,
+   "bbox": [
+    303,
+    572,
+    554,
+    718
+   ],
+   "w": 1255,
+   "h": 730,
+   "dpi": 360,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구가 쪽째로 잘라 표와 설명만 다시 자름 (360 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "ΔSCF 전자 친화도 열두 값 (V 아님)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1 Energy diagram of ring cleavage of anion radical FEC−, where TS is the transition state of the bond cleavage reaction.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    396,
+    515,
+    741
+   ],
+   "w": 1916,
+   "h": 1534,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "B3LYP · PCM 의 덩어리 에너지 — 어깨 (SF) 는 전이 상태와 산물이 둘 다 +1, 허리는 장벽 14.0 · 20.6"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1 Natural population analysis of neutral FEC and FEC anion.",
+   "rotated_deg": 0,
+   "bbox": [
+    78,
+    206,
+    520,
+    358
+   ],
+   "w": 1966,
+   "h": 677,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 표 이름과 아래 풀이 문장이 빠져 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "중성 ↔ 음이온의 자연 전하 — CH 와 Cc 칸의 이름이 뒤바뀐 것으로 읽힌다"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 3,
+   "file": "tab_S2.png",
+   "caption": "Table S2 Energies of EC + FEC with 1 excess electron.",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    176,
+    520,
+    406
+   ],
+   "w": 1992,
+   "h": 1023,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 표 이름과 앞뒤 문장이 빠져 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "허리 전이 상태에서 전자가 EC 로 넘어가는 까닭으로 든 에너지 다섯"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2 Wave function structure of HOMO-2 in SF bond breaking FEC− (left) and FEC reacted with Li (right).",
+   "rotated_deg": 0,
+   "bbox": [
+    82,
+    430,
+    515,
+    722
+   ],
+   "w": 1925,
+   "h": 1298,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "CF–F 의 σ* 성분이 섞인 궤도와 저자의 풀이"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3 Snapshots in the DFT-MD trajectories of (a) Li-4EC and (b) Li-3EC1FEC systems.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    180,
+    515,
+    324
+   ],
+   "w": 1916,
+   "h": 640,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Li+ 첫 껍질의 두 구성"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4 Free Energy profile of binding reaction between neutral FEC and neutral radical dF-FEC along the mechanical constraint ξ of the distance between CF of FEC and CC• of dF-FEC.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    350,
+    515,
+    643
+   ],
+   "w": 2155,
+   "h": 1465,
+   "dpi": 360,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "dF-FEC 가 중성 FEC 에 붙는 ΔA — 장벽 40 · 끝 +20"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5 Partial DOS of equilibrium state of 10 LiF mixture in 40 Li2EDC.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    118,
+    475,
+    328
+   ],
+   "w": 1739,
+   "h": 934,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "LiF 를 섞은 Li2EDC 의 상태 밀도 (PBE)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6 Radical Distribution function from F atom to Li atom in 40 Li2EDC with 10 LiF.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    352,
+    520,
+    610
+   ],
+   "w": 2180,
+   "h": 1290,
+   "dpi": 360,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (360 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "F–Li 거리의 첫 봉우리 1.81 Å — 그림 9b 의 곡선과 거리가 어긋난다"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. DFT-MD snapshots of LiF/ Li2EDC interface in EC electrolyte. (a,b) and (c,d) show 128 LiF + one Li2EDC + 67 EC and 128 LiF + 16 Li2EDC + 72 EC, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    108,
+    525,
+    409
+   ],
+   "w": 1961,
+   "h": 1338,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "붙은 것 (a · c) 과 떨어진 것 (b · d) 의 상자 넷 — 떨어진 (d) 도 Li2EDC 열여섯이 뭉친 채다"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 6,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Energy trajectories in the DFT-MD calculations for Li2EDC adsorbed and dissolved states, (a) 128 LiF + one Li2EDC + 67 EC, (b) 128 LiF + 16 Li2EDC + 72 EC.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    420,
+    525,
+    631
+   ],
+   "w": 2573,
+   "h": 1231,
+   "dpi": 420,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (420 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "본문 −5.2 kcal/mol 의 바탕 자료 — (b) 는 9–13 ps 에 겹쳤다가 (차 0) 붙은 쪽이 13–14 ps 에 내려앉은 뒤에 −5.2 가 되살아나 크기를 옮기지 않는다 · (a) 는 0 과도 −5 와도 못 가른다"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 7,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. DFT-MD snapshots of graphite electrode / EC electrolyte interface with LiF. (a) Adsorbed structure of LiF aggregate to graphite anode. (b) Dissolved structure of LiF aggregate in EC electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    262,
+    520,
+    566
+   ],
+   "w": 1939,
+   "h": 1352,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "흑연에 붙은 LiF 덩어리와 떨어진 것"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 7,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Energy trajectories in the DFT-MD calculations for the adsorbed and dissolved structure of LiF aggregate in graphite electrode case.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    567,
+    520,
+    754
+   ],
+   "w": 2544,
+   "h": 1092,
+   "dpi": 420,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (420 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "본문 +18.7 kcal/mol (LiF 64 개 덩어리 전체) 의 바탕 자료"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 8,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. DFT-MD snapshots of lithiated silicon electrode / EC electrolyte interface with LiF aggregate. (a) Adsorbed structure of LiF aggregate adsorbed to graphite anode. (b) Dissolved structure of LiF aggregate in EC electrolyte. (c) Decomposed EC molecule near lithiated silicon electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    292,
+    525,
+    614
+   ],
+   "w": 1961,
+   "h": 1432,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "리튬이 든 규소와 LiF · EC 가 깨진 장면 (캡션 (a) 의 graphite 는 규소로 읽힌다)"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 9,
+   "file": "fig_S12.png",
+   "caption": "Figure S12 DFT-MD snapshots of the interface structure of lithated silicon/LiF aggregate/ EC solvent system. (a) and (b) show t=0 (initial state) and t=10 (equilibrium state) ps DFT-MD snapshots, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    84,
+    120,
+    515,
+    298
+   ],
+   "w": 1916,
+   "h": 792,
+   "dpi": 320,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 도구 크롭에 캡션이 빠졌거나 옆 단이 섞여 캡션 끝 줄까지 다시 자름 (320 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "규소와 LiF 사이에 결합이 생기기 앞뒤 (0 · 10 ps)"
+  },
+  {
+   "key": "x1",
+   "kind": "text",
+   "label": "txt_p2_boxes",
+   "page": 2,
+   "file": "txt_p2_boxes.png",
+   "caption": "본문 문단 (p.2 끝 – p.3 처음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     498,
+     554,
+     718
+    ],
+    [
+     41,
+     311,
+     293,
+     443
+    ]
+   ],
+   "w": 1051,
+   "h": 1468,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (두 단으로 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "상자의 구성 — 분자 수 · 한 변 · 밀도 · 전극 모형"
+  },
+  {
+   "key": "x2",
+   "kind": "text",
+   "label": "txt_p3_md_settings",
+   "page": 3,
+   "file": "txt_p3_md_settings.png",
+   "caption": "본문 문단 (p.3)",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    443,
+    293,
+    611
+   ],
+   "w": 1051,
+   "h": 701,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Car–Parrinello 조건 · 353 K · 5 ps · 블루문 · PBE"
+  },
+  {
+   "key": "x3",
+   "kind": "text",
+   "label": "txt_p3_cluster_settings",
+   "page": 3,
+   "file": "txt_p3_cluster_settings.png",
+   "caption": "본문 문단 (p.3 · 2.2 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     41,
+     618,
+     293,
+     718
+    ],
+    [
+     302,
+     48,
+     554,
+     84
+    ]
+   ],
+   "w": 1051,
+   "h": 567,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (두 단으로 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "덩어리 계산의 기저 6-311++G(d,p) — 표 1 과 SI 의 값은 aug-cc-pVTZ 로 적혀 있어 어디에 썼는지 모른다"
+  },
+  {
+   "key": "x4",
+   "kind": "text",
+   "label": "txt_p3_li_shell",
+   "page": 3,
+   "file": "txt_p3_li_shell.png",
+   "caption": "본문 문단 (p.3 · 3.1 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    122,
+    554,
+    343.5
+   ],
+   "w": 1051,
+   "h": 924,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Li-4EC 가 5.9 kcal/mol 낮고, 중성 FEC 의 F 는 Li+ 를 붙들지 않음"
+  },
+  {
+   "key": "x5",
+   "kind": "text",
+   "label": "txt_p3_ea_argument",
+   "page": 3,
+   "file": "txt_p3_ea_argument.png",
+   "caption": "본문 문단 (p.3 끝 – p.4 처음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     346,
+     554,
+     560
+    ],
+    [
+     41,
+     48,
+     293,
+     168
+    ]
+   ],
+   "w": 1051,
+   "h": 1393,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (쪽이 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "전자 친화도를 환원의 잣대로 쓰는 까닭과 FEC 가 늘 먼저는 아니라는 말"
+  },
+  {
+   "key": "x6",
+   "kind": "text",
+   "label": "txt_p4_shoulder_profiles",
+   "page": 4,
+   "file": "txt_p4_shoulder_profiles.png",
+   "caption": "본문 문단 (p.4 · 3.2 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     41,
+     184,
+     293,
+     501
+    ],
+    [
+     302,
+     47,
+     554,
+     204
+    ]
+   ],
+   "w": 1051,
+   "h": 1977,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (두 단으로 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "어깨 결합의 제약 좌표 · 0 의 자리 · 2.5 · 1.8 · 7.7 kcal/mol 의 뜻"
+  },
+  {
+   "key": "x7",
+   "kind": "text",
+   "label": "txt_p4_lif_spontaneous",
+   "page": 4,
+   "file": "txt_p4_lif_spontaneous.png",
+   "caption": "본문 문단 (p.4)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    204,
+    554,
+    371
+   ],
+   "w": 1051,
+   "h": 696,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "Li+ 를 F 곁에 놓고 시작한 궤적 셋에서 0.1 ps 안에 LiF"
+  },
+  {
+   "key": "x8",
+   "kind": "text",
+   "label": "txt_p4_cf_cleavage",
+   "page": 4,
+   "file": "txt_p4_cf_cleavage.png",
+   "caption": "본문 문단 (p.4 끝 – p.5 처음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     371,
+     554,
+     718
+    ],
+    [
+     41,
+     359,
+     293,
+     384
+    ]
+   ],
+   "w": 1051,
+   "h": 1552,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (쪽이 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "CF–F 끊김 약 3 kcal/mol (2.2 Å) · 두 결합이 함께 끊김"
+  },
+  {
+   "key": "x9",
+   "kind": "text",
+   "label": "txt_p5_co2_release",
+   "page": 5,
+   "file": "txt_p5_co2_release.png",
+   "caption": "본문 문단 (p.5)",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    384,
+    293,
+    539
+   ],
+   "w": 1051,
+   "h": 646,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "dF-FEC → CO2 의 장벽 7.7 · 1전자면 CO2 가 나온다는 말"
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "txt_p5_waist_bonds",
+   "page": 5,
+   "file": "txt_p5_waist_bonds.png",
+   "caption": "본문 문단 (p.5)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     41,
+     539,
+     293,
+     718
+    ],
+    [
+     302,
+     250,
+     554,
+     478
+    ]
+   ],
+   "w": 1051,
+   "h": 1698,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (두 단으로 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "허리 결합 장벽 8.7 · 평균 에너지 −29.5 · −16.6 · 다섯 중 넷에서 전자가 EC 로 넘어감"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "txt_p5_two_electron",
+   "page": 5,
+   "file": "txt_p5_two_electron.png",
+   "caption": "본문 문단 (p.5 끝 – p.6 처음 · 3.3 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     486,
+     554,
+     718
+    ],
+    [
+     41,
+     203,
+     293,
+     240
+    ]
+   ],
+   "w": 1051,
+   "h": 1122,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (쪽이 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "2전자 궤적 셋의 산물과 CO 가 나온다는 말"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "txt_p6_hf_elimination",
+   "page": 6,
+   "file": "txt_p6_hf_elimination.png",
+   "caption": "본문 문단 (p.6 · 3.4 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     41,
+     248,
+     293,
+     718
+    ],
+    [
+     302,
+     210,
+     554,
+     381
+    ]
+   ],
+   "w": 1051,
+   "h": 2672,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (두 단으로 갈린 같은 절을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "F 가 먼저 떨어지며 고리가 열리고 H 는 그 뒤라 VC 가 되지 않음 · 5.1 · −3.0 kcal/mol"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "txt_p6_radical_attack",
+   "page": 6,
+   "file": "txt_p6_radical_attack.png",
+   "caption": "본문 문단 (p.6 끝 – p.7 처음 · 3.5 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     391,
+     554,
+     719
+    ],
+    [
+     41,
+     467,
+     293,
+     718
+    ]
+   ],
+   "w": 1051,
+   "h": 2414,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (쪽이 갈린 같은 절을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "17.5 · 9.0 (부호 없이 인쇄) · 장벽 22 · 26 · CC 공격 +10.6 · dF-FEC + FEC 40 / 20"
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "txt_p7_df_fec_fate",
+   "page": 7,
+   "file": "txt_p7_df_fec_fate.png",
+   "caption": "본문 문단 (p.7)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    48,
+    554,
+    359
+   ],
+   "w": 1051,
+   "h": 1296,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "dF-FEC 는 중성 분자에 반응하지 않고, 저희끼리 만나면 올리고머가 된다는 추정"
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "txt_p7_lif_in_li2edc",
+   "page": 7,
+   "file": "txt_p7_lif_in_li2edc.png",
+   "caption": "본문 문단 (p.7 끝 – p.8 처음)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     302,
+     575,
+     554,
+     718
+    ],
+    [
+     41,
+     407,
+     293,
+     718
+    ]
+   ],
+   "w": 1051,
+   "h": 1894,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (쪽이 갈린 같은 문단을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "F 의 배위수 3.3 · 3.3 · 3.5 · Li–O2 가 줄어 F 가 더 세다는 추론 · Li 이동을 막을 수 있다는 유보"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "txt_p9_adhesion_energy",
+   "page": 9,
+   "file": "txt_p9_adhesion_energy.png",
+   "caption": "본문 문단 (p.9)",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    48,
+    293,
+    180
+   ],
+   "w": 1051,
+   "h": 550,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "−5.2 kcal/mol 의 정의 — 궤적 평균 총에너지의 차 · Li2EDC 하나마다"
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "txt_p9_graphite_vs_si",
+   "page": 9,
+   "file": "txt_p9_graphite_vs_si.png",
+   "caption": "본문 문단 (p.9 · 4.3 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    302,
+    299,
+    554,
+    646
+   ],
+   "w": 1051,
+   "h": 1447,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "흑연 +18.7 kcal/mol 과 규소의 Li–F 결합에서 나온 결론"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "txt_p10_conclusion_fec",
+   "page": 10,
+   "file": "txt_p10_conclusion_fec.png",
+   "caption": "본문 문단 (p.10 · 5 절)",
+   "rotated_deg": 0,
+   "bbox": [
+    41,
+    251,
+    293,
+    538
+   ],
+   "w": 1051,
+   "h": 1197,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "결론의 문장 · CH–HH · CF–HF 로 잘못 인쇄된 허리 결합"
+  },
+  {
+   "key": "x19",
+   "kind": "text",
+   "label": "txt_sp5_sp7_box_sizes",
+   "page": 5,
+   "file": "txt_sp5_sp7_box_sizes.png",
+   "caption": "SI 글 (SI p.5 · p.7)",
+   "rotated_deg": 0,
+   "bbox": [
+    [
+     82,
+     635,
+     520,
+     706
+    ],
+    [
+     82,
+     100,
+     520,
+     260
+    ]
+   ],
+   "w": 1826,
+   "h": 965,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (SI p.5 와 p.7 의 글을 위아래로 붙임) (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "상자 크기 · LiF 128 개 (SI) ↔ Li64F64 (본문)"
+  },
+  {
+   "key": "x20",
+   "kind": "text",
+   "label": "txt_sp8_silicon_no_energy",
+   "page": 8,
+   "file": "txt_sp8_silicon_no_energy.png",
+   "caption": "SI 글 (SI p.8)",
+   "rotated_deg": 0,
+   "bbox": [
+    82,
+    100,
+    520,
+    281
+   ],
+   "w": 1826,
+   "h": 755,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-20: 근거 문단을 손으로 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-20): 자른 뒤 열어 봄 (가장자리 · 캡션 확인)",
+   "meaning": "규소에서는 붙음 에너지를 셈하지 못했다는 말과 까닭 (깨진 EC 의 수가 2 ↔ 3)"
+  }
+ ]
+}
