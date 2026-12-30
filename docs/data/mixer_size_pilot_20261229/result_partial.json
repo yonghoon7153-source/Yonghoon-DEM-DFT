@@ -559,6 +559,26 @@
     0.541,
     0.334
    ]
+  },
+  "S3_U": {
+   "cl": [
+    79.1,
+    75.9,
+    73.9,
+    72.7
+   ],
+   "contact": [
+    7.37,
+    7.92,
+    7.75,
+    9.15
+   ],
+   "bare_9um": [
+    10.8,
+    20.2,
+    10.2,
+    18.0
+   ]
   }
  },
  "added_1230_noon": {
@@ -692,6 +712,73 @@
    "x50_77": 31.8,
    "uncoated_146": 39.6,
    "x50_146": 28.8
+  }
+ },
+ "fast_mixed_coated_after_stop_1230": {
+  "script": "shellshare.py · pernc (last five frames after the drum stopped)",
+  "initial_packings": 1,
+  "rpm": 146,
+  "share_of_electrolyte_in_coating": [
+   0,
+   25,
+   50
+  ],
+  "cv_per_am_9um_with_shell": [
+   0.37,
+   0.24,
+   0.21
+  ],
+  "cv_per_am_9um_loose_only": [
+   0.37,
+   0.38,
+   0.53
+  ],
+  "cv_if_only_an_equal_shell_is_added_9um": [
+   null,
+   0.23,
+   0.15
+  ],
+  "p10_over_mean_9um": [
+   0.48,
+   0.68,
+   0.74
+  ],
+  "cv_per_am_4um_with_shell": [
+   0.47,
+   0.32,
+   0.29
+  ],
+  "cv_region_20um": [
+   0.191,
+   0.148,
+   0.171
+  ],
+  "cv_region_20um_random": [
+   0.265,
+   0.218,
+   0.172
+  ],
+  "loose_electrolyte_clump_pct_last_three_frames": [
+   95.1,
+   86.8,
+   80.8
+  ],
+  "loose_contact_pct_last_three_frames": [
+   22.5,
+   19.6,
+   12.9
+  ],
+  "rotating_last_100": {
+   "clump_loose_pct": [
+    62.3,
+    55.2,
+    51.4
+   ],
+   "contact_loose_pct": [
+    4.9,
+    5.8,
+    3.6
+   ]
   }
  }
 }

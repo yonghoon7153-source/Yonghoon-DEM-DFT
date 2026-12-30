@@ -17,7 +17,7 @@ def one(f,sh):
     return o
 base={}
 print('%-11s %5s | 9um 전체CV 섞는것만CV 껍질몫 SE없음 닿은수 | 4um 전체CV 섞는것만CV 껍질몫 | 닿은 섞는SE: 섞는것 중 / 전체 중'%('런','껍질'))
-for r,sh in (('M83stop_U',0),('M83stop_C',0),('X25stop_C',1),('X50stop_C',1),('M30stop_U',0),('M30stop_C',0),('X50fstop_C',1)):
+for r,sh in (('M83stop_U',0),('M83stop_C',0),('X25stop_C',1),('X50stop_C',1),('M30stop_U',0),('M30stop_C',0),('X25fstop_C',1),('X50fstop_C',1)):
     fs=sorted(glob.glob(f'{S}/{r}/npz/*.npz'))[-5:]
     if not fs: print(r,'없음'); continue
     a=[one(f,sh) for f in fs]; g=lambda k,i:np.mean([x[k][i] for x in a]); h=lambda k:np.mean([x[k] for x in a])
