@@ -1,17 +1,18 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 11편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 12편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## MLIP · MD (전해질 · 계면) (1편)
+## MLIP · MD (전해질 · 계면) (2편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip` | OMol25 로 학습한 MLIP (UMA) 로 돌린 소듐 전해질 MD — 밀도는 실험보다 5–12 % 높지만 줄이 잘 서고, X선 S(Q) 는 글라임 여섯에서만 견줬다. Na⁺ 배위수와 이온쌍 비율은 실험과 숫자로 견준 적이 없는 계산값이다 — Kumar, N. et al. (J. Phys. Chem. Lett. 2026 | MLIP | 2026-12-30 | 🖼 53 |
 | `liu2026_sodium_sei_formation_interface_reactor_sampling_mlip` | 소듐 금속 위에서 EC 와 DME 전해질이 깨지는 모습을 100 ns 까지 돌린 반응 퍼텐셜 (qNEP) — EC 는 탄산염과 에틸렌으로 빠르게, DME 는 느리게 깨진다. 다만 전극 전위가 없고 전하는 DFT 와 맞춰 보지 않은 숨은 값이며 스핀을 껐다. DME 쪽의 NaF 는 SI 의 큰 상자에서 처음 약 6 ns 만 | MLIP | 2026-12-30 | 🖼 67 |
 
 ## Na⁺ 용매화 (1편)
