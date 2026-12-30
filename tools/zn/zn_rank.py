@@ -173,6 +173,15 @@ def react(v, right, left, water=0):
     return out
 
 
+def sane(v):
+    """수가 아닌 값 (NaN · 무한대) 이 있으면 거부한다 — 견줄 때 '문턱을 넘지 않는다' 도 '부호가 다르다' 도 거짓이 되어 확인이 조용히 지나간다 (12-30 · 결과 전에 더했다)."""
+    for n, x in v.items():
+        for k, y in x.items():
+            if y is not None and not (isinstance(y, (int, float)) and math.isfinite(y)):
+                raise P.Refuse(f"{n}: {k} 가 수가 아니다 ({y!r}) — 손으로 본다")
+    return v
+
+
 def values(step4, *docs):
     """판독 JSON 들 → 종마다의 값 (Eh). 물 · [Zn(H₂O)₆]²⁺ · 다섯 + 하나는 4 단계의 것 (받은 물은 0 단계의 값이다), 나머지는 저마다의 세트. 같은 종이 두 곳에 있으면 거부한다."""
     v = {}
@@ -188,7 +197,7 @@ def values(step4, *docs):
         raise P.Refuse("0 단계의 [Zn(H₂O)₆]²⁺ 가 4 단계의 답보다 0.01 eV 넘게 낮다 — 확인 단일점이 다른 구조의 것이다 · 손으로 본다")
     if "coo" not in v:
         v["coo"] = dict(B.known()["coo"])                                 # 사슬 1 의 맨 –COO⁻ (2 단계 첫 묶음)
-    return v
+    return sane(v)
 
 
 def table(v):
@@ -262,7 +271,7 @@ def rows(v):
 
 
 def judge(v):
-    t, b = table(v), lean(v); names = [ko for ko, _ in BINDERS]
+    t, b = table(sane(v)), lean(v); names = [ko for ko, _ in BINDERS]
     return {"바인더": t, "치우침_황산": b, "순서": [{"앞": x, "뒤": y, **order(t[x], t[y], b)} for i, x in enumerate(names) for y in names[i + 1:]], "그_밖의_식": rows(v)}
 
 
@@ -504,6 +513,14 @@ def selftest():
             none = lambda n_: {"종": n_, "남은_잡": [], "답": None, "고른_것": {}, "덧잡": {}, "버린_것": {"A1": "나갔다"}}; swap = lambda d_, at_=W6: at_ - 500.0 - H2 + d_ / ev      # 토막이 −500 Eh 일 때 물 하나를 바꾸는 데 d_ eV 가 드는 것
             s4 = {"종": [one("w6", W6), one("h2o", H2), one("w5_out1", W6)]}; s3 = {"종": [one("so4_w6x", -9.0), one("so4_w5_out1", -9.0 + B.EXP / ev), one("cell", -500.0), none("cell_w5")]}
             mk3 = lambda hy={}, **d_: (lambda r_: {"세트": "zn_step3b_2026_12_30", "봉인": "b" * 64, "종": r_, **judge(values(s4, s3, {"종": r_}))})([one(n_, -500.0) for n_ in d_] + [one(cplx(n_), swap(e_), swap(hy[n_]) if n_ in hy else None) for n_, e_ in d_.items()])
+            def odd(y, *way):                                             # 끝난 종 하나의 값 하나만 수가 아닌 것으로 바꾼 판독
+                r_ = one("zn_paa3mm_m", -1.0); z_ = r_
+                for k_ in way[:-1]:
+                    z_ = z_[k_]
+                z_[way[-1]] = y; return lambda: values(s4, s3, {"종": [r_]})
+            chk(all(refuses(odd(y_, *w_), word="수가 아니다") for y_ in (float("nan"), float("inf")) for w_ in (("답", "E"), ("답", "G"), ("답", "폭"), ("덧잡", "rz", "E"), ("덧잡", "hy", "E"))) and odd(-1.0, "답", "E")()["zn_paa3mm_m"]["E"] == -1.0 and
+                refuses(lambda: judge({**values(s4, s3), "so4_w5_out1": {"E": 0.0, "G": 0.0, "반지름E": 0.0, "혼성E": 0.0, "폭": float("nan")}}), word="수가 아니다"),
+                "⛔음성: 에너지나 훑기 폭이 수가 아니면 (NaN · 무한대) 거부 — 견주는 자리에서 조용히 지나가지 않는다")
             D3 = dict(paa3rr_m=-0.6, paa3mm_m=-0.7, paa3rr_h=-0.1, paa3mm_h=0.0, pvdf=0.3); b3 = json.loads(json.dumps(mk3(**D3))); r3 = os.path.join(W, "zn_step3c_2026_12_31")
             chk(left(b3) == of(r3, b3) == F5, f"여섯째 확인: 남은 짝에 든 바인더마다 답을 낸 배열 하나 · 떨어진 바인더 (셀룰로스) 는 없다 {left(b3)}")
             two = mk3(hy={"pvdf": -0.9}, **{**D3, "paa3rr_h": 0.31, "paa3mm_h": 0.4}); nil = mk3(**{**D3, "paa3rr_m": -0.1, "paa3mm_m": 0.0, "paa3rr_h": 0.32, "paa3mm_h": 0.4})

@@ -573,6 +573,16 @@ def one(r):
     return {"E": E, "G": G, "반지름E": e("rz") if zn else E, "혼성E": e("hy"), "기체E": e("gs"), "D4": (x.get("gs") or {}).get("D4"), "폭": 0.0 if n in X or n == "iodide" else w, "SMD18_차": off, "요오드": a.get("요오드"), "점수": rank}
 
 
+def sane(v):
+    """수가 아닌 값 (NaN · 무한대) 이 있으면 거부한다 — 견줄 때 '혼성에서는 양수다' 도 '문턱 안이다' 도 거짓이 되어 확인이 조용히 지나간다 (12-30 · 결과 전에 더했다)."""
+    for n, x in v.items():
+        for k in (*K, "폭"):
+            y = x.get(k)
+            if y is not None and not (isinstance(y, (int, float)) and math.isfinite(y)):
+                raise Refuse(f"{n}: {k} 가 수가 아니다 ({y!r}) — 손으로 본다")
+    return v
+
+
 def values(docs):
     """판독 JSON 들 → 종마다의 값. 안 끝난 종은 뺀다 · 같은 종이 두 곳에 있으면 거부한다."""
     v = {}
@@ -655,7 +665,7 @@ def again(v):
 
 
 def judge(v):
-    out = {"기준": tri(v), "앞_단계와의_차_eV": again(v), "토막": [], "짝": []}
+    out = {"기준": tri(sane(v)), "앞_단계와의_차_eV": again(v), "토막": [], "짝": []}
     for x in X:
         got = {}
         for p in PIECE:
@@ -1036,6 +1046,8 @@ def selftest():
     v_ = lambda b, p, x="i3": [None if v is None else (round(v, 2), y) for _, v, y in checks({"폭": 0.01, "반지름E": b["E"], "혼성E": b["E"], **b}, p, x)]
     chk(v_({"E": -0.42, "G": -0.17, "반지름E": -0.20}, "zn_paa3rr_m") == [(-0.42, True), (-0.17, True), (-0.42, True), (0.05, False), None] and v_({"E": -0.62, "G": -0.30, "혼성E": 0.1}, ION, "i2") == [(-0.62, True), (-0.30, True), (0.1, False), None, (0.08, False)] and v_({"E": 0.3, "G": 0.5}, ION) == [(0.3, True), (0.5, True), (0.3, True), None, None]
         and v_({"E": 0.5, "G": 0.3, "반지름E": 0.25}, "zn_paa3rr_m")[3] == (0.05, False) and v_({"E": -0.07, "G": -0.06}, "cell", "i2")[:2] == [(-0.07, True), (-0.06, True)] and v_({"E": -0.07, "G": -0.06}, "cell")[:2] == [(-0.07, False), (-0.06, False)], "확인마다의 값: 문턱에 가까운 쪽을 옮긴다 · 해당 없는 칸은 비운다 · 전하가 끼면 문턱 0.10")
+    nan_ = float("nan"); chk(all(refuses(lambda q_=q_: toy(i3_paa3rr_h=q_), word="수가 아니다") for q_ in ({"e": nan_}, {"g": nan_}, {"hy": nan_}, {"rz": nan_}, {"w": nan_}, {"hy": -math.inf})) and refuses(lambda: toy(tri=nan_), word="수가 아니다"),
+        "⛔음성: 에너지나 훑기 폭이 수가 아니면 (NaN · 무한대) 거부 — 견주는 자리에서 조용히 지나가지 않는다")
     r_ = toy(); chk([t["말"] for t in r_["토막"]].count("붙는다") == 1 and r_["토막"][3]["말"] == "붙는다" and len(r_["짝"]) == 20 and r_["기준"]["된다"] and near(r_["기준"]["ΔG"], -0.15, 1e-6) and near(r_["사슬_둘"]["둘이_감쌀_때 (2 L + I₃⁻)"], -0.35, 1e-6) and not toy(tri=-0.5)["기준"]["된다"] and toy(gone=("i3_cell",))["토막"][4]["결합"]["없음"] == "안 붙음"
                        and toy(hand=("i3_cell",))["토막"][4]["말"] == "손으로 본다" and toy(hole=("i3_cell",))["토막"][4]["말"] == "아직" and toy(two=None)["사슬_둘"]["까닭"] and near(toy(i2_pvdf={"g": 0.33})["토막"][5]["결합"]["G"], 0.33, 1e-6), "만든 판독: 준 값이 그대로 나온다 · 떨어짐 · 손으로 · 아직이 갈린다")
     chk(all(shape(toy_at(n)) == parse(n)["main"] and len(toy_at(n)) == count(n) for n in [*TOY, "i3_2paa3rr_h"]) and toy_at("i3_cell") == toy_at("i3_cell"), "만든 구조: 종마다 주 꼴이고 원자 수가 맞는다 · 늘 같은 구조")

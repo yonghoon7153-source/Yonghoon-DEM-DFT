@@ -1,9 +1,9 @@
 ---
-title: "Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 비준 대기)"
+title: "Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 승인됨)"
 date: 2026-12-28
 updated: 2026-12-30
 tags: [li2s-cathode, Li₂S 양극 도핑, qe, kgy, gpu, neb, plan]
-status: 비준 대기 · 처음 안은 1 단계 순위를 보기 전에 적었고, 두 곳의 반박 (HC) 뒤 12-30 에 고쳤다 (0 절) · 계산 0 건
+status: 승인됨 (사용자 2026-12-30 12:04 KST '권고대로해') · 처음 안은 1 단계 순위를 보기 전에 적었고, 두 곳의 반박 (HC) 뒤 12-30 에 고쳤다 (0 절) · 계산 0 건
 kind: plan
 system: Li₂S 양극 도핑
 confidence: medium
@@ -17,7 +17,7 @@ evidenceScope: single-source
 
 # 2 단계 — 순위에 든 도펀트를 DFT 로 확인하기
 
-## 0. 12-30 에 고친 것 (두 곳의 반박 뒤 · 승인 대기)
+## 0. 12-30 에 고친 것 (두 곳의 반박 뒤 · 승인됨 12-30 12:04)
 
 두 리뷰어가 모두 처음 안 그대로는 시작하지 말라고 했어요. 우리가 다시 세어 봐도 맞는 말이에요. 규칙의 전문은 `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` 4 절에 있어요.
 
@@ -37,11 +37,12 @@ evidenceScope: single-source
 - 다섯이 아니라 여섯을 봐요. Br 은 Cl 과 비긴 채 잘려서 함께 봐요. 1 단계의 순위는 그대로 둬요.
 - 띠틈은 이번에 빼요. 하려면 따로 여쭤볼게요.
 - 모두 14 – 46 시간쯤이고, 상한은 60 시간 그대로예요. 기준 결정의 셀 이완 (vc-relax) 은 여덟, 많아야 열이에요.
+- 차례 1 의 줄은 준비됐어요 (12-30 낮 · `kb/projects/li2s_bigcell_kgy_line_2026_12_30.md`). 차례 2 · 3 의 줄은 그 결과로 대상을 만든 뒤에 드려요.
 - 끝나면 'Zn 이 맨 앞' 이 DFT 에서도 남는지, 나머지가 서로 갈리는지 비기는지를 말할 수 있어요. 순서가 '유지된다' 같은 말은 쓰지 않아요.
 
 아래 1 – 5 절은 처음 안이에요. 0 절과 다른 것은 0 절이 맞아요.
 
-1 단계 (UMA) 가 도펀트 27 가지의 순위를 내면 위 다섯을 DFT 로 확인해요. 규칙은 순위를 보기 전에 적었어요 (`db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json` · 결정 `D-2026-12-28-li2s-stage2-dft-check` · 비준 대기 · 카드 `db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json`).
+1 단계 (UMA) 가 도펀트 27 가지의 순위를 내면 위 다섯을 DFT 로 확인해요. 규칙은 순위를 보기 전에 적었어요 (`db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json` · 결정 `D-2026-12-28-li2s-stage2-dft-check` · 12-30 에 고친 뒤 비준 · 카드 `db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json`).
 
 ## 1. 바꾼 것 하나 — 장벽을 DFT 로 다시 푸는 대신 한 번씩 센다
 

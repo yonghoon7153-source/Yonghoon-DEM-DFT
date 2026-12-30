@@ -13,6 +13,7 @@
   · 사슬 4 의 세트까지 주면 카드의 원래 규칙 (3 → 4) 으로 판정한다: 같은 다섯이 다 0.05 eV 안이면 사슬 3 으로 굳히고, 하나라도 넘으면 사슬 5 를 더한다. 사슬 4 의 종이 하나라도 들어 있으면 여섯이 다 끝나야 판정한다.
   · 카드의 '바인더 차' 를 이렇게 읽는다: 2 단계에서 셈하는 것은 PAA 뿐이라 –COO⁻ 와 –COOH 의 차다. PVDF · 셀룰로스는 사슬 길이를 안 바꾸니 그쪽과의 차가 변하는 양은 교환 ΔG 가 변하는 양과 같다.
   · 종마다 두 묶음의 최저 차 (카드의 고르기) 가 0.05 eV 를 넘는데 시작을 두 배로 안 늘렸으면 판정하지 않는다. 두 배로 늘린 종은 폭을 값 옆에 적고 간다. 한 종이 세트 둘에 있으면 (두 배로 늘린 것) 더 낮은 G 를 쓰고 폭은 시작이 많은 쪽 것이다.
+  · 폭을 못 잰 종 (한 묶음에 남은 구조가 없는 것) 이 있어도 판정하지 않는다 — 손으로 본다. 두 배로 늘렸어도 같다 (12-30 · 결과 전에 더했다: 지어낸 기록을 넣어 보니 폭이 없으면 조용히 지나갔다).
   · I₃⁻ 가 떨어져 나간 종은 결합 칸이 '안 붙음' 이다. 사슬 2 와 3 이 다 안 붙으면 같은 결과로 보고, 하나만 안 붙으면 문턱을 넘은 것으로 센다 (12-28 · 결과 전에 정했다).
   · 종이 하나라도 안 끝났으면 **값을 하나도 찍지 않는다** — 사슬 1 의 값만 먼저 보고 규칙을 손대지 않으려고 (첫 묶음의 판독 기록에 적은 약속).
 
@@ -26,6 +27,7 @@ keep 은 5 단계 (ESP) · 6 단계 (요오드종) 와 페이지의 그림이 �
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -67,6 +69,8 @@ def merge(docs, known):
             if r["남은_잡"]:
                 todo.append(f"{r['종']} ({name})"); continue
             a = r.get("답"); w = ((r.get("고른_것") or {}).get("카드") or {}).get("훑기_폭_eV")
+            if a and any(x is not None and not (isinstance(x, (int, float)) and math.isfinite(x)) for x in (a["E"], a["G"], w)) or a and (a["E"] is None or a["G"] is None and r["종"] != "i3"):
+                raise Refuse(f"{r['종']}: 답의 에너지나 훑기 폭이 수가 아니다 — 손으로 본다")
             gone = not a and r["종"].startswith("i3_") and bool(r.get("버린_것")) and all("i3_away" in x for x in r["버린_것"].values())
             if not a and not gone:
                 raise Refuse(f"{r['종']}: 남은 구조가 없다 ({'; '.join(list((r.get('버린_것') or {}).values())[:2]) or '까닭 없음'}) — 손으로 본다")
@@ -81,9 +85,14 @@ def merge(docs, known):
     return got, todo + [f"{n} (판독 없음)" for n in want if n not in got and not any(t.startswith(n + " (") for t in todo)]
 
 
+def unmeasured(v):
+    """훑기 폭을 못 잰 종 — 한 묶음에 남은 구조가 없다. 시작이 하나인 i3 와 다 떨어져 나간 I₃⁻ 종은 재는 것이 아니다."""
+    return [n for n, x in v.items() if x["폭"] is None and n != "i3" and not x["떨어짐"]]
+
+
 def settled(v, todo, names):
-    """이 종들의 답이 굳었나 → 안 굳은 까닭의 목록. 다 끝났고, 훑기 폭이 0.05 eV 를 넘는 종은 두 배로 늘린 세트까지 들어 있어야 한다."""
-    return [t for t in todo if t.split(" (")[0] in names] + [f"{n} (훑기 폭이 넓은데 두 배 세트가 없다)" for n in names if n in v and v[n]["폭"] is not None and v[n]["폭"] > LIMIT and not v[n].get("두배")]
+    """이 종들의 답이 굳었나 → 안 굳은 까닭의 목록. 다 끝났고, 훑기 폭을 쟀고, 0.05 eV 를 넘는 종은 두 배로 늘린 세트까지 들어 있어야 한다."""
+    return [t for t in todo if t.split(" (")[0] in names] + [f"{n} (훑기 폭을 못 쟀다)" for n in unmeasured(v) if n in names] + [f"{n} (훑기 폭이 넓은데 두 배 세트가 없다)" for n in names if n in v and v[n]["폭"] is not None and v[n]["폭"] > LIMIT and not v[n].get("두배")]
 
 
 def water(raw=RAW0):
@@ -114,10 +123,12 @@ def change(t, a, b):
     return d
 
 
-def verdict(t, wide):
-    """→ (말, 그 판정에 쓴 변화의 줄). wide = 두 배로 늘려야 하는 종. 사슬 4 의 값이 있으면 3 → 4, 없으면 2 → 3."""
+def verdict(t, wide, blind=()):
+    """→ (말, 그 판정에 쓴 변화의 줄). wide = 두 배로 늘려야 하는 종 · blind = 훑기 폭을 못 잰 종. 사슬 4 의 값이 있으면 3 → 4, 없으면 2 → 3."""
     a = 3 if (4, "h") in t else 2; d = change(t, a, a + 1)
     over = [k for k, x in d.items() if x == "하나만 붙음" or not isinstance(x, str) and abs(x) > LIMIT]
+    if blind:
+        return "아직 — 훑기 폭을 못 잰 종이 있다 (한 묶음에 남은 구조가 없다 · 손으로 본다): " + " · ".join(blind), d
     if wide:
         return "아직 — 시작을 두 배로 늘릴 종이 있다: " + " · ".join(wide), d
     return (f"사슬 {a + 2} 를 더한다 — 문턱 (0.05 eV) 을 넘은 것: " + " · ".join(over) if over else f"사슬 3 으로 굳힌다 — '사슬 {a} → {a + 1} 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다"), d
@@ -128,8 +139,8 @@ def read(docs, known=None, w=None):
     if todo:
         return {"말": "아직 — 안 끝난 종 " + f"{len(todo)} 개", "안_끝난_종": todo}
     wide = [f"{n} ({x['폭']:.3f} eV)" for n, x in v.items() if x["폭"] is not None and x["폭"] > LIMIT and not x.get("두배")]
-    t = table(v, w or water()); say, d = verdict(t, wide)
-    return {"말": say, "변화_2→3_eV": change(t, 2, 3), **({"변화_3→4_eV": d} if (4, "h") in t else {}), "표_eV": {f"사슬 {n} {STATE[s]}": x for (n, s), x in t.items()}, "두_배로_늘린_종": {n: {"폭_eV": x["폭"], "세트": x["세트"]} for n, x in v.items() if x.get("두배")}, "두_배로_늘려야_하는_종": wide}
+    t = table(v, w or water()); blind = unmeasured(v); say, d = verdict(t, wide, blind)
+    return {"말": say, "변화_2→3_eV": change(t, 2, 3), **({"변화_3→4_eV": d} if (4, "h") in t else {}), "표_eV": {f"사슬 {n} {STATE[s]}": x for (n, s), x in t.items()}, "두_배로_늘린_종": {n: {"폭_eV": x["폭"], "세트": x["세트"]} for n, x in v.items() if x.get("두배")}, "두_배로_늘려야_하는_종": wide, **({"폭을_못_잰_종": blind} if blind else {})}
 
 
 def whole(f, want):
@@ -199,7 +210,7 @@ def show(r):
     for j in ("2 → 3", "3 → 4"):
         if (d := r.get(f"변화_{j.replace(' ', '')}_eV")) is not None:
             L += [f"사슬 {j} 의 변화"] + [f"  {k:<26s} " + (x if isinstance(x, str) else f"{x:+.3f}") for k, x in d.items()]
-    return L + [f"  ⚠ 두 배로 늘린 {n}: 두 묶음의 최저 차 {x['폭_eV']:.3f} eV" + (" — 아직 문턱을 넘는다 · 값 옆에 적는다" if x["폭_eV"] > LIMIT else "") for n, x in r["두_배로_늘린_종"].items()] + \
+    return L + [f"  ⚠ 두 배로 늘린 {n}: 두 묶음의 최저 차 " + ("를 못 쟀다" if x["폭_eV"] is None else f"{x['폭_eV']:.3f} eV" + (" — 아직 문턱을 넘는다 · 값 옆에 적는다" if x["폭_eV"] > LIMIT else "")) for n, x in r["두_배로_늘린_종"].items()] + \
         ["→ " + r["말"], "  ⛔ '수렴했다' 고 쓰지 않는다 · –COO⁻ 와 –COOH 의 순서는 3 단계의 확인 뒤에만 문장으로 쓴다"]
 
 
@@ -263,6 +274,14 @@ def selftest():
     r1, r2, r3 = read(more(-0.02, 0.01), known, w), read(more(0.02, 0.01), known, w), read(more(-0.02, 0.07), known, w)
     chk(near(r1["표_eV"]["사슬 3 –COO⁻"]["교환_ΔG"], -0.45) and near(r2["표_eV"]["사슬 3 –COO⁻"]["교환_ΔG"], -0.43) and r1["표_eV"]["사슬 3 –COO⁻"]["폭"]["Zn"] == r2["표_eV"]["사슬 3 –COO⁻"]["폭"]["Zn"] == 0.01 and r1["말"].startswith("사슬 3"), "두 배로 늘린 종: 낮은 G 를 쓰고 폭은 시작이 많은 쪽 것")
     chk(r3["말"].startswith("사슬 3") and "값 옆에 적는다" in "\n".join(show(r3)) and "값 옆에" not in "\n".join(show(r1)), "두 배로도 넓으면 한 번 더 늘리지 않고 폭을 값 옆에 적는다")
+    # 확인할 수 없는 기록 (12-30: 폭이 없거나 수가 아니면 '굳힌다' 고 하던 것)
+    wid = lambda x: {"고른_것": {"줄임": {"훑기_폭_eV": 0.0}, "카드": {"훑기_폭_eV": x}}}; n0 = read(world(calm, zn_paa3rr_m=wid(None)), known, w); n1 = read(world(calm, paa1_h={"고른_것": {}}), known, w); n2 = read(more(-0.02, None), known, w)
+    chk(all(x["말"].startswith("아직") and "못 잰" in x["말"] for x in (n0, n1, n2)) and n0["폭을_못_잰_종"] == n2["폭을_못_잰_종"] == ["zn_paa3rr_m"] and n1["폭을_못_잰_종"] == ["paa1_h"] and "폭을_못_잰_종" not in r1 and "를 못 쟀다" in "\n".join(show(n2)), "⛔음성: 한 묶음이 비어 훑기 폭을 못 잰 종이 하나라도 있으면 (두 배로 늘렸어도) 굳히지 않는다")
+    off = lambda n: {n: {"답": None, "버린_것": {"opt A1": "꼴이 바뀜 (i3_away)"}, **wid(None)}}; n3 = read(world(calm, {(2, "m"): None, (3, "m"): None}, **off("i3_paa2r_m"), **off("i3_paa3rr_m")), known, w)
+    chk(n3["말"].startswith("사슬 3") and "폭을_못_잰_종" not in n3, "다 떨어져 나간 I₃⁻ 종에는 잴 폭이 없다 — 못 잰 것으로 세지 않는다")
+    nan = float("nan"); A = lambda **k: {"답": {**base, **k}}
+    chk(all(refuses(lambda x=x: read(world(calm, zn_paa3rr_m=x), known, w), "수가 아니다") for x in (wid(nan), A(G=nan), A(E=nan), A(E=float("inf")), A(G=None), A(E=None), A(E="-1"))) and read(world(calm), known, w)["말"].startswith("사슬 3"), "⛔음성: 에너지나 폭이 수가 아니거나 비었으면 거부 (i3 의 G 만 없어도 된다)")
+    chk(settled(merge(world(calm, zn_paa3rr_m=wid(None)), known)[0], [], ["zn_paa3rr_m", "paa3rr_m"]) == ["zn_paa3rr_m (훑기 폭을 못 쟀다)"] and not settled(merge(world(calm, zn_paa3rr_m=wid(None)), known)[0], [], ["paa3rr_m"]), "⛔음성: 폭을 못 잰 종은 '답이 굳은 종' 이 아니다 (먼저 모으기에서도)")
     # 안 끝남 · 거부
     late = read(world(paa2r_h={"남은_잡": ["A3 진동"], "답": None}), known, w); txt = "\n".join(show(late))
     chk("표_eV" not in late and late["안_끝난_종"] == ["paa2r_h (zn_step2B)"] and "eV" not in txt and "한꺼번에" in txt, "⛔음성: 한 종이라도 안 끝났으면 값을 하나도 안 찍는다")

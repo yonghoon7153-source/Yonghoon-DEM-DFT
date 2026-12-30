@@ -7,7 +7,7 @@ letter: HC
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: "대조 끝 · 고친 2 단계는 비준 대기 (4 절 = 원장 rules_text) · 계산 0 건"
+status: "대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12:04 KST · 4 절 = 원장 rules_text) · 계산 0 건"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -21,7 +21,7 @@ evidenceScope: multi-source-primary
 회신 (Codex): `kb/reviews/codex_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` · 증거 `kb/reviews/codex_HC_reply_evidence_2026_12_30/`
 회신 (agy · ⚑보조): `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` · 증거 `kb/reviews/agy_HC_reply_evidence_2026_12_30/`
 우리 재현: `kb/reviews/claude_HC_repro_2026_12_30/` (리뷰어 코드 안 씀 · 에너지는 크기의 갈래로만 찍는다)
-고친 규칙: 이 글 4 절 = 원장 `D-2026-12-28-li2s-stage2-dft-check` 의 `rules_text` (비준 대기)
+고친 규칙: 이 글 4 절 = 원장 `D-2026-12-28-li2s-stage2-dft-check` 의 `rules_text` (비준됨 12-30 12:04)
 
 > 기준: 두 회신 다 `623032829` 의 등록 · 도구와 요청서의 고칠 안 A – C 다. 2 단계는 아직 계산 0 건이다. 어느 회신도 사용자 비준이 아니다. 우리 Li₂S 의 장벽 · 에너지 값은 여기 적지 않는다 (위치만).
 
@@ -87,7 +87,7 @@ evidenceScope: multi-source-primary
 | ④ 열쇠를 바꿀까 | 두고, 선별용이라고 이름을 좁힌다. 견줄 것은 '비용만' 이다 | '비용의 절반 + 먼 홉' 으로 바꾼다 | **바꾸지 않는다.** 결과를 본 뒤에 열쇠를 고르는 일이 된다. 대신 세는 법 셋을 함께 보이고 셋에서 다 성립하는 말만 쓴다 |
 | ⑤ 무엇부터 할까 | 견줌 둘 (R1) 부터 | 큰 셀의 배치를 UMA 로 먼저 보고, 비용과 녹이는 에너지부터 | **UMA 로 큰 셀을 다시 찾기 → 비용과 녹이는 에너지 → 장벽.** 견줌 둘은 장벽 묶음의 맨 앞에 둔다. 앞 묶음에서 떨어지는 도펀트의 장벽을 셀 일이 없다 |
 
-## 4. 고친 2 단계 (전문 · 비준 대기)
+## 4. 고친 2 단계 (전문 · 비준됨 12-30 12:04)
 
 등록 `db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json` 의 1 – 3 절 가운데 아래와 다른 것은 이 글이 대신한다. 처음 글은 그 파일에 그대로 두고, 같은 글을 원장의 `rules_text` 에 넣었다. '떼어 내는 비용' = 가장 낮은 배치에서 공공 하나를 먼 자리로 옮기는 데 드는 에너지 (카드의 −E2), '녹이는 에너지' = 카드의 E1, C* = 가장 낮은 배치다.
 

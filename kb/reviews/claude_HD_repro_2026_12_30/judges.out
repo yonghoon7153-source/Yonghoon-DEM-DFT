@@ -1,0 +1,21 @@
+chain length (zn_chain.py)
+  all five changes within 0.05 eV                                                    three units are enough
+  all values identical, the chain changes nothing                                    three units are enough
+  one group of one species has no structure left, so no search width                 not yet: a search width could not be measured   [changed today, was: three units are enough]
+  no species has a search width                                                      not yet: a search width could not be measured   [changed today, was: three units are enough]
+  a free energy is not a number                                                      refused: a value is not a number   [changed today, was: three units are enough]
+  a width of 0.07 eV, starts not doubled                                             not yet: double the starts of a species
+  one species missing                                                                not yet: a species is missing
+  an I3- species lost all structures to imaginary modes                              refused: no structure left, look by hand
+order of two binders (zn_rank.py)
+  -COOH 0.05, PVDF 0.35 eV, everything measured                                      PAA is better (sixth check still to do)
+  -COOH and PVDF identical                                                           not separated
+  PVDF fell off in every relaxed shape                                               not computed: a fragment fell off
+  the search width of PVDF is missing                                                not yet
+  the hybrid energy of PVDF is not a number                                          refused: a value is not a number   [changed today, was: PAA is better (sixth check still to do)]
+cases where the answer follows our written rule, but the rule itself may be wrong (not changed, Q9)
+  -COO- against PVDF: sulfate check off by 0.60 eV, its search width 0.01 eV         not separated
+  -COO- against PVDF: the same offset, search width 0.70 eV (then it counts as 0)    PAA is better (sixth check still to do)
+  the other PAA arrangement lies 0.01 eV higher and has a width of 0.40 eV           PAA is better (sixth check still to do)
+  sixth check: difference -0.10 eV, search width 0.90 eV                             PAA is better
+  sixth check: difference -0.10 eV, search width missing                             PAA is better

@@ -17,15 +17,18 @@
   lean      (쉬운 판) 산소를 둔 곳에 따라 어느 자리가 낮은가 — oxygen 의 묶음 안 최저끼리의 차
   levels    (보고서판) 자리 × 산소 위치마다 가장 낮은 후보의 에너지 (이완 전)
   t_result · t_cells · t_around · t_oxygen · t_twelve  (보고서판) 표 — 숫자는 모두 원자료에서 센다
+  t_june    (보고서판) 전자 구조를 계산해 온 6월 구조와 그 뒤에 만든 후보들 — 빠른 모델 (UMA) 의 셀 에너지. 6월 값은 kb/methodology/b2o3_doping_chemistry.md §6g 의 줄에서 읽는다
 보고서판은 글 속의 숫자도 본다 (PROSE): 원자료에서 만든 숫자가 글에 없으면 check 가 다르다고 한다. 자료 묶음은 <!-- site_pack --> … <!-- /site_pack --> 자리에 넣는다.
 그림에 찍히는 값은 손으로 적지 않는다. 그리는 부품 (분자 투영 · 글 · 색 섞기) 은 tools/zn/zn_draw.py 것을 쓰고, 색과 결합 문턱만 이 계의 것이다.
 
 ⛔ 이 도구가 못 하는 것
   · 구조 그림은 B 둘레 몇 원자만의 투영이다. Li 와 나머지 셀은 그리지 않는다 · 그림에서 거리를 재지 않는다 (숫자는 numbers 가 낸다).
   · 이완 전 값 (oxygen · levels) 과 이완 뒤 값 (gap) 은 다른 양이다 — 한 그림 · 한 표에 섞지 않는다. 산소 위치만 바꾼 다른 계산 (RELAX2) 은 셀이 달라 글에만 적는다.
+  · t_june 은 UMA 값의 차이일 뿐이다. 6월 구조와 새 후보를 같은 조건의 DFT 로 견준 값은 아직 없다 — D 와 한 표에 섞지 않는다.
   · 판정하지 않는다. 판정은 db/properties/b2o3_site_dft_stage2_verdict_2026_12_22.json 이다.
 """
 import base64
+import collections
 import csv
 import gzip
 import html
@@ -48,6 +51,10 @@ S = Z.S
 RAW = os.path.join(REPO, "db", "raw", "b2o3_site_dft_stage2_2026_12_22")
 VERDICT = os.path.join(REPO, "db", "properties", "b2o3_site_dft_stage2_verdict_2026_12_22.json")
 READ = os.path.join(REPO, "db", "properties", "b2o3_site_dft_stage2_read_2026_12_22.json")
+#: 6월 구조 (전자 구조를 계산해 온 것) · 그 에너지를 적은 글 · 11월에 새로 만들어 어닐한 후보
+JUNE = os.path.join(REPO, "db", "structures", "b2o3_relaxV0.vasp")
+JUNE_E = os.path.join(REPO, "kb", "methodology", "b2o3_doping_chemistry.md")
+NOV = os.path.join(REPO, "db", "raw", "b2o3_bo_stage1_2026_11_13", "s8_anneal", "anneal_results.json")
 #: 산소의 위치만 바꿔 이완까지 한 다른 계산 (B 는 P 자리 · 같은 조성 · 다른 모양의 셀)
 RELAX2 = os.path.join(REPO, "db", "raw", "b2o3_bo_relax2_es_2026_12_27", "s9_relax2", "relax2_verdict.json")
 INK, MUT, ACC, GRID, BAND, REF = Z.INK, Z.MUT, Z.ACC, Z.GRID, Z.BAND, Z.REF
@@ -565,9 +572,36 @@ def placed():
     return gap, min(c), max(c), val("F_free", None) - val("F_B", None)
 
 
+def june(raw=RAW, note=JUNE_E, cell=JUNE, anneal=NOV):
+    """전자 구조 (ELF · ICOHP · 띠틈) 를 구한 6월 구조와, 그 뒤에 새로 만든 후보들 — 빠른 모델 (UMA) 의 셀 에너지 (어닐 · 셀까지 이완 · 같은 조성 128 원자).
+    → {"B": [B 마다 (O 수, S 수)], "P": [O 가 붙은 P 마다 (O 수, S 수)], "rows": [(말, 6월 구조와의 차 eV/셀)]}"""
+    el, F, C = reread(open(cell, encoding="utf-8").read(), "vasp")
+    near = lambda i: tuple(sum(el[j] == q for j, _, _ in around(el, F, C, i)) for q in "OS")                              # noqa: E731
+    B, P = [near(i) for i, e in enumerate(el) if e == "B"], [t for i, e in enumerate(el) if e == "P" and (t := near(i))[0]]
+    m = re.search(r"\*\*−544\.(\d+)\*\* \| \*\*cfg0000 o019 ← V0\*\*", open(note, encoding="utf-8").read())
+    if not m or collections.Counter(el) != collections.Counter({"Li": 58, "P": 8, "B": 2, "S": 41, "O": 3, "Cl": 16}):
+        raise Refuse("6월 구조의 에너지 줄이나 조성이 기록과 다르다")
+    E0 = -float("544." + m[1])
+    r = json.load(open(anneal, encoding="utf-8"))["results"]
+    fam = {k: [x["E_post_relax"] for x in r if x["name"].endswith("_O-" + k)] for k in ("bo4", "distributed")}
+    if any(len(v) != 18 for v in fam.values()):
+        raise Refuse("11월 후보가 꼴마다 열여덟이 아니다")
+    dec = [x["E_uma_eV"] for x in json.load(open(os.path.join(raw, "sp_read_v2.json"), encoding="utf-8"))["rows"] if x["site"] == "B-P"]
+    return {"B": sorted(B), "P": sorted(P), "rows": [("6월 구조, 산소가 P 옆 (ELF, ICOHP, 띠틈을 계산한 구조)", 0.0), ("11월 후보, 산소가 B 옆", min(fam["bo4"]) - E0),
+                                                       ("11월 후보, 산소가 P 옆", min(fam["distributed"]) - E0), ("표 4의 P 자리 후보, 산소가 B 옆", min(dec) - E0)]}
+
+
+def tab_june(raw=RAW):
+    return table(["가장 낮은 것의 에너지 (셀당, 빠른 모델)", "6월 구조와의 차이 (eV)"], [[w, sig(d, 2) if i else "0"] for i, (w, d) in enumerate(june(raw)["rows"])])
+
+
 def prose(raw=RAW):
     """보고서판의 글에 있어야 하는 숫자들."""
     n, R, (g, lo, hi, free) = numbers(raw), d_rows(), placed()
+    J = june(raw)
+    if J["B"] != [(0, 3), (0, 3)] or J["P"] != [(1, 3), (2, 2)]:
+        raise Refuse(f"6월 구조의 이웃이 글과 다르다: {J}")
+    jn = [abs(d) for _, d in J["rows"][1:]]
     D, cor = R[0][1], [abs(d) for _, d, b in R if b]
     c = [corner(j, k, raw) for j, k, *_ in PANELS]
     low = {k: r[0][0] for k, r in n["single_point"].items()}
@@ -576,7 +610,7 @@ def prose(raw=RAW):
     P = sorted(abs(t["P_GPa"]) for t in json.load(open(READ, encoding="utf-8"))["relaxed"])
     return [f"B 하나당 {abs(D):.3f} eV", f"{min(cor):.3f}–{max(cor):.3f} eV/B", f"{abs(R[1][1] - D):.4f} eV/B", f"{abs(D) - max(cor):.3f}–{abs(D) - min(cor):.3f} eV/B", f"B₂O₃ 하나당 {g:.2f} eV",
             f"B₂O₃ 하나당 {g:.3f} eV", f"{lo:.3f}–{hi:.3f} eV", f"B 하나당 {g / 2:.2f} eV", f"{free:.2f} eV 높다", f"{ox[0]:.2f}–{ox[1]:.2f} eV/B", f"{st[0]:.2f}–{st[1]:.2f} eV/B",
-            f"{min(x[1] for x in c):.1f}–{max(x[1] for x in c):.1f}°", f"{math.floor(min(x[3] for x in c) * 10) / 10:.1f} Å보다 멀다", f"{P[0]:.2f}–{P[-1]:.2f} GPa"]
+            f"{jn[1]:.2f} eV 낮다", f"{jn[2]:.2f} eV 높다", f"{jn[0]:.2f} eV밖에", f"{min(x[1] for x in c):.1f}–{max(x[1] for x in c):.1f}°", f"{math.floor(min(x[3] for x in c) * 10) / 10:.1f} Å보다 멀다", f"{P[0]:.2f}–{P[-1]:.2f} GPa"]
 
 
 PROSE = {"b2o3_b_site_report_": prose}
@@ -688,7 +722,7 @@ def inside(t):
 
 
 FIGS = {"around_b": fig_around_b, "gap": fig_gap, "oxygen": fig_oxygen, "where": fig_where, "reach": fig_reach, "lean": fig_lean,
-        "levels": fig_levels, "t_result": tab_result, "t_cells": tab_cells, "t_around": tab_around, "t_oxygen": tab_oxygen, "t_twelve": tab_twelve}
+        "levels": fig_levels, "t_result": tab_result, "t_cells": tab_cells, "t_around": tab_around, "t_oxygen": tab_oxygen, "t_twelve": tab_twelve, "t_june": tab_june}
 MARK = re.compile(r"(<!-- site_fig:([a-z_]+) -->\n?)(.*?)(\n?<!-- /site_fig -->)", re.S)
 
 
@@ -922,6 +956,30 @@ def selftest():
     no(lambda: table(["가", "나"], [["하나"]]), "표의 칸 수가 머리와 다르면 멈춘다")
     chk('data-k="가 나"' in table(["", "<b>가</b> 나"], [["하나", "1"]]) and 'class="grid"' in table(["", "가"], [["하나", "1"]], "grid"), "표: 폰에서 쓸 머리 글에는 꼬리표가 없다")
     chk([round(x, 3) for x in placed()] == [0.540, 0.518, 0.527, 3.680], "산소 위치 계산을 에너지 · 압력으로 다시 셈해 판정 파일과 같다")
+    J = june()
+    chk((J["B"], J["P"]) == ([(0, 3), (0, 3)], [(1, 3), (2, 2)]) and [sig(d, 2) for _, d in J["rows"]] == ["0.00", "−0.01", "+0.51", "−0.10"], "6월 구조: B 둘은 S 셋에만, 산소 셋은 P 에 붙고 (PS₂O₂ · PS₃O), 뒤에 만든 후보와의 차이 셋")
+    q = cells(tab_june())
+    chk([r[1] for r in q[1:]] == ["0", "−0.01", "+0.51", "−0.10"] and "ELF" in q[1][0], "표 5: 6월 구조가 0 이고 차이의 부호")
+    with tempfile.TemporaryDirectory() as d:
+        def other(src, f):
+            q = os.path.join(d, os.path.basename(src))
+            open(q, "w", encoding="utf-8").write(f(open(src, encoding="utf-8").read()))
+            return q
+        no(lambda: june(note=other(JUNE_E, lambda t: t.replace("cfg0000 o019 ← V0", "cfg0000 o018 ← V0"))), "6월 에너지의 줄이 없으면 멈춘다")
+        no(lambda: june(cell=other(JUNE, lambda t: t.replace("58 8 2 41 3 16", "58 8 2 42 2 16"))), "6월 구조의 조성이 다르면 멈춘다")
+
+        def fewer(t):
+            t = json.loads(t)
+            t["results"].remove(next(x for x in t["results"] if x["name"].endswith("_O-bo4")))
+            return json.dumps(t)
+        no(lambda: june(anneal=other(NOV, fewer)), "11월 후보가 하나 모자라면 멈춘다")
+        swap = os.path.join(d, "s.vasp")
+        L = open(JUNE, encoding="utf-8").read().split("\n")
+        at, first = (lambda k: [float(x) for x in L[8 + k].split()[:3]]), 58 + 8 + 2 + 41
+        b, sulfur = at(66), around(*reread("\n".join(L), "vasp"), 66)[0][0]
+        L[8 + first], L[8 + sulfur] = " ".join(f"{x + 0.76 * (y - x - round(y - x)):.10f}" for x, y in zip(b, at(sulfur))), L[8 + first]
+        open(swap, "w", encoding="utf-8").write("\n".join(L))
+        chk(june(cell=swap)["B"] == [(0, 3), (1, 2)], "만든 구조: 산소 하나를 B 옆의 S 자리로 당겨 옮기면 B 의 이웃이 O 하나 S 둘이 된다")
     say = " ".join(prose())
     page = "글 " + say + "\n" + "\n".join(f"<!-- site_fig:{k} -->\n<!-- /site_fig -->" for k in ("levels", "t_result")) + "\n<!-- site_pack -->\n<!-- /site_pack -->\n"
     full = PACK.sub(lambda m: m[1] + button() + m[2], refill(page)[0])

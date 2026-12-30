@@ -84,6 +84,7 @@
 ---
 
 ## 7. 정직한 한계
+- ⚠ **2026-12-30 덧**: 아래의 "DFT 에너지 비교는 미수행" 과 달리 06-06 에 작은 셀 DFT 비교가 있었다 (`kb/methodology/b2o3_doping_chemistry.md` §6e · 한쪽 미수렴). 11월의 새 후보끼리의 DFT 는 산소가 B 옆인 쪽이 낮았고, 이 문서의 챔피언은 그 비교에 들어가지 않았다. 산소의 자리는 정해지지 않았다 (`db/properties/b2o3_oxygen_position_audit_2026_12_30.json`).
 - 구조는 **UMA 챔피언 1개 + 고정셀 DFT local relax**. BS₃ 자체는 문헌 정합이나, BS₄/BS₃O 대안 motif의 **명시적 DFT 에너지 비교**(각 config 따로 구성·relax)는 미수행 — "BS₃가 *유일* ground state"가 아니라 "**Li-rich에서 BS₃가 문헌상 dominant이고 우리 챔피언과 일치**"까지가 현재 주장 범위.
 - bo4 vs distributed(O-motif)는 UMA상 ~1–3 meV/atom near-degenerate(≪ Li-ordering 1162 meV)였음 — 절대 O-motif 선호는 약함, 글로벌 챔피언 배열이 distributed로 결정.
 
