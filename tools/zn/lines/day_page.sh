@@ -15,6 +15,7 @@
 #   esp (5 단계 · 겉면의 정전 퍼텐셜) 의 폴더는 zn_esp.py pick 이 모으고 run 이 다 셈한 것이다 (토막마다 나눠 모았으면 다 적는다). 그림과 cube 는 커서 저장소에 안 넣고 OUT 에 ZIP 으로 따로 낸다.
 #   FROM=page   판독과 구조는 있는 것을 쓰고 페이지부터 다시 짓는다 (페이지와 묶음 기록은 먼저 지운다)
 #   OUT=<폴더>  묶음마다의 판독 · 화면을 둘 곳 (기본 /tmp/zn_day_page_<날짜>) · SHOTS=0 이면 화면을 안 찍는다
+#   도는 줄이 지문으로 묶어 둔 판독 도구에 고칠 것이 남아 있으면 (reading_fixes.py) 고친 사본을 OUT 에 만들어 거기서 읽고 짓는다. 결과가 가는 곳은 같다.
 #   저장소에 들어가는 것: 판독 JSON 하나 (order 는 앞부분의 것까지 둘) · 구조 폴더 · 페이지 · 묶음 기록. 이미 있으면 덮어쓰지 않고 멈춘다.
 #
 # ⛔ 못 하는 것: 값이 맞는지 보지 않는다 · 덜 모인 묶음을 거르는 것은 단계마다의 도구다 · 웹앱의 표 (COLLAB_REPORTS · nav) · 사다리 · NOW · 허브는 손으로 고친다 · 화면은 사람이 본다.
@@ -45,6 +46,14 @@ zn_pack.py check db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day0
   : > "$T/calls"; go step4 2099-01-02 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"이미 있다"* ]] && echo 1)" "⛔음성: 같은 날짜의 것이 있으면 아무것도 부르지 않고 멈춘다"
   rm "$T/docs/collab/zn_day04_2099_01_02.html" "$T/db/properties/zn_step4_pack_2099_01_02.json"; P=page; go step4 2099-01-02 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; P=
   ck "$([ $rc = 0 ] && ! calls | grep -q "zn_strip.py read\|strip_page.py keep" && [ "$(calls | wc -l)" = 6 ] && echo 1)" "FROM=page: 판독과 구조는 다시 만들지 않는다"
+  # 고칠 것이 남은 판독 도구 — 고친 사본에서 읽고, 결과는 저장소의 자리에 간다
+  printf '%s\n' "import os, shutil, sys" "a = sys.argv[1:]; open(r'$T/fx', 'a').write(a[0] + chr(10))" "if a[0] == 'done': sys.exit(0 if os.path.exists(r'$T/fixed') else 1)" "if os.path.exists(r'$T/nofix'): print('가짜: 못 고친다', file=sys.stderr); sys.exit(1)" \
+    "os.makedirs(a[1]); [os.symlink(os.path.join(r'$T', d), os.path.join(a[1], d)) for d in ('db', 'docs')]; shutil.copytree(r'$T/tools', os.path.join(a[1], 'tools'))" \
+    "for r, _, fs in os.walk(os.path.join(a[1], 'tools', 'zn')):" "    for f in fs: q = os.path.join(r, f); s = open(q).read(); open(q, 'w').write(s.replace(\"' '.join([\", \"' '.join(['고친'] + [\"))" "print(a[1])" > "$T/tools/zn/lines/reading_fixes.py"
+  : > "$T/calls"; go step4 2099-02-01 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $rc = 0 ] && [ "$(calls | grep -c '^고친 ')" = 8 ] && [ "$(calls | wc -l)" = 8 ] && [ -f "$T/db/properties/zn_step4_reading_2099_02_01.json" ] && [ -f "$T/docs/collab/zn_day04_2099_02_01.html" ] && [[ $o == *"고친 사본"* ]] && echo 1)" "묶여 있는 판독 도구에 고칠 것이 남았으면 여덟 걸음을 다 고친 사본에서 하고, 결과는 저장소의 자리에 간다"
+  : > "$T/fixed"; : > "$T/calls"; go step4 2099-02-02 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $rc = 0 ] && ! calls | grep -q '^고친 ' && [ "$(calls | wc -l)" = 8 ] && echo 1)" "고침이 원본에 들어갔으면 사본을 안 만든다"
+  rm "$T/fixed"; : > "$T/nofix"; : > "$T/calls"; go step4 2099-02-03 4 "$T/w.json" zn_step4_2026_12_28="$T/w1"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && echo 1)" "⛔음성: 고친 사본을 못 만들면 옛 도구로 읽지 않고 멈춘다"
+  rm -rf "$T/nofix" "$T/tools/zn/lines/reading_fixes.py" "$T"/db/properties/*2099_02_* "$T"/db/structures/*2099_02_* "$T"/docs/collab/*2099_02_*
   : > "$T/calls"; go chain 2099-01-03 5 "$T/w.json" zn_step2a_2026_12_24="$T/w1,$T/w2" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"
   ck "$([ $rc = 0 ] && [ "$(calls | sed -n 1p)" = "zn_funnel.py read db/inputs/zn_step2a_2026_12_24 --work T/w1 T/w2 --json T/out/zn_step2a_2026_12_24.json" ] && [ "$(calls | sed -n 4p)" = "zn_again.py read db/inputs/zn_step2f_2026_12_29 --work T/w4 --json T/out/zn_step2f_2026_12_29.json" ] && echo 1)" "사슬: 묶음마다 읽는다 · 폴더가 둘이면 둘 다 · 다시 찾은 세트는 zn_again.py 로"
   A="T/out/zn_step2a_2026_12_24.json T/out/zn_step2d_2026_12_28.json T/out/zn_step2e_2026_12_28.json T/out/zn_step2f_2026_12_29.json"
@@ -109,7 +118,9 @@ zn_pack.py check $PK $PG"
 [ "$1" = --selftest ] && { selftest; exit; }
 KIND=$1; D=$2; DN=$3; WH=$4
 [[ $KIND =~ ^(step4|chain|order|iodine|esp)$ && $D =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $DN =~ ^[0-9]+$ && -f $WH && $# -ge 5 ]] || { sed -n '4,10p' "${BASH_SOURCE[0]}" | cut -c3-; exit 2; }
-WH=$(realpath "$WH"); shift 4; U=${D//-/_}; J3=; O=${OUT:-/tmp/zn_day_page_$U}; mkdir -p "$O"; cd "$ROOT"; P=docs/collab/zn_day$(printf %02d "$DN")_$U.html
+WH=$(realpath "$WH"); shift 4; U=${D//-/_}; J3=; O=${OUT:-/tmp/zn_day_page_$U}; mkdir -p "$O"; FX=$ROOT/tools/zn/lines/reading_fixes.py
+if [ -f "$FX" ] && ! python3 -B "$FX" done; then ROOT=$(python3 -B "$FX" shadow "$(mktemp -d "$O/fixed_XXXXXX")/repo"); echo "판독 도구 · 고친 사본 $ROOT"; fi
+cd "$ROOT"; P=docs/collab/zn_day$(printf %02d "$DN")_$U.html
 case $KIND in
   step4) J=db/properties/zn_step4_reading_$U.json; K=db/structures/zn_step4_relaxed_$U; Q=db/properties/zn_step4_pack_$U.json; [ $# = 1 ] || { echo "⛔ 4 단계는 세트 하나다"; exit 1; };;
   order) J=db/properties/zn_step3_reading_$U.json; J3=db/properties/zn_step3a_reading_$U.json; K=db/structures/zn_step3_relaxed_$U; Q=db/properties/zn_step3_pack_$U.json; for x in 3a 3b; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_…"; exit 1; }; done

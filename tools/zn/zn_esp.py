@@ -255,6 +255,11 @@ def save(folder, n, E, X, q, h, iso, xc, basis, dens=None):
 
 
 # ── 표 ───────────────────────────────────────────────────────────────────────
+def number(x):
+    """유한한 수인가 (참/거짓은 수가 아니다)."""
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
 def low_high(rec, site):
     """자리 하나의 (가장 낮은 극값, 가장 높은 극값) — 없으면 None."""
     s = rec["자리"].get(site) or {}
@@ -264,6 +269,9 @@ def low_high(rec, site):
 def table(recs):
     """{이름: 기록} → 종마다의 표. 이름 '종' = 자유 에너지가 가장 낮은 배좌 · '종__꼬리' = 그 곁의 배좌. 값은 가장 낮은 배좌의 것, 폭은 배좌 전체의 (낮은 값, 높은 값)."""
     out = {}
+    for n, r in recs.items():                                                             # 수가 아닌 값은 견줄 때 늘 거짓이라 조용히 지나간다 (12-30 · 값을 내기 전에 더했다)
+        if not all(number(x) for x in (r["V_s,min"], r["V_s,max"], *(v for s in r["자리"].values() for w in s.values() for v, _ in w))):
+            raise Refuse(f"{n}: 퍼텐셜이 수가 아닌 곳이 있다 — 손으로 본다")
     for n in sorted(recs):
         sp = n.split("__")[0]
         out.setdefault(sp, []).append(n)
@@ -306,6 +314,8 @@ def order(tables, one, two):
     why, cell = [], {k: [t.get(sp, {}).get("자리", {}).get(si, {}).get("낮은") for sp, si in (one, two)] for k, t in tables.items()}
     if set(tables) != {"main", "iso", "hybrid"} or any(c is None or c["값"] is None for x in cell.values() for c in x):
         return "값이 다 있지 않다", ["세 표 (0.001 · 0.002 · 혼성) 에 두 자리의 값이 다 있어야 한다"]
+    if not all(number(z) for x in cell.values() for c in x for z in (c["값"], *c["배좌_사이"])):
+        raise Refuse("견주는 두 자리의 값에 수가 아닌 것이 있다 — 손으로 본다")
     if len({tables["main"][sp]["전하"] for sp, _ in (one, two)}) != 1:
         return "순서를 말하지 않는다", ["전하가 다르다"]
     a, b = cell["main"]
@@ -313,9 +323,10 @@ def order(tables, one, two):
         why.append("배좌의 범위가 겹친다")
     if abs(a["값"] - b["값"]) <= GAP:
         why.append(f"차가 {GAP:g} kcal/mol 을 넘지 않는다")
+    way = lambda x: (x[0]["값"] > x[1]["값"]) - (x[0]["값"] < x[1]["값"])                   # noqa: E731 — 똑같은 값이면 0 (어느 쪽 편도 아니다)
     side = a["값"] < b["값"]
     for k, w in (("iso", "등치면 0.002 에서 순서가 다르다"), ("hybrid", "혼성 범함수의 밀도에서 순서가 다르다")):
-        if (cell[k][0]["값"] < cell[k][1]["값"]) != side:
+        if way(cell[k]) != way(cell["main"]):
             why.append(w)
     return ("순서를 말하지 않는다" if why else f"{(one if side else two)[0]} 쪽이 더 음이다"), why
 
@@ -323,7 +334,7 @@ def order(tables, one, two):
 def wide(T, asked=()):
     """배좌 사이가 WIDE 보다 벌어진 것 → (멈추고 물을 것, 적기만 할 것) — 저마다 [(종, 무엇, 폭)].
     멈추는 것은 페이지의 말이 기대는 값뿐이다 (등록의 추가 기록 12-30): 토막마다 가장 음인 곳 · 중성 토막의 가장 양인 곳 · 견주는 두 자리 (asked)."""
-    far = lambda x: round(x["배좌_사이"][1] - x["배좌_사이"][0], 1)
+    far = lambda x: round(x["배좌_사이"][1] - x["배좌_사이"][0], 2)                          # 값이 소수 둘째 자리까지라 그대로다 — 한 자리로 줄이면 20.04 가 선에 안 걸린다
     cell = [((sp, w, far(r[k])), True) for sp, r in T.items() for w, k in (("가장 음인 곳", "V_s,min"), ("가장 양인 곳", "V_s,max")) if k == "V_s,min" or r["전하"] == 0]
     cell += [((sp, s, far(x)), (sp, s) in asked) for sp, r in T.items() for s, d in r["자리"].items() for w, x in d.items() if (w == "낮은") == (s[0] in "OF")]
     return tuple([c for c, stop in cell if c[2] > WIDE and stop == k] for k in (True, False))
@@ -874,8 +885,15 @@ def selftest():
     two = g3()
     two.pop("hybrid")
     chk(order(two, A, F_)[0] == "값이 다 있지 않다" and order({k: {**t, **r(*F_, -21.0, -28.0, -17.0, q=-1)} for k, t in g3().items()}, A, F_) == ("순서를 말하지 않는다", ["전하가 다르다"]), "⛔음성: 표가 셋이 아니거나 전하가 다르면 말하지 않는다")
+    same = (-25.0, -26.0, -24.0); nan = float("nan")
+    chk(all(no(g3(**{k_: same, k_ + "_f": same}), w_) and no(g3(main=(-21.0, -28.0, -17.0), main_f=(-35.0, -36.0, -33.0), **{o_: x_ for y_, z_ in (("iso", "hybrid"), ("hybrid", "iso")) if y_ == k_ for o_, x_ in ((k_, same), (k_ + "_f", same), (z_, (-21.0, -28.0, -17.0)), (z_ + "_f", (-35.0, -36.0, -33.0)))}), w_)
+            for k_, w_ in (("iso", "0.002"), ("hybrid", "혼성"))), "⛔음성: 확인 표에서 두 자리가 똑같은 값이면 어느 쪽이 이겼든 말하지 않는다 (뒤쪽이 이기면 지나가던 것)")
+    chk(all(refuses(lambda k_=k_, x_=x_: order(g3(**{k_: x_}), A, F_), "수가 아닌") for k_ in ("main", "iso", "hybrid", "main_f", "iso_f", "hybrid_f") for x_ in ((nan, -36.0, -33.0), (-35.0, nan, -33.0), (-35.0, -36.0, float("inf")))), "⛔음성: 견주는 값이 수가 아니면 거부")
+    r2 = lambda lo, hi: {"전하": 0, "V_s,min": lo, "V_s,max": hi, "자리": {"F: C–F": {"min": [[-20.0, 0]]}}}      # noqa: E731
+    chk(all(refuses(lambda x_=x_: table({"x": x_}), "수가 아닌") for x_ in (r2(nan, 1.0), r2(-1.0, float("inf")), r2(True, 1.0), {**r2(-1.0, 1.0), "자리": {"F: C–F": {"min": [[-20.0, 0], [nan, 1]]}}})) and table({"x": r2(-20.0, 1.0)})["x"]["배좌"] == 1, "⛔음성: 표를 만들 때 수가 아닌 퍼텐셜이 있으면 거부")
     w1 = lambda sp, si, low, high, a_, b_, q_=0: {sp: {**r(sp, si, low, low, high, q=q_)[sp], "V_s,min": {"값": low, "배좌_사이": list(a_)}, "V_s,max": {"값": 30.0, "배좌_사이": list(b_)}}}      # noqa: E731
     chk(wide({**w1(*F_, -38.0, -17.0, (-38.0, -30.0), (30.0, 33.0)), **w1(*A, -40.0, -21.0, (-40.0, -35.0), (30.0, 33.0))}, (F_,)) == ([("pvdf", "F: C–F", 21.0)], []), "멈춤: 견주는 자리의 배좌 사이가 20 을 넘으면 짚는다")
+    chk(wide(w1(*A, -40.0, -25.0, (-40.04, -20.0), (20.0, 40.0)))[0] == [("paa3rr_h", "가장 음인 곳", 20.04)] and wide(w1(*A, -40.0, -25.0, (-40.0, -20.0), (20.05, 40.05))) == ([], []), "멈춤: 20.04 는 넘은 것이고 20.00 은 넘은 것이 아니다 (반올림해서 견주지 않는다)")
     chk(wide({**w1(*F_, -38.0, -17.0, (-38.0, -30.0), (30.0, 33.0)), **w1(*A, -40.0, -21.0, (-41.0, -20.9), (20.0, 41.0))}) == ([("paa3rr_h", "가장 음인 곳", 20.1), ("paa3rr_h", "가장 양인 곳", 21.0)], [("pvdf", "F: C–F", 21.0)]), "멈춤: 토막의 가장 음인 곳과 가장 양인 곳은 늘 본다 · 견주지 않는 자리는 적기만 한다")
     chk(wide(w1(*A, -40.0, -25.0, (-40.0, -25.0), (-90.0, -60.0), -1)) == ([], []), "멈춤: 전하를 띤 토막의 가장 양인 곳은 페이지에 값을 안 적으므로 보지 않는다")
     # 지도
