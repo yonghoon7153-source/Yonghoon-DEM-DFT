@@ -1,7 +1,7 @@
 ---
 title: "SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄"
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [sib, sodium-ion, orca, kgy, cpu, reduction, runbook]
 status: 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 · 결과 0 건
 kind: runbook
@@ -20,14 +20,15 @@ evidenceScope: single-source
 음극 전위를 내릴 때 어느 분자의 결합이 먼저 끊기는지를 분자 덩어리로 견줘요. 규칙은 결과 전에 카드에 적었어요: `db/properties/sib_reduction_order_estimand_2026_12_30.json`. 허브 `kb/projects/sib_dft_mlip_track_2026_12_30.md` · 반박 글 `kb/reviews/codex_HF_prompt_sib_reduction_order_card_2026_12_30.md`.
 
 - 도는 것: 카보네이트 여섯과 PF₆⁻ 를 저마다 Na⁺ 에 붙인 덩어리 (리튬은 EC · FEC 만). 시작 구조 171 개는 `db/inputs/sib_reduction_2026_12_30` 에 봉인했어요.
-- kgy 의 **CPU 만** 써요. GPU 의 Li₂S 계산과 같이 돌아도 돼요. 어림 3 – 5 일이고, 8 일 (192 시간) 에 닿으면 스스로 멈춰요.
+- 이 줄은 그 가운데 kgy 의 몫 여섯 종만 돌아요: 맨 분자 넷 (방법을 확인하는 것) · EC · EMC. 나머지 열넷은 ibb 의 줄 (`kb/projects/sib_reduction_ibb_line_2026_12_31.md`) 이 돌아요. ibb 를 안 쓰면 줄의 `bash $F` 를 `ALL=1 bash $F` 로 바꿔 여기서 다 돌아요.
+- kgy 의 **CPU 만** 써요. GPU 의 Li₂S 계산과 같이 돌아도 돼요. 둘로 나누면 어림 1 – 2 일이고 (여기서 다 돌면 3 – 5 일), 8 일 (192 시간) 에 닿으면 스스로 멈춰요.
 - Zn 3 단계 앞부분 (tmux `zn3a`) 이 도는 동안 붙여도 돼요. 그것이 내려가면 저절로 시작해요.
 - 맨 처음에 작은 분자 하나로 잡 열둘을 돌려 봐요 (10 – 20 분). ORCA 가 우리 입력을 하나라도 못 받거나, 유전율이 안 먹거나, 스핀을 못 읽으면 거기서 멈추고 까닭을 남겨요.
 
 ## 시작하는 줄
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/sib_red_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_start.sh > $F && echo "e123531b2c9ee3fabe68c5a9103af6a111ee55bc59fe6dca0a77f3d32b5806f5  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/sib_red_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_start.sh > $F && echo "67f971651e48a04e5ebb7947753834e114942edd83a00946d853bfc7c74b34a2  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
 ```
 
 ## 보는 줄
@@ -55,7 +56,7 @@ bash $HOME/work/sib_red_start.sh stop
 ## 올린 뒤 읽기 (이 저장소에서)
 
 ```
-python3 tools/zn/zn_collect.py --unpack db/raw/sib_reduction_2026_12_30/<런> --to <새 폴더>
+python3 tools/sib/red_ibb.py merge <새 폴더> db/raw/sib_reduction_2026_12_30/<kgy 의 런> db/raw/sib_reduction_2026_12_30/<ibb 의 런>
 python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <새 폴더> --json <파일>
 ```
 

@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# red_start.sh [start|watch|stop|upload] — kgy 에서 SIB 환원 차례의 1 단계 (작은 분자 덩어리) 를 돈다 (분자 계산 ORCA · CPU 만).
+# red_start.sh [start|watch|stop|upload] — kgy 에서 SIB 환원 차례의 1 단계 (작은 분자 덩어리) 가운데 이 기계의 몫 (MINE) 을 돈다 (분자 계산 ORCA · CPU 만). 나머지 종은 ibb 의 잡 넷이 돈다 (red_ibb.sh).
 #   start (안 적으면 이것)  Zn 3 단계 앞부분 (tmux zn3a) 이 이 기계에서 내려가기를 기다렸다가 저절로 시작한다. 안 돌고 있으면 바로 시작한다. 세웠거나 꺼진 뒤 이어 돌릴 때도 같은 줄이다 (끝난 잡은 다시 안 돈다)
 #   watch                   도는 중이면 계산 화면을 · 기다리는 중이면 까닭을 보여 준다 (watch -n 30 으로 부른다)
 #   stop                    세우고 걸어 둔 것도 푼다 — 돌던 잡 하나만 버려진다        upload  결과를 저장소의 새 폴더 하나로 올린다 (GitHub 아이디 · 토큰을 묻는다)
-#   붙이는 줄 = kb/projects/sib_reduction_line_2026_12_30.md · 결과 전에 정한 읽는 규칙 = 카드 (CARD). 바꿀 수 있는 것 (환경 변수): RETRY=1 — 기계 탓으로 멈춘 잡을 한 번 더 돌린다.
+#   붙이는 줄 = kb/projects/sib_reduction_line_2026_12_30.md · 결과 전에 정한 읽는 규칙 = 카드 (CARD). 바꿀 수 있는 것 (환경 변수): RETRY=1 — 기계 탓으로 멈춘 잡을 한 번 더 돌린다 · ALL=1 — ibb 를 안 쓸 때 종 전부를 여기서 돈다.
 # 시작의 순서: ① 기계 → ② 필요한 파일만 풀기 (work/sib_tools/<판>) → ③ 지문 · 세트 · 승인 → (Zn 을 기다림) → ④ tmux sibred 에서 시작. 기다리는 동안 저장소가 바뀌어도 ② 에서 푼 파일로 돈다.
 # ⛔ 못 하는 것: Zn 계산을 대신 세우거나 올리지 않는다 · 꺼진 잡을 중간에서 잇지 않는다 · 결과를 판정하지 않는다. 상한 (192 시간) 에 닿으면 멈추고 기다린다.
 set +H; set -o pipefail; export GIT_TERMINAL_PROMPT=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 T=sibred; W=sibredwait; B=claude/friendly-meitner-lldvar; CARD=db/properties/sib_reduction_order_estimand_2026_12_30.json; SET=db/inputs/sib_reduction_2026_12_30; CAP=192
-PINS="b47de66d5734a96bfd6aabf5e3da0dfdac8dad0f4efb02464d5fcb1c6967921d  tools/sib/red_orca.py
+MINE="g0_fec g0_mfdmc g0_dfdmc g0_tfdmc na_ec na_emc"
+PINS="bdc758c6d70c04ff810df8e2f73aee42c71fc2feb15c0b9ba6d126382750e391  tools/sib/red_orca.py
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py
 552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b  tools/zn/zn_funnel.py
 9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93  tools/zn/zn_search.py
@@ -29,7 +30,7 @@ first() {         # Zn 3 단계 앞부분이 내려갔나 — 내려갔으면 0 
   return 0
 }
 arm() {
-  mkdir -p "$R" && echo "$D" > "$R/TOOLS" && say "걸었다" && tmux new-session -d -s $W "PATH=$(printf %q "$PATH") RETRY=${RETRY:-0} exec bash '$ME' loop" && sleep 1 && has $W || stop "tmux 를 못 띄웠다"
+  mkdir -p "$R" && echo "$D" > "$R/TOOLS" && say "걸었다" && tmux new-session -d -s $W "PATH=$(printf %q "$PATH") RETRY=${RETRY:-0} ALL=${ALL:-0} exec bash '$ME' loop" && sleep 1 && has $W || stop "tmux 를 못 띄웠다"
   echo "✅ 걸어 뒀다 — $1. 볼 때:"; echo "watch -n 30 'bash $ME watch'"
 }
 check() ( cd "$1" && sha256sum -c --quiet SIB_PINS && "$PY" tools/sib/red_orca.py check "$SET" --approved )
@@ -49,7 +50,7 @@ prep() {          # ① ② ③ — 여기까지는 아무것도 시작하지 �
 
 case "${1:-start}" in
   start)
-    echo "CPU ORCA (분자 계산 · GPU 를 안 쓴다) — kgy · SIB 환원 차례 1 단계 (작은 분자 덩어리) · 다른 프로그램은 건드리지 않는다"
+    echo "CPU ORCA (분자 계산 · GPU 를 안 쓴다) — kgy · SIB 환원 차례 1 단계 (작은 분자 덩어리) · 맡은 종: $([ "${ALL:-0}" = 1 ] && echo 전부 || echo "$MINE") · 다른 프로그램은 건드리지 않는다"
     has $T && stop "tmux $T 가 이미 있다 — 새로 시작하지 않는다 (watch 줄로 본다)"
     has $W && stop "이미 걸려 있다 (tmux $W) — 한 번만 건다 (watch 줄로 본다)"
     [ -x "$O" ] || stop "ORCA 가 없다 ($(short "$O")) — 이 줄이 맞는 기계인가"
@@ -89,7 +90,7 @@ case "${1:-start}" in
 export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 exec "$PY" "$D/tools/sib/red_orca.py" status "$D/$SET" --work "$R" --width "\${COLUMNS:-150}"
 X
-    tmux new-session -d -s $T "cd '$D' && export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 && export LD_LIBRARY_PATH='$P' && exec '$PY' tools/sib/red_orca.py run '$SET' --work '$R' --orca '$O' --min_np $MIN --cap_h $CAP $([ "${RETRY:-0}" = 1 ] && echo --retry) >> '$R/runner.log' 2>&1" || stop "tmux 를 못 띄웠다"
+    tmux new-session -d -s $T "cd '$D' && export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 && export LD_LIBRARY_PATH='$P' && exec '$PY' tools/sib/red_orca.py run '$SET' --work '$R' --orca '$O' --min_np $MIN --cap_h $CAP $([ "${ALL:-0}" = 1 ] || echo "--species $MINE") $([ "${RETRY:-0}" = 1 ] && echo --retry) >> '$R/runner.log' 2>&1" || stop "tmux 를 못 띄웠다"
     new() { tail -n +$((N + 1)) "$R/runner.log"; }
     echo "   첫 잡이 끝나는지 5 분까지 지켜본다 (안 끝나도 계산은 이어진다)"
     for i in $(seq 60); do sleep 5; new | grep -qE '^\[[^]]*\]   끝 |══ 끝 ══|^(\[[^]]*\] )?⛔' && break; has $T || break; done

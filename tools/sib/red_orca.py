@@ -227,7 +227,7 @@ class Run:
         self.starts = {}
         for x in self.doc["starts"]:
             self.starts.setdefault(x["species"], []).append(x)
-        self.memo, self.bad = {}, {}
+        self.memo, self.bad, self.lists = {}, {}, None
 
     # 잡의 이름 = <시작 이름>.<수준>
     def geom(self, x):
@@ -259,6 +259,14 @@ class Run:
         self.memo[n] = r
         return r
 
+    def same_output(self, n, rec):
+        """올린 사본은 출력에서 이름을 가려 지문이 영수증과 달라진다 — 원본의 지문 목록이 영수증과 같고 사본의 지문 목록이 지금 파일과 같으면 같은 출력이다 (zn_funnel.py 의 규칙과 같다)."""
+        if self.lists is None:
+            P = [os.path.join(self.work, k) for k in ("RAW_SHA256SUMS", "SHA256SUMS")]
+            self.lists = [{ln[66:]: ln[:64] for ln in open(p, encoding="utf-8").read().splitlines()} if os.path.exists(p) else {} for p in P]
+        f = f"{n}/{n}.out"
+        return self.lists[0].get(f) == rec["out_sha256"] and self.lists[1].get(f) == sha(os.path.join(self.work, f))
+
     def read(self, x, lev, rec):
         n = f"{x['id']}.{lev}"; d = os.path.join(self.work, n); f = os.path.join(d, n + ".out")
         r = {"ok": False, "why": [], "code": None, "E": None, "G": None, "state": None}
@@ -267,7 +275,7 @@ class Run:
         exe = open(os.path.join(d, n + ".inp"), encoding="ascii").read()
         if Z.strip_added(exe) != want:
             bad.append("실행한 입력이 봉인한 것과 다르다"); r["code"] = "tampered"
-        if rec.get("out_sha256") and sha(f) != rec["out_sha256"] and not rec.get("올린_사본"):
+        if rec.get("out_sha256") and sha(f) != rec["out_sha256"] and not self.same_output(n, rec):
             bad.append("출력이 영수증을 쓴 뒤 바뀌었다"); r["code"] = "tampered"
         if p["version"] != Z.VERSION:
             bad.append(f"ORCA 판이 {p['version']} (봉인 {Z.VERSION})"); r["code"] = "version"
@@ -825,6 +833,13 @@ def selftest():
             Q = world((-35, -45), (-28, -43), (-60, -62)); Q["probe"]["모드"] = md; W = os.path.join(T, "p_" + md); (rc, t) = quiet(lambda: go(W, Q)); chk(rc == 4 and w in open(os.path.join(W, "STOPPED.txt")).read() and not os.path.exists(os.path.join(W, "na_ec__p1.g")), f"프로브가 멈춘다: {md}")
         host("cores=10,load=9.0,mem=60000,disk=100"); (rc, t) = quiet(lambda: go(os.path.join(T, "w7"), world((-35, -45), (-28, -43), (-60, -62)))); chk(rc == 3 and "바쁘다" in t, "기계가 바쁘면 시작하지 않는다"); host()
         W = os.path.join(T, "w1"); g = os.path.join(W, "na_ec__b1.v", "na_ec__b1.v.out"); x = open(g).read(); open(g, "w").write(x + " \n"); R = Run(S, W, look="read"); chk(R.row(D["starts"][2], "v") is None and "바뀌었다" in R.bad["na_ec__b1.v"], "출력이 영수증 뒤에 바뀌면 안 쓴다 (까닭을 남긴다)"); open(g, "w").write(x)
+        # 올린 사본: 출력에서 기계 · 집의 이름을 가려 지문이 영수증과 다르다
+        W3 = os.path.join(T, "w12"); shutil.copytree(W, W3); js = sorted(j for j in os.listdir(W3) if os.path.isfile(os.path.join(W3, j, j + ".out"))); f3 = lambda j: os.path.join(W3, j, j + ".out"); raw = "".join(f"{sha(f3(j))}  {j}/{j}.out\n" for j in js)
+        for j in js:
+            open(f3(j), "a").write("<host>\n")
+        k1 = not any(v == 0 for v in analyse(Run(S, W3, look="read"))["남은_잡"].values()); open(os.path.join(W3, "RAW_SHA256SUMS"), "w").write(raw); open(os.path.join(W3, "SHA256SUMS"), "w").write("".join(f"{sha(f3(j))}  {j}/{j}.out\n" for j in js))
+        A3, A1 = (analyse(Run(S, w_, look="read")) for w_ in (W3, W)); chk(k1 and A3["전위"] == A1["전위"] and A3["짝"] == A1["짝"] and not any(A3["남은_잡"].values()), "올린 사본: 이름을 가린 출력은 원본과 사본의 지문 목록이 둘 다 맞을 때 같은 출력으로 읽는다 · ⛔음성: 목록이 없으면 하나도 안 쓴다")
+        open(f3("na_ec__b1.v"), "a").write("x\n"); R = Run(S, W3, look="read"); chk(R.row(D["starts"][2], "v") is None and "바뀌었다" in R.bad["na_ec__b1.v"], "⛔음성: 올린 뒤에 또 바뀐 출력은 안 쓴다")
         g = os.path.join(W, "na_ec__b1.v", "na_ec__b1.v.inp"); x = open(g).read(); open(g, "w").write(x.replace("wB97X-V", "PBE")); R = Run(S, W, look="read"); A_ = analyse(R); chk(R.row(D["starts"][2], "v") is None and "다르다" in R.bad["na_ec__b1.v"] and A_["남은_잡"]["na_ec"] == 1 and "na_ec" not in A_["전위"] and "na_ec__b1.v" in "\n".join(words(A_, R)), "다른 입력으로 돌린 것은 안 쓴다 · 그 종은 덜 끝난 것으로 보인다"); open(g, "w").write(x)
         # 승인
         approved = real[0]; L_ = os.path.join(T, "led.json"); Z.LEDGER = L_; CARD = os.path.join(T, "card.json"); open(CARD, "w").write("{}")
