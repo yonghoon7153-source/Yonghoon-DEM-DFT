@@ -369,7 +369,7 @@ def test_no_page_shows_bold_marks_as_text():
     """⛔음성: 기록의 `**강조**` 가 기호 그대로 뜬 화면이 여섯이었다 (2026-12-28 — /li2s 한 장에 50 곳 · 조성 넷 · /sdcp)."""
     assert _stray_marks("<p>가 **나** 다</p><pre>**</pre><b title='**'>x</b>") == ["가 **나** 다"]
     c = _client()
-    pages = ["/", "/li2s", "/adhesion", "/cascade", "/sdcp", "/interface-thermo", "/zn", "/li2s-cathode", "/space-battery", "/agc-li",
+    pages = ["/", "/li2s", "/adhesion", "/cascade", "/sdcp", "/interface-thermo", "/zn", "/li2s-cathode", "/space-battery", "/agc-li", "/sib",
              "/governance", "/reports", "/explorer", "/compute", "/files", "/seminar", "/concept/md", "/concept/beta-gate"] + \
             ["/composition/%s" % x for x in D.COMPOSITIONS]
     bad = {u: h[:3] for u in pages if (h := _stray_marks(c.get(u).get_data(as_text=True)))}

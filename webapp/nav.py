@@ -160,6 +160,10 @@ SECTIONS: list[dict] = [
         {"url": "/agc-li", "label": "Ag–C 리튬 확산", "icon": "🧲", "active": "agc-li", "track": "agc-li",
          "sub": "탄소와 Li–Ag 합금 곁에서 Li 가 가는 길", "camp": "agc-li-diffusion",
          "kw": "agc ag-c 은 탄소 lic6 리튬 확산 neb 태영 인터레이어"},
+        # 2026-12-31 — SIB (12-30 개설 · 1저자 = 진홍). 원고는 아직 안 나온 것이라 화면에는 일반적인 물음과 우리 카드만 싣는다.
+        {"url": "/sib", "label": "소듐 이온전지 (SIB)", "icon": "🧂", "active": "sib", "track": "sib",
+         "sub": "음극에서 전해질이 깨지는 차례 · Na⁺ 둘레의 용매", "camp": "sib-reduction",
+         "kw": "sib sodium na 소듐 나트륨 음극 하드카본 sei 카보네이트 환원 진홍 orca"},
     ]},
     # ── Zn 배터리 (2026-12-28 · 사용자 'zn도 새로 섹션 만들어서 넣고') ─────────────────────
     #   캠페인 토글 밖에 늘 보이는 섹션 하나 · 줄은 하나다 (날짜별 페이지는 /zn 안에서 고른다 — 사이드바에 보고서 줄을 늘리지 않는다 · 11-24).

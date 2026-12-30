@@ -1,8 +1,8 @@
 {
  "schema": "track_ladders/1",
  "title": "트랙 단계표",
- "updated": "2026-12-28",
- "purpose": "트랙마다 지금 어느 단계인지 한 줄로 적어 두는 곳이다. 홈의 트랙 표 · /zn · /li2s-cathode · /space-battery · /agc-li · /reports 가 이 파일을 읽는다.",
+ "updated": "2026-12-31",
+ "purpose": "트랙마다 지금 어느 단계인지 한 줄로 적어 두는 곳이다. 홈의 트랙 표 · /zn · /li2s-cathode · /space-battery · /agc-li · /sib · /reports 가 이 파일을 읽는다.",
  "⛔_이_원장이_하지_않는_것": [
   "값을 싣지 않는다. 값은 레지스트리와 판정 기록에만 있다.",
   "판정하지 않는다. 판정은 db/governance/decisions.json 이 한다.",
@@ -289,6 +289,64 @@
     {
      "n": "2",
      "title": "나머지 상태와 은 분율",
+     "state": "wait",
+     "text": "",
+     "record": null
+    }
+   ]
+  },
+  {
+   "slug": "sib",
+   "url": "/sib",
+   "icon": "🧂",
+   "name": "SIB",
+   "title": "SIB: 소듐 이온전지 음극에서 전해질이 깨지는 차례",
+   "first_author": "진홍",
+   "updated": "2026-12-31",
+   "hub": "kb/projects/sib_dft_mlip_track_2026_12_30.md",
+   "card": "db/properties/sib_reduction_order_estimand_2026_12_30.json",
+   "scopes": [
+    "sib."
+   ],
+   "now_words": [
+    "SIB"
+   ],
+   "question": "소듐 이온전지의 음극에서 전해질의 무엇이 먼저 깨지고, 무엇이 남아 막이 되는가.",
+   "state": "wait",
+   "state_text": "첫 카드 (환원 차례) 와 시작 줄이 준비됐고 사용자의 승인을 기다린다 (12-30). 결과로 쓸 계산은 아직 하나도 하지 않았다.",
+   "next": "승인되면 kgy 의 CPU 에서 첫 카드의 1 단계를 3 – 5 일 돌린다.",
+   "stages": [
+    {
+     "n": "카드",
+     "title": "보고량 카드와 시작 구조",
+     "state": "done",
+     "text": "카보네이트 여섯과 염을 Na⁺ 에 붙인 덩어리 스무 가지, 시작 구조 171 개를 미리 정해 봉했다. 두 리뷰어에게 보낼 반박 요청서 (HF) 도 드렸다.",
+     "record": "db/properties/sib_reduction_order_estimand_2026_12_30.json"
+    },
+    {
+     "n": "1",
+     "title": "무엇이 먼저 깨지나 (환원 차례)",
+     "state": "wait",
+     "text": "전자가 정말 분자에 앉았는지부터 확인하고, 전위는 분자끼리의 차이로만 쓴다. 사용자의 승인을 기다린다.",
+     "record": null
+    },
+    {
+     "n": "2",
+     "title": "Na⁺ 곁에 어떤 용매가 붙나",
+     "state": "wait",
+     "text": "논문에서 잰 값으로 어림하면 Na⁺ 는 카보네이트를 거의 가리지 않는다. 그래서 분자동역학은 확인과 그림으로만, 작게 한다. 카드는 아직 없다.",
+     "record": null
+    },
+    {
+     "n": "3",
+     "title": "분해물의 NMR 과 XPS 값",
+     "state": "wait",
+     "text": "계산한 이동은 몇 ppm 씩 치우친다. 절대값으로 배정하지 않고 후보끼리의 차로 본다.",
+     "record": null
+    },
+    {
+     "n": "4",
+     "title": "막의 성분이 용매에 녹는 정도",
      "state": "wait",
      "text": "",
      "record": null

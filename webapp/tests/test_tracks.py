@@ -20,7 +20,7 @@ import app as A                                                  # noqa: E402
 import nav as N                                                  # noqa: E402
 import tracks as T                                               # noqa: E402
 
-PAGES = {"/zn": "zn", "/li2s-cathode": "li2s-cathode", "/space-battery": "space-battery", "/agc-li": "agc-li"}
+PAGES = {"/zn": "zn", "/li2s-cathode": "li2s-cathode", "/space-battery": "space-battery", "/agc-li": "agc-li", "/sib": "sib"}
 
 
 def _get(url):

@@ -1779,6 +1779,15 @@ def agc_li_page():
     return render_template("track.html", active="agc-li", **_track_ctx("agc-li"))
 
 
+@app.route("/sib")
+def sib_page():
+    """SIB (소듐 이온전지 음극의 SEI · 2026-12-30 개설 · 화면은 12-31) — 단계표 · 카드의 말 · 결정 · 읽은 논문 수.
+
+    ⛔ 1저자의 원고는 아직 나오지 않았다: 그 내용 · 숫자 · 그림은 여기에도 단계표에도 싣지 않는다."""
+    import tracks as T
+    return render_template("track.html", active="sib", lit={"topic": "SIB", "label": "소듐 이온전지", "n": T.topic_papers("SIB")}, **_track_ctx("sib"))
+
+
 @app.route("/adhesion")
 def adhesion_pipeline_page():
     """점착 파이프라인 — DFT → DEM (→ COMSOL) 을 **원장 하나로 누적**한다.

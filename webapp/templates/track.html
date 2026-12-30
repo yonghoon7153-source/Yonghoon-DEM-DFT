@@ -2,7 +2,7 @@
 {% import "_track_parts.html" as P with context %}
 {% block title %}{{ t.name }}{% endblock %}
 {% block content %}
-{# 트랙 화면 하나 (2026-12-28) — /li2s-cathode · /space-battery · /agc-li 가 그대로 쓰고 /zn 은 가운데 칸을 더한다.
+{# 트랙 화면 하나 (2026-12-28) — /li2s-cathode · /space-battery · /agc-li · /sib 가 그대로 쓰고 /zn 은 가운데 칸을 더한다.
    ⛔ 못 하는 것: 상태가 사실인지 모른다. 단계표와 kb/NOW.md 에 적힌 대로 옮긴다 (낡으면 위에 경고가 뜬다). #}
 <div class="trk">
 <div class="page-header">
@@ -61,7 +61,7 @@
 <ul>
   {% if t.hub %}<li>트랙 기록 {{ doc_link(t.hub) }}</li>{% endif %}
   {% if t.card %}<li>보고량 카드 {{ doc_link(t.card) }}</li>{% endif %}
-  {% block sources %}{% endblock %}
+  {% block sources %}{% if lit %}<li>문헌 <a class="lk" href="/literature?tp={{ lit.topic }}">{{ lit.label }} 논문 {{ lit.n }} 편</a></li>{% endif %}{% endblock %}
 </ul>
 </div>
 {% endblock %}
