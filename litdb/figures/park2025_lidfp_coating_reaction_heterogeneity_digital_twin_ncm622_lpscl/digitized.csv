@@ -1,0 +1,844 @@
+figure,series,x_name,x,y_name,y,unit,kind,note
+Fig. 2d,bare,accumulated capacity (mAh/g),0.0,DOH,7.37,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),3.25,DOH,4.47,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),6.49,DOH,1.87,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),9.74,DOH,10.41,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),12.98,DOH,5.47,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),16.23,DOH,5.23,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),19.48,DOH,11.02,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),22.72,DOH,9.39,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),25.97,DOH,11.57,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),29.21,DOH,13.97,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),32.46,DOH,2.97,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),35.71,DOH,12.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),38.95,DOH,25.37,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),42.2,DOH,21.27,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),45.44,DOH,27.35,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),48.69,DOH,25.19,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),51.94,DOH,14.56,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),55.18,DOH,38.32,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),58.43,DOH,42.22,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),61.67,DOH,47.79,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),64.92,DOH,53.33,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),68.17,DOH,48.8,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),71.41,DOH,53.05,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),74.66,DOH,61.82,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),77.9,DOH,69.76,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),81.15,DOH,71.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),84.4,DOH,68.59,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),87.64,DOH,75.44,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),90.89,DOH,64.05,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),94.13,DOH,80.08,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),97.38,DOH,86.55,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),100.62,DOH,71.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),103.87,DOH,71.46,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),107.12,DOH,74.7,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),110.36,DOH,69.1,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),113.61,DOH,64.55,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),116.85,DOH,51.26,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),120.1,DOH,97.83,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),123.35,DOH,59.59,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),126.59,DOH,53.81,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),129.84,DOH,47.46,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),133.08,DOH,20.21,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),136.33,DOH,48.5,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),139.58,DOH,34.7,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),142.82,DOH,35.29,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),146.07,DOH,32.16,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),149.31,DOH,23.44,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),152.56,DOH,20.26,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),155.81,DOH,10.76,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),159.05,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),162.3,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),165.54,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),168.79,DOH,13.6,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),172.04,DOH,10.33,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),175.28,DOH,3.63,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),178.53,DOH,2.08,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),181.77,DOH,10.26,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),185.02,DOH,32.3,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),188.27,DOH,36.54,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),191.51,DOH,34.94,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),194.76,DOH,82.99,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),198.0,DOH,61.94,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),201.25,DOH,43.35,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),204.5,DOH,9.57,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),207.74,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),210.99,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),214.23,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),217.48,DOH,4.21,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),220.73,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),223.97,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),227.22,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),230.46,DOH,4.29,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),233.71,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),236.96,DOH,5.58,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),240.2,DOH,2.41,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),243.45,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),246.69,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),249.94,DOH,1.31,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),253.19,DOH,2.08,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),256.43,DOH,2.39,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),259.68,DOH,4.95,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),262.92,DOH,3.72,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),266.17,DOH,4.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),269.41,DOH,5.77,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),272.66,DOH,5.75,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),275.91,DOH,6.43,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),279.15,DOH,11.55,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),282.4,DOH,5.11,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),285.64,DOH,14.1,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),288.89,DOH,13.29,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),292.14,DOH,13.35,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),295.38,DOH,19.37,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),298.63,DOH,32.05,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),301.87,DOH,24.66,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),305.12,DOH,30.7,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),308.37,DOH,44.84,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),311.61,DOH,35.24,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),314.86,DOH,42.64,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),318.1,DOH,50.34,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),321.35,DOH,63.43,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),324.6,DOH,46.69,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),327.84,DOH,49.31,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),331.09,DOH,35.92,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),334.33,DOH,39.2,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),337.58,DOH,34.66,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),340.83,DOH,18.11,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),344.07,DOH,5.44,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),347.32,DOH,21.95,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,bare,accumulated capacity (mAh/g),350.56,DOH,9.11,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2b,bare,accumulated capacity (mAh/g),0.0,excess (003) variance,-0.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),3.25,excess (003) variance,-0.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),6.49,excess (003) variance,0.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),9.74,excess (003) variance,2.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),12.98,excess (003) variance,3.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),16.23,excess (003) variance,7.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),19.48,excess (003) variance,10.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),22.72,excess (003) variance,10.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),25.97,excess (003) variance,11.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),29.21,excess (003) variance,15.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),32.46,excess (003) variance,20.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),35.71,excess (003) variance,21.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),38.95,excess (003) variance,20.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),42.2,excess (003) variance,26.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),45.44,excess (003) variance,30.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),48.69,excess (003) variance,34.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),51.94,excess (003) variance,38.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),55.18,excess (003) variance,40.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),58.43,excess (003) variance,46.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),61.67,excess (003) variance,46.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),64.92,excess (003) variance,51.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),68.17,excess (003) variance,53.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),71.41,excess (003) variance,57.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),74.66,excess (003) variance,58.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),77.9,excess (003) variance,67.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),81.15,excess (003) variance,65.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),84.4,excess (003) variance,69.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),87.64,excess (003) variance,73.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),90.89,excess (003) variance,78.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),94.13,excess (003) variance,82.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),97.38,excess (003) variance,81.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),100.62,excess (003) variance,83.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),103.87,excess (003) variance,83.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),107.12,excess (003) variance,83.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),110.36,excess (003) variance,82.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),113.61,excess (003) variance,81.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),116.85,excess (003) variance,75.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),120.1,excess (003) variance,80.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),123.35,excess (003) variance,79.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),126.59,excess (003) variance,70.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),129.84,excess (003) variance,70.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),133.08,excess (003) variance,56.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),136.33,excess (003) variance,54.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),139.58,excess (003) variance,41.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),142.82,excess (003) variance,34.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),146.07,excess (003) variance,29.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),149.31,excess (003) variance,22.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),152.56,excess (003) variance,17.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),155.81,excess (003) variance,15.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),159.05,excess (003) variance,11.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),162.3,excess (003) variance,10.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),165.54,excess (003) variance,8.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),168.79,excess (003) variance,12.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),172.04,excess (003) variance,12.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),175.28,excess (003) variance,17.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),178.53,excess (003) variance,22.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),181.77,excess (003) variance,31.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),185.02,excess (003) variance,40.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),188.27,excess (003) variance,50.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),191.51,excess (003) variance,67.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),194.76,excess (003) variance,88.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),198.0,excess (003) variance,93.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),201.25,excess (003) variance,56.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),204.5,excess (003) variance,26.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),207.74,excess (003) variance,18.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),210.99,excess (003) variance,11.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),214.23,excess (003) variance,10.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),217.48,excess (003) variance,14.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),220.73,excess (003) variance,11.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),223.97,excess (003) variance,9.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),227.22,excess (003) variance,8.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),230.46,excess (003) variance,8.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),233.71,excess (003) variance,7.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),236.96,excess (003) variance,5.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),240.2,excess (003) variance,5.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),243.45,excess (003) variance,4.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),246.69,excess (003) variance,5.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),249.94,excess (003) variance,4.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),253.19,excess (003) variance,7.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),256.43,excess (003) variance,7.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),259.68,excess (003) variance,8.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),262.92,excess (003) variance,11.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),266.17,excess (003) variance,12.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),269.41,excess (003) variance,12.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),272.66,excess (003) variance,16.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),275.91,excess (003) variance,14.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),279.15,excess (003) variance,17.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),282.4,excess (003) variance,21.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),285.64,excess (003) variance,25.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),288.89,excess (003) variance,24.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),292.14,excess (003) variance,28.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),295.38,excess (003) variance,31.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),298.63,excess (003) variance,34.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),301.87,excess (003) variance,37.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),305.12,excess (003) variance,39.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),308.37,excess (003) variance,43.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),311.61,excess (003) variance,48.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),314.86,excess (003) variance,51.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),318.1,excess (003) variance,51.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),321.35,excess (003) variance,54.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),324.6,excess (003) variance,53.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),327.84,excess (003) variance,53.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),331.09,excess (003) variance,51.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),334.33,excess (003) variance,47.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),337.58,excess (003) variance,43.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),340.83,excess (003) variance,34.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),344.07,excess (003) variance,25.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),347.32,excess (003) variance,19.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2b,bare,accumulated capacity (mAh/g),350.56,excess (003) variance,10.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),0.0,DOH,3.96,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),3.23,DOH,0.2,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),6.46,DOH,4.18,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),9.69,DOH,5.42,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),12.92,DOH,5.1,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),16.15,DOH,7.37,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),19.38,DOH,8.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),22.61,DOH,8.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),25.84,DOH,9.24,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),29.08,DOH,9.83,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),32.31,DOH,9.16,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),35.54,DOH,13.91,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),38.77,DOH,18.92,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),42.0,DOH,19.69,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),45.23,DOH,15.83,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),48.46,DOH,14.8,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),51.69,DOH,31.86,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),54.92,DOH,21.62,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),58.15,DOH,19.57,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),61.38,DOH,23.75,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),64.61,DOH,18.76,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),67.84,DOH,37.54,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),71.07,DOH,16.58,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),74.3,DOH,20.19,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),77.53,DOH,19.54,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),80.77,DOH,21.51,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),84.0,DOH,28.42,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),87.23,DOH,31.29,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),90.46,DOH,38.36,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),93.69,DOH,34.98,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),96.92,DOH,27.98,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),100.15,DOH,30.42,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),103.38,DOH,34.63,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),106.61,DOH,43.23,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),109.84,DOH,16.15,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),113.07,DOH,41.34,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),116.3,DOH,37.41,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),119.53,DOH,17.64,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),122.76,DOH,17.57,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),125.99,DOH,16.57,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),129.22,DOH,24.74,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),132.46,DOH,15.62,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),135.69,DOH,21.68,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),138.92,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),142.15,DOH,10.45,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),145.38,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),148.61,DOH,0.6,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),151.84,DOH,8.63,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),155.07,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),158.3,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),161.53,DOH,5.63,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),164.76,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),167.99,DOH,4.25,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),171.22,DOH,4.72,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),174.45,DOH,1.69,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),177.68,DOH,1.65,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),180.91,DOH,10.01,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),184.15,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),187.38,DOH,11.28,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),190.61,DOH,4.65,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),193.84,DOH,11.36,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),197.07,DOH,10.38,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),200.3,DOH,3.05,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),203.53,DOH,8.69,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),206.76,DOH,6.59,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),209.99,DOH,5.71,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),213.22,DOH,5.3,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),216.45,DOH,7.31,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),219.68,DOH,5.87,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),222.91,DOH,6.63,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),226.14,DOH,5.64,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),229.37,DOH,9.4,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),232.6,DOH,8.4,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),235.84,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),239.07,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),242.3,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),245.53,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),248.76,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),251.99,DOH,3.47,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),255.22,DOH,5.06,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),258.45,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),261.68,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),264.91,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),268.14,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),271.37,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),274.6,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),277.83,DOH,0.0,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),281.06,DOH,7.57,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),284.29,DOH,1.02,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),287.52,DOH,0.98,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),290.76,DOH,5.26,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),293.99,DOH,0.3,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),297.22,DOH,5.66,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),300.45,DOH,10.38,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),303.68,DOH,1.7,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),306.91,DOH,9.05,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),310.14,DOH,4.87,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),313.37,DOH,11.81,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),316.6,DOH,12.4,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),319.83,DOH,11.7,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),323.06,DOH,13.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),326.29,DOH,7.13,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),329.52,DOH,11.33,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),332.75,DOH,11.16,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),335.98,DOH,22.41,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),339.21,DOH,22.65,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),342.45,DOH,8.13,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),345.68,DOH,15.53,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),348.91,DOH,19.54,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),352.14,DOH,4.95,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),355.37,DOH,8.86,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),358.6,DOH,7.12,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),361.83,DOH,6.47,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2d,LiDFP,accumulated capacity (mAh/g),365.06,DOH,7.48,(deg 2theta)^2 x 1e4,원자료,충전 뒤에는 충전량에 방전량을 더한 값
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),0.0,excess (003) variance,0.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),3.23,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),6.46,excess (003) variance,0.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),9.69,excess (003) variance,0.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),12.92,excess (003) variance,0.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),16.15,excess (003) variance,1.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),19.38,excess (003) variance,4.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),22.61,excess (003) variance,5.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),25.84,excess (003) variance,8.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),29.08,excess (003) variance,11.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),32.31,excess (003) variance,11.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),35.54,excess (003) variance,14.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),38.77,excess (003) variance,15.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),42.0,excess (003) variance,16.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),45.23,excess (003) variance,19.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),48.46,excess (003) variance,18.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),51.69,excess (003) variance,20.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),54.92,excess (003) variance,23.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),58.15,excess (003) variance,23.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),61.38,excess (003) variance,26.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),64.61,excess (003) variance,27.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),67.84,excess (003) variance,27.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),71.07,excess (003) variance,30.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),74.3,excess (003) variance,32.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),77.53,excess (003) variance,32.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),80.77,excess (003) variance,35.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),84.0,excess (003) variance,39.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),87.23,excess (003) variance,37.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),90.46,excess (003) variance,41.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),93.69,excess (003) variance,39.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),96.92,excess (003) variance,45.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),100.15,excess (003) variance,46.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),103.38,excess (003) variance,44.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),106.61,excess (003) variance,49.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),109.84,excess (003) variance,43.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),113.07,excess (003) variance,44.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),116.3,excess (003) variance,46.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),119.53,excess (003) variance,43.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),122.76,excess (003) variance,42.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),125.99,excess (003) variance,37.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),129.22,excess (003) variance,32.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),132.46,excess (003) variance,33.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),135.69,excess (003) variance,28.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),138.92,excess (003) variance,20.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),142.15,excess (003) variance,21.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),145.38,excess (003) variance,17.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),148.61,excess (003) variance,13.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),151.84,excess (003) variance,9.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),155.07,excess (003) variance,8.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),158.3,excess (003) variance,5.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),161.53,excess (003) variance,7.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),164.76,excess (003) variance,3.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),167.99,excess (003) variance,2.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),171.22,excess (003) variance,2.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),174.45,excess (003) variance,4.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),177.68,excess (003) variance,5.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),180.91,excess (003) variance,7.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),184.15,excess (003) variance,8.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),187.38,excess (003) variance,9.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),190.61,excess (003) variance,14.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),193.84,excess (003) variance,19.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),197.07,excess (003) variance,24.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),200.3,excess (003) variance,30.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),203.53,excess (003) variance,34.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),206.76,excess (003) variance,18.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),209.99,excess (003) variance,9.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),213.22,excess (003) variance,8.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),216.45,excess (003) variance,6.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),219.68,excess (003) variance,6.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),222.91,excess (003) variance,6.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),226.14,excess (003) variance,5.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),229.37,excess (003) variance,4.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),232.6,excess (003) variance,5.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),235.84,excess (003) variance,3.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),239.07,excess (003) variance,5.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),242.3,excess (003) variance,4.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),245.53,excess (003) variance,2.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),248.76,excess (003) variance,2.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),251.99,excess (003) variance,2.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),255.22,excess (003) variance,4.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),258.45,excess (003) variance,2.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),261.68,excess (003) variance,2.2,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),264.91,excess (003) variance,2.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),268.14,excess (003) variance,2.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),271.37,excess (003) variance,3.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),274.6,excess (003) variance,2.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),277.83,excess (003) variance,2.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),281.06,excess (003) variance,4.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),284.29,excess (003) variance,3.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),287.52,excess (003) variance,3.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),290.76,excess (003) variance,5.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),293.99,excess (003) variance,3.9,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),297.22,excess (003) variance,6.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),300.45,excess (003) variance,6.5,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),303.68,excess (003) variance,8.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),306.91,excess (003) variance,7.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),310.14,excess (003) variance,9.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),313.37,excess (003) variance,12.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),316.6,excess (003) variance,11.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),319.83,excess (003) variance,14.4,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),323.06,excess (003) variance,17.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),326.29,excess (003) variance,16.6,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),329.52,excess (003) variance,20.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),332.75,excess (003) variance,22.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),335.98,excess (003) variance,22.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),339.21,excess (003) variance,25.0,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),342.45,excess (003) variance,26.8,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),345.68,excess (003) variance,26.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),348.91,excess (003) variance,26.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),352.14,excess (003) variance,25.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),355.37,excess (003) variance,21.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),358.6,excess (003) variance,13.3,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),361.83,excess (003) variance,10.1,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. 2c,LiDFP,accumulated capacity (mAh/g),365.06,excess (003) variance,6.7,(deg 2theta)^2 x 1e4,카드 산술,양 끝 네 점으로 바탕 직선 · 최대의 8% 위 구간의 둘째 모멘트 · 충전 전 값을 뺌
+Fig. S16b,"bare, 72 h stored powder",scan number,1,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,2,excess (003) variance,0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,3,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,4,excess (003) variance,0.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,5,excess (003) variance,3.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,6,excess (003) variance,4.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,7,excess (003) variance,4.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,8,excess (003) variance,8.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,9,excess (003) variance,11.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,10,excess (003) variance,12.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,11,excess (003) variance,17.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,12,excess (003) variance,18.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,13,excess (003) variance,22.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,14,excess (003) variance,27.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,15,excess (003) variance,29.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,16,excess (003) variance,33.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,17,excess (003) variance,34.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,18,excess (003) variance,41.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,19,excess (003) variance,47.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,20,excess (003) variance,53.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,21,excess (003) variance,56.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,22,excess (003) variance,63.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,23,excess (003) variance,71.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,24,excess (003) variance,80.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,25,excess (003) variance,85.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,26,excess (003) variance,93.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,27,excess (003) variance,105.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,28,excess (003) variance,112.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,29,excess (003) variance,119.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,30,excess (003) variance,125.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,31,excess (003) variance,139.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,32,excess (003) variance,146.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,33,excess (003) variance,162.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,34,excess (003) variance,171.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,35,excess (003) variance,174.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,36,excess (003) variance,179.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,37,excess (003) variance,190.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,38,excess (003) variance,194.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,39,excess (003) variance,211.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,40,excess (003) variance,210.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,41,excess (003) variance,203.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,42,excess (003) variance,208.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,43,excess (003) variance,199.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,44,excess (003) variance,202.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,45,excess (003) variance,188.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,46,excess (003) variance,183.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,47,excess (003) variance,177.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,48,excess (003) variance,163.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,49,excess (003) variance,154.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,50,excess (003) variance,138.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,51,excess (003) variance,121.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,52,excess (003) variance,114.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,53,excess (003) variance,108.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,54,excess (003) variance,98.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,55,excess (003) variance,93.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,56,excess (003) variance,88.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,57,excess (003) variance,80.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,58,excess (003) variance,81.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,59,excess (003) variance,96.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,60,excess (003) variance,113.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,61,excess (003) variance,128.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,62,excess (003) variance,123.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,63,excess (003) variance,95.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,64,excess (003) variance,69.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,65,excess (003) variance,63.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,66,excess (003) variance,46.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,67,excess (003) variance,34.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,68,excess (003) variance,16.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,69,excess (003) variance,11.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,70,excess (003) variance,11.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,71,excess (003) variance,11.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,72,excess (003) variance,8.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,73,excess (003) variance,8.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,74,excess (003) variance,7.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,75,excess (003) variance,7.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,76,excess (003) variance,8.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,77,excess (003) variance,8.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,78,excess (003) variance,8.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,79,excess (003) variance,8.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,80,excess (003) variance,8.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,81,excess (003) variance,8.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,82,excess (003) variance,8.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,83,excess (003) variance,10.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,84,excess (003) variance,11.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,85,excess (003) variance,12.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,86,excess (003) variance,12.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,87,excess (003) variance,16.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,88,excess (003) variance,19.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,89,excess (003) variance,17.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,90,excess (003) variance,21.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,91,excess (003) variance,20.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,92,excess (003) variance,23.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,93,excess (003) variance,28.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,94,excess (003) variance,30.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,95,excess (003) variance,29.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,96,excess (003) variance,34.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,97,excess (003) variance,39.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,98,excess (003) variance,44.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,99,excess (003) variance,47.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,100,excess (003) variance,51.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,101,excess (003) variance,55.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,102,excess (003) variance,56.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,103,excess (003) variance,57.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,104,excess (003) variance,53.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,105,excess (003) variance,54.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S16b,"bare, 72 h stored powder",scan number,106,excess (003) variance,47.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,1,excess (003) variance,0.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,2,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,3,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,4,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,5,excess (003) variance,0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,6,excess (003) variance,0.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,7,excess (003) variance,0.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,8,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,9,excess (003) variance,0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,10,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,11,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,12,excess (003) variance,0.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,13,excess (003) variance,0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,14,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,15,excess (003) variance,-0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,16,excess (003) variance,0.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,17,excess (003) variance,-0.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,18,excess (003) variance,0.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,19,excess (003) variance,0.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,20,excess (003) variance,0.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,21,excess (003) variance,3.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,22,excess (003) variance,4.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,23,excess (003) variance,7.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,24,excess (003) variance,8.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,25,excess (003) variance,11.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,26,excess (003) variance,12.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,27,excess (003) variance,16.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,28,excess (003) variance,17.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,29,excess (003) variance,21.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,30,excess (003) variance,22.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,31,excess (003) variance,26.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,32,excess (003) variance,31.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,33,excess (003) variance,32.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,34,excess (003) variance,37.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,35,excess (003) variance,43.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,36,excess (003) variance,40.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,37,excess (003) variance,50.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,38,excess (003) variance,52.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,39,excess (003) variance,54.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,40,excess (003) variance,63.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,41,excess (003) variance,68.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,42,excess (003) variance,70.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,43,excess (003) variance,81.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,44,excess (003) variance,84.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,45,excess (003) variance,95.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,46,excess (003) variance,99.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,47,excess (003) variance,107.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,48,excess (003) variance,116.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,49,excess (003) variance,119.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,50,excess (003) variance,127.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,51,excess (003) variance,129.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,52,excess (003) variance,137.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,53,excess (003) variance,140.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,54,excess (003) variance,145.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,55,excess (003) variance,149.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,56,excess (003) variance,149.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,57,excess (003) variance,149.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,58,excess (003) variance,142.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,59,excess (003) variance,140.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,60,excess (003) variance,132.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,61,excess (003) variance,137.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,62,excess (003) variance,110.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,63,excess (003) variance,98.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,64,excess (003) variance,93.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,65,excess (003) variance,75.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,66,excess (003) variance,70.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,67,excess (003) variance,52.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,68,excess (003) variance,48.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,69,excess (003) variance,43.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,70,excess (003) variance,31.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,71,excess (003) variance,31.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,72,excess (003) variance,31.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,73,excess (003) variance,33.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,74,excess (003) variance,37.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,75,excess (003) variance,49.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,76,excess (003) variance,65.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,77,excess (003) variance,80.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,78,excess (003) variance,84.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,79,excess (003) variance,78.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,80,excess (003) variance,68.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,81,excess (003) variance,65.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,82,excess (003) variance,56.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,83,excess (003) variance,49.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,84,excess (003) variance,43.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,85,excess (003) variance,40.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,86,excess (003) variance,35.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,87,excess (003) variance,33.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,88,excess (003) variance,32.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,89,excess (003) variance,27.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,90,excess (003) variance,24.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,91,excess (003) variance,24.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,92,excess (003) variance,21.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,93,excess (003) variance,17.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,94,excess (003) variance,18.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,95,excess (003) variance,16.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,96,excess (003) variance,15.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,97,excess (003) variance,14.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,98,excess (003) variance,14.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,99,excess (003) variance,13.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,100,excess (003) variance,12.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,101,excess (003) variance,10.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,102,excess (003) variance,9.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,103,excess (003) variance,10.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,104,excess (003) variance,10.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,105,excess (003) variance,10.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,106,excess (003) variance,8.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,107,excess (003) variance,9.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,108,excess (003) variance,9.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,109,excess (003) variance,10.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,110,excess (003) variance,6.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,111,excess (003) variance,7.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,112,excess (003) variance,5.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,113,excess (003) variance,5.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,114,excess (003) variance,4.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,115,excess (003) variance,4.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,116,excess (003) variance,4.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,117,excess (003) variance,3.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,118,excess (003) variance,5.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,119,excess (003) variance,6.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,120,excess (003) variance,6.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,121,excess (003) variance,9.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,122,excess (003) variance,12.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,123,excess (003) variance,14.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,124,excess (003) variance,17.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,125,excess (003) variance,17.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,126,excess (003) variance,19.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,127,excess (003) variance,24.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,128,excess (003) variance,32.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,129,excess (003) variance,34.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,130,excess (003) variance,40.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,131,excess (003) variance,42.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,132,excess (003) variance,49.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,133,excess (003) variance,56.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,134,excess (003) variance,63.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,135,excess (003) variance,67.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,136,excess (003) variance,72.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,137,excess (003) variance,78.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,138,excess (003) variance,85.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,139,excess (003) variance,86.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,140,excess (003) variance,90.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,141,excess (003) variance,91.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,142,excess (003) variance,88.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,143,excess (003) variance,83.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,144,excess (003) variance,80.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,145,excess (003) variance,70.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,146,excess (003) variance,66.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,147,excess (003) variance,58.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,148,excess (003) variance,57.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,149,excess (003) variance,54.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,150,excess (003) variance,51.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,151,excess (003) variance,45.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,152,excess (003) variance,44.1,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,153,excess (003) variance,39.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,154,excess (003) variance,38.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,155,excess (003) variance,36.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,156,excess (003) variance,35.2,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,157,excess (003) variance,34.7,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,158,excess (003) variance,33.4,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,159,excess (003) variance,28.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,160,excess (003) variance,28.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,161,excess (003) variance,26.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,162,excess (003) variance,26.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,163,excess (003) variance,25.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,164,excess (003) variance,24.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,165,excess (003) variance,24.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,166,excess (003) variance,21.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,167,excess (003) variance,21.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,168,excess (003) variance,19.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,169,excess (003) variance,19.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,170,excess (003) variance,18.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,171,excess (003) variance,17.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,172,excess (003) variance,17.5,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,173,excess (003) variance,15.6,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,174,excess (003) variance,14.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,175,excess (003) variance,15.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,176,excess (003) variance,13.8,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,177,excess (003) variance,13.3,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,178,excess (003) variance,13.0,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. S33a,"bare, 2 h rests (caption: fresh)",scan number,179,excess (003) variance,12.9,(deg 2theta)^2 x 1e4,카드 산술,같은 셈 · 가로축은 무늬 번호 (충전 시작 = 17 번째 ±1 · 충전 끝 = 78–79 번째 · 방전 시작 = 101 번째)
+Fig. 4h,LiDFP / bare,GITT step,1,ratio of (dEs/dEt)^2,1.03,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,2,ratio of (dEs/dEt)^2,1.113,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,3,ratio of (dEs/dEt)^2,1.198,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,4,ratio of (dEs/dEt)^2,1.24,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,5,ratio of (dEs/dEt)^2,1.271,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,6,ratio of (dEs/dEt)^2,1.297,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,7,ratio of (dEs/dEt)^2,1.25,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,8,ratio of (dEs/dEt)^2,1.195,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,9,ratio of (dEs/dEt)^2,1.304,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,10,ratio of (dEs/dEt)^2,1.228,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,11,ratio of (dEs/dEt)^2,1.288,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,12,ratio of (dEs/dEt)^2,1.276,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,13,ratio of (dEs/dEt)^2,1.254,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,14,ratio of (dEs/dEt)^2,1.229,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,15,ratio of (dEs/dEt)^2,1.307,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,16,ratio of (dEs/dEt)^2,1.217,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,17,ratio of (dEs/dEt)^2,1.303,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,18,ratio of (dEs/dEt)^2,1.188,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,19,ratio of (dEs/dEt)^2,1.245,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,20,ratio of (dEs/dEt)^2,1.181,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,21,ratio of (dEs/dEt)^2,1.177,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,22,ratio of (dEs/dEt)^2,1.231,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,23,ratio of (dEs/dEt)^2,1.218,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,24,ratio of (dEs/dEt)^2,1.109,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,25,ratio of (dEs/dEt)^2,1.139,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,26,ratio of (dEs/dEt)^2,1.281,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,27,ratio of (dEs/dEt)^2,1.171,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,28,ratio of (dEs/dEt)^2,1.156,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,29,ratio of (dEs/dEt)^2,1.311,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,30,ratio of (dEs/dEt)^2,1.096,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,31,ratio of (dEs/dEt)^2,1.403,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,32,ratio of (dEs/dEt)^2,1.281,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,33,ratio of (dEs/dEt)^2,1.395,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,34,ratio of (dEs/dEt)^2,1.366,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,35,ratio of (dEs/dEt)^2,1.267,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,36,ratio of (dEs/dEt)^2,1.607,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,37,ratio of (dEs/dEt)^2,1.337,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,38,ratio of (dEs/dEt)^2,1.752,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,39,ratio of (dEs/dEt)^2,1.727,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,40,ratio of (dEs/dEt)^2,1.758,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,41,ratio of (dEs/dEt)^2,2.327,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,42,ratio of (dEs/dEt)^2,2.367,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,43,ratio of (dEs/dEt)^2,3.065,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,44,ratio of (dEs/dEt)^2,3.729,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,45,ratio of (dEs/dEt)^2,5.218,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,46,ratio of (dEs/dEt)^2,8.8,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,47,ratio of (dEs/dEt)^2,15.713,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,48,ratio of (dEs/dEt)^2,32.871,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,49,ratio of (dEs/dEt)^2,61.441,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,50,ratio of (dEs/dEt)^2,59.378,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,51,ratio of (dEs/dEt)^2,60.824,-,카드 산술,원자료 두 열의 비
+Fig. 4h,LiDFP / bare,GITT step,52,ratio of (dEs/dEt)^2,51.319,-,카드 산술,원자료 두 열의 비
+Fig. 4e,bare,statistic,slope through origin,value,0.1318,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,"slope, two largest removed",value,0.08,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,Pearson r,value,0.7905,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,"Pearson r, two largest removed",value,0.6547,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,sum loss / sum area,value,0.08,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,median fraction,value,0.0259,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,mean fraction,value,0.0614,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,standard deviation,value,0.0904,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,coefficient of variation,value,1.4708,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,bare,statistic,share of particles with zero loss,value,0.238,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4f,bare,statistic,slope through origin,value,4.65,px,카드 산술,500 입자 · 기공 부피 / 접촉 잃은 넓이
+Fig. 4f,bare,statistic,"slope, largest one removed",value,3.398,px,카드 산술,500 입자 · 기공 부피 / 접촉 잃은 넓이
+Fig. 4f,bare,statistic,"slope, two largest removed",value,3.717,px,카드 산술,500 입자 · 기공 부피 / 접촉 잃은 넓이
+Fig. 4e,LiDFP,statistic,slope through origin,value,0.2549,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,"slope, two largest removed",value,0.2315,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,Pearson r,value,0.8963,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,"Pearson r, two largest removed",value,0.8329,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,sum loss / sum area,value,0.2121,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,median fraction,value,0.1445,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,mean fraction,value,0.1762,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,standard deviation,value,0.1487,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,coefficient of variation,value,0.8442,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4e,LiDFP,statistic,share of particles with zero loss,value,0.068,-,카드 산술,500 입자 · 접촉 잃은 넓이 / 겉넓이
+Fig. 4f,LiDFP,statistic,slope through origin,value,3.366,px,카드 산술,500 입자 · 기공 부피 / 접촉 잃은 넓이
+Fig. 4f,LiDFP,statistic,"slope, largest one removed",value,3.601,px,카드 산술,500 입자 · 기공 부피 / 접촉 잃은 넓이
+Fig. 4f,LiDFP,statistic,"slope, two largest removed",value,3.657,px,카드 산술,500 입자 · 기공 부피 / 접촉 잃은 넓이
+Fig. 2g,bare,statistic,SOC 40 mean,value,8368.593,eV,카드 산술,히스토그램 1001 칸
+Fig. 2g,bare,statistic,SOC 40 standard deviation,value,0.749,eV,카드 산술,히스토그램 1001 칸
+Fig. 2g,bare,statistic,SOC 40 pixels,value,346100.0,px,카드 산술,가장 작은 0 아닌 칸이 화소 하나라는 전제
+Fig. 2g,LiDFP,statistic,SOC 40 mean,value,8368.771,eV,카드 산술,히스토그램 1001 칸
+Fig. 2g,LiDFP,statistic,SOC 40 standard deviation,value,0.388,eV,카드 산술,히스토그램 1001 칸
+Fig. 2g,LiDFP,statistic,SOC 40 pixels,value,281100.0,px,카드 산술,가장 작은 0 아닌 칸이 화소 하나라는 전제
+Fig. 2h,bare,statistic,SOC 80 mean,value,8369.648,eV,카드 산술,히스토그램 1001 칸
+Fig. 2h,bare,statistic,SOC 80 standard deviation,value,0.554,eV,카드 산술,히스토그램 1001 칸
+Fig. 2h,bare,statistic,SOC 80 pixels,value,201800.0,px,카드 산술,가장 작은 0 아닌 칸이 화소 하나라는 전제
+Fig. 2h,LiDFP,statistic,SOC 80 mean,value,8370.278,eV,카드 산술,히스토그램 1001 칸
+Fig. 2h,LiDFP,statistic,SOC 80 standard deviation,value,0.227,eV,카드 산술,히스토그램 1001 칸
+Fig. 2h,LiDFP,statistic,SOC 80 pixels,value,116800.0,px,카드 산술,가장 작은 0 아닌 칸이 화소 하나라는 전제
+Fig. 2i,bare,statistic,end of discharge mean,value,8368.196,eV,카드 산술,히스토그램 1001 칸
+Fig. 2i,bare,statistic,end of discharge standard deviation,value,0.547,eV,카드 산술,히스토그램 1001 칸
+Fig. 2i,bare,statistic,end of discharge pixels,value,687700.0,px,카드 산술,가장 작은 0 아닌 칸이 화소 하나라는 전제
+Fig. 2i,LiDFP,statistic,end of discharge mean,value,8367.824,eV,카드 산술,히스토그램 1001 칸
+Fig. 2i,LiDFP,statistic,end of discharge standard deviation,value,0.344,eV,카드 산술,히스토그램 1001 칸
+Fig. 2i,LiDFP,statistic,end of discharge pixels,value,385700.0,px,카드 산술,가장 작은 0 아닌 칸이 화소 하나라는 전제
+Fig. 4f,bare,statistic,sum pore volume / sum loss area,value,4.447,px,카드 산술,500 입자 · 기공 부피의 합 / 접촉 잃은 넓이의 합
+Fig. 4f,bare,statistic,"sum pore volume / sum loss area, largest-loss one removed",value,4.248,px,카드 산술,500 입자 · 기공 부피의 합 / 접촉 잃은 넓이의 합
+Fig. S31b,bare,statistic,"pores per particle, mean",value,6.64,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,bare,statistic,"pores per particle, median",value,2.0,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,bare,statistic,pores per 1000 px of loss area,value,39.3,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,bare,statistic,slope through origin (pores / 1000 px),value,6.33,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,bare,statistic,"slope, largest-loss one removed",value,8.67,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. 4f,LiDFP,statistic,sum pore volume / sum loss area,value,3.799,px,카드 산술,500 입자 · 기공 부피의 합 / 접촉 잃은 넓이의 합
+Fig. 4f,LiDFP,statistic,"sum pore volume / sum loss area, largest-loss one removed",value,3.85,px,카드 산술,500 입자 · 기공 부피의 합 / 접촉 잃은 넓이의 합
+Fig. S31b,LiDFP,statistic,"pores per particle, mean",value,16.52,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,LiDFP,statistic,"pores per particle, median",value,8.0,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,LiDFP,statistic,pores per 1000 px of loss area,value,37.5,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,LiDFP,statistic,slope through origin (pores / 1000 px),value,9.28,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31b,LiDFP,statistic,"slope, largest-loss one removed",value,9.41,-,카드 산술,500 입자 · 기공 부피 ↔ 기공 수
+Fig. S31a,bare,statistic,sum pore surface area / sum loss area,value,2.314,-,카드 산술,500 입자 · 기공 겉넓이의 합 / 접촉 잃은 넓이의 합
+Fig. S31a,LiDFP,statistic,sum pore surface area / sum loss area,value,2.097,-,카드 산술,500 입자 · 기공 겉넓이의 합 / 접촉 잃은 넓이의 합
