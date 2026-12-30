@@ -1,0 +1,2865 @@
+{
+ "schema": "sib_red_set/v1",
+ "단계": 1,
+ "_설명": "SIB 환원 차례 1 단계 (작은 덩어리) 의 시작 구조 — 결과가 아니다. 상태는 끝난 구조에서 다시 가른다. 결합 이름: c = 카보닐 탄소와 산소 사이 · e = 그 산소와 알킬 (알켄) 탄소 사이 · f = C–F 나 P–F.",
+ "만든_법": {
+  "도구": "tools/sib/red_starts.py",
+  "g-xTB": {
+   "덩어리": [
+    "--gxtb"
+   ],
+   "맨 분자": [
+    "--gxtb",
+    "--cosmo",
+    "acetonitrile"
+   ]
+  }
+ },
+ "카드": "db/properties/sib_reduction_order_estimand_2026_12_30.json",
+ "rule": {
+  "near_kcal": 1.0,
+  "keep": 2,
+  "lam_out": [
+   0.5,
+   1.0
+  ],
+  "k0": [
+   1.0,
+   0.01
+  ],
+  "eps": [
+   30.0,
+   10.0,
+   65.0
+  ],
+  "Eabs": {
+   "Na": 1.73,
+   "Li": 1.4
+  },
+  "order_V": 0.15,
+  "pair_err_V": 0.1,
+  "core_err_V": 0.05,
+  "spin_b": 0.8,
+  "spin_a": 0.5,
+  "flat_deg": 350.0,
+  "imag_ts": -100.0,
+  "imag_min": -30.0,
+  "broken": 1.3,
+  "touch": {
+   "Na": 2.6,
+   "Li": 2.3
+  },
+  "g0": {
+   "fec": -0.12,
+   "mfdmc": -0.23,
+   "dfdmc": 0.14,
+   "tfdmc": 0.36
+  },
+  "g0_tol": 0.08,
+  "g0_ref": 1.46
+ },
+ "species": [
+  {
+   "name": "g0_fec",
+   "말": "맨 FEC (G0)",
+   "mol_name": "fec",
+   "cation": null,
+   "atoms": [
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "env": [],
+   "carbonyl": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     1,
+     2,
+     1.325
+    ],
+    "e1": [
+     2,
+     3,
+     1.4303
+    ],
+    "c2": [
+     1,
+     6,
+     1.343
+    ],
+    "e2": [
+     6,
+     4,
+     1.3912
+    ],
+    "f": [
+     4,
+     5,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "g0_mfdmc",
+   "말": "맨 MFDMC (G0)",
+   "mol_name": "mfdmc",
+   "cation": null,
+   "atoms": [
+    "F",
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "env": [],
+   "carbonyl": [
+    4,
+    3,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     3,
+     2,
+     1.3372
+    ],
+    "e1": [
+     2,
+     1,
+     1.4001
+    ],
+    "c2": [
+     3,
+     5,
+     1.3175
+    ],
+    "e2": [
+     5,
+     6,
+     1.4481
+    ],
+    "f": [
+     0,
+     1,
+     1.3753
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "g0_dfdmc",
+   "말": "맨 DFDMC (G0)",
+   "mol_name": "dfdmc",
+   "cation": null,
+   "atoms": [
+    "F",
+    "C",
+    "F",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "env": [],
+   "carbonyl": [
+    5,
+    4,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     4,
+     3,
+     1.3425
+    ],
+    "e1": [
+     3,
+     1,
+     1.3747
+    ],
+    "c2": [
+     4,
+     6,
+     1.3165
+    ],
+    "e2": [
+     6,
+     7,
+     1.4462
+    ],
+    "f": [
+     1,
+     2,
+     1.344
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "g0_tfdmc",
+   "말": "맨 TFDMC (G0)",
+   "mol_name": "tfdmc",
+   "cation": null,
+   "atoms": [
+    "F",
+    "C",
+    "F",
+    "F",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "env": [],
+   "carbonyl": [
+    6,
+    5,
+    4,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     5,
+     4,
+     1.356
+    ],
+    "e1": [
+     4,
+     1,
+     1.3617
+    ],
+    "c2": [
+     5,
+     7,
+     1.3123
+    ],
+    "e2": [
+     7,
+     8,
+     1.4507
+    ],
+    "f": [
+     1,
+     3,
+     1.3263
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "na_ec",
+   "말": "에틸렌 카보네이트 + Na⁺",
+   "mol_name": "ec",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.329
+    ],
+    "e1": [
+     3,
+     4,
+     1.437
+    ],
+    "c2": [
+     2,
+     6,
+     1.329
+    ],
+    "e2": [
+     6,
+     5,
+     1.4372
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": true,
+   "cc": true
+  },
+  {
+   "name": "na_fec",
+   "말": "플루오로에틸렌 카보네이트 + Na⁺",
+   "mol_name": "fec",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.325
+    ],
+    "e1": [
+     3,
+     4,
+     1.4303
+    ],
+    "c2": [
+     2,
+     7,
+     1.343
+    ],
+    "e2": [
+     7,
+     5,
+     1.3912
+    ],
+    "f": [
+     5,
+     6,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": true
+  },
+  {
+   "name": "na_pc",
+   "말": "프로필렌 카보네이트 + Na⁺",
+   "mol_name": "pc",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.3304
+    ],
+    "e1": [
+     3,
+     4,
+     1.4356
+    ],
+    "c2": [
+     2,
+     7,
+     1.329
+    ],
+    "e2": [
+     7,
+     5,
+     1.4417
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na_emc",
+   "말": "에틸 메틸 카보네이트 + Na⁺",
+   "mol_name": "emc",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "env": [],
+   "carbonyl": [
+    4,
+    3,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     3,
+     2,
+     1.3228
+    ],
+    "e1": [
+     2,
+     1,
+     1.4453
+    ],
+    "c2": [
+     3,
+     5,
+     1.3205
+    ],
+    "e2": [
+     5,
+     6,
+     1.4499
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": true
+  },
+  {
+   "name": "na_dmc",
+   "말": "다이메틸 카보네이트 + Na⁺",
+   "mol_name": "dmc",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [],
+   "carbonyl": [
+    4,
+    3,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     3,
+     2,
+     1.3225
+    ],
+    "e1": [
+     2,
+     1,
+     1.445
+    ],
+    "c2": [
+     3,
+     5,
+     1.3224
+    ],
+    "e2": [
+     5,
+     6,
+     1.445
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na_vc",
+   "말": "바이닐렌 카보네이트 + Na⁺",
+   "mol_name": "vc",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.3411
+    ],
+    "e1": [
+     3,
+     4,
+     1.3853
+    ],
+    "c2": [
+     2,
+     6,
+     1.3397
+    ],
+    "e2": [
+     6,
+     5,
+     1.3853
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na2_pf6",
+   "말": "육플루오로인산 이온 + Na⁺ 둘",
+   "mol_name": "pf6",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "Na",
+    "P",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F"
+   ],
+   "metal": [
+    0,
+    1
+   ],
+   "mol": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "env": [],
+   "carbonyl": null,
+   "bonds": {
+    "f1": [
+     2,
+     3,
+     1.6073
+    ],
+    "f2": [
+     2,
+     4,
+     1.6073
+    ],
+    "f3": [
+     2,
+     5,
+     1.6073
+    ],
+    "f4": [
+     2,
+     6,
+     1.6073
+    ],
+    "f5": [
+     2,
+     7,
+     1.6073
+    ],
+    "f6": [
+     2,
+     8,
+     1.6073
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na3_pf6_2",
+   "말": "육플루오로인산 이온 둘 + Na⁺ 셋 (짝을 이룬 염)",
+   "mol_name": "pf6",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "Na",
+    "Na",
+    "P",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "P",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F"
+   ],
+   "metal": [
+    0,
+    1,
+    2
+   ],
+   "mol": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "env": [],
+   "carbonyl": null,
+   "bonds": {
+    "f1": [
+     3,
+     4,
+     1.5683
+    ],
+    "f2": [
+     3,
+     5,
+     1.6484
+    ],
+    "f3": [
+     3,
+     6,
+     1.5683
+    ],
+    "f4": [
+     3,
+     7,
+     1.6484
+    ],
+    "f5": [
+     3,
+     8,
+     1.5683
+    ],
+    "f6": [
+     3,
+     9,
+     1.6484
+    ],
+    "f7": [
+     10,
+     11,
+     1.6484
+    ],
+    "f8": [
+     10,
+     12,
+     1.5683
+    ],
+    "f9": [
+     10,
+     13,
+     1.6484
+    ],
+    "f10": [
+     10,
+     14,
+     1.5683
+    ],
+    "f11": [
+     10,
+     15,
+     1.6484
+    ],
+    "f12": [
+     10,
+     16,
+     1.5683
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "li_ec",
+   "말": "에틸렌 카보네이트 + Li⁺",
+   "mol_name": "ec",
+   "cation": "Li",
+   "atoms": [
+    "Li",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.329
+    ],
+    "e1": [
+     3,
+     4,
+     1.437
+    ],
+    "c2": [
+     2,
+     6,
+     1.329
+    ],
+    "e2": [
+     6,
+     5,
+     1.4372
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "li_fec",
+   "말": "플루오로에틸렌 카보네이트 + Li⁺",
+   "mol_name": "fec",
+   "cation": "Li",
+   "atoms": [
+    "Li",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.325
+    ],
+    "e1": [
+     3,
+     4,
+     1.4303
+    ],
+    "c2": [
+     2,
+     7,
+     1.343
+    ],
+    "e2": [
+     7,
+     5,
+     1.3912
+    ],
+    "f": [
+     5,
+     6,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "bare_ec",
+   "말": "맨 EC",
+   "mol_name": "ec",
+   "cation": null,
+   "atoms": [
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "env": [],
+   "carbonyl": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     1,
+     2,
+     1.329
+    ],
+    "e1": [
+     2,
+     3,
+     1.437
+    ],
+    "c2": [
+     1,
+     5,
+     1.329
+    ],
+    "e2": [
+     5,
+     4,
+     1.4372
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "bare_fec",
+   "말": "맨 FEC",
+   "mol_name": "fec",
+   "cation": null,
+   "atoms": [
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "env": [],
+   "carbonyl": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     1,
+     2,
+     1.325
+    ],
+    "e1": [
+     2,
+     3,
+     1.4303
+    ],
+    "c2": [
+     1,
+     6,
+     1.343
+    ],
+    "e2": [
+     6,
+     4,
+     1.3912
+    ],
+    "f": [
+     4,
+     5,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "bare_pc",
+   "말": "맨 PC",
+   "mol_name": "pc",
+   "cation": null,
+   "atoms": [
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [],
+   "carbonyl": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     1,
+     2,
+     1.3304
+    ],
+    "e1": [
+     2,
+     3,
+     1.4356
+    ],
+    "c2": [
+     1,
+     6,
+     1.329
+    ],
+    "e2": [
+     6,
+     4,
+     1.4417
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "bare_emc",
+   "말": "맨 EMC",
+   "mol_name": "emc",
+   "cation": null,
+   "atoms": [
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "env": [],
+   "carbonyl": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     1,
+     1.3228
+    ],
+    "e1": [
+     1,
+     0,
+     1.4453
+    ],
+    "c2": [
+     2,
+     4,
+     1.3205
+    ],
+    "e2": [
+     4,
+     5,
+     1.4499
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "bare_dmc",
+   "말": "맨 DMC",
+   "mol_name": "dmc",
+   "cation": null,
+   "atoms": [
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "env": [],
+   "carbonyl": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     1,
+     1.3225
+    ],
+    "e1": [
+     1,
+     0,
+     1.445
+    ],
+    "c2": [
+     2,
+     4,
+     1.3224
+    ],
+    "e2": [
+     4,
+     5,
+     1.445
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "bare_vc",
+   "말": "맨 VC",
+   "mol_name": "vc",
+   "cation": null,
+   "atoms": [
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "env": [],
+   "carbonyl": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     1,
+     2,
+     1.3411
+    ],
+    "e1": [
+     2,
+     3,
+     1.3853
+    ],
+    "c2": [
+     1,
+     5,
+     1.3397
+    ],
+    "e2": [
+     5,
+     4,
+     1.3853
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": false,
+   "cc": false
+  }
+ ],
+ "starts": [
+  {
+   "id": "g0_fec__z1",
+   "species": "g0_fec",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_fec__ze1",
+   "species": "g0_fec",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_fec__ze2",
+   "species": "g0_fec",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_mfdmc__z1",
+   "species": "g0_mfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_mfdmc__z2",
+   "species": "g0_mfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_mfdmc__ze1",
+   "species": "g0_mfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_mfdmc__ze2",
+   "species": "g0_mfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_dfdmc__z1",
+   "species": "g0_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_dfdmc__z2",
+   "species": "g0_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_dfdmc__ze1",
+   "species": "g0_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_dfdmc__ze2",
+   "species": "g0_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_tfdmc__z1",
+   "species": "g0_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_tfdmc__z2",
+   "species": "g0_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0_tfdmc__ze1",
+   "species": "g0_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0_tfdmc__ze2",
+   "species": "g0_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__p1",
+   "species": "na_ec",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_ec__b1",
+   "species": "na_ec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__b2",
+   "species": "na_ec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__b3",
+   "species": "na_ec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__t1_c1",
+   "species": "na_ec",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__t2_c1",
+   "species": "na_ec",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__o1_c1",
+   "species": "na_ec",
+   "kind": "o",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__t1_e1",
+   "species": "na_ec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__t2_e1",
+   "species": "na_ec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec__o1_e1",
+   "species": "na_ec",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__p1",
+   "species": "na_fec",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_fec__b1",
+   "species": "na_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__b2",
+   "species": "na_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__b3",
+   "species": "na_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__b4",
+   "species": "na_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t1_c1",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t1_e1",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t2_e1",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__o1_e1",
+   "species": "na_fec",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t1_c2",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t1_e2",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__o1_e2",
+   "species": "na_fec",
+   "kind": "o",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t1_f",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t2_f",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__t3_f",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__o1_f",
+   "species": "na_fec",
+   "kind": "o",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__p1",
+   "species": "na_pc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_pc__p2",
+   "species": "na_pc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_pc__b1",
+   "species": "na_pc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__b2",
+   "species": "na_pc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__b3",
+   "species": "na_pc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__b4",
+   "species": "na_pc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__b5",
+   "species": "na_pc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t1_c1",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t2_c1",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t3_c1",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__o1_c1",
+   "species": "na_pc",
+   "kind": "o",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t1_e1",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t2_e1",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t3_e1",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__o1_e1",
+   "species": "na_pc",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t1_c2",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t2_c2",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t3_c2",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__o1_c2",
+   "species": "na_pc",
+   "kind": "o",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t1_e2",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t2_e2",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__t3_e2",
+   "species": "na_pc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_pc__o1_e2",
+   "species": "na_pc",
+   "kind": "o",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__p1",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__p2",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__p3",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__p4",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__b1",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__b2",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__b3",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__b4",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__b5",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__b6",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t1_c1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t1_e1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t2_e1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t3_e1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__o1_e1",
+   "species": "na_emc",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t1_c2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t1_e2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t2_e2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__t3_e2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__o1_e2",
+   "species": "na_emc",
+   "kind": "o",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__p1",
+   "species": "na_dmc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_dmc__p2",
+   "species": "na_dmc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_dmc__b1",
+   "species": "na_dmc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__b2",
+   "species": "na_dmc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__b3",
+   "species": "na_dmc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__b4",
+   "species": "na_dmc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__t1_c1",
+   "species": "na_dmc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__t1_e1",
+   "species": "na_dmc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__t2_e1",
+   "species": "na_dmc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__o1_e1",
+   "species": "na_dmc",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__t1_c2",
+   "species": "na_dmc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__t1_e2",
+   "species": "na_dmc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__t2_e2",
+   "species": "na_dmc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_dmc__o1_e2",
+   "species": "na_dmc",
+   "kind": "o",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__p1",
+   "species": "na_vc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_vc__b1",
+   "species": "na_vc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__b2",
+   "species": "na_vc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__t1_c1",
+   "species": "na_vc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__o1_c1",
+   "species": "na_vc",
+   "kind": "o",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__t1_e1",
+   "species": "na_vc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__t2_e1",
+   "species": "na_vc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__t3_e1",
+   "species": "na_vc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__o1_e1",
+   "species": "na_vc",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na2_pf6__p1",
+   "species": "na2_pf6",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na2_pf6__p2",
+   "species": "na2_pf6",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na2_pf6__t1_f6",
+   "species": "na2_pf6",
+   "kind": "t",
+   "bond": "f6",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na2_pf6__t2_f6",
+   "species": "na2_pf6",
+   "kind": "t",
+   "bond": "f6",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na2_pf6__t1_f4",
+   "species": "na2_pf6",
+   "kind": "t",
+   "bond": "f4",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na2_pf6__t2_f4",
+   "species": "na2_pf6",
+   "kind": "t",
+   "bond": "f4",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na2_pf6__o1_f6",
+   "species": "na2_pf6",
+   "kind": "o",
+   "bond": "f6",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__p1",
+   "species": "na3_pf6_2",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na3_pf6_2__p2",
+   "species": "na3_pf6_2",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na3_pf6_2__t1_f5",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f5",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__t2_f5",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f5",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__t1_f6",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f6",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__t2_f6",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f6",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__o1_f6",
+   "species": "na3_pf6_2",
+   "kind": "o",
+   "bond": "f6",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__o1_f5",
+   "species": "na3_pf6_2",
+   "kind": "o",
+   "bond": "f5",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__p1",
+   "species": "li_ec",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "li_ec__b1",
+   "species": "li_ec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__b2",
+   "species": "li_ec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__b3",
+   "species": "li_ec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__t1_c1",
+   "species": "li_ec",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__t2_c1",
+   "species": "li_ec",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__o1_c1",
+   "species": "li_ec",
+   "kind": "o",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__t1_e1",
+   "species": "li_ec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__o1_e1",
+   "species": "li_ec",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__p1",
+   "species": "li_fec",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "li_fec__b1",
+   "species": "li_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__b2",
+   "species": "li_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__b3",
+   "species": "li_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__b4",
+   "species": "li_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__b5",
+   "species": "li_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__b6",
+   "species": "li_fec",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t1_c1",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__o1_c1",
+   "species": "li_fec",
+   "kind": "o",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t1_e1",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__o1_e1",
+   "species": "li_fec",
+   "kind": "o",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t1_c2",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t2_c2",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__o1_c2",
+   "species": "li_fec",
+   "kind": "o",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t1_e2",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t2_e2",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__o1_e2",
+   "species": "li_fec",
+   "kind": "o",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t1_f",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t2_f",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__t3_f",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__o1_f",
+   "species": "li_fec",
+   "kind": "o",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "bare_ec__p1",
+   "species": "bare_ec",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_ec__b1",
+   "species": "bare_ec",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_fec__p1",
+   "species": "bare_fec",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_fec__b1",
+   "species": "bare_fec",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_fec__b2",
+   "species": "bare_fec",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_pc__p1",
+   "species": "bare_pc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_pc__p2",
+   "species": "bare_pc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_pc__b1",
+   "species": "bare_pc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_pc__b2",
+   "species": "bare_pc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_emc__p1",
+   "species": "bare_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_emc__p2",
+   "species": "bare_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_emc__b1",
+   "species": "bare_emc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_emc__b2",
+   "species": "bare_emc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_dmc__p1",
+   "species": "bare_dmc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_dmc__p2",
+   "species": "bare_dmc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_dmc__b1",
+   "species": "bare_dmc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_dmc__b2",
+   "species": "bare_dmc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "bare_vc__p1",
+   "species": "bare_vc",
+   "kind": "p",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "bare_vc__b1",
+   "species": "bare_vc",
+   "kind": "b",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  }
+ ]
+}

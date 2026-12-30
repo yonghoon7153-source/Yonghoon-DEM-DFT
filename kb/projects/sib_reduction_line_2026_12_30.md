@@ -1,0 +1,79 @@
+---
+title: "SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄"
+date: 2026-12-30
+updated: 2026-12-30
+tags: [sib, sodium-ion, orca, kgy, cpu, reduction, runbook]
+status: 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 · 결과 0 건
+kind: runbook
+system: SIB (소듐 이온전지 음극의 SEI)
+confidence: medium
+verificationStatus: unverified
+explored: false
+authoredBy: agent
+effort: medium
+claimType: prescriptive
+evidenceScope: single-source
+---
+
+# SIB 환원 차례의 1 단계를 kgy 에서 돌리기
+
+음극 전위를 내릴 때 어느 분자의 결합이 먼저 끊기는지를 분자 덩어리로 견줘요. 규칙은 결과 전에 카드에 적었어요: `db/properties/sib_reduction_order_estimand_2026_12_30.json`. 허브 `kb/projects/sib_dft_mlip_track_2026_12_30.md` · 반박 글 `kb/reviews/codex_HF_prompt_sib_reduction_order_card_2026_12_30.md`.
+
+- 도는 것: 카보네이트 여섯과 PF₆⁻ 를 저마다 Na⁺ 에 붙인 덩어리 (리튬은 EC · FEC 만). 시작 구조 171 개는 `db/inputs/sib_reduction_2026_12_30` 에 봉인했어요.
+- kgy 의 **CPU 만** 써요. GPU 의 Li₂S 계산과 같이 돌아도 돼요. 어림 3 – 5 일이고, 8 일 (192 시간) 에 닿으면 스스로 멈춰요.
+- Zn 3 단계 앞부분 (tmux `zn3a`) 이 도는 동안 붙여도 돼요. 그것이 내려가면 저절로 시작해요.
+- 맨 처음에 작은 분자 하나로 잡 열둘을 돌려 봐요 (10 – 20 분). ORCA 가 우리 입력을 하나라도 못 받거나, 유전율이 안 먹거나, 스핀을 못 읽으면 거기서 멈추고 까닭을 남겨요.
+
+## 시작하는 줄
+
+```bash
+set +H; M=$HOME/lldvar; F=$HOME/work/sib_red_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_start.sh > $F && echo "e123531b2c9ee3fabe68c5a9103af6a111ee55bc59fe6dca0a77f3d32b5806f5  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
+```
+
+## 보는 줄
+
+```bash
+watch -n 30 'bash $HOME/work/sib_red_start.sh watch'
+```
+
+## 올리는 줄
+
+러너 줄이 `끝` 이나 `멈춤` 이 되면 붙여요. GitHub 아이디와 토큰을 물어요.
+
+```bash
+bash $HOME/work/sib_red_start.sh upload
+```
+
+## 세우는 줄
+
+돌던 잡 하나만 버려요. 이어 돌릴 때는 시작하는 줄을 다시 붙여요.
+
+```bash
+bash $HOME/work/sib_red_start.sh stop
+```
+
+## 올린 뒤 읽기 (이 저장소에서)
+
+```
+python3 tools/zn/zn_collect.py --unpack db/raw/sib_reduction_2026_12_30/<런> --to <새 폴더>
+python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <새 폴더> --json <파일>
+```
+
+화면에는 말만 나오고 숫자는 JSON 에만 적혀요. 1 단계에서 나온 차례는 후보예요. 문장은 2 단계 (첫 껍질을 채운 덩어리) 까지 부호가 같을 때만 써요.
+
+## 멈췄을 때
+
+| 화면에 나오는 글 | 뜻과 할 일 |
+|---|---|
+| `Zn 3 단계 앞부분 (tmux zn3a) 이 아직 돈다` | 기다리는 중이에요. 할 일이 없어요 |
+| `카드가 아직 승인되지 않았다` | 승인 기록이 저장소에 올라간 뒤에 같은 줄을 다시 붙여요 |
+| `이미 걸려 있다` · `이미 있다` | 벌써 붙인 줄이에요. 보는 줄을 붙여요 |
+| `비켜서 쓸 코어가 … 개뿐이다` | 기계가 바빠요. 10 분마다 다시 보고 비면 저절로 시작해요 |
+| `프로브 …` | ORCA 가 입력을 안 받았거나 출력의 꼴이 달라요. 화면을 보내 주세요 |
+| `MPI (병렬 통신) 오류` | 기계 탓이에요. 화면을 보내 주시면 이어 돌리는 줄 (`RETRY=1`) 을 드려요 |
+| `시간 상한 … 에 닿았다` | 카드의 상한이에요. 올리고 나서 더 돌릴지 여쭤요 |
+
+## 시험
+
+- 실행 도구의 자체 시험 `python3 tools/sib/red_orca.py --selftest` · 가짜 kgy 에서 줄 네 개를 돌리는 시험 `python3 tools/sib/test_red_start.py` (옛 git 2.25.1 · 파이썬 3.8 로도).
+- ⛔ 여기서 확인하지 못한 것: 진짜 ORCA 6.1.1 이 우리 낱말을 다 받는지, 진짜 속도와 메모리. 줄의 첫 단계 (프로브) 와 첫날의 EC 에서 드러나요.
