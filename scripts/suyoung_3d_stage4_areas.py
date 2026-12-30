@@ -1,0 +1,93 @@
+"""Contact area, coverage and direction of contact of the beds of stage 4, from the states that lie on the server (end of the hold).  DEVELOPMENT_DATA_ONLY: no line of the
+registration is read with it.  What for: how far the area of the contacts depends on the grid (8, 12 and 14 cells of the same beds) before stage 5 compares it between its arms.
+
+    python suyoung_3d_stage4_areas.py RUN_FOLDER OUT.json      # one process, no graphics card, nothing in RUN_FOLDER is written; runs already in OUT.json are not read again
+
+RUN_FOLDER/plan.json (runs, box, packs), out/beds/<run>.part<n>.state_end_hold.npz (mx, host), out/marks/<pack>_c<cells>_<shift>.npy (the surface points as made: the grains one after
+another, active material first).  Reader: suyoung_3d_contact_area.py beside this file."""
+import json
+import math
+from pathlib import Path
+import re
+import sys
+import time
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import suyoung_3d_contact_area as A  # noqa: E402
+
+LIMITS = (0.0, 0.05, 0.1, 0.25)                                                     # cells
+BANDS_UM = (0.05, 0.1)                                                               # surfaces nearer than this look closed in a picture of that sharpness; not a contact
+FLOOR_UM = 0.5                                                                       # what lies under the floor (suyoung_3d_am_benchmark.compute_z_floor_base_cells)
+
+
+def grains_of(marks, lx_um, cells, sizes):
+    """(grain of every surface point, radii in um) of the points as made.  sizes: [(how many grains, their radius in um), ..] in the order of the bed; the engine gives a ball
+    4 pi r^2 / (0.7 cells)^2 points, the first at its top, the last at its bottom."""
+    many = np.concatenate([np.full(n, max(12, math.ceil(4.0 * math.pi * r * r / (0.7 / cells) ** 2 - 1e-6))) for n, r in sizes])
+    radius = np.concatenate([np.full(n, float(r)) for n, r in sizes])
+    if not many.sum() == len(marks):
+        raise SystemExit(f"ANOTHER_BED: {len(marks)} surface points, {many.sum()} expected")
+    z, last = marks[:, 2] * lx_um, np.cumsum(many) - 1
+    if not np.allclose(z[last - many + 1] - z[last], 2.0 * radius * (1.0 - 1.0 / many), atol=1e-5):
+        raise SystemExit("ANOTHER_BED: its grains do not follow one another as they should")
+    return np.repeat(np.arange(len(many)), many), radius
+
+
+def states(run):
+    """{run: file} of the plan's runs that have a state at the end of the hold (the last attempt, its last part)."""
+    out = {}
+    for spec in json.loads((run / "plan.json").read_text())["walk"]["runs"]:
+        found = []
+        for f in (run / "out" / "beds").glob(f"{spec['run']}*.state_end_hold.npz"):
+            m = re.fullmatch(re.escape(spec["run"]) + r"(?:_(\d+))?\.part(\d+)\.state_end_hold\.npz", f.name)
+            found += [((int(m.group(1) or 1), int(m.group(2))), f)] if m else []
+        if found:
+            out[spec["run"]] = (spec, max(found)[1])
+    return out
+
+
+def one(run, spec, file, plan):
+    """The reading of one state."""
+    box, pack = plan["box"], plan["packs"][spec["pack"]]
+    cells, lx = float(spec["cells"]), float(box["lx_um"])
+    marks = np.load(run / "out" / "marks" / ("_".join([spec["pack"], f"c{spec['cells']}", *(f"{q:g}" for q in spec["shift"])]) + ".npy"))
+    body, radius = grains_of(marks, lx, cells, ((pack["n_am"], 0.5 * box["d_am_um"]), (pack["n_se"], 0.5 * box["d_se_um"])))
+    with np.load(file, allow_pickle=False) as st:
+        mx, z_lid = st["mx"].astype(float), float(st["host"][0])
+    if not mx.shape == marks.shape:
+        raise SystemExit(f"ANOTHER_BED: {file.name}")
+    is_am, dx = np.arange(len(radius)) < pack["n_am"], 1.0 / (cells * lx)
+    floor = round(FLOOR_UM * cells) * dx
+    points, lid = (mx - [0.0, 0.0, floor]) * lx, (z_lid - floor) * lx
+    if not (-0.5 / cells < points[:, 2].min() < 0.5 / cells and lid - 0.5 / cells < points[:, 2].max() < lid + 0.5 / cells):
+        raise SystemExit(f"FLOOR_OR_LID_ELSEWHERE: {points[:, 2].min():.3f} .. {points[:, 2].max():.3f} um, lid {lid:.3f}")
+    t = time.time()
+    g = A.read(points, body, is_am, np.vstack([A.directions(k) for k in np.bincount(body)]), radius, (lx, float(box["ly_um"])), 1.0 / cells, floor_um=0.0, lid_um=lid, also=LIMITS + tuple(q * cells for q in BANDS_UM))
+    am, off = [q for q in g["grains"] if q["kind"] == "AM"], lambda n: None if n is None else [n[0][0], n[1][1], n[2][2], n[0][2], n[1][2], n[0][1]]
+    return dict(label=A.LABEL, physics_result=False, run=spec["run"], cells=spec["cells"], state=file.name, height_um=lid, touch_cells=g["touch_cells"], coverage=g["coverage"], coverage_of_grains=[q["coverage"] for q in am],
+                free_am_um2=sum(A.free(q) for q in am), area_um2=g["area_um2"], area_at_um2={f"{q:g}": g["area_at_um2"][f"{q:g}"] for q in LIMITS}, area_nearer_than_um2={f"{q:g} um": g["area_at_um2"][f"{q * cells:g}"] for q in BANDS_UM}, contacts=g["contacts"], surface_um2=g["surface_um2"],
+                normals_xx_yy_zz_xz_yz_xy={k: off(v) for k, v in g["normals"].items()}, centres_xx_yy_zz_xz_yz_xy={k: off(v) for k, v in g["centres"].items()},
+                at_walls_um2={k: sum(q[f"touches_{k}_um2"] for q in g["grains"]) for k in ("floor", "lid")}, points=len(points), seconds=round(time.time() - t, 1))
+
+
+def main(run, target):
+    run, target = Path(run), Path(target)
+    plan, done = json.loads((run / "plan.json").read_text()), json.loads(target.read_text()) if target.is_file() else {}
+    for name, (spec, file) in states(run).items():
+        if name in done and done[name]["state"] == file.name:
+            continue
+        done[name] = q = one(run, spec, file, plan)
+        beside = target.with_name(target.name + ".tmp")
+        beside.write_text(json.dumps(done, indent=1))
+        beside.replace(target)
+        k = q["area_um2"]
+        print(f"{name}: 피복 {100 * q['coverage']:.2f} % · 넓이 AM-SE {k['AM-SE']:.1f} · SE-SE {k['SE-SE']:.1f} · AM-AM {k['AM-AM']:.2f} um2 · {q['seconds']:.0f} s", flush=True)
+    print(f"READ {len(done)} · {target}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit(__doc__)
+    main(*sys.argv[1:])
