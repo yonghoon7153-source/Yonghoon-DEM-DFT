@@ -1,12 +1,12 @@
 # MPM과 연속체 모형
 
-전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 31편 · 읽기 카드 30편
+전극 미세구조 · 공정 · 장 `dem-mpm` · 논문 32편 · 읽기 카드 31편
 
 > 물질점법과 연속체 구성 모형.
 
 ## 장 서문 — 물질점법은 붙기만 하던 접촉을 분리까지 넓혔고 탈압 검증이 남았다
 
-*읽기 카드 30편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
+*읽기 카드 31편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-30*
 
 물질점법(MPM)은 응력과 소성 이력을 물질점에 싣고 운동량은 걸음마다 새로 까는 격자에서 풀어, 격자가 엉키지 않은 채 큰 변형을 따라간다. [근거: Sulsky · Chen · Schreyer 1994 (`sulsky1994_mpm_particle_method_history_dependent_materials`); de Vaucorbeil, Nguyen, Sinaie, Wu 2020 (`devaucorbeil2020_mpm_after_25_years_review`)]
 
@@ -40,7 +40,7 @@
 
 ### 압밀을 어디까지 풀었나
 
-2D 원판 묶음을 높은 충전 분율까지 누르면 자리바꿈보다 입자의 모양 변화가 치밀화를 이끈다. Nezamabadi et al. 2022에서는 소성 원판이 탄성 원판보다 낮은 응력으로 공극을 채웠다. 재배열이 끝나는 재밍 뒤에 배위수가 느는 꼴은 엇갈려, Nguyen et al. 2017과 Nezamabadi et al. 2022는 지수 0.5의 거듭제곱 하나로 맞췄고 Nezamabadi & Radjai 2024는 Φ 0.87 위에서 직선으로 바뀐다고 적었다. 마찰의 몫도 달라, Nguyen et al. 2017은 Φ에 영향이 없다고 적었지만 Nezamabadi & Radjai 2024에서는 마찰이 클수록 재밍이 일찍 왔다. 세 편의 Φ는 모두 2D 넓이 분율이라 3D 기공률로 옮길 수 없다. [근거: Nguyen et al. 2017 (`nguyen2017_mpm_bpm_deformable_particle_compaction`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`); Nezamabadi · Radjai 2024 (`nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction`)]
+2D 원판 묶음을 높은 충전 분율까지 누르면 자리바꿈보다 입자의 모양 변화가 치밀화를 이끌고, Nezamabadi et al. 2022에서는 소성 원판이 탄성 원판보다 낮은 응력으로 공극을 채웠다. 재배열이 끝나는 재밍 뒤에 배위수가 느는 꼴은 엇갈려, Nguyen et al. 2017과 Nezamabadi et al. 2022는 지수 0.5의 거듭제곱 하나로 맞췄고 Nezamabadi & Radjai 2024는 Φ 0.87 위에서 직선으로 바뀐다고 적었다. 마찰의 몫도 달라, Nguyen et al. 2017은 Φ에 영향이 없다고 적었지만 Nezamabadi & Radjai 2024에서는 마찰이 클수록 재밍이 일찍 왔다. 세 편의 Φ는 모두 2D 넓이 분율이라 3D 기공률로 옮길 수 없다. 모래와 고무를 본뜬 탄성 원판을 겉면 물질점끼리 스프링으로 닿게 한 Shi et al. 2025에서는 고무가 많을수록 누르는 힘이 작았지만, 검증은 재료가 하나인 문제로만 했다. [근거: Nguyen et al. 2017 (`nguyen2017_mpm_bpm_deformable_particle_compaction`); Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`); Nezamabadi · Radjai 2024 (`nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction`); Shi et al. 2025 (`shi2025_mpm_sand_rubber_mixture_deformable_grains_dem_like_contact_biaxial`)]
 
 알갱이 하나를 푸는 계산과 알갱이 묶음을 푸는 계산은 맞는 구성식이 다르다. Stomakhin et al. 2013은 눈을, Klár et al. 2016은 모래를 알갱이로 나누지 않고 한 연속체로 보았다. Quach et al. 2025는 연속체 모형만으로는 결합이 끊어지는 변화를 담기 어렵다고 보고, 물질점마다 붙인 DEM 셀에서 응력을 얻었다. 우리가 모래 구성식을 원형으로 한 Drucker-Prager와 cap을 LPSCl 알갱이 하나하나에 넣자 압밀이 나빠졌고, 검토 측은 거의 비압축인 입자에 부피 수축을 허용한 탓으로 본다. 그래서 우리는 알갱이에는 부피가 변하지 않는 J2를, 균질화한 REV에는 Drucker-Prager와 cap을 나눠 쓴다. [근거: Stomakhin et al. 2013 (`stomakhin2013_mpm_snow_elastoplastic`); Klár et al. 2016 (`klar2016_dp_sand_animation`); Quach et al. 2025 (`quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse`)]
 
@@ -72,7 +72,7 @@
 4. Nairn et al. 2020 (`nairn2020_mpm_contact_logistic_regression_normal_separation_xpic`) — 속도장을 나눈 뒤에도 남는 법선과 틈의 오차를 따로 떼어 시험해, 접촉이 어디서 틀리는지 알 수 있다.
 5. Nezamabadi et al. 2022 (`nezamabadi2022_mpm_cd_plastic_particle_compaction`) — 소성 입자를 입자별 격자로 눌러, 압밀에서 무엇이 풀렸고 무엇이 빠졌는지 알 수 있다.
 
-## 이 장의 논문 (31편)
+## 이 장의 논문 (32편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -105,5 +105,6 @@
 | `guilkey2023_mpm_cohesive_zones_bonded_grains_sandstone` | Guilkey et al. 2023 | Cohesive zones to model bonding in granular material with the material point method | 벌칙 접촉 MPM에 끊기는 응집 영역을 얹으면 원판 묶음의 뻣뻣함과 강도가 결합 매개변수로 조절되지만, 탈압하며 끊는 계산은 없다. |
 | `nezamabadi2024_total_lagrangian_mpm_contact_dynamics_soft_particle_compaction` | Nezamabadi · Radjai 2024 | Explicit total Lagrangian material point method with implicit frictional-contact model for soft granular materials | 양해법 총 라그랑주 MPM에 겉면 물질점끼리의 접촉 동역학을 붙여 2D 탄성 원판 400개를 Φ 0.98까지 눌렀다. |
 | `quach2025_mpm_dem_double_scale_inertial_cohesive_column_collapse` | Quach et al. 2025 | Exploring inertial effects in the flow of granular media: Double-scale approach MPM×DEM | 기둥과 입자의 관성을 함께 고려한 모형은 붕괴 중 기둥이 약해지는 거동을 입자 결합이 잇따라 끊어지는 과정으로 설명했다. |
-| `shi2025_mpm_sand_rubber_mixture_deformable_grains_dem_like_contact_biaxial` | Shi et al. 2025 | Numerical Investigation of Mechanical Response of Sand‐Rubber Mixture by Material Point Method | (카드 없음) |
+| `shi2025_mpm_sand_rubber_mixture_deformable_grains_dem_like_contact_biaxial` | Shi et al. 2025 | Numerical Investigation of Mechanical Response of Sand‐Rubber Mixture by Material Point Method | 고무를 늘리면 누르는 힘은 줄고 전체 배위수는 거의 그대로이며 접촉 방향이 고르게 되지만, 섞음의 숫자는 검증되지 않았다. |
+| `feng2026_deformable_particle_dem_critical_review_kinematic_classification` | Feng 2026 | Modelling deformable particles in the discrete element method: A critical review and perspectives | (카드 없음) |
 | `pycompact2025_dem_mpfem_workflow` | Mohammadhosseinzadeh et al. 2026 | PyCompact: An integrated workflow for discrete element method–multi-particle finite element method for powder compaction simulation | LIGGGHTS 침강 packing의 (x, y, z, r) 표만 OpenRadioss MPFEM으로 넘겨 압축과 제하를 다시 풀었고, 상대밀도 편차는 최대 2.5 %였다. |

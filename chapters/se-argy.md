@@ -1,12 +1,12 @@
 # 아지로다이트 조성 설계
 
-전해질 · 계면 · 장 `se-argy` · 논문 37편 · 읽기 카드 37편
+전해질 · 계면 · 장 `se-argy` · 논문 39편 · 읽기 카드 39편
 
 > 할로젠 조성, 이종 원소 치환, 자리 무질서가 전도도와 안정성을 어떻게 바꾸는가.
 
 ## 장 서문 — Cl 과잉과 무질서가 전도도를 올리고 치환은 안정성을 산다
 
-*읽기 카드 39편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 새 크레딧이 들어온 뒤 다시 쓴다)*
+*읽기 카드 39편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
 
 아지로다이트 Li₆PS₅X의 전도도는 할로젠이 음이온 자리에 얼마나 섞여 앉는지와 Li 공공이 얼마나 생기는지가 크게 좌우한다. 실험과 계산은 이 결론을 함께 받치고 있다. [근거: de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`); Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Wang et al. 2020 (`wang2020_br_rich_argyrodite_fast_ion_conduction_origin`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`)]
 
@@ -72,7 +72,7 @@ Cl 과잉의 상한은 물질 상수가 아니라 합성 공정에 묶인 값으
 4. Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`) — Cl 과잉을 x = 0.7까지 넓혔고, 구조 정량이 측정법마다 갈리는 문제를 보여 준다.
 5. Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`) — 단일 도판트 대조군을 갖춘 공도핑 논문으로, 전도도와 안정성의 맞바꿈을 가장 분명하게 보여 준다.
 
-## 이 장의 논문 (37편)
+## 이 장의 논문 (39편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -83,6 +83,7 @@ Cl 과잉의 상한은 물질 상수가 아니라 합성 공정에 묶인 값으
 | `adeli2019_halide_substitution_boosting_argyrodite` | Adeli et al. 2019 | Boosting Solid‐State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution | Cl⁻/S²⁻ 비를 x=0.5까지 높이면 정전 약화, Li 공공, 자리 무질서가 겹쳐 전도도가 2.5에서 9.4 mS/cm로 오른다. |
 | `zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity` | Zhou et al. 2019 | Solvent-Engineered Design of Argyrodite Li₆PS₅X (X = Cl, Br, I) Solid Electrolytes with High Ionic Conductivity | 볼밀 없이 THF와 에탄올로 만든 Li₆PS₅X는 냉간 펠릿에서 1.9–3.9 mS/cm를 보여 고상법과 같은 자릿수다. |
 | `feng2020_li_deficient_argyrodite_cl_disorder` | Feng et al. 2020 | Enhanced ion conduction by enforcing structural disorder in Li-deficient argyrodites Li6−xPS5−xCl1+x | Li₆₋ₓPS₅₋ₓCl₁₊ₓ를 x = 0.7까지 단상으로 만들자 전도도가 오르고 Ea가 내려갔지만, 기전을 받치는 구조 정량은 측정법마다 갈린다. |
+| `hikima2020_multivalent_cation_doped_li6ps5cl_mechanical_milling` | Hikima et al. 2020 | High ionic conductivity of multivalent cation doped Li₆PS₅Cl solid electrolytes synthesized by mechanical milling | 열처리 없이 볼밀로 YCl₃ 등을 섞은 Li₆PS₅Cl은 50 °C 위에서 전체 전도도가 크게 올랐고, 원문은 금속이 입계에 남았다고 읽었다. |
 | `wang2020_br_rich_argyrodite_fast_ion_conduction_origin` | Wang et al. 2020 | Fast Ion Conduction and Its Origin in Li6–xPS5–xBr1+x | Br 과잉은 전도도를 올리고 4d의 Br 분율을 늘리지만, 1S3Br 배치와 24g가 그 원인이라는 주장은 가설 수준이다. |
 | `zhang2020_al_substitution_li6ps5br_argyrodite` | Zhang et al. 2020 | Enhancing ionic conductivity of solid electrolyte by lithium substitution in halogenated Li-Argyrodite | 550 °C 소결 계열에서 명목 x = 0.20의 상온 이온전도도는 무치환 시료의 2.4배였고, x = 0.25부터는 둘째 상이 뚜렷했다. |
 | `adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite` | Adeli et al. 2021 | Influence of Aliovalent Cation Substitution and Mechanical Compression on Li-Ion Conductivity and Diffusivity in Argyrodite Solid Electrolytes | Ca 단독 치환으로 상온 전도도가 3.12에서 5.18 mS/cm로 올랐고, 최고값 10.2 mS/cm는 Cl까지 늘린 두 상의 펠릿에서 나왔다. |
@@ -99,6 +100,7 @@ Cl 과잉의 상한은 물질 상수가 아니라 합성 공정에 묶인 값으
 | `li2024_inf3_argyrodite_ultrathin_film` | Li 2024 | A Versatile InF₃ Substituted Argyrodite Sulfide Electrolyte Toward Ultrathin Films for All-Solid-State Lithium Batteries | InF₃ 공도핑은 σ를 크게 잃지 않고 Li 금속·대기·유기용매 내성을 높였지만, In과 F가 맡는 역할은 축마다 다르다. |
 | `liu2024_pband_center_sbo_dual_interface` | Liu et al. 2024 | Regulating p‐Band Center of Sulfur in Li‐Argyrodite to Stabilize Dual Solid–Solid Interface for Robust All‐Solid‐State Lithium–Sulfur Battery | Sb와 O를 넣은 Li₆PS₅Cl은 리튬 금속 쪽에 보호층을 만들고 황 양극 쪽에서는 전해질 산화를 줄였다. |
 | `ma2024_sb_doping_lpsc_conductivity` | Ma et al. 2024 | High performance P-based argyrodite sulfide electrolytes enabled by Sb-based argyrodite doping for all-solid-state lithium metal batteries | Sn⁴⁺·Sb⁵⁺·I⁻를 함께 넣은 LPSC-0.05는 5.2×10⁻³ S/cm 전도도를 냈고, 공기노출 뒤에도 셀이 돌았다. |
+| `toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent` | Toan et al. 2024 | AC conductivity study of mechanochemically synthesized solid electrolytes of Li 6− a M a / n n PS₅Cl (M = Ca, Mg, Ba, Zn, Al, Y) | 열처리 없는 볼밀로 다가 양이온을 넣은 Li₆PS₅Cl에서 Al 0.02의 σ_DC가 가장 높았지만 격자 편입 근거는 약하다. |
 | `cho2025_multicompositional_argyrodite_experimental_active_learning` | Cho et al. 2025 | Discovering Multi‐Compositional Li‐Argyrodite Solid‐State Electrolytes via Experimental Active Learning | 대리모델 없이 PSO가 고르고 합성과 EIS로 확인하는 고리를 다섯 번 돌려 P-free Ge-Si-Sb argyrodite A1을 찾았다. |
 | `jang2025_thioarsenate_argyrodite_mlip_mechanism` | Jang et al. 2025 | Mechanistic insights into superionic thioarsenate argyrodite solid electrolytes via machine learning interatomic potentials | Li₆AsS₅Br의 4a/4d 자리반전은 Li 전도도를 크게 올리지만 Ehull도 올려, 원문은 중간 반전의 설계창을 제안한다. |
 | `li2025_cubr2_dualdoping_argyrodite` | Li et al. 2025 | Engineering high-performance argyrodite sulfide electrolytes via metal halide doping for all-solid-state lithium metal batteries | Cu가 P 자리를, Br이 4a/4d 자리를 채우면 σ가 10.3 mS/cm로 오르고 Li 계면과 대기 안정성도 좋아진다 |

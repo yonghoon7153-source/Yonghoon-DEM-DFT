@@ -1,12 +1,12 @@
 # 화학-기계 열화와 계면
 
-전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 61편 · 읽기 카드 61편
+전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 62편 · 읽기 카드 62편
 
 > 균열, 박리, 응력에 따른 계면 저항 변화.
 
 ## 장 서문 — 접촉 손실이 용량을 깎지만 박리와 분해의 몫은 아직 나뉘지 않았다
 
-*읽기 카드 61편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
+*읽기 카드 62편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-30*
 
 충방전으로 활물질의 부피가 변할 때 균열과 박리가 어디서 생기고, 그 손상이 계면 저항과 용량을 얼마나 바꾸는지가 물음이다. [근거: Kalnaus et al. 2023 (`kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review`); Li et al. 2026 (`li2026_chemomech_challenges_ssb_atomistic_to_macroscopic_review`); Li et al. 2026 (`li2026_electrochemomechanical_coupling_asslmb_review`)]
 
@@ -40,7 +40,7 @@ Li₆PS₅Cl의 파괴 인성은 시편과 재는 방법에 따라 크게 다르
 
 ### 압력은 어디까지 돕나
 
-적층압은 벌어진 접촉을 닫지만 활물질에 걸리는 응력도 키운다. 팽창하는 Nb₂O₅ 양극을 쓴 Liu et al. 2023은 2 MPa 이상에서 용량을 지켰고, Taghikhani et al. 2025의 NMC811 모형에서는 무압과 5 MPa 사이에서 효과가 거의 다 나타났다. Lee et al. 2022의 흑연 음극에서는 성형압을 뺀 뒤 남은 틈이 40 MPa로 돌린 셀에서 대부분 닫혔다. Ben Hadj Ali et al. 2026의 한 방향 결합 모의에서는 68 MPa 적층압이 두께 팽창을 줄이는 대신 활물질 평균 응력을 키웠다. So et al. 2025의 Si 음극 계산에서는 부피를 고정하면 응력이, 압력을 낮게 고정하면 틈이 충전을 막았다. [근거: Liu et al. 2023 (`liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination`); Taghikhani et al. 2025 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`); Lee et al. 2022 (`lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode`); Ben Hadj Ali et al. 2026 (`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`); So et al. 2025 (`so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation`)]
+적층압은 벌어진 접촉을 닫지만 활물질에 걸리는 응력도 키운다. 팽창하는 Nb₂O₅ 양극을 쓴 Liu et al. 2023은 2 MPa 이상에서 용량을 지켰고, 흑연 음극을 쓴 Lee et al. 2022에서는 성형압을 뺀 뒤 남은 틈이 40 MPa로 돌린 셀에서 대부분 닫혔다. Taghikhani et al. 2025의 NMC811 모형에서는 무압과 5 MPa 사이에서 효과가 거의 다 나타났지만, Ben Hadj Ali et al. 2026의 한 방향 결합 모의에서는 68 MPa 적층압이 두께 팽창을 줄이는 대신 활물질 평균 응력을 키웠다. So et al. 2025의 Si 음극 계산에서는 부피를 고정하면 응력이, 압력을 낮게 고정하면 틈이 충전을 막았다. 처음 건 압력이 그대로 남지도 않아, 50 MPa로 조인 Hoffknecht et al. 2026의 고체 Na–S 셀은 검토 측 환산으로 50회 끝에 34–39 MPa가 됐다. [근거: Liu et al. 2023 (`liu2023_volume_change_stack_pressure_ssb_cathode_nb2o5_lto_interfacial_delamination`); Lee et al. 2022 (`lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode`); Taghikhani et al. 2025 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`); Ben Hadj Ali et al. 2026 (`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`); So et al. 2025 (`so2025_si_anode_assb_electrochemical_dem_fabrication_stack_pressure_degradation`); Hoffknecht et al. 2026 (`hoffknecht2026_na_s_solid_state_operando_stack_pressure_eis_radiography`)]
 
 낮은 압력에서는 셀 형태와 바인더의 차이가 드러나지만, 어떤 요인이 수명을 정하는지는 갈린다. 재료를 같게 둔 Schubert et al. 2026에서 1 MPa로 100회를 돌리자 시트 파우치에는 78 mAh/g이 남고 펠릿 프레스 셀은 0이 됐지만, 검토 측은 바인더와 분리막, 누르는 방법이 함께 달라 어느 요인 탓인지 가려내지 못한다고 본다. 바인더를 바꾼 NCM 양극에서 Park et al. 2026은 0.3 MPa일 때 접착을 키운 SBR보다 가교로 강성을 높인 SBR이 용량과 수명을 더 개선했다고 적었고, Si 음극을 쓴 Jun et al. 2026은 5 MPa에서 전도가 일정 수준을 넘으면 접착이 수명을 좌우한다고 봤다. 70 MPa로 누르면 Park et al. 2026의 바인더 차이는 작아지고 Jun et al. 2026에서는 PVDF가 앞선다. 액체 전해질 셀을 쓴 Jeong et al. 2025에서는 접착이 세 배인 바인더가 PVDF보다 수명이 짧아, 접착만으로는 수명을 설명하지 못했다. [근거: Park et al. 2026 (`park2026_thiolene_sbr_binder_assb`); Jun et al. 2026 (`jun2026_ppma_econductive_binder_si_lowpressure_assb`); Jeong et al. 2025 (`jeong2025_tough_adhesive_binder_shield_ncm811`); Schubert et al. 2026 (`schubert2026_pouch_vs_press_cell_low_stack_pressure_ncm82_lpscl_three_electrode`)]
 
@@ -72,7 +72,7 @@ Li₆PS₅Cl의 파괴 인성은 시편과 재는 방법에 따라 크게 다르
 4. Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) — 이차입자를 두 기하와 여러 충전 상태에서 눌러, 입자 강도 값에 붙여야 할 조건을 알려 준다.
 5. Kang et al. 2025 (`kang2025_toughened_bimodal_nca_lzo`) — 우리 연구실 논문이고, 우리 DEM과 MPM 계산이 따라가야 할 실험 추세의 기준점이다.
 
-## 이 장의 논문 (61편)
+## 이 장의 논문 (62편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -120,6 +120,7 @@ Li₆PS₅Cl의 파괴 인성은 시편과 재는 방법에 따라 크게 다르
 | `benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode` | Ben Hadj Ali et al. 2026 | A New Three‐Dimensional Microstructure‐Resolved Model to Assess Mechanical Stress in Solid‐State Battery Electrodes | 한 방향 결합 3D 모의에서 느린 방전일수록 반쪽 셀이 더 부풀고, 68 MPa 적층압은 팽창을 줄이는 대신 활물질 응력을 키운다. |
 | `cunez2026_secondary_nmc_fracture_strength_fabrication_pressure_cfd_dem` | Cúñez et al. 2026 | Intergranular degradation of secondary NMC particles in liquid and solid-state environments | 평판으로 잰 NMC 2차 입자의 세기는 첫 충전에 크게 떨어진다. 성형압이 NMC를 깬다는 결론은 양극 안을 보지 않고 미룬 것이다. |
 | `gandla2026_layered_cathode_degradation_diagnostics_review` | Gandla et al. 2026 | Decoding Multiscale Degradation of Layered Cathodes in All‐Solid‐State Lithium Batteries: An Advanced Diagnostics‐Driven Framework | 층상 양극 고체전지의 용량 감소는 균열이 만든 접촉 손실이 지배하며, 실용 압력과 하중에서 검증된 완화책은 아직 없다. |
+| `hoffknecht2026_na_s_solid_state_operando_stack_pressure_eis_radiography` | Hoffknecht et al. 2026 | Operando Pressure Monitoring, EIS, and X‐Ray Imaging of Solid‐State Sodium‐Sulfur Batteries — Insights into Chemo‐Mechanical Degradation Mechanisms | 원문은 힘과 임피던스와 X선 영상을 겹쳐, Na₃PS₄ 전해질 셀이 먼저 무너지는 까닭으로 좁은 자리에 전류가 몰려 생기는 도금 비슷한 거동을 제안했다. |
 | `hong2026_sulfide_cathode_binder_digitaltwin` | Hong et al. 2026 | Unveiling degradation mechanisms of sulfide-based composite cathodes supported by digital-twin modeling: Dry binder versus wet binder | NBR은 활물질 계면을 넓게 덮어 Li⁺ 경로를 끊고 void와 LPSCl 분해를 키우며, PTFE는 좁게 모여 경로를 보존한다. |
 | `jun2026_ppma_econductive_binder_si_lowpressure_assb` | Jun et al. 2026 | Electron-conductive binder for silicon negative electrode enabling low-pressure all-solid-state batteries | 저압 Si 음극은 탈리튬화 때 전자 연결망이 끊겨 열화하고, 전도성 바인더 PPMA가 이를 막는다 |
 | `kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review` | Kang et al. 2026 | Intertwined nature of electrochemical reactions and mechanical instability in sulfide-based all-solid-state batteries | 황화물 ASSB의 계면 안정성은 화학 passivation과 기계 보강을 함께 다룰 때 얻어진다고 정리한 리뷰다. |

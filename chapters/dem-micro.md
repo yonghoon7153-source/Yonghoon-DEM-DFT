@@ -1,6 +1,6 @@
 # 복합양극 미세구조
 
-전극 미세구조 · 공정 · 장 `dem-micro` · 논문 114편 · 읽기 카드 112편
+전극 미세구조 · 공정 · 장 `dem-micro` · 논문 112편 · 읽기 카드 112편
 
 > 공극률, 굴곡도, 이온 · 전자 경로의 연결성.
 
@@ -72,7 +72,7 @@
 4. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — 같은 DEM 구조를 연속체와 저항망으로 풀고 임피던스 실측과 맞대며, 우리 솔버와 같은 접촉저항 식을 쓴다.
 5. Ji et al. 2025 (`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`) — 반응이 시작되는 깊이를 영상으로 본 뒤 같은 층을 뒤집어 용량을 비교해, 반응 깊이와 배치 설계를 한 편에서 잇는다.
 
-## 이 장의 논문 (114편)
+## 이 장의 논문 (112편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -169,7 +169,6 @@
 | `islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell` | Islam, Katsube, Ji 2026 | Microstructure-Resolved Impedance Modeling of Solid-State Batteries | Li/Li₆PS₅Cl/Li 대칭셀 계산에서 기공과 SEI는 임피던스를 키웠고 입계 단독 효과는 거의 없었으나, 실험 검증은 없다. |
 | `jeon2026_xct_lbm_electrolyte_wetting_calendered_electrodes` | Jeon et al. 2026 | In‐Electrode Electrolyte Wetting Dynamics in Lithium‐Ion Batteries: Insights from Real‐World Electrode Architectures | XCT 전극 구조 위 2상 LBM에서 압연이 셀수록 최종 포화도가 낮았지만, 기구 설명은 경계 조건과 접촉각에 묶여 있다. |
 | `kim2026_a3d_air_electrode_microstructure_transport` | Kim et al. 2026 | Microstructure-guided reactant transport engineering in architected three-dimensional air electrodes for high-performance Li–O2 batteries | A3D 공기극은 SSA와 산소수송 경로를 함께 지켜야 하며, diamond 단위셀과 전해연마가 그 균형을 가장 잘 맞췄다. |
-| `kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl` | Kim et al. 2026 | Dry‐Processed, High‐Loading NMC811 Cathodes for Sulfide Solid‐State Batteries: Catholyte Size Effects | (카드 없음) |
 | `kim2026_operando_neutron_thick_nmc811_interior_hotspot` | Kim et al. 2026 | Interior transport–degradation hotspots in high-loading NMC811 sulfide all-solid-state batteries revealed by operando neutron imaging | 후막 NMC811–LPSCl 양극에서 저전류 반응은 가운데 띠에 몰리고, 전류를 두 배로 올리면 SE 계면 쪽에 Li 결핍 띠가 생긴다. |
 | `lee2026_unveiling_ptfe_dry_electrode_digital_twin` | Lee et al. 2026 | Unveiling the Structural Advantages in PTFE‐Based Dry‐Processed Electrodes for Sulfide‐Based All‐Solid‐State Batteries via 3D Microstructure‐Resolved Analysis | 같은 LPSCl 부피에서 PTFE 0.2 wt%가 NCM 위 in situ 코팅과 고른 분산을 만들어 이온과 전자 전도도를 함께 높였다. |
 | `li2026_insitu_em_mwcnt_contact_transport` | Li et al. 2026 | Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy | 단일 MWCNT 교차 접합 저항은 한 쌍 안에서 2.2 × 10³에서 5.6 × 10⁴ Ω까지 흩어지고, 접촉해도 열린 회로가 생긴다. |
@@ -183,7 +182,6 @@
 | `patra2026_imaging_segmentation_reconstruction_transport_review` | Patra et al. 2026 | Imaging and its application in analysis of electrochemical energy storage devices | 분할 규약이 기공률과 연결성을 흔들므로, 영상 기반 수송 예측은 신뢰구간과 독립 실측 검증을 함께 보고해야 한다는 리뷰다. |
 | `schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode` | Schubert et al. 2026 | Evaluating the Pressure Dependence of Charge Transport in Composite Cathodes for Solid-State Batteries | 미리 누른 탄소 없는 NCM82 양극에서 압력을 낮추면 전자 전도가 이온 전도보다 훨씬 크게 줄고, 그 손실은 CAM–CAM 접촉에서 온다. |
 | `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` | Tarasevich · Eserkepov 2026 | Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models | 0 폭 2D 망 모형은 도체당 접촉 수를 과대 계수해서, 접합 저항이 지배할 때 전도도의 밀도 의존을 이차로 부풀린다. |
-| `unnikrishnan2026_dem_flat_plate_vs_roller_calendering_nmc622_electrode` | Unnikrishnan et al. 2026 | A Comparative Study of Uniaxial Flat‐Plate and Roller‐Based Calendering in Battery Electrode Manufacturing Using Discrete Element Modelling | (카드 없음) |
 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Wang et al. 2026 | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes | 분리막 쪽 고기공, 집전체 쪽 저기공 경사가 5 C 용량을 높였고, 입자 크기 경사와 최적화는 시뮬레이션에만 있다. |
 | `xu2026_dem_cnt_polymer_composite_conductivity` | Xu et al. 2026 | The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite | CNT를 구 요소 사슬로 나눈 저항망 모형은 문턱 약 0.5 vol%를 낸다. 다만 접합 값은 검증하지 않은 문헌값이다. |
 | `yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16` | Yun et al. 2026 | Deciphering and Mitigating Kinetic Bottlenecks in Thick Cathodes for All‐Solid‐State Batteries Via Hybrid Catholyte Design | 이온 전도가 빠른 황화물로 내부를 채우고 할라이드로 활물질을 코팅해 200 µm 양극에서 1C 방전 용량 89.7 mAh g⁻¹을 얻었다. |

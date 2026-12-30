@@ -75,17 +75,17 @@
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
+| `yip1976_ordered_powder_mixing_constant_fine_weight_per_surface_area` | YIP · Hersey 1976 | Ordered powder mixing | (카드 없음) |
 | `yoshida2003_toner_electrostatic_charge_distribution_metal_contact` | Yoshida et al. 2003 | Estimation of electrostatic charge distribution of flowing toner particles in contact with metals | 토너 간 전하전달 계수를 낮추자 계산한 질량당 총전하는 거의 그대로였지만 개별 입자의 전하분포는 실험에 가까워졌다. |
 | `ozkan2010_vgcnf_mechanical_properties_tensile` | Ozkan et al. 2010 | Mechanical properties of vapor grown carbon nanofibers | 고온 처리 등급은 표면 잔사를 제거한 등급보다 곧게 편 뒤의 축 인장 탄성률이 높았지만, 평균 공칭 파단강도는 낮고 강도의 산포도 작았다. |
 | `wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode` | Wang · Tang 2020 | Thermodynamic Origin of Reaction Non-Uniformity in Battery Porous Electrodes and Its Mitigation | 초기 충전 상태가 고르면 전자와 이온의 수송 저항 차이가 먼저 반응할 면을 정하고, 이후에는 먼저 반응한 곳의 평형전위 하락이 반응률 차이를 줄인다. |
 | `choi2024_black_zirconia_cathode_coating_charge_diffusion` | Choi et al. 2024 | A black zirconia cathode coating layer enabling facile charge diffusion and surface lattice stabilization for lithium-ion batteries | 액계 반쪽전지에서 두 지르코니아 코팅 모두 가스 방출을 줄였지만, 흑색 코팅은 백색 코팅보다 방전 중 전압 강하가 작고 용량 유지율이 높았다. |
+| `chen2025_medium_nanosized_lpscl_catholyte_size_ncm811_long_cycle` | Chen et al. 2025 | Long Cycle Life All-Solid-State Batteries Enabled by Medium Nanosized Catholytes | (카드 없음) |
 | `miyazawa2025_iss_assb_demo` | Miyazawa et al. 2025 | Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station | 히터로 온도를 유지한 궤도 팩은 용량 손실이 작았지만, 지상에서 달의 낮과 밤을 모사한 충방전에서는 용량이 뚜렷이 줄었다. |
 | `planden2025_pybop_battery_model_parameterisation_design_optimisation` | Planden et al. 2025 | PyBOP: A Python package for battery model optimisation and parameterisation | PyBOP은 합성 전압 자료에서 확산계수와 접점 저항을 되찾고, 같은 탐색 틀로 질량당 방전 에너지가 더 큰 양극 설계를 찾았다. |
 | `raynaud2025_battmo_matlab_fv_dfn_3d_electrochem_thermal_battery_modelling_toolbox` | Raynaud 2025 | BattMo - Battery Modelling Toolbox | BattMo는 계산 그래프로 전기화학과 열을 연결하고, 실험에 맞춘 매개변수 보정과 셀 형상 최적화를 한 틀에서 지원한다. |
 | `balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint` | Balasubramanian et al. 2026 | Insights into Electrolyte Effects on Interfacial Kinetics and Transport in Porous Redox Flow Battery Electrodes: A Multiparadigm Modelling Study | MV 농도를 높이면 이중층 동역학은 좋아지지만 기공 수송은 나빠지고, 전극 표면적과 투과율은 서로 다른 지표를 좌우한다. |
 | `eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell` | Eizenhammer et al. 2026 | Determining the Particle Size Distribution of an LiFePO₄ Electrode for Full-Cell Many-Particle Modeling | 입자 크기마다 다른 스피노달 간극 덕분에 C/50 반쪽셀 곡선에서 LFP 입도분포를 읽고, 그 분포로 풀셀 전압을 재현했다. |
-| `hoffknecht2026_na_s_solid_state_operando_stack_pressure_eis_radiography` | Hoffknecht et al. 2026 | Operando Pressure Monitoring, EIS, and X‐Ray Imaging of Solid‐State Sodium‐Sulfur Batteries — Insights into Chemo‐Mechanical Degradation Mechanisms | (카드 없음) |
 | `lee2026_eecfp_dnn_electrolyte_ce_lmb` | Lee et al. 2026 | Interpretable enhanced-ECFP-guided deep learning for rational electrolyte design and Coulombic efficiency prediction in lithium metal batteries | 농도 가중 분자지문으로 학습한 DNN을 SHAP으로 해석해 얻은 규칙대로 조합한 전해질이 Li–Cu CE 99.72 %를 냈다. |
-| `lee2026_mixing_sequence_cam_se_carbon_microenvironment_composite_cathode` | Lee et al. 2026 | Microenvironments between cathode active materials and solid electrolytes for all-solid-state batteries | (카드 없음) |
 | `park2026_ceramic_pp_separator` | Park et al. 2026 | Ultra-thin ceramic-coated dry-biaxially stretched polypropylene separator achieving balanced ionic transport and short-circuit resistance in lithium metal batteries | 건식 이축연신 PP 분리막에 스퍼터 Al₂O₃ 초박막을 입히면 기공구조는 그대로 두고 이온전도와 단락 저항이 함께 오른다. |
-| `yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration` | Yoshitomi et al. 2026 | Numerical Analysis of Consolidation and Agglomerate Disintegration Behavior of Bimodal-Sized Particles Under Compression and Shear Application | (카드 없음) |
+| `zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb` | Zhang et al. 2026 | Tailoring Sulfide Particle Size for All‐Solid‐State Lithium Metal Batteries | (카드 없음) |

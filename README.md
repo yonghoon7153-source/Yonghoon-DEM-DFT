@@ -4,7 +4,7 @@
 **읽기 카드 · 뽑은 수치 · 장 서문**을 매일 밤 텍스트로 올린다. 사람이 보는 화면(논문 그림 포함)은 연구실 PC 에만 있다.
 **이 브랜치에 커밋하지 않는다** — 다음 밤에 통째로 다시 덮인다. 다른 브랜치에 합치지도 않는다.
 
-마지막 갱신 2026-12-30 04:15 · 논문 1,114편 · 읽기 카드 1,104편 · 수치 233,656건 · 장 34개
+마지막 갱신 2026-12-31 04:13 · 논문 1,161편 · 읽기 카드 1,114편 · 수치 238,510건 · 장 37개
 
 ## 다른 브랜치의 세션에서 쓰는 법
 
@@ -25,7 +25,7 @@ git worktree add ../lit-reader origin/lit-reader                  # 많이 읽�
 
 | 파일 | 내용 |
 |---|---|
-| `papers.csv` | 논문마다 한 줄: slug · 제목 · 저자 · 연도 · 축(dft/dem/bms) · 장 · 카드의 한 줄 결론 · 카드 유무 · 수치 수 · DOI · digest 경로 · 우주배터리 표지 (`space` yes/no · `space_tags` = digest 의 `space:` 주석 그대로). bms 축은 `claude/14-gate-code-review-9qkx05` 브랜치의 `wiki/raw/papers/` 가 그 경로이고, 아직 카드와 수치가 없다 |
+| `papers.csv` | 논문마다 한 줄: slug · 제목 · 저자 · 연도 · 축(dft/dem/zn/sib/bms) · 장 · 카드의 한 줄 결론 · 카드 유무 · 수치 수 · DOI · digest 경로 · 우주배터리 표지 (`space` yes/no · `space_tags` = digest 의 `space:` 주석 그대로). bms 축은 `claude/14-gate-code-review-9qkx05` 브랜치의 `wiki/raw/papers/` 가 그 경로이고, 아직 카드와 수치가 없다 |
 | `chapters/<장 id>.md` | 장 서문(문장마다 근거 논문의 slug) · 이 장의 값 · 아직 열린 문제 · 먼저 읽을 논문 · 이 장의 논문 목록. 우주배터리 장 (`space-mission` · `space-thermal` · `space-heritage`) 은 덧붙인 장이라, 목록에 논문마다 제 축의 장(주 장)과 우주 표지가 같이 적힌다 |
 | `cards/<slug>.md` | 읽기 카드: 결론 · 요점 · 본문 · 용어 · 우리 연구에 주는 뜻 · 핵심 수치 · 조심할 것. `(L61–63)` 은 digest 의 줄 번호 |
 | `values/<slug>.csv` | 그 논문의 핵심 수치 절과 결과 표에서 뽑은 값: 물성 · 계 · 값 · 단위 · 조건 · 근거(basis) · 검증(status) · 줄 · 인용문 |
@@ -77,6 +77,9 @@ CSV 는 UTF-8(BOM) · CRLF 다 (엑셀에서 그대로 열린다).
 | `se-review` | 분야 지도와 리뷰 | 고체전지의 병목은 전도도에서 계면으로 옮겨 갔다 |
 | `se-stability` | 전기화학 · 화학 안정성 | 황화물 전해질의 안정성은 분해 전압보다 분해 뒤의 산물이 가른다 |
 | `se-transport` | 이온 수송 기구와 확산 해석 | Li 전도는 전체 홉 수보다 경로의 연결과 이온 상관에 달려 있다 |
+| `sib-reduction` | 전해질의 환원 · 분해 · 기체 | (아직 없음) |
+| `sib-sei` | SEI 성분 · 용해 · NMR · XPS | (아직 없음) |
+| `sib-solvation` | Na⁺ 용매화 · MLIP | (아직 없음) |
 | `space-heritage` | 우주 배터리 실적 · 표준 | 비행 실적은 온도를 관리한 전지에서 나왔다 |
 | `space-mission` | 우주 임무 · 시스템 요구 | 궤도 연산의 배터리 요구는 일식 가정이 정한다 |
 | `space-thermal` | 극한 열환경 전지 거동 | 영하의 용량 손실은 계면과 접촉이 가른다 |

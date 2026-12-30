@@ -1,12 +1,12 @@
 # 인접 분야와 기초 이론
 
-전해질 · 계면 · 장 `se-adjacent` · 논문 43편 · 읽기 카드 43편
+전해질 · 계면 · 장 `se-adjacent` · 논문 44편 · 읽기 카드 44편
 
 > 표면 · 점착 이론, 전도성 고분자 바인더, 수계 전지 등 축 밖에서 참고하는 문헌.
 
 ## 장 서문 — 인접 문헌의 숫자는 조건을 붙여야만 옮길 수 있다
 
-*읽기 카드 43편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
+*읽기 카드 44편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-30*
 
 고체전지 연구가 축 밖에서 참고하는 문헌은 크게 네 갈래다. 표면 에너지와 점착 이론, 술폰산 고분자 바인더, 우주용 전지의 저온 운용, 궤도 데이터센터의 전력 설계가 그것이다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Han et al. 2025 (`han2025_icep_binder_ultrahigh_loading_ncm811`); Penni J. Dalton 2021 (`dalton2021_iss_liion`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`)]
 
@@ -24,7 +24,7 @@
 
 Ag와 흑연 계면의 점착 크기는 분산을 어떻게 다루느냐에 따라 달라진다. Giovannetti et al. 2008은 LSDA로 Ag를 약결합군으로 나눴지만, 검토 측은 그 에너지가 vdW 보정 없는 값이라 점착 크기로 쓰면 안 된다고 본다. Maurer et al. 2015에서는 그래핀/Ag(111)의 vdW^surf 위에 MBD를 얹자 결합이 72에서 45 meV/C로 줄었고, 이 계에는 실험값이 없다. 실험 앵커는 Wang et al. 2015가 잰 흑연 비정합 벽개에너지 0.37 ± 0.01 J/m²이고, AB 값 0.39 ± 0.02 J/m²는 여기에 이론 σ₀를 더한 합성값이다. 그래서 우리 W는 분산 모델을 조건으로 붙여 적어야 한다. [근거: Giovannetti et al. 2008 (`giovannetti2008_doping_graphene_metal_contacts`); Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`); Wang et al. 2015 (`wang2015_graphite_cleavage_energy`)]
 
-전자구조 보정값, 대규모 계산, 상용 셀의 진단 지표도 같은 이유로 옮겨 쓰기 어렵다. Moore et al. 2024는 Ni의 선형 응답 Ueff가 5.258 ± 0.773 eV로 퍼진다고 적었다. MP 기본값 6.2 eV는 그 평균을 표준편차 하나보다 조금 더 웃돈다. 원문은 국소 투영 방식이 다른 Quantum ESPRESSO에 VASP 값을 옮길 수 없다고 밝혔다. Xu, Zhang et al. 2026은 1,132만 원자 Li/LGPS 계면을 O(N) DFT로 풀었지만, 검토 측은 정확도 검증 수치가 없어 재료 결과의 근거로 인용할 수 없다고 본다. Kim et al. 2027이 액체 전해질 원통형 셀의 충전 끝 저항으로 만든 지표는 10회째 SOH와 r = 0.75로 이어졌지만, 검토 측은 이 값을 다른 셀 설계나 전고체 셀의 기준으로 쓰지 말라고 적었다. [근거: Moore et al. 2024 (`moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo`); Xu, Zhang et al. 2026 (`xu2026_xlsdft_linear_scaling_100m_atoms`); Kim et al. 2027 (`kim2027_kinetic_diagnostic_li_plating_electrode_balance_cylindrical_cells`)]
+전자구조 보정값, 대규모 계산, 상용 셀의 진단 지표, 산란 곡선의 차이도 같은 이유로 옮겨 쓰기 어렵다. Moore et al. 2024에서 Ni의 선형 응답 Ueff는 5.258 ± 0.773 eV로 MP 기본값 6.2 eV보다 낮았고, 원문은 국소 투영 방식이 다른 Quantum ESPRESSO에 VASP 값을 옮길 수 없다고 밝혔다. Xu, Zhang et al. 2026은 1,132만 원자 Li/LGPS 계면을 O(N) DFT로 풀었지만, 검토 측은 정확도 검증 수치가 없어 재료 결과의 근거로 인용할 수 없다고 본다. Kim et al. 2027이 액체 전해질 원통형 셀의 충전 끝 저항으로 만든 지표는 10회째 SOH와 r = 0.75로 이어졌지만, 검토 측은 이 값을 다른 셀 설계나 전고체 셀의 기준으로 쓰지 말라고 적었다. 두 산란 곡선을 맞춘 뒤 남는 차이로 상전이를 가린 Yang et al. 2026도 전이가 있는지 이미 아는 시료에서 얻은 결과이고, 그 차이의 문턱값은 정하지 않았다. [근거: Moore et al. 2024 (`moore2024_high_throughput_hubbard_u_hund_j_linear_response_tmo`); Xu, Zhang et al. 2026 (`xu2026_xlsdft_linear_scaling_100m_atoms`); Kim et al. 2027 (`kim2027_kinetic_diagnostic_li_plating_electrode_balance_cylindrical_cells`); Yang et al. 2026 (`yang2026_diffpy_morph_model_independent_1d_comparison_pdf_diffraction`)]
 
 ### 술폰산 고분자의 몫
 
@@ -72,7 +72,7 @@ Ag와 흑연 계면의 점착 크기는 분산을 어떻게 다루느냐에 따�
 4. Penni J. Dalton 2021 (`dalton2021_iss_liion`) — 우주용 리튬이온 배터리의 셀 격리, 열 차단, 온도 제어 기준선을 한 번에 정리한다.
 5. Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`) — 식 시간과 부하로 배터리 에너지와 질량을 구하는 계산 틀을 가장 명시적으로 적었다.
 
-## 이 장의 논문 (43편)
+## 이 장의 논문 (44편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -117,5 +117,6 @@ Ag와 흑연 계면의 점착 크기는 분산을 어떻게 다루느냐에 따�
 | `vanberkel2026_interconnect_bottlenecks` | Kees van Berkel 2026 | The Cost and Network Limits of Space-Based AI Compute | 위성 안에서 끝나는 추론은 지상 랙과 같은 성능 상한을 가질 수 있지만, 토러스로 연결한 군집의 학습은 위성 간 대역폭에 막힌다. |
 | `wu2026_tmd_intercalation_engineering_review` | Wu et al. 2026 | Recent progress in intercalation engineering of transition metal dichalcogenides for energy storage and conversion | 층상 TMD 삽입 공학을 113편 인용으로 정리한 리뷰이며, 인용된 계산값은 조건이 빠져 그대로 옮겨 쓸 수 없다. |
 | `xu2026_xlsdft_linear_scaling_100m_atoms` | Xu, Zhang et al. 2026 | Extreme-Scale Linear-Scaling Kohn-Sham DFT at 100 Million Atoms: Bridging Quantum Simulations and Experiments | 밀도행렬 근시안성으로 KS-DFT를 O(N)으로 만들어 2억 원자 Si와 1,132만 원자 Li/LGPS 계면을 풀었지만 정확도 검증은 없다. |
+| `yang2026_diffpy_morph_model_independent_1d_comparison_pdf_diffraction` | Yang et al. 2026 | diffpy.morph: Python tools for model-independent comparisons between sets of one-dimensional functions | 열팽창과 열 번짐을 걷어 내면 세 시료 중 전이가 있는 IrTe₂만 차이가 크게 남고, 그것이 상전이라는 해석은 앞 연구의 구조 모형이 확인해 주었다. |
 | `yu2026_pvdf_mos2_anion_solvent_confinement` | Yu et al. 2026 | Composite Polymer Electrolytes With Hierarchical Confinement of Anions and Solvents for Stable Solid‐State Li Metal Batteries | MoS₂ 필러 7.5 wt%는 PVDF 막의 전도도와 Li 금속 계면 안정성을 함께 높였지만, 이를 받치는 계산은 약하다. |
 | `kim2027_kinetic_diagnostic_li_plating_electrode_balance_cylindrical_cells` | Kim et al. 2027 | Kinetic diagnostic framework for early-life screening of Li-ion batteries prone to Li-plating-induced deterioration in health | Li 석출 위험을 가리려고 처음에 잰 충전 끝 저항 신호는 10회째 건강 상태(SOH)와 이어지지만, 처음 용량이 더 세게 이어진다. |
