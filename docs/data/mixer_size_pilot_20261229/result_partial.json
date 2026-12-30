@@ -890,5 +890,124 @@
    0.284,
    0.22
   ]
+ },
+ "uncoated_six_turns_1230": {
+  "script": "turns.py (100 frames a turn, evenness from every fourth frame) · pernc (last five frames after the drum stopped)",
+  "rpm": 77,
+  "initial_packings": 1,
+  "runs": [
+   "M83_U",
+   "M83L_U"
+  ],
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "clump_loose_pct": [
+   83.8,
+   71.9,
+   71.0,
+   71.0,
+   71.0,
+   71.0
+  ],
+  "frame_sd_pct_points": [
+   10.0,
+   4.7,
+   2.4,
+   1.8,
+   1.2,
+   1.0
+  ],
+  "contact_pct": [
+   4.62,
+   9.62,
+   11.14,
+   11.33,
+   11.42,
+   11.45
+  ],
+  "loose_on_am_pct_of_loose": [
+   8.5,
+   17.7,
+   20.5,
+   20.8,
+   21.0,
+   21.0
+  ],
+  "am_9um_without_electrolyte_pct": [
+   45.3,
+   16.0,
+   14.3,
+   13.8,
+   13.8,
+   13.3
+  ],
+  "cv_per_am_9um": [
+   1.65,
+   0.97,
+   0.89,
+   0.86,
+   0.87,
+   0.86
+  ],
+  "cv_region_20um": [
+   0.905,
+   0.342,
+   0.239,
+   0.214,
+   0.213,
+   0.214
+  ],
+  "cv_region_20um_random": [
+   0.282,
+   0.278,
+   0.279,
+   0.278,
+   0.278,
+   0.278
+  ],
+  "after_stop": {
+   "runs": [
+    "M83stop_U",
+    "M83Lstop_U"
+   ],
+   "turns": [
+    2,
+    6
+   ],
+   "cv_per_am_9um": [
+    0.63,
+    0.47
+   ],
+   "p10_over_mean_9um": [
+    0.05,
+    0.2
+   ],
+   "cv_region_20um": [
+    0.331,
+    0.201
+   ],
+   "cv_region_20um_random": [
+    0.268,
+    0.265
+   ],
+   "clump_loose_pct": [
+    95.4,
+    96.5
+   ],
+   "contact_pct": [
+    21.6,
+    23.3
+   ],
+   "am_9um_without_electrolyte_pct": [
+    9.4,
+    1.4
+   ]
+  }
  }
 }
