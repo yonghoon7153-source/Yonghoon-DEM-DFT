@@ -781,9 +781,9 @@ ok(chosen == [f"{L.WIDTH:g} s", f"{L.SOON:g} s", f"{L.AFTER_LAST:g} s", f"{L.LON
 for word, some in re.findall(r"(정상인데 보류|보류|거부|받음) = ((?:`[a-z0-9_]+`(?: · )?)+)", extra):
     for x in re.findall(r"`([a-z0-9_]+)`", some):
         ok(x in J.NORMAL and (x in J.WAITS) is (word != "받음") if word in ("정상인데 보류", "받음") else answer.get(x) == word, f"달라진 것의 표 — {word} {x}")
-for no, want in ((221, ("AG1", "AG2", "AG3")), (227, ("AH1", "AH2", "AH3")), (232, ("AI1", "AI2", "AI3"))):
+for no, want in ((221, ("AG1", "AG2", "AG3")), (227, ("AH1", "AH2", "AH3")), (232, ("AI1", "AI2", "AI3")), (233, ("AJ1", "AJ2"))):
     ok(all(w in section(ledger, no) and w in req for w in want), f"결정 {want}")
-SETS = {"W": (5, 177), "Y": (3, 181), "AE": (4, 212), "AF": (4, 216), "AG": (3, 221), "AH": (3, 227), "AI": (3, 232)}          # 결정의 묶음 — 마지막 번호와 원장의 절
+SETS = {"W": (5, 177), "Y": (3, 181), "AE": (4, 212), "AF": (4, 216), "AG": (3, 221), "AH": (3, 227), "AI": (3, 232), "AJ": (2, 233)}          # 결정의 묶음 — 마지막 번호와 원장의 절
 for a, (last, no) in SETS.items():
     ok(re.search(rf"(?<![A-Z]){a}{last}(?!\d)", section(ledger, no)) is not None and re.search(rf"(?<![A-Z]){a}{last + 1}(?!\d)", section(ledger, no)) is None, f"원장 §{no} 의 {a} 는 {last} 까지가 아니다")
 for a, lo, b, hi, no in re.findall(r"(?<![A-Z\d])([A-Z]{1,2})(\d+)–([A-Z]{1,2})(\d+)(?!\d)(?: \(§(\d+))?", req):
