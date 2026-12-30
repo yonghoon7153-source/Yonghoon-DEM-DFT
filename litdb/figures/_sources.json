@@ -7440,5 +7440,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc": {
+  "figures": 55,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

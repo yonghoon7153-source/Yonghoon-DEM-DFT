@@ -1,0 +1,258 @@
+state,quantity,unit,value,condition,kind,source,note
+S1-1: EC + Na+ + e- -> ECNa,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-1: EC + Na+ + e- -> ECNa,dG (chemical part only for electron steps),kcal/mol,-8.66,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-1: EC + Na+ + e- -> ECNa,frequency factor (scaled; unit not stated),,1.00e4,kMC input,인쇄,Table S1,assumed/scaled
+S1-1: EC + Na+ + e- -> ECNa,Phi0 (electron part),V vs Na/Na+,-0.46,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-2: ECNa -> ER1,Ea,kcal/mol,14.26,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-2: ECNa -> ER1,dG (chemical part only for electron steps),kcal/mol,-26.41,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-2: ECNa -> ER1,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-3: ER1 + Na+ + e- -> Na2CO3 + C2H4,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-3: ER1 + Na+ + e- -> Na2CO3 + C2H4,dG (chemical part only for electron steps),kcal/mol,-34.1,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-3: ER1 + Na+ + e- -> Na2CO3 + C2H4,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-3: ER1 + Na+ + e- -> Na2CO3 + C2H4,Phi0 (electron part),V vs Na/Na+,2.05,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-4: ECNa + e- -> ER2-,Ea,kcal/mol,23.82,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-4: ECNa + e- -> ER2-,dG (chemical part only for electron steps),kcal/mol,12.963,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-4: ECNa + e- -> ER2-,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-4: ECNa + e- -> ER2-,Phi0 (electron part),V vs Na/Na+,1.60,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-5: ER2- + Na+ -> NEG + CO,Ea,kcal/mol,2.39,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-5: ER2- + Na+ -> NEG + CO,dG (chemical part only for electron steps),kcal/mol,-21.82,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-5: ER2- + Na+ -> NEG + CO,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-6: EC + Na+ + e- -> ECNab,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-6: EC + Na+ + e- -> ECNab,dG (chemical part only for electron steps),kcal/mol,-8.66,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-6: EC + Na+ + e- -> ECNab,frequency factor (scaled; unit not stated),,2.00e3,kMC input,인쇄,Table S1,assumed/scaled
+S1-6: EC + Na+ + e- -> ECNab,Phi0 (electron part),V vs Na/Na+,-0.32,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,electron added after two Na+ are bound (Hankins 2024 SI Fig S10)
+S1-7: ECNab + Na+ -> ECNa2+,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-7: ECNab + Na+ -> ECNa2+,dG (chemical part only for electron steps),kcal/mol,-3.92,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-7: ECNab + Na+ -> ECNa2+,frequency factor (scaled; unit not stated),,1.00e7,kMC input,인쇄,Table S1,assumed/scaled
+S1-8: ECNa2+ -> Na2CO3 + C2H4,Ea,kcal/mol,10.19,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-8: ECNa2+ -> Na2CO3 + C2H4,dG (chemical part only for electron steps),kcal/mol,-38.19,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-8: ECNa2+ -> Na2CO3 + C2H4,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-8: ECNa2+ -> Na2CO3 + C2H4,Phi0 (electron part),V vs Na/Na+,2.71,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-9: ECNa2+ -> EG + CO,Ea,kcal/mol,31.78,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-9: ECNa2+ -> EG + CO,dG (chemical part only for electron steps),kcal/mol,31.17,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-9: ECNa2+ -> EG + CO,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-9: ECNa2+ -> EG + CO,Phi0 (electron part),V vs Na/Na+,2.51,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-10: PC + Na+ + e- -> PCNa,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-10: PC + Na+ + e- -> PCNa,dG (chemical part only for electron steps),kcal/mol,-9.22,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-10: PC + Na+ + e- -> PCNa,frequency factor (scaled; unit not stated),,2.00e4,kMC input,인쇄,Table S1,assumed/scaled
+S1-10: PC + Na+ + e- -> PCNa,Phi0 (electron part),V vs Na/Na+,-0.50,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-11: PCNa -> PR1,Ea,kcal/mol,15.1,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-11: PCNa -> PR1,dG (chemical part only for electron steps),kcal/mol,-25.17,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-11: PCNa -> PR1,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-12: PR1 + Na+ + e- -> Na2CO3 + CH2CHCH3,Ea,kcal/mol,15.1,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-12: PR1 + Na+ + e- -> Na2CO3 + CH2CHCH3,dG (chemical part only for electron steps),kcal/mol,-73.91,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-12: PR1 + Na+ + e- -> Na2CO3 + CH2CHCH3,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-12: PR1 + Na+ + e- -> Na2CO3 + CH2CHCH3,Phi0 (electron part),V vs Na/Na+,0.34,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-13: PCNa + e- -> PR2-,Ea,kcal/mol,37.66,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-13: PCNa + e- -> PR2-,dG (chemical part only for electron steps),kcal/mol,11.26,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-13: PCNa + e- -> PR2-,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-13: PCNa + e- -> PR2-,Phi0 (electron part),V vs Na/Na+,1.38,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-14: PR2- + Na+ -> NPG + CO,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-14: PR2- + Na+ -> NPG + CO,dG (chemical part only for electron steps),kcal/mol,-23.19,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-14: PR2- + Na+ -> NPG + CO,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-15: PC + Na+ + e- -> PCNab,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-15: PC + Na+ + e- -> PCNab,dG (chemical part only for electron steps),kcal/mol,-9.22,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-15: PC + Na+ + e- -> PCNab,frequency factor (scaled; unit not stated),,2.00e4,kMC input,인쇄,Table S1,assumed/scaled
+S1-15: PC + Na+ + e- -> PCNab,Phi0 (electron part),V vs Na/Na+,-0.39,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,no step figure; read as two Na+ bound by analogy with S1-6
+S1-16: PCNab + Na+ -> PCNa2+,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-16: PCNab + Na+ -> PCNa2+,dG (chemical part only for electron steps),kcal/mol,-5.1,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-16: PCNab + Na+ -> PCNa2+,frequency factor (scaled; unit not stated),,1.00e5,kMC input,인쇄,Table S1,assumed/scaled
+S1-17: PCNa2+ -> Na2CO3 + CH2CHCH3,Ea,kcal/mol,13.56,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-17: PCNa2+ -> Na2CO3 + CH2CHCH3,dG (chemical part only for electron steps),kcal/mol,-36.4,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-17: PCNa2+ -> Na2CO3 + CH2CHCH3,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-17: PCNa2+ -> Na2CO3 + CH2CHCH3,Phi0 (electron part),V vs Na/Na+,2.44,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-18: PCNa2+ -> NPG + CO,Ea,kcal/mol,32.18,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-18: PCNa2+ -> NPG + CO,dG (chemical part only for electron steps),kcal/mol,31.13,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-18: PCNa2+ -> NPG + CO,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-18: PCNa2+ -> NPG + CO,Phi0 (electron part),V vs Na/Na+,2.46,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-19: ER1 + ECNa -> NEDC + C2H4,Ea,kcal/mol,3.58,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-19: ER1 + ECNa -> NEDC + C2H4,dG (chemical part only for electron steps),kcal/mol,-109.44,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-19: ER1 + ECNa -> NEDC + C2H4,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-20: PR1 + PCNa -> NEMDC + CH2CHCH3,Ea,kcal/mol,3.58,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-20: PR1 + PCNa -> NEMDC + CH2CHCH3,dG (chemical part only for electron steps),kcal/mol,-109.44,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-20: PR1 + PCNa -> NEMDC + CH2CHCH3,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-21: ER1 + PCNa -> NEDC + CH2CHCH3,Ea,kcal/mol,3.58,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-21: ER1 + PCNa -> NEDC + CH2CHCH3,dG (chemical part only for electron steps),kcal/mol,-109.44,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-21: ER1 + PCNa -> NEDC + CH2CHCH3,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-22: PR1 + ECNa -> NEMDC + C2H4,Ea,kcal/mol,3.58,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-22: PR1 + ECNa -> NEMDC + C2H4,dG (chemical part only for electron steps),kcal/mol,-109.44,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-22: PR1 + ECNa -> NEMDC + C2H4,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-23: ER1 + ER1 -> NEDC + C2H4,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-23: ER1 + ER1 -> NEDC + C2H4,dG (chemical part only for electron steps),kcal/mol,-57.15,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-23: ER1 + ER1 -> NEDC + C2H4,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-24: ER1 + PR1 -> NEMDC + C2H4,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-24: ER1 + PR1 -> NEMDC + C2H4,dG (chemical part only for electron steps),kcal/mol,-73,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-24: ER1 + PR1 -> NEMDC + C2H4,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-25: PR1 + PR1 -> NEMDC + CH2CHCH3,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-25: PR1 + PR1 -> NEMDC + CH2CHCH3,dG (chemical part only for electron steps),kcal/mol,-68.22,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-25: PR1 + PR1 -> NEMDC + CH2CHCH3,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-26: ECNa + ECNa -> NEDC + C2H4,Ea,kcal/mol,3.06,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-26: ECNa + ECNa -> NEDC + C2H4,dG (chemical part only for electron steps),kcal/mol,-110.95,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-26: ECNa + ECNa -> NEDC + C2H4,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-27: ECNa + PCNa -> NEMDC + C2H4,Ea,kcal/mol,3.06,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-27: ECNa + PCNa -> NEMDC + C2H4,dG (chemical part only for electron steps),kcal/mol,-110.95,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-27: ECNa + PCNa -> NEMDC + C2H4,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-28: PCNa + PCNa -> NEMDC + CH2CHCH3,Ea,kcal/mol,3.06,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-28: PCNa + PCNa -> NEMDC + CH2CHCH3,dG (chemical part only for electron steps),kcal/mol,-110.95,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-28: PCNa + PCNa -> NEMDC + CH2CHCH3,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-29: PF6- + Na+ -> NaPF6,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-29: PF6- + Na+ -> NaPF6,dG (chemical part only for electron steps),kcal/mol,0.94,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-29: PF6- + Na+ -> NaPF6,frequency factor (scaled; unit not stated),,1.00e-2,kMC input,인쇄,Table S1,assumed/scaled
+S1-30: NaPF6 + Na+ + e- -> Na2PF6,Ea,kcal/mol,0,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-30: NaPF6 + Na+ + e- -> Na2PF6,dG (chemical part only for electron steps),kcal/mol,-6.18,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-30: NaPF6 + Na+ + e- -> Na2PF6,frequency factor (scaled; unit not stated),,1.00e5,kMC input,인쇄,Table S1,assumed/scaled
+S1-30: NaPF6 + Na+ + e- -> Na2PF6,Phi0 (electron part),V vs Na/Na+,-0.36,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-31: Na2PF6 -> NaPF5 / NaF,Ea,kcal/mol,5.26,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-31: Na2PF6 -> NaPF5 / NaF,dG (chemical part only for electron steps),kcal/mol,-2.01,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,sum of 2.36 (P-F cleavage) and -4.37 (third Na+) in Fig S2
+S1-31: Na2PF6 -> NaPF5 / NaF,frequency factor (scaled; unit not stated),,2.00e12,kMC input,인쇄,Table S1,assumed/scaled
+S1-32: NaPF5 + Na+ + e- (Catalyzed by NaF) -> PF3 + 2NaF,Ea,kcal/mol,7.76,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-32: NaPF5 + Na+ + e- (Catalyzed by NaF) -> PF3 + 2NaF,dG (chemical part only for electron steps),kcal/mol,-19.05,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-32: NaPF5 + Na+ + e- (Catalyzed by NaF) -> PF3 + 2NaF,frequency factor (scaled; unit not stated),,1.00e13,kMC input,인쇄,Table S1,assumed/scaled
+S1-32: NaPF5 + Na+ + e- (Catalyzed by NaF) -> PF3 + 2NaF,Phi0 (electron part),V vs Na/Na+,3.21,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-33: NaPF6 + Na+ + e- (Catalyzed by H2O) -> NaPF5 + NaF,Ea,kcal/mol,7.19,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-33: NaPF6 + Na+ + e- (Catalyzed by H2O) -> NaPF5 + NaF,dG (chemical part only for electron steps),kcal/mol,-8.2,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-33: NaPF6 + Na+ + e- (Catalyzed by H2O) -> NaPF5 + NaF,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-33: NaPF6 + Na+ + e- (Catalyzed by H2O) -> NaPF5 + NaF,Phi0 (electron part),V vs Na/Na+,-0.72,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-34: NaPF5 + Na+ + e- (Catalyzed by H2O) -> PF3 + 2NaF,Ea,kcal/mol,14.09,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-34: NaPF5 + Na+ + e- (Catalyzed by H2O) -> PF3 + 2NaF,dG (chemical part only for electron steps),kcal/mol,0.94,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+S1-34: NaPF5 + Na+ + e- (Catalyzed by H2O) -> PF3 + 2NaF,frequency factor (scaled; unit not stated),,1.00e6,kMC input,인쇄,Table S1,assumed/scaled
+S1-34: NaPF5 + Na+ + e- (Catalyzed by H2O) -> PF3 + 2NaF,Phi0 (electron part),V vs Na/Na+,2.19,CPCM eps 81.17; T and standard state not stated,인쇄,Table S1,
+Eq 1b: Na2PF6 -> NaPF5 + NaF,Ea,kcal/mol,17.71,cluster not stated,인쇄,p.2 text,no figure or geometry
+Eq 1b: Na2PF6 -> NaPF5 + NaF,reaction energy,kcal/mol,2.79,cluster not stated,인쇄,p.2 text,
+S2-1 NaPF6,level,kcal/mol unless V,0,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-1 NaPF6,drawn level,kcal/mol,0.0,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-2 Na2PF6+,step +Na+,kcal/mol unless V,-6.18,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-2 Na2PF6+,drawn level,kcal/mol,-6.2,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-3 Na2PF6,step +e (V),kcal/mol unless V,-0.36 V,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-3 Na2PF6,drawn level,kcal/mol,2.1,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-TS34,barrier,kcal/mol unless V,5.26,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-TS34,drawn level,kcal/mol,7.3,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-4 NaPF5 + NaF,step,kcal/mol unless V,2.36,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-4 NaPF5 + NaF,drawn level,kcal/mol,6.4,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-5 Na2PF5+ + NaF,step +Na+,kcal/mol unless V,-4.37,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-5 Na2PF5+ + NaF,drawn level,kcal/mol,2.0,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-6 Na2PF5 + NaF,step +e (V),kcal/mol unless V,3.21 V,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-6 Na2PF5 + NaF,drawn level,kcal/mol,-72.1,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-TS67,barrier,kcal/mol unless V,7.76,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-TS67,drawn level,kcal/mol,-64.3,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S2-7 PF3 + 3NaF,step,kcal/mol unless V,-19.05,"NaPF6 route, no explicit solvent",인쇄,Fig S2,
+S2-7 PF3 + 3NaF,drawn level,kcal/mol,-91.1,electrode at 0 V vs Na/Na+,판독,Fig S2,pixel; +-0.3
+S3-1 NaPF6+Na+ +H2O+EC+PC,level,kcal/mol unless V,0,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-1 NaPF6+Na+ +H2O+EC+PC,drawn level,kcal/mol,0.0,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S3-2 Na2PF6,step +e (V),kcal/mol unless V,-0.72 V,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-2 Na2PF6,drawn level,kcal/mol,16.4,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S3-TS23,barrier,kcal/mol unless V,7.19,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-TS23,drawn level,kcal/mol,23.7,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S3-3 (+Na+ -NaF),step,kcal/mol unless V,-8.20,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-3 (+Na+ -NaF),drawn level,kcal/mol,8.2,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S3-4 NaPF4+NaF,step +e (V),kcal/mol unless V,2.19 V,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-4 NaPF4+NaF,drawn level,kcal/mol,-42.3,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S3-TS45,barrier,kcal/mol unless V,14.09,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-TS45,drawn level,kcal/mol,-28.1,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S3-5 PF3+2NaF,step,kcal/mol unless V,0.94,one H2O + one EC + one PC explicit,인쇄,Fig S3,
+S3-5 PF3+2NaF,drawn level,kcal/mol,-41.3,electrode at 0 V vs Na/Na+,판독,Fig S3,pixel; +-0.3
+S4-TS12,barrier,kcal/mol,26.52,"PF5 + H2O, neutral, no Na",인쇄,Fig S4,
+S4-2 PF4OH,step,kcal/mol,7.54,"PF5 + H2O, neutral, no Na",인쇄,Fig S4,
+S4-TS23,barrier,kcal/mol,28.94,"PF5 + H2O, neutral, no Na",인쇄,Fig S4,
+S4-3 PF3O,step,kcal/mol,0.67,"PF5 + H2O, neutral, no Na",인쇄,Fig S4,
+S4-TS34,barrier,kcal/mol,42.39,"PF5 + H2O, neutral, no Na",인쇄,Fig S4,
+S4-4 PF2O2H,step,kcal/mol,-3.65,"PF5 + H2O, neutral, no Na",인쇄,Fig S4,
+S5-2 PF5-,step +e,V,1.16,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-TS23,barrier,kcal/mol,26.22,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-3 PF4OH-,step,kcal/mol,3.04,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-TS34,barrier,kcal/mol,18.53,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-4 PF3O-,step,kcal/mol,2.43,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-TS45,barrier,kcal/mol,17.11,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-5 PF2O2H-,step,kcal/mol,-0.79,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+S5-6 NaPF2O2H,step +Na+,kcal/mol,-60.57,singly reduced PF5 + H2O,인쇄,Fig S5,not discussed in the main text
+TS34 (S2),imaginary frequency,cm-1,-55.27,,인쇄,SI geometry list,
+TS67 (S2),imaginary frequency,cm-1,-107.83,,인쇄,SI geometry list,
+TS23 (S3),imaginary frequency,cm-1,-107.0,,인쇄,SI geometry list,
+TS45 (S3),imaginary frequency,cm-1,-181.19,,인쇄,SI geometry list,
+TS12 (S4),imaginary frequency,cm-1,-948.59,,인쇄,SI geometry list,
+TS23 (S4),imaginary frequency,cm-1,-1312.31,,인쇄,SI geometry list,
+TS34 (S4),imaginary frequency,cm-1,-920.19,,인쇄,SI geometry list,
+TS23 (S5),imaginary frequency,cm-1,-165.11,,인쇄,SI geometry list,
+TS34 (S5),imaginary frequency,cm-1,-96.67,,인쇄,SI geometry list,
+TS45 (S5),imaginary frequency,cm-1,-1667.65,,인쇄,SI geometry list,
+M.5 (0.25C 0.5M),SEI thickness,nm,>25,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+M.5 (0.25C 0.5M),coulombic efficiency,%,80.5,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+M.5 (0.25C 0.5M),NaF mole fraction in SEI,,0.53,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+Base (0.25C 1M),SEI thickness,nm,18.8,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+Base (0.25C 1M),coulombic efficiency,%,86.5,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+Base (0.25C 1M),NaF mole fraction in SEI,,0.76,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+M2 (0.25C 2M),SEI thickness,nm,15.7,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+M2 (0.25C 2M),coulombic efficiency,%,88.3,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+M2 (0.25C 2M),NaF mole fraction in SEI,,0.9,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+M3 (0.25C 3M),SEI thickness,nm,15.6,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+M3 (0.25C 3M),coulombic efficiency,%,90.0,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+M3 (0.25C 3M),NaF mole fraction in SEI,,0.94,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+C.5M.5,SEI thickness,nm,16.3,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+C.5M.5,coulombic efficiency,%,87.4,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+C.5M.5,NaF mole fraction in SEI,,0.42,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+C.5M1,SEI thickness,nm,15.3,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+C.5M1,coulombic efficiency,%,89.4,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+C.5M1,NaF mole fraction in SEI,,0.69,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+C.5M2,SEI thickness,nm,12.8,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+C.5M2,coulombic efficiency,%,91.1,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+C.5M2,NaF mole fraction in SEI,,0.84,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+C1M1,SEI thickness,nm,12.8,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+C1M1,coulombic efficiency,%,90.4,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+C1M1,NaF mole fraction in SEI,,0.48,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+C1M2,SEI thickness,nm,10.5,"100% SOC, one seed (seed no. not stated)",판독,Fig S8a-b,pixel; +-0.1
+C1M2,coulombic efficiency,%,93.1,"100% SOC, one seed (seed no. not stated)",판독,Fig S8c-d,pixel; +-0.1
+C1M2,NaF mole fraction in SEI,,0.8,"100% SOC, one seed (seed no. not stated)",판독,Fig S8e-f,pixel; +-0.01
+M3 (0.25C 3M),coulombic efficiency,%,88.9,100% SOC,판독,Fig 3a,differs from Fig S8c (90.0)
+M.5 (0.25C 0.5M),SEI thickness,nm,25.4,100% SOC,판독,Fig 3a,pixel; +-0.4
+Base,solid fraction in SEI,,0.77,100% SOC,판독,Fig 3b,pixel; +-0.01
+M2,solid fraction in SEI,,0.83,100% SOC,판독,Fig 3b,pixel; +-0.01
+M3,solid fraction in SEI,,0.73,100% SOC,판독,Fig 3b,pixel; +-0.01
+M.5,solid fraction in SEI,,0.66,100% SOC,판독,Fig 3b,pixel; +-0.01
+C1M1,solid fraction in SEI,,0.67,100% SOC,판독,Fig 4e,pixel; +-0.01
+C1M2,solid fraction in SEI,,0.76,100% SOC,판독,Fig 4e,pixel; +-0.01
+C.5M1,solid fraction in SEI,,0.71,100% SOC,판독,Fig 4e,pixel; +-0.01
+C.5M2,solid fraction in SEI,,0.78,100% SOC,판독,Fig 4e,pixel; +-0.01
+C.5M.5,solid fraction in SEI,,0.65,100% SOC,판독,Fig 4e,pixel; +-0.01
+Base,Na2CO3 mole fraction in SEI,,0.25,100% SOC,판독,Fig 2b,lines overlap; +-0.01
+So.25,Na2CO3 mole fraction in SEI,,0.23,100% SOC,판독,Fig 2b,lines overlap; +-0.01
+So4,Na2CO3 mole fraction in SEI,,0.26,100% SOC,판독,Fig 2b,lines overlap; +-0.01
+W1,Na2CO3 mole fraction in SEI,,0.26,100% SOC,판독,Fig 2b,lines overlap; +-0.01
+W2,Na2CO3 mole fraction in SEI,,0.24,100% SOC,판독,Fig 2b,lines overlap; +-0.01
+Base,SEI thickness,nm,18.5,100% SOC,판독,Fig 2c,pixel; +-0.3
+So.25,SEI thickness,nm,19.4,100% SOC,판독,Fig 2c,pixel; +-0.3
+So4,SEI thickness,nm,19.9,100% SOC,판독,Fig 2c,pixel; +-0.3
+W1,SEI thickness,nm,19.1,100% SOC,판독,Fig 2c,pixel; +-0.3
+W2,SEI thickness,nm,19.0,100% SOC,판독,Fig 2c,pixel; +-0.3
+Base,EC:PC consumed (axis label),,0.4,100% SOC,판독,Fig 2d,reads as EC/(EC+PC)
+So.25,EC:PC consumed (axis label),,0.15,100% SOC,판독,Fig 2d,reads as EC/(EC+PC)
+So4,EC:PC consumed (axis label),,0.72,100% SOC,판독,Fig 2d,reads as EC/(EC+PC)
+Base,minimum of total solid fraction,,0.61,"z = 2.0 nm, 100% SOC",판독,Fig 1d,text says ~0.7 at the interface
+Base,height where Na2CO3 and NaF fractions cross,nm,3.8,total 0.78 there,판독,Fig 1d,
+Base,"local potential, first layer on carbon",V,0.15,5% SOC,판독,Fig S10a,+-0.05
+Base,"local potential, top of SEI below the jump",V,0.41,5% SOC,판독,Fig S10a,+-0.05
+Base,"local potential, electrolyte plateau",V,0.62,5% SOC,판독,Fig S10a,+-0.02
+Base,"local potential, first layer on carbon",V,-0.1,100% SOC,판독,Fig S11a,+-0.05
+Base,"local potential, top of SEI below the jump",V,0.55,100% SOC,판독,Fig S11a,+-0.05
+Base,"local potential, electrolyte plateau",V,0.66,100% SOC,판독,Fig S11a,+-0.02
+M3,"local potential, first layer on carbon",V,0.18,5% SOC,판독,Fig S10i,+-0.05
+M3,"local potential, top of SEI below the jump",V,0.55,5% SOC,판독,Fig S10i,+-0.05
+M3,"local potential, electrolyte plateau",V,0.78,5% SOC,판독,Fig S10i,+-0.02
+C.5M1,"local potential, first layer on carbon",V,0.09,5% SOC,판독,Fig S10b,+-0.05
+C.5M1,"local potential, top of SEI below the jump",V,0.34,5% SOC,판독,Fig S10b,+-0.05
+C.5M1,"local potential, electrolyte plateau",V,0.67,5% SOC,판독,Fig S10b,+-0.02
+M2,"local potential, first layer on carbon",V,0.16,5% SOC,판독,Fig S10f,+-0.05
+M2,"local potential, top of SEI below the jump",V,0.53,5% SOC,판독,Fig S10f,+-0.05
+M2,"local potential, electrolyte plateau",V,0.68,5% SOC,판독,Fig S10f,+-0.02
+M2,"local potential, first layer on carbon",V,-0.05,100% SOC,판독,Fig S11f,+-0.05
+M2,"local potential, top of SEI below the jump",V,0.6,100% SOC,판독,Fig S11f,+-0.05
+M2,"local potential, electrolyte plateau",V,0.77,100% SOC,판독,Fig S11f,+-0.02
+Base,net ionic charge peaks of a layer,e,+15 / -17,"100% SOC, one seed (seed no. not stated)",판독,Fig 5,+-1
+C.5M1,net ionic charge peaks of a layer,e,+12 / -13,"100% SOC, one seed (seed no. not stated)",판독,Fig 5,+-1
+C1M1,net ionic charge peaks of a layer,e,+15 / -20,"100% SOC, one seed (seed no. not stated)",판독,Fig 5,+-1
+C1M2,net ionic charge peaks of a layer,e,+16 / -27,"100% SOC, one seed (seed no. not stated)",판독,Fig 5,+-1
+M2,net ionic charge peaks of a layer,e,+24 / -30,"100% SOC, one seed (seed no. not stated)",판독,Fig 5,+-1
+M3,net ionic charge peaks of a layer,e,+21 / -42,"100% SOC, one seed (seed no. not stated)",판독,Fig 5,+-1
+C1M1,"positive net ionic charge peak, three seeds",e,+12 to +43,100% SOC,판독,Fig S16,+-3
+C1M1,"SEI thickness, three seeds",nm,12.7 / 14.0 / 15.0,100% SOC,판독,Fig S13,+-0.3
+M3,"positive net ionic charge peak, three seeds",e,+19 / +37 / +41,100% SOC,판독,Fig S16,+-3
+C.5M.5,"Na2CO3 mole fraction in SEI, two seeds shown",,0.58 / 0.67,100% SOC,판독,Fig S13,+-0.01
