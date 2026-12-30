@@ -1,0 +1,104 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "2026-12-30 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
+  "footer_size": 13,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [124, 93],
+      "text": "야! 서울 집값이\n34개월 만에\n처음 내렸대!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [310, 111],
+      "text": "진짜? 우리도 이제\n집 구경 좀 가볼까?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [523, 98],
+      "text": "사장님,\n하락장이라니 집값\n좀 깎였겠죠?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [705, 115],
+      "text": "손님… 서울 평균이\n아직 16.4억인데요?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [122, 492],
+      "text": "고작 0.1%\n내린 걸로 뉴스\n뜬 거였어?!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [311, 523],
+      "text": "지난달보다\n달랑 161만 원\n빠진 거래.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [525, 502],
+      "text": "그래도 내렸다니까\n대출 숨통은\n좀 트이죠?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [709, 519],
+      "text": "규제 한도는\n그대로고 전세만\n더 올랐어요.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [121, 902],
+      "text": "마트 타임세일도\n이것보단\n많이 깎겠다.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [316, 914],
+      "text": "집 구경만\n실컷 하고\n운동화만 닳았네.",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [513, 904],
+      "text": "하락장 왔다고\n우리 뭐 달라진\n거 있나?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [716, 904],
+      "text": "있지! 아낀 셈 치고\n오늘 치킨 두 마리\n시키자!",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    }
+  ]
+}

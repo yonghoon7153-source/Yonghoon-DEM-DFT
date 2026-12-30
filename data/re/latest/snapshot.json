@@ -1,11 +1,11 @@
 {
   "meta": {
-    "run_id": 213,
+    "run_id": 214,
     "as_of_date": "2026-12-30",
     "kb_week_date": "2026-12-21",
     "kb_month_date": "2026-12",
-    "release_tag": "re_run_0213_20261230",
-    "generated_at": "2026-12-30 10:16:05",
+    "release_tag": "re_run_0214_20261230",
+    "generated_at": "2026-12-30 10:19:44",
     "region_count": 67,
     "seoul_count": 25,
     "gg_count": 42,
@@ -118,7 +118,7 @@
     "ok": true,
     "valid_count": 4,
     "is_fallback": false,
-    "as_of": "2026-12-30 10:16",
+    "as_of": "2026-12-30 10:20",
     "bok_base_rate": 3.25,
     "bok_rate_date": "2026-11-26",
     "cofix_new": 3.74,
