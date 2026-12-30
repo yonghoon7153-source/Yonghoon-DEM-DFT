@@ -7464,5 +7464,38 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte": {
+  "figures": 46,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "liu2020_na_solvation_carbonate_ether_solvents_dft": {
+  "figures": 46,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "liu2026_sodium_sei_formation_interface_reactor_sampling_mlip": {
+  "figures": 67,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip": {
+  "figures": 53,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf",
+   "si2.pdf"
+  ]
  }
 }

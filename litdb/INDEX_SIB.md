@@ -1,17 +1,31 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 8편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 12편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
 왜 따로 두나 — 액체 전해질의 환원 · 소듐 용매화 · SEI 문헌은 황화물 전해질 축에도 DEM 축에도 맞지 않는다.
 문헌 수치는 소환값 — 우리 값과 섞지 않는다.
 
-## 환원 전위 · 분해 경로 (DFT) (8편)
+## MLIP · MD (전해질 · 계면) (2편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip` | OMol25 로 학습한 MLIP (UMA) 로 돌린 소듐 전해질 MD — 밀도는 실험보다 5–12 % 높지만 줄이 잘 서고, X선 S(Q) 는 글라임 여섯에서만 견줬다. Na⁺ 배위수와 이온쌍 비율은 실험과 숫자로 견준 적이 없는 계산값이다 — Kumar, N. et al. (J. Phys. Chem. Lett. 2026 | MLIP | 2026-12-30 | 🖼 53 |
+| `liu2026_sodium_sei_formation_interface_reactor_sampling_mlip` | 소듐 금속 위에서 EC 와 DME 전해질이 깨지는 모습을 100 ns 까지 돌린 반응 퍼텐셜 (qNEP) — EC 는 탄산염과 에틸렌으로 빠르게, DME 는 느리게 깨진다. 다만 전극 전위가 없고 전하는 DFT 와 맞춰 보지 않은 숨은 값이며 스핀을 껐다. DME 쪽의 NaF 는 SI 의 큰 상자에서 처음 약 6 ns 만 | MLIP | 2026-12-30 | 🖼 67 |
+
+## Na⁺ 용매화 (1편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `liu2020_na_solvation_carbonate_ether_solvents_dft` | Na⁺ 하나에 용매를 하나씩 붙이면 단계 ΔG 는 EC · PC · DEC · DMC · EMC · THF 에서 넷째까지, DOL · DME 에서 셋째까지 음수다 — 다만 바깥 용매도 음이온도 없는 덩어리의 값이라 액체의 배위수가 아니고, 넷째의 부호 (DEC −0.24 · DOL +1.84 · DME +2.72 kcal | DFT | 2026-12-30 | 🖼 46 |
+
+## 환원 전위 · 분해 경로 (DFT) (9편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte` | MD 배치 200 개의 QM/MM 평균 — 수직 값으로는 용매가 PF₆⁻ · BF₄⁻ 보다 전자를 쉽게 받지만 (2–4 eV), 배치 퍼짐이 1.9–2.8 eV 라 EC ↔ PC ↔ TFSI⁻ 의 앞뒤와 종마다의 첨가제 이동 (0.1–0.4 eV) 은 못 가른다 · 전위 (V) 가 아니라 HOMO · LUMO · IP · | DFT+MD | 2026-12-30 | 🖼 46 |
 | `debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark` | Li⁺ 곁 EC 의 고리 열림 장벽은 평면 꼴에서 CCSD(T) 로 12.84 kcal/mol 인데 범함수 열일곱은 3.01–17.15 로 흩어진다 — CCSD(T) 기준 EC 여섯 단계의 평균 절대 차로는 M06-2X-D3 1.48 · B2GP-PLYP 1.49 · CAM-B3LYP-D3 1.65 가 앞서지만, 앞자리는 | DFT | 2026-12-30 | 🖼 45 |
 | `hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc` | NaPF₆ 가 Na⁺ 곁에서 전자를 둘 받아 PF₃ + 3 NaF 로 가는 길을 계산해 SEI 의 kMC 에 넣었더니 안쪽 Na₂CO₃ · 바깥 NaF 의 층이 나왔다 — 다만 첫 P–F 가 끊기는 장벽 5.26 kcal/mol 의 전이 상태에는 본문이 까닭으로 든 셋째 Na⁺ 가 없고, 층의 조성은 크기를 조절한 앞 계 | DFT+kMC | 2026-12-30 | 🖼 55 |
 | `kim2026_pc_reduction_defective_hard_carbon_na_dft` | 표 2 의 0 을 그래핀 조각 (C₄₈H₁₈) 에 붙은 Na–PC 착물로 읽으면 PC 가 NaCO₃ + C₃H₆ 로 깨지는 1전자 반응은 +4.05 ~ +23.90, Na₂CO₃ + C₃H₆ 로 깨지는 2전자 반응은 −0.36 ~ −44.29 kcal/mol 이다 (B3LYP/6-31G · SMD · ΔG 298.15 K | DFT | 2026-12-30 | 🖼 38 |
