@@ -7691,5 +7691,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "weng2023_formation_sei_growth_model_multi_reaction": {
+  "figures": 54,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
