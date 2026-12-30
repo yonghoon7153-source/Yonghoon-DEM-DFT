@@ -1,0 +1,80 @@
+=== 1. UMA PRESSURES, PUSHES, AND ENERGIES OF PHONON TASKS ===
+  Li7/v0  : E=-235.744284, P_UMA= -1.083 GPa, V=1016.62, fmax=0.00151, src=Li7/h613#1, push=[]
+  Li7/v1  : E=-235.684565, P_UMA= -1.025 GPa, V=1016.62, fmax=0.00225, src=Li7/h200#3, push=[]
+  Li7/v2  : E=-235.684574, P_UMA= -1.025 GPa, V=1016.62, fmax=0.00271, src=Li7/h214#2, push=[]
+  host/v0 : E=-217.408038, P_UMA= -0.155 GPa, V=1016.62, fmax=0.00206, src=host/h504#1, push=[]
+  host/v1 : E=-217.388333, P_UMA= -0.681 GPa, V=1016.62, fmax=0.00263, src=host/h516#3, push=[]
+  host/v2 : E=-217.382429, P_UMA= -0.309 GPa, V=1016.62, fmax=0.00255, src=host/h314#1, push=[]
+  beta/v0 : E=-140.842750, P_UMA= -0.001 GPa, V= 664.41, fmax=0.00248, src=None, push=[]
+  Li2S/v0 : E= -48.005146, P_UMA= -0.199 GPa, V= 185.93, fmax=0.00000, src=None, push=[]
+  LiCl/v0 : E= -29.542370, P_UMA= -0.003 GPa, V= 136.55, fmax=0.00000, src=None, push=[]
+
+=== 2. COMPARE host/v0, host/v1, host/v2 PHONON FREQUENCY DISTRIBUTIONS ===
+  host/v0: mean=7.787 THz, quantiles(0,5,10,25,50,75,90,100%)=[ 0.77  1.99  2.53  4.01  7.45 11.26 14.14 17.13]
+          min dists (A): Li-Li=2.712, Li-S=2.342, Li-Cl=2.513, P-S=2.057
+  host/v1: mean=7.535 THz, quantiles(0,5,10,25,50,75,90,100%)=[ 0.94  1.82  2.42  3.68  7.22 10.59 14.1  17.14]
+          min dists (A): Li-Li=2.727, Li-S=2.368, Li-Cl=2.584, P-S=2.058
+          band [ 0, 2) THz (  65 modes/8q): sum dF(823)=+0.0044 eV/cell
+          band [ 2, 4) THz ( 244 modes/8q): sum dF(823)=-0.1582 eV/cell
+          band [ 4, 8) THz ( 370 modes/8q): sum dF(823)=-0.1662 eV/cell
+          band [ 8,12) THz ( 327 modes/8q): sum dF(823)=-0.1131 eV/cell
+          band [12,30) THz ( 239 modes/8q): sum dF(823)=-0.0285 eV/cell
+  host/v2: mean=7.689 THz, quantiles(0,5,10,25,50,75,90,100%)=[ 1.06  2.01  2.55  3.89  7.18 10.91 14.32 17.21]
+          min dists (A): Li-Li=2.707, Li-S=2.311, Li-Cl=2.521, P-S=2.052
+          band [ 0, 2) THz (  65 modes/8q): sum dF(823)=+0.0365 eV/cell
+          band [ 2, 4) THz ( 244 modes/8q): sum dF(823)=-0.0198 eV/cell
+          band [ 4, 8) THz ( 370 modes/8q): sum dF(823)=-0.0978 eV/cell
+          band [ 8,12) THz ( 327 modes/8q): sum dF(823)=-0.0578 eV/cell
+          band [12,30) THz ( 239 modes/8q): sum dF(823)=+0.0023 eV/cell
+
+=== 3. WHY WAS max_frame_distortion = 1.5723 A IN arrangement_bound.py? ===
+Frame fractional coords (relative to FRAME[0]):
+   0 P : [0. 0. 0.]
+   1 P : [0.5 0.5 1. ]
+   2 P : [0.5 1.  0.5]
+   3 P : [1.  0.5 0.5]
+   4 S : [0.1022 0.1236 0.1236]
+   5 S : [0.6022 0.6236 0.1236]
+   6 S : [0.6022 0.1236 0.6236]
+   7 S : [0.1022 0.6236 0.6236]
+   8 S : [0.8777 0.8796 0.1204]
+   9 S : [0.3777 0.3796 0.1204]
+  10 S : [0.3777 0.8796 0.6204]
+  11 S : [0.8776 0.3796 0.6204]
+  24 Cl: [0.4218 0.5    0.5   ]
+  25 Cl: [0.9218 1.     0.5   ]
+  26 Cl: [0.9218 0.5    1.    ]
+  27 Cl: [0.4218 1.     1.    ]
+Max symmetry mismatch by sublattice (A): {'P': 0.0, 'Cl': 1.5723, 'S_free': 0.7921, 'S_ps4': 0.3042}
+  pe=(0, 1, 2), sg=(1, 1, 1): max_err=0.0000 A, det=+1
+  pe=(1, 0, 2), sg=(1, 1, 1): max_err=1.1118 A, det=-1
+
+=== 4. CHECK HOST/Li7 ORBIT SYMMETRY & MERGING ARTIFACT ===
+
+Top 12 orbits of host:
+  # 0: dE=+0.00000 eV/cell, spread=0.0004, g=24, hits= 18
+  # 1: dE=+0.00196 eV/cell, spread=0.0014, g=96, hits= 39
+  # 2: dE=+0.01734 eV/cell, spread=0.0007, g=48, hits=  7
+  # 3: dE=+0.01770 eV/cell, spread=0.0035, g=24, hits= 40
+  # 4: dE=+0.02117 eV/cell, spread=0.0093, g=96, hits= 25
+  # 5: dE=+0.02154 eV/cell, spread=0.0057, g=96, hits=  4
+  # 6: dE=+0.02205 eV/cell, spread=0.0150, g=96, hits= 32
+  # 7: dE=+0.02298 eV/cell, spread=0.0049, g=96, hits= 13
+  # 8: dE=+0.02349 eV/cell, spread=0.0017, g=96, hits= 21
+  # 9: dE=+0.02563 eV/cell, spread=0.0004, g=96, hits=  6
+  #10: dE=+0.02609 eV/cell, spread=0.0259, g=96, hits=  2
+  #11: dE=+0.02701 eV/cell, spread=0.0011, g=48, hits= 14
+
+Top 12 orbits of Li7:
+  # 0: dE=+0.00000 eV/cell, spread=0.0007, g=24, hits=250
+  # 1: dE=+0.05971 eV/cell, spread=0.0138, g=24, hits= 38
+  # 2: dE=+0.07085 eV/cell, spread=0.0104, g=96, hits=  3
+  # 3: dE=+0.07346 eV/cell, spread=0.0078, g=48, hits= 10
+  # 4: dE=+0.08070 eV/cell, spread=0.0000, g=96, hits=  1
+  # 5: dE=+0.17251 eV/cell, spread=0.0003, g=96, hits=  5
+  # 6: dE=+0.17263 eV/cell, spread=0.0000, g=96, hits=  2
+  # 7: dE=+0.18955 eV/cell, spread=0.0031, g=96, hits=  6
+  # 8: dE=+0.19809 eV/cell, spread=0.0004, g=96, hits=  2
+  # 9: dE=+0.20128 eV/cell, spread=0.0000, g=96, hits=  2
+  #10: dE=+0.20138 eV/cell, spread=0.0001, g=96, hits=  4
+  #11: dE=+0.20400 eV/cell, spread=0.0010, g=96, hits=  2

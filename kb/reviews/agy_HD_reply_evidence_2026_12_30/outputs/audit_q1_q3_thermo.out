@@ -1,0 +1,100 @@
+=== 1. EXACT THERMOCHEMICAL CONSTANTS AT 298.15 K ===
+RT           = 0.025693 eV (0.5925 kcal/mol)
+RT ln(10)    = 0.059159 eV/decade
+1 atm -> 1 M: V_m = 24.46540 L/mol -> RT ln(24.4654) = +0.082146 eV (code: 0.0820)
+Liquid H2O at 25 C: 55.3446 M -> RT ln(55.34) = +0.103117 eV (code: 0.1031); RT ln(55.5) = +0.103191 eV
+Combined (1 M + 55.34 M) = +0.185263 eV (code: 0.1851)
+
+=== 2. Q1: THERMAL / ENTROPIC SHIFT Δ(G - E) FROM STEP 4 (zn_step4_reading_2026_12_30.json) ===
+Far desolvation (Δn = +1, includes +0.1851 eV std state):
+  바인더 없음     6->5 (O_carb=[0, 0]): dE=+0.515, dG=+0.252, d(G-E)=-0.263 (raw_1atm=-0.448), dRad(1.39-2.10)=-0.277
+  바인더 없음     5->4 (O_carb=[0, 0]): dE=+0.623, dG=+0.228, d(G-E)=-0.395 (raw_1atm=-0.580), dRad(1.39-2.10)=-0.406
+  바인더 없음     4->3 (O_carb=[0, 0]): dE=+1.118, dG=+0.828, d(G-E)=-0.290 (raw_1atm=-0.475), dRad(1.39-2.10)=-0.713
+  바인더 없음     3->2 (O_carb=[0, 0]): dE=+1.488, dG=+1.201, d(G-E)=-0.287 (raw_1atm=-0.472), dRad(1.39-2.10)=-1.002
+  바인더 없음     2->1 (O_carb=[0, 0]): dE=+2.582, dG=+2.219, d(G-E)=-0.363 (raw_1atm=-0.548), dRad(1.39-2.10)=-1.919
+  바인더 없음     1->0 (O_carb=[0, None]): dE=+2.820, dG=+2.633, d(G-E)=-0.187 (raw_1atm=-0.372), dRad(1.39-2.10)=-2.231
+  –COO⁻ 있음   5->4 (O_carb=[1, 2]): dE=+0.344, dG=+0.002, d(G-E)=-0.342 (raw_1atm=-0.527), dRad(1.39-2.10)=-0.044
+  –COO⁻ 있음   4->3 (O_carb=[2, 2]): dE=+0.450, dG=+0.143, d(G-E)=-0.307 (raw_1atm=-0.492), dRad(1.39-2.10)=-0.256
+  –COO⁻ 있음   3->2 (O_carb=[2, 2]): dE=+0.718, dG=+0.397, d(G-E)=-0.321 (raw_1atm=-0.506), dRad(1.39-2.10)=-0.429
+  –COO⁻ 있음   2->1 (O_carb=[2, 2]): dE=+1.115, dG=+0.806, d(G-E)=-0.308 (raw_1atm=-0.493), dRad(1.39-2.10)=-0.692
+  –COO⁻ 있음   1->0 (O_carb=[2, 2]): dE=+2.009, dG=+1.675, d(G-E)=-0.334 (raw_1atm=-0.519), dRad(1.39-2.10)=-1.360
+Near (outer-shell, Δn = 0, std state = 0):
+  바인더 없음     out=1 (O_carb=[0, 0]): dE=+0.203, dG=+0.240, d(G-E)=+0.037, dRad(1.39-2.10)=-0.242
+  바인더 없음     out=2 (O_carb=[0, 0]): dE=+0.481, dG=+0.491, d(G-E)=+0.009, dRad(1.39-2.10)=-0.572
+  –COO⁻ 있음   out=1 (O_carb=[1, 2]): dE=+0.050, dG=+0.062, d(G-E)=+0.013, dRad(1.39-2.10)=-0.051
+  –COO⁻ 있음   out=2 (O_carb=[1, 2]): dE=+0.178, dG=+0.178, d(G-E)=+0.000, dRad(1.39-2.10)=-0.270
+Step 4 1st-step differential ΔΔ(G-E): far = -0.0787 eV, near = -0.0245 eV
+Bidentate minus monodentate thermal/entropy shift Δ(G-E) within SAME stoichiometry:
+  coo_w4      : dE(bi-mono)=-0.0853 eV, dG(bi-mono)=-0.1508 eV, d(G-E)=-0.0656 eV
+  coo_w4_out1 : dE(bi-mono)=-0.0973 eV, dG(bi-mono)=-0.1142 eV, d(G-E)=-0.0169 eV
+  coo_w3      : dE(bi-mono)=-0.2574 eV, dG(bi-mono)=-0.2987 eV, d(G-E)=-0.0413 eV
+  coo_w3_out2 : dE(bi-mono)=-0.2976 eV, dG(bi-mono)=-0.3094 eV, d(G-E)=-0.0118 eV
+  coo_w2      : dE(bi-mono)=-0.4156 eV, dG(bi-mono)=-0.4465 eV, d(G-E)=-0.0310 eV
+  coo_w1      : dE(bi-mono)=-0.4176 eV, dG(bi-mono)=-0.4109 eV, d(G-E)=+0.0067 eV
+
+=== 3. Q1: PAA DEPROTONATION FREE ENERGY COST & SPECIATION IN 2 M ZnSO4 ===
+Ideal Zn2+ hydrolysis pH at 2 M (pKa1=8.96): 4.33 (literature measured 2 M ZnSO4 pH ~ 4.2-4.5; card uses 4.3)
+  At pH = 4.2:
+    intrinsic PAA pKa0=4.25            : ΔG_deprot = +0.0030 eV, ionized fraction α =  47.1%
+    intrinsic PAA pKa0=4.50            : ΔG_deprot = +0.0177 eV, ionized fraction α =  33.4%
+    polyelectrolyte high-I pKa_app=5.0 : ΔG_deprot = +0.0473 eV, ionized fraction α =  13.7%
+    polyelectrolyte mid-I pKa_app=5.5  : ΔG_deprot = +0.0769 eV, ionized fraction α =   4.8%
+    polyelectrolyte low-I pKa_app=6.2  : ΔG_deprot = +0.1183 eV, ionized fraction α =   1.0%
+  At pH = 4.3:
+    intrinsic PAA pKa0=4.25            : ΔG_deprot = -0.0030 eV, ionized fraction α =  52.9%
+    intrinsic PAA pKa0=4.50            : ΔG_deprot = +0.0118 eV, ionized fraction α =  38.7%
+    polyelectrolyte high-I pKa_app=5.0 : ΔG_deprot = +0.0414 eV, ionized fraction α =  16.6%
+    polyelectrolyte mid-I pKa_app=5.5  : ΔG_deprot = +0.0710 eV, ionized fraction α =   5.9%
+    polyelectrolyte low-I pKa_app=6.2  : ΔG_deprot = +0.1124 eV, ionized fraction α =   1.2%
+  At pH = 4.5:
+    intrinsic PAA pKa0=4.25            : ΔG_deprot = -0.0148 eV, ionized fraction α =  64.0%
+    intrinsic PAA pKa0=4.50            : ΔG_deprot = +0.0000 eV, ionized fraction α =  50.0%
+    polyelectrolyte high-I pKa_app=5.0 : ΔG_deprot = +0.0296 eV, ionized fraction α =  24.0%
+    polyelectrolyte mid-I pKa_app=5.5  : ΔG_deprot = +0.0592 eV, ionized fraction α =   9.1%
+    polyelectrolyte low-I pKa_app=6.2  : ΔG_deprot = +0.1006 eV, ionized fraction α =   2.0%
+  At pH = 5.1:
+    intrinsic PAA pKa0=4.25            : ΔG_deprot = -0.0503 eV, ionized fraction α =  87.6%
+    intrinsic PAA pKa0=4.50            : ΔG_deprot = -0.0355 eV, ionized fraction α =  79.9%
+    polyelectrolyte high-I pKa_app=5.0 : ΔG_deprot = -0.0059 eV, ionized fraction α =  55.7%
+    polyelectrolyte mid-I pKa_app=5.5  : ΔG_deprot = +0.0237 eV, ionized fraction α =  28.5%
+    polyelectrolyte low-I pKa_app=6.2  : ΔG_deprot = +0.0651 eV, ionized fraction α =   7.4%
+
+=== 4. Q1 & Q3: Zn-ACETATE ANCHOR, IONIC STRENGTH, SYMMETRY & SO4^2- COMPETITION ===
+  Krężel & Maret 2016 (I=0.1 M, 25 C)           : logK = 0.930, ΔG_exp = -0.0550 eV
+  NIST/IUPAC zero ionic strength (I=0, 25 C)    : logK = 1.570, ΔG_exp = -0.0929 eV
+  Mendes de Oliveira 2020 Raman CIP K=4.5 M^-1  : logK = 0.653, ΔG_exp = -0.0386 eV
+  Mendes de Oliveira 2020 Raman K=4.5-1.3=3.2   : logK = 0.505, ΔG_exp = -0.0299 eV
+  Mendes de Oliveira 2020 Raman K=4.5+1.3=5.8   : logK = 0.763, ΔG_exp = -0.0452 eV
+  ZnSO4(aq) I=0 (log K0 = 2.34)                 : logK = 2.340, ΔG_exp = -0.1384 eV
+  ZnSO4(aq) I=0.1 M (log K ~ 1.35)              : logK = 1.350, ΔG_exp = -0.0799 eV
+
+Davies I=0.1 -> 0 M for Zn2+ + OAc- -> ZnOAc+ (ΔΣz^2 = -4):
+  b=0.3: ΔlogK = +0.428 (logK0 = 1.358, ΔG0 = -0.0803 eV, shift = -0.0253 eV)
+  b=0.2: ΔlogK = +0.448 (logK0 = 1.378, ΔG0 = -0.0815 eV, shift = -0.0265 eV)
+  Hub doc line 239 reports Davies I=0 -> -0.080 eV (matches b=0.3: -0.080 eV!)
+
+Acetate δ = ΔG_calc - ΔG_exp (calc ΔG[σ=1, 55.34M] = -0.437 eV):
+  Using σ=1 vs I=0.1 M (-0.055 eV):                 δ = -0.3820 eV  [author's 0.38 eV]
+  With -RT ln(6) = -0.0460 vs I=0.1 M:          δ = -0.4280 eV  [hub line 235: -0.43 eV!]
+  With -RT ln(12) = -0.0638 (6 H2O x 2 O):    δ = -0.4458 eV
+  Using σ=1 vs I=0 NIST (-0.093 eV):                δ = -0.3441 eV
+  With -RT ln(6) vs I=0 NIST (-0.093 eV):           δ = -0.3902 eV
+  Using σ=1 vs Raman CIP (-0.039 eV):               δ = -0.3984 eV
+  With -RT ln(6) vs Raman CIP (-0.039 eV):          δ = -0.4444 eV
+  IF water 55.34 M (+0.103 eV) had been omitted:    ΔG_calc would be -0.540 -> δ = -0.485 eV (authors DID include +0.1031 eV correctly!)
+
+=== 5. BORN q^2 SOLVATION SCALING & SO4^2- COMPETITION ===
+  Zn2+ + OAc- -> ZnOAc+ (exchange)                : Δ(Σq^2) = -4, bare anion q^2 = 1
+  Zn2+ + SO4^2- -> ZnSO4 (separated)              : Δ(Σq^2) = -8, bare anion q^2 = 4
+  SSIP [Zn(H2O)6]·SO4 -> CIP [Zn(H2O)5(SO4)]·H2O  : Δ(Σq^2) = +0, bare anion q^2 = 0
+  PAA-COO- + I2 -> [PAA-COO-·I2]-                 : Δ(Σq^2) = +0, bare anion q^2 = 1
+  PAA-COO- + I3- -> [PAA-COO-·I3-]2-              : Δ(Σq^2) = +2, bare anion q^2 = 1
+  PAA-COO-Zn+ + I3- -> [PAA-COO-Zn·I3]0           : Δ(Σq^2) = -2, bare anion q^2 = 1
+
+Sulfate Raman CIP:SSIP = 44:56 -> ΔG(SSIP->CIP) = +0.0062 eV (code B.EXP = 0.0062 eV)
+In 2 M ZnSO4, [SO4^2-]_tot = 2.0 M -> RT ln(2.0) = +0.0178 eV driving force for SO4^2- coordination.
+Relative stability at I=0: log K0(ZnSO4) - log K0(ZnOAc+) = 2.34 - 1.57 = +0.77 -> ΔΔG° = -0.0456 eV (SO4^2- binds STRONGER than OAc- by 0.046 eV at I=0!)
+In 2 M ZnSO4, effective competition penalty if replacing SO4^2- instead of H2O: depends on [SO4^2-] free activity and CIP fraction (~30-44% of Zn2+ already has SO4^2- in 1st shell).
+  Debye length Ideal 2 M ZnSO4 (2:2 salt, I=8 M)   : λ_D = 1.07 Å
+  Debye length 50% ion-paired (I_eff=4 M)          : λ_D = 1.52 Å
+  Debye length I=0.1 M (acetate ref)               : λ_D = 9.61 Å

@@ -1,0 +1,21 @@
+=== 1. SCREENED EWALD LATTICE MODEL TI SWEEP (T=823 K, avg of 2 seeds) ===
+ eps_eff   scale |  Zn(P-Li) M3+(P-Li)  Ge(P-Li) |   Zn-Ge |  host/fu   Li7/fu
+    87.0  0.0115 |    -0.011    -0.096    -0.157 |  +0.146 |   -0.695   -0.691
+    60.0  0.0167 |    -0.022    -0.059    -0.151 |  +0.128 |   -0.646   -0.640
+    35.0  0.0286 |    -0.012    -0.077    -0.245 |  +0.233 |   -0.562   -0.575
+    20.0  0.0500 |    -0.034    +0.011    -0.171 |  +0.137 |   -0.465   -0.448
+    15.0  0.0667 |    -0.137    +0.052    -0.150 |  +0.013 |   -0.397   -0.314
+
+=== 2. LOCAL RELAXATION PERTURBATION ON FIRST-SHELL Li AROUND DOPANT (T=823 K, eps_eff=35) ===
+  unperturbed point charge            : Zn=-0.018, M3+=-0.029, Ge=-0.224 eV
+  P-shell +0.10 / Li-shell -0.10 eV   : Zn=-0.201, M3+=-0.470, Ge=-0.326 eV
+  P-shell -0.10 / Li-shell +0.10 eV   : Zn=+0.079, M3+=-0.206, Ge=-0.121 eV
+  P-shell +0.15 / Li-shell -0.15 eV   : Zn=-0.287, M3+=-0.170, Ge=-0.206 eV
+  P-shell -0.15 / Li-shell +0.15 eV   : Zn=+0.228, M3+=+0.166, Ge=+0.029 eV
+
+=== 3. EXTRAPOLATION OF arrangement_scale.out FROM f in [0.6,1.0] TO f in [1.28, 1.50] ===
+  Zn       (823K): f=0.6..1.0 -> [0.28, 0.23, 0.2] | linear slope=-0.200/unit_f -> ext at f=1.28 (Li7 OLS): +0.14, f=1.50 (Li7 95%): +0.10
+  M3+      (823K): f=0.6..1.0 -> [0.15, 0.1, 0.04] | linear slope=-0.275/unit_f -> ext at f=1.28 (Li7 OLS): -0.04, f=1.50 (Li7 95%): -0.10
+  Ge       (823K): f=0.6..1.0 -> [0.08, 0.07, 0.01] | linear slope=-0.175/unit_f -> ext at f=1.28 (Li7 OLS): -0.03, f=1.50 (Li7 95%): -0.07
+  Li7/fu   (823K): f=0.6..1.0 -> [-0.53, -0.49, -0.41] | linear slope=+0.300/unit_f -> ext at f=1.28 (Li7 OLS): -0.33, f=1.50 (Li7 95%): -0.27
+  host/fu  (823K): f=0.6..1.0 -> [-0.38, -0.29, -0.24] | linear slope=+0.350/unit_f -> ext at f=1.28 (Li7 OLS): -0.14, f=1.50 (Li7 95%): -0.06

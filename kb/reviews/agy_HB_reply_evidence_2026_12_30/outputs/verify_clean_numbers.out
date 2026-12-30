@@ -1,0 +1,18 @@
+beta/v0 -> beta/x1 max disp = 0.0065 A (same basin); beta/v0 -> beta/x0 max disp = 0.6294 A
+  Current (0.4223)                : headroom to W_MAX=0.47 is 0.0477 eV -> max tolerable |swap_dD| before STOP = 0.1477 eV
+  Choice A merged (0.2940)        : headroom to W_MAX=0.47 is 0.1760 eV -> max tolerable |swap_dD| before STOP = 0.2760 eV
+  Choice A safe alpha=2.4 (0.3323): headroom to W_MAX=0.47 is 0.1377 eV -> max tolerable |swap_dD| before STOP = 0.2377 eV
+  Choice A unmerged (0.2681)      : headroom to W_MAX=0.47 is 0.2019 eV -> max tolerable |swap_dD| before STOP = 0.3019 eV
+
+Check Li7/x0 vs Li7/x1 and host/x0 vs host/x1 pressures & UMA->DFT displacements:
+  Li7/x0 (src=v0): E_DFT=-14208.23233, P_DFT=-1.094, P_UMA=-1.083, max_disp=0.0073 A
+  Li7/x1 (src=v2): E_DFT=-14208.17810, P_DFT=-1.039, P_UMA=-1.025, max_disp=0.0074 A
+  host/x0 (src=v0): E_DFT=-13919.42381, P_DFT=-0.186, P_UMA=-0.155, max_disp=0.0066 A
+  host/x1 (src=v2): E_DFT=-13919.36254, P_DFT=-0.338, P_UMA=-0.309, max_disp=0.0073 A
+  T=723K finite-size global symmetry term: -(kT/4)ln(24)=-0.04950, -(kT/4)ln(96)=-0.07109 eV/fu
+  T=823K finite-size global symmetry term: -(kT/4)ln(24)=-0.05635, -(kT/4)ln(96)=-0.08093 eV/fu
+
+Clean multi-seed TI local-relaxation perturbation (eps_eff=35, T=823K, 3 seeds, best E_min):
+  unperturbed       : Zn=+0.090(±0.059), M3+=-0.060(±0.048), Ge=-0.186(±0.070) [max Emin spread=0.121]
+  P+0.15 / Li-0.15  : Zn=-0.232(±0.061), M3+=-0.179(±0.061), Ge=-0.279(±0.028) [max Emin spread=0.223]
+  P-0.15 / Li+0.15  : Zn=+0.271(±0.077), M3+=+0.029(±0.078), Ge=+0.008(±0.051) [max Emin spread=0.104]

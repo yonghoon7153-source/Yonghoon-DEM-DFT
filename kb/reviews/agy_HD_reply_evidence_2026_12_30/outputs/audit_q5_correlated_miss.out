@@ -1,0 +1,16 @@
+=== 1. CORRELATED FALSE-AGREEMENT MODEL (SHARED CHEAP-SCORE MOTIF BIAS) ===
+  Scenario (f0, gap, bias)       | P(both miss) | P(silent miss W<.05) | P(W<.05|miss) | Hit rank med/90% | E[err|silent]
+  Moderate bias (f0=10%, b=0.15) |        94.3% |                94.3% |         99.9% |   19.0 /  24.0   |      0.200 eV
+  Step4-like   (f0=10%, b=0.25)  |       100.0% |               100.0% |        100.0% |   21.0 /  21.8   |      0.200 eV
+  Step2f-like  (f0=4%,  b=0.30)  |       100.0% |               100.0% |        100.0% |    nan /   nan   |      0.300 eV
+  Severe bias  (f0=5%,  b=0.40)  |       100.0% |               100.0% |        100.0% |    nan /   nan   |      0.350 eV
+  If topK=48   (f0=4%,  b=0.30)  |       100.0% |               100.0% |        100.0% |   48.0 /  48.0   |      0.300 eV
+  Motif-seeded (f0=50%, b=0.30)  |        99.8% |                99.8% |        100.0% |   23.0 /  24.0   |      0.301 eV
+
+=== 2. Q1/Q3: MARGINAL vs JOINT CHECK GAP IN zn_rank.py (CONDITIONS ④ AND ⑤) ===
+  Example where zn_rank.py PASSES both ④ and ⑤ marginally, yet FAILS joint (1.39 Å + δ_1.39=0.30):
+    dG=-0.50, dRad=+0.15 -> ④=-0.35 (PASS=True), ⑤=-0.12 (PASS=True), JOINT(1.39+0.30)=-0.05 (PASS=False)
+    dG=-0.52, dRad=+0.18 -> ④=-0.34 (PASS=True), ⑤=-0.14 (PASS=True), JOINT(1.39+0.30)=-0.04 (PASS=False)
+    dG=-0.55, dRad=+0.20 -> ④=-0.35 (PASS=True), ⑤=-0.17 (PASS=True), JOINT(1.39+0.30)=-0.05 (PASS=False)
+  Conversely, if dRad = +0.08 (identical to acetate!), joint = dG + 0.08 + 0.30 = dG + 0.38 (EXACTLY equals ⑤, no double-counting!).
+  So joint check `dG + (dRad - 0.08) + 0.38 = dG + dRad + 0.30` strictly dominates checking ④ and ⑤ marginally!

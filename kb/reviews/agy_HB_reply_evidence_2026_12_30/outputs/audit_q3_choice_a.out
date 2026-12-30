@@ -1,0 +1,80 @@
+=== 1. SYMMETRY GROUP AUDIT ===
+Group order = 96, max_frame_distortion = 1.5723 A, max_void_distortion = 0.6924 A
+Full 96x96 closure = True
+
+=== 2. REPRODUCTION & DECOMPOSITION OF F_partial ===
+
+Li7PS6:
+  records (as in script, double-counting h top): 482; unique quenches+starts: 386; fmax>0.01: 0
+  distinct canonical orbits: 86, sum(g)=7716, g_min=12, g_max=96, g_0(ground state)=24
+  max Li-to-nearest-void dist = 1.216 A, max(d1/d2) = 0.997
+  spread inside same orbit: max=0.0138, >0.005 count=4
+  lowest 10 orbits dE (eV/cell) & g_i: [(0.0, 24), (0.0597, 24), (0.0708, 96), (0.0735, 48), (0.0807, 96), (0.1725, 96), (0.1726, 96), (0.1895, 96), (0.1981, 96), (0.2013, 96)]
+  T=723K:
+    unmerged=-0.0826, merged(3meV)=-0.0767 eV/fu (merged orbits=51)
+    SINGLE ground-state symmetry term -kT*ln(g0=24)/4 = -0.0495 eV/fu (60.0% of unm, 64.5% of mrg!)
+    WITHOUT global |G|=96 factor (g_i/96): unm=-0.0115, mrg=-0.0057 eV/fu
+    Effective orbit multiplicity Z/g0: unm=8.35, mrg=5.75
+  T=823K:
+    unmerged=-0.0993, merged(3meV)=-0.0917 eV/fu (merged orbits=51)
+    SINGLE ground-state symmetry term -kT*ln(g0=24)/4 = -0.0563 eV/fu (56.7% of unm, 61.4% of mrg!)
+    WITHOUT global |G|=96 factor (g_i/96): unm=-0.0184, mrg=-0.0108 eV/fu
+    Effective orbit multiplicity Z/g0: unm=11.27, mrg=7.34
+
+Li6PS5Cl:
+  records (as in script, double-counting h top): 544; unique quenches+starts: 448; fmax>0.01: 0
+  distinct canonical orbits: 113, sum(g)=9970, g_min=6, g_max=96, g_0(ground state)=24
+  max Li-to-nearest-void dist = 1.044 A, max(d1/d2) = 0.999
+  spread inside same orbit: max=0.0259, >0.005 count=8
+  lowest 10 orbits dE (eV/cell) & g_i: [(0.0, 24), (0.002, 96), (0.0173, 48), (0.0177, 24), (0.0212, 96), (0.0215, 96), (0.0221, 96), (0.023, 96), (0.0235, 96), (0.0256, 96)]
+  T=723K:
+    unmerged=-0.1225, merged(3meV)=-0.1071 eV/fu (merged orbits=47)
+    SINGLE ground-state symmetry term -kT*ln(g0=24)/4 = -0.0495 eV/fu (40.4% of unm, 46.2% of mrg!)
+    WITHOUT global |G|=96 factor (g_i/96): unm=-0.0514, mrg=-0.0360 eV/fu
+    Effective orbit multiplicity Z/g0: unm=108.52, mrg=10.07
+  T=823K:
+    unmerged=-0.1417, merged(3meV)=-0.1242 eV/fu (merged orbits=47)
+    SINGLE ground-state symmetry term -kT*ln(g0=24)/4 = -0.0563 eV/fu (39.8% of unm, 45.4% of mrg!)
+    WITHOUT global |G|=96 factor (g_i/96): unm=-0.0608, mrg=-0.0432 eV/fu
+    Effective orbit multiplicity Z/g0: unm=123.47, mrg=11.47
+
+=== 3. SENSITIVITY OF CHOICE A TO UMA ENERGY ERRORS & SCALE COMPRESSION ===
+Empirical UMA vs DFT splittings on v0, v1, v2 (eV/cell):
+  Li7  : dE_UMA=[0.     0.0597 0.0597], dE_DFT_sp=[0.     0.0543 0.0543], DFT/UMA ratio=[np.float64(0.91), np.float64(0.909)]
+         relaxed DFT (v2-v0): dE_UMA=+0.0597, dE_DFT_rx=+0.0542, ratio=0.908
+  host : dE_UMA=[0.     0.0197 0.0256], dE_DFT_sp=[0.     0.0728 0.0616], DFT/UMA ratio=[np.float64(3.692), np.float64(2.404)]
+         relaxed DFT (v2-v0): dE_UMA=+0.0256, dE_DFT_rx=+0.0613, ratio=2.393
+
+Scale-factor sensitivity (if true DFT splittings = alpha * dE_UMA) for host at 823 K:
+  alpha=0.70: unmerged=-0.1472, merged=-0.1298 eV/fu -> W(merged)=0.2826 eV
+  alpha=0.85: unmerged=-0.1444, merged=-0.1269 eV/fu -> W(merged)=0.2885 eV
+  alpha=1.00: unmerged=-0.1417, merged=-0.1242 eV/fu -> W(merged)=0.2940 eV
+  alpha=1.15: unmerged=-0.1393, merged=-0.1217 eV/fu -> W(merged)=0.2989 eV
+  alpha=1.30: unmerged=-0.1369, merged=-0.1194 eV/fu -> W(merged)=0.3035 eV
+  alpha=1.50: unmerged=-0.1340, merged=-0.1166 eV/fu -> W(merged)=0.3091 eV
+  alpha=2.00: unmerged=-0.1275, merged=-0.1107 eV/fu -> W(merged)=0.3209 eV
+  alpha=3.00: unmerged=-0.1174, merged=-0.1021 eV/fu -> W(merged)=0.3382 eV
+
+Jensen bias from zero-mean Gaussian UMA noise (sigma eV/cell) on host at 823 K (2000 MC draws):
+  sigma=0.02 eV/cell: unm mean=-0.1378 [5%-95%: -0.1420, -0.1325] | mrg mean=-0.1227 [5%-95%: -0.1275, -0.1168]
+  sigma=0.05 eV/cell: unm mean=-0.1276 [5%-95%: -0.1357, -0.1170] | mrg mean=-0.1157 [5%-95%: -0.1241, -0.1052]
+  sigma=0.08 eV/cell: unm mean=-0.1181 [5%-95%: -0.1286, -0.1037] | mrg mean=-0.1091 [5%-95%: -0.1197, -0.0956]
+  sigma=0.10 eV/cell: unm mean=-0.1126 [5%-95%: -0.1245, -0.0969] | mrg mean=-0.1053 [5%-95%: -0.1172, -0.0913]
+  sigma=0.15 eV/cell: unm mean=-0.1027 [5%-95%: -0.1169, -0.0863] | mrg mean=-0.0982 [5%-95%: -0.1117, -0.0852]
+
+Missed ground state sensitivity: what if true E0 is Delta eV/cell BELOW found E0 (with g0=96)?
+  missed E0 deeper by 0.00 eV/cell: F_partial(with missed E0)=-0.1257 eV/fu (vs claimed merged -0.1242; bias=-0.0015)
+  missed E0 deeper by 0.05 eV/cell: F_partial(with missed E0)=-0.1146 eV/fu (vs claimed merged -0.1242; bias=+0.0096)
+  missed E0 deeper by 0.10 eV/cell: F_partial(with missed E0)=-0.1046 eV/fu (vs claimed merged -0.1242; bias=+0.0196)
+  missed E0 deeper by 0.15 eV/cell: F_partial(with missed E0)=-0.0963 eV/fu (vs claimed merged -0.1242; bias=+0.0279)
+  missed E0 deeper by 0.20 eV/cell: F_partial(with missed E0)=-0.0902 eV/fu (vs claimed merged -0.1242; bias=+0.0340)
+
+=== 4. EXACT W ARITHMETIC CHECK ===
+W_REST = 0.268142 eV
+eps_host[823]['lo'] (at -0.06) = -0.227083 eV/fu
+eps_host[723]['lo'] (at -0.06*723/823=-0.0527) = -0.210381 eV/fu
+  Current rule (-0.06)                : a823=-0.0600 -> eps_lo(823)=-0.2271 (723:-0.2104) -> addW=0.1542 -> W=0.4223 eV
+  Choice A merged                     : a823=-0.1242 -> eps_lo(823)=-0.1629 (723:-0.1560) -> addW=0.0258 -> W=0.2940 eV
+  Choice A unmerged                   : a823=-0.1417 -> eps_lo(823)=-0.1453 (723:-0.1406) -> addW=0.0000 -> W=0.2681 eV
+  Choice A merged (NO global |G|=96)  : a823=-0.0432 -> eps_lo(823)=-0.2438 (723:-0.2271) -> addW=0.1877 -> W=0.4558 eV
+  Choice A unmerged (NO global |G|=96): a823=-0.0608 -> eps_lo(823)=-0.2263 (723:-0.2117) -> addW=0.1525 -> W=0.4207 eV

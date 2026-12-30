@@ -1,0 +1,116 @@
+Loaded 24 litdb notes.
+MD zn_step2_plan_and_cost_2026_12_24.md: full slugs=[], short author+yr=['cdfb8116', 'choi2026', 'riccardi2013']
+
+=== SLUG COVERAGE ===
+Cited in docs & present in litdb: 24
+Cited in docs & MISSING from litdb: []
+In litdb & NOT cited in the 9 target docs: []
+
+=== EXACT LINE-NUMBER QUOTE AUDIT (41 quoted snippets) ===
+Quote audit totals: exact_ok=41, line_drift=0, text_mismatch=0
+
+=== ALL 52 TABLE CLAIMS ===
+- [zn_binder_cluster_estimand_2026_12_23.json] (출처) 11_출처:riccardi2013 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg']
+    J. Chem. Theory Comput., 9, 555 (2013) · litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md
+- [zn_binder_cluster_estimand_2026_12_23.json] (출처) 11_출처:wu2010 | slugs=['wu2010_amoeba_polarizable_force_field_md_zn_water']
+    J. Chem. Theory Comput., 6, 2059 (2010) · litdb/papers/wu2010_amoeba_polarizable_force_field_md_zn_water.md
+- [zn_binder_cluster_estimand_2026_12_23.json] (출처) 11_출처:choi2026 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn']
+    Adv. Energy Mater., 16, e70929 (2026) · litdb/papers/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn.md
+- [zn_binder_cluster_estimand_2026_12_23.json] (출처) 11_출처:yang2020 | slugs=['yang2020_mof_ionic_sieve_membrane_zn_iodide']
+    Adv. Mater., 32, 2004240 (2020) · litdb/papers/yang2020_mof_ionic_sieve_membrane_zn_iodide.md
+- [zn_binder_cluster_estimand_2026_12_23.json] (출처) 11_출처:Krężel · Maret 2016 | slugs=[]
+    Arch. Biochem. Biophys., 611, 3 (2016) · 표 1 (log K 0.93 · 25 °C · I 0.1 M) — litdb 밖 · 설계 안내 페이지의 참고문헌 13
+- [zn_binder_cluster_estimand_2026_12_23.json] (출처) 11_출처:SMD18 반지름 | slugs=[]
+    Engelage et al., Chem. Eur. J. (2018) · doi 10.1002/chem.201803652
+- [zn_step3a_exchange_prereg_2026_12_28.json] (맞음) 황산 이온의 짝을 방법의 점검으로 | slugs=['yang2020_mof_ionic_sieve_membrane_zn_iodide']
+    포화 ZnSO₄ 의 Raman: 바로 붙은 쌍 44 % · 물 낀 쌍 56 % → +0.006 eV. 가정 셋 (산란 단면적이 같다 · 물 활동도 1 · 984 띠에 다른 종이 없다) 이라 ±0.05 eV 급의 어림이고, 출발은 물 낀 쌍이어야 같은 반응이다
+- [zn_step3a_exchange_prereg_2026_12_28.json] (다름) 맨 음이온을 연속 용매에 두는 것 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg']
+    물 없이 SMD 에 둔 음이온은 덜 안정하게 나온다 (넷의 평균 −10.8 kcal/mol = 0.47 eV). 물 둘을 붙여도 절대값은 0.34 eV 남는다. 카복실산 이온 · 황산 이온은 그 논문에 없다
+- [zn_step3a_exchange_prereg_2026_12_28.json] (범위 안) 셀룰로스의 교환 에너지 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn', 'xu2026_hydroxyl_regulated_cellulose_binder_zn']
+    –OH 하나로 물 하나를 바꾸는 값은 ≈ +0.02 eV (그림에서 읽은 값 · 글로는 ±0.1 eV 안). 셀룰로스 토막으로 낸 Zn²⁺ 의 교환 에너지는 서랍에 없다 (찾은 말: 셀룰로스 · Zn²⁺ 결합 · 교환)
+- [zn_step3a_exchange_prereg_2026_12_28.json] (근거 없음) 맞는다고 볼 폭 | slugs=['yang2020_mof_ionic_sieve_membrane_zn_iodide']
+    digest 의 권고가 |ΔG| ≲ 0.1 eV 다. 논문이 정한 폭은 없다
+- [zn_step3a_exchange_prereg_2026_12_28.json] (범위 안) 덩어리 계산의 수준 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn']
+    2 · 4 단계와 같다
+- [zn_step3a_exchange_prereg_2026_12_28.json] (맞음) 물의 기준 상태 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg']
+    물 수를 양쪽에서 같게 두라는 권고
+- [zn_step3a_exchange_prereg_2026_12_28.json] (어긋남) 어긋나는_논문 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn', 'yang2020_mof_ionic_sieve_membrane_zn_iodide', 'ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn']
+    `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` — 프로피온산 이온의 교환 에너지 −0.44 eV 는 맨 이온에서 출발한 값이라 짝의 식 값과 견줄 수 없다. 우리 카드의 식 값은 이 논문과 같은 정의다. `yang2020_mof_ionic_sieve_membrane_zn_iodide` — 44 : 56 은 포화 농도 하나의 값이고 봉우리 나누기의 조건이 안 적혀 있다. 2 M 에서는 바로 붙은 쌍이 더 적을 것이다. `ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn` — 이 리뷰가 옮긴 계산 둘은 황산기가 바로 붙은 쪽을 물 여섯보다 낮게 낸다: [Zn(H₂O)₅(OSO₃R)]⁺ 가 4.33 kcal/mol = 0.19 eV (digest 106 줄 · 그림 10e) · Zn(H₂O)₅SO₄ 가 −1.1 대 −0.8 = 0.3 eV (108 줄 · 그림 10d). 무엇에 견준 값인지, 놓여난 물과 음이온의 상태가 적혀 있지 않아 우리 식의 값과 나란히 놓을 수 없다. 그래도 계산은 바로 붙은 쪽으로 기울고 잰 비는 0 근처라는 어긋남이 이미 있다는 뜻이라, 우리 값이 음수로 나오면 방법의 치우침부터 의심한다
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (맞음) 견주는 식 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn']
+    같은 식으로 –COO⁻ −0.44 eV (적힌 값) · –COOH ≈ −0.01 · –OH ≈ +0.02 eV (그림에서 읽은 값) — ΔE · B3LYP
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (근거 없음) PVDF 의 F 로 물 하나를 바꾸는 값 | slugs=['zhao2026_biomass_polymer_binder_review_zn']
+    숫자가 없다. 리뷰 한 편이 '배위할 극성기 없음 · Zn²⁺ 용매화를 거의 못 바꿈' 이라고 말로만 적었다 (찾은 말: PVDF · C–F · Zn–F 와 eV · kcal)
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (맞음) 산 꼴과 이온 꼴을 따로 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn']
+    계산도 고전 MD 도 둘을 따로 했다. Zn²⁺ 첫 껍질에 드는 PAA 산소가 산 꼴 0.1 · 이온 꼴 0.7 개다. pH 5.1 에서 이온이 된 몫은 56 – 63 % 로 쟀다
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (범위 안) 배열 둘 (rr · mm) 과 사슬 길이 | slugs=['wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2']
+    같은 –COO⁻ 인데 토막이 다르면 0.6 eV 까지 움직인 예가 있다
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (근거 없음) 순서의 문턱 | slugs=[]
+    이런 문턱을 둔 논문이 없다. 0.10 은 같은 구조를 프로그램 둘로 계산해 본 차 (0.09 eV) 에서, 0.38 은 아세트산 이온의 잰 값과의 차에서 왔다
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (다름) 맨 –COO⁻ 를 연속 용매에 두는 것 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg']
+    물 없이 둔 음이온은 덜 안정하게 나온다 (넷의 평균 0.47 eV)
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (근거 없음) 이웃한 –COO⁻ 둘 | slugs=['hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode']
+    –COO⁻ 하나의 산소 둘이 물 둘을 밀어낸 꼴을 그린 논문이 있다 (맨 Zn²⁺ 에서 잰 결합 에너지라 견줄 수 없다). 이웃한 둘의 계산은 못 찾았다
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (범위 안) 덩어리 계산의 수준 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn']
+    2 · 4 단계와 같다
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (맞음) 물의 기준 상태 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg']
+    물 수를 양쪽에서 같게 두라는 권고
+- [zn_step3b_binder_order_prereg_2026_12_28.json] (어긋남) 어긋나는_논문 | slugs=['liu2025_paa_binder_v2o5_cathode_zn', 'zhao2026_biomass_polymer_binder_review_zn', 'li2025_paa_modified_zn_anode_002_facet']
+    `liu2025_paa_binder_v2o5_cathode_zn` — PAA −3.48 · PVDF −1.59 eV 를 근거로 'PAA 가 더 세게 붙는다' 고 하지만 Zn²⁺ 가 아니라 Ti 금속에 붙는 값이라 우리 답의 근거로도 반대로도 쓰지 않는다. `zhao2026_biomass_polymer_binder_review_zn` — 같은 –COO⁻ 를 가진 알긴산 바인더가 MnO₂ 양극에서 PVDF 보다 나빴다는 예를 싣는다. 작용기 하나의 에너지로 전지의 수명을 말할 수 없다는 반례다. `li2025_paa_modified_zn_anode_002_facet` — PAA 는 Zn 을 만나면 산 꼴로 남지 않는다 (적외선). 우리 산 꼴의 줄은 산성 막의 처음 상태로만 읽는다
+- [zn_step4_desolvation_prereg_2026_12_28.json] (맞음) 물이 모두 Zn 에 붙은 꼴을 주 꼴로 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg']
+    물 여섯까지는 모든 물이 금속에 직접 붙는 배치만 쓴다
+- [zn_step4_desolvation_prereg_2026_12_28.json] (다름) 기체 칸 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg', 'guo2025_non_coordinating_charge_transfer_desolvation_zn_anode']
+    첫 물 1.09 – 1.14 eV · 여섯의 합 15.16 – 15.30 eV (MP2/CBS · DFT 둘) · 다른 논문의 진공 덩어리 합 15.36 eV
+- [zn_step4_desolvation_prereg_2026_12_28.json] (문헌끼리 갈림) 물속 칸의 Zn 반지름 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg', 'cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2']
+    연속 용매만 바꿔도 여섯의 합이 1.30 – 3.91 eV 로 움직이고, 다른 프로그램의 C-PCM 은 7.09 eV 다. 맨 Zn²⁺ 의 수화 자유 에너지는 SMD (Zn 1.39 Å) 가 −476.0, 실험이 −493.5 kcal/mol
+- [zn_step4_desolvation_prereg_2026_12_28.json] (범위 안) 뗀 물이 둘째 껍질에 남는 끝 상태 | slugs=['wu2010_amoeba_polarizable_force_field_md_zn_water']
+    하나 +0.11 · +0.17 eV, 둘 +0.15 – +0.34 eV (기체 · 계산 수준은 원문에 없다)
+- [zn_step4_desolvation_prereg_2026_12_28.json] (근거 없음) 바인더가 붙은 줄과 맨 줄의 차를 말하는 문턱 | slugs=['cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2']
+    말한 논문 없음. 중성 분자 (아라미드) 하나를 붙인 길은 맨 길과 5→4 −0.01 · 4→3 −0.26 · 3→2 −0.16 eV 다르다 (그림에서 읽은 값). –COO⁻ 를 붙인 줄을 낸 논문은 서랍에 없다 (찾은 말: 탈용매화 · 물 떼기)
+- [zn_step4_desolvation_prereg_2026_12_28.json] (문헌끼리 갈림) 단계 에너지로 말할 수 있는 것 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg', 'wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2']
+    첫 물을 떼는 에너지가 기체 +1.14 eV 에서 연속 용매 0.00 eV 로 바뀐다 · 여섯을 한꺼번에 떼는 기체 값 (19.1 eV) 을 장벽처럼 쓴 논문이 있다
+- [zn_step4_desolvation_prereg_2026_12_28.json] (맞음) 물의 기준 상태 | slugs=['riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg', 'wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode']
+    물 수를 양쪽에서 같게 두라는 권고가 있다. 물 기준을 안 적은 논문은 보정만으로 값이 다섯 배에서 열 배 바뀐다
+- [zn_step4_desolvation_prereg_2026_12_28.json] (맞음) 시작 구조를 고르는 법 | slugs=['kalikadien2026_uma_tm_catalyst_conformer_ranking']
+    값싼 모델 (UMA) 의 배좌 순위는 뻣뻣한 리간드에서 84 % · 유연한 리간드에서 53 % 만 믿을 만하다
+- [zn_step4_desolvation_prereg_2026_12_28.json] (범위 안) 덩어리 계산의 수준 | slugs=['choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn', 'li2023_eutectic_electrolyte_solvation_anodeless_zn', 'cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2', 'qu2026_stepwise_desolvation_porous_carbon_zn_edlc']
+    B3LYP/def2-TZVPP/SMD · ωB97X-V/def2-TZVPD/SMD · BP86/def2-SVP/C-PCM · B97-3c + 연속 용매
+- [zn_step4_desolvation_prereg_2026_12_28.json] (어긋남) 어긋나는_논문 | slugs=['qu2026_stepwise_desolvation_porous_carbon_zn_edlc', 'wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2', 'cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2', 'guo2025_non_coordinating_charge_transfer_desolvation_zn_anode']
+    `qu2026_stepwise_desolvation_porous_carbon_zn_edlc` — 물속이라고 적은 첫 단계가 2.55 eV · 합 16.53 eV 로 기체 값에 가깝다. 용매 모형이 걸렸는지 의심되는 논문이라 (digest 24 줄) 우리 물속 칸과 견주지 않는다. `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` — 여섯을 떼는 기체 값이 19.1 eV 로 다른 논문들 (15.2 – 15.4) 보다 4 eV 크다. `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` — 같은 이름의 '탈용매화 에너지' 로 끝 상태가 다른 두 값 (7.09 와 −0.66 eV) 을 견줬다. 우리 표는 끝 상태를 줄마다 적는다. `guo2025_non_coordinating_charge_transfer_desolvation_zn_anode` — 물을 다 떼면 Zn 이 탄소에서 전자를 받아 Zn²⁺ 가 아니게 된다. 우리도 끝난 구조마다 Zn 의 전하를 출력에서 확인한다
+- [zn_step5_esp_prereg_2026_12_28.json] (근거 없음) 등치면 | slugs=['xu2026_hydroxyl_regulated_cellulose_binder_zn', 'wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2', 'zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2', 'cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2']
+    우리 서랍에서 ESP 를 그린 Zn 전지 논문은 등치면 값을 하나도 적지 않았다. 서랍 밖에서는 0.001 이 관례이고 (Bader 1987 · Murray · Politzer 2017), 잰 겉넓이에는 0.0016 이 가장 맞는다는 논문도 있다 (Alibakhshi · Schäfer 2024) — 셋 다 초록까지만 봤다
+- [zn_step5_esp_prereg_2026_12_28.json] (맞음) 색 눈금 하나 | slugs=['xu2026_hydroxyl_regulated_cellulose_binder_zn', 'wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2', 'cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2']
+    xu2026 은 두 분자를 한 눈금 (−55.6 … +73.0 kcal/mol) 으로 그렸고, wei2026 은 분자마다 다른 눈금을 써서 같은 파랑이 다른 값이다. cao2025 는 ±50 · ±30 kcal/mol
+- [zn_step5_esp_prereg_2026_12_28.json] (다름) 자리마다의 극값 표 | slugs=['wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2', 'zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2', 'zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2']
+    wei2026 은 분자마다 최대 · 최소 하나씩만 적었고 (CTS +0.069/−0.046 a.u.), 나머지는 값이 없다. 전하가 다른 셋 (CMC −1 · HTCC +1) 을 한 줄에 세워 순서가 전하의 순서가 됐다
+- [zn_step5_esp_prereg_2026_12_28.json] (근거 없음) 양이온이 다가가는 자리를 V_s,min 으로 보는 것 | slugs=[]
+    서랍에 없다 (찾은 말: ESP · 정전 퍼텐셜 · V_s). 서랍 밖: 겉면의 최소는 Li⁺ 같은 이온에, 공간의 최소는 중성 분자에 더 맞는다 (Brinck 2025 · 초록까지)
+- [zn_step5_esp_prereg_2026_12_28.json] (근거 없음) 순서를 말하는 문턱 | slugs=[]
+    ESP 의 문턱을 적은 논문이 없다 (찾은 말: ESP · 문턱 · 차이)
+- [zn_step5_esp_prereg_2026_12_28.json] (범위 안) 밀도의 계산 수준 | slugs=['cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2']
+    cao2025 는 def2-TZVP 로 그렸다
+- [zn_step5_esp_prereg_2026_12_28.json] (어긋남) 어긋나는_논문 | slugs=['wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2', 'zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2']
+    `wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2` — ESP 로 '폴리요오드를 붙잡는다' 를 말하지만, 세 바인더의 알짜 전하가 달라 순서가 전하로 정해진다. 같은 전하끼리의 차이는 이 논문에서 읽을 수 없다. `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` — '극성 · 비극성' 을 말로만 나눈다. PVDF 를 비극성이라 부르는 관례와 달리 C–F 가 많은 토막은 겉면에 뚜렷한 음 · 양 자리가 있을 수 있어, 우리 표가 그 말과 다르게 나올 수 있다
+- [zn_step6_iodine_prereg_2026_12_28.json] (문헌끼리 갈림) 카복실기가 I₃⁻ 를 밀어내나 | slugs=['yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2']
+    카복실기를 단 Zr-MOF 에서 I₃⁻ 가 −0.93 → +0.41 eV 로 뒤집혔다는 값이 가장 가깝다. 용매가 없고, 그 모형의 곁가지 하나는 H 가 없는 –COO 라 전하 1 의 쿨롱 항을 셈한 값일 수 있다
+- [zn_step6_iodine_prereg_2026_12_28.json] (다름) 용매 | slugs=['wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2', 'di2025_fluorine_modified_zif_polyiodide_shuttle_zn_i2', 'meng2026_phase_inversion_binder_ultrathick_zn_iodine']
+    Zn–요오드 전지의 바인더 · 분리막 계산은 거의 다 용매가 없다. 물을 넣은 것은 PVP 를 다룬 한 편 (SMD) 이다. SMD18 을 쓴 논문은 없다 (찾은 말: SMD18 · SMD(18))
+- [zn_step6_iodine_prereg_2026_12_28.json] (맞음) 전하가 다른 토막을 따로 적는 것 | slugs=['wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2']
+    기체에서 I₃⁻ 는 음이온 바인더에 +0.94 · 중성에 −0.69 · 양이온에 −3.24 eV 다. 값의 거의 전부가 전하에서 온다
+- [zn_step6_iodine_prereg_2026_12_28.json] (맞음) 맨 –COO⁻ 와 Zn²⁺ 를 단 –COO⁻ 를 둘 다 | slugs=['wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2']
+    –COO⁻ 와 I₃⁻ 는 연속 용매 안에서, 짝이온을 넣은 꼴 하나를 곁에 두고 보라는 권고
+- [zn_step6_iodine_prereg_2026_12_28.json] (맞음) 중성 I₂ 는 바인더 사이의 차가 작다고 보는 것 | slugs=['wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2', 'zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2']
+    바인더 셋에서 −0.15 – −0.30 eV · ZnO 와 다공 탄소에서 −0.63 과 −0.61 eV 로 거의 같다
+- [zn_step6_iodine_prereg_2026_12_28.json] (다름) PVDF 토막 | slugs=['xu2026_hydroxyl_regulated_cellulose_binder_zn']
+    I₃⁻ 가 'PVDF' 에 −0.21 · 셀로비오스에 −0.30 eV 라는 값이 있다. 그런데 그 'PVDF' 는 H(CF₂)₁₀H 로, CH₂ 가 없는 사슬이다. 용매와 분산도 없다
+- [zn_step6_iodine_prereg_2026_12_28.json] (맞음) 사슬 둘이 감싸는 시작 구조 | slugs=['zhang2022_starch_polyiodide_confinement_zn_i2', 'meng2026_phase_inversion_binder_ultrathick_zn_iodine']
+    감싸는 사슬이 늘면 값이 커진다. 녹말 토막 −0.32 → 고리 −0.88 → 이중 나선 −1.18 eV (용매 없음) · PVP 단일 사슬 −0.389 → 이중 사슬 −0.843 eV (SMD)
+- [zn_step6_iodine_prereg_2026_12_28.json] (맞음) 이완이 끝난 구조만 값으로 쓰는 것 | slugs=['zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2']
+    I₃⁻ 와 탄소 토막의 +2.50 eV 처럼, 이완이 끝났다고 보기 어려운 양수를 '밀어냄' 으로 읽은 예가 있다
+- [zn_step6_iodine_prereg_2026_12_28.json] (근거 없음) 잰 값과 견주는 식 | slugs=['meng2026_phase_inversion_binder_ultrathick_zn_iodine']
+    서랍에는 잰 상수가 없다 (찾은 말: 결합 상수 · 안정도 상수 · formation constant). 계산한 값 −0.13 eV 가 하나 있다. 잰 값은 서랍 밖에서 가져왔다 — Palmer · Ramette · Mesmer, J. Solution Chem. 13, 673 (1984), DOI 10.1007/BF00650374 의 698 ± 10 (요약문으로 확인했고 본문은 못 읽었다)
+- [zn_step6_iodine_prereg_2026_12_28.json] (근거 없음) δ = 0.38 eV 를 –COO⁻ 와 요오드의 결합에도 쓰는 것 | slugs=[]
+    없다. 이 값은 1 단계에서 아세트산 이온과 Zn²⁺ 의 ΔG 를 잰 값과 견줘 얻은 차다
+- [zn_step6_iodine_prereg_2026_12_28.json] (범위 안) 덩어리 계산의 수준 | slugs=['meng2026_phase_inversion_binder_ultrathick_zn_iodine']
+    2 · 3 단계와 같다. 요오드를 다룬 논문 가운데 물과 분산을 함께 넣은 것은 B3LYP-D3(BJ) + SMD 한 편이다
+- [zn_step6_iodine_prereg_2026_12_28.json] (어긋남) 어긋나는_논문 | slugs=['zhao2026_biomass_polymer_binder_review_zn', 'yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2', 'zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2']
+    `zhao2026_biomass_polymer_binder_review_zn` — 카복실기를 가진 알긴산 바인더가 I⁻ · I₂ · I₃⁻ 를 화학흡착한다는 보고를 싣는다. '음전하가 폴리요오드를 밀어낸다' 는 가설과 방향이 반대다. `yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2` — 요오드를 흡착하는 막 (카복실기 없는 UiO-66) 은 투과를 줄였는데도 자가 방전이 맨 유리섬유보다 나빴다. 세게 붙을수록 좋다고 읽을 수 없다. `zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2` — 계산한 흡착 차이는 1.23 eV 인데 용액에서 잰 흡착량은 0.25 와 0.27 g/g 으로 거의 같았다. 결합 에너지의 차가 셀의 차로 곧바로 이어지지 않는다는 반례다

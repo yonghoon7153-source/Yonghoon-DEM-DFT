@@ -1,0 +1,40 @@
+=== 1. BUILDING INDEPENDENT EWALD POINT-CHARGE MODEL ON 116 VOIDS ===
+Ewald matrix shape=(144, 144), max diff vs tighter cutoff=3.17e-10 eV
+Void-void min nonzero dist = 1.514 A
+
+=== 2. INDEPENDENT REGRESSION: UMA ENERGIES vs POINT-CHARGE EWALD (eV/cell) ===
+  Li7PS6    [all unique ] N=115: OLS slope=-0.0006 (eps_eff=-1589.93), RMA slope=0.0330 (eps_eff=30.31), r=-0.019 (R^2=0.000), std(y)=0.2332, RMSE=0.2331 eV/cell (0.0583/fu), max|res|=0.9893 eV/cell
+  Li7PS6    [min_d>=2.3A] N=101: OLS slope=0.0037 (eps_eff=270.70), RMA slope=0.0295 (eps_eff=33.88), r=0.125 (R^2=0.016), std(y)=0.2000, RMSE=0.1984 eV/cell (0.0496/fu), max|res|=0.6779 eV/cell
+  Li6PS5Cl  [all unique ] N=192: OLS slope=0.0128 (eps_eff=78.16), RMA slope=0.0272 (eps_eff=36.70), r=0.470 (R^2=0.220), std(y)=0.1300, RMSE=0.1148 eV/cell (0.0287/fu), max|res|=1.3704 eV/cell
+  Li6PS5Cl  [min_d>=2.3A] N=191: OLS slope=0.0115 (eps_eff=86.87), RMA slope=0.0167 (eps_eff=59.92), r=0.690 (R^2=0.476), std(y)=0.0797, RMSE=0.0577 eV/cell (0.0144/fu), max|res|=0.3241 eV/cell
+
+=== 3. REGRESSION-DILUTION & SELF-CONTRADICTION AUDIT OF arrangement_scale.out ===
+  Li7PS6   : N=101, k_OLS=1.28 [1.01, 1.50], r=0.75, R^2=0.562 (unexplained variance=43.8%)
+             std(y)=0.200, residual_RMSE=0.132 eV/cell (0.0330 eV/fu), implied std(x)=0.1172
+             RMA slope (std_y/std_x) = 1.71 (NOT 1.28!), reverse-OLS slope = 2.28
+  Li6PS5Cl : N=191, k_OLS=0.82 [0.62, 1.07], r=0.65, R^2=0.423 (unexplained variance=57.7%)
+             std(y)=0.080, residual_RMSE=0.061 eV/cell (0.0152 eV/fu), implied std(x)=0.0634
+             RMA slope (std_y/std_x) = 1.26 (NOT 0.82!), reverse-OLS slope = 1.94
+  Slope ratio Li7PS6 / Li6PS5Cl: OLS = 1.56x, RMA = 1.35x
+
+=== 4. INDEPENDENT THERMODYNAMIC INTEGRATION ON SCREENED EWALD LATTICE MODEL ===
+Chosen M_Li void index = 30 (dist to host Li[0] = 0.432 A)
+Pure-Ewald calibration: host OLS=0.01151 (RMA=0.01669), Li7 OLS=0.00369 (RMA=0.02952), Li7/host=0.32x
+Using pure-Ewald base_scale = 0.01404 (so f=0.82 matches host OLS 0.01151; Li7 OLS is at f=0.26)
+
+   T     f |  Zn(P-Li) M3+(P-Li)  Ge(P-Li) |   Zn-Ge |  host/fu   Li7/fu
+ 723  0.60 |    -0.018    -0.060    -0.118 |  +0.100 |   -0.613   -0.629
+ 723  0.80 |    -0.042    -0.143    -0.148 |  +0.106 |   -0.611   -0.604
+ 723  1.00 |    -0.066    -0.053    -0.193 |  +0.127 |   -0.587   -0.558
+ 723  1.30 |    -0.040    -0.127    -0.102 |  +0.062 |   -0.556   -0.547
+ 723  1.50 |    +0.062    -0.034    -0.034 |  +0.096 |   -0.526   -0.499
+ 823  0.60 |    -0.038    -0.002    -0.108 |  +0.070 |   -0.725   -0.718
+ 823  0.80 |    -0.006    -0.042    -0.107 |  +0.101 |   -0.702   -0.680
+ 823  1.00 |    +0.020    -0.072    -0.097 |  +0.117 |   -0.663   -0.647
+ 823  1.30 |    +0.032    -0.074    -0.172 |  +0.204 |   -0.638   -0.616
+ 823  1.50 |    -0.010    -0.060    -0.105 |  +0.095 |   -0.610   -0.588
+
+Local chemical/bond-relaxation sensitivity (perturbing 1st-shell Li site energies by ±0.08 eV around M) at 823 K, f=1.0:
+  unperturbed                     : Zn=-0.083, M3+=-0.079, Ge=-0.029 eV
+  P-shell +0.08 / Li-shell -0.08  : Zn=-0.106, M3+=-0.178, Ge=-0.077 eV
+  P-shell -0.08 / Li-shell +0.08  : Zn=+0.084, M3+=-0.161, Ge=-0.025 eV

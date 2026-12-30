@@ -1,0 +1,188 @@
+================================================================================
+1. RULES_TEXT VERBATIM CHECK (hb_decisions.json vs HA reconcile §4)
+================================================================================
+Exact verbatim match? True
+amend1.machine == prereg['2_규칙']['원장의_수']? True
+W_exact = 0.2681417536, amend1.machine['W'] = 0.2681, diff = +4.175356e-05
+
+================================================================================
+2. RAW QE PARSING (ALL 22 DFT FOLDERS) & CROSS-CHECK AGAINST dft.jsonl.gz
+================================================================================
+Found 22 DFT directories; dft.jsonl.gz has 22 records.
+Job        Calc  Nat  nK k-grid          V(A^3)          E(eV)   P(GPa)   FmaxN   FmaxC    -TS(Ry) nSCF Wall(s) OK
+------------------------------------------------------------------------------------------------------------------
+Li2S/p0    scf     3 108 6 6 6 1 1 1      46.48    -725.743912  -0.0480  0.0002  0.0001  -0.00e+00    1    19.7 OK
+Li7/kd     scf    56  14 3 3 3 0 0 0    1016.62  -14208.234328  -1.0960  0.0147  0.0114  -0.00e+00    1   536.4 OK
+Li7/s0     scf    56   4 2 2 2 1 1 1    1016.62  -14208.225943  -0.9100  0.1255  0.0844  -0.00e+00    1   166.2 OK
+Li7/s1     scf    56   4 2 2 2 1 1 1    1016.62  -14208.171626  -0.8540  0.1264  0.0833  -0.00e+00    1   159.4 OK
+Li7/s2     scf    56   4 2 2 2 1 1 1    1016.62  -14208.171646  -0.8530  0.1268  0.0837  -0.00e+00    1   169.0 OK
+Li7/x0     relax  56   4 2 2 2 1 1 1    1016.62  -14208.232328  -1.0940  0.0149  0.0118  -0.00e+00    5   508.4 OK
+Li7/x1     relax  56   4 2 2 2 1 1 1    1016.62  -14208.178098  -1.0390  0.0131  0.0118  -0.00e+00    5   510.6 OK
+LiCl/p0    scf     2 108 6 6 6 1 1 1      31.17    -653.472554  +3.5230  0.0001  0.0001  -0.00e+00    1    13.1 OK
+LiCl/p1    scf     2 108 6 6 6 1 1 1      32.14    -653.489784  +2.1820  0.0000  0.0000  -0.00e+00    1    13.3 OK
+LiCl/p2    scf     2 108 6 6 6 1 1 1      33.13    -653.499597  +0.9960  0.0000  0.0000  -0.00e+00    1    14.7 OK
+LiCl/p3    scf     2 108 6 6 6 1 1 1      34.15    -653.502686  -0.0110  0.0001  0.0000  -0.00e+00    1    14.4 OK
+LiCl/p4    scf     2 108 6 6 6 1 1 1      35.18    -653.499679  -0.9100  0.0001  0.0001  -0.00e+00    1    14.1 OK
+LiCl/p5    scf     2 108 6 6 6 1 1 1      36.24    -653.491160  -1.6820  0.0001  0.0001  -0.00e+00    1    16.4 OK
+LiCl/p6    scf     2 108 6 6 6 1 1 1      37.31    -653.477658  -2.3620  0.0001  0.0001  -0.00e+00    1    12.7 OK
+beta/x0    relax  32  14 4 3 2 0 0 0     664.41   -8403.360618  -0.0110  0.0184  0.0168  -0.00e+00   18  1694.8 OK
+beta/x1    relax  32  14 4 3 2 0 0 0     664.41   -8403.440612  -0.0620  0.0169  0.0166  -0.00e+00    5   469.9 OK
+host/kd    scf    52  14 3 3 3 0 0 0    1016.62  -13919.425890  -0.1870  0.0106  0.0087  -0.00e+00    1   437.5 OK
+host/s0    scf    52   4 2 2 2 1 1 1    1016.62  -13919.418086  -0.0260  0.1194  0.0756  -0.00e+00    1   155.9 OK
+host/s1    scf    52   4 2 2 2 1 1 1    1016.62  -13919.345335  -0.5380  0.1219  0.0845  -0.00e+00    1   154.0 OK
+host/s2    scf    52   4 2 2 2 1 1 1    1016.62  -13919.356528  -0.1710  0.1283  0.0807  -0.00e+00    1   155.3 OK
+host/x0    relax  52   4 2 2 2 1 1 1    1016.62  -13919.423812  -0.1860  0.0106  0.0084  -0.00e+00    5   481.1 OK
+host/x1    relax  52   4 2 2 2 1 1 1    1016.62  -13919.362537  -0.3380  0.0137  0.0132  -0.00e+00    5   486.5 OK
+All 22 pw.x outputs verified against dft.jsonl.gz (100% match to <1e-10 eV).
+Max relax force (vector norm, metal_site.py): 0.018360 eV/A
+Max relax force (max component, reread.py):   0.016813 eV/A
+
+================================================================================
+3. PHONON / VIBRATIONAL FREE ENERGY FROM SCRATCH (STORED IN uma.jsonl.gz)
+================================================================================
+Phonon tasks in uma.jsonl.gz (9): ['Li2S/v0', 'Li7/v0', 'Li7/v1', 'Li7/v2', 'LiCl/v0', 'beta/v0', 'host/v0', 'host/v1', 'host/v2']
+(NOTE: All phonons are computed by UMA uma-s-1p1/omat finite displacements, NOT DFT!)
+
+Task        nQ Reps       Nat    P_UMA    fmax Push  min(G) min(all) <0.5 <1.0    F0/fu   F723/fu   F823/fu  dF(0->823)  lift1.0  G_rep_823
+Li2S/v0     27 [3, 3, 3]   12   -0.199  0.0000    0   5.880    2.580    0    0  +0.1625   -0.3328   -0.4638     -0.6263  +0.0000   -0.00301
+Li7/v0       8 [2, 2, 2]   56   -1.083  0.0015    0   2.172    1.379    0    0  +0.6765   -2.0470   -2.7254     -3.4019  +0.0000   -0.01528
+Li7/v1       8 [2, 2, 2]   56   -1.025  0.0023    0   2.031    1.330    0    0  +0.6754   -2.0648   -2.7456     -3.4210  +0.0000   -0.01543
+Li7/v2       8 [2, 2, 2]   56   -1.025  0.0027    0   2.033    1.329    0    0  +0.6754   -2.0646   -2.7454     -3.4208  +0.0000   -0.01543
+LiCl/v0     27 [3, 3, 3]    8   -0.003  0.0000    0   3.811    2.098    0    0  +0.0669   -0.4069   -0.5189     -0.5858  +0.0000   -0.00360
+beta/v0      6 [3, 2, 1]   32   -0.001  0.0025    0   1.412    1.208    0    0  +0.3953   -1.2120   -1.6059     -2.0013  +0.0000   -0.02152
+host/v0      8 [2, 2, 2]   52   -0.155  0.0021    0   1.517    0.768    0    8  +0.6267   -2.0355   -2.6845     -3.3111  +0.0097   -0.01816
+    -> modes < 1.0 THz in host/v0: [(1, [0.9641, 0.9756]), (2, [0.7683, 0.7745]), (4, [0.9655, 0.9771]), (5, [0.8854]), (7, [0.824])]
+host/v1      8 [2, 2, 2]   52   -0.681  0.0026    0   1.254    0.937    0    3  +0.6065   -2.1368   -2.7993     -3.4057  +0.0013   -0.01761
+    -> modes < 1.0 THz in host/v1: [(1, [0.937, 0.9415]), (4, [0.9991])]
+host/v2      8 [2, 2, 2]   52   -0.309  0.0026    0   1.281    1.058    0    0  +0.6188   -2.0651   -2.7179     -3.3367  +0.0000   -0.01746
+
+================================================================================
+4. LiCl 7-VOLUME BIRCH-MURNAGHAN EOS FIT
+================================================================================
+  LiCl/p0: a_conv=4.995500 A, V_prim=31.165701 A^3, E=-653.47255441 eV, P=+3.5230 GPa
+  LiCl/p1: a_conv=5.047000 A, V_prim=32.139560 A^3, E=-653.48978384 eV, P=+2.1820 GPa
+  LiCl/p2: a_conv=5.098500 A, V_prim=33.133497 A^3, E=-653.49959668 eV, P=+0.9960 GPa
+  LiCl/p3: a_conv=5.150000 A, V_prim=34.147719 A^3, E=-653.50268612 eV, P=-0.0110 GPa
+  LiCl/p4: a_conv=5.201500 A, V_prim=35.182429 A^3, E=-653.49967886 eV, P=-0.9100 GPa
+  LiCl/p5: a_conv=5.253000 A, V_prim=36.237832 A^3, E=-653.49115952 eV, P=-1.6820 GPa
+  LiCl/p6: a_conv=5.304500 A, V_prim=37.314134 A^3, E=-653.47765763 eV, P=-2.3620 GPa
+BM3 fit: V0=34.13769182 A^3, a0=5.14949588 A, E0=-653.50268400 eV, B0=31.764528 GPa (code 160.21766: 31.764528), B0'=4.3088, max_res=2.42e-06 eV
+BM3 nonlinear check: E0=-653.50268400, V0=34.13769145, B0=31.764529 GPa, B0'=4.3088, max_res=2.42e-06
+
+================================================================================
+5. FULL GAUGE RECOMPUTATION (REACTION X, SHIFT, EPS, E, W, K-MESH, PRESSURE)
+================================================================================
+  Li7/x0 (src=0): E=-14208.232328 eV/cell (-3552.058082/fu), P=-1.0940 GPa, fmax=0.01491 eV/A
+  Li7/x1 (src=2): E=-14208.178098 eV/cell (-3552.044524/fu), P=-1.0390 GPa, fmax=0.01313 eV/A
+  -> WINNER Li7: src=0, E=-14208.232328 eV/cell, P=-1.0940 GPa
+  host/x0 (src=0): E=-13919.423812 eV/cell (-3479.855953/fu), P=-0.1860 GPa, fmax=0.01063 eV/A
+  host/x1 (src=2): E=-13919.362537 eV/cell (-3479.840634/fu), P=-0.3380 GPa, fmax=0.01374 eV/A
+  -> WINNER host: src=0, E=-13919.423812 eV/cell, P=-0.1860 GPa
+  beta/x0 (src=None): E=-8403.360618 eV/cell (-2100.840155/fu), P=-0.0110 GPa, fmax=0.01836 eV/A
+  beta/x1 (src=None): E=-8403.440612 eV/cell (-2100.860153/fu), P=-0.0620 GPa, fmax=0.01693 eV/A
+  -> WINNER beta: src=None, E=-8403.440612 eV/cell, P=-0.0620 GPa
+
+Single-point DFT vs UMA energies:
+  [Li7]
+    v0 (from Li7/h613#1): E_UMA=-235.744284 (d=+0.000000), E_DFT_sp=-14208.225943 (d=+0.000000), P_UMA=-1.083, P_DFT=-0.910
+    v1 (from Li7/h200#3): E_UMA=-235.684565 (d=+0.059719), E_DFT_sp=-14208.171626 (d=+0.054317), P_UMA=-1.025, P_DFT=-0.854
+    v2 (from Li7/h214#2): E_UMA=-235.684574 (d=+0.059710), E_DFT_sp=-14208.171646 (d=+0.054298), P_UMA=-1.025, P_DFT=-0.853
+  [host]
+    v0 (from host/h504#1): E_UMA=-217.408038 (d=+0.000000), E_DFT_sp=-13919.418086 (d=+0.000000), P_UMA=-0.155, P_DFT=-0.026
+    v1 (from host/h516#3): E_UMA=-217.388333 (d=+0.019705), E_DFT_sp=-13919.345335 (d=+0.072751), P_UMA=-0.681, P_DFT=-0.538
+    v2 (from host/h314#1): E_UMA=-217.382429 (d=+0.025609), E_DFT_sp=-13919.356528 (d=+0.061558), P_UMA=-0.309, P_DFT=-0.171
+  Pressure corr Li7 (P=-1.0940 GPa, V=1016.62 A^3): B=21.7 -> -0.174982 eV/cell (-0.043745/fu); B=32.5 -> -0.116834 (-0.029209/fu); avg -> -0.145908 (-0.036477/fu)
+  Pressure corr host (P=-0.1860 GPa, V=1016.62 A^3): B=21.7 -> -0.005058 eV/cell (-0.001265/fu); B=32.5 -> -0.003377 (-0.000844/fu); avg -> -0.004218 (-0.001054/fu)
+  Pressure corr beta (P=-0.0620 GPa, V=664.41 A^3): B=21.7 -> -0.000367 eV/cell (-0.000092/fu); B=32.5 -> -0.000245 (-0.000061/fu); avg -> -0.000306 (-0.000077/fu)
+  Li2S/p0 pressure: P=-0.0480 GPa, V=46.4815 A^3 (NOT pressure-corrected in code; at B=40 GPa corr would be -0.000008 eV/fu)
+
+Winner vib tasks: {'Li7': 'Li7/v0', 'host': 'host/v0', 'beta': 'beta/v0', 'Li2S': 'Li2S/v0', 'LiCl': 'LiCl/v0'}
+
+X_energy_raw = +0.289895 eV/fu
+X_energy     = +0.253495 eV/fu  (pressure correction changed X_energy by -0.036400 eV/fu)
+T=  0 K: X_vib=-0.043935, X=+0.209559, X_Kam=+0.1990
+T=723 K: X_vib=-0.169398, X=+0.084097, X_Kam=+0.1465, shift=2*(Kam-X)=+0.124806
+T=823 K: X_vib=-0.191855, X=+0.061639, X_Kam=+0.1370, shift=2*(Kam-X)=+0.150721
+dvib (0->823 K) = -0.147920 eV/fu (Kam = -0.062000, diff = -0.085920 eV/fu, tol = +-0.100)
+  Shift [raw (no P corr)]: 723 K = +0.052005, 823 K = +0.077920
+  Shift [B=21.7 GPa     ]: 723 K = +0.139313, 823 K = +0.165228
+  Shift [B=32.5 GPa     ]: 723 K = +0.110300, 823 K = +0.136215
+
+--- SPECIES DECOMPOSITION OF X_vib AND dvib(0 -> 823 K) ---
+  Li7   (coeff +1, 14 at/fu): F0=+0.676452 (+0.04832/at), F823=-2.725411 (-0.19467/at), dF(0->823)=-3.401863 (-0.24299/at) | contrib=-3.401863 | Gamma-repl in dF: -0.015622
+  beta  (coeff -1,  8 at/fu): F0=+0.395312 (+0.04941/at), F823=-1.605943 (-0.20074/at), dF(0->823)=-2.001254 (-0.25016/at) | contrib=+2.001254 | Gamma-repl in dF: +0.021917
+  Li2S  (coeff -2,  3 at/fu): F0=+0.162538 (+0.05418/at), F823=-0.463807 (-0.15460/at), dF(0->823)=-0.626344 (-0.20878/at) | contrib=+1.252689 | Gamma-repl in dF: +0.006449
+
+--- EFFECTIVE GEOMETRIC MEAN PHONON FREQUENCY (THz) PER SPECIES ---
+  Li7  : w_geom=6.7955 THz, mean=7.8024 THz, median=7.2092 THz, min=1.3785, max=17.3074, P_UMA=-1.083 GPa
+  host : w_geom=6.4251 THz, mean=7.7868 THz, median=7.4548 THz, min=0.7683, max=17.1305, P_UMA=-0.155 GPa
+  beta : w_geom=6.5977 THz, mean=7.9992 THz, median=7.5260 THz, min=1.2082, max=17.2932, P_UMA=-0.001 GPa
+  Li2S : w_geom=8.1934 THz, mean=8.7489 THz, median=8.8959 THz, min=2.5801, max=14.9384, P_UMA=-0.199 GPa
+  LiCl : w_geom=5.0420 THz, mean=5.4030 THz, median=5.3338 THz, min=2.0979, max=11.5238, P_UMA=-0.003 GPa
+  Classical high-T limit 3 kT [14 ln(w_Li7) - 8 ln(w_beta) - 6 ln(w_Li2S)] at 823 K = -0.188553 eV/fu (exact quantum X_vib(823) = -0.191855)
+  Note: 14 ln(w_Li7) - 8 ln(w_beta) - 6 ln(w_Li2S) = -0.8862; ratio w_Li7 / (w_beta^(8/14) * w_Li2S^(6/14)) = 0.9387
+  Floor=None (no floor): X_vib(0)=-0.043935, X_vib(823)=-0.191855, dvib=-0.147920, F_host(823)=-2.684452
+  Floor=0.5 THz        : X_vib(0)=-0.043935, X_vib(823)=-0.191855, dvib=-0.147920, F_host(823)=-2.684452
+  Floor=1.0 THz        : X_vib(0)=-0.043935, X_vib(823)=-0.191855, dvib=-0.147920, F_host(823)=-2.682035
+
+--- HOST EPSILON, E, W ---
+  T=723 K: eps_elec=-0.249818, eps_vib=+0.083830, h=-0.0659, -0.5*(X_Kam-X)=-0.031202
+    raw=[-0.179179, +0.066799], shifted=[-0.210381, +0.035598], g/2=+0.029950, E=0.250000
+    lo <= g/2? True | hi <= g/2? False (2*hi - g = +0.011295)
+  T=823 K: eps_elec=-0.249818, eps_vib=+0.095816, h=-0.0954, -0.5*(X_Kam-X)=-0.037680
+    raw=[-0.189402, +0.090598], shifted=[-0.227083, +0.052917], g/2=+0.054350, E=0.250000
+    lo <= g/2? True | hi <= g/2? True (2*hi - g = -0.002865)
+  add_W = 0.154165, W = 0.268142 + 0.154165 = 0.422307 eV (W_max = 0.47, headroom = 0.047693 eV)
+  Gauge identity 4*(eps* - eps_raw) = -shift verified to <1e-12 eV.
+
+--- DENSER K-MESH CHECK (3x3x3 unshifted vs 2x2x2 shifted) ---
+  Li7 (3x3x3 - 2x2x2):  -0.001999 eV/cell (-0.000500 eV/fu)
+  host (3x3x3 - 2x2x2): -0.002078 eV/cell (-0.000519 eV/fu)
+  k_change: shift=+0.001000 eV, eps=+0.000270 eV (dense_k threshold = 0.02 eV -> False)
+
+--- UMA -> DFT ATOMIC DISPLACEMENTS ---
+  Li7   (vs Li7/v0): max_disp=0.007337 A (atom 16 S), rms=0.003665 A, median_drift=0.000138 A
+  host  (vs host/v0): max_disp=0.006563 A (atom 18 S), rms=0.003523 A, median_drift=0.000307 A
+  beta  (vs beta/v0): max_disp=0.006546 A (atom 25 S), rms=0.004235 A, median_drift=0.000118 A
+
+Li2S_vs_old_mesh: -725.743912 - -725.735811 = -0.008101 eV/fu
+
+--- COST.JSONL.GZ GPU HOURS BREAKDOWN ---
+  Records: 274 | Total: 14003.9 s (3.8900 h)
+  UMA (249 tasks): 7772.1 s (2.1589 h)
+  DFT (25 jobs):  6231.8 s (1.7311 h)  [sum of pw.x WALL = 6203.4 s (1.7232 h)]
+  Other cost entries: []
+
+================================================================================
+6. EXACT FIELD-BY-FIELD COMPARISON VS gauge_reading_2026_12_30.json
+================================================================================
+  X_energy_raw              : mine=+0.289895  json=+0.289895  diff=+2.45e-07
+  X_energy                  : mine=+0.253495  json=+0.253495  diff=-1.85e-07
+  X_vib[0]                  : mine=-0.043935  json=-0.043935  diff=-3.43e-07
+  X_vib[723]                : mine=-0.169398  json=-0.169398  diff=+6.35e-08
+  X_vib[823]                : mine=-0.191855  json=-0.191855  diff=-3.89e-07
+  X[0]                      : mine=+0.209559  json=+0.209559  diff=+4.72e-07
+  X[723]                    : mine=+0.084097  json=+0.084097  diff=-1.21e-07
+  X[823]                    : mine=+0.061639  json=+0.061639  diff=+4.26e-07
+  shift[723]                : mine=+0.124806  json=+0.124806  diff=+2.42e-07
+  shift[823]                : mine=+0.150721  json=+0.150721  diff=+1.48e-07
+  dvib_0_823                : mine=-0.147920  json=-0.147920  diff=-4.58e-08
+  eps[723].raw[0]           : mine=-0.179179  json=-0.179179  diff=+2.51e-08
+  eps[723].raw[1]           : mine=+0.066799  json=+0.066799  diff=+1.54e-07
+  eps[723].lo               : mine=-0.210381  json=-0.210381  diff=+4.65e-07
+  eps[723].hi               : mine=+0.035598  json=+0.035598  diff=-4.07e-07
+  eps[823].raw[0]           : mine=-0.189402  json=-0.189402  diff=-3.24e-07
+  eps[823].raw[1]           : mine=+0.090598  json=+0.090598  diff=-3.24e-07
+  eps[823].lo               : mine=-0.227083  json=-0.227083  diff=+3.89e-07
+  eps[823].hi               : mine=+0.052917  json=+0.052917  diff=+3.89e-07
+  add_W                     : mine=+0.154165  json=+0.154165  diff=+2.23e-07
+  Li2S_vs_old_mesh          : mine=-0.008101  json=-0.008101  diff=-3.74e-07
+  LiCl.a                    : mine=+5.149496  json=+5.149496  diff=-1.21e-07
+  LiCl.B0_GPa(code160.21766): mine=+31.764528  json=+31.764528  diff=-2.16e-07
+  LiCl.fit_residual_eV      : mine=+0.000002  json=+0.000002  diff=+4.19e-07
+  P_GPa.Li7                 : mine=-1.094000  json=-1.094000  diff=+2.22e-16
+  P_GPa.host                : mine=-0.186000  json=-0.186000  diff=+0.00e+00
+  P_GPa.beta                : mine=-0.062000  json=-0.062000  diff=+0.00e+00
+  k_change.shift            : mine=+0.001000  json=+0.001000  diff=-2.54e-07
+  k_change.eps              : mine=+0.000270  json=+0.000270  diff=-4.71e-07
+Max abs diff across all 29 scalar fields: 4.72e-07

@@ -1,0 +1,66 @@
+=== 1. EXACT GAUGE & SHIFT DECOMPOSITION ===
+Selected DFT minima: Li7=Li7/x0 (src=0), host=host/x0 (src=0), beta=beta/x1
+beta/x0 vs beta/x1: E(x0)=-8403.360618, E(x1)=-8403.440612, diff=-0.019998 eV/fu
+LiCl BM3: a=5.149496 A, E0=-653.502684 eV/fu, B0=31.765 GPa, max_res=2.42e-06 eV
+
+Pressure corrections per f.u. (eV/fu):
+  Li7  : P= -1.094 GPa, V=1016.62 A^3 -> dE_P(21.7)=-0.043745, dE_P(32.5)=-0.029209, avg=-0.036477 eV/fu
+  host : P= -0.186 GPa, V=1016.62 A^3 -> dE_P(21.7)=-0.001265, dE_P(32.5)=-0.000844, avg=-0.001054 eV/fu
+  beta : P= -0.062 GPa, V= 664.41 A^3 -> dE_P(21.7)=-0.000092, dE_P(32.5)=-0.000061, avg=-0.000077 eV/fu
+  Li2S : P= -0.048 GPa, V=  46.48 A^3 -> dE_P(21.7)=-0.000015, dE_P(32.5)=-0.000010, avg=+0.000000 eV/fu
+
+X_elec_raw  = +0.289895 eV/fu (gauge_json: +0.289895)
+X_elec_corr = +0.253495 eV/fu (gauge_json: +0.253495)
+dE_P on X   = -0.036400 eV/fu (2x = -0.072801 eV)
+
+Exact decomposition of X(T) and shift(T) = 2 * (X_Kam(T) - X_ours(T)):
+ T(K) |    X_ours     X_Kam  Kam-ours  shift=2x |  dX_0K(2x)  dX_vib(2x)  %from_vib
+    0 | +0.209559 +0.199000 -0.010559 -0.021119 |  -0.021119   +0.000000      0.00%
+  723 | +0.084097 +0.146500 +0.062403 +0.124806 |  -0.021119   +0.145925    116.92%
+  823 | +0.061639 +0.137000 +0.075361 +0.150721 |  -0.021119   +0.171840    114.01%
+
+Breakdown of X_ours(0K) and X_ours(823K):
+  X_elec_raw (static PBE)       = +0.289895 eV/fu
+  + P-corr (-P^2V/2B on Li7)    = -0.036400 eV/fu  -> X_elec_corr = +0.253495
+  + X_vib(0K) = dZPE (UMA)      = -0.043935 eV/fu  -> X_ours(0K)  = +0.209559 (vs Kam 0K +0.199000)
+  + dX_vib(0->723K) (UMA)       = -0.125463 eV/fu  (vs Kam -0.052500, gap = +0.072963)
+  + dX_vib(0->823K) (UMA)       = -0.147920 eV/fu  (vs Kam -0.062000, gap = +0.085920)
+  Distance to DVIB_TOL=0.10 STOP: 0.014080 eV/fu remaining (85.9% of STOP margin consumed)
+
+=== 2. MODE-BY-MODE PHONON DIAGNOSTICS (WHERE DOES dvib = -0.1479 COME FROM?) ===
+  Li7/v0   (nq= 8, nat/fu=14): min= 1.379 (G= 2.172), <1THz:  0, <2THz: 24, w_geom= 6.816 THz | ZPE=+0.6765, dF(0->823)=-3.4019 eV/fu (-0.2430/atom), fl1-fl0.5=+0.00000 eV/cell
+  Li7/v1   (nq= 8, nat/fu=14): min= 1.330 (G= 2.031), <1THz:  0, <2THz: 28, w_geom= 6.770 THz | ZPE=+0.6754, dF(0->823)=-3.4210 eV/fu (-0.2444/atom), fl1-fl0.5=+0.00000 eV/cell
+  Li7/v2   (nq= 8, nat/fu=14): min= 1.329 (G= 2.033), <1THz:  0, <2THz: 28, w_geom= 6.771 THz | ZPE=+0.6754, dF(0->823)=-3.4208 eV/fu (-0.2443/atom), fl1-fl0.5=+0.00000 eV/cell
+  host/v0  (nq= 8, nat/fu=13): min= 0.768 (G= 1.517), <1THz:  8, <2THz: 65, w_geom= 6.452 THz | ZPE=+0.6267, dF(0->823)=-3.3111 eV/fu (-0.2547/atom), fl1-fl0.5=+0.00967 eV/cell
+  host/v1  (nq= 8, nat/fu=13): min= 0.937 (G= 1.254), <1THz:  3, <2THz: 77, w_geom= 6.191 THz | ZPE=+0.6065, dF(0->823)=-3.4057 eV/fu (-0.2620/atom), fl1-fl0.5=+0.00128 eV/cell
+  host/v2  (nq= 8, nat/fu=13): min= 1.058 (G= 1.281), <1THz:  0, <2THz: 63, w_geom= 6.374 THz | ZPE=+0.6188, dF(0->823)=-3.3367 eV/fu (-0.2567/atom), fl1-fl0.5=+0.00000 eV/cell
+  beta/v0  (nq= 6, nat/fu= 8): min= 1.208 (G= 1.412), <1THz:  0, <2THz: 37, w_geom= 6.649 THz | ZPE=+0.3953, dF(0->823)=-2.0013 eV/fu (-0.2502/atom), fl1-fl0.5=+0.00000 eV/cell
+  Li2S/v0  (nq=27, nat/fu= 3): min= 2.580 (G= 5.880), <1THz:  0, <2THz:  0, w_geom= 8.213 THz | ZPE=+0.1625, dF(0->823)=-0.6263 eV/fu (-0.2088/atom), fl1-fl0.5=+0.00000 eV/cell
+  LiCl/v0  (nq=27, nat/fu= 2): min= 2.098 (G= 3.811), <1THz:  0, <2THz:  0, w_geom= 5.056 THz | ZPE=+0.0669, dF(0->823)=-0.5858 eV/fu (-0.2929/atom), fl1-fl0.5=+0.00000 eV/cell
+
+=== 3. VIBRATIONAL FREE ENERGY VARIATION ACROSS MINIMA (v0, v1, v2) ===
+
+Li7 (all energies in eV per 4-f.u. cell, relative to v0):
+  v0: dE_UMA=+0.0000, dE_DFT_sp=+0.0000, dE_DFT_rx=+0.0000 | dF_vib(0)=+0.0000, dF_vib(723)=+0.0000, dF_vib(823)=+0.0000
+  v1: dE_UMA=+0.0597, dE_DFT_sp=+0.0543, dE_DFT_rx=   N/A | dF_vib(0)=-0.0043, dF_vib(723)=-0.0709, dF_vib(823)=-0.0809
+  v2: dE_UMA=+0.0597, dE_DFT_sp=+0.0543, dE_DFT_rx=+0.0542 | dF_vib(0)=-0.0043, dF_vib(723)=-0.0702, dF_vib(823)=-0.0801
+  Effect on reaction dvib(0->823) if Li7/v1 or v2 used:
+    Li7/v0: dvib(0->823) = -0.147920 eV/fu (gap from -0.062: -0.085920)
+    Li7/v1: dvib(0->823) = -0.167047 eV/fu (gap from -0.062: -0.105047)
+    Li7/v2: dvib(0->823) = -0.166867 eV/fu (gap from -0.062: -0.104867)
+
+host (all energies in eV per 4-f.u. cell, relative to v0):
+  v0: dE_UMA=+0.0000, dE_DFT_sp=+0.0000, dE_DFT_rx=+0.0000 | dF_vib(0)=+0.0000, dF_vib(723)=+0.0000, dF_vib(823)=+0.0000
+  v1: dE_UMA=+0.0197, dE_DFT_sp=+0.0728, dE_DFT_rx=   N/A | dF_vib(0)=-0.0809, dF_vib(723)=-0.4050, dF_vib(823)=-0.4593
+  v2: dE_UMA=+0.0256, dE_DFT_sp=+0.0616, dE_DFT_rx=+0.0613 | dF_vib(0)=-0.0314, dF_vib(723)=-0.1181, dF_vib(823)=-0.1338
+
+=== 4. FLOOR 0.5 vs 1.0 THz SENSITIVITY ON GAUGE ===
+  floor=0.5 THz: X_vib(0)=-0.043935, X_vib(823)=-0.191855, dvib=-0.147920, host F_vib(823)=-2.684452
+  floor=1.0 THz: X_vib(0)=-0.043935, X_vib(823)=-0.191855, dvib=-0.147920, host F_vib(823)=-2.682035
+
+=== 5. HOST/v0 AND Li7/v0 LOWEST MODES PER q-POINT ===
+  host/v0 : min_THz_per_q=[1.517, 0.964, 0.768, 1.311, 0.966, 0.885, 1.315, 0.824], count<1THz=[0, 2, 2, 0, 2, 1, 0, 1]
+  host/v1 : min_THz_per_q=[1.254, 0.937, 1.069, 1.308, 0.999, 1.435, 1.274, 1.151], count<1THz=[0, 2, 0, 0, 1, 0, 0, 0]
+  host/v2 : min_THz_per_q=[1.281, 1.069, 1.058, 1.07, 1.076, 1.279, 1.332, 1.088], count<1THz=[0, 0, 0, 0, 0, 0, 0, 0]
+  Li7/v0  : min_THz_per_q=[2.172, 1.466, 1.466, 1.902, 1.379, 1.912, 1.912, 1.904], count<1THz=[0, 0, 0, 0, 0, 0, 0, 0]
+  beta/v0 : min_THz_per_q=[1.412, 1.487, 1.208, 1.534, 1.208, 1.534], count<1THz=[0, 0, 0, 0, 0, 0]

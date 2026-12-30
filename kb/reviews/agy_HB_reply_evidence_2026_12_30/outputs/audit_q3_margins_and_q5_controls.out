@@ -1,0 +1,59 @@
+=== 1. DECISION BOUNDARIES & UNDECIDED WIDTHS (D_core = D0 + size + vib + h + shift) ===
+Scenario                                   |     W | Zn_w823 M3_w823 Ge_w823 |  Zn L2>  M3 L2>  M3 L4<  Ge L4<
+Current rules (frozen)                     | 0.422 |   1.825   1.685   1.575 |  +0.752  +0.582  -1.102  -1.142
+Choice A only (merged, W=0.294)            | 0.294 |   1.568   1.428   1.318 |  +0.624  +0.454  -0.974  -1.014
+Choice A only (unmerged, W=0.268)          | 0.268 |   1.516   1.376   1.266 |  +0.598  +0.428  -0.948  -0.988
+Choice A (DFT-alpha=2.4 safe, W=0.332)     | 0.332 |   1.645   1.505   1.395 |  +0.662  +0.492  -1.012  -1.052
+Choice B only (doped +/-0.15, W=0.422)     | 0.422 |   1.445   1.475   1.435 |  +0.372  +0.532  -0.942  -0.872
+Choice A(mrg)+B(doped +/-0.15, W=0.294)    | 0.294 |   1.188   1.218   1.178 |  +0.244  +0.404  -0.814  -0.744
+Choice A(mrg)+B(doped +/-0.25, W=0.294)    | 0.294 |   1.388   1.418   1.378 |  +0.344  +0.504  -0.914  -0.844
+Choice C (ideal TI, arr exact, W=0.268)    | 0.268 |   0.756   0.756   0.756 |  +0.268  +0.268  -0.488  -0.488
+
+Check Line 1 (all-formula Li) & Line 5 (all-formula P) thresholds on D_core(823) (E=0.25):
+  Current rules (frozen):
+    Zn : L5 <= -1.852 | L4 <= -1.072 | L3 (width 1.825) | L2 >= +0.752 | L1 >= +1.002
+    M3+: L5 <= -1.882 | L4 <= -1.102 | L3 (width 1.685) | L2 >= +0.582 | L1 >= +0.832
+    Ge : L5 <= -1.922 | L4 <= -1.142 | L3 (width 1.575) | L2 >= +0.432 | L1 >= +0.682
+  Choice A only (merged, W=0.294):
+    Zn : L5 <= -1.724 | L4 <= -0.944 | L3 (width 1.568) | L2 >= +0.624 | L1 >= +0.874
+    M3+: L5 <= -1.754 | L4 <= -0.974 | L3 (width 1.428) | L2 >= +0.454 | L1 >= +0.704
+    Ge : L5 <= -1.794 | L4 <= -1.014 | L3 (width 1.318) | L2 >= +0.304 | L1 >= +0.554
+  Choice A(mrg)+B(doped +/-0.15, W=0.294):
+    Zn : L5 <= -1.724 | L4 <= -0.944 | L3 (width 1.188) | L2 >= +0.244 | L1 >= +0.494
+    M3+: L5 <= -1.594 | L4 <= -0.814 | L3 (width 1.218) | L2 >= +0.404 | L1 >= +0.654
+    Ge : L5 <= -1.524 | L4 <= -0.744 | L3 (width 1.178) | L2 >= +0.434 | L1 >= +0.684
+  Choice C (ideal TI, arr exact, W=0.268):
+    Zn : L5 <= -1.268 | L4 <= -0.488 | L3 (width 0.756) | L2 >= +0.268 | L1 >= +0.518
+    M3+: L5 <= -1.268 | L4 <= -0.488 | L3 (width 0.756) | L2 >= +0.268 | L1 >= +0.518
+    Ge : L5 <= -1.268 | L4 <= -0.488 | L3 (width 0.756) | L2 >= +0.268 | L1 >= +0.518
+
+=== 2. CHECK COMBINATORIAL ORIGIN OF COUNT AND COUNT_PAIR (-0.46 / -0.58 eV) ===
+  T=723K: kT=0.06230 eV, +kT*ln(12) (metal site 4 vs 48) = +0.1548 eV
+    Across (m in {5,23}, n in {12,16,48}), same-method arr(Zn) - arr(Ge) spans [-0.6374, -0.2244] eV
+      m= 5, n=12: Zn-Ge = -0.2244 eV (raw comb Zn=-0.081, M3+=+0.037, Ge=+0.143)
+      m= 5, n=16: Zn-Ge = -0.2647 eV (raw comb Zn=-0.139, M3+=-0.000, Ge=+0.126)
+      m= 5, n=48: Zn-Ge = -0.4100 eV (raw comb Zn=-0.353, M3+=-0.140, Ge=+0.057)
+      m=23, n=12: Zn-Ge = -0.4519 eV (raw comb Zn=+0.014, M3+=+0.239, Ge=+0.466)
+      m=23, n=16: Zn-Ge = -0.4921 eV (raw comb Zn=-0.044, M3+=+0.201, Ge=+0.448)
+      m=23, n=48: Zn-Ge = -0.6374 eV (raw comb Zn=-0.258, M3+=+0.062, Ge=+0.380)
+  T=823K: kT=0.07092 eV, +kT*ln(12) (metal site 4 vs 48) = +0.1762 eV
+    Across (m in {5,23}, n in {12,16,48}), same-method arr(Zn) - arr(Ge) spans [-0.7256, -0.2554] eV
+      m= 5, n=12: Zn-Ge = -0.2554 eV (raw comb Zn=-0.092, M3+=+0.042, Ge=+0.163)
+      m= 5, n=16: Zn-Ge = -0.3013 eV (raw comb Zn=-0.158, M3+=-0.000, Ge=+0.143)
+      m= 5, n=48: Zn-Ge = -0.4667 eV (raw comb Zn=-0.402, M3+=-0.159, Ge=+0.065)
+      m=23, n=12: Zn-Ge = -0.5144 eV (raw comb Zn=+0.016, M3+=+0.272, Ge=+0.530)
+      m=23, n=16: Zn-Ge = -0.5602 eV (raw comb Zn=-0.050, M3+=+0.229, Ge=+0.510)
+      m=23, n=48: Zn-Ge = -0.7256 eV (raw comb Zn=-0.293, M3+=+0.070, Ge=+0.432)
+
+=== 3. Q5 CONTROL GATE AUDIT (metal_site.py L1122-1132) ===
+Exact D_core(Zn) - D_core(Ge) needed to pass APART = 0.30 eV:
+  At 723 K: >= +0.76 eV (with COUNT_PAIR = -0.46)
+  At 823 K: >= +0.88 eV (with COUNT_PAIR = -0.58)
+  NOTE: In arrangement_scale.out (electrostatic lattice model), arr(Zn) - arr(Ge) is POSITIVE (+0.16 to +0.20 eV at 823 K),
+        whereas COUNT_PAIR is NEGATIVE (-0.58 eV at 823 K) — a 0.74 to 0.78 eV swing!
+
+Pathological cases that PASS controls() under current rules (W=0.422, 823 K):
+  Both strictly POSITIVE (both favor Li!)   : D_core(Zn)=+1.25 [D*=+0.92..+1.68, L1], D_core(Ge)=+0.35 [D*=+0.34..+0.85, L3], d=+0.32 -> PASS=True
+  Both Line 3 (neither decisively called)   : D_core(Zn)=+0.45 [D*=+0.12..+0.88, L3], D_core(Ge)=-0.45 [D*=-0.46..+0.05, L3], d=+0.32 -> PASS=True
+  Both strictly NEGATIVE D_core (Zn<0!)     : D_core(Zn)=-0.35 [D*=-0.68..+0.08, L3], D_core(Ge)=-1.25 [D*=-1.26..-0.75, L4], d=+0.32 -> PASS=True
+  True opposite-side decisive (L2 & L4)     : D_core(Zn)=+0.80 [D*=+0.47..+1.23, L2], D_core(Ge)=-1.20 [D*=-1.21..-0.70, L4], d=+1.42 -> PASS=True

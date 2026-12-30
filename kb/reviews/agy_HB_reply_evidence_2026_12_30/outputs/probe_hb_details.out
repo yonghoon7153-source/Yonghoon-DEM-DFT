@@ -1,0 +1,52 @@
+================================================================================
+1. FULL G(T) = E_DFT + F_vib(T) COMPARISON ACROSS v0, v1, v2 (Li7 AND host)
+================================================================================
+
+[Li7] (per 4-fu cell, and per fu in parens):
+  v0 (RELAX): dE_UMA=+0.0000, dE_DFT_pc=+0.0000, P_UMA=-1.083, P_DFT=-1.094, dF823=+0.0000 (+0.0000/fu), dG723=+0.0000, dG823=+0.0000 (+0.0000/fu)
+      freq hist [0, 1, 2, 3, 5, 8, 12, 20]: [0, 24, 107, 209, 452, 324, 225] | mean=7.802 THz, geom=6.816 THz
+  v1 (SP   ): dE_UMA=+0.0597, dE_DFT_pc=+0.1177, P_UMA=-1.025, P_DFT=-0.854, dF823=-0.0809 (-0.0202/fu), dG723=+0.0468, dG823=+0.0368 (+0.0092/fu)
+      freq hist [0, 1, 2, 3, 5, 8, 12, 20]: [0, 28, 113, 220, 433, 320, 227] | mean=7.790 THz, geom=6.770 THz
+  v2 (RELAX): dE_UMA=+0.0597, dE_DFT_pc=+0.0685, P_UMA=-1.025, P_DFT=-1.039, dF823=-0.0801 (-0.0200/fu), dG723=-0.0017, dG823=-0.0115 (-0.0029/fu)
+      freq hist [0, 1, 2, 3, 5, 8, 12, 20]: [0, 28, 114, 219, 433, 320, 227] | mean=7.790 THz, geom=6.771 THz
+
+[host] (per 4-fu cell, and per fu in parens):
+  v0 (RELAX): dE_UMA=+0.0000, dE_DFT_pc=+0.0000, P_UMA=-0.155, P_DFT=-0.186, dF823=+0.0000 (+0.0000/fu), dG723=+0.0000, dG823=+0.0000 (+0.0000/fu)
+      freq hist [0, 1, 2, 3, 5, 8, 12, 20]: [8, 57, 125, 218, 271, 327, 239] | mean=7.787 THz, geom=6.452 THz
+  v1 (SP   ): dE_UMA=+0.0197, dE_DFT_pc=+0.0474, P_UMA=-0.681, P_DFT=-0.538, dF823=-0.4593 (-0.1148/fu), dG723=-0.3576, dG823=-0.4118 (-0.1030/fu)
+      freq hist [0, 1, 2, 3, 5, 8, 12, 20]: [3, 74, 145, 225, 262, 315, 221] | mean=7.535 THz, geom=6.191 THz
+  v2 (RELAX): dE_UMA=+0.0256, dE_DFT_pc=+0.0516, P_UMA=-0.309, P_DFT=-0.338, dF823=-0.1338 (-0.0335/fu), dG723=-0.0666, dG823=-0.0822 (-0.0206/fu)
+      freq hist [0, 1, 2, 3, 5, 8, 12, 20]: [0, 63, 130, 241, 275, 304, 232] | mean=7.689 THz, geom=6.374 THz
+
+================================================================================
+2. HOST r00 (ORIGINAL comp1_V0_k444.xyz) vs SEARCH MINIMUM
+================================================================================
+  host/r00 (start kind=low): E_UMA=-215.895667 eV/cell, above UMA min by +1.5122 eV/cell (+0.3781 eV/fu)
+  host best of 24 r-only starts: r20 E=-217.271412 (still +0.1365 eV/cell above ladder min!)
+  host worst of 24 r-only starts: r00 E=-215.895667 (+1.5122 eV/cell above ladder min)
+  Li7  best of 24 r-only starts: r19 E=-235.492959 (+0.2513 eV/cell above ladder min)
+  Li7  worst of 24 r-only starts: r01 E=-234.461406 (+1.2828 eV/cell above ladder min)
+
+================================================================================
+3. BETA-Li3PS4 x0 vs x1 SYMMETRY & INVERSION CHECK
+================================================================================
+  beta cell lengths: [ 6.25287  8.11884 13.08777] A, angles: [90. 90. 90.] deg
+  beta/x0: max inversion-center err = 0.0706 A, max y-mirror err = 0.0634 A
+  beta/x1: max inversion-center err = 1.1658 A, max y-mirror err = 1.1586 A
+
+================================================================================
+4. ARRANGEMENT_BOUND DECOMPOSITION (GLOBAL SYMMETRY g0=24 vs EXCITED MINIMA)
+================================================================================
+  T=723 K: -kT*ln(24)/4 = -0.0495 eV/fu, -kT*ln(96)/4 = -0.0711 eV/fu
+  T=823 K: -kT*ln(24)/4 = -0.0563 eV/fu, -kT*ln(96)/4 = -0.0809 eV/fu
+  host 823 K: total=-0.142 (merged -0.124) -> minus g0=24 (-0.0563): excited only = -0.0857 (merged -0.0677) eV/fu
+  Li7  823 K: total=-0.099 (merged -0.092) -> minus g0=24 (-0.0563): excited only = -0.0427 (merged -0.0357) eV/fu
+
+================================================================================
+5. COMPARE PHONON DOS / FREQUENCY DISTRIBUTIONS (Li7 vs beta vs Li2S)
+================================================================================
+  Li7   (nQ= 8, nat=56): band % [0-2,2-4,4-6,6-10,10-14,14-20] = [np.float64(1.8), np.float64(14.6), np.float64(19.3), np.float64(39.6), np.float64(16.9), np.float64(7.8)]
+  beta  (nQ= 6, nat=32): band % [0-2,2-4,4-6,6-10,10-14,14-20] = [np.float64(6.5), np.float64(17.6), np.float64(10.5), np.float64(34.0), np.float64(18.8), np.float64(12.6)]
+  Li2S  (nQ=27, nat=12): band % [0-2,2-4,4-6,6-10,10-14,14-20] = [np.float64(0.0), np.float64(6.0), np.float64(14.2), np.float64(42.4), np.float64(35.2), np.float64(2.2)]
+  host  (nQ= 8, nat=52): band % [0-2,2-4,4-6,6-10,10-14,14-20] = [np.float64(5.2), np.float64(19.6), np.float64(16.1), np.float64(28.8), np.float64(20.0), np.float64(10.3)]
+  LiCl  (nQ=27, nat= 8): band % [0-2,2-4,4-6,6-10,10-14,14-20] = [np.float64(0.0), np.float64(24.8), np.float64(56.7), np.float64(10.7), np.float64(7.8), np.float64(0.0)]

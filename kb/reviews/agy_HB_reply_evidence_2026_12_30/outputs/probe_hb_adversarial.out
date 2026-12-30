@@ -1,0 +1,31 @@
+====================================================================================================
+PART A: MUTATION TESTS AGAINST real raw bundle via metal_site.read_raw()
+====================================================================================================
+[OK      ] 01_tampered_raw_no_sum_update      -> STOPPED            | dft/Li2S__p0/x.out.gz 의 지문이 다르다
+[OK      ] 02_tampered_xout_with_sum          -> STOPPED            | Li2S/p0: 출력에서 다시 읽은 것과 기록이 다르다 (값)
+[OK      ] 03_missing_file_no_sum             -> STOPPED            | 파일이 목록과 다르다: 없음 ['dft/Li7__kd/x.out.gz'] · 남음 []
+[FINDING!] 04_missing_kd_job                  -> STOPPED            | 규칙이 부르지 않은 기록이 있다: ['beta/x0', 'beta/x1', 'host/kd', 'host/s0']
+[OK      ] 05_unconverged_scf                 -> STOPPED            | Li2S/p0: 출력에서 다시 읽은 것과 기록이 다르다 (SCF 가 수렴하지 않았다)
+[OK      ] 06_partial_occ_TS_5e-5             -> STOPPED            | Li2S/p0: 출력에서 다시 읽은 것과 기록이 다르다 (Li2S/p0: 부분 점유가 보인다 (−TS = 5e-05 Ry))
+[FINDING!] 07_nan_in_uma_freq_THz             -> PASSED_NO_STOP     | state={'kind': 'STOP', 'stage': 'G', 'what': [['gauge', '눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다']]} gauge_stop=[] add_W=0.0
+[OK      ] 08_neginf_in_uma_E                 -> STOPPED            | 규칙이 부르지 않은 기록이 있다: ['Li7/kd', 'Li7/s0', 'Li7/s1', 'Li7/s2']
+[FINDING!] 09_nan_in_cost_jsonl               -> PASSED_NO_STOP     | state={'kind': 'STOP', 'stage': 'G', 'what': [['gauge', '눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다']]} gauge_stop=[] add_W=0.15416522262651683
+[FINDING!] 10_huge_imag_freq_minus4.5THz      -> PASSED_NO_STOP     | state={'kind': 'STOP', 'stage': 'G', 'what': [['gauge', '눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다']]} gauge_stop=[] add_W=0.16014761537603056
+[OK      ] 11_pressure_gt_2GPa_no_w0          -> PASSED_NO_STOP     | state={'kind': 'DFT', 'stage': 'G', 'what': 'Li7/w0'} gauge_stop=[] add_W=0.30817483748572244
+[OK      ] 12_gauge_W_0.52_exceeds_Wmax_0.47  -> STOPPED            | host/x0: 출력에서 다시 읽은 것과 기록이 다르다 (값)
+[OK      ] 13_block_gap_gt_0.20eV_at_n24      -> STOPPED            | 규칙이 부르지 않은 기록이 있다: ['Li7/kd', 'Li7/s0', 'Li7/s1', 'Li7/s2']
+[FINDING!] 14_tamper_inp_cells_Li2S_old       -> PASSED_NO_STOP     | state={'kind': 'STOP', 'stage': 'G', 'what': [['gauge', '눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다']]} gauge_stop=[] add_W=0.15416522262651683
+[OK      ] 15_tamper_raw_allow_ignored        -> PASSED_NO_STOP     | state={'kind': 'STOP', 'stage': 'G', 'what': [['gauge', '눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다']]} gauge_stop=[] add_W=0.15416522262651683
+[OK      ] 16_nan_pressure_in_xout            -> STOPPED            | Li2S/p0: 출력에서 다시 읽은 것과 기록이 다르다 (끝나기 전에 끊겼다)
+
+====================================================================================================
+PART B: SYNTHETIC IN-MEMORY ADVERSARIAL CHECKS (CONTROLS, left_site, stage C gate, W_MAX in gauge)
+====================================================================================================
+Baseline full _World simulation: kind=END, st=C, what=다 끝났다 · Li 배치의 몫이 정해지면 줄이 달라질 수 있는 금속: Zn, Ga, In, Y (이 몫을 따로 잴지는 새로 묻는다)
+[OK      ] B1_controls_apart_lt_0.30        -> STOP (A) | [('10', '⑩ 두 대조의 D* 가 -0.58 eV 벌어졌다 (Zn − Ge) — 0.30 보다 작으면 이 눈금으로 금속을 가를 힘이 없다')]
+[OK      ] B2_controls_opposite_sides       -> STOP (A) | [('10', '⑩ Zn 이 P 자리 쪽 줄에 들었다'), ('10', '⑩ Ge 가 Li 자리 쪽 줄에 들었다'), ('10', '⑩ 두 대조의 D* 가 -3.58 eV 벌어졌다 (Zn − Ge) — 0.30 보다 작으면 이 눈금으로 금속을 가를 힘이 없다')]
+[FINDING!] B3_Zn_left_site_in_next_step     -> next_step ended: END (stage=C) | read_out Zn.left=True, Zn.line=None, controls=[]
+[FINDING!] B4_Al_left_site_proceeds_to_C    -> next_step ended: END (stage=C) | Al.left=True, Al.line=None, trivalent_order_823=[['Al', -1.5], ['Ga', 0.36], ['In', 0.44], ['Y', 0.8], ['La', 1.5]]
+[FINDING!] B5_gauge_W_gt_0.47_stop_check    -> W=0.2681 (>0.47), gauge.stop=[], next_step STOP=[('gauge', '눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다')]
+[FINDING!] B6_Zn_hold_trips_AlLa_stageC     -> STOP (stage=C) | [('same_line', 'Al 과 La 가운데 판정하지 못한 것이 있다 — 가운데 셋을 할지 묻는다')]
+[INFO    ] B7_soft_gamma_imag_left          -> {'points': 2, 'lowest_THz': -1.2, 'below': [1, 0], 'imag': 1, 'left': 1, 'lift_eV': 0.024582993353953198}

@@ -1,0 +1,167 @@
+================================================================================
+1. COST.JSONL.GZ ANOMALY CHECK (25 DFT RECORDS FOR 22 JOBS)
+================================================================================
+DFT jobs with >1 cost entry: {'LiCl/p0': 4}
+  {'stage': 'G', 'what': 'LiCl/p0', 's': 1.3}
+  {'stage': 'G', 'what': 'LiCl/p0', 's': 1.2}
+  {'stage': 'G', 'what': 'LiCl/p0', 's': 0.9}
+  {'stage': 'G', 'what': 'LiCl/p0', 's': 14.3}
+
+================================================================================
+2. UMA.JSONL.GZ INTEGRITY: STATES, FMAX, CLOSEST DISTANCES (r, h, q, v)
+================================================================================
+UMA task counts: {('Li2S', 'v'): 1, ('Li7', 'h'): 96, ('Li7', 'r'): 24, ('Li7', 'v'): 3, ('LiCl', 'v'): 1, ('beta', 'v'): 1, ('host', 'h'): 96, ('host', 'r'): 24, ('host', 'v'): 3}
+Non-ok UMA states: []
+Min interatomic distance in r tasks: 2.0133 A
+Min interatomic distance in h/q tasks: 2.0274 A (worst: ('host/h014#4', 2.0273818841065623, 0.009668943472206593, -217.23390551240908))
+h/q tasks with fmax >= 0.010001 eV/A: 0 -> []
+
+================================================================================
+3. S/Cl SITE OCCUPANCY ON 4a / 4d WYCKOFF POSITIONS IN HOST (cells.json)
+================================================================================
+P fractional coords (4b/4c):
+  P[ 0]: frac=[0.5075 0.5    0.5   ]
+  P[ 1]: frac=[0.0074 1.     0.5   ]
+  P[ 2]: frac=[0.0074 0.5    1.    ]
+  P[ 3]: frac=[0.5074 0.     1.    ]
+Bonded S count: 16 (P-S dist range: 2.0361 - 2.1086 A)
+Free S count:   4 (P-S dist: [np.float64(4.138), np.float64(4.138), np.float64(4.138), np.float64(4.138)])
+Cl count:       4 (P-Cl dist: [np.float64(4.2414), np.float64(4.2414), np.float64(4.2414), np.float64(4.2414)])
+Fractional coords relative to P[0] (standard F-43m: P=4b (0,0,1/2), 4a=(0,0,0), 4d=(1/4,1/4,1/4), 4c=(3/4,3/4,3/4)):
+  Free S [20]: rel_to_P0 = [0.7106 0.75   0.75  ]
+  Free S [21]: rel_to_P0 = [0.2106 0.25   0.75  ]
+  Free S [22]: rel_to_P0 = [0.2106 0.75   0.25  ]
+  Free S [23]: rel_to_P0 = [0.7106 0.25   0.25  ]
+  Cl     [24]: rel_to_P0 = [0.4218 0.5    0.5   ]
+  Cl     [25]: rel_to_P0 = [0.9218 1.     0.5   ]
+  Cl     [26]: rel_to_P0 = [0.9218 0.5    1.    ]
+  Cl     [27]: rel_to_P0 = [0.4218 1.     1.    ]
+Min free_S-free_S = 7.1100 A (FCC a/sqrt(2) = 7.1100 A)
+Min Cl-Cl         = 7.1100 A (FCC a/sqrt(2) = 7.1100 A)
+Min free_S-Cl     = 4.1410 A (sqrt(3)/4 * a = 4.3540 A)
+=> CONCLUSION: Host cell is 100% ORDERED (all 4 Cl on 4a FCC sublattice, all 4 free S on 4d FCC sublattice; 0% 4a/4d S/Cl antisite disorder!).
+  Ideal 50/50 S/Cl 4a/4d mixing entropy -T*S_mix at 723 K = -0.0864 eV/fu (ignoring SRO; with typical 25-50% disorder -0.07 to -0.10 eV/fu)
+  Ideal 50/50 S/Cl 4a/4d mixing entropy -T*S_mix at 823 K = -0.0983 eV/fu (ignoring SRO; with typical 25-50% disorder -0.07 to -0.10 eV/fu)
+
+================================================================================
+4. SEARCH & DEGENERACY AUDIT FOR Li7 AND HOST (BLOCK 0 vs BLOCK 1, CANONICAL MINIMA)
+================================================================================
+Built F-43m symmetry group on 116 voids: order = 96
+
+--- [Li7] ---
+Total pool structures: 386 | Unique canonical minima: 86
+  Block 0 best: Li7/h604#3 E=-235.744232 (deg=24)
+  Block 1 best: Li7/h613#1 E=-235.744232 (deg=24)
+  Block 0 & Block 1 found EXACT same canonical geometry? True (dE=-0.000000 eV)
+  Block 0 unique minima: 50, Block 1 unique minima: 45, overlap: 9
+  Unique minima within 0.02 eV/cell of UMA min:   1 (found by BOTH blocks:  1)
+  Unique minima within 0.05 eV/cell of UMA min:   1 (found by BOTH blocks:  1)
+  Unique minima within 0.10 eV/cell of UMA min:   5 (found by BOTH blocks:  3)
+  Unique minima within 0.15 eV/cell of UMA min:   5 (found by BOTH blocks:  3)
+  Unique minima within 0.20 eV/cell of UMA min:   9 (found by BOTH blocks:  3)
+  Top 15 unique canonical minima of Li7:
+    # 1: dE=+0.00000 eV/cell (spread=0.0007, deg=24, hits=183, B0=Y B1=Y) best=Li7/h613#1
+    # 2: dE=+0.05971 eV/cell (spread=0.0138, deg=24, hits= 34, B0=Y B1=Y) best=Li7/h200#3
+    # 3: dE=+0.07085 eV/cell (spread=0.0104, deg=96, hits=  3, B0=Y B1=Y) best=Li7/h214#2
+    # 4: dE=+0.07346 eV/cell (spread=0.0078, deg=48, hits=  9, B0=N B1=Y) best=Li7/h215#0
+    # 5: dE=+0.08070 eV/cell (spread=0.0000, deg=96, hits=  1, B0=N B1=Y) best=Li7/h513#3
+    # 6: dE=+0.17251 eV/cell (spread=0.0003, deg=96, hits=  3, B0=N B1=Y) best=Li7/h216#0
+    # 7: dE=+0.17263 eV/cell (spread=0.0000, deg=96, hits=  1, B0=N B1=Y) best=Li7/h317#0
+    # 8: dE=+0.18955 eV/cell (spread=0.0031, deg=96, hits=  6, B0=N B1=Y) best=Li7/h417#2
+    # 9: dE=+0.19809 eV/cell (spread=0.0004, deg=96, hits=  2, B0=Y B1=N) best=Li7/h700#1
+    #10: dE=+0.20128 eV/cell (spread=0.0000, deg=96, hits=  1, B0=Y B1=N) best=Li7/h104#0
+    #11: dE=+0.20138 eV/cell (spread=0.0001, deg=96, hits=  3, B0=Y B1=N) best=Li7/h203#0
+    #12: dE=+0.20400 eV/cell (spread=0.0010, deg=96, hits=  2, B0=N B1=Y) best=Li7/h115#3
+    #13: dE=+0.20469 eV/cell (spread=0.0013, deg=96, hits=  3, B0=Y B1=Y) best=Li7/h402#2
+    #14: dE=+0.21687 eV/cell (spread=0.0000, deg=24, hits=  1, B0=N B1=Y) best=Li7/h013#0
+    #15: dE=+0.22522 eV/cell (spread=0.0000, deg=96, hits=  2, B0=Y B1=N) best=Li7/h300#0
+  DFT-evaluated candidates (Li7/v0, v1, v2):
+    v0 <- Li7/h613#1  : E_pool=-235.744232 (d=+0.00000, uniq#1), E_vib=-235.744284 (d=+0.00000, uniq#1), same_lab_pre_post=True, DFT_sp=-14208.225943 (d=+0.00000), DFT_x=-14208.232328 (P=-1.094)
+    v1 <- Li7/h200#3  : E_pool=-235.684522 (d=+0.05971, uniq#2), E_vib=-235.684565 (d=+0.05972, uniq#2), same_lab_pre_post=True, DFT_sp=-14208.171626 (d=+0.05432), not relaxed
+    v2 <- Li7/h214#2  : E_pool=-235.673383 (d=+0.07085, uniq#3), E_vib=-235.684574 (d=+0.05971, uniq#2), same_lab_pre_post=False, DFT_sp=-14208.171646 (d=+0.05430), DFT_x=-14208.178098 (P=-1.039)
+    Distinct canonical minima among v0,v1,v2 AFTER tight UMA relax: 2/3! (v0==v1:False, v1==v2:True, v0==v2:False)
+
+--- [host] ---
+Total pool structures: 448 | Unique canonical minima: 113
+  Block 0 best: host/h504#1 E=-217.407903 (deg=24)
+  Block 1 best: host/h612#4 E=-217.407524 (deg=24)
+  Block 0 & Block 1 found EXACT same canonical geometry? True (dE=+0.000378 eV)
+  Block 0 unique minima: 70, Block 1 unique minima: 64, overlap: 21
+  Unique minima within 0.02 eV/cell of UMA min:   4 (found by BOTH blocks:  3)
+  Unique minima within 0.05 eV/cell of UMA min:  23 (found by BOTH blocks: 16)
+  Unique minima within 0.10 eV/cell of UMA min:  63 (found by BOTH blocks: 20)
+  Unique minima within 0.15 eV/cell of UMA min:  88 (found by BOTH blocks: 20)
+  Unique minima within 0.20 eV/cell of UMA min:  99 (found by BOTH blocks: 20)
+  Top 15 unique canonical minima of host:
+    # 1: dE=+0.00000 eV/cell (spread=0.0004, deg=24, hits= 14, B0=Y B1=Y) best=host/h504#1
+    # 2: dE=+0.00196 eV/cell (spread=0.0014, deg=96, hits= 27, B0=Y B1=Y) best=host/h602#1
+    # 3: dE=+0.01734 eV/cell (spread=0.0007, deg=48, hits=  5, B0=Y B1=N) best=host/h101#1
+    # 4: dE=+0.01770 eV/cell (spread=0.0035, deg=24, hits= 28, B0=Y B1=Y) best=host/h105#0
+    # 5: dE=+0.02117 eV/cell (spread=0.0093, deg=96, hits= 20, B0=Y B1=Y) best=host/h312#3
+    # 6: dE=+0.02154 eV/cell (spread=0.0057, deg=96, hits=  2, B0=Y B1=Y) best=host/h601#3
+    # 7: dE=+0.02205 eV/cell (spread=0.0150, deg=96, hits= 24, B0=Y B1=Y) best=host/h702#4
+    # 8: dE=+0.02298 eV/cell (spread=0.0049, deg=96, hits= 10, B0=Y B1=Y) best=host/h602#3
+    # 9: dE=+0.02349 eV/cell (spread=0.0017, deg=96, hits= 15, B0=Y B1=Y) best=host/h712#4
+    #10: dE=+0.02563 eV/cell (spread=0.0004, deg=96, hits=  6, B0=Y B1=Y) best=host/h104#1
+    #11: dE=+0.02609 eV/cell (spread=0.0259, deg=96, hits=  2, B0=Y B1=Y) best=host/h113#4
+    #12: dE=+0.02701 eV/cell (spread=0.0011, deg=48, hits= 11, B0=Y B1=N) best=host/h605#0
+    #13: dE=+0.02758 eV/cell (spread=0.0000, deg=48, hits=  1, B0=Y B1=N) best=host/h404#1
+    #14: dE=+0.02858 eV/cell (spread=0.0032, deg=96, hits= 44, B0=Y B1=Y) best=host/h403#0
+    #15: dE=+0.03485 eV/cell (spread=0.0062, deg=96, hits= 19, B0=Y B1=Y) best=host/h603#0
+  DFT-evaluated candidates (host/v0, v1, v2):
+    v0 <- host/h504#1 : E_pool=-217.407903 (d=+0.00000, uniq#1), E_vib=-217.408038 (d=+0.00000, uniq#1), same_lab_pre_post=True, DFT_sp=-13919.418086 (d=+0.00000), DFT_x=-13919.423812 (P=-0.186)
+    v1 <- host/h516#3 : E_pool=-217.388140 (d=+0.01976, uniq#4), E_vib=-217.388333 (d=+0.01971, uniq#4), same_lab_pre_post=True, DFT_sp=-13919.345335 (d=+0.07275), not relaxed
+    v2 <- host/h314#1 : E_pool=-217.377442 (d=+0.03046, uniq#5), E_vib=-217.382429 (d=+0.02561, uniq#5), same_lab_pre_post=True, DFT_sp=-13919.356528 (d=+0.06156), DFT_x=-13919.362537 (P=-0.338)
+    Distinct canonical minima among v0,v1,v2 AFTER tight UMA relax: 3/3! (v0==v1:False, v1==v2:False, v0==v2:False)
+
+================================================================================
+5. BETA-Li3PS4 x0 vs x1 DEEP STRUCTURAL COMPARISON
+================================================================================
+  inp_beta -> beta/x0       : max=0.0615 A, rms=0.0407 A | by_el(max,rms): Li=(0.058,0.040), P=(0.053,0.044), S=(0.061,0.040)
+  inp_beta -> beta/v0 (UMA) : max=0.6280 A, rms=0.2305 A | by_el(max,rms): Li=(0.628,0.360), P=(0.080,0.062), S=(0.132,0.089)
+  beta/v0 -> beta/x1        : max=0.0065 A, rms=0.0042 A | by_el(max,rms): Li=(0.003,0.003), P=(0.001,0.001), S=(0.007,0.006)
+  beta/x0 -> beta/x1        : max=0.6257 A, rms=0.2257 A | by_el(max,rms): Li=(0.626,0.354), P=(0.036,0.034), S=(0.134,0.087)
+  Atoms moving > 0.2 A between beta/x0 and beta/x1:
+    atom  8 (Li): dist=0.6257 A, frac_x0=[0.4969 0.9983 0.9994], frac_x1=[0.5667 0.0482 0.0074]
+    atom  9 (Li): dist=0.5638 A, frac_x0=[0.9978 0.0039 0.5007], frac_x1=[0.9344 0.0483 0.5073]
+    atom 10 (Li): dist=0.5737 A, frac_x0=[0.4983 0.5024 0.9998], frac_x1=[0.4342 0.5482 0.9931]
+    atom 11 (Li): dist=0.5767 A, frac_x0=[0.0018 0.5031 0.4997], frac_x1=[0.0671 0.5485 0.4928]
+  beta/x0: E=-8403.360618 (-2100.840155/fu), P=-0.0110 GPa, min Li-Li=3.268, min Li-S=2.450, min P-S=2.045
+  beta/x1: E=-8403.440612 (-2100.860153/fu), P=-0.0620 GPa, min Li-Li=3.133, min Li-S=2.458, min P-S=2.054
+
+================================================================================
+6. EXACT THERMODYNAMIC GRUNEISEN / VOLUME-STRAIN ANALYSIS FOR Li7PS6
+================================================================================
+  Li7/v0 exact quantum U_vib(  0 K) = 0.676452 eV/fu (2.705809 eV/cell)
+  Li7/v0 exact quantum U_vib(723 K) = 2.688713 eV/fu (10.754853 eV/cell)
+  Li7/v0 exact quantum U_vib(823 K) = 3.042045 eV/fu (12.168181 eV/cell)
+
+  Li7PS6 strain analysis (V_cell=1016.62 A^3, P_DFT=-1.094 GPa, P_UMA=-1.083 GPa):
+    B=21.7 GPa: V0=960.84 A^3 (a0=9.8677 A, dV/V0=+5.81%, dlnV=+0.0564)
+      Elastic dE_P: quad=0.043745 eV/fu, exact BM(B'=4)=0.049902 eV/fu (diff=+0.006157 eV/fu)
+      gamma=0.8: dF_vib(0)=+0.0305, dF_vib(823)=+0.1373, d(dvib)=+0.1068 -> dvib=-0.0411 (Kam -0.062), X(823)=+0.1990, shift(823)=-0.1240
+      gamma=1.0: dF_vib(0)=+0.0382, dF_vib(823)=+0.1717, d(dvib)=+0.1335 -> dvib=-0.0144 (Kam -0.062), X(823)=+0.2333, shift(823)=-0.1926
+      gamma=1.2: dF_vib(0)=+0.0458, dF_vib(823)=+0.2060, d(dvib)=+0.1602 -> dvib=+0.0123 (Kam -0.062), X(823)=+0.2677, shift(823)=-0.2613
+      gamma=1.5: dF_vib(0)=+0.0573, dF_vib(823)=+0.2575, d(dvib)=+0.2003 -> dvib=+0.0523 (Kam -0.062), X(823)=+0.3192, shift(823)=-0.3643
+    B=27.1 GPa: V0=972.77 A^3 (a0=9.9084 A, dV/V0=+4.51%, dlnV=+0.0441)
+      Elastic dE_P: quad=0.035029 eV/fu, exact BM(B'=4)=0.038824 eV/fu (diff=+0.003795 eV/fu)
+      gamma=0.8: dF_vib(0)=+0.0239, dF_vib(823)=+0.1073, d(dvib)=+0.0834 -> dvib=-0.0645 (Kam -0.062), X(823)=+0.1689, shift(823)=-0.0639
+      gamma=1.0: dF_vib(0)=+0.0298, dF_vib(823)=+0.1341, d(dvib)=+0.1043 -> dvib=-0.0436 (Kam -0.062), X(823)=+0.1958, shift(823)=-0.1175
+      gamma=1.2: dF_vib(0)=+0.0358, dF_vib(823)=+0.1609, d(dvib)=+0.1252 -> dvib=-0.0228 (Kam -0.062), X(823)=+0.2226, shift(823)=-0.1712
+      gamma=1.5: dF_vib(0)=+0.0447, dF_vib(823)=+0.2012, d(dvib)=+0.1564 -> dvib=+0.0085 (Kam -0.062), X(823)=+0.2628, shift(823)=-0.2516
+    B=32.5 GPa: V0=980.49 A^3 (a0=9.9345 A, dV/V0=+3.68%, dlnV=+0.0362)
+      Elastic dE_P: quad=0.029209 eV/fu, exact BM(B'=4)=0.031782 eV/fu (diff=+0.002573 eV/fu)
+      gamma=0.8: dF_vib(0)=+0.0196, dF_vib(823)=+0.0881, d(dvib)=+0.0685 -> dvib=-0.0794 (Kam -0.062), X(823)=+0.1497, shift(823)=-0.0254
+      gamma=1.0: dF_vib(0)=+0.0245, dF_vib(823)=+0.1101, d(dvib)=+0.0856 -> dvib=-0.0623 (Kam -0.062), X(823)=+0.1717, shift(823)=-0.0694
+      gamma=1.2: dF_vib(0)=+0.0294, dF_vib(823)=+0.1321, d(dvib)=+0.1027 -> dvib=-0.0452 (Kam -0.062), X(823)=+0.1937, shift(823)=-0.1135
+      gamma=1.5: dF_vib(0)=+0.0367, dF_vib(823)=+0.1651, d(dvib)=+0.1284 -> dvib=-0.0195 (Kam -0.062), X(823)=+0.2268, shift(823)=-0.1795
+
+================================================================================
+7. EFFECT OF CHOICE OF CONFIGURATION ON VIBRATIONAL FREE ENERGY
+================================================================================
+  Li7/v0: E_UMA=-235.74428, P_UMA=-1.083 GPa, F0/fu=+0.67645, F823/fu=-2.72541, dF(0->823)=-3.40186 (F_vib(823) per cell diff vs v0 = +0.0000)
+  Li7/v1: E_UMA=-235.68456, P_UMA=-1.025 GPa, F0/fu=+0.67537, F823/fu=-2.74562, dF(0->823)=-3.42099 (F_vib(823) per cell diff vs v0 = -2.7456)
+  Li7/v2: E_UMA=-235.68457, P_UMA=-1.025 GPa, F0/fu=+0.67538, F823/fu=-2.74543, dF(0->823)=-3.42081 (F_vib(823) per cell diff vs v0 = -2.7454)
+  host/v0: E_UMA=-217.40804, P_UMA=-0.155 GPa, F0/fu=+0.62668, F823/fu=-2.68445, dF(0->823)=-3.31114 (F_vib(823) per cell diff vs v0 = +0.0000)
+  host/v1: E_UMA=-217.38833, P_UMA=-0.681 GPa, F0/fu=+0.60647, F823/fu=-2.79927, dF(0->823)=-3.40574 (F_vib(823) per cell diff vs v0 = -2.7993)
+  host/v2: E_UMA=-217.38243, P_UMA=-0.309 GPa, F0/fu=+0.61884, F823/fu=-2.71790, dF(0->823)=-3.33675 (F_vib(823) per cell diff vs v0 = -2.7179)

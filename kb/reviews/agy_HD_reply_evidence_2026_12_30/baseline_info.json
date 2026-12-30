@@ -1,0 +1,308 @@
+{
+  "baseline_short": "b97844783",
+  "baseline_full": "b978447833828d50dc5174eb3e6c2c4f91911793",
+  "branch_head": "e625843aa757c439aedadb3a0d7f0e39c9b7af53",
+  "later_commits_touched_targets": [],
+  "files": {
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json": {
+      "size": 23933,
+      "sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "lines": 366
+    },
+    "db/governance/decisions.json": {
+      "size": 1513103,
+      "sha256": "8fc6e7e51e34d34c4973e82742f91751f135c1813e113b3cd0141b4032c95179",
+      "lines": 21704
+    },
+    "kb/projects/zn_step2_plan_and_cost_2026_12_24.md": {
+      "size": 38865,
+      "sha256": "6650f8c29d9dd7e61c80aea2fec69e80bed30e51ca1f80a0c992aa17f887c2ec",
+      "lines": 220
+    },
+    "db/properties/zn_step3a_exchange_prereg_2026_12_28.json": {
+      "size": 14890,
+      "sha256": "8a18ce269592509405d91877d70866f5e7f472ffcb21c6d0ec1ed1caace28db0",
+      "lines": 203
+    },
+    "db/properties/zn_step3b_binder_order_prereg_2026_12_28.json": {
+      "size": 20205,
+      "sha256": "089a6821f05e2636ff2db2e234578b108bbd67139aead60ab89673162319dcfc",
+      "lines": 280
+    },
+    "db/properties/zn_step5_esp_prereg_2026_12_28.json": {
+      "size": 15103,
+      "sha256": "ce5722af37af55d0458a4b6c9e0f2461e5ef576285f33bf7c56ad8734161bcca",
+      "lines": 206
+    },
+    "db/properties/zn_step6_iodine_prereg_2026_12_28.json": {
+      "size": 29119,
+      "sha256": "7accc823fe2e033444388594724cc392f9439ea60bb0d3cfe4aa1010ed9387d9",
+      "lines": 418
+    },
+    "db/properties/zn_step4_desolvation_prereg_2026_12_28.json": {
+      "size": 16571,
+      "sha256": "5ca1cb9b2a8d5ca9cbe432f77c7395a452b85d654d84d5e12f8e4152f03efc8f",
+      "lines": 230
+    },
+    "db/properties/zn_step4_reading_2026_12_30.json": {
+      "size": 37068,
+      "sha256": "a8a6744daa4edf229e7a4e1e2cac5f51b470da2dc2ad34beca027a655bf1786f",
+      "lines": 2152
+    },
+    "tools/zn/zn_chain.py": {
+      "size": 40086,
+      "sha256": "f9607518112a817a1f49ae6880bec4932489c01a2f18d54da8a519ee63b9f282",
+      "lines": 393
+    },
+    "tools/zn/zn_rank.py": {
+      "size": 68027,
+      "sha256": "6031149be01b2503c65ee4f892a74e8fdfababd74e70bca53cf2a1e04b449eda",
+      "lines": 631
+    },
+    "tools/zn/zn_strip.py": {
+      "size": 65184,
+      "sha256": "f08616813e9d3574ae8b4cc882d6f9e00592ae1585b11cef961bbb1af27d9cdf",
+      "lines": 769
+    },
+    "tools/zn/zn_iodine.py": {
+      "size": 117333,
+      "sha256": "64095a984d2b6df5145db14cd4a3d282750ca7eae49918fe01786b1e7751d5a8",
+      "lines": 1114
+    },
+    "tools/zn/zn_esp.py": {
+      "size": 84767,
+      "sha256": "3fe0034db35ed11f8aae79e273f3ac71da7ce69521eab671a40d3c0f22ab90a4",
+      "lines": 1171
+    }
+  },
+  "repro_dir_files": {
+    "kb/reviews/claude_HD_repro_2026_12_30/README.md": {
+      "size": 1822,
+      "sha256": "cad584cd43673cab1acb632a5654f4a6b64d318d2bef55016ae51dc6d994ae5a",
+      "lines": 15
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/chain_noise.out": {
+      "size": 638,
+      "sha256": "bd2c3a010713bb391d2bb5b314d52948e62ae70c54de79c57bb0b63d9f2967af",
+      "lines": 8
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/chain_noise.py": {
+      "size": 2747,
+      "sha256": "7b0dc6e1e82bc1238daf8e38e1d42d4bf9ecb95e3671f73f59114666036c0d00",
+      "lines": 35
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/judges.out": {
+      "size": 2429,
+      "sha256": "761b0c46d61d66effef3eb99721045a87156e98609ba0fbdb3669569eea94eef",
+      "lines": 21
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/judges.py": {
+      "size": 6633,
+      "sha256": "417e01c7474f3766d8c0fca5d0a7bd1b0fc09fec21ddc7fd9bd4fee7774d679e",
+      "lines": 99
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2.out": {
+      "size": 1625,
+      "sha256": "6603713ec767cc8698d2cabcba25f6648ac5f527eca09c8f6e381f703f5a7a87",
+      "lines": 22
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2_build.py": {
+      "size": 4354,
+      "sha256": "0589f1dd0495ff3d456cc5af7e93b1ad7c7cbd2c7e82c423aaaaf5aa8133e0ea",
+      "lines": 54
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2_radius.py": {
+      "size": 2873,
+      "sha256": "793753b8395db2455d4eefdb2a40a963a346e48eca44a6cfa3c73545d86a476f",
+      "lines": 33
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2_structures.xyz": {
+      "size": 54156,
+      "sha256": "60eeb407fd63b0d3c2ffab017e56a0b5b015c65cca37dde9989f3980ca9a9aa9",
+      "lines": 1488
+    }
+  },
+  "tools_zn_all": [
+    "tools/zn/fake_orca.py",
+    "tools/zn/land_zn.sh",
+    "tools/zn/lines/README.md",
+    "tools/zn/lines/after_uploads_zn_orca.py",
+    "tools/zn/lines/chain_page.py",
+    "tools/zn/lines/day_page.sh",
+    "tools/zn/lines/esp_page.py",
+    "tools/zn/lines/iodine_page.py",
+    "tools/zn/lines/order_page.py",
+    "tools/zn/lines/step3b/doc.tmpl.md",
+    "tools/zn/lines/step3b/fakeset.py",
+    "tools/zn/lines/step3b/install.py",
+    "tools/zn/lines/step3b/start.tmpl.sh",
+    "tools/zn/lines/step6/cfg6a.json",
+    "tools/zn/lines/step6/cfg6b.json",
+    "tools/zn/lines/step6/fakeset.py",
+    "tools/zn/lines/step6/install.py",
+    "tools/zn/lines/step6/start.tmpl.sh",
+    "tools/zn/lines/strip_page.py",
+    "tools/zn/start_zn_hit2.sh",
+    "tools/zn/start_zn_kgy.sh",
+    "tools/zn/test_start_zn_kgy.py",
+    "tools/zn/test_zn2_ibb.py",
+    "tools/zn/test_zn2_start.py",
+    "tools/zn/test_zn2b_start.py",
+    "tools/zn/test_zn2d_start.py",
+    "tools/zn/test_zn2e_start.py",
+    "tools/zn/test_zn3_ibb.py",
+    "tools/zn/test_zn4_start.py",
+    "tools/zn/test_zn_day1_block.py",
+    "tools/zn/test_zn_ibb_check.py",
+    "tools/zn/watch_zn_gabia.sh",
+    "tools/zn/watch_zn_ibb_check.sh",
+    "tools/zn/zn2_ibb.py",
+    "tools/zn/zn2_ibb.sbatch",
+    "tools/zn/zn2_ibb.sh",
+    "tools/zn/zn2_start.sh",
+    "tools/zn/zn2_wait.sh",
+    "tools/zn/zn2b_start.sh",
+    "tools/zn/zn2d_start.sh",
+    "tools/zn/zn2e_start.sh",
+    "tools/zn/zn3_ibb.py",
+    "tools/zn/zn3_ibb.sbatch",
+    "tools/zn/zn3_ibb.sh",
+    "tools/zn/zn3a_start.sh",
+    "tools/zn/zn3b_start.sh",
+    "tools/zn/zn4_start.sh",
+    "tools/zn/zn4b_start.sh",
+    "tools/zn/zn_again.py",
+    "tools/zn/zn_bind.py",
+    "tools/zn/zn_chain.py",
+    "tools/zn/zn_collect.py",
+    "tools/zn/zn_cost.py",
+    "tools/zn/zn_draw.py",
+    "tools/zn/zn_esp.py",
+    "tools/zn/zn_funnel.py",
+    "tools/zn/zn_ibb_check.sbatch",
+    "tools/zn/zn_ibb_check.sh",
+    "tools/zn/zn_iodine.py",
+    "tools/zn/zn_orca.py",
+    "tools/zn/zn_pack.py",
+    "tools/zn/zn_rank.py",
+    "tools/zn/zn_search.py",
+    "tools/zn/zn_seed.py",
+    "tools/zn/zn_slurm.py",
+    "tools/zn/zn_starts.py",
+    "tools/zn/zn_strip.py",
+    "tools/zn/zn_strip2x.py"
+  ],
+  "zn_amendments_count": 10,
+  "zn_amendment_ids": [
+    "D-2026-12-23-zn-binder-cluster",
+    "D-2026-12-24-zn-binder-cluster-amend1",
+    "D-2026-12-24-zn-binder-cluster-amend2",
+    "D-2026-12-27-zn-binder-cluster-amend3",
+    "D-2026-12-28-zn-binder-cluster-amend4",
+    "D-2026-12-28-zn-binder-cluster-amend5",
+    "D-2026-12-29-zn-binder-cluster-amend6",
+    "D-2026-12-29-zn-binder-cluster-amend7",
+    "D-2026-12-30-zn-binder-cluster-amend8",
+    "D-2026-12-30-zn-binder-cluster-amend9"
+  ],
+  "litdb_extracted": [
+    [
+      "cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2",
+      365
+    ],
+    [
+      "choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn",
+      459
+    ],
+    [
+      "di2025_fluorine_modified_zif_polyiodide_shuttle_zn_i2",
+      416
+    ],
+    [
+      "guo2025_non_coordinating_charge_transfer_desolvation_zn_anode",
+      381
+    ],
+    [
+      "hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode",
+      450
+    ],
+    [
+      "ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn",
+      540
+    ],
+    [
+      "kalikadien2026_uma_tm_catalyst_conformer_ranking",
+      570
+    ],
+    [
+      "li2023_eutectic_electrolyte_solvation_anodeless_zn",
+      466
+    ],
+    [
+      "li2025_paa_modified_zn_anode_002_facet",
+      395
+    ],
+    [
+      "liu2025_paa_binder_v2o5_cathode_zn",
+      437
+    ],
+    [
+      "meng2026_phase_inversion_binder_ultrathick_zn_iodine",
+      571
+    ],
+    [
+      "qu2026_stepwise_desolvation_porous_carbon_zn_edlc",
+      356
+    ],
+    [
+      "riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg",
+      426
+    ],
+    [
+      "wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode",
+      442
+    ],
+    [
+      "wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2",
+      311
+    ],
+    [
+      "wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2",
+      412
+    ],
+    [
+      "wu2010_amoeba_polarizable_force_field_md_zn_water",
+      390
+    ],
+    [
+      "xu2026_hydroxyl_regulated_cellulose_binder_zn",
+      541
+    ],
+    [
+      "yang2020_mof_ionic_sieve_membrane_zn_iodide",
+      424
+    ],
+    [
+      "yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2",
+      465
+    ],
+    [
+      "zhang2022_starch_polyiodide_confinement_zn_i2",
+      498
+    ],
+    [
+      "zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2",
+      458
+    ],
+    [
+      "zhao2026_biomass_polymer_binder_review_zn",
+      473
+    ],
+    [
+      "zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2",
+      339
+    ]
+  ],
+  "litdb_missing": [],
+  "du_tmp": "64M\t<REPO_CLONE>\n95M\t<REPO_ROOT>\n1.3M\t<LIT_ROOT>"
+}

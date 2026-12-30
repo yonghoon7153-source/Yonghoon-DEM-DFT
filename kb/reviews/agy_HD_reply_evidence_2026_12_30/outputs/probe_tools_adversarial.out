@@ -1,0 +1,138 @@
+=== PART 1: zn_chain.py ===
+[zn_chain  | C1   | P1 | BUG_CONFIRMED] bool (False in width, True in G) bypasses finite check (zn_chain.py:72)
+    got     : wid=False->사슬 3 으로 굳힌다 — ' | G=True->사슬 4 를 더한다 — 문턱
+    expected: Refuse bool
+[zn_chain  | C2   | P1 | BUG_CONFIRMED] Negative search width (-0.50 eV) accepted (zn_chain.py:72,141)
+    got     : 사슬 3 으로 굳힌다 — '사슬 2 → 3 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다
+    expected: Refuse negative width
+[zn_chain  | C3   | P0 | BUG_CONFIRMED] NaN in water ref w silently freezes at chain 3 (zn_chain.py:110,129)
+    got     : 사슬 3 으로 굳힌다 — '사슬 2 → 3 의 변화가  | dG=nan
+    expected: Refuse NaN in w
+[zn_chain  | C4   | P1 | BUG_CONFIRMED] Doubled species with 0.40 eV residual width (8x LIMIT) freezes at chain 3 (zn_chain.py:141)
+    got     : 사슬 3 으로 굳힌다 — '사슬 2 → 3 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다
+    expected: Cannot certify |Δ|<=0.05 under 0.40 eV width
+[zn_chain  | C5   | P1 | BUG_CONFIRMED] '줄임' width=0.30 or None completely ignored by zn_chain.py:71
+    got     : 0.30->사슬 3 으로 굳힌다 — ' | None->사슬 3 으로 굳힌다 — '
+    expected: Check both rules
+[zn_chain  | C6   | P1 | BUG_CONFIRMED] Duplicate K=120 set after K=240 bypasses old['K']==new['K'] guard (zn_chain.py:79-82)
+    got     : merged=zn_step2A + zn_step2C + zn_step2D_dup
+    expected: Refuse duplicate K=120
+[zn_chain  | C7   | P2 | BUG_CONFIRMED] IEEE-754/Eh roundtrip at exact ±0.05 eV flips verdict (+0.05 -> chain 4, -0.05 -> chain 3) (zn_chain.py:129)
+    got     : 0.15-0.10=+0.05000000001853785->사슬 4 를 더한다  | 0.05-0.10=-0.04999999998141495->사슬 3 으로 굳힌다
+    expected: Consistent boundary (both <= 0.05)
+[zn_chain  | C8   | P1 | BUG_CONFIRMED] I3- ΔG shifts +0.20 eV (2->3) while ΔE shifts -0.01 eV -> freezes at 3 (zn_chain.py:112,121)
+    got     : 사슬 3 으로 굳힌다 — '사슬 2 → 3 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다
+    expected: Check I3- ΔG convergence too
+[zn_chain  | C9   | P2 | BUG_CONFIRMED] gone=True species with NaN width leaks NaN past `if a and` guard (zn_chain.py:72)
+    got     : 말=사슬 3 으로 굳힌다 — ' | 폭=nan
+    expected: Refuse NaN width
+
+=== PART 2: zn_rank.py & zn_bind.py ===
+[zn_rank   | Q9a  | P0 | BUG_CONFIRMED] Sulfate check passes more easily as width grows (zn_rank.py:225)
+    got     : w=0.01: bias=0.60->갈리지 않는다 | w=0.70: bias=0.00->앞이 낫다 — 다섯 + 하나의 셈이 남았다
+    expected: Conservative worst-case shift / never certify 0 under high noise
+[zn_rank   | Q9b  | P0 | BUG_CONFIRMED] Competing PAA tacticity +0.01 eV higher with 0.40 eV width ignored (zn_rank.py:213-214)
+    got     : reported 폭=0.02 -> 앞이 낫다 — 다섯 + 하나의 셈이 남았다
+    expected: Propagate competing tacticity width
+[zn_rank   | Q9c  | P0 | BUG_CONFIRMED] Condition ⑥ (5+1) reads sign with width=0.90 > |diff|=0.10 OR width=None (zn_rank.py:214,247-250)
+    got     : w=0.90->앞이 낫다 | w=None->앞이 낫다
+    expected: Block when w5 >= |diff| or w5 is None
+[zn_rank   | R1   | P0 | BUG_CONFIRMED] Imaginary-mode/proton-transfer failure in pvdf_w5 misclassified as 'fell off first shell' (zn_rank.py:189,207)
+    got     : PVDF={'토막': None, '떨어짐': ['pvdf']} | 순서=셈하지 않는다 (['pvdf 은 이완하면 첫 껍질에서 떨어진다'])
+    expected: Refuse ('손으로 본다'), NOT '떨어진다'
+[zn_rank   | R1b  | P0 | BUG_CONFIRMED] Free-ligand total failure (pvdf 답=None) silently reported as '아직' (zn_rank.py:211)
+    got     : PVDF={'토막': None, '아직': ['pvdf']}
+    expected: Refuse ('손으로 본다')
+[zn_rank   | R2   | P0 | BUG_CONFIRMED] Missing '카드' width (None) silently masked by '줄임' width via zn_strip.values() (zn_rank.py:189 -> zn_strip.py:433)
+    got     : v['pvdf_w5']['폭']=0.01 -> 앞이 낫다 — 다섯 + 하나의 셈이 남았다
+    expected: 폭=None -> '아직'
+[zn_rank   | R3   | P1 | BUG_CONFIRMED] bool (False) & negative width (-0.50) bypass zn_rank.sane() (zn_rank.py:180)
+    got     : 말=앞이 낫다 — 다섯 + 하나의 셈이 남았다 | thr=0.05
+    expected: Refuse bool / negative width
+[zn_rank   | R4   | P1 | BUG_CONFIRMED] 4 species each w=0.049 (sum=0.196, RMS=0.098) -> thr=0.050 passes |ΔΔG|=0.06; cancelled w6 w=0.20 inflates thr (zn_rank.py:172,235)
+    got     : 4x0.049->thr=0.05, 앞이 낫다 — 다섯 + 하나의 셈이 남았다 | w6=0.20->thr=0.2, 갈리지 않는다
+    expected: Quadrature/sum over 4 species & exclude cancelled w6
+[zn_rank   | R5   | P1 | BUG_CONFIRMED] Conditions ④ (+0.25) and ⑤ (+0.38) pass separately on dG=-0.55 though combined is +0.08 eV (sign flip!) (zn_rank.py:238-242)
+    got     : 말=앞이 낫다 — 다섯 + 하나의 셈이 남았다
+    expected: Joint ④+⑤ check
+[zn_rank   | R6   | P2 | GUARDED_OK   ] Exact 0.48 eV boundary after Eh->eV roundtrip (zn_rank.py:242)
+    got     : dG=-0.47999999999999998, t=-0.09999999999999998, 말=갈리지 않는다
+    expected: 갈리지 않는다
+[zn_bind   | R7   | P0 | BUG_CONFIRMED] zn_bind.verdict() has NO NaN check (G=nan->'더 좋아한다'; 폭=nan->0.10) & omits prereg -COO- vs SO4²⁻ rule (zn_bind.py:340-349)
+    got     : G=nan->잰 눈금 (0 근처) 에서 +nan eV — 폭 0.10 eV 밖이다: 우리 방법은 음이온의  | 폭=nan->잰 눈금 (0 근처) 에서 +0.05 eV — 폭 0.10 eV 안이다
+    expected: Refuse NaN & implement -COO- vs SO4²⁻ rule
+
+=== PART 3: zn_strip.py ===
+[zn_strip  | S1   | P0 | BUG_CONFIRMED] ALL 6 NaN injections silently PASS zn_strip.verdict() (zn_strip.py:473-488)
+    got     : 물속E=nan=>–COO⁻ 가 붙어 있으면 첫 물이 ; 물속G=nan=>–COO⁻ 가 붙어 있으면 첫 물이 ; 반지름E=nan=>–COO⁻ 가 붙어 있으면 첫 물이 ; 혼성E=nan=>–COO⁻ 가 붙어 있으면 첫 물이 ; 곁.물속E=nan=>–COO⁻ 가 붙어 있으면 첫 물이 ; wide=nan=>–COO⁻ 가 붙어 있으면 첫 물이 
+    expected: Refuse on any NaN/Inf
+[zn_strip  | S1b  | P0 | BUG_CONFIRMED] REAL Step 4 verdict flips from '가르지 못한다' to '더 쉽게 떨어진다' if 반지름E=NaN (zn_strip.py:484)
+    got     : real='Zn 반지름에 따라 바뀐다 — 가르지 못한다' -> NaN='–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어진다 (문턱 0'
+    expected: Refuse NaN
+[zn_strip  | S2   | P0 | BUG_CONFIRMED] Missing width (None) on 3 of 4 first-step species silently dropped in zn_strip.steps() (zn_strip.py:468)
+    got     : wide=0.0 -> –COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어진다 (문턱 0.10
+    expected: wide=None -> '아직'
+[zn_strip  | S3   | P1 | BUG_CONFIRMED] 2nd-shell width omitted (real coo_w4_out1=0.0536 vs reported=0.0222) & ④ ignores G/rz/hy/width (zn_strip.py:468,486)
+    got     : real out1=0.0536 vs reported=0.0222 | b.E=-0.001,b.G=+0.50->–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 
+    expected: Include out1 widths & check 곁 G/width
+[zn_strip  | S4   | P1 | BUG_CONFIRMED] zn_strip checks ΔE(1.39)=-0.12 directly without shifting ΔG (-0.15+0.13=-0.02 fails 0.10!) (zn_strip.py:484)
+    got     : verdict='–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어진다 (문턱 0'
+    expected: Shift ΔG by (반지름E - 물속E)
+[zn_strip  | S5   | P1 | BUG_CONFIRMED] Negative/bool width accepted & failed species (답=None) emits '아직' instead of Refuse (zn_strip.py:432,475)
+    got     : w=-0.5->–COO⁻ 가 붙어 있으면  | w=False->–COO⁻ 가 붙어 있으면  | failed->아직 — 값이 다 안 모였다
+    expected: Refuse invalid width or total failure
+
+=== PART 4: zn_iodine.py ===
+[zn_iodine | I1   | P0 | BUG_CONFIRMED] one(r) silently drops None '카드' width when '줄임' has float width (zn_iodine.py:560)
+    got     : 폭=0.01
+    expected: 폭=None -> '아직'
+[zn_iodine | I2   | P0 | BUG_CONFIRMED] Failed/skipped s8 silently mixes SMD fragment with SMD18 complex & G=None+s8 crashes TypeError (zn_iodine.py:566-568)
+    got     : s8=None->E=-500.0,SMD18_차=None | G=None+s8->TypeError: unsupported operand type(s) for +: 'NoneType' and 'float'
+    expected: Block when s8 missing & guard G is None
+[zn_iodine | I3   | P0 | BUG_CONFIRMED] '밀려난다' for I3- + -COO- (q=-2 dianion!) has NO δ=0.38 protection & pair() skips δ when -COO- is weaker (zn_iodine.py:629-631,648)
+    got     : word(i3,-COO-,+0.15/+0.20)='밀려난다' | pair(pvdf vs -COO-)='앞이 더 낮다'
+    expected: Symmetric δ protection for repulsion & -COO- pair direction
+[zn_iodine | I4   | P0 | BUG_CONFIRMED] lost(r) substring '_away' misclassifies collapsed Zn shell as clean '안 붙음' (zn_iodine.py:551)
+    got     : ('안 붙음', '이완하면 2 개가 다 5 Å 밖으로 떨어진다')
+    expected: ('손으로', ...)
+[zn_iodine | I5   | P1 | BUG_CONFIRMED] bool (False) & negative width (-0.50) bypass zn_iodine.sane() (zn_iodine.py:581)
+    got     : 말=붙는다, 문턱=0.1
+    expected: Refuse bool / negative width
+[zn_iodine | I6   | P1 | BUG_CONFIRMED] pair() ignores |ΔΔG|=0.0001<<w=0.09, omits rz shift on ΔΔG (+0.20 flip!), & ranks two repelling species (zn_iodine.py:645-650)
+    got     : dG=-0.0001,dG_rz=+0.20->뒤가 더 낮다 | both repel->앞이 더 낮다
+    expected: Gate ΔΔG magnitude & shifted ΔΔG
+[zn_iodine | I7   | P2 | BUG_CONFIRMED] tri() fail (-0.80 eV) does not gate word(); TRI=-0.1682 vs prereg -0.17 flips at -0.269 (zn_iodine.py:64,658)
+    got     : tri=-0.80: 된다=False, pvdf=붙는다 | tri=-0.269: 된다=False
+    expected: Clarify scope & -0.1682 vs -0.17
+[zn_iodine | I8   | P2 | BUG_CONFIRMED] Discontinuous flip at NEAR=5.0 Å: 4.99 Å -> 'i3' (can '밀려난다') vs 5.01 Å -> 'i3_away' ('가르지 못한다') (zn_iodine.py:60,165)
+    got     : 4.99->'i3', 5.01->'i3_away'
+    expected: Note sharp boundary sensitivity
+
+=== PART 5: zn_esp.py ===
+[zn_esp    | E1   | P0 | BUG_CONFIRMED] NaN in iso/hybrid (side=False) OR NaN in b['값'] silently PASSES zn_esp.order() (zn_esp.py:314-319)
+    got     : iso/hyb=nan(side=F)->'pvdf 쪽이 더 음이다' | b=nan->'pvdf 쪽이 더 음이다'
+    expected: Refuse NaN/Inf
+[zn_esp    | E1c  | P0 | BUG_CONFIRMED] NaN in 2nd conformer swallowed by min()/max() in zn_esp.table() (zn_esp.py:283,286)
+    got     : V_s,min=[-35.0, -35.0]
+    expected: Refuse NaN
+[zn_esp    | E2   | P0 | BUG_CONFIRMED] Asymmetric tie bug in iso/hybrid: tie (-25 vs -25) FAILS when paa_h wins, PASSES when pvdf wins! (zn_esp.py:318)
+    got     : side=True->순서를 말하지 않는다 | side=False->pvdf 쪽이 더 음이다
+    expected: Both fail on exact tie
+[zn_esp    | E3   | P0 | BUG_CONFIRMED] Reversed [max, min] range [-10,-40] vs [-20,-30] bypasses overlap check (zn_esp.py:312)
+    got     : 말='paa_h 쪽이 더 음이다'
+    expected: Refuse unsorted range
+[zn_esp    | E4   | P1 | BUG_CONFIRMED] wide() rounds 20.04->20.0 bypassing >20.0 stop gate; & spread=30.0 doesn't block order() (zn_esp.py:326,485)
+    got     : spread=20.04->stop=[] | spread=30.0->stop=2, order='paa_h 쪽이 더 음이다'
+    expected: Compare raw >20.0 & gate order on stop
+[zn_esp    | E5   | P1 | BUG_CONFIRMED] 1-conf [x,x] passes; hybrid charge mismatch unguarded; float drift at exact 5.0 (zn_esp.py:309,314)
+    got     : 1-conf->paa_h 쪽이 더 음이다 | hyb_q=-1->paa_h 쪽이 더 음이다 | -25.1-(-20.1)=5.00000000000000000->순서를 말하지 않는다 | -25.3-(-20.3)=5.00000000000000000->순서를 말하지 않는다
+    expected: Check charges in all 3 tables & guard float boundary
+[zn_strip  | S6   | P0 | BUG_CONFIRMED] -Inf in 혼성E passes zn_strip.verdict(); -Inf in V_s passes zn_esp.order() (no isfinite guard)
+    got     : strip(-inf)->'–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어진' | esp(-inf)->'paa_h 쪽이 더 음이다'
+    expected: Refuse ±Inf in both tools
+
+=== SUMMARY ===
+Total tests: 41 | BUG_CONFIRMED: 40 | GUARDED_OK: 1
+  P0: 20 -> ['zn_chain:C3', 'zn_rank:Q9a', 'zn_rank:Q9b', 'zn_rank:Q9c', 'zn_rank:R1', 'zn_rank:R1b', 'zn_rank:R2', 'zn_bind:R7', 'zn_strip:S1', 'zn_strip:S1b', 'zn_strip:S2', 'zn_iodine:I1', 'zn_iodine:I2', 'zn_iodine:I3', 'zn_iodine:I4', 'zn_esp:E1', 'zn_esp:E1c', 'zn_esp:E2', 'zn_esp:E3', 'zn_strip:S6']
+  P1: 16 -> ['zn_chain:C1', 'zn_chain:C2', 'zn_chain:C4', 'zn_chain:C5', 'zn_chain:C6', 'zn_chain:C8', 'zn_rank:R3', 'zn_rank:R4', 'zn_rank:R5', 'zn_strip:S3', 'zn_strip:S4', 'zn_strip:S5', 'zn_iodine:I5', 'zn_iodine:I6', 'zn_esp:E4', 'zn_esp:E5']
+  P2: 4 -> ['zn_chain:C7', 'zn_chain:C9', 'zn_iodine:I7', 'zn_iodine:I8']

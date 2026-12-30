@@ -1,0 +1,80 @@
+=== 1. EXACT REPRODUCTION OF chain_noise.py ===
+  each species' own width    true=0.00  any5= 23.2%  exch3= 13.2%
+  each species' own width    true=0.03  any5= 29.7%  exch3= 19.5%
+  mean width of its kind     true=0.00  any5= 13.7%  exch3= 10.8%
+  mean width of its kind     true=0.03  any5= 29.3%  exch3= 26.8%
+  twice the mean width       true=0.00  any5= 55.9%  exch3= 44.4%
+  twice the mean width       true=0.03  any5= 62.1%  exch3= 51.4%
+
+=== 2. CORRELATION AUDIT: SHARED-SPECIES vs INDEPENDENT NOISE ===
+HalfNormal(1): E[|A-B|] = 0.660996, E[min(A,B)] = 0.467461, ratio E[min]/E[W] = 0.7072
+  Exp            : E[min]/E[|A-B|] = 0.5002 (Exp assumes 0.5000!)
+  HalfNormal     : E[min]/E[|A-B|] = 0.7087 (Exp assumes 0.5000!)
+  Uniform(0,1)   : E[min]/E[|A-B|] = 0.9993 (Exp assumes 0.5000!)
+  Gamma(k=2)     : E[min]/E[|A-B|] = 0.8350 (Exp assumes 0.5000!)
+  2-basin(p=0.3) : E[min]/E[|A-B|] = 0.2155 (Exp assumes 0.5000!)
+
+False-trigger rates across error distributions (using mean-width-of-kind, true=0.00 and 0.03):
+  Distribution     true    any5  indep5   exch3  indep3 | marginals (m, h, m-h, i3m, i3h)
+  exp_min          0.00   13.6%   17.8%   10.7%   14.7% |  3.1%  3.1%  9.1%  1.8%  1.8%
+  exp_min          0.03   29.0%   36.6%   26.6%   34.3% | 11.9%  3.1% 23.1%  1.8%  1.8%
+  halfnorm_min     0.00   20.5%   25.2%   17.1%   21.7% |  4.5%  4.6% 14.1%  2.2%  2.3%
+  halfnorm_min     0.03   36.5%   45.2%   33.6%   42.6% | 16.0%  4.5% 28.5%  2.3%  2.3%
+  unif_min         0.00   36.6%   43.2%   30.7%   37.7% |  9.6%  9.6% 23.8%  4.5%  4.5%
+  unif_min         0.03   47.4%   57.6%   42.6%   53.5% | 21.2%  9.7% 34.6%  4.5%  4.6%
+  gamma2_min       0.00   17.9%   22.3%   14.8%   19.0% |  3.8%  3.9% 12.4%  2.0%  2.1%
+  gamma2_min       0.03   33.9%   42.0%   31.4%   39.7% | 14.0%  3.9% 27.0%  2.0%  2.0%
+  basin_mix_p30    0.00   30.5%   40.8%   16.2%   28.6% |  8.2%  8.2% 15.2%  9.0%  8.9%
+  basin_mix_p30    0.03   40.6%   46.2%   28.2%   35.1% |  9.6%  8.1% 21.9%  8.9%  9.0%
+  posterior_exp    0.00   57.1%   73.7%   44.4%   62.3% | 21.6% 21.9% 38.3% 16.6% 16.6%
+  posterior_exp    0.03   63.7%   78.0%   52.1%   68.5% | 25.9% 21.9% 45.7% 16.4% 16.4%
+
+Correlation matrix of the 5 tests (exp_min, mean-width-of-kind):
+           m      h    m-h    i3m    i3h
+  m    +1.00  +0.00  +0.71  +0.26  -0.00
+  h    +0.00  +1.00  -0.71  +0.00  +0.26
+  m-h  +0.71  -0.71  +1.00  +0.18  -0.19
+  i3m  +0.26  +0.00  +0.18  +1.00  -0.00
+  i3h  -0.00  +0.26  -0.19  -0.00  +1.00
+
+=== 3. STRESS-TEST OF CANDIDATE RULE (CARRY |Δ_2->3| INTO CONDITION ①) ===
+
+  Scenario: thr0=0.05 eV, true δ_23=+0.00, true δ_34=+0.00, noise×1.0
+    E[|Δ̂_23|] = 0.0155 eV, P(|Δ̂_23|>0.05) = 3.1%
+    |ΔΔG_inf| | RuleA_n4% RuleA_err% | RuleB_n4% RuleB_err% | RuleC_n4% RuleC_err%
+        +0.00 |      4.4%      1.02% |      0.6%      4.27% |      1.9%      3.06%
+        -0.08 |     12.3%      0.00% |      0.1%      0.00% |      0.6%      0.00%
+        -0.15 |      2.0%      0.00% |      0.3%      0.00% |      1.6%      0.00%
+        -0.30 |      0.0%      0.00% |      0.0%      0.00% |      0.0%      0.00%
+
+  Scenario: thr0=0.05 eV, true δ_23=-0.12, true δ_34=+0.00, noise×1.0
+    E[|Δ̂_23|] = 0.1223 eV, P(|Δ̂_23|>0.05) = 99.4%
+    |ΔΔG_inf| | RuleA_n4% RuleA_err% | RuleB_n4% RuleB_err% | RuleC_n4% RuleC_err%
+        +0.00 |      4.7%      1.08% |      3.8%      2.00% |      4.4%      1.37%
+        -0.08 |     89.8%      0.03% |     88.3%      0.04% |     89.8%      0.04%
+        -0.15 |     92.3%      0.00% |      5.2%      0.00% |     91.9%      0.00%
+        -0.30 |      0.0%      0.00% |      0.0%      0.00% |      0.0%      0.00%
+
+  Scenario: thr0=0.05 eV, true δ_23=-0.08, true δ_34=-0.04, noise×1.0
+    E[|Δ̂_23|] = 0.0823 eV, P(|Δ̂_23|>0.05) = 93.5%
+    |ΔΔG_inf| | RuleA_n4% RuleA_err% | RuleB_n4% RuleB_err% | RuleC_n4% RuleC_err%
+        +0.00 |     28.9%      4.53% |     18.3%     14.55% |     25.5%      7.80%
+        -0.08 |     28.9%      0.10% |     27.3%      0.29% |     28.7%      0.28%
+        -0.15 |     90.9%      0.00% |      4.9%      0.00% |     86.4%      0.00%
+        -0.30 |      0.0%      0.00% |      0.0%      0.00% |      0.0%      0.00%
+
+  Scenario: thr0=0.05 eV, true δ_23=+0.01, true δ_34=-0.10, noise×1.0
+    E[|Δ̂_23|] = 0.0163 eV, P(|Δ̂_23|>0.05) = 4.0%
+    |ΔΔG_inf| | RuleA_n4% RuleA_err% | RuleB_n4% RuleB_err% | RuleC_n4% RuleC_err%
+        +0.00 |      4.7%     93.94% |      0.1%     98.15% |      0.3%     97.91%
+        -0.08 |      9.8%      0.57% |      0.4%      9.70% |      3.3%      6.85%
+        -0.15 |     18.1%      0.00% |      0.2%      0.00% |      0.5%      0.00%
+        -0.30 |      0.6%      0.00% |      0.1%      0.00% |      0.6%      0.00%
+
+  Scenario: thr0=0.48 eV, true δ_23=-0.12, true δ_34=-0.03, noise×1.0
+    E[|Δ̂_23|] = 0.1222 eV, P(|Δ̂_23|>0.05) = 99.4%
+    |ΔΔG_inf| | RuleA_n4% RuleA_err% | RuleB_n4% RuleB_err% | RuleC_n4% RuleC_err%
+        +0.00 |      0.0%      0.00% |      0.0%      0.00% |      0.0%      0.00%
+        -0.52 |     68.3%      0.00% |      0.0%      0.00% |     68.3%      0.00%
+        -0.60 |     96.4%      0.00% |      0.0%      0.00% |     96.1%      0.00%
+        -0.80 |      0.0%      0.00% |      0.0%      0.00% |      0.0%      0.00%

@@ -1,0 +1,68 @@
+=== 1. Q5: STEP 4 SEARCH FUNNEL, xTB RANKS, SELECTION DELTAS & WIDTHS ===
+  Species       Rank(A,B) AnsTag O_c   W_red  W_card  Red-Card  Dropped
+  w6           ( 3,  1)       A3   0  0.0000  0.0000   +0.0000        0
+  w5           ( 3,  2)       B1   0  0.0106  0.0106   +0.0000        0
+  coo_w4       ( 8,  6)       B8   2  0.0000  0.0222   +0.0222        0
+  w5_out1      ( 8, 11)       A9   0  0.0000  0.0000   -0.0085        0
+  coo_w4_out1  (24, 14)      B14   2  0.0029  0.0536   -0.0024        2
+  w4           ( 2,  1)       A2   0  0.0000  0.0000   +0.0000        0
+  coo_w3       (22, 20)      B20   2  0.0195  0.0000   -0.0195        0
+  w4_out2      ( 2,  1)       A4   0  0.0005  0.0052   +0.0052        0
+  coo_w3_out2  (24, 22)      A12   2  0.0371  0.0311   -0.0257        0
+  w3           ( 3,  1)       A3   0  0.0000  0.0000   +0.0000        0
+  coo_w2       ( 3,  3)       A7   2  0.0000  0.0181   +0.0168        0
+  w2           ( 1,  1)       A1   0  0.0000  0.0000   +0.0000        0
+  coo_w1       ( 2,  2)       A2   2  0.0000  0.0000   +0.0000        0
+  w1           ( 1,  1)       A1   0  0.0000  0.0000   +0.0000        0
+  coo_w0       ( 1,  1)       A1   2  0.0000  0.0000   +0.0000        0
+  Species with DFT-SP min at xTB rank >= 20 (of 24): 3/15: [('coo_w4_out1', 24, 14), ('coo_w3', 22, 20), ('coo_w3_out2', 24, 22)]
+  Species with DFT-SP min at xTB rank >= 13 (amend7 limit): 3/15: [('coo_w4_out1', 24, 14), ('coo_w3', 22, 20), ('coo_w3_out2', 24, 22)]
+
+  Correlated false-agreement probability (shared cheap-score miss across independent batches A & B):
+  rho(cheap,DFT) | P(both miss top1 by >0.05) | P(W<0.05 | both miss >0.05) | E[miss | W<0.05] (eV)
+           -0.20 |                       0.0% |                        0.0% |               0.0042 eV
+           +0.00 |                       0.0% |                        0.0% |               0.0029 eV
+           +0.30 |                       0.0% |                        0.0% |               0.0018 eV
+           +0.50 |                       0.0% |                        0.0% |               0.0014 eV
+           +0.70 |                       0.0% |                        0.0% |               0.0010 eV
+           +0.85 |                       0.0% |                        0.0% |               0.0007 eV
+
+=== 2. Q8: IODINE 'PUSHED AWAY' (밀려난다) PHYSICAL REACHABILITY ===
+Screened Coulomb repulsion V(r) = e^2 / (4 pi eps0 eps_w r) in water (eps_w = 78.36):
+  r = 2.5 Å: V_Coul(water) = +0.0735 eV (vs threshold w=0.10 eV!), radial force = 0.0294 eV/Å (0.00057 Eh/bohr)
+  r = 3.0 Å: V_Coul(water) = +0.0613 eV (vs threshold w=0.10 eV!), radial force = 0.0204 eV/Å (0.00040 Eh/bohr)
+  r = 3.5 Å: V_Coul(water) = +0.0525 eV (vs threshold w=0.10 eV!), radial force = 0.0150 eV/Å (0.00029 Eh/bohr)
+  r = 4.0 Å: V_Coul(water) = +0.0459 eV (vs threshold w=0.10 eV!), radial force = 0.0115 eV/Å (0.00022 Eh/bohr)
+  r = 4.5 Å: V_Coul(water) = +0.0408 eV (vs threshold w=0.10 eV!), radial force = 0.0091 eV/Å (0.00018 Eh/bohr)
+  r = 5.0 Å: V_Coul(water) = +0.0368 eV (vs threshold w=0.10 eV!), radial force = 0.0074 eV/Å (0.00014 Eh/bohr)
+  r = 6.0 Å: V_Coul(water) = +0.0306 eV (vs threshold w=0.10 eV!), radial force = 0.0051 eV/Å (0.00010 Eh/bohr)
+  Note ORCA TightOpt force tolerance = 1e-4 Eh/bohr = 0.0051 eV/Å -> radial force at r=3.5-5.0 Å is 0.007-0.015 eV/Å,
+  EXCEEDING TightOpt force convergence! So any purely repulsive (ΔE > 0) contact is pushed downhill past 5.0 Å -> discarded as _away!
+  Conversely, if a local dispersion minimum exists at r <= 5.0 Å, typically ΔE < 0 while ΔG = ΔE - TΔS > 0 (since -TΔS_trans+rot ~ +0.25-0.35 eV),
+  which violates 'E > +w AND G > +w'! Hence '밀려난다' is structurally unreachable except for artificial steric/kinetic traps.
+
+I2 + I- -> I3- experimental reference & standard-state audit:
+  Palmer, Ramette, Mesmer 1984 (K=698 M^-1)   : ΔG°_exp = -0.1682 eV
+  Lower bound (K=688 M^-1)                    : ΔG°_exp = -0.1679 eV
+  Upper bound (K=708 M^-1)                    : ΔG°_exp = -0.1686 eV
+  Prompt citation (K=720 M^-1)                : ΔG°_exp = -0.1690 eV
+  Standard-state Δn = -1 (A + B -> AB): 1 atm -> 1 M shifts ΔG by -RT ln(24.465) = -0.0821 eV (zn_iodine.py uses -0.0820 eV: CORRECT SIGN).
+  Symmetry number σ=2 for linear I2 & I3-: cancels in I2 + I- -> I3-; for frag + X -> frag·X, using σ=1 raises ΔG by +RT ln(2) = ++0.0178 eV.
+
+=== 3. Q8: ESP AUDIT (BOLTZMANN WEIGHTS, 1-CONFORMER DEGENERACY, VACUUM MONOPOLE SCREENING) ===
+  Conformer at ΔE = +0.00 eV: Boltzmann weight = 1.0000 (100.0% of ground state), yet zn_esp.py gives it EQUAL weight in min/max range!
+  Conformer at ΔE = +0.02 eV: Boltzmann weight = 0.4591 ( 45.9% of ground state), yet zn_esp.py gives it EQUAL weight in min/max range!
+  Conformer at ΔE = +0.05 eV: Boltzmann weight = 0.1428 ( 14.3% of ground state), yet zn_esp.py gives it EQUAL weight in min/max range!
+  Conformer at ΔE = +0.08 eV: Boltzmann weight = 0.0444 (  4.4% of ground state), yet zn_esp.py gives it EQUAL weight in min/max range!
+  Conformer at ΔE = +0.10 eV: Boltzmann weight = 0.0204 (  2.0% of ground state), yet zn_esp.py gives it EQUAL weight in min/max range!
+  Illustrative PVDF example: V = [-20.0, -22.0, -34.0] at ΔE = [0.0, 0.03, 0.095] eV:
+    Unweighted range = [-34.0, -20.0] (spread = 14.0 kcal/mol, overlaps PAA [-37,-33]!)
+    Boltzmann-weighted <V>_B = -20.73 kcal/mol, weighted SD = 2.01 kcal/mol!
+
+  Vacuum ESP vs Debye-Hückel screened ESP of a -1 point charge (q = -1 e):
+    r = 2.0 Å: vacuum =  -166.0 kcal/mol | pure water (ε=78.4) =  -2.12 | 2M ZnSO4 (I=4M) = -0.568 | 2M ZnSO4 (I=8M) = -0.330 kcal/mol
+    r = 2.5 Å: vacuum =  -132.8 kcal/mol | pure water (ε=78.4) =  -1.70 | 2M ZnSO4 (I=4M) = -0.327 | 2M ZnSO4 (I=8M) = -0.166 kcal/mol
+    r = 3.0 Å: vacuum =  -110.7 kcal/mol | pure water (ε=78.4) =  -1.41 | 2M ZnSO4 (I=4M) = -0.196 | 2M ZnSO4 (I=8M) = -0.087 kcal/mol
+
+=== 4. BONUS: Q9 / JUDGE TOOL BUGS VERIFICATION ===
+  Verified zn_strip.py line 269: first-step `wide` excludes `coo_w4_out1` (whose actual Step 4 card width was 0.0536 eV > 0.05 eV!).
