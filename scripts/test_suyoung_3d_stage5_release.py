@@ -12,6 +12,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -142,6 +143,56 @@ class Source(unittest.TestCase):
         self.assertFalse(any("confirm_p1" in q for q in bad))
 
 
+class CardTests(unittest.TestCase):
+    """The door asks the tool for the known answers, once, and opens nothing after a wrong one."""
+
+    def go(self, d, says, code=0, bad=(), **change):
+        run = Path(d)
+        (run / "code").mkdir(exist_ok=True)
+        (run / "code/try.py").write_text(f"import sys\nopen('calls', 'a').write(' '.join(sys.argv[1:]) + ';')\nprint({says!r})\nsys.exit({code})\n")
+        p = dict(m.plan(), card_tests=dict(script="try.py", where="cuda", tests=12, names=["A", "B"]), **change)
+        (run / "plan.json").write_text(json.dumps(p))
+        door, rn.DOOR = rn.DOOR, lambda p, name: list(bad)
+        try:
+            with in_folder(run), contextlib.redirect_stdout(io.StringIO()):
+                out = rn.door(p, "a")
+        finally:
+            rn.DOOR = door
+        calls = run / "calls"
+        return out, calls.read_text().count(";") if calls.is_file() else 0
+
+    def test_once_and_only_when_all_is_right(self):
+        good = "x\nON cuda: 12 tests, 0 wrong numbers, 0 crashes, 77 s"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.go(d, good, bad=["one card too few"]), (["one card too few"], 0))      # the door of stage 3 comes first
+            for says, code in (("ON cuda: 12 tests, 1 wrong numbers, 0 crashes, 77 s", 1), ("ON cuda: 11 tests, 0 wrong numbers, 0 crashes, 7 s", 0), ("ON cpu2: 12 tests, 0 wrong numbers, 0 crashes, 7 s", 0), (good, 1), ("", 0)):
+                bad, _ = self.go(d, says, code)
+                self.assertEqual(len(bad), 1, says)
+                self.assertIn("아는 답을 내지 못함", bad[0])
+                self.assertFalse((Path(d) / "out/card_tests.json").exists())
+            n = self.go(d, good)
+            self.assertEqual(n, ([], 6))
+            self.assertEqual((Path(d) / "calls").read_text().split(";")[0], "cuda A B")
+            self.assertEqual(json.loads((Path(d) / "out/card_tests.json").read_text())["seconds"], 77)
+            self.assertIn("12 tests", (Path(d) / "out/card_tests/a.txt").read_text())
+            self.assertEqual(self.go(d, "nothing", 1), ([], 6))                                          # known already
+            self.assertEqual(self.go(d, "nothing", 1, pool_gb=20)[1], 7)                                 # another plan: asked again
+
+    def test_the_block_brings_what_it_asks_for(self):
+        p = m.plan()
+        self.assertIn(p["card_tests"]["script"], p["code"]["files"])
+        self.assertIn("scripts/test_suyoung_3d_release_dev.py", p["code"]["files"])
+        text = (m.ROOT / p["card_tests"]["script"]).read_text(encoding="utf-8")
+        names = re.search(r"^NAMES = (\[.*?\])$", text, re.M | re.S).group(1)
+        tests = (m.ROOT / "scripts/test_suyoung_3d_release_dev.py").read_text(encoding="utf-8")
+        count = 0
+        for q in json.loads(names):
+            body = re.search(rf"^class {q.split('.')[0]}\(.*?(?=^class |^MUTANTS|\Z)", tests, re.M | re.S).group(0)
+            found = re.findall(r"^    def (test_\w+)", body, re.M)
+            count += len(found) if "." not in q else found.count(q.split(".")[1])
+        self.assertEqual(count, p["card_tests"]["tests"])
+
+
 class Screen(unittest.TestCase):
     def test_what_the_two_ends_say(self):
         p = m.plan()
@@ -197,6 +248,7 @@ class Tiny(unittest.TestCase):
                 kinds = {stage: self.old(top, stage) for stage in (3, 4)}
             before = {str(f): (f.stat().st_mtime_ns, f.stat().st_size) for f in top.rglob("*") if f.is_file()}
             run, p = top / m.RUN_FOLDER, copy.deepcopy(m.plan())
+            p["card_tests"] = dict(p["card_tests"], where="cpu1", tests=1, names=["Guard"])
             p.update(arch="cpu", threads=1, memory_mib=0, disk_gb=0, pool_gb=1, list_fraction=0.3, cut_um=0.3, state_every_steps=300, pace=dict(beat_s=0.5, poll_s=1.0, lost_s=20.0), release=dict(stops_gpa=[0.1, 0.03], fold_steps=400, rest_steps=400,
                      free_mach=0.002, firm=0.3, mean_frames=2, softer=0.0), quiet=dict(load=9.0, load_mpa=900.0, drift=1.0))                    # too little room for the lists on purpose
             runs = {q["run"]: q for q in p["walk"]["runs"]}

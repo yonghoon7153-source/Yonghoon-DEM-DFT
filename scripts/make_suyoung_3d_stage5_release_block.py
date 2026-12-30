@@ -33,7 +33,9 @@ LABEL = "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE5_RELEASE"
 TITLE, STAGE, JOBNAME, RUN_FOLDER = "단계 ⑤ · 놓기", "5r", "se5r", "suyoung3d_stage5_release_20261231"
 BLOCK, TOOL, JOB, CODE_TGZ, RETURN = "block5r.txt", "s5r_tool.sh", "s5r_job.sh", "stage5r_code.tgz", "stage5r_return"
 RUNNER = "scripts/suyoung_3d_stage5_release_run.py"
-OTHERS = ("scripts/suyoung_3d_stage3_run.py", "scripts/suyoung_3d_stage4_run.py", "scripts/suyoung_3d_shear_dev.py", "scripts/suyoung_3d_release_dev.py", "scripts/suyoung_3d_contact_area.py", RUNNER)
+CARD_TESTS = dict(script="docs/data/suyoung_3d_release_dev_20261231/on_card.py", where="cuda", tests=12, names=[])      # what the first job runs before it opens a bed
+OTHERS = ("scripts/suyoung_3d_stage3_run.py", "scripts/suyoung_3d_stage4_run.py", "scripts/suyoung_3d_shear_dev.py", "scripts/suyoung_3d_release_dev.py", "scripts/suyoung_3d_contact_area.py", RUNNER,
+          "scripts/test_suyoung_3d_release_dev.py", CARD_TESTS["script"])
 HOURS, DISK_GB, MEM_GB = 24, 60, 40                 # time limit of a job; free disk (six states of 1.4 GB on the way, times two or three cards); memory of the machine
 LINKS = {1: 3, 2: 2, 3: 1}
 
@@ -68,7 +70,7 @@ def plan():
     p = three.plan(firm=True)
     keep = ("arch", "threads", "versions", "memory_mib", "env", "engine", "pace", "lost_share", "cut_um")
     return dict(label=LABEL, physics_result=False, stage=STAGE, **{k: p[k] for k in keep}, disk_gb=20, code=dict(commit=fill_in()["commit"], files=code_files()), pool_gb=21, state_every_steps=10000, list_fraction=0.7, rise=0.12,
-                max_free_steps=60000, may_change=list(MAY_CHANGE), old={"3": f"../{three.RUN_FOLDER}", "4": f"../{four.RUN_FOLDER}"}, arms=ARMS, release=RELEASE, quiet=QUIET,
+                max_free_steps=60000, card_tests=CARD_TESTS, may_change=list(MAY_CHANGE), old={"3": f"../{three.RUN_FOLDER}", "4": f"../{four.RUN_FOLDER}"}, arms=ARMS, release=RELEASE, quiet=QUIET,
                 walk=dict(tries=1, measured_pct=[1.6, 2.2], runs=the_runs()))
 
 

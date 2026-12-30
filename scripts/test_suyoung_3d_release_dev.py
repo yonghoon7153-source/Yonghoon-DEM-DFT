@@ -74,6 +74,7 @@ def module():
 R = module()
 S, E = R.S, R.E
 SECONDS = []
+BITS = True                   # one thread: the same run twice is the same to the last bit (on_card.py puts this off)
 RULES = dict(touch_rule="local_gap", wall_touch_rule="local_gap")
 SE = E.Material("SE", 22.06, 0.36, 1e6, 1.0)                    # does not yield
 
@@ -444,7 +445,8 @@ class Opening(Case):
             rest = E.read_frames(Path(d) / "again.json")
             self.assertEqual(again["parts"][-1]["changed"], {})
             cut = [q["steps"] for q in frames if q.get("mode") == "rest" and q["stop"] == 1][-1]
-            self.assertEqual([q for q in rest if q["steps"] > cut], [q for q in frames if q["steps"] > cut])
+            if BITS:
+                self.assertEqual([q for q in rest if q["steps"] > cut], [q for q in frames if q["steps"] > cut])
         hand = HandBlock(E.Material("SE", 22.06, 0.36, 0.3, 1.0))
         more = 1.0 + rec["parts"][-1]["damping_per_step"]["unload"]                            # the engine's damping keeps this part of the load from the lid (0.7 % in so low a block)
         low = min(q["lid_height_um"] for q in frames if q["phase"] != "unload")                 # as low as it ever was: that sets what stays

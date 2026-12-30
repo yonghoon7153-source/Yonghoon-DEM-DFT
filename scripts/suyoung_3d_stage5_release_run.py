@@ -16,6 +16,8 @@ What is different:
   press       opens the bed by the program of the plan; at every stop the engine leaves a state
   reading     of every stop: loads, height, porosity inside, stress in each material, contacts (suyoung_3d_contact_area.py); against the same reading of the state it began with.  The states then go,
               the surface points stay (out/marks): every later question about contacts can be asked there
+  door        behind the door of stage 3: the tool has never opened a bed on a card.  Before the first one it has to give there the answers that are known (on_card.py of its folder, the lines of its
+              tests); once for a run folder and a plan.  A wrong number: nothing is opened
 
 There is no exclamation mark in this file.
 """
@@ -24,7 +26,9 @@ import json
 import math
 from pathlib import Path
 import re
+import os
 import signal
+import subprocess
 import sys
 
 import suyoung_3d_stage3_run as s3
@@ -360,7 +364,29 @@ def sources(p):
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 seen_so_far = s3.seen_so_far
-MINE = (named, walk, outlook, press, meaning, table_words, status, tidy, more_room)
+DOOR = s3.door
+
+
+def door(p, name):
+    """What must be right before the first run: that of stage 3, and that the tool gives the known answers on this card."""
+    bad, how, kept = DOOR(p, name), p["card_tests"], s3.OUT / "card_tests.json"
+    if bad or how is None:
+        return bad
+    mark = dict(plan_sha256=s3.sha256(s3.RUN / "plan.json"), where=how["where"])
+    if kept.is_file() and {k: s3.read(kept).get(k) for k in mark} == mark:
+        return bad
+    s3.write(s3.OUT / "lanes" / f"{name}.json", dict(lane=name, job=os.environ.get("SLURM_JOB_ID"), time=s3.now(), status="WAITING", why="카드에서 답을 아는 시험부터 (처음 한 번 · 15 분쯤)", waited_s=0))
+    r = subprocess.run([sys.executable, "-B", str(s3.CODE / how["script"]), how["where"], *how["names"]], capture_output=True, text=True, cwd=s3.RUN, env=dict(os.environ, SUYOUNG_SCRIPTS=str(s3.CODE / "scripts"), GPU_MEM_GB="6"))
+    s3.write(s3.OUT / "card_tests" / f"{name}.txt", r.stdout + r.stderr)
+    m = re.search(rf"^ON {re.escape(how['where'])}: (\d+) tests, (\d+) wrong numbers, (\d+) crashes, (\d+) s$", r.stdout, re.M)
+    if r.returncode == 0 and m and [int(q) for q in m.groups()[:3]] == [how["tests"], 0, 0]:
+        s3.write(kept, dict(mark, tests=how["tests"], seconds=int(m.group(4)), lane=name, time=s3.now()))
+        print(f"[{s3.now()}] the known answers on this card: {m.group(0)}", flush=True)
+        return bad
+    return [f"놓는 도구가 이 카드에서 아는 답을 내지 못함: {m.group(0) if m else (r.stderr.strip().splitlines() or ['no word'])[-1][:200]} (out/card_tests/{name}.txt)"]
+
+
+MINE = (named, walk, outlook, press, meaning, table_words, status, tidy, more_room, door)
 
 
 def take_over(run):
