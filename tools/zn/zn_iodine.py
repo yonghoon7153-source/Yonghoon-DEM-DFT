@@ -547,8 +547,8 @@ K = ("E", "G", "반지름E", "혼성E", "기체E", "D4")
 
 
 def lost(r):
-    """답이 없는 종 → (갈래, 말). '안 붙음' = 이완하면 다 5 Å 밖으로 갔다 · '손으로' = 갈라짐 · 양성자 이동 · 계산 실패가 섞였다 (카드: 밀어냄으로 읽기 전에 실패부터 가른다)."""
-    w = list(r["버린_것"].values()); away = sum("_away" in x for x in w)
+    """답이 없는 종 → (갈래, 말). '안 붙음' = 이완하면 다 5 Å 밖으로 갔고 나머지 꼴은 그대로다 · '손으로' = 갈라짐 · 양성자 이동 · 계산 실패 · Zn 껍질까지 바뀐 것이 섞였다 (카드: 밀어냄으로 읽기 전에 실패부터 가른다)."""
+    w = list(r["버린_것"].values()); clean = "(" + re.sub(r"_x\d$", "", parse(r["종"])["main"]) + "_away)"; away = sum(clean in x for x in w)
     if not w or away < len(w):
         return "손으로", "쓸 구조가 하나도 안 남았다 — " + "; ".join(sorted(set(w))[:3])
     return "안 붙음", f"이완하면 {away} 개가 다 5 Å 밖으로 떨어진다"
@@ -563,9 +563,11 @@ def one(r):
     if E is None:
         k, say = lost(r) if NAME.fullmatch(n) else ("손으로", "물속 값을 못 냈다 — " + "; ".join(list((r.get("버린_것") or {}).values())[:2] + [y["까닭"] for y in x.values() if not y["됨"]][:2]))
         return {"없음": k, "말": say}
+    if n in PIECE and "s8" in spec(n)["extra"] and e("s8") is None:       # 없는 채로 쓰면 SMD 의 토막과 SMD18 의 복합체를 견주게 된다
+        return {"없음": "손으로", "말": "SMD18 로 다시 낸 값이 없다 — " + str((x.get("s8") or {}).get("까닭") or "그 잡의 기록이 없다")}
     off = e("s8") - E if n in PIECE and e("s8") is not None else None
     if off is not None:
-        E, G = E + off, G + off
+        E, G = E + off, G if G is None else G + off
     rank = a.get("점수") or (A.told(r) if NAME.fullmatch(n) and "단일점_최저의_xTB_순위" in r else None)
     if n in MISSED:
         rank = {**(rank or {"등수": None}), "말": "더 낮은 꼴이 남아 있을 수 있다", "놓친_폭_eV": MISSED[n]}
@@ -997,13 +999,15 @@ def selftest():
     p_ = one(rec("paa3rr_h", s8=-1.001, hy=-3.0, gs=-0.5)); z_ = one(rec("i3_zn_paa3rr_m", rz=-1.2, hy=-3.0)); q_ = one(rec("i3_paa3rr_h", hy=-3.0))
     chk(near(p_["E"], -1.001) and near(p_["G"], -0.901) and near(p_["SMD18_차"], -0.001) and p_["반지름E"] == p_["E"] and z_["반지름E"] == -1.2 and q_["반지름E"] == q_["E"] == -1.0 and q_["SMD18_차"] is None and p_["폭"] == 0.02 and one(rec("i3", w=None))["폭"] == 0.0, "값: 토막은 SMD18 로 다시 낸 값으로 (G 도 그만큼) · Zn 이 없으면 반지름을 바꿔도 같은 값 · 홀로인 요오드의 폭은 0")
     aw_ = "꼴이 바뀜 (i2_away)"; rk = lambda n, a, b, **k: one({**rec(n, **k), "단일점_최저의_xTB_순위": {"A": a, "B": b}})["점수"]; got = one({**rec("i3_paa3rr_m"), "답": {"E": -1.0, "G": -0.9, "이름표": "R1", "잡": None, "폭": 0.01, "점수": {"등수": {"A": 2, "B": 14}, "말": "더 낮은 꼴이 남아 있을 수 있다"}}})["점수"]
-    chk(rk("i3_zn_paa3rr_m", 1, 12, rz=-1.2)["말"].startswith("점수가") and all(rk(*x)["말"].startswith("더") for x in (("i3_cell", 13, 2), ("i2_pvdf", 3, None))) and one(rec("i3_2paa3rr_h"))["점수"] is None and rk("paa3rr_h", 20, 20) is None and rk("i3", 20, 20) is None and got["등수"] == {"A": 2, "B": 14}, "점수의 확인: 훑은 복합체만 · 두 묶음 다 12 등 안일 때만 제 일을 한 것 · 시작이 하나인 종과 홀로인 종은 비워 둔다 · 받은 종은 적어 온 것을 그대로")
+    chk(rk("i3_zn_paa3rr_m", 1, 12, rz=-1.2)["말"].startswith("점수가") and all(rk(*x)["말"].startswith("더") for x in (("i3_cell", 13, 2), ("i2_pvdf", 3, None))) and one(rec("i3_2paa3rr_h"))["점수"] is None and rk("paa3rr_h", 20, 20, s8=-1.0) is None and rk("i3", 20, 20) is None and got["등수"] == {"A": 2, "B": 14}, "점수의 확인: 훑은 복합체만 · 두 묶음 다 12 등 안일 때만 제 일을 한 것 · 시작이 하나인 종과 홀로인 종은 비워 둔다 · 받은 종은 적어 온 것을 그대로")
     ms = rk("i2_paa3rr_h", 1, 2); said = P.load(os.path.join(P.REPO, "db", "properties", "zn_step6_iodine_prereg_2026_12_28.json"))["추가_기록_2026_12_30_I2_종의_점수를_고른_결과"]
     chk(ms["말"].startswith("더") and ms["등수"] == {"A": 1, "B": 2} and ms["놓친_폭_eV"] == 0.077 and "놓친_폭_eV" not in rk("i2_paa3rr_m", 1, 2) and one(rec("i2_paa3rr_h", E=None, bad={"opt A1": aw_}))["없음"] == "안 붙음", "점수의 확인: 점수를 고를 때 놓친 종은 등수가 좋아도 '남아 있을 수 있다' 를 적는다")
     chk(said["고른_점수"] == "나" and A.SCORE[1][1] == ["--gfn", "2", "--alpb", "water"] and set(said["값_옆에_적을_종"]) == set(MISSED) and all(near(said["놓치는_폭_eV"][n][said["고른_점수"]], x) for n, x in MISSED.items()) and all(x[said["고른_점수"]] <= 0.05 for n, x in said["놓치는_폭_eV"].items() if n not in MISSED), "점수의 확인: 늘 적는 종과 폭 · 고른 점수가 등록에 적은 것과 같다")
     i_ = one({"종": "iodide", "남은_잡": [], "답": {"E": None}, "덧잡": {"ws": {"됨": True, "E": -298.0, "까닭": ""}, "hy": {"됨": True, "E": -297.0, "까닭": ""}}}); chk(near((i_["G"] - i_["E"]) * EV, 0.0642 - 0.5230, 0.001) and i_["혼성E"] == -297.0, "값: I⁻ 의 자유 에너지는 병진만 (원자량 126.9)")
     say = lambda n, *why: one(rec(n, E=None, bad={f"opt A{i}": x for i, x in enumerate(why)})); aw = "꼴이 바뀜 (i3_away)"
     chk(say("i3_pvdf", aw, aw)["없음"] == "안 붙음" and "2 개가 다" in say("i3_pvdf", aw, aw)["말"] and say("i3_cell", aw, "✗ 요오드가 갈라짐")["없음"] == "손으로" and say("i3_cell")["없음"] == "손으로" and say("i3_zn_paa3rr_m", "꼴이 바뀜 (w5o0_O1_i3_away)", "꼴이 바뀜 (w4o1_O1_i3)")["없음"] == "손으로" and say("i3", "SCF 미수렴")["없음"] == "손으로", "값이 없는 까닭: 다 떨어졌을 때만 '안 붙음' · 갈라짐 · 다른 꼴 · 계산 실패가 하나라도 섞이면 손으로 본다")
+    chk(say("i3_zn_paa3rr_m", "꼴이 바뀜 (w5o0_O1_i3_away)")["없음"] == say("i3_2paa3rr_h", aw)["없음"] == "안 붙음" and say("i3_zn_paa3rr_m", "꼴이 바뀜 (w5o0_O1_i3_away)", "꼴이 바뀜 (w3o0_O2_i3_away)")["없음"] == "손으로", "⛔음성: 요오드가 떨어졌어도 Zn 의 물 껍질까지 바뀌었으면 '안 붙음' 이 아니다")
+    b_ = [one(rec("paa3rr_h", hy=-3.0, gs=-0.5)), one(rec("paa3rr_h", s8=None, hy=-3.0, gs=-0.5)), one({**rec("paa3rr_h", s8=-1.001), "답": {"E": -1.0, "G": None}})]; chk([x_.get("없음") for x_ in b_] == ["손으로", "손으로", None] and "SMD18" in b_[1]["말"] and b_[2]["G"] is None and near(b_[2]["E"], -1.001), "⛔음성: 토막을 SMD18 로 다시 낸 값이 없으면 그 토막의 줄은 손으로 본다 (두 물 모형을 섞지 않는다)")
     chk(refuses(lambda: values([{"종": [rec("i2")]}, {"종": [rec("i2")]}]), "두 판독") and "i2" not in values([{"종": [{**rec("i2"), "남은_잡": ["A1 이완"]}]}]) and values([{"종": [], "없는_종": {"i3_paa3rr_m": "x"}}])["i3_paa3rr_m"]["없음"] == "안 붙음", "⛔음성: 같은 종이 두 판독에 있으면 거부 · 안 끝난 종은 빠진다 · 2 단계에서 떨어진 종은 안 붙음")
     e_ = lambda E, G=None, rz=None, hy=None, w=0.01: {"E": E / EV, "G": (E if G is None else G) / EV, "반지름E": (E if rz is None else rz) / EV, "혼성E": (E if hy is None else hy) / EV, "기체E": E / EV, "D4": E / 10 / EV, "폭": w, "요오드": {"I–I_Å": [2.9]}}
     v = {"i3": e_(-100.0, w=0.0), "i2": e_(-70.0, w=0.0), "iodide": e_(-29.9, w=0.0), "cell": e_(-50.0, w=0.04), "i3_cell": e_(-150.3, -150.05)}; b = bind(v, "i3_cell")

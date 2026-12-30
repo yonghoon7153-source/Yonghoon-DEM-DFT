@@ -177,7 +177,7 @@ TESTS = [
         chk(L_(g_, "꼴이 바뀜 (w4o1_-)") == AWAY and L_(g_, "꼴이 바뀜 (w5o0_F2)") == L_("꼴이 바뀜 (w5o0_O1h)") == SHAPE and L_(g_, "✗ 양성자 이동") == "손으로 본다: ✗ 양성자 이동" and "허수" in L_(g_, "허수 모드가 남는다") and L_().endswith("안 적혔다") and lost({}).endswith("안 적혔다"), "답이 없는 까닭: 다 떠났을 때만 '떨어짐' · 꼴만 바뀐 것 · 실패가 섞인 것 · 까닭이 없는 것을 가른다")
         t6 = table({**base_, "pvdf_w4_out1": {**dict.fromkeys(K), "폭": None, "까닭": SHAPE}});'''),
     ("zn_rank.py", r'''"버린_것": {"A1": "나갔다"}}; swap''', r'''"버린_것": {"opt A1": "꼴이 바뀜 (w5o0_-)"}}; swap'''),
-    ("zn_iodine.py", r'''    aw_ = "꼴이 바뀜 (i2_away)"; rk = lambda''', r'''    n_ = lambda a_, b_: one({**rec("paa3rr_h"), "고른_것": {"카드": {"훑기_폭_eV": a_}, "줄임": {"훑기_폭_eV": b_}}})["폭"]
+    ("zn_iodine.py", r'''    aw_ = "꼴이 바뀜 (i2_away)"; rk = lambda''', r'''    n_ = lambda a_, b_: one({**rec("i3_cell"), "고른_것": {"카드": {"훑기_폭_eV": a_}, "줄임": {"훑기_폭_eV": b_}}})["폭"]
     chk(n_(0.01, 0.04) == 0.04 and n_(None, 0.01) is n_(0.01, None) is None and all(refuses(lambda x_=x_: sane({"x": x_}), word="수가 아니다") for x_ in ({"E": True}, {"폭": float("nan")})) and sane({"x": {"E": -1.0, "폭": None}}), "⛔음성: 고르는 법 하나의 폭을 못 쟀으면 폭이 없다 · 참/거짓은 수가 아니다")
     aw_ = "꼴이 바뀜 (i2_away)"; rk = lambda'''),
     ("zn_strip2x.py", r'''        w = copy.deepcopy(old); [v.update({"훑기_폭_eV": 0.07}) for v in w["고른_것"].values()];''', r'''        def no(f):
