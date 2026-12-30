@@ -7512,5 +7512,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "lahtinen2026_nabob_tep_additives_formation_protocol_sib": {
+  "figures": 47,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

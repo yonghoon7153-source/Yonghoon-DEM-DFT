@@ -1,0 +1,1289 @@
+{
+ "slug": "lahtinen2026_nabob_tep_additives_formation_protocol_sib",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf",
+  "si.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 The chemical structures of a) sodium bis(oxalato)borate (NaBOB), b) triethyl phosphate (TEP), c) 1,4-butane sultone (BS), d) 1,3,2- dioxathiolane 2,2-dioxide (DTD), e) 1,3-propene sultone (PES), f) vinyl ethylene carbonate (VEC), and g) trimethoxy boroxine (TMB).",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    238
+   ],
+   "w": 2147,
+   "h": 826,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "염 (NaBOB) · 용매 (TEP) · 첨가제 다섯의 구조식. BS 만 여섯 고리 설톤, DTD 는 황에 산소 넷, PES 는 고리 안 C=C"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Physicochemical properties of the 0.35 M NaBOB–TEP electrolytes containing 2 wt% of different additives. Dependency of a) kinetic viscosity and b) density on temperature for electrolytes. c) FTIR spectra of the TEP PO stretch, and d) 31P NMR spectra of the electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    426
+   ],
+   "w": 2147,
+   "h": 1609,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "점도 · 밀도 (5–50 °C) · FTIR 의 P=O (1265 → 1295 cm⁻¹ 어깨) · ³¹P (0.37 ppm 높은 자기장 쪽). 밀도는 글의 1.11–1.12 와 달리 20–25 °C 에서 1.093–1.105"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Comparison of Prussian white–hard carbon cell formation using 0.35 M NaBOB–TEP electrolyte with additives and two different formation protocols. Charge–discharge voltage curves for the normal protocol with electrolytes containing a) 2 wt% of BS, PES and DTD, and b) 2 wt% of VEC and TMB. c) The charge–discharge voltage curves for the skip protocol with all electrolyte systems. d) The dQ/dV plots corresponding to the charge–discharge voltage curves for d) 2 wt% of BS, PES and DTD, and e) 2 wt% of VEC and TMB. Insets show the magnified NaBOB decomposition peaks for each electrolyte system. f) Average initial coulombic efficiencies from the normal and the skip protocols with all electrolytes compared to 1 M NaPF6 in EC:DEC.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    392
+   ],
+   "w": 2147,
+   "h": 1468,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "첫 사이클 곡선과 dQ/dV · 첫 효율 막대. 보통 화성에서 DTD 가 1.7 V 평탄부를 가장 줄임. DTD 의 곡선 끝 (69 %) 과 막대 (76 %) 가 어긋남"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Galvanostatic cycling of the NaBOB–TEP electrolyte systems with additives in PW–HC pouch cells at 0.2C. a) Cycle life after the normal formation protocol, and b) cycle life after the skip formation protocol. Polarisation of the cells formatted with c) the normal formation and d) the skip formation protocol at 2nd (0.1C) 7th (1st 0.2C cycle) and 50th cycle (0.2C). The values were calculated as the voltage difference between the charge and the discharge curves at 40 mAh g−1 from the upper cut-off voltage. The error bars mark the standard error of the replicated samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    389
+   ],
+   "w": 2147,
+   "h": 1455,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "200회 용량 · 유지율 (인쇄 77.4 · 54.6 · 34.2 / 49.5 · 36.7 · 35.8) 과 편극. 건너뛰기에서 BS 의 편극은 2 · 7회에 바탕과 같음"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Rate capability of the NaBOB–TEP electrolyte systems with additives in PW–HC pouch cells with the skip protocol in the first formation cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    484,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 991,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "건너뛰기 화성 뒤 율속. BS 는 1.0C 다섯 회 사이에 약 109 → 50 mAh/g 으로 먼저 무너짐"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Cyclic voltammograms of the 0.35 M NaBOB–TEP electrolytes containing a) baseline, b) 2 wt% BS, c) 2 wt% DTD, d), 2 wt% PES, e) 2 wt% VEC and f) 2 wt% TMB. g) 1 M NaPF6 in EC:DEC and h) 0.8 m NaPF6 in TEP. The measurements were performed at scan rate of 0.05 mV s−1 in a three-electrode cell using HC as working electrode, PW as counter electrode and partly desodiated PW as the reference electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    297
+   ],
+   "w": 2147,
+   "h": 1072,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "하드카본 CV 세 번. 첫 훑기의 환원 시작은 DTD · TMB 가 높고 PES 는 바탕과 같음. NaPF₆ 두 전해질에는 1.25 V · 0.4 V 봉우리가 없음"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 11,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 SEM images of hard carbon electrodes. a) Pristine electrode, b) electrode soaked in the baseline 0.35 M NaBOB–TEP electrolyte. c–h) Electrodes formatted with the skip protocol: c) baseline, d) 2 wt% BS, e) 2 wt% DTD, f) 2 wt% PES, g) 2 wt% VEC, h) 2 wt% TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    300.5
+   ],
+   "w": 2147,
+   "h": 1087,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "하드카본 SEM — 새것 · 담근 것 · 건너뛰기 화성 뒤 여섯. DTD 만 입자 윤곽이 뭉개짐"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 12,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 XPS spectra of the soaked (a–d) & skip protocol formatted (e–h) hard carbon electrodes compared to the pristine electrode. Soaked electrodes: a) C 1s, b) B 1s, c) P 2p and d) S 2s. Formatted electrodes: e) C 1s, f) B 1s, g) P 2p and h) S 2s.",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    40,
+    555,
+    485.5
+   ],
+   "w": 2147,
+   "h": 1857,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "C 1s · B 1s · P 2p · S 2s — 담근 것 (위) 과 건너뛰기 화성 (아래). 세기 맞춤 없음 · 보정 기준이 위와 아래가 다름"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1 Ionic conductivities of the 0.35 M NaBOB–TEP electrolytes containing 2 wt% of different additives measured at 21.5 °C. The measurement margin of error is 0.2 mS cm−1 Baseline BS DTD PES VEC TMB Conductivity (mS cm−1) 4.1 4.2 4.3 4.3 4.4 4.5",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    654,
+    291.5,
+    722
+   ],
+   "w": 1049,
+   "h": 284,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "전도도 4.1–4.5 mS/cm · 오차 0.2"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. X-ray diffraction pattern of the synthesized NaBOB.",
+   "rotated_deg": 0,
+   "bbox": [
+    55,
+    270,
+    400,
+    486
+   ],
+   "w": 1438,
+   "h": 900,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "NaBOB 의 XRD 와 맞춤"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 1,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Fourier-transform Infrared spectroscopy data of the synthesized NaBOB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    492,
+    412,
+    746
+   ],
+   "w": 1467,
+   "h": 1059,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "NaBOB 의 FTIR · O–H 없음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. 13C NMR data of the synthesized NaBOB salt.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    68,
+    360,
+    302
+   ],
+   "w": 1225,
+   "h": 976,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "NaBOB 의 ¹³C 하나 (약 158.7 ppm · DMSO-d₆)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 2,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Thermogravimetric analysis of the synthesized NaBOB.",
+   "rotated_deg": 0,
+   "bbox": [
+    46,
+    308,
+    372,
+    537
+   ],
+   "w": 1359,
+   "h": 955,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "NaBOB 의 TGA — 약 340 °C 부터 무게가 줄어듦"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 2,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. SEM image of the synthesized NaBOB crystals.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    563,
+    342,
+    764
+   ],
+   "w": 1150,
+   "h": 839,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "NaBOB 결정의 SEM (막대꼴)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 3,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. The FTIR spectra of the electrolytes containing 2 wt% of additives compared to the baseline 0.35 M NaBOB-TEP and pure TEP. The spectra are divided into two graphs to ease the readability of the plots. a) 3800– 1500 cm−1, and b) 1550–350 cm−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    88,
+    530,
+    384
+   ],
+   "w": 1959,
+   "h": 1234,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "전해질의 FTIR 전체"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 3,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. The a) 23Na NMR and b) 17O NMR spectra of the electrolytes containing 2 wt% of additives compared to the baseline 0.35 M NaBOB-TEP and pure TEP. Note that the TEP sample contains a Na+ signal from the NaCl reference tube. In the other samples the NaBOB Na+ peak is observed as a wide peak overlapping with the NaCl peak.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    406,
+    530,
+    715
+   ],
+   "w": 1959,
+   "h": 1289,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "²³Na (바깥 NaCl 과 겹침) · ¹⁷O (TEP 의 두 줄 약 81 · 78 → NaBOB 를 녹이면 넓은 한 줄 약 76 ppm). 첨가제에 따른 차 없음"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 4,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. The first cycle charge-discharge voltage curves for the Normal formation protocol. a) the baseline, b) BS, c) DTD, d) PES, e) VEC, and f) TMB. The dQ/dV plots corresponding to the charge-discharge voltage curves for g) the baseline, h) BS, i) DTD, j) PES, k) VEC, and l) TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    88,
+    530,
+    677
+   ],
+   "w": 1959,
+   "h": 2455,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "보통 화성 첫 사이클을 따로 그린 것. 충전 · 방전 끝 용량을 읽는 자리"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 5,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. The first cycle charge-discharge voltage curves for the Skip formation protocol. a) the baseline, b) BS, c) DTD, d) PES, e) VEC, and f) TMB. The dQ/dV plots corresponding to the charge-discharge voltage curves for g) the baseline, h) BS, i) DTD, j) PES, k) VEC, and l) TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    66,
+    530,
+    656
+   ],
+   "w": 1959,
+   "h": 2459,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "건너뛰기 화성 첫 사이클을 따로 그린 것"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 6,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. The 2nd, 7th, 50th and 200th cycle charge-discharge voltage curves after the Normal formation protocol. The 7th cycle equals to the first cycle cycled with 0.2 C. a) the baseline, b) BS, c) DTD, d) PES, e) VEC, and f) TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    66,
+    520,
+    377
+   ],
+   "w": 1917,
+   "h": 1296,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "보통 화성 뒤 2 · 7 · 50 · 200회. VEC · TMB 의 200회 용량이 그림 4a 와 다름"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 6,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. The 2nd, 7th, 50th and 200th cycle charge-discharge voltage curves after the Skip protocol. The 7th cycle equals to the first cycle cycled with 0.2 C. a) the baseline, b) BS, c) DTD, d) PES, e) VEC, and f) TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    378.5,
+    520,
+    675
+   ],
+   "w": 1917,
+   "h": 1236,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "건너뛰기 뒤 2 · 7 · 50 · 200회. 바탕의 200회 용량이 그림 4b 와 다름"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 7,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. The Coulombic efficiencies during the a) cycling after Normal formation, b) cycling after Skip formation, and c) rate capability test.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    50,
+    530,
+    439
+   ],
+   "w": 1959,
+   "h": 1622,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "회마다 효율. 바탕의 2C 위 값은 100 % 를 넘음"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 7,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. HC electrode potential during the PW-HC full cell formation with the Normal and Skip protocols using the baseline electrolyte. The reference electrode used in the measurement was partly desodiated PW.",
+   "rotated_deg": 0,
+   "bbox": [
+    50,
+    448,
+    516,
+    694
+   ],
+   "w": 1942,
+   "h": 1026,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "세 극 온전지의 음극 전위 (바탕만). 3.0 V 유지 동안 약 0.15–0.17 V"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 8,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. HC electrodes soaked in the NaBOB-TEP electrolytes. a) baseline, b) BS, c) DTD, d) PES, e) VEC, f) TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    66,
+    516,
+    301
+   ],
+   "w": 1900,
+   "h": 980,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "담근 하드카본의 SEM 여섯 — 차이 없음"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 8,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Prussian white electrodes soaked and after formation cycle in different additive containing 0.35 M NaBOB-TEP electrolytes. Soaked: a) baseline, b) BS, c) DTD, d) PES, e) VEC, f) TMB. Formatted: g) baseline, h) BS, i) DTD, j) PES, k) VEC, and l) TMB.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    364,
+    530,
+    760
+   ],
+   "w": 1959,
+   "h": 1863,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 그림은 SI 8쪽 · 캡션은 9쪽 위에 있어 두 조각을 붙임 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "프러시안 화이트의 SEM 열둘 — 차이 없음",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      60,
+      364,
+      530,
+      760
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      60,
+      66,
+      530,
+      113
+     ]
+    }
+   ]
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 9,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. XPS spectra of the HC electrodes. a) O1s soaked, b) O1s formatted, c) Na1s soaked and d) Na1s formatted.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    182,
+    530,
+    425
+   ],
+   "w": 1959,
+   "h": 1013,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "O 1s · Na 1s. Na KLL 이 O 1s 의 높은 쪽과 겹침"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 10,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. NMR spectra of the electrolytes stored at room temperature for 6 weeks. ↓ marks a missing peak from an additive and * a new peak. The rest of the symbols are additive specific. a) 1H, b) 13C, c) 11B and d) 31P.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    66,
+    530,
+    482
+   ],
+   "w": 1959,
+   "h": 1734,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "6주 보관한 전해질의 ¹H · ¹³C · ¹¹B · ³¹P. TMB · DTD 만 새 봉우리"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 11,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. C1s XPS spectra of the pristine and 0.35 M NaBOB-TEP soaked Hard carbon electrodes compared to the C1s spectrum of NaBOB salt.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    66,
+    530,
+    405
+   ],
+   "w": 1959,
+   "h": 1413,
+   "dpi": 300,
+   "src": "si.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "NaBOB 염의 C 1s — O–C=O 289.1 (C–C 284.3 에서 +4.8) 말고도 CO₃ 이름표 자리 (290.1) 와 모르는 성분 둘 (291.3 · 292.5)"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "txt1",
+   "page": 1,
+   "file": "txt_p1_abstract.png",
+   "caption": "DTD 와 PES 가 NaBOB 보다 먼저 환원된다는 초록의 말 · BS + 건너뛰기",
+   "rotated_deg": 0,
+   "bbox": [
+    166,
+    220,
+    556,
+    430
+   ],
+   "w": 1626,
+   "h": 876,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "DTD 와 PES 가 NaBOB 보다 먼저 환원된다는 초록의 말 · BS + 건너뛰기"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "txt2",
+   "page": 2,
+   "file": "txt_p2_electrolyte_and_pouch_cells.png",
+   "caption": "전해질 만들기 · 첨가제 2 wt% · NMR 의 용매와 기준 (바깥 관의 1 m NaCl / D₂O) · 전극 조성 · 담지량 · 용량비 1.1 · 분리막 · 전해질 양",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    348,
+    555,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1985,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 쪽이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (한 장씩)",
+   "meaning": "전해질 만들기 · 첨가제 2 wt% · NMR 의 용매와 기준 (바깥 관의 1 m NaCl / D₂O) · 전극 조성 · 담지량 · 용량비 1.1 · 분리막 · 전해질 양",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      303.5,
+      348,
+      555,
+      721.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      40,
+      46,
+      291.5,
+      144.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "txt3",
+   "page": 3,
+   "file": "txt_p3_reference_electrode_and_cycling_protocols.png",
+   "caption": "기준 전극 (일부 소듐이 빠진 PW ≈ 3.3 V) · 보통 / 건너뛰기 화성 · 셀 수 · CV 조건",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    144.5,
+    291.5,
+    661
+   ],
+   "w": 1049,
+   "h": 2153,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "기준 전극 (일부 소듐이 빠진 PW ≈ 3.3 V) · 보통 / 건너뛰기 화성 · 셀 수 · CV 조건"
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "txt4",
+   "page": 3,
+   "file": "txt_p3_soaked_formatted_samples_xps_calibration.png",
+   "caption": "XPS 시료 (24 h 담금 · 건너뛰기 1회 · 씻지 않음) 와 두 가지 보정 기준",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    660.5,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1076,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "XPS 시료 (24 h 담금 · 건너뛰기 1회 · 씻지 않음) 와 두 가지 보정 기준",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      40,
+      660.5,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      303.5,
+      48,
+      555,
+      241
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "txt5",
+   "page": 4,
+   "file": "txt_p4_nabob_12v_17v_plateau_two_protocols.png",
+   "caption": "NaBOB ≈ 1.2 V ↔ 온전지 1.7 V · 앞선 연구의 첫 효율 76 → 85 % · 두 화성의 정의",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    264,
+    555,
+    649
+   ],
+   "w": 1049,
+   "h": 1605,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "NaBOB ≈ 1.2 V ↔ 온전지 1.7 V · 앞선 연구의 첫 효율 76 → 85 % · 두 화성의 정의"
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "txt6",
+   "page": 5,
+   "file": "txt_p5_additives_and_17v_plateau.png",
+   "caption": "DTD · PES 가 1.7 V 평탄부를 줄임 · BS 의 편극 · TMB",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    456,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 2230,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "DTD · PES 가 1.7 V 평탄부를 줄임 · BS 의 편극 · TMB",
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      40,
+      456,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      303.5,
+      456,
+      555,
+      721.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "txt7",
+   "page": 6,
+   "file": "txt_p6_first_cycle_ce.png",
+   "caption": "첫 효율 68 · 76 · 73 · 84 · ≈ 78 %",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    432.5,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1376,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "첫 효율 68 · 76 · 73 · 84 · ≈ 78 %",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      40,
+      432.5,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      303.5,
+      408,
+      555,
+      445
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "txt8",
+   "page": 7,
+   "file": "txt_p7_retention_normal.png",
+   "caption": "보통 화성의 유지율 · PES \"most stable\" · TMB 57.8 %",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    416,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1395,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "보통 화성의 유지율 · PES \"most stable\" · TMB 57.8 %",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      40,
+      416,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 7,
+     "bbox": [
+      303.5,
+      420,
+      555,
+      445
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "txt9",
+   "page": 7,
+   "file": "txt_p7_retention_skip.png",
+   "caption": "건너뛰기의 유지율 · NaPF₆/EC:DEC 도 36.7 % 로 떨어짐",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    444.5,
+    555,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1155,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "건너뛰기의 유지율 · NaPF₆/EC:DEC 도 36.7 % 로 떨어짐"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "txt10",
+   "page": 8,
+   "file": "txt_p8_skip_passivation_and_cv_baseline.png",
+   "caption": "건너뛰기의 SEI 는 대부분 정전압 단계나 그 뒤에 생김 · 성분의 일부는 더 낮은 전위에서 다른 비로 환원 (추정) · NaBOB 봉우리 1.25 V · 어깨 1.1 V",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    420.5,
+    555,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1255,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "건너뛰기의 SEI 는 대부분 정전압 단계나 그 뒤에 생김 · 성분의 일부는 더 낮은 전위에서 다른 비로 환원 (추정) · NaBOB 봉우리 1.25 V · 어깨 1.1 V"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "txt11",
+   "page": 9,
+   "file": "txt_p9_unexpected_04v_peak.png",
+   "caption": "0.4 V 봉우리의 두 설명과 저자의 유보",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    324,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 2728,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "0.4 V 봉우리의 두 설명과 저자의 유보",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      40,
+      324,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      303.5,
+      324,
+      555,
+      577
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "txt12",
+   "page": 9,
+   "file": "txt_p9_dtd_reduction_15v.png",
+   "caption": "DTD 환원 시작 1.5 V",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    576.5,
+    555,
+    721.5
+   ],
+   "w": 1049,
+   "h": 605,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "DTD 환원 시작 1.5 V"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "txt13",
+   "page": 10,
+   "file": "txt_p10_pes_bs_vec_tmb_reduction_order.png",
+   "caption": "PES 는 NaBOB 와 \"exactly at the same potential\" · 가르기 \"difficult\" 하나 PES 쪽으로 기움 · BS · VEC 는 늦다고 추정 · TMB 는 앞에 작은 봉우리",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    48,
+    291.5,
+    385
+   ],
+   "w": 1049,
+   "h": 1405,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "PES 는 NaBOB 와 \"exactly at the same potential\" · 가르기 \"difficult\" 하나 PES 쪽으로 기움 · BS · VEC 는 늦다고 추정 · TMB 는 앞에 작은 봉우리"
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "txt14",
+   "page": 10,
+   "file": "txt_p10_peak_shift_by_additives.png",
+   "caption": "0.4 V 봉우리가 낮은 쪽으로 옮겨 감과 그 해석",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    384.5,
+    291.5,
+    685
+   ],
+   "w": 1049,
+   "h": 1253,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "0.4 V 봉우리가 낮은 쪽으로 옮겨 감과 그 해석"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "txt15",
+   "page": 11,
+   "file": "txt_p11_soaked_xps_tmb_dtd_react.png",
+   "caption": "담그기만 해도 TMB · DTD 가 반응 · 불순물 S · Cl",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    324,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1828,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "담그기만 해도 TMB · DTD 가 반응 · 불순물 S · Cl",
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      40,
+      324,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      303.5,
+      324,
+      555,
+      361
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "txt16",
+   "page": 11,
+   "file": "txt_p11_formatted_c1s.png",
+   "caption": "화성 뒤 C 1s 의 자리와 배정 (283 · 287.4 · 289 · 290 eV)",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    360.5,
+    555,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1505,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "화성 뒤 C 1s 의 자리와 배정 (283 · 287.4 · 289 · 290 eV)"
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "txt17",
+   "page": 12,
+   "file": "txt_p12_b1s_and_carbonate.png",
+   "caption": "B 1s > 192 eV · DTD · PES 에서 탄산염이 가장 많은 까닭의 추정",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    516,
+    291.5,
+    721.5
+   ],
+   "w": 1049,
+   "h": 1730,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi) · 단이 바뀌는 문단은 두 조각을 위아래로 붙임",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "B 1s > 192 eV · DTD · PES 에서 탄산염이 가장 많은 까닭의 추정",
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      40,
+      516,
+      291.5,
+      721.5
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      303.5,
+      516,
+      555,
+      721.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "txt18",
+   "page": 13,
+   "file": "txt_p13_impurity_p2p_s2s_sei_thickness.png",
+   "caption": "292.5 eV 불순물 · P 2p 133.6 · S 2s 와 SEI 두께",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    48,
+    291.5,
+    685
+   ],
+   "w": 1049,
+   "h": 2655,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "292.5 eV 불순물 · P 2p 133.6 · S 2s 와 SEI 두께"
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "txt19",
+   "page": 13,
+   "file": "txt_p13_why_bs_works_with_skip.png",
+   "caption": "BS 가 건너뛰기에서 나은 까닭 셋 · 낮은 봉우리의 전위 0.10–0.23 V",
+   "rotated_deg": 0,
+   "bbox": [
+    303.5,
+    48,
+    555,
+    530
+   ],
+   "w": 1049,
+   "h": 2009,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "BS 가 건너뛰기에서 나은 까닭 셋 · 낮은 봉우리의 전위 0.10–0.23 V"
+  },
+  {
+   "key": "txt20",
+   "kind": "text",
+   "label": "txt20",
+   "page": 14,
+   "file": "txt_p14_conclusions_order_and_storage.png",
+   "caption": "결론: PES · DTD 의 환원 전위 \"around 1.4 V\" · DTD · TMB 는 전해질과 반응해 깨짐",
+   "rotated_deg": 0,
+   "bbox": [
+    40,
+    48,
+    291.5,
+    625
+   ],
+   "w": 1049,
+   "h": 2405,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-15: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-15): 자른 뒤 Read 로 열어 봄 (모음으로)",
+   "meaning": "결론: PES · DTD 의 환원 전위 \"around 1.4 V\" · DTD · TMB 는 전해질과 반응해 깨짐"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "si.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
