@@ -1,0 +1,43 @@
+  [NodeLaw] 180 random nodes of 2 - 4 bodies, mu 0.3 floor, 0.2 lid: left over of the law 1.7e-06, 99% of the bodies slide; 20 need more than 200 sweeps (without friction at the walls 21)
+  [NodeLaw] 180 random nodes of 2 - 4 bodies, mu 1.5 floor, 1.2 lid: left over of the law 1.8e-06, 78% of the bodies slide; 20 need more than 200 sweeps (without friction at the walls 21)ok
+  [NodeLaw] books of 40 random nodes: floor: gain -21.7487, work +0.0000, friction 0.6072, rub 0.2811, slip 1.6034, stop 19.2569, left over -4.2e-10; lid: gain -23.7885, work +5.0153, friction 0.1987, rub 1.0843, slip 2.0349, stop 25.4859, left over -1.8e-09ok
+  [Brake] local_gap: speed / first speed off by 0.0006 at most down to 0.21; way until it stops / expected 0.9972; speed at the end +0.0104; walls -0.10000 (lid), -0.20000 (floor) x their load; load 0.0978 -> 0.0978 GPa; momentum left over +2.8e-07; energy: rubbed 0.997, left over +0.0026 of the first
+  [Brake] none: speed / first speed off by 0.0018 at most down to 0.89; walls -0.10000 (lid), -0.20000 (floor) x their load; load 0.0291 -> 0.0076 GPa; momentum left over +5.8e-06; energy: rubbed 0.212, left over +0.0003 of the firstok
+  [Shear] lid +0.00 cell from a grid plane: stress / (G x shear) 1.0020 (lid), 1.0020 (floor); shear in the middle / (way / height) 0.9721, column model 0.9719; at rest for 500 steps -0.0003
+  [Shear] lid +0.25 cell from a grid plane: stress / (G x shear) 1.0016 (lid), 1.0050 (floor); shear in the middle / (way / height) 0.9957, column model 0.9944; at rest for 500 steps -0.0001
+  [Shear] lid +0.45 cell from a grid plane: stress / (G x shear) 1.0009 (lid), 1.0066 (floor); shear in the middle / (way / height) 1.0125, column model 1.0102; at rest for 500 steps +0.0004
+  [Shear] lid -0.25 cell from a grid plane: stress / (G x shear) 1.0046 (lid), 0.9986 (floor); shear in the middle / (way / height) 0.9358, column model 0.9376; at rest for 500 steps -0.0020
+  [Shear] lid -0.45 cell from a grid plane: stress / (G x shear) 1.0087 (lid), 0.9929 (floor); shear in the middle / (way / height) 0.8841, column model 0.8806; at rest for 500 steps -0.0071ok
+  [Damping] pressed block at rest, 400 steps with damping 3.9e-03: booked -2.4e-07 of its elastic energy, left over +7.0e-06 (the engine's account: +6.4e-02, -6.4e-02)ok
+  [Damping] struck block, 240 steps with damping 0.01: what is left of the swing 0.433 of that without damping; difference of the vertical motion: with sideways motion 6.8e-05, the same without being told (upright) 6.8e-05, the engine's damping 2.1e-05 of the first swing; sideways speed lost 1.3e-06ok
+  [SlipLimit] floor 0.3, lid 0.1, 0 deg: sliding wall 1.0000 (from 1.0000 to 1.0000) of mu x normal load, other wall 0.9786; block goes with 0.040 of the lid's speed; force across the way 1.2e-06
+  [SlipLimit]   way / height 0.0100, shear of the block itself 0.0012 (mu p / G = 0.0012); mean speed of the lowest and of the highest layer / lid 0.007, 0.061
+  [SlipLimit] floor 0.1, lid 0.3, 0 deg: sliding wall 1.0000 (from 1.0000 to 1.0000) of mu x normal load, other wall 0.9786; block goes with 0.960 of the lid's speed; force across the way 2.7e-06
+  [SlipLimit]   way / height 0.0100, shear of the block itself 0.0012 (mu p / G = 0.0012); mean speed of the lowest and of the highest layer / lid 0.939, 0.993
+  [SlipLimit] floor 0.3, lid 0.1, 30 deg: sliding wall 1.0000 (from 1.0000 to 1.0000) of mu x normal load, other wall 0.9786; block goes with 0.040 of the lid's speed; force across the way 6.7e-07
+  [SlipLimit]   way / height 0.0100, shear of the block itself 0.0012 (mu p / G = 0.0012); mean speed of the lowest and of the highest layer / lid 0.007, 0.061ok
+  [Yield] soft up to the plates, lid +0.00 cell from a grid plane: plateau 0.9703 of sigma_y / sqrt(3); what the last cell can hand over at rest 0.9219; left over +0.0334 of the work
+  [Yield] soft up to the plates, lid -0.45 cell from a grid plane: plateau 0.6250 of sigma_y / sqrt(3); what the last cell can hand over at rest 0.5557; left over +0.0895 of the workok
+  [Yield] soft layer, lid sideways with 0.0004 of the wave speed: plateau 1.0074 (lid), 1.0074 (floor) of sigma_y / sqrt(3); in the middle of it 1.0030, normal stresses apart by 0.0216 (by hand 0.0214); normal load 0.9046 of the first; plastic 0.772 of the work, left over +0.0018
+  [Yield] soft layer, lid sideways with 0.0025 of the wave speed: plateau 1.0158 (lid), 1.0158 (floor) of sigma_y / sqrt(3); in the middle of it 1.0030, normal stresses apart by 0.0222 (by hand 0.0214); normal load 0.8973 of the first; plastic 0.761 of the work, left over +0.0054ok
+  [Roll] ball, 10 cells wide, over 0.99 cells: centre / lid 0.4930, turn x height / way of the lid 0.9528 (as if +0.49 cell higher); force of the walls at most 0.077 of the load (mu 0.5), on average +0.0189 (lid), -0.0249 (floor)ok
+  [Bed] x and y exchanged: speeds differ by 3.1e-06 of the lid's, places by 1.4e-07 cells, wall forces by 1.3e-07; force of the lid [1.54186577e+02 2.37174862e-02] MPa, of the floor [-2.14571679e-08  1.18325703e-08] MPa under 624.6 MPaok
+  [Bed] momentum left over 7.9e-08; work of the lid: down 0.784, sideways 0.216; rubbed at the walls 0.053
+  [Bed] left over / work: without friction +0.0492, with friction and shear +0.0464ok
+  [PartCover] local_gap, lid +0.00 cell from a grid plane: 0.9773 of the load is left, column model 0.9774; first plane that holds +0.00 cell from the lid, 0.0000 of the load below it
+  [PartCover] local_gap, lid +0.45 cell from a grid plane: 0.9892 of the load is left, column model 0.9893; first plane that holds -0.45 cell from the lid, 0.0000 of the load below it
+  [PartCover] local_gap, lid -0.45 cell from a grid plane: 0.8848 of the load is left, column model 0.8863; first plane that holds +0.45 cell from the lid, 0.0000 of the load below it
+  [PartCover] none, lid +0.45 cell from a grid plane: 0.8396 of the load is left, column model 0.8411; first plane that holds +0.55 cell from the lid, 0.0000 of the load below it
+  [PartCover] none, lid +0.25 cell from a grid plane: 0.6077 of the load is left, column model 0.5964; first plane that holds +0.75 cell from the lid, 0.0000 of the load below it
+  [PartCover] none, lid +0.00 cell from a grid plane: 0.0780 of the load is left, column model 0.0607; first plane that holds +1.00 cell from the lid, 0.0002 of the load below itok
+  [Plates] six grains between plates: height 2.241 um, solid 0.2352, AM carries 0.901 inside, 1.000 at the upper plate; shear of the bed 0.0433 (lid 0.0808); loads on the grains 587.77 MPa, by the momentum of the plate 587.77, lid 291.38ok
+  [Plates] two balls between plates: loads [141.75  26.94] MPa (AM, SE); force that no change of momentum explains 1.6e-08 of the loadok
+  [Plates] solid block, 3 cells of plate, lid -0.45 cell from a grid plane: load 276 MPa, shear stress 242 MPa (0.98 of the yield in shear); shear of the block / of the lid 0.990 (from the places of its points 0.990); at the limit of friction 0.00
+  [Plates] solid block, 3 cells of plate, lid +0.00 cell from a grid plane: load 277 MPa, shear stress 249 MPa (1.01 of the yield in shear); shear of the block / of the lid 1.007 (from the places of its points 1.007); at the limit of friction 0.00
+  [Plates] solid block, 3 cells of plate, lid +0.25 cell from a grid plane: load 276 MPa, shear stress 246 MPa (1.00 of the yield in shear); shear of the block / of the lid 0.995 (from the places of its points 0.995); at the limit of friction 0.00
+  [Plates] solid block, no cells of plate, lid -0.45 cell from a grid plane: load 291 MPa, shear stress 151 MPa (0.61 of the yield in shear); shear of the block / of the lid 0.324 (from the places of its points 0.326); at the limit of friction 0.00ok
+  [Layer] flat layer, lid 0.49 cell above a grid plane: pressed by height it carries 0.989 of the load; pressed by load it rests -0.0010 cell from the exact height; flat layer, lid 0.51 cell above a grid plane: pressed by height it carries 0.879 of the load; pressed by load it rests -0.0104 cell from the exact heightok
+  [Book] two balls, damping 3.2e-03: left over -0.0074 of the work after pressing and rest, -0.0050 after a shear of 0.15 (sideways 0.07 of all work; plastic 0.352, friction 0.000, rub 0.001, slip 0.001, stop 0.075, damping 0.005)ok
+Ran 21 tests in 660.059s
+OK
+ON cpu2: 21 tests, 0 wrong numbers, 0 crashes, 660 s

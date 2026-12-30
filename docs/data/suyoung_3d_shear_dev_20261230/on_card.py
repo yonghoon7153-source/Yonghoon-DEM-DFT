@@ -5,7 +5,11 @@
     python on_card.py cuda Plates     chosen classes or tests
 
 What compares bit for bit is left out (the order in which threads add up changes the last digits), and what needs no Taichi.  Several threads run the loops that a card runs: with atomic
-additions, not the plain ones of one thread."""
+additions, not the plain ones of one thread.
+
+One line is wider here than in the tests (set on 2026-12-30, before any run on a card): LINE_COAST, the part of its sideways speed that a bed loses in 240 damped steps, 1e-5 instead of 1e-6.
+It is there to show that the damping takes no sideways speed (it would take 0.9 of it); what is left is the rounding of the float32 transfer, which that test uses: 1.1e-6 with
+TI_FAST_MATH=0 as the runs on the card have it, and a card adds about 1e-8 in every step (SELF-272).  The beds are pressed with the float64 transfer."""
 import os
 from pathlib import Path
 import sys
@@ -16,6 +20,7 @@ sys.path.insert(0, os.environ.get("SUYOUNG_SCRIPTS") or str(Path(__file__).resol
 os.environ.setdefault("TI_SKIP_VERSION_CHECK", "ON")
 import test_suyoung_3d_shear_dev as Q  # noqa: E402
 
+Q.LINE_COAST = 1e-5
 NAMES = ["NodeLaw", "Brake", "Shear", "Damping", "SlipLimit", "Yield", "Roll", "Bed.test_x_and_y_are_alike", "Bed.test_momentum_and_energy", "PartCover", "Plates.test_no_reading_counts_the_plates",
          "Plates.test_loads_by_grain", "Plates.test_the_shear_reaches_the_bed", "Layer", "Book"]
 
