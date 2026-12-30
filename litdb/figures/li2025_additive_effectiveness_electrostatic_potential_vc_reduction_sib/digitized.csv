@@ -1,0 +1,175 @@
+state,quantity,unit,value,condition,kind,source,note
+Na+-VC 상태 1,전자 친화도 E(M-)-E(M),kJ/mol,-197,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S11b,고리 닫힌 1전자 · 그림 S12a 는 -196.75
+Na+-VC 상태 2,전자 친화도 E(M-)-E(M),kJ/mol,-196,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S11b,고리 닫힌 1전자
+Li+-VC 상태 2,전자 친화도 E(M-)-E(M),kJ/mol,-209,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S11c,그림 S12a 는 -209.43
+Na+-FEC 상태 1,전자 친화도 E(M-)-E(M),kJ/mol,-207,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 5e,
+Na+-FEC 상태 2,전자 친화도 E(M-)-E(M),kJ/mol,-204,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 5e,
+Li+-FEC 상태 1,전자 친화도 E(M-)-E(M),kJ/mol,-212,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 5f,
+Li+-FEC 상태 2,전자 친화도 E(M-)-E(M),kJ/mol,-217,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 5f,
+Na+-DFEC 상태 1,전자 친화도 E(M-)-E(M),kJ/mol,-240,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S25b,
+Na+-DFEC 상태 2,전자 친화도 E(M-)-E(M),kJ/mol,-239,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S25b,
+Li+-DFEC 상태 2,전자 친화도 E(M-)-E(M),kJ/mol,-254,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S25c,상태 1 은 EA:-- (없음)
+VC (이온 없음),환원 dE,kJ/mol,-161.78,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Na+-VC,환원 dE,kJ/mol,-196.75,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Li+-VC,환원 dE,kJ/mol,-209.43,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Na+-DMC,전자 친화도 (막대),kJ/mol,-153,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S10,막대 끝 화소 · 오차 ±1 (인쇄값 -196.75 · -209.43 으로 확인)
+Na+-EC,전자 친화도 (막대),kJ/mol,-169,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S10,막대 끝 화소 · 오차 ±1 (인쇄값 -196.75 · -209.43 으로 확인)
+Na+-VC,전자 친화도 (막대),kJ/mol,-196,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S10,막대 끝 화소 · 오차 ±1 (인쇄값 -196.75 · -209.43 으로 확인)
+Li+-DMC,전자 친화도 (막대),kJ/mol,-170,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S10,막대 끝 화소 · 오차 ±1 (인쇄값 -196.75 · -209.43 으로 확인)
+Li+-EC,전자 친화도 (막대),kJ/mol,-183,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S10,막대 끝 화소 · 오차 ±1 (인쇄값 -196.75 · -209.43 으로 확인)
+Li+-VC,전자 친화도 (막대),kJ/mol,-209,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S10,막대 끝 화소 · 오차 ±1 (인쇄값 -196.75 · -209.43 으로 확인)
+Na+-VC 경로 1 TS1,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,8,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. 3b,막대 화소 · ±1 · 카보닐 쪽 C1-O2 (Na 쪽) 끊김
+Na+-VC 경로 2 TS2,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,23.31,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 3b,카보닐 쪽 C1-O3 끊김
+Na+-VC 경로 3 TS3,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,90,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. 3b,±2 · 바이닐 쪽 C-O 끊김
+Na+-VC M1,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,-7.4,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. 3b,±1 · 고리만 열린 꼴
+Na+-VC M2,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,-138,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. 3b,±1 · CO + OCHCHO···Na
+Na+-VC M3,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,-49,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. 3b,±1 · 바이닐 쪽이 열린 꼴
+Li+-VC 경로 1 · 2 TS,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,92,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 3c,두 길의 끊는 자리는 대칭 · 바이닐 쪽
+Li+-VC M1,dE (환원된 고리 닫힌 꼴 기준),kJ/mol,-43.5,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. 3c,±1
+2 M3 -> NVDC,이합 dE,kJ/mol,-514.98,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 3b,
+2 M1 -> LVDC,이합 dE,kJ/mol,-513.4,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 3c,
+NED + Na+,결합 에너지,kJ/mol,-70.3,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4a · 4b,"식 S2 의 부호와 반대 · NED/LED 는 첫 이온, NVDC/LVDC 는 둘째 이온 (그림)"
+NVDC + Na+,결합 에너지,kJ/mol,-52.79,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4a · 4b,"식 S2 의 부호와 반대 · NED/LED 는 첫 이온, NVDC/LVDC 는 둘째 이온 (그림)"
+LED + Li+,결합 에너지,kJ/mol,-90.08,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4a · 4b,"식 S2 의 부호와 반대 · NED/LED 는 첫 이온, NVDC/LVDC 는 둘째 이온 (그림)"
+LVDC + Li+,결합 에너지,kJ/mol,-61.23,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4a · 4b,"식 S2 의 부호와 반대 · NED/LED 는 첫 이온, NVDC/LVDC 는 둘째 이온 (그림)"
+NED,LUMO-HOMO 틈,eV,4.43,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4c,
+NVDC,LUMO-HOMO 틈,eV,4.9,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4c,
+LED,LUMO-HOMO 틈,eV,4.59,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4c,
+LVDC,LUMO-HOMO 틈,eV,4.89,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. 4c,
+Na+-EC,결합 에너지 (막대),kJ/mol,-20,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S23a,막대 끝 화소 · ±1
+Na+-DMC,결합 에너지 (막대),kJ/mol,-17,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S23a,막대 끝 화소 · ±1
+Na+-VC,결합 에너지 (막대),kJ/mol,-17,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S23a,막대 끝 화소 · ±1
+Na+-DEGDME,결합 에너지 (막대),kJ/mol,-157,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,판독,Fig. S23a,막대 끝 화소 · ±1
+VC,C1-O2 길이,Å,1.36,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 VC,C1-O2 길이,Å,1.511,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Na+-VC,C1-O2 길이,Å,1.351,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Na+-VC,C1-O2 길이,Å,1.514,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Li+-VC,C1-O2 길이,Å,1.346,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Li+-VC,C1-O2 길이,Å,1.473,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+VC,CE1-O2 길이,Å,1.39,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 VC,CE1-O2 길이,Å,1.37,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Na+-VC,CE1-O2 길이,Å,1.392,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Na+-VC,CE1-O2 길이,Å,1.376,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Li+-VC,CE1-O2 길이,Å,1.393,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Li+-VC,CE1-O2 길이,Å,1.375,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Na+-VC,C1-O3 길이,Å,1.475,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Na+-VC,CE2-O3 길이,Å,1.373,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Li+-VC,C1-O3 길이,Å,1.465,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Li+-VC,CE2-O3 길이,Å,1.375,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Na+-VC,Na-O(카보닐) 길이,Å,2.32,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Na+-VC,Na-O2 길이,Å,3.93,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Na+-VC,Na-O(카보닐) 길이,Å,2.32,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Na+-VC,Na-O2 길이,Å,2.49,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Li+-VC,Li-O(카보닐) 길이,Å,1.96,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+Li+-VC,Li-O2 길이,Å,3.59,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Li+-VC,Li-O(카보닐) 길이,Å,1.83,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+환원 Li+-VC,Li-O2 길이,Å,3.38,PCM ε 20.5 · B3LYP/6-311++G(d) · 에너지 종류 미기재,인쇄,Fig. S12a,
+NVC-0,가역 용량 (4째 사이클 · 125 mA/g),mAh/g,320.2,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,p.2 · Fig. 1a,본문은 initial reversible capacity 라 적음
+NVC-2,가역 용량 (4째 사이클 · 125 mA/g),mAh/g,84.6,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,p.2 · Fig. 1a,
+NVC-0 첫째 충전 용량,비용량,mAh/g,311,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. 1a · 1e,±3
+NVC-2 첫째 충전 용량,비용량,mAh/g,117,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. 1a · 1e,±3 · 그림 1c 의 곡선은 148 에서 끝남
+NVC-0 30째,비용량,mAh/g,291,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. 1a,±3
+NVC-2 30째,비용량,mAh/g,99,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. 1a,±3
+LVC-0 4째,비용량,mAh/g,166,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. 1b · S1b,±3
+LVC-2 4째,비용량,mAh/g,152,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. 1b · S1b,±3
+LVC-0 200째,비용량,mAh/g,205,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. 1b · S1b,±3
+LVC-2 200째,비용량,mAh/g,195,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. 1b · S1b,±3
+NVC-1 4째,비용량,mAh/g,76,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S1a,±3
+Chl 시험 바탕 Na 4째,비용량,mAh/g,295,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S26d,±3
+Chl 0.1 wt% Na 4째,비용량,mAh/g,324,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S26d,±3
+Chl 시험 바탕 Na 30째,비용량,mAh/g,206,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S26d,±3
+Chl 0.1 wt% Na 30째,비용량,mAh/g,245,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S26d,±3
+Chl 시험 바탕 Li 4째,비용량,mAh/g,166,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. S26c,±2
+Chl 0.1 wt% Li 4째,비용량,mAh/g,196,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. S26c,±2
+Chl 시험 바탕 Li 30째,비용량,mAh/g,190,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. S26c,±2
+Chl 0.1 wt% Li 30째,비용량,mAh/g,202,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,판독,Fig. S26c,±2
+NVP/HC 바탕 첫째,비용량,mAh/g,106,1 M NaPF6 EC/DMC · 55 mA/g,판독,Fig. S5,±1
+NVP/HC VC 2 wt% 첫째,비용량,mAh/g,85,1 M NaPF6 EC/DMC · 55 mA/g,판독,Fig. S5,±1
+NVP/HC 바탕 100째,비용량,mAh/g,80,1 M NaPF6 EC/DMC · 55 mA/g,판독,Fig. S5,±1
+NVP/HC VC 2 wt% 100째,비용량,mAh/g,66,1 M NaPF6 EC/DMC · 55 mA/g,판독,Fig. S5,±1
+Chl 시험 바탕 Na,첫 쿨롱 효율,%,81,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S26d,±1
+Chl 0.1 wt% Na,첫 쿨롱 효율,%,76,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S26d,±1
+NVC-0,첫 쿨롱 효율,%,74,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S1a,±1
+NVC-0,평탄 (첫 소듐화) 용량,mAh/g,232.5,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,Fig. 1e,0.1 V 아래
+NVC-2,평탄 (첫 소듐화) 용량,mAh/g,67.9,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,Fig. 1e,0.1 V 아래
+NVC-0,평탄 (첫 탈소듐화) 용량,mAh/g,139,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,Fig. 1e,0.1 V 아래
+LVC-0,평탄 (첫 리튬화) 용량,mAh/g,62.5,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,인쇄,Fig. 1f,0.1 V 아래
+LVC-2,평탄 (첫 리튬화) 용량,mAh/g,53.5,HC/Li · 1 M LiPF6 EC/DMC 3:7 w,인쇄,Fig. 1f,0.1 V 아래
+NVC-0 4째,0.1 V 위 충전 용량,mAh/g,153,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S3b,±4 · 세모의 무게 중심
+NVC-0 60째,0.1 V 위 충전 용량,mAh/g,166,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S3b,±4 · 세모의 무게 중심
+NVC-2 4째,0.1 V 위 충전 용량,mAh/g,84,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S3b,±4 · 세모의 무게 중심
+NVC-2 60째,0.1 V 위 충전 용량,mAh/g,105,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S3b,±4 · 세모의 무게 중심
+NVC-2,R_SEI,ohm,277.9,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+NVC-2,R_ct,ohm,28.49,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+NVC-0,R_SEI,ohm,11.22,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+NVC-0,R_ct,ohm,21.44,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+LVC-2,R_SEI,ohm,8.74,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+LVC-2,R_ct,ohm,48.53,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+LVC-0,R_SEI,ohm,7.61,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+LVC-0,R_ct,ohm,40.32,3 사이클 뒤 · 방전 상태,인쇄,Fig. S7a,
+NVC-0.5 5 사이클,R_SEI,ohm,663.1,HC/Na,인쇄,Fig. S19b,
+NVC-0.5 5 사이클,R_ct,ohm,74.82,HC/Na,인쇄,Fig. S19b,
+NVC-0.5 50 사이클,R_SEI,ohm,13.55,HC/Na,인쇄,Fig. S19b,
+NVC-0.5 50 사이클,R_ct,ohm,149,HC/Na,인쇄,Fig. S19b,
+NVC-0.5 처음,가역 용량,mAh/g,77.3,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,p.5 · Fig. S17a,
+NVC-0.5 40 사이클 뒤,가역 용량,mAh/g,192.9,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,인쇄,p.5 · Fig. S17a,
+NVC-0 40째,비용량,mAh/g,287,HC/Na · 1 M NaPF6 EC/DMC 3:7 w,판독,Fig. S17a,±3 · NVC-0.5 와 견줄 바탕
+NVC-2 에서 돌린 HC,가역 용량,mAh/g,87.3,20 사이클 · 125 mA/g,인쇄,p.6 · Fig. 4d,
+같은 HC 를 LVC-0 셀에,가역 용량,mAh/g,0.8,125 mA/g,인쇄,p.6 · Fig. 4d,대조 셀 미기재
+NVC-0,FTIR 잰 띠,cm-1,870,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,Na2CO3 (저자 배정)
+NVC-0,FTIR 잰 띠,cm-1,1084,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,알킬 탄산염 (저자)
+NVC-0,FTIR 잰 띠,cm-1,1296,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,알킬 탄산염 (저자)
+NVC-0,FTIR 잰 띠,cm-1,1440,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,알킬 탄산염 (저자)
+NVC-0,FTIR 잰 띠,cm-1,1496,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,알킬 탄산염 (저자)
+NVC-0,FTIR 잰 띠,cm-1,1670,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,알킬 탄산염 (저자)
+NVC-2,FTIR 잰 띠,cm-1,2964,Cu/Na 셀 10 사이클 뒤 구리 박,인쇄,p.5 · Fig. S13,NED 의 C-H (저자)
+NED (Na 하나),계산 적외선,cm-1,2989,배율 미기재,인쇄,Fig. S15,
+NED (Na 하나),계산 적외선,cm-1,1386,배율 미기재,인쇄,Fig. S15,
+NEDC,계산 적외선,cm-1,1084,배율 미기재,인쇄,Fig. S15,
+NEDC,계산 적외선,cm-1,1292,배율 미기재,인쇄,Fig. S15,
+NEDC,계산 적외선,cm-1,1364,배율 미기재,인쇄,Fig. S15,
+NEDC,계산 적외선,cm-1,1636,배율 미기재,인쇄,Fig. S15,
+Na2CO3,계산 적외선,cm-1,832,배율 미기재,인쇄,Fig. S15,
+Na2CO3,계산 적외선,cm-1,1318.4,배율 미기재,인쇄,Fig. S15,
+Na2CO3,계산 적외선,cm-1,1424,배율 미기재,인쇄,Fig. S15,
+NVDC,계산 적외선,cm-1,1057,배율 미기재,인쇄,Fig. S15,
+LVDC,계산 적외선,cm-1,1295,배율 미기재,인쇄,Fig. S15,
+LEDC,계산 적외선,cm-1,1085,배율 미기재,인쇄,Fig. S15,
+Li2CO3,계산 적외선,cm-1,476.8,배율 미기재,인쇄,Fig. S15,
+Li2CO3,계산 적외선,cm-1,848,배율 미기재,인쇄,Fig. S15,
+Li2CO3,계산 적외선,cm-1,1491.2,배율 미기재,인쇄,Fig. S15,
+NED (Na 하나),계산 적외선,cm-1,1292,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+NED (Na 하나),계산 적외선,cm-1,1517,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+NED (Na 하나),계산 적외선,cm-1,1583,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+NED (Na 하나),계산 적외선,cm-1,2950,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+NEDC,계산 적외선,cm-1,3050,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+NEDC,계산 적외선,cm-1,3110,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+LED,계산 적외선,cm-1,2999,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+LED,계산 적외선,cm-1,3027,배율 미기재,판독,Fig. S15,곡선 극대 화소 · ±6
+NVC-2,1H 이동 (저자 배정 NED),ppm,4.66,용매 · 기준 물질 미기재 · 600 MHz 기기,인쇄,p.5 · Fig. S16b,
+NVC-2,1H 이동 (저자 배정 NED),ppm,4.67,용매 · 기준 물질 미기재 · 600 MHz 기기,인쇄,p.5 · Fig. S16b,
+NVC-2,1H 이동 (저자 배정 NED),ppm,4.69,용매 · 기준 물질 미기재 · 600 MHz 기기,인쇄,p.5 · Fig. S16b,
+NVC-2,확대 창의 봉우리,ppm,4.686,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+NVC-2,확대 창의 봉우리,ppm,4.675,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+NVC-2,확대 창의 봉우리,ppm,4.661,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+NVC-2,확대 창의 봉우리,ppm,4.648,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+NVC-0,확대 창의 봉우리,ppm,4.687,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+NVC-0,확대 창의 봉우리,ppm,4.674,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+LVC-0,확대 창의 봉우리,ppm,4.648,세로 눈금 미기재,판독,Fig. S16b,9점 평균 뒤 극대 · ±0.002
+NVC-0.5 5 사이클,확대 창의 봉우리,ppm,4.687,세로 눈금 미기재,판독,Fig. S18b,9점 평균 뒤 극대 · ±0.002
+NVC-0.5 5 사이클,확대 창의 봉우리,ppm,4.674,세로 눈금 미기재,판독,Fig. S18b,9점 평균 뒤 극대 · ±0.002
+NVC-0.5 5 사이클,확대 창의 봉우리,ppm,4.661,세로 눈금 미기재,판독,Fig. S18b,9점 평균 뒤 극대 · ±0.002
+NVC-0.5 50 사이클,확대 창의 봉우리,ppm,4.686,세로 눈금 미기재,판독,Fig. S18b,9점 평균 뒤 극대 · ±0.002
+NVC-0.5 50 사이클,확대 창의 봉우리,ppm,4.674,세로 눈금 미기재,판독,Fig. S18b,9점 평균 뒤 극대 · ±0.002
+NVC-0.5 50 사이클,확대 창의 봉우리,ppm,4.66,세로 눈금 미기재,판독,Fig. S18b,9점 평균 뒤 극대 · ±0.002
+NVC-0,4.54 ppm 봉우리 / 7.28 ppm 봉우리 높이,비,0.54,선 높이 (넓이 아님),판독,Fig. S16a,±0.03
+NVC-2 (NVC-0 · LVC-0 · NVC-0.5 두 때도 같음),센 봉우리의 자리,ppm,4.54,용매 · 기준 물질 미기재,판독,Fig. S16a · S18a,축 눈금에 맞춘 화소 중심 4.542–4.543 · ±0.01 · EC 로 보임 (원문은 말하지 않음)
+NVC-2,4.54 ppm 봉우리 / 7.28 ppm 봉우리 높이,비,1.26,선 높이 (넓이 아님),판독,Fig. S16a,±0.03
+LVC-0,4.54 ppm 봉우리 / 7.28 ppm 봉우리 높이,비,0.38,선 높이 (넓이 아님),판독,Fig. S16a,±0.03
+LVC-2,4.54 ppm 봉우리 / 7.28 ppm 봉우리 높이,비,0.15,선 높이 (넓이 아님),판독,Fig. S16a,±0.03
+NVC-0.5 5 사이클,4.54 ppm 봉우리 / 7.28 ppm 봉우리 높이,비,0.71,선 높이 (넓이 아님),판독,Fig. S18a,±0.03
+NVC-0.5 50 사이클,4.54 ppm 봉우리 / 7.28 ppm 봉우리 높이,비,0.43,선 높이 (넓이 아님),판독,Fig. S18a,±0.03
+EC/DMC + VC 10 wt%,Na+-O(VC) 배위수,개,0.68,MD 298.15 K · 자름 = g(r) 첫 극소,인쇄,p.6 · Fig. 5c,
+EC/DMC + VC 10 wt%,Na+-O(VC) g(r) 첫 봉우리,Å,2.16,MD 298.15 K,판독,Fig. 5c,±0.05
+EC/DMC + VC 10 wt%,Na+-O(VC) 배위수 · r = 3.0 Å,개,0.63,MD 298.15 K,판독,Fig. 5c,±0.02
+EC/DMC + VC 10 wt%,Na+-O(VC) 배위수 · r = 4.0 Å,개,0.68,MD 298.15 K,판독,Fig. 5c,±0.02

@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 17편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 18편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -35,7 +35,7 @@
 | `lahtinen2026_nabob_tep_additives_formation_protocol_sib` | 카보네이트가 아닌 0.35 M NaBOB (소듐 비스(옥살레이토)보레이트) / TEP (트라이에틸 포스페이트) 전해질에 첨가제 다섯을 2 wt% 넣은 소듐 온전지 — 하드카본의 첫 훑기에서 염보다 먼저 환원이 시작하는 것은 DTD (1,3,2-다이옥사싸이올레인 2,2-다이옥사이드 · 글 ≈ 1.5 V ↔ 염의 시작 fig | exp | 2026-12-30 | 🖼 47 |
 | `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
 
-## 환원 전위 · 분해 경로 (DFT) (10편)
+## 환원 전위 · 분해 경로 (DFT) (11편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@
 | `hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc` | NaPF₆ 가 Na⁺ 곁에서 전자를 둘 받아 PF₃ + 3 NaF 로 가는 길을 계산해 SEI 의 kMC 에 넣었더니 안쪽 Na₂CO₃ · 바깥 NaF 의 층이 나왔다 — 다만 첫 P–F 가 끊기는 장벽 5.26 kcal/mol 의 전이 상태에는 본문이 까닭으로 든 셋째 Na⁺ 가 없고, 층의 조성은 크기를 조절한 앞 계 | DFT+kMC | 2026-12-30 | 🖼 55 |
 | `kim2026_pc_reduction_defective_hard_carbon_na_dft` | 표 2 의 0 을 그래핀 조각 (C₄₈H₁₈) 에 붙은 Na–PC 착물로 읽으면 PC 가 NaCO₃ + C₃H₆ 로 깨지는 1전자 반응은 +4.05 ~ +23.90, Na₂CO₃ + C₃H₆ 로 깨지는 2전자 반응은 −0.36 ~ −44.29 kcal/mol 이다 (B3LYP/6-31G · SMD · ΔG 298.15 K | DFT | 2026-12-30 | 🖼 38 |
 | `kumar2016_ec_vc_fec_reduction_na_ion_sei_dft` | EC–Na⁺ 에 전자 하나를 넣는 자유 에너지는 연속 용매 속 −52.65 kcal/mol, C_E–O_C 고리 열림 장벽은 4.50 kcal/mol 이다 — 다만 가장 낮은 상태는 전자가 EC 가 아니라 소듐에 앉은 꼴이고, 첨가제 이합체와 용매화 값은 기체 상태다 — Kumar et al. (Chem. Mater. 2 | DFT | 2026-12-30 | 🖼 34 |
+| `li2025_additive_effectiveness_electrostatic_potential_vc_reduction_sib` | 첨가제가 소듐 전지에서도 듣는지를 '전자 하나를 받은 분자의 정전기 퍼텐셜이 Li⁺ 곁과 비슷한가' 로 가르자는 제안 — 네 분자의 판정이 셀 결과와 다 맞지만, 계산을 먼저 하고 셀로 시험했다고 적은 것은 Chl (염소가 든 VC 유도체) 하나뿐이고 VC · DFEC · FEC 는 이미 알려진 결과를 뒤에 설명한 것이다 | mixed | 2026-12-30 | 🖼 57 |
 | `liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft` | DFT Research into the Reduction Mechanism for the Solvent/Additive in a Sodium-Ion Battery — Liu et al. (ChemSusChem 2017 · 10 · 786–796) — 여섯 분자의 분해 경로는 자세하지만 전위는 없고, 카보네이트끼리의 1전자 | DFT | 2026-12-30 | 🖼 40 |
 | `purushotham2016_fec_dfec_pc_reduction_na_smd_dft` | Na⁺ 곁의 PC · FEC · DFEC 가 전자를 하나 받은 뒤 첫 고리 열림 장벽은 FEC 7.05 (카보닐 쪽 C–O) < PC 11.70 < DFEC 15.13 kcal/mol (둘 다 알킬 쪽 C–O · DFEC 는 출발 상태의 꼴도 다름 · B3LYP · 기체 ΔE) — 첨가제 둘이 PC 보다 먼저 환원된다는  | DFT | 2026-12-30 | 🖼 39 |
 | `tasaki2005_carbonate_reduction_li_edc_pdc_dft_md` | Solvent Decompositions and Physical Properties of Decomposition Compounds in Li-Ion Battery Electrolytes Studied by DFT Calculations and Molecular Dynamics Simulations — Tasaki (J. | DFT+MD | 2026-12-30 | 🖼 59 |
