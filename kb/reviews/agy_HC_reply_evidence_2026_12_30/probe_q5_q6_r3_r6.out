@@ -1,0 +1,144 @@
+==============================================================================
+Q5, Q6, Q7 & Q8 AUDIT: R3-R6 CONSISTENCY, CHANGES A-C, BUDGET & LAYERS
+==============================================================================
+
+[Q5.1] EXACT R6 TESTED-PAIR ANATOMY: 3x3x3 (WHAT STAGE 2 TESTS) vs 4x4x4 (WHAT RANKED STAGE 1)
+
+  --- Stage-2 Top 5 {Zn,Al,Ga,Mg,Cl} ---
+  Cell 3x3x3: tested pairs (|dE_eff| > 0.05) = 6/10
+    TESTED  : [('Zn<Cl', 0.13213), ('Mg<Cl', 0.1333), ('Zn<Al', 0.13917), ('Mg<Al', 0.14034), ('Zn<Ga', 0.14523), ('Mg<Ga', 0.1464)]
+    UNTESTED: [('Mg<Zn', 0.00117), ('Al<Ga', 0.00606), ('Cl<Al', 0.00704), ('Cl<Ga', 0.0131)]
+  Cell 4x4x4: tested pairs (|dE_eff| > 0.05) = 7/10
+    TESTED  : [('Ga<Cl', 0.07218), ('Al<Cl', 0.07511), ('Mg<Cl', 0.09589), ('Zn<Mg', 0.10397), ('Zn<Al', 0.12474), ('Zn<Ga', 0.12767), ('Zn<Cl', 0.19985)]
+    UNTESTED: [('Al<Ga', 0.00293), ('Mg<Al', 0.02077), ('Mg<Ga', 0.0237)]
+
+  --- With Change C (+Br) {Zn,Al,Ga,Mg,Cl,Br} ---
+  Cell 3x3x3: tested pairs (|dE_eff| > 0.05) = 10/15
+    TESTED  : [('Br<Al', 0.05132), ('Br<Ga', 0.05738), ('Zn<Br', 0.08785), ('Mg<Br', 0.08902), ('Zn<Cl', 0.13213), ('Mg<Cl', 0.1333), ('Zn<Al', 0.13917), ('Mg<Al', 0.14034), ('Zn<Ga', 0.14523), ('Mg<Ga', 0.1464)]
+    UNTESTED: [('Mg<Zn', 0.00117), ('Al<Ga', 0.00606), ('Cl<Al', 0.00704), ('Cl<Ga', 0.0131), ('Br<Cl', 0.04428)]
+  Cell 4x4x4: tested pairs (|dE_eff| > 0.05) = 9/15
+    TESTED  : [('Mg<Br', 0.05485), ('Ga<Cl', 0.07218), ('Al<Cl', 0.07511), ('Mg<Cl', 0.09589), ('Zn<Mg', 0.10397), ('Zn<Al', 0.12474), ('Zn<Ga', 0.12767), ('Zn<Br', 0.15882), ('Zn<Cl', 0.19985)]
+    UNTESTED: [('Al<Ga', 0.00293), ('Mg<Al', 0.02077), ('Mg<Ga', 0.0237), ('Ga<Br', 0.03115), ('Al<Br', 0.03408), ('Br<Cl', 0.04104)]
+
+[Q5.2] EXPLICIT ADVERSARIAL ERROR VECTORS DEMONSTRATING R3 vs R6 INCONSISTENCY (TOP 5, 3x3x3)
+  Adversarial Case 1 (ALL 5 PASS R3, YET ALL 6/6 R6 PAIRS FLIP):
+    max|dE2|=0.08<=0.10, max|dE3_far|=0.08<=0.10 => R3_all_pass=True | R6 flips=6/6: [('Zn', 'Al'), ('Zn', 'Ga'), ('Zn', 'Cl'), ('Mg', 'Al'), ('Mg', 'Ga'), ('Mg', 'Cl')]
+    DFT E_eff_3x3x3: {'Cl': 0.561, 'Al': 0.568, 'Ga': 0.5741, 'Mg': 0.6677, 'Zn': 0.6689}
+  Adversarial Case 2 (ALL 5 FAIL R3 by +0.15 eV, YET R6 SAYS 'ORDER HOLDS'):
+    R3_fail_count=5/5 | R6 flips=0/6
+  Adversarial Case 3 (Mg beats Zn by 0.08 eV & Cl beats Al/Ga by 0.05-0.08 eV, YET R3=ALL PASS & R6='ORDER HOLDS'):
+    max|dE2|=0.036, max|dE3|=0.036 => R3_all_pass=True | R6 flips=0/6
+    DFT E_eff_3x3x3 order: [('Mg', 0.4997), ('Zn', 0.5809), ('Cl', 0.6), ('Ga', 0.6501), ('Al', 0.68)]
+
+[Q5.3] 50,000-TRIAL MONTE CARLO: R3 vs R6 AGREEMENT & CONTRADICTION RATES
+
+  --- Monte Carlo (50,000 trials) on Top 5 (Zn,Al,Ga,Mg,Cl) (R6 pairs in 3x3x3=6, in 4x4x4=7) ---
+    [Uniform inside R3 box: |dE2|<=0.10, |dE3|<=0.10 — 100% PASS R3]
+      P(R6_3x3x3 contradicted | ALL PASS R3)                 =  21.62%
+      P(implied 4x4x4 pair flips | R6_3x3x3 says 'holds')    =  28.78%
+      P(Zn loses to Mg by >0.05 in 4x4x4 | R6_3x3x3 'holds') =   5.37%
+    [Gaussian sigma=0.05 eV] P(all R3 pass)=52.27% | P(R6 flips | all R3 pass)= 7.30% | P(R6 holds | >=1 R3 fail)=81.02% | P(4x4x4 flips | R6_333 holds)=21.83%
+    [Gaussian sigma=0.07 eV] P(all R3 pass)= 9.76% | P(R6 flips | all R3 pass)=13.24% | P(R6 holds | >=1 R3 fail)=66.33% | P(4x4x4 flips | R6_333 holds)=34.17%
+    [Gaussian sigma=0.10 eV] P(all R3 pass)= 0.48% | P(R6 flips | all R3 pass)=18.60% | P(R6 holds | >=1 R3 fail)=48.77% | P(4x4x4 flips | R6_333 holds)=43.92%
+    [Correlated sys(0.08)+ind(0.04)] P(>=1 R3 fail)=82.48% | P(R6 holds | >=1 R3 fail)=94.92% | P(R6 holds | ALL R3 fail)=95.42%
+
+  --- Monte Carlo (50,000 trials) on Top 6 (+Br) (R6 pairs in 3x3x3=10, in 4x4x4=9) ---
+    [Uniform inside R3 box: |dE2|<=0.10, |dE3|<=0.10 — 100% PASS R3]
+      P(R6_3x3x3 contradicted | ALL PASS R3)                 =  53.09%
+      P(implied 4x4x4 pair flips | R6_3x3x3 says 'holds')    =  35.54%
+      P(Zn loses to Mg by >0.05 in 4x4x4 | R6_3x3x3 'holds') =   4.23%
+    [Gaussian sigma=0.05 eV] P(all R3 pass)=45.54% | P(R6 flips | all R3 pass)=31.80% | P(R6 holds | >=1 R3 fail)=52.07% | P(4x4x4 flips | R6_333 holds)=26.97%
+    [Gaussian sigma=0.07 eV] P(all R3 pass)= 6.00% | P(R6 flips | all R3 pass)=43.06% | P(R6 holds | >=1 R3 fail)=36.19% | P(4x4x4 flips | R6_333 holds)=41.00%
+    [Gaussian sigma=0.10 eV] P(all R3 pass)= 0.16% | P(R6 flips | all R3 pass)=46.84% | P(R6 holds | >=1 R3 fail)=21.97% | P(4x4x4 flips | R6_333 holds)=52.35%
+    [Correlated sys(0.08)+ind(0.04)] P(>=1 R3 fail)=84.84% | P(R6 holds | >=1 R3 fail)=74.00% | P(R6 holds | ALL R3 fail)=75.84%
+
+==============================================================================
+[Q6] STAGE-2 EXACT JOB COUNT, COMPETING PHASES, ESCAPE-HOP WASTE & CHANGES A-C
+==============================================================================
+
+  --- Current Stage-2 Top 5 {Zn,Al,Ga,Mg,Cl} ---
+  Competing phases total=6 | already in Stage-0=1 (['mp-1153']) | NEW VC jobs=5 (cap <= 10):
+    mp-10695     ZnS        nat= 2 (<=81:True) est_nelec= 26 (<=400:True) n_fu=1 used_by=['Zn_8c']
+    mp-1106183   LiAlS2     nat=16 (<=81:True) est_nelec= 72 (<=400:True) n_fu=4 used_by=['Al_8c']
+    mp-1185319   LiCl       nat= 4 (<=81:True) est_nelec= 20 (<=400:True) n_fu=2 used_by=['Cl_4a']
+    mp-1315      MgS        nat= 2 (<=81:True) est_nelec= 16 (<=400:True) n_fu=1 used_by=['Mg_8c']
+    mp-3647      LiGaS2     nat=16 (<=81:True) est_nelec=136 (<=400:True) n_fu=4 used_by=['Ga_8c']
+  Per-dopant job breakdown (matching li2s_stage2.py jobs_of):
+    Zn_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.0328), ESC=0/0 (no escape hop), FAR=1, SCF+NSCF=2 | near<0.10eV=2
+    Al_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.0364), ESC=1/2 (non-binding by 0.279 (3x3x3) / 0.237 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=3
+    Ga_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.0247), ESC=1/2 (non-binding by 0.279 (3x3x3) / 0.234 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=2
+    Mg_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.1169), ESC=1/1 (non-binding by 0.129 (3x3x3) / 0.236 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=0
+    Cl_4a : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.2644), ESC=1/1 (non-binding by 0.274 (3x3x3) / 0.346 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=0
+  TOTAL JOBS = 59: CAL=2, relax=17 (targets 15 + controls 2), SP=23 (CAL 2 + SEC 5 + ESC 4 + FAR 5 + B0 7), VC=5, SCF=7, NSCF=7
+  Estimated GPU-h (prereg L49 bounds): 12.4 - 40.2 GPU-h (cap = 60 GPU-h)
+  Non-binding ESC SP jobs: 4 jobs = 0.72 - 1.68 GPU-h
+  Internal gap controls (Cu_8c, I_4a): 6 jobs = 1.84 - 5.56 GPU-h
+
+  --- With Change C (+Br) {Zn,Al,Ga,Mg,Cl,Br} ---
+  Competing phases total=7 | already in Stage-0=1 (['mp-1153']) | NEW VC jobs=6 (cap <= 10):
+    mp-10695     ZnS        nat= 2 (<=81:True) est_nelec= 26 (<=400:True) n_fu=1 used_by=['Zn_8c']
+    mp-1106183   LiAlS2     nat=16 (<=81:True) est_nelec= 72 (<=400:True) n_fu=4 used_by=['Al_8c']
+    mp-1185319   LiCl       nat= 4 (<=81:True) est_nelec= 20 (<=400:True) n_fu=2 used_by=['Cl_4a']
+    mp-1315      MgS        nat= 2 (<=81:True) est_nelec= 16 (<=400:True) n_fu=1 used_by=['Mg_8c']
+    mp-3647      LiGaS2     nat=16 (<=81:True) est_nelec=136 (<=400:True) n_fu=4 used_by=['Ga_8c']
+    mp-976280    LiBr       nat= 4 (<=81:True) est_nelec= 20 (<=400:True) n_fu=2 used_by=['Br_4a']
+  Per-dopant job breakdown (matching li2s_stage2.py jobs_of):
+    Zn_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.0328), ESC=0/0 (no escape hop), FAR=1, SCF+NSCF=2 | near<0.10eV=2
+    Al_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.0364), ESC=1/2 (non-binding by 0.279 (3x3x3) / 0.237 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=3
+    Ga_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.0247), ESC=1/2 (non-binding by 0.279 (3x3x3) / 0.234 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=2
+    Mg_8c : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.1169), ESC=1/1 (non-binding by 0.129 (3x3x3) / 0.236 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=0
+    Cl_4a : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.2644), ESC=1/1 (non-binding by 0.274 (3x3x3) / 0.346 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=0
+    Br_4a : relax=3 (CSTAR+REL+FAREND), SECOND=1 (dE=0.2224), ESC=1/1 (non-binding by 0.249 (3x3x3) / 0.322 eV (4x4x4)), FAR=1, SCF+NSCF=2 | near<0.10eV=0
+  TOTAL JOBS = 68: CAL=2, relax=20 (targets 18 + controls 2), SP=26 (CAL 2 + SEC 6 + ESC 5 + FAR 6 + B0 7), VC=6, SCF=8, NSCF=8
+  Estimated GPU-h (prereg L49 bounds): 14.5 - 47.0 GPU-h (cap = 60 GPU-h)
+  Non-binding ESC SP jobs: 5 jobs = 0.90 - 2.10 GPU-h
+  Internal gap controls (Cu_8c, I_4a): 6 jobs = 1.84 - 5.56 GPU-h
+
+  COST TRADE-OFF FOR CHANGES A, B, C:
+    Change A (all configs <0.10 eV for top 5): +4 81-atom SP jobs (+0.72 to +1.68 GPU-h)
+    Change B (4x4x4 Gamma-only SP for Zn/Mg C*+rel = 4 SPs; RAM est 19.77 GB): +4 Gamma-SP jobs (~1.2 - 4.0 GPU-h)
+    Deferring/dropping the 4 non-binding ESC SP jobs (Top 5) saves 4 jobs (0.72 - 1.68 GPU-h) — paying for ALL 4 Change-A SPs 1-for-1 AND eliminating false R2 halts on non-binding hops!
+    Deferring the 2 internal gap controls (Cu_8c, I_4a: 6 jobs, 1.84 - 5.56 GPU-h) MORE than pays for Change B (+4 Gamma-SPs, ~1.2 - 4.0 GPU-h)!
+    Change C (add 6th dopant Br_4a): +8 jobs (3 relax + 1 SEC + 1 ESC + 1 FAR + 1 SCF + 1 NSCF) + 1 new VC (LiBr__mp-976280, nat=4, est_nelec=20) = +9 jobs (+1.9 to +6.8 GPU-h)
+
+==============================================================================
+[Q7] LAYER THRESHOLDS (0.261 / 1.0 eV): meV/atom SCALE & CONFIGURATIONAL ENTROPY
+==============================================================================
+
+  [Q7.1] Conversion to meV/atom (81-atom 3x3x3 cell vs 192-atom 4x4x4 cell vs Sun et al. 2016 ~50-100 meV/atom):
+  Item                          eV/cluster  meV/at (81)  meV/at (192)  meV/at @x=2%  meV/at @x=5%
+  Layer-1 cutoff (0.261 eV)         0.2610         3.22          1.36          1.74          4.35
+  Layer-2 ceiling (1.000 eV)        1.0000        12.35          5.21          6.67         16.67
+  Zn_8c (rank 1, L2)                0.4914         6.07          2.56          3.28          8.19
+  Mg_8c (rank 4, L2)                0.5151         6.36          2.68          3.43          8.59
+  Cl_4a (rank 5, L2)                0.7483         9.24          3.90          4.99         12.47
+  Br_4a (rank 6, L2)                0.7550         9.32          3.93          5.03         12.58
+  Al_8c (rank 2, L2)                0.8995        11.11          4.68          6.00         14.99
+  Ga_8c (rank 3, L2@3, L3@4)        0.9872        12.19          5.14          6.58         16.45
+  I_4a (internal, L3)               1.0092        12.46          5.26          6.73         16.82
+  In_8c (excluded, L3)              1.0356        12.78          5.39          6.90         17.26
+  Cu+I (exp ref, L3)                1.0742        13.26          5.60          7.16         17.90
+  Zr_8c (exp ref, L3)               1.5361        18.96          8.00         10.24         25.60
+
+  [Q7.2] Missing Configurational Entropy & Mass-Action Solubility Formula at T_ref = 773 K (x_fu = 0.02):
+  k_B * 773 K = 0.066612 eV | Card formula (k_V=0, g=1): kT * ln(1/0.02) = 0.26059 eV
+
+  (a) Associated neutral defect complex with orientational degeneracy g_c: x = g_c * exp(-E1 / kT) => E1_max = kT * ln(g_c / x):
+    k_V=0 (Se_4a, x_S=0.02, g=1)                : E1_max(773K) = 0.2606 eV  (vs card 0.261 eV: -0.0004 eV)
+    k_V=0 (Ag/Cu_8c, x_Li=0.01, g=1)            : E1_max(773K) = 0.3068 eV  (vs card 0.261 eV: +0.0458 eV)
+    k_V=1 (Mg_8c 1st-shell, x_Li=0.01, g=6)     : E1_max(773K) = 0.4261 eV  (vs card 0.261 eV: +0.1651 eV)
+    k_V=1 (Cl/Br_4a 1st-shell, x_S=0.02, g=8)   : E1_max(773K) = 0.3991 eV  (vs card 0.261 eV: +0.1381 eV)
+    k_V=1 (Zn_8c 2nd-shell, x_Li=0.01, g=12)    : E1_max(773K) = 0.4723 eV  (vs card 0.261 eV: +0.2113 eV)
+    k_V=2 (Al/Ga_8c+2V dimer, x_Li=0.01, g=24)  : E1_max(773K) = 0.5185 eV  (vs card 0.261 eV: +0.2575 eV)
+
+  (b) Fully dissociated defects: x_dop * (f_V)^k_V = exp(-E1_dissoc / kT), where f_V = k_V * x_Li (at x_fu=0.02 => x_Li=0.01, x_S=0.02):
+    k_V=0 (Se_4a, x_S=0.02)               : E1_dissoc_max(773K) = 0.2606 eV | at 1000K = 0.3371 eV | if sum(E_b)~0.00 -> E1(C*)_max(773K) ~ +0.261 eV
+    k_V=1 (8c M2+, x_Li=0.01, f_V=0.01)   : E1_dissoc_max(773K) = 0.6135 eV | at 1000K = 0.7937 eV | if sum(E_b)~0.28 -> E1(C*)_max(773K) ~ +0.334 eV
+    k_V=1 (4a X-,  x_S=0.02,  f_V=0.01)   : E1_dissoc_max(773K) = 0.5673 eV | at 1000K = 0.7340 eV | if sum(E_b)~0.40 -> E1(C*)_max(773K) ~ +0.167 eV
+    k_V=2 (8c M3+, x_Li=0.01, f_V=0.02)   : E1_dissoc_max(773K) = 0.8279 eV | at 1000K = 1.0711 eV | if sum(E_b)~0.70 -> E1(C*)_max(773K) ~ +0.128 eV
+    k_V=3 (8c M4+, x_Li=0.01, f_V=0.03)   : E1_dissoc_max(773K) = 1.0075 eV | at 1000K = 1.3034 eV | if sum(E_b)~1.30 -> E1(C*)_max(773K) ~ -0.293 eV
+    k_V=4 (8c M5+, x_Li=0.01, f_V=0.04)   : E1_dissoc_max(773K) = 1.1644 eV | at 1000K = 1.5064 eV | if sum(E_b)~2.00 -> E1(C*)_max(773K) ~ -0.836 eV
+
+  Key insight: Even the card's own Layer-1 threshold (0.261 eV) ONLY matches k_V=0, g=1 (which is why ONLY k_V=0 Se, Ag, Cu entered Layer 1!).
+  For k_V=1,2 bound complexes at 773 K, orientational degeneracy alone shifts the 2% threshold from 0.261 eV to 0.38-0.47 eV;
+  and at x=2-5%, the 1.0 eV/cluster ceiling corresponds to only 6.7-16.7 meV/atom, well below Sun et al. (2016) sulfide metastability (~50-100 meV/atom).

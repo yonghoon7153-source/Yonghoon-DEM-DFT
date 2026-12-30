@@ -1,0 +1,430 @@
+================================================================================
+Q3 CELL-SIZE PHYSICS, EWALD 1/L AUDIT, AND TEST B AUDIT
+================================================================================
+
+[HOST LATTICE]
+  a_uma (from ctl:undoped) = 5.705172 A  (a_prim = 4.034166 A)
+  a_dft (from V_PRIM_DFT)  = 5.705171 A  (a_prim = 4.034165 A)
+  E(host:Li2S prim)        = -12.00134817 eV/fu
+  E(ctl:undoped 3x3x3)/27  = -12.00134768 eV/fu (diff = 4.932e-07)
+  Stress(ctl:undoped 3x3x3)= P=-0.149896 GPa, |dev|=0.000002 GPa
+  37 * E(host:Li2S prim)   = -444.04988245 eV  (4x4x4 has 64 fu vs 3x3x3 27 fu -> +37 fu)
+
+[EWALD VERIFICATION]
+  NaCl Madelung alpha_M    = 1.747564594633 (exact: 1.747564594633)
+  Alpha invariance diff    = 2.842e-14 eV
+  CaF2/Li2S Madelung/fu    = 5.038784879849 (exact: 5.038784888...)
+
+[SUPERCELL GEOMETRY: PRIMITIVE FCC n x n x n]
+  n=3 ( 81 atoms): |a_i| = 12.1025 A, V = 1253.46 A^3, max MIC d(8c-8c) = 8.5578 A, max MIC d(4a-8c) = 7.4112 A
+  n=4 (192 atoms): |a_i| = 16.1367 A, V = 2971.16 A^3, max MIC d(8c-8c) = 11.4103 A, max MIC d(4a-8c) = 10.1858 A
+  n=6 (648 atoms): |a_i| = 24.2050 A, V = 10027.67 A^3, max MIC d(8c-8c) = 17.1155 A, max MIC d(4a-8c) = 15.8184 A
+
+================================================================================
+PART 1: EXACT STAGE-1 DECOMPOSITION (3x3x3 vs 4x4x4) — [EVIDENCE-ONLY NUMBERS]
+================================================================================
+
+--- Zn_8c (site=8c, k_V=1, formal q_dop=+1) ---
+  3x3x3 C* orbit: 8c+1V|n3|X-|V27 | V=(27,), shells=[3], d_ideal(M-V)=[4.9408] A
+  4x4x4 C* orbit: 8c+1V|n4|X-|V064 | V=(64,), shells=[3], d_ideal(M-V)=[4.9408] A
+  embed info: {'beyond_second_shell': [27], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel winner: w=27->53 orbit=8c+1V|n3|X-|V53 | V=(53,), shells=[7], d_ideal(M-V)=[8.5578] A, far={'is_self': False, 'd_min_A': 8.557756604493544, 'n_tied_maxmin': 1, 'n_tied_after_sum': 1}
+  4x4x4 rel winner: w=64->42 orbit=8c+1V|n4|X-|V042 | V=(42,), shells=[12], d_ideal(M-V)=[11.4103] A, far={'is_self': False, 'd_min_A': 11.410342139324726, 'n_tied_maxmin': 1, 'n_tied_after_sum': 1}
+  [EVIDENCE-ONLY] E(C*,3)=-318.395258, E(C*,4)=-762.385356, dE_cell(C*, 3->4) = +0.059785 eV
+  [EVIDENCE-ONLY] E(rel,3)=-318.179960, E(rel,4)=-762.162627, dE_cell(rel, 3->4) = +0.067215 eV
+  [EVIDENCE-ONLY] E2(3)=-0.215299, E2(4)=-0.222729, d(-E2, 3->4) = +0.007430 eV  (= dE_rel - dE_cstar = +0.007430 eV)
+  [EVIDENCE-ONLY] n=3 E3: n_esc=0, esc_min=None, far_KRA=0.293561393720438, far_asym=[0.02879951770887601]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=0, esc_min=None, far_KRA=0.28830930896504015, far_asym=[0.009952029387704897]
+  [EVIDENCE-ONLY] E_eff(3)=0.508860, E_eff(4)=0.511038, dE_eff(3->4)=+0.002178 eV
+  Stress C*:  3x3x3 P=-0.0432 GPa (|dev|=0.0055), 4x4x4 P=-0.1053 GPa (|dev|=0.0052)
+  Stress rel: 3x3x3 P=-0.0260 GPa (|dev|=0.0000), 4x4x4 P=-0.0894 GPa (|dev|=0.0000)
+  Relax C*@3    : dop_dr=0.0042 A, max_dr=0.1974 A (Li at r=6.99 A), rms(r<3)=0.0770, rms(3-5)=0.0542, rms(r>=5)=0.0672 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.3332/2.3868/2.4047 A
+  Relax C*@4    : dop_dr=0.0048 A, max_dr=0.1674 A (Li at r=6.99 A), rms(r<3)=0.0750, rms(3-5)=0.0472, rms(r>=5)=0.0310 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.3214/2.3921/2.4156 A
+  Relax rel@3   : dop_dr=0.0000 A, max_dr=0.2186 A (Li at r=5.71 A), rms(r<3)=0.0992, rms(3-5)=0.0467, rms(r>=5)=0.0952 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4064/2.4064/2.4064 A
+  Relax rel@4   : dop_dr=0.0000 A, max_dr=0.2039 A (Li at r=8.56 A), rms(r<3)=0.0799, rms(3-5)=0.0405, rms(r>=5)=0.0505 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4012/2.4012/2.4012 A
+
+--- Al_8c (site=8c, k_V=2, formal q_dop=+2) ---
+  3x3x3 C* orbit: 8c+2V|n3|X-|V27.31 | V=(27, 31), shells=[3, 1], d_ideal(M-V)=[4.9408, 2.8526] A
+  4x4x4 C* orbit: 8c+2V|n4|X-|V064.069 | V=(64, 69), shells=[3, 1], d_ideal(M-V)=[4.9408, 2.8526] A
+  embed info: {'beyond_second_shell': [27], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel winner: w=27->10 orbit=8c+2V|n3|X-|V04.36 | V=(10, 31), shells=[6, 1], d_ideal(M-V)=[6.9874, 2.8526] A, far={'is_self': False, 'd_min_A': 6.378575167515116, 'n_tied_maxmin': 8, 'n_tied_after_sum': 8}
+    all rel@3: w=27->10 E=-317.852067 E2=-0.348707
+    all rel@3: w=31->13 E=-317.834769 E2=-0.366005
+  4x4x4 rel winner: w=64->26 orbit=8c+2V|n4|X-|V026.069 | V=(26, 69), shells=[9, 1], d_ideal(M-V)=[9.0207, 2.8526] A, far={'is_self': False, 'd_min_A': 9.020667510516114, 'n_tied_maxmin': 8, 'n_tied_after_sum': 8}
+    all rel@4: w=64->26 E=-761.853156 E2=-0.343386
+    all rel@4: w=69->42 E=-761.721420 E2=-0.475121
+  [EVIDENCE-ONLY] E(C*,3)=-318.200774, E(C*,4)=-762.196541, dE_cell(C*, 3->4) = +0.054115 eV
+  [EVIDENCE-ONLY] E(rel,3)=-317.852067, E(rel,4)=-761.853156, dE_cell(rel, 3->4) = +0.048794 eV
+  [EVIDENCE-ONLY] E2(3)=-0.348707, E2(4)=-0.343386, d(-E2, 3->4) = -0.005322 eV  (= dE_rel - dE_cstar = -0.005322 eV)
+  [EVIDENCE-ONLY] n=3 E3: n_esc=2, esc_min=0.3690703140234177, far_KRA=0.29932203305321536, far_asym=[0.0491727227737897]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=2, esc_min=0.39876001163588626, far_KRA=0.2923917192524641, far_asym=[0.019488941175268337]
+  [EVIDENCE-ONLY] E_eff(3)=0.648029, E_eff(4)=0.635777, dE_eff(3->4)=-0.012252 eV
+  Stress C*:  3x3x3 P=-0.0163 GPa (|dev|=0.1249), 4x4x4 P=-0.0908 GPa (|dev|=0.0576)
+  Stress rel: 3x3x3 P=+0.0403 GPa (|dev|=0.0861), 4x4x4 P=-0.0491 GPa (|dev|=0.0492)
+  Relax C*@3    : dop_dr=0.1102 A, max_dr=0.2609 A (S at r=2.47 A), rms(r<3)=0.1659, rms(3-5)=0.0851, rms(r>=5)=0.0719 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.2729/2.2873/2.3240 A
+  Relax C*@4    : dop_dr=0.1174 A, max_dr=0.2768 A (S at r=2.47 A), rms(r<3)=0.1683, rms(3-5)=0.0828, rms(r>=5)=0.0385 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.2732/2.2876/2.3301 A
+  Relax rel@3   : dop_dr=0.0957 A, max_dr=0.2128 A (Li at r=4.94 A), rms(r<3)=0.1558, rms(3-5)=0.1094, rms(r>=5)=0.0816 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.2711/2.2971/2.3228 A
+  Relax rel@4   : dop_dr=0.1011 A, max_dr=0.2330 A (Li at r=6.38 A), rms(r<3)=0.1731, rms(3-5)=0.0946, rms(r>=5)=0.0582 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.2697/2.2932/2.3187 A
+
+--- Ga_8c (site=8c, k_V=2, formal q_dop=+2) ---
+  3x3x3 C* orbit: 8c+2V|n3|X-|V27.31 | V=(27, 31), shells=[3, 1], d_ideal(M-V)=[4.9408, 2.8526] A
+  4x4x4 C* orbit: 8c+2V|n4|X-|V064.069 | V=(64, 69), shells=[3, 1], d_ideal(M-V)=[4.9408, 2.8526] A
+  embed info: {'beyond_second_shell': [27], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel winner: w=27->10 orbit=8c+2V|n3|X-|V04.36 | V=(10, 31), shells=[6, 1], d_ideal(M-V)=[6.9874, 2.8526] A, far={'is_self': False, 'd_min_A': 6.378575167515116, 'n_tied_maxmin': 8, 'n_tied_after_sum': 8}
+    all rel@3: w=27->10 E=-315.879207 E2=-0.359340
+    all rel@3: w=31->13 E=-315.867316 E2=-0.371231
+  4x4x4 rel winner: w=64->26 orbit=8c+2V|n4|X-|V026.069 | V=(26, 69), shells=[9, 1], d_ideal(M-V)=[9.0207, 2.8526] A, far={'is_self': False, 'd_min_A': 9.020667510516114, 'n_tied_maxmin': 8, 'n_tied_after_sum': 8}
+    all rel@4: w=64->26 E=-759.887670 E2=-0.345190
+    all rel@4: w=69->42 E=-759.747254 E2=-0.485607
+  [EVIDENCE-ONLY] E(C*,3)=-316.238547, E(C*,4)=-760.232860, dE_cell(C*, 3->4) = +0.055569 eV
+  [EVIDENCE-ONLY] E(rel,3)=-315.879207, E(rel,4)=-759.887670, dE_cell(rel, 3->4) = +0.041419 eV
+  [EVIDENCE-ONLY] E2(3)=-0.359340, E2(4)=-0.345190, d(-E2, 3->4) = -0.014150 eV  (= dE_rel - dE_cstar = -0.014150 eV)
+  [EVIDENCE-ONLY] n=3 E3: n_esc=2, esc_min=0.37534181390657295, far_KRA=0.29474568196258133, far_asym=[0.061087175185718934]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=2, esc_min=0.4046215677811915, far_KRA=0.2935149031785613, far_asym=[0.020420427156636833]
+  [EVIDENCE-ONLY] E_eff(3)=0.654086, E_eff(4)=0.638705, dE_eff(3->4)=-0.015381 eV
+  Stress C*:  3x3x3 P=+0.0237 GPa (|dev|=0.1065), 4x4x4 P=-0.0725 GPa (|dev|=0.0486)
+  Stress rel: 3x3x3 P=+0.0958 GPa (|dev|=0.0793), 4x4x4 P=-0.0263 GPa (|dev|=0.0458)
+  Relax C*@3    : dop_dr=0.1128 A, max_dr=0.2194 A (S at r=2.47 A), rms(r<3)=0.1469, rms(3-5)=0.0851, rms(r>=5)=0.0719 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.3017/2.3218/2.3699 A
+  Relax C*@4    : dop_dr=0.1212 A, max_dr=0.2364 A (S at r=2.47 A), rms(r<3)=0.1499, rms(3-5)=0.0834, rms(r>=5)=0.0389 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.3016/2.3223/2.3778 A
+  Relax rel@3   : dop_dr=0.1203 A, max_dr=0.2093 A (Li at r=4.94 A), rms(r<3)=0.1444, rms(3-5)=0.1111, rms(r>=5)=0.0813 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.2938/2.3295/2.3647 A
+  Relax rel@4   : dop_dr=0.1186 A, max_dr=0.2328 A (Li at r=6.38 A), rms(r<3)=0.1572, rms(3-5)=0.0967, rms(r>=5)=0.0582 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.2934/2.3266/2.3630 A
+
+--- Mg_8c (site=8c, k_V=1, formal q_dop=+1) ---
+  3x3x3 C* orbit: 8c+1V|n3|X-|V28 | V=(28,), shells=[1], d_ideal(M-V)=[2.8526] A
+  4x4x4 C* orbit: 8c+1V|n4|X-|V065 | V=(65,), shells=[1], d_ideal(M-V)=[2.8526] A
+  embed info: {'beyond_second_shell': [], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel winner: w=28->53 orbit=8c+1V|n3|X-|V53 | V=(53,), shells=[7], d_ideal(M-V)=[8.5578] A, far={'is_self': False, 'd_min_A': 8.557756604493544, 'n_tied_maxmin': 1, 'n_tied_after_sum': 1}
+  4x4x4 rel winner: w=65->42 orbit=8c+1V|n4|X-|V042 | V=(42,), shells=[12], d_ideal(M-V)=[11.4103] A, far={'is_self': False, 'd_min_A': 11.410342139324726, 'n_tied_maxmin': 1, 'n_tied_after_sum': 1}
+  [EVIDENCE-ONLY] E(C*,3)=-320.021228, E(C*,4)=-764.081762, dE_cell(C*, 3->4) = -0.010652 eV
+  [EVIDENCE-ONLY] E(rel,3)=-319.802485, E(rel,4)=-763.754616, dE_cell(rel, 3->4) = +0.097751 eV
+  [EVIDENCE-ONLY] E2(3)=-0.218742, E2(4)=-0.327146, d(-E2, 3->4) = +0.108403 eV  (= dE_rel - dE_cstar = +0.108403 eV)
+  [EVIDENCE-ONLY] n=3 E3: n_esc=1, esc_min=0.37857588577850265, far_KRA=0.2889444959328671, far_asym=[0.02012623797628521]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=1, esc_min=0.3787604060499916, far_KRA=0.2878579425250791, far_asym=[0.009273596143884788]
+  [EVIDENCE-ONLY] E_eff(3)=0.507687, E_eff(4)=0.615004, dE_eff(3->4)=+0.107317 eV
+  Stress C*:  3x3x3 P=+0.0424 GPa (|dev|=0.1015), 4x4x4 P=-0.0693 GPa (|dev|=0.0385)
+  Stress rel: 3x3x3 P=+0.1772 GPa (|dev|=0.0000), 4x4x4 P=-0.0140 GPa (|dev|=0.0000)
+  Relax C*@3    : dop_dr=0.1686 A, max_dr=0.1686 A (Mg at r=0.00 A), rms(r<3)=0.0956, rms(3-5)=0.0608, rms(r>=5)=0.0328 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4129/2.4624/2.5119 A
+  Relax C*@4    : dop_dr=0.1726 A, max_dr=0.1815 A (Li at r=5.71 A), rms(r<3)=0.1023, rms(3-5)=0.0660, rms(r>=5)=0.0196 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4139/2.4627/2.5114 A
+  Relax rel@3   : dop_dr=0.0000 A, max_dr=0.2443 A (Li at r=5.71 A), rms(r<3)=0.1324, rms(3-5)=0.0423, rms(r>=5)=0.1054 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4482/2.4482/2.4482 A
+  Relax rel@4   : dop_dr=0.0000 A, max_dr=0.2038 A (Li at r=8.56 A), rms(r<3)=0.1013, rms(3-5)=0.0397, rms(r>=5)=0.0511 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4476/2.4476/2.4476 A
+
+--- Cl_4a (site=4a, k_V=1, formal q_dop=+1) ---
+  3x3x3 C* orbit: 4a+1V|n3|X-|V00 | V=(0,), shells=[1], d_ideal(M-V)=[2.4704] A
+  4x4x4 C* orbit: 4a+1V|n4|X-|V000 | V=(0,), shells=[1], d_ideal(M-V)=[2.4704] A
+  embed info: {'beyond_second_shell': [], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel winner: w=0->13 orbit=4a+1V|n3|X-|V13 | V=(13,), shells=[4], d_ideal(M-V)=[7.4112] A, far={'is_self': False, 'd_min_A': 7.4112346188954685, 'n_tied_maxmin': 10, 'n_tied_after_sum': 10}
+  4x4x4 rel winner: w=0->26 orbit=4a+1V|n4|X-|V026 | V=(26,), shells=[7], d_ideal(M-V)=[10.1858] A, far={'is_self': False, 'd_min_A': 10.185767716646755, 'n_tied_maxmin': 8, 'n_tied_after_sum': 8}
+  [EVIDENCE-ONLY] E(C*,3)=-318.720774, E(C*,4)=-762.767246, dE_cell(C*, 3->4) = +0.003411 eV
+  [EVIDENCE-ONLY] E(rel,3)=-318.386944, E(rel,4)=-762.345704, dE_cell(rel, 3->4) = +0.091122 eV
+  [EVIDENCE-ONLY] E2(3)=-0.333831, E2(4)=-0.421542, d(-E2, 3->4) = +0.087711 eV  (= dE_rel - dE_cstar = +0.087711 eV)
+  [EVIDENCE-ONLY] n=3 E3: n_esc=1, esc_min=0.366893644876086, far_KRA=0.30715521756224007, far_asym=[0.003663179043087439]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=1, esc_min=0.36455336294909557, far_KRA=0.28934706055656534, far_asym=[0.0054936659383884034]
+  [EVIDENCE-ONLY] E_eff(3)=0.640986, E_eff(4)=0.710889, dE_eff(3->4)=+0.069903 eV
+  Stress C*:  3x3x3 P=-0.0333 GPa (|dev|=0.0447), 4x4x4 P=-0.0994 GPa (|dev|=0.0170)
+  Stress rel: 3x3x3 P=+0.1051 GPa (|dev|=0.0255), 4x4x4 P=-0.0457 GPa (|dev|=0.0029)
+  Relax C*@3    : dop_dr=0.1233 A, max_dr=0.1874 A (Li at r=4.73 A), rms(r<3)=0.1426, rms(3-5)=0.0688, rms(r>=5)=0.0180 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4779/2.5736/2.6058 A
+  Relax C*@4    : dop_dr=0.1382 A, max_dr=0.1858 A (Li at r=4.73 A), rms(r<3)=0.1430, rms(3-5)=0.0692, rms(r>=5)=0.0121 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4700/2.5726/2.6115 A
+  Relax rel@3   : dop_dr=0.0029 A, max_dr=0.2340 A (Li at r=4.73 A), rms(r<3)=0.1917, rms(3-5)=0.0775, rms(r>=5)=0.0715 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.6371/2.6602/2.6793 A
+  Relax rel@4   : dop_dr=0.0020 A, max_dr=0.2071 A (Li at r=7.41 A), rms(r<3)=0.1775, rms(3-5)=0.0391, rms(r>=5)=0.0486 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.6405/2.6479/2.6507 A
+
+--- Br_4a (site=4a, k_V=1, formal q_dop=+1) ---
+  3x3x3 C* orbit: 4a+1V|n3|X-|V00 | V=(0,), shells=[1], d_ideal(M-V)=[2.4704] A
+  4x4x4 C* orbit: 4a+1V|n4|X-|V000 | V=(0,), shells=[1], d_ideal(M-V)=[2.4704] A
+  embed info: {'beyond_second_shell': [], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel winner: w=0->13 orbit=4a+1V|n3|X-|V13 | V=(13,), shells=[4], d_ideal(M-V)=[7.4112] A, far={'is_self': False, 'd_min_A': 7.4112346188954685, 'n_tied_maxmin': 10, 'n_tied_after_sum': 10}
+  4x4x4 rel winner: w=0->26 orbit=4a+1V|n4|X-|V026 | V=(26,), shells=[7], d_ideal(M-V)=[10.1858] A, far={'is_self': False, 'd_min_A': 10.185767716646755, 'n_tied_maxmin': 8, 'n_tied_after_sum': 8}
+  [EVIDENCE-ONLY] E(C*,3)=-317.977319, E(C*,4)=-762.025038, dE_cell(C*, 3->4) = +0.002163 eV
+  [EVIDENCE-ONLY] E(rel,3)=-317.690416, E(rel,4)=-761.646490, dE_cell(rel, 3->4) = +0.093809 eV
+  [EVIDENCE-ONLY] E2(3)=-0.286903, E2(4)=-0.378548, d(-E2, 3->4) = +0.091646 eV  (= dE_rel - dE_cstar = +0.091646 eV)
+  [EVIDENCE-ONLY] n=3 E3: n_esc=1, esc_min=0.34753810027984855, far_KRA=0.3098058039773832, far_asym=[0.0029909162654462307]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=1, esc_min=0.3474702039444537, far_KRA=0.2913046251336482, far_asym=[0.0015110221272607305]
+  [EVIDENCE-ONLY] E_eff(3)=0.596708, E_eff(4)=0.669853, dE_eff(3->4)=+0.073145 eV
+  Stress C*:  3x3x3 P=+0.1591 GPa (|dev|=0.1209), 4x4x4 P=-0.0174 GPa (|dev|=0.0503)
+  Stress rel: 3x3x3 P=+0.2968 GPa (|dev|=0.0235), 4x4x4 P=+0.0507 GPa (|dev|=0.0054)
+  Relax C*@3    : dop_dr=0.0376 A, max_dr=0.1923 A (Li at r=4.73 A), rms(r<3)=0.1835, rms(3-5)=0.0729, rms(r>=5)=0.0191 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.5940/2.6371/2.6451 A
+  Relax C*@4    : dop_dr=0.0512 A, max_dr=0.1895 A (Li at r=2.47 A), rms(r<3)=0.1857, rms(3-5)=0.0735, rms(r>=5)=0.0129 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.5895/2.6377/2.6507 A
+  Relax rel@3   : dop_dr=0.0003 A, max_dr=0.2585 A (Li at r=2.47 A), rms(r<3)=0.2402, rms(3-5)=0.0816, rms(r>=5)=0.0714 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.6878/2.7091/2.7264 A
+  Relax rel@4   : dop_dr=0.0004 A, max_dr=0.2432 A (Li at r=2.47 A), rms(r<3)=0.2422, rms(3-5)=0.0522, rms(r>=5)=0.0536 A
+    X-Li (7/8 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.7067/2.7125/2.7138 A
+
+--- Zr_8c (site=8c, k_V=3, formal q_dop=+3) ---
+  3x3x3 C* orbit: 8c+3V|n3|X-|V28.30.37 | V=(28, 30, 37), shells=[1, 1, 1], d_ideal(M-V)=[2.8526, 2.8526, 2.8526] A
+  4x4x4 C* orbit: 8c+3V|n4|X-|V065.068.081 | V=(65, 68, 81), shells=[1, 1, 1], d_ideal(M-V)=[2.8526, 2.8526, 2.8526] A
+  embed info: {'beyond_second_shell': [], 'pair_d2_mismatch': 0, 'n_candidate_liftings': 1}
+  3x3x3 rel: (from Stage 0 ref; not in kgy_END_0/released.jsonl.gz)
+  4x4x4 rel winner: w=65->27 orbit=8c+3V|n4|X-|V026.069.080 | V=(27, 68, 81), shells=[9, 1, 1], d_ideal(M-V)=[9.0207, 2.8526, 2.8526] A, far={'is_self': False, 'd_min_A': 9.020667510516114, 'n_tied_maxmin': 4, 'n_tied_after_sum': 4}
+    all rel@4: w=65->27 E=-763.486238 E2=-0.542761
+    all rel@4: w=68->119 E=-763.478249 E2=-0.550750
+    all rel@4: w=81->95 E=-763.478244 E2=-0.550755
+  [EVIDENCE-ONLY] E(C*,3)=-319.928079, E(C*,4)=-764.028999, dE_cell(C*, 3->4) = -0.051038 eV
+  [EVIDENCE-ONLY] n=3 E3: n_esc=0, esc_min=None, far_KRA=None, far_asym=[]
+  [EVIDENCE-ONLY] n=4 E3: n_esc=6, esc_min=0.40805850168896995, far_KRA=0.28960072822019356, far_asym=[0.006981066417438342]
+  Stress C*:  3x3x3 P=+0.2459 GPa (|dev|=0.1962), 4x4x4 P=+0.0266 GPa (|dev|=0.0765)
+  Relax C*@3    : dop_dr=0.1304 A, max_dr=0.2376 A (Li at r=2.85 A), rms(r<3)=0.1726, rms(3-5)=0.0993, rms(r>=5)=0.0645 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4078/2.4227/2.4375 A
+  Relax C*@4    : dop_dr=0.1275 A, max_dr=0.2438 A (Li at r=2.85 A), rms(r<3)=0.1783, rms(3-5)=0.1018, rms(r>=5)=0.0329 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4040/2.4194/2.4349 A
+  Relax rel@4   : dop_dr=0.0040 A, max_dr=0.2731 A (Li at r=2.85 A), rms(r<3)=0.2126, rms(3-5)=0.1192, rms(r>=5)=0.0612 A
+    M-S (4 NN): ideal=2.4704 A -> relaxed min/mean/max = 2.4092/2.4104/2.4127 A
+
+[SUMMARY TABLE: 3x3x3 -> 4x4x4 DECOMPOSITION — [EVIDENCE-ONLY NUMBERS]]
+  Dopant    C* sh |  dE_cell(C*)  dE_cell(rel) |     d(-E2) |  E_eff(3)  E_eff(4)    dE_eff
+   Zn_8c      [3] |    +0.059785     +0.067215 |  +0.007430 |   0.50886   0.51104  +0.00218
+   Al_8c   [3, 1] |    +0.054115     +0.048794 |  -0.005322 |   0.64803   0.63578  -0.01225
+   Ga_8c   [3, 1] |    +0.055569     +0.041419 |  -0.014150 |   0.65409   0.63870  -0.01538
+   Mg_8c      [1] |    -0.010652     +0.097751 |  +0.108403 |   0.50769   0.61500  +0.10732
+   Cl_4a      [1] |    +0.003411     +0.091122 |  +0.087711 |   0.64099   0.71089  +0.06990
+   Br_4a      [1] |    +0.002163     +0.093809 |  +0.091646 |   0.59671   0.66985  +0.07314
+
+================================================================================
+PART 2: FULL 3x3x3 CONFIG SPECTRUM vs d(M-V) FOR Zn, Mg, Cl, Br — [EVIDENCE-ONLY]
+================================================================================
+
+  Zn_8c (E_min = -318.395258 eV):
+    shell  d_MIC(A) n_img               orbit_id  E - E_min (eV)  moved
+        1    2.8526     2        8c+1V|n3|X-|V28       +0.032782  False
+        2    4.0342     2        8c+1V|n3|X-|V01       +0.094046  False
+        3    4.9408     2        8c+1V|n3|X-|V27       +0.000000  False <-- C*
+        3    4.9408     2        8c+1V|n3|X-|V40       +0.170475  False
+        4    5.7052     2        8c+1V|n3|X-|V14       +0.188894  False
+        5    6.3786     2        8c+1V|n3|X-|V32       +0.189643  False
+        6    6.9874     2        8c+1V|n3|X-|V04       +0.211947  False
+        6    6.9874     2        8c+1V|n3|X-|V08       +0.140372  False
+        7    8.5578     2        8c+1V|n3|X-|V53       +0.215301  False
+
+  Mg_8c (E_min = -320.021228 eV):
+    shell  d_MIC(A) n_img               orbit_id  E - E_min (eV)  moved
+        1    2.8526     2        8c+1V|n3|X-|V28       +0.000000  False <-- C*
+        2    4.0342     2        8c+1V|n3|X-|V01       +0.138977  False
+        3    4.9408     2        8c+1V|n3|X-|V27       +0.116928  False
+        3    4.9408     2        8c+1V|n3|X-|V40       +0.207740  False
+        4    5.7052     2        8c+1V|n3|X-|V14       +0.199075  False
+        5    6.3786     2        8c+1V|n3|X-|V32       +0.226665  False
+        6    6.9874     2        8c+1V|n3|X-|V04       +0.250102  False
+        6    6.9874     2        8c+1V|n3|X-|V08       +0.202115  False
+        7    8.5578     2        8c+1V|n3|X-|V53       +0.218747  False
+
+  Cl_4a (E_min = -318.720774 eV):
+    shell  d_MIC(A) n_img               orbit_id  E - E_min (eV)  moved
+        1    2.4704     2        4a+1V|n3|X-|V00       +0.000000  False <-- C*
+        2    4.7305     2        4a+1V|n3|X-|V05       +0.264384  False
+        3    6.2171     2        4a+1V|n3|X-|V01       +0.304639  False
+        4    7.4112     2        4a+1V|n3|X-|V13       +0.333833  False
+        4    7.4112     2        4a+1V|n3|X-|V26       +0.339045  False
+
+  Br_4a (E_min = -317.977319 eV):
+    shell  d_MIC(A) n_img               orbit_id  E - E_min (eV)  moved
+        1    2.4704     2        4a+1V|n3|X-|V00       +0.000000  False <-- C*
+        2    4.7305     2        4a+1V|n3|X-|V05       +0.222436  False
+        3    6.2171     2        4a+1V|n3|X-|V01       +0.291232  False
+        4    7.4112     2        4a+1V|n3|X-|V13       +0.286899  False
+        4    7.4112     2        4a+1V|n3|X-|V26       +0.309015  False
+
+  Al_8c top-8 configs (of 104, E_min = -318.200774 eV):
+    rank    dE (eV)     shells           d(M-V) A  d(V-V) A orbit_id
+       1  +0.000000     (1, 3)     (2.853, 4.941)    6.9874 8c+2V|n3|X-|V27.31
+       2  +0.036440     (1, 3)     (2.853, 4.941)    4.0342 8c+2V|n3|X-|V27.28
+       3  +0.067287     (1, 1)     (2.853, 2.853)    5.7052 8c+2V|n3|X-|V28.39
+       4  +0.084647     (2, 3)     (4.034, 4.941)    6.3786 8c+2V|n3|X-|V01.33
+       5  +0.119287     (1, 1)     (2.853, 2.853)    4.0342 8c+2V|n3|X-|V28.30
+       6  +0.124863     (1, 2)     (2.853, 4.034)    6.3786 8c+2V|n3|X-|V01.30
+       7  +0.127286     (3, 3)     (4.941, 4.941)    4.0342 8c+2V|n3|X-|V27.29
+       8  +0.188890     (1, 2)     (2.853, 4.034)    4.9408 8c+2V|n3|X-|V01.39
+
+  Ga_8c top-8 configs (of 104, E_min = -316.238547 eV):
+    rank    dE (eV)     shells           d(M-V) A  d(V-V) A orbit_id
+       1  +0.000000     (1, 3)     (2.853, 4.941)    6.9874 8c+2V|n3|X-|V27.31
+       2  +0.024715     (1, 3)     (2.853, 4.941)    4.0342 8c+2V|n3|X-|V27.28
+       3  +0.062821     (1, 1)     (2.853, 2.853)    5.7052 8c+2V|n3|X-|V28.39
+       4  +0.108290     (2, 3)     (4.034, 4.941)    6.3786 8c+2V|n3|X-|V01.33
+       5  +0.109829     (1, 1)     (2.853, 2.853)    4.0342 8c+2V|n3|X-|V28.30
+       6  +0.134292     (3, 3)     (4.941, 4.941)    4.0342 8c+2V|n3|X-|V27.29
+       7  +0.141465     (1, 2)     (2.853, 4.034)    6.3786 8c+2V|n3|X-|V01.30
+       8  +0.190892     (1, 6)     (2.853, 6.987)    6.3786 8c+2V|n3|X-|V08.28
+
+================================================================================
+PART 3: EXACT 3D EWALD ELECTROSTATIC SCALING OF E2 = E(C*) - E(rel)
+        (Point-charge model with formal charges & dielectric screening eps_r)
+================================================================================
+
+  Case: Mg_8c (1st shell V28, d=2.85 A) (site=8c, q=+1, V3=(28,))
+    Unscreened (eps_r=1) E2 = E(C*) - E(rel):
+      n=3 (d_rel=8.558 A): E_C*=-5.2384, E_rel=-2.9405, E2=-2.2979 eV  (err vs inf: +2.7501 eV)
+      n=4 (d_rel=11.410 A): E_C*=-5.1293, E_rel=-2.2054, E2=-2.9239 eV  (err vs inf: +2.1240 eV)
+      n=6 (d_rel=17.116 A): E_C*=-5.0722, E_rel=-1.4703, E2=-3.6020 eV  (err vs inf: +1.4459 eV)
+      n=8 (d_rel=22.821 A): E_C*=-5.0582, E_rel=-1.1027, E2=-3.9555 eV  (err vs inf: +1.0924 eV)
+      n=inf:                 E_C*=-5.0479, E_rel=+0.0000, E2=-5.0479 eV
+    Screened shifts in binding energy (-E2 = E_rel - E_C*):
+       eps_r |  d(-E2) 3->4 | d(-E2) 4->inf | Total 3->inf | % left at 4x4x4
+         6.0 |      +0.1043 |       +0.3540 |      +0.4583 |           77.2%
+        10.0 |      +0.0626 |       +0.2124 |      +0.2750 |           77.2%
+        14.0 |      +0.0447 |       +0.1517 |      +0.1964 |           77.2%
+
+  Case: Zn_8c (3rd shell V27, d=4.94 A) (site=8c, q=+1, V3=(27,))
+    Unscreened (eps_r=1) E2 = E(C*) - E(rel):
+      n=3 (d_rel=8.558 A): E_C*=-3.5091, E_rel=-2.9405, E2=-0.5686 eV  (err vs inf: +2.3459 eV)
+      n=4 (d_rel=11.410 A): E_C*=-3.1662, E_rel=-2.2054, E2=-0.9608 eV  (err vs inf: +1.9537 eV)
+      n=6 (d_rel=17.116 A): E_C*=-2.9886, E_rel=-1.4703, E2=-1.5183 eV  (err vs inf: +1.3961 eV)
+      n=8 (d_rel=22.821 A): E_C*=-2.9456, E_rel=-1.1027, E2=-1.8429 eV  (err vs inf: +1.0715 eV)
+      n=inf:                 E_C*=-2.9144, E_rel=+0.0000, E2=-2.9144 eV
+    Screened shifts in binding energy (-E2 = E_rel - E_C*):
+       eps_r |  d(-E2) 3->4 | d(-E2) 4->inf | Total 3->inf | % left at 4x4x4
+         6.0 |      +0.0654 |       +0.3256 |      +0.3910 |           83.3%
+        10.0 |      +0.0392 |       +0.1954 |      +0.2346 |           83.3%
+        14.0 |      +0.0280 |       +0.1395 |      +0.1676 |           83.3%
+
+  Case: Cl/Br_4a (1st shell V00, d=2.47 A) (site=4a, q=+1, V3=(0,))
+    Unscreened (eps_r=1) E2 = E(C*) - E(rel):
+      n=3 (d_rel=7.411 A): E_C*=-5.9772, E_rel=-3.0627, E2=-2.9144 eV  (err vs inf: +2.9144 eV)
+      n=4 (d_rel=10.186 A): E_C*=-5.8912, E_rel=-2.2613, E2=-3.6298 eV  (err vs inf: +2.1990 eV)
+      n=6 (d_rel=15.818 A): E_C*=-5.8473, E_rel=-1.4878, E2=-4.3594 eV  (err vs inf: +1.4694 eV)
+      n=8 (d_rel=21.489 A): E_C*=-5.8366, E_rel=-1.1102, E2=-4.7264 eV  (err vs inf: +1.1025 eV)
+      n=inf:                 E_C*=-5.8288, E_rel=+0.0000, E2=-5.8288 eV
+    Screened shifts in binding energy (-E2 = E_rel - E_C*):
+       eps_r |  d(-E2) 3->4 | d(-E2) 4->inf | Total 3->inf | % left at 4x4x4
+         6.0 |      +0.1192 |       +0.3665 |      +0.4857 |           75.5%
+        10.0 |      +0.0715 |       +0.2199 |      +0.2914 |           75.5%
+        14.0 |      +0.0511 |       +0.1571 |      +0.2082 |           75.5%
+
+  Case: Al/Ga_8c (V27.31: 1st+3rd shells) (site=8c, q=+2, V3=(27, 31))
+    Unscreened (eps_r=1) E2 = E(C*) - E(rel):
+      n=3 (d_rel=6.379 A): E_C*=-14.2880, E_rel=-13.6445, E2=-0.6434 eV  (err vs inf: +3.1246 eV)
+      n=4 (d_rel=9.021 A): E_C*=-14.0328, E_rel=-12.5948, E2=-1.4380 eV  (err vs inf: +2.3300 eV)
+      n=6 (d_rel=14.545 A): E_C*=-13.9131, E_rel=-11.6469, E2=-2.2662 eV  (err vs inf: +1.5018 eV)
+      n=8 (d_rel=20.171 A): E_C*=-13.8846, E_rel=-11.2314, E2=-2.6532 eV  (err vs inf: +1.1148 eV)
+      n=inf:                 E_C*=-13.8639, E_rel=-10.0959, E2=-3.7680 eV
+    Screened shifts in binding energy (-E2 = E_rel - E_C*):
+       eps_r |  d(-E2) 3->4 | d(-E2) 4->inf | Total 3->inf | % left at 4x4x4
+         6.0 |      +0.1324 |       +0.3883 |      +0.5208 |           74.6%
+        10.0 |      +0.0795 |       +0.2330 |      +0.3125 |           74.6%
+        14.0 |      +0.0568 |       +0.1664 |      +0.2232 |           74.6%
+
+  Case: Zr_8c (V28.30.37) (site=8c, q=+3, V3=(28, 30, 37))
+    Unscreened (eps_r=1) E2 = E(C*) - E(rel):
+      n=3 (d_rel=6.379 A): E_C*=-35.9921, E_rel=-31.5465, E2=-4.4455 eV  (err vs inf: +3.5594 eV)
+      n=4 (d_rel=9.021 A): E_C*=-35.8580, E_rel=-30.2642, E2=-5.5938 eV  (err vs inf: +2.4111 eV)
+      n=6 (d_rel=14.545 A): E_C*=-35.7939, E_rel=-29.3021, E2=-6.4917 eV  (err vs inf: +1.5132 eV)
+      n=8 (d_rel=20.171 A): E_C*=-35.7791, E_rel=-28.8917, E2=-6.8873 eV  (err vs inf: +1.1176 eV)
+      n=inf:                 E_C*=-35.7685, E_rel=-27.7636, E2=-8.0049 eV
+    Screened shifts in binding energy (-E2 = E_rel - E_C*):
+       eps_r |  d(-E2) 3->4 | d(-E2) 4->inf | Total 3->inf | % left at 4x4x4
+         6.0 |      +0.1914 |       +0.4019 |      +0.5932 |           67.7%
+        10.0 |      +0.1148 |       +0.2411 |      +0.3559 |           67.7%
+        14.0 |      +0.0820 |       +0.1722 |      +0.2542 |           67.7%
+
+  [DIFFERENTIAL Mg_8c - Zn_8c EWALD SHIFT (exact 3D periodic point-charge dipole)]
+    eps_r= 6.0: d[(-E2_Mg)-(-E2_Zn)] 3->4 = +0.0390 eV, 4->inf = +0.0284 eV (3->4 split: dE_C* diff = -0.0390, dE_rel diff = +0.0000 eV)
+    eps_r=10.0: d[(-E2_Mg)-(-E2_Zn)] 3->4 = +0.0234 eV, 4->inf = +0.0170 eV (3->4 split: dE_C* diff = -0.0234, dE_rel diff = +0.0000 eV)
+    eps_r=14.0: d[(-E2_Mg)-(-E2_Zn)] 3->4 = +0.0167 eV, 4->inf = +0.0122 eV (3->4 split: dE_C* diff = -0.0167, dE_rel diff = +0.0000 eV)
+
+  [ALSO CHECK: WHAT IF Al/Ga HAVE DIFFERENT 3->4 EWALD SHIFT THAN Mg/Zn?]
+    eps_r= 6.0: d(-E2) 3->4 [Mg=+0.1043, Zn=+0.0654, Cl/Br=+0.1192, Al/Ga=+0.1324, Zr=+0.1914] eV
+              d(-E2) 4->inf [Mg=+0.3540, Zn=+0.3256, Cl/Br=+0.3665, Al/Ga=+0.3883, Zr=+0.4019] eV
+    eps_r=10.0: d(-E2) 3->4 [Mg=+0.0626, Zn=+0.0392, Cl/Br=+0.0715, Al/Ga=+0.0795, Zr=+0.1148] eV
+              d(-E2) 4->inf [Mg=+0.2124, Zn=+0.1954, Cl/Br=+0.2199, Al/Ga=+0.2330, Zr=+0.2411] eV
+    eps_r=14.0: d(-E2) 3->4 [Mg=+0.0447, Zn=+0.0280, Cl/Br=+0.0511, Al/Ga=+0.0568, Zr=+0.0820] eV
+              d(-E2) 4->inf [Mg=+0.1517, Zn=+0.1395, Cl/Br=+0.1571, Al/Ga=+0.1664, Zr=+0.1722] eV
+
+================================================================================
+PART 4: TEST B (§5 B) QUANTITATIVE AUDIT
+================================================================================
+
+[1. GPU VRAM & MACHINE MISMATCH]
+  Empirical VRAM / pw.x RAM ratio (memory.txt:L6): 18.00 / 11.52 = 1.5625x
+  3x3x3 (81 at, 3x3x3 k, 14 kpts): pw.x=12.52 GB -> est VRAM = 19.56 GB (fits 24 GB kgy)
+  4x4x4 (192 at, Gamma,  1 kpt)  : pw.x=19.77 GB -> est VRAM = 30.89 GB (EXCEEDS 24 GB kgy! Needs 48 GB card!)
+  4x4x4 (192 at, 2x2x2 k, 8 kpts): pw.x=47.49 GB -> est VRAM = 74.20 GB (EXCEEDS 48 GB card!)
+  Note: stage2_prereg:L52 pins Stage 2 to 'kgy' (24 GB RTX 3090), whereas Test B requires 48 GB GPU.
+
+[2. k-POINT SAMPLING DENSITY & BRILLOUIN-ZONE FOLDING]
+  3x3x3 prim, 3x3x3 k-mesh (Stage 0/2 SCF/relax)  : |b_sc|=0.6358 A^-1, dk=0.2119 A^-1, eff prim mesh= 9^3, k*d_perp=29.64 A
+  3x3x3 prim, 4x4x4 k-mesh (Stage 0/2 E4 NSCF)    : |b_sc|=0.6358 A^-1, dk=0.1590 A^-1, eff prim mesh=12^3, k*d_perp=39.53 A
+  3x3x3 prim, 2x2x2 k-mesh                        : |b_sc|=0.6358 A^-1, dk=0.3179 A^-1, eff prim mesh= 6^3, k*d_perp=19.76 A
+  4x4x4 prim, 2x2x2 k-mesh                        : |b_sc|=0.4769 A^-1, dk=0.2384 A^-1, eff prim mesh= 8^3, k*d_perp=26.35 A
+  4x4x4 prim, Gamma-only (Test B)                 : |b_sc|=0.4769 A^-1, dk=0.4769 A^-1, eff prim mesh= 4^3, k*d_perp=13.18 A
+
+  High-symmetry primitive FCC k-points folded onto supercell Gamma (n*k_prim integer?):
+    n=3 Gamma-only folds: ['Gamma']  (note: Li2S indirect CBM is at X!)
+    n=4 Gamma-only folds: ['Gamma', 'X', 'L', 'W']  (note: Li2S indirect CBM is at X!)
+    n=3 with 3x3x3 Gamma-centered mesh includes: ['Gamma']
+    n=3 with 4x4x4 Gamma-centered mesh includes: ['Gamma', 'X', 'L', 'W']
+    n=4 with 1x1x1 Gamma-centered mesh includes: ['Gamma', 'X', 'L', 'W']
+    n=4 with 2x2x2 Gamma-centered mesh includes: ['Gamma', 'X', 'L', 'W', 'K']
+
+[3. TEST B GEOMETRY-RELAXATION CONFOUND]
+  Test B computes E2_DFT_SP(4x4x4; R_UMA_4) = E_DFT(C*_UMA_4) - E_DFT(rel_UMA_4)
+  and compares it with Stage-2's E2_DFT_rel(3x3x3; R_DFT_3) = E_DFT(C*_DFT_3) - E_DFT(rel_DFT_3).
+  Exact algebraic decomposition:
+    E2_DFT_SP(4; R_UMA_4) - E2_DFT_rel(3; R_DFT_3)
+      = [E2_DFT_SP(4; R_UMA_4) - E2_DFT_SP(3; R_UMA_3)]   <-- pure cell-size shift on UMA geometries
+      + [dE_relax_DFT(C*, 3) - dE_relax_DFT(rel, 3)]      <-- 3x3x3 DFT relaxation mismatch (FREE from first_scf_eV!)
+  Since Stage-2 ALREADY logs first_scf_eV for CSTAR and REL (li2s_stage2.py:L502,L505),
+  E2_DFT_SP(3; R_UMA_3) = first_scf(CSTAR) - first_scf(REL) is available at zero extra cost.
+  Even then, comparing 4x4x4 Gamma-only (4^3 eff prim k-mesh) vs 3x3x3 3x3x3 k-mesh (9^3 eff)
+  mixes k-mesh density with cell-size shift (fix: add cheap 3x3x3 Gamma SPs or check k-convergence).
+
+================================================================================
+PART 5: MECHANISTIC PROOF — V27 PERIODIC IMAGES, ALL cs:*@4 SHIFTS, Zn V28 FLIP, & Ga 4x4x4 E1
+================================================================================
+
+[5A. ALL 11 cs:*@4 COMPLEXES IN released.jsonl.gz — [EVIDENCE-ONLY]]
+  Al_8c    cstar3=8c+2V|n3|X-|V27.31         dE_cell(C*, 3->4)=+0.054115 eV  beyond2=[27]
+  Br_4a    cstar3=4a+1V|n3|X-|V00            dE_cell(C*, 3->4)=+0.002163 eV  beyond2=[]
+  Cl_4a    cstar3=4a+1V|n3|X-|V00            dE_cell(C*, 3->4)=+0.003411 eV  beyond2=[]
+  Ga_8c    cstar3=8c+2V|n3|X-|V27.31         dE_cell(C*, 3->4)=+0.055569 eV  beyond2=[27]
+  La_4b    cstar3=4b+3V|n3|X-|V00.01.31      dE_cell(C*, 3->4)=-0.059109 eV  beyond2=[]
+  La_8c    cstar3=8c+2V|n3|X-|V28.30         dE_cell(C*, 3->4)=-0.053584 eV  beyond2=[]
+  Mg_8c    cstar3=8c+1V|n3|X-|V28            dE_cell(C*, 3->4)=-0.010652 eV  beyond2=[]
+  P_4b     cstar3=4b+5V|n3|X-|V00.01.28.29.31 dE_cell(C*, 3->4)=-0.942889 eV  beyond2=[]
+  Sr_8c    cstar3=8c+1V|n3|X-|V28            dE_cell(C*, 3->4)=-0.076746 eV  beyond2=[]
+  Zn_8c    cstar3=8c+1V|n3|X-|V27            dE_cell(C*, 3->4)=+0.059785 eV  beyond2=[27]
+  Zr_8c    cstar3=8c+3V|n3|X-|V28.30.37      dE_cell(C*, 3->4)=-0.051038 eV  beyond2=[]
+
+[5B. PERIODIC M-V IMAGE DISTANCES IN 3x3x3 vs 4x4x4 (A)]
+  8c_sh1 (V28/V65, Mg)           n=3: 6 nearest M-V images = [2.853, 10.285, 10.285, 10.285, 10.285, 12.434]
+  8c_sh1 (V28/V65, Mg)           n=4: 6 nearest M-V images = [2.853, 14.263, 14.263, 14.263, 14.263, 16.387]
+  8c_sh3_S (V27/V64, Zn/Al/Ga)   n=3: 6 nearest M-V images = [4.941, 8.558, 8.558, 8.558, 13.072, 13.072]
+  8c_sh3_S (V27/V64, Zn/Al/Ga)   n=4: 6 nearest M-V images = [4.941, 12.434, 12.434, 12.434, 16.876, 16.876]
+  8c_rel (V53@3 / V42@4)         n=3: 6 nearest M-V images = [8.558, 8.558, 8.558, 8.558, 8.558, 8.558]
+  8c_rel (V53@3 / V42@4)         n=4: 6 nearest M-V images = [11.41, 11.41, 11.41, 11.41, 11.41, 11.41]
+  4a_sh1 (V00, Cl/Br)            n=3: 6 nearest M-V images = [2.47, 10.186, 10.186, 10.186, 12.352, 12.352]
+  4a_sh1 (V00, Cl/Br)            n=4: 6 nearest M-V images = [2.47, 14.191, 14.191, 14.191, 16.325, 16.325]
+  4a_rel (V13@3 / V26@4)         n=3: 6 nearest M-V images = [7.411, 7.411, 7.411, 10.186, 10.186, 10.186]
+  4a_rel (V13@3 / V26@4)         n=4: 6 nearest M-V images = [10.186, 10.186, 10.186, 12.994, 12.994, 12.994]
+
+[5C. KEY MECHANISTIC IMPLICATIONS — [EVIDENCE-ONLY]]
+  1. V27 (3rd shell, collinear M-S-V at 4.941 A) has THREE next-nearest M images at 8.558 A in 3x3x3
+     (identical to rel@3 V53's 8.558 A!), jumping to 12.434 A in 4x4x4 -> C* loses +0.054..+0.060 eV!
+     By contrast, 1st-shell V28 (Mg) & V00 (Cl/Br) already have next-nearest images at 10.19-10.29 A in 3x3x3
+     -> dE_cell(C*, 3->4) ~ 0.00 eV (-0.011, +0.003, +0.002 eV), while rel loses +0.091..+0.098 eV.
+  2. Smoking gun inside Al_8c & Ga_8c: releasing the 1st-shell vacancy (V31->V13 vs V69->V42, keeping V27 fixed)
+     gives d(-E2, 3->4) = +0.109 eV (Al) and +0.114 eV (Ga) — IDENTICAL to Mg_8c (+0.108 eV)!
+     Releasing V27 cancels V27's +0.055 eV image artifact against rel's +0.041..+0.049 eV -> net ~0 eV!
+  3. Zn_8c 4x4x4 C* flip risk: in 3x3x3, V28 (1st shell) was only +0.0328 eV above V27 (3rd shell),
+     yet V27 pays +0.0598 eV in 4x4x4 while 1st-shell V28 pays ~-0.01 to 0.00 eV -> V28 likely overtakes V27
+     in 4x4x4, which Stage-1 do_big NEVER checked (it only embedded V27)!
+  4. Ga_8c 4x4x4 E1_corr cliff: Ga_8c has E1_corr(3x3x3)=0.9872 eV (Tier 2), but cs:Ga_8c@4 shifts C* by
+     +0.0556 eV -> E1_corr(4x4x4) = 1.0416 eV > 1.00 eV (Tier 3, OUT OF RANKING -> promotes Br_4a to Top 5!).

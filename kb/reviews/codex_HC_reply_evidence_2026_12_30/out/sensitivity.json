@@ -1,0 +1,173 @@
+{
+  "verdict_scope": "Arithmetic and synthetic stress tests only. No Stage 2 results.",
+  "coverage": {
+    "small": [
+      "Zn-Al",
+      "Zn-Ga",
+      "Zn-Cl",
+      "Al-Mg",
+      "Ga-Mg",
+      "Mg-Cl"
+    ],
+    "large": [
+      "Zn-Al",
+      "Zn-Ga",
+      "Zn-Mg",
+      "Zn-Cl",
+      "Al-Cl",
+      "Ga-Cl",
+      "Mg-Cl"
+    ],
+    "lost": [
+      "Al-Cl",
+      "Ga-Cl",
+      "Zn-Mg"
+    ],
+    "common": [
+      "Mg-Cl",
+      "Zn-Al",
+      "Zn-Cl",
+      "Zn-Ga"
+    ],
+    "small_only": [
+      "Al-Mg",
+      "Ga-Mg"
+    ]
+  },
+  "binding_only_diagnostic": {
+    "3": {
+      "raw": [
+        "Zn",
+        "Mg",
+        "Br",
+        "Cl",
+        "Al",
+        "Ga"
+      ],
+      "leader_groups": [
+        [
+          "Zn",
+          "Mg"
+        ],
+        [
+          "Br",
+          "Cl"
+        ],
+        [
+          "Al",
+          "Ga"
+        ]
+      ],
+      "identity_with_original_groups": true,
+      "max_abs_missing_endpoint_offset": 0.030545580801742744
+    },
+    "4": {
+      "raw": [
+        "Zn",
+        "Mg",
+        "Al",
+        "Ga",
+        "Br",
+        "Cl"
+      ],
+      "leader_groups": [
+        [
+          "Zn"
+        ],
+        [
+          "Mg",
+          "Al",
+          "Ga"
+        ],
+        [
+          "Br",
+          "Cl"
+        ]
+      ],
+      "identity_with_original_groups": true,
+      "max_abs_missing_endpoint_offset": 0.01022557083058473
+    }
+  },
+  "B": {
+    "note": "synthetic, not DFT. B per-element change criterion only. Use binding cost = -E2; E2 signs invert the double difference.",
+    "actual_UMA_shift": {
+      "Mg": 0.10840313622145459,
+      "Zn": 0.007430047367506631
+    },
+    "paired_shift": 0.10097308885394796,
+    "permitted_shift_error": 0.1,
+    "synthetic_residual": {
+      "Mg": -0.09000000000000001,
+      "Zn": 0.09000000000000001
+    },
+    "synthetic_shifts": {
+      "Mg": 0.018403136221454577,
+      "Zn": 0.09743004736750664
+    },
+    "synthetic_pair": -0.07902691114605206,
+    "all_B_individual_pass": true,
+    "sign_flipped": true,
+    "large_key_diff_Mg_Zn": 0.10396547882191953,
+    "synthetic_diff": -0.0760345211780804,
+    "reversed_even_beyond_tie": true
+  },
+  "inventory_counts_no_time_estimate": {
+    "base": 59,
+    "add_A": 4,
+    "add_B_gamma_4_only": 4,
+    "add_Al_Ga_release_checks": 2,
+    "possible_removed_if_E4_formally_deferred": 16
+  },
+  "Mg_Al_vs_Ca_Y": {
+    "Mg-Ca": {
+      "i": 0.5151295398024337,
+      "j": 1.4648883296171433,
+      "lower": true
+    },
+    "Mg-Y": {
+      "i": 0.5151295398024337,
+      "j": 1.7056736867467102,
+      "lower": true
+    },
+    "Al-Ca": {
+      "i": 0.8995163623420118,
+      "j": 1.4648883296171433,
+      "lower": true
+    },
+    "Al-Y": {
+      "i": 0.8995163623420118,
+      "j": 1.7056736867467102,
+      "lower": true
+    }
+  },
+  "source_arithmetic": {
+    "Pan": {
+      "values_v_sigma": [
+        [
+          0.017,
+          4e-07
+        ],
+        [
+          0.04,
+          6.8e-05
+        ],
+        [
+          0.044,
+          8.5e-05
+        ]
+      ],
+      "source": "Table S1 / Fig.1d lower-x plot read / p.4 printed upper pair",
+      "two_point_log_slope_2p5_to_6p25": 6.00210570067315,
+      "two_point_log_slope_6p25_to_7p5": 2.3412352360716513
+    },
+    "Miura": {
+      "Cu_4b_fraction_from_Table_1": 0.33749999999999997
+    },
+    "Sjolin": {
+      "inverse_scale_from_eq5": 2.127659574468085,
+      "mean_14_in_table2": 2.128291466270603,
+      "spread_ratio_14": 2.4317050691244244,
+      "different_denominators": true
+    }
+  }
+}

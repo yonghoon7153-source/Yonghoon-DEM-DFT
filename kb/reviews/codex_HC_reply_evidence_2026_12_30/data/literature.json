@@ -1,0 +1,42 @@
+{
+  "crop_pins": {
+    "litdb/figures/agarwal2026_umlip_applicability_domain_ssb_interfaces/fig_2.png": "fb0a36c5a129b28edbf7962c68446983b7d743158ef9300e6b4b5478291a4f86",
+    "litdb/figures/ahn2026_cej_agno3_pvp_li3n_anodefree/fig_5.png": "24fe1f174690c3052c15e4db0041eeb60bfe2b917504bf9ac3ab192f0c93f61e",
+    "litdb/figures/gao2024_cu_i_codoped_li2s_redox_kinetics/fig_5.png": "70bb2ba18ed7468595bd72e11163ddac8034e335b78f2d896d7ff19deb7b1978",
+    "litdb/figures/hong2026_high_valence_cation_lattice_expansion_li2s_cathode/fig_2.png": "fd24a371faacb18c551eafa3a5dedfada4739011a89e5677952fc1a77812a8a1",
+    "litdb/figures/hong2026_high_valence_cation_lattice_expansion_li2s_cathode/fig_S7.png": "5390b09e1dda04c5c96c016c8959346ec0581f6a3aaaee59be475ca1f470d72d",
+    "litdb/figures/hong2026_high_valence_cation_lattice_expansion_li2s_cathode/fig_S16.png": "f6e204953540e24c9184c4ccfd1874a8da48457c0267ab553fa6145f67683065",
+    "litdb/figures/miura2025_li2s_cus_disordered_antifluorite_cu_dual_site/tab_1.png": "2296198ab9a27da5c7c88a9b96bb56b7522c03ad7b768316bf3acb7c4ec4c184",
+    "litdb/figures/miura2025_li2s_cus_disordered_antifluorite_cu_dual_site/txt_p3_oct_cu_relaxed_back_tet.png": "7bc0e8799db5e0e7628491d4981975f0da849881e6c059cb6d2d9b3716d1e923",
+    "litdb/figures/miura2025_li2s_cus_disordered_antifluorite_cu_dual_site/txt_p4_78pct_tet_most_negative_55pct.png": "826d396e28b21904d06f614cbb1e560e5f37ce567ddcb9fbe8e681afdef6c8e6",
+    "litdb/figures/pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity/tab_S1.png": "d21fa7207799a5d3eebe67a034049861d249ce92e2b680bfcf9fc93ab24c28df",
+    "litdb/figures/pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity/fig_1.png": "2ab9fcacb0a83b5201008c7fb09e40c15b14947c3cd527250e106306e4657a67",
+    "litdb/figures/pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity/txt_p3_rietveld_vacancy_neutrality.png": "768f537c762b1798fca9b701173b895dbb177710e92a4ebba92e17cb63bf14fe",
+    "litdb/figures/pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity/txt_p4_sigma_68e5_85e5_figS2.png": "5ab8e590640e1ecde4f51efc18b0be54197a487c7a9bd4ad578f09d45423f7bf",
+    "litdb/figures/panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd/txt_p2_eps_10_333_cell.png": "1f8660eaf0e3941799eb04cf1a2392ee66c5acd4c226f2953ed152b53dc50379",
+    "litdb/figures/panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd/txt_p4_nli8c_486.png": "c8d2d6a153d94bea6a5c4c2e688d6587334170568b7eb4ab3216f4dc97f42bda",
+    "litdb/figures/qu2026_chi0_empirical_scaling_laws_graph_free_mlip/tab_3.png": "c17195f53430b2ae47aacb4c1bfe428a73c569b2b488890482ffa45a6fe68c81",
+    "litdb/figures/sjolin2023_accelerated_workflow_antiperovskite_sse/tab_1.png": "75bb05c046ada28a58f12ee1f87fc76625dd7e320381028f6aaffa02e87fb77f",
+    "litdb/figures/sjolin2023_accelerated_workflow_antiperovskite_sse/fig_6.png": "ad03589b34cb423be9ab89659ee6a67c4463ba140aa3bc23905e90ea4e9428a1",
+    "litdb/figures/wang2026_dual_conductivity_li2sexs1x_cathode/fig_4.png": "4ce94463887221dd24a92c0ab5c2290b7f2b37e741d013a3bbe48d43a148b087",
+    "litdb/figures/zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector/fig_2.png": "f2ac7aefbf32f9c5cfeaa375a29e81a05caa3a0c960d5097a4291a0f73e15f9b",
+    "litdb/figures/zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector/fig_3.png": "b41291e19d8c194d3d86e6e0a4a3567d5f5e91fdf9496778c27f05a22ea61494"
+  },
+  "sjolin_raw_ratio_from_rounded_table2": [
+    3.306990881458967,
+    1.359947356876508,
+    1.7837954008166776,
+    1.4773183460457648,
+    1.6266066371360106,
+    2.374020156774916,
+    2.4272584166962883,
+    1.731106535499123,
+    1.98490925158045,
+    2.703227058138783,
+    1.7860353611027873,
+    2.215732628748899,
+    2.1661344311492443,
+    2.8529980657640235
+  ],
+  "derivation": "S-NEB (scaled) from Table 2 divided by wS and by CI-NEB per remaining material. Only the 14 printed rows. The 28 fitted cases are a different denominator."
+}

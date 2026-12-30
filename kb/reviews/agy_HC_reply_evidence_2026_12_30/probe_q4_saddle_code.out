@@ -1,0 +1,180 @@
+
+================================================================================
+PART 1: SADDLE SINGLE-POINT BIAS MODEL & R2 (0.25 eV/A) COUNTEREXAMPLES
+================================================================================
+
+[1A. EXACT QUADRATIC EXPANSION AROUND TRUE DFT SADDLE x_sad^DFT]
+  Let x_UMA = x_sad^DFT + dq, decomposed into:
+    - 1 unstable reaction-coordinate mode u with curvature -k_u (k_u > 0), displacement dq_u, force F_u = +k_u * dq_u
+    - M = 3N - 4 transverse stable modes t_j with curvatures +k_{t,j} > 0, displacements dq_{t,j}, forces F_{t,j} = -k_{t,j} * dq_{t,j}
+  Then:
+    dE_sad = E_DFT(x_sad^UMA) - E_DFT(x_sad^DFT) = +0.5 * sum_j (F_{t,j}^2 / k_{t,j}) - 0.5 * (F_u^2 / k_u)
+  Stage-2 estimator A (li2s_stage2.py:L829,L832): E3_A = E_DFT(x_sad^UMA) - E_DFT(x_end^DFT)
+    Error(E3_A) = E3_A - E3_true = dE_sad  (AMBIGUOUS SIGN: transverse > 0, reaction-coord < 0)
+    Wait: also compare with endpoint DFT relaxation energy dE_rel_end = E_DFT(x_end^UMA) - E_DFT(x_end^DFT) >= 0:
+    E3_A = [E_DFT(x_sad^UMA) - E_DFT(x_end^UMA)] + dE_rel_end
+    CRITICAL CONSEQUENCE: Any systematic UMA-vs-DFT mismatch on the ~79 spectator atoms
+    (e.g., M-S bond length mismatch in an unseen dopant like Al/Ga/Zn/Mg/Cl) relaxes in
+    x_end^DFT (lowering E_DFT(x_end^DFT) by dE_rel_spect >= 0), while staying FROZEN in
+    x_sad^UMA! Thus dE_rel_spect injects a STRICTLY POSITIVE (+dE_rel_spect) upward bias
+    into BOTH E3_escape_min (L829) AND E3_far_KRA (L832) — even for the far hop 8.56 A away!
+  By contrast, SP-vs-SP Estimator B: E3_B = E_DFT(x_sad^UMA) - E_DFT(x_end^UMA)
+    Error(E3_B) = dE_sad - dE_rel_end  --> spectator mismatch CANCELS between sad^UMA and end^UMA!
+    And E3_A - E3_B = dE_rel_end = first_scf_eV(end) - E_final_DFT(end) is FREE from Stage-2 logs!
+
+[1B. NUMERICAL 2D + MULTI-MODE PES DEMO: SIGN AMBIGUITY & PARTIAL CANCELLATION]
+  Reference cosine Li hop (E_b=0.35 eV, half-hop=1.426 A): k_u = 0.849 eV/A^2
+  Stage-0 R1 context (stage2_prereg:L55-56): hopping Li offset 0.18 A (Zr), 0.09 A (Cu/I),
+    max spectator offset 0.023 A (Zr), 0.017 A (Cu/I); surrogate err = -0.011 eV (Zr), -0.002 eV (Cu/I).
+  R1-like (Zr: dq_u=0.18 A, small transverse)                     
+    max|F|=0.153 (R2<=0.25: PASS), RMS_F(80at)=0.0219 eV/A | dE_t=+0.0030, dE_u=-0.0138, dE_tot=-0.0108 eV  [>0.05 tie: False, >0.10 R3: False]
+  Pure reaction-coord offset (downward bias)                      
+    max|F|=0.238 (R2<=0.25: PASS), RMS_F(80at)=0.0266 eV/A | dE_t=+0.0000, dE_u=-0.0333, dE_tot=-0.0333 eV  [>0.05 tie: False, >0.10 R3: False]
+  CE-1: 10 atoms |F_t|=0.20 eV/A, k_t=2.0                         
+    max|F|=0.200 (R2<=0.25: PASS), RMS_F(80at)=0.0707 eV/A | dE_t=+0.1000, dE_u=-0.0000, dE_tot=+0.1000 eV  [>0.05 tie: True, >0.10 R3: True]
+  CE-2: 10 atoms |F_t|=0.24 eV/A, k_t=2.0                         
+    max|F|=0.240 (R2<=0.25: PASS), RMS_F(80at)=0.0849 eV/A | dE_t=+0.1440, dE_u=-0.0000, dE_tot=+0.1440 eV  [>0.05 tie: True, >0.10 R3: True]
+  CE-3: 16 atoms |F_t|=0.18 eV/A, k_t=1.5                         
+    max|F|=0.180 (R2<=0.25: PASS), RMS_F(80at)=0.0805 eV/A | dE_t=+0.1728, dE_u=-0.0000, dE_tot=+0.1728 eV  [>0.05 tie: True, >0.10 R3: True]
+  CE-4: 4 M-S bonds dr=0.08 A (k=3.0) + 8 Li (F=0.15, k=1.5)      
+    max|F|=0.240 (R2<=0.25: PASS), RMS_F(80at)=0.0788 eV/A | dE_t=+0.1272, dE_u=+0.0000, dE_tot=+0.1272 eV  [>0.05 tie: True, >0.10 R3: True]
+  CE-5: Soft/broad barrier (dq_u=0.45 A, k_u=0.50 -> |F_u|=0.225) 
+    max|F|=0.225 (R2<=0.25: PASS), RMS_F(80at)=0.0252 eV/A | dE_t=+0.0000, dE_u=-0.0506, dE_tot=-0.0506 eV  [>0.05 tie: True, >0.10 R3: False]
+  CE-6: Mixed (dq_u=0.15 A, 12 atoms |F_t|=0.22, k_t=2.0)         
+    max|F|=0.220 (R2<=0.25: PASS), RMS_F(80at)=0.0864 eV/A | dE_t=+0.1452, dE_u=-0.0096, dE_tot=+0.1356 eV  [>0.05 tie: True, >0.10 R3: True]
+
+[1C. SPECTATOR RELAXATION CONFOUND ON FAR HOP (L832) — EXACT 2-COMPONENT MODEL]
+  Suppose unseen dopant M (e.g. Al/Ga/Zn/Mg/Cl) has local M-S or X-Li mismatch giving
+  dE_rel_local = 0.08 eV across 4-8 NN atoms (each with |F| <= 0.22 eV/A -> PASSES R2!).
+  In far hop (hopping Li is 8.56 A from M, completely decoupled from M's local shell):
+    - E_DFT(REL_DFT)    relaxes M's local shell -> lowered by -0.08 eV
+    - E_DFT(FAREND_DFT) relaxes M's local shell -> lowered by -0.08 eV
+    - E_DFT(FAR_UMA)    keeps M's local shell FROZEN at UMA -> NOT lowered (+0.00 eV)
+    => E3_far_KRA(Stage-2 L832) = E(FAR_UMA) - 0.5*(E(REL_DFT) + E(FAREND_DFT))
+       is BIASED UPWARD by the FULL +0.08 eV (100% uncancelled spectator error),
+       EVEN IF the hopping Li saddle itself has ZERO error (0.000 eV)!
+    => Worse: if M-S mismatch is 0.12 eV (still passing R2 if spread over 8-12 atoms with |F|<=0.24),
+       R3 (0.10 eV) FALSELY FLAGS E3_far_KRA as 'off' (or silently inflates E_eff by +0.08..+0.12 eV),
+       corrupting R6 ordering between dopants with different UMA-vs-DFT local force accuracy!
+
+[1D. L_INF vs L_2 NORM FLAW OF R2 (max |F_i| <= 0.25 eV/A)]
+  k_eff=1.5 eV/A^2: max|F|=0.25 allows dE_t = 0.208 eV (10 at), 0.417 eV (20 at), 1.667 eV (80 at)
+  k_eff=2.0 eV/A^2: max|F|=0.25 allows dE_t = 0.156 eV (10 at), 0.312 eV (20 at), 1.250 eV (80 at)
+  k_eff=3.0 eV/A^2: max|F|=0.25 allows dE_t = 0.104 eV (10 at), 0.208 eV (20 at), 0.833 eV (80 at)
+  Recommendation: complement max|F_i| with (1) L2 force norm / RMS force ||F||_2, and
+  (2) direct spectator-relaxation check dE_rel_end = first_scf_eV - E_final_DFT (ZERO extra SCF cost!)
+      comparing E3_A = E(sad_UMA)-E(end_DFT) vs E3_B = E(sad_UMA)-E(end_UMA).
+
+================================================================================
+PART 2: STAGE-1 / STAGE-2 CODE & DATA AUDIT (li2s_stage1.py & li2s_stage2.py)
+================================================================================
+
+[2.1 GBRV PSEUDOPOTENTIAL VERSION AUDIT (v1.4 vs v1.5)]
+  estimand:
+    L26: "host": "db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153 (Fm-3m 반형석 · QE PBE GBRV v1.4 이완 · SEI NEB 와 같은 출발 
+    L159: "8_비용과_순서 (어림 · 장부 출처 = li2s_neb_cellconv_runlog_2026_10_09.json)": "같은 Li₂S · 같은 설정 (GBRV v1.4 · ecut 60/480) 실측: 2×2×2
+    L174: "매니페스트 (0 단계 전 봉인 · 판독 코드가 해시를 확인)": "소프트웨어 판 (fairchem · UMA 체크포인트 · QE · ASE · pymatgen) · PP 파일 해시 (GBRV v1.4) · MP 스
+    L177: "QE_숫자": "SEI NEB 규약 그대로 (tools/sei/build_neb_inputs.py 절연체 갈래 · ecut 60/480 Ry · gaussian 0.005 · path_thr 0.05 · GBRV 
+  li2s_stage0_run.py:
+    L2199: if q.get('pp_library') != 'GBRV v1.4':
+  stage2_prereg:
+    L30: "설정": "0 단계 DFT 와 같다 — PBE · GBRV · 60 / 480 Ry · gaussian 0.005 Ry · 고정 셀 3×3×3 · 새 원소의 PP 는 같은 GBRV 배포 묶음 (v1.5) 에서 받고
+    L46: "GBRV 묶음에 없는 원소가 있을 때"
+  li2s_stage2.py:
+    L73: PP_TAR = {'url': 'https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz', 'sha256': '4ebfeaa4c9d916c1ac2da6e89ec8
+  FINDING: Stage 0 & Estimand pin 'GBRV v1.4' (li2s_stage0_run.py:L2199 enforces q['pp_library']=='GBRV v1.4'),
+    whereas Stage 2 (stage2_prereg:L30, li2s_stage2.py:L73) pulls new elements (Zn, Al, Ga, Mg, Cl)
+    from Rutgers bundle 'all_pbe_UPF_v1.5.tar.gz' while keeping Stage-0 Li/S/Se/Cu/I/Zr PPs from ctx['pool']!
+    Note: GBRV v1.5 tarball is a cumulative bundle where many element files retain v1/v1.2/v1.4 filenames,
+    EXCEPT elements updated in v1.5 — and pp_from_tar (li2s_stage2.py:L372) accepts ANY v[\d.]+ if unique,
+    and NEVER checks whether Li/S in v1.5 match Stage 0's v1.4 PPs (potential mixed-bundle provenance).
+
+[2.2 STAGE-2 COMPETING PHASES & LIMIT CHECK (MAX_VC=10, MAX_NAT=81, MAX_ELEC=400)]
+  Top-5 dopants: ['Zn_8c', 'Al_8c', 'Ga_8c', 'Mg_8c', 'Cl_4a']
+  New vc-relax phases needed (excluding Li2S mp-1153): 5 (limit MAX_VC = 10 -> OK)
+    mp-10695     ZnS__mp-10695          nat= 2 (<=81 OK), n_fu=1, est_nelec~ 26 (<=400 OK)  [for Zn_8c]
+    mp-1106183   LiAlS2__mp-1106183     nat=16 (<=81 OK), n_fu=4, est_nelec~ 72 (<=400 OK)  [for Al_8c]
+    mp-1185319   LiCl__mp-1185319       nat= 4 (<=81 OK), n_fu=2, est_nelec~ 20 (<=400 OK)  [for Cl_4a]
+    mp-1315      MgS__mp-1315           nat= 2 (<=81 OK), n_fu=1, est_nelec~ 16 (<=400 OK)  [for Mg_8c]
+    mp-3647      LiGaS2__mp-3647        nat=16 (<=81 OK), n_fu=4, est_nelec~136 (<=400 OK)  [for Ga_8c]
+
+[2.3 G2 TIER-2 BOUNDARY (1.00 eV) & 4x4x4 E1_corr CELL-SIZE MIXING — [EVIDENCE-ONLY]]
+  All dopants with E1_corr(3x3x3) <= 1.35 eV/cluster:
+    Se_4a        sec=references      tier=1 E1_corr(3x3x3)=0.079597 eV
+    Zn_8c        sec=ranked          tier=2 E1_corr(3x3x3)=0.491367 eV
+    Mg_8c        sec=ranked          tier=2 E1_corr(3x3x3)=0.515130 eV
+    Cl_4a        sec=ranked          tier=2 E1_corr(3x3x3)=0.748323 eV
+    Br_4a        sec=ranked          tier=2 E1_corr(3x3x3)=0.755041 eV
+    Al_8c        sec=ranked          tier=2 E1_corr(3x3x3)=0.899516 eV
+    Ga_8c        sec=ranked          tier=2 E1_corr(3x3x3)=0.987221 eV
+    I_4a         sec=internal        tier=3 E1_corr(3x3x3)=1.009208 eV
+    In_8c        sec=out_of_ranking  tier=3 E1_corr(3x3x3)=1.035557 eV
+    Cu+I_8c+4a   sec=references      tier=3 E1_corr(3x3x3)=1.074248 eV
+    Ti_8c        sec=out_of_ranking  tier=3 E1_corr(3x3x3)=1.345085 eV
+  CRITICAL FINDING (Ga_8c cell-size mixing):
+    In rank.json, Ga_8c has E1_corr(3x3x3) = 0.987221 eV (0.0128 eV below 1.00 eV Tier-2 cap)
+    while its E2 and E3 were taken from 4x4x4 (cs:Ga_8c@4)! Yet cs:Ga_8c@4 ALREADY EXISTS in
+    released.jsonl.gz and shifts C* UP by +0.055569 eV -> E1_corr(4x4x4) = 1.0416 eV > 1.00 eV (TIER 3)!
+    li2s_stage1.py:L569 (e1_used) only switches E1 to 4x4x4 when G3 stress flag triggers (|P|>1.5 GPa),
+    so it ignored the non-elastic V27 image shift in E1 even when cs:Ga_8c@4 was already computed!
+    Using consistent 4x4x4 C* for E1 drops Ga_8c to Tier 3 and promotes Br_4a into Top 5!
+
+[2.4 STAGE-2 R6 (order_rule) 3x3x3 vs 4x4x4 BLIND SPOT — [EVIDENCE-ONLY]]
+  Top-5 E_eff comparison (3x3x3 used by Stage-2 R6 vs 4x4x4 used by Stage-1 rank.json):
+    Zn_8c : E_eff(3x3x3)=0.508860 eV | E_eff(4x4x4)=0.511038 eV | shift=+0.002178 eV
+    Al_8c : E_eff(3x3x3)=0.648029 eV | E_eff(4x4x4)=0.635777 eV | shift=-0.012252 eV
+    Ga_8c : E_eff(3x3x3)=0.654086 eV | E_eff(4x4x4)=0.638705 eV | shift=-0.015381 eV
+    Mg_8c : E_eff(3x3x3)=0.507687 eV | E_eff(4x4x4)=0.615004 eV | shift=+0.107317 eV
+    Cl_4a : E_eff(3x3x3)=0.640986 eV | E_eff(4x4x4)=0.710889 eV | shift=+0.069903 eV
+    Br_4a : E_eff(3x3x3)=0.596708 eV | E_eff(4x4x4)=0.669853 eV | shift=+0.073145 eV
+
+  Pairs among Top-5 at 3x3x3:
+    Separated > 0.05 eV (6 pairs): Zn_8c<Al_8c (0.139), Zn_8c<Ga_8c (0.145), Zn_8c<Cl_4a (0.132), Mg_8c<Al_8c (0.140), Mg_8c<Ga_8c (0.146), Mg_8c<Cl_4a (0.133)
+    Tied <= 0.05 eV     (4 pairs): Zn_8c~Mg_8c (0.001), Al_8c~Ga_8c (0.006), Al_8c~Cl_4a (0.007), Ga_8c~Cl_4a (0.013)
+
+  Pairs among Top-5 at 4x4x4:
+    Separated > 0.05 eV (7 pairs): Zn_8c<Al_8c (0.125), Zn_8c<Ga_8c (0.128), Zn_8c<Mg_8c (0.104), Zn_8c<Cl_4a (0.200), Al_8c<Cl_4a (0.075), Ga_8c<Cl_4a (0.072), Mg_8c<Cl_4a (0.096)
+    Tied <= 0.05 eV     (3 pairs): Al_8c~Ga_8c (0.003), Al_8c~Mg_8c (0.021), Ga_8c~Mg_8c (0.024)
+  CRITICAL FINDING:
+    Stage-2 R6 (li2s_stage2.py:L166-170, L856-876) evaluates flips against 3x3x3 UMA E_eff!
+    At 3x3x3, Zn vs Mg differ by only 0.001 eV (TIED -> UNTESTED by R6!),
+    and Cl vs Al vs Ga differ by <=0.013 eV (TIED -> UNTESTED by R6!).
+    Thus R6 is completely BLIND to the two key 4x4x4 separations (Zn<Mg by 0.104 eV and Al/Ga<Cl by 0.072-0.075 eV)!
+
+[2.5 TIE-GROUPING AUDIT: HOW Cl BEAT Br DESPITE +0.041 eV WORSE E_eff]
+  Raw 4x4x4 E_eff order: [('Zn_8c', 0.51104), ('Mg_8c', 0.615), ('Al_8c', 0.63578), ('Ga_8c', 0.6387), ('Br_4a', 0.66985), ('Cl_4a', 0.71089)]
+  Gap Br - Mg = 0.05485 eV (> 0.05 by only 4.8 meV -> splits Group 2 [Mg,Al,Ga] from Group 3 [Br,Cl] under 'leader' mode!)
+  Gap Cl - Br = 0.04104 eV (< 0.05 -> ties Cl with Br in Group 3!)
+  Within Group 3 [Br, Cl], k_V is tied (both 1), so E1_corr breaks the tie:
+    E1_corr(Cl) = 0.748323 vs E1_corr(Br) = 0.755041 (diff = 0.006717 eV = 6.7 meV!)
+  Result: Cl (+0.041 eV WORSE E_eff than Br, +0.096 eV worse than Mg!) takes Rank 5 over Br purely due to a 6.7 meV E1_corr tie-break!
+  Also check boundary operator inconsistency: li2s_screen.py:L4604 uses strict `< tol`, whereas li2s_stage2.py:L871 uses `<= TIE_EV`.
+
+[2.6 SPECIFIC CODE-AUDIT FINDINGS IN li2s_stage1.py & li2s_stage2.py]
+
+  [1] li2s_stage2.py:L841-843 (R4 missing/failed SECOND bypasses E_eff exclusion)
+      L791-796 appends '둘째 배치 단일점이 없다' (no 'R4' substring!) when SECOND fails/is missing, whereas L842 checks `not any('R4' in h for h in hold)`. Thus if T*_SECOND fails, R4 was never verified yet dft['E_eff'] is STILL computed and admitted into R6 order_rule! (Unlike explicit R4 trigger which blocks E_eff.)
+
+  [2] li2s_stage2.py:L133-138 & L789-796 (R4 checks ONLY 2nd UMA config, and SP-only)
+      Zn has 2 configs within 0.10 eV (V28 at +0.033 eV, V01 at +0.094 eV); Al has 3 (V27.28 +0.036, V28.39 (1,1) +0.067, V01.33 +0.085); Ga has 2 (V27.28 +0.025, V28.39 (1,1) +0.063). R4 NEVER tests the (1,1) config V28.39 for Al or Ga (rank #3), even though V27-containing (1,3) loses +0.055 eV in 4x4x4! Moreover R4 uses single-point DFT on UMA-relaxed geometries (not DFT-relaxed 2nd config), so if DFT relaxation stabilizes the 2nd config more than C*, R4 misses the crossover.
+
+  [3] li2s_stage2.py:L160-164 & L821-843 (Zn_8c empty escape handling — verified safe, but fragile if C* flips)
+      For Zn_8c (C*=V27, 3rd shell), escape=[] -> names=[] -> L828 skipped, L841 need=['E2','E3_far_KRA'], L843 E_eff=-E2+E3_far_KRA. Code does NOT crash on Zn. HOWEVER, if DFT R4 (or 4x4x4 cell size) flips Zn's C* from V27 (3rd shell) to V28 (1st shell), Stage 2 holds Zn (R4) and has NO escape-hop jobs generated for V28.
+
+  [4] li2s_stage2.py:L73 & L364-381 vs estimand:L174 & li2s_stage0_run.py:L2199 (GBRV v1.4 vs v1.5 provenance)
+      Stage 0 & Estimand specify 'GBRV v1.4' (enforced at li2s_stage0_run.py:L2199), while Stage 2 pulls new elements from 'all_pbe_UPF_v1.5.tar.gz' (stage2_prereg:L30, li2s_stage2.py:L73) and mixes them with Stage-0 Li/S/Se/Cu/I/Zr PPs without verifying whether Li/S PPs changed between v1.4 and v1.5.
+
+  [5] li2s_stage2.py:L587-591 (R2 early-stop logic vs job execution order)
+      jobs_of() (L263-275) runs ALL jobs for t1 (CSTAR, SECOND, REL, FAREND, ESC*, FAR), then t2, ..., t5, then VC_*, B0_*, and finally all gap SCF/NSCF jobs. If t1 and t2 both trigger R2, next_job() stops BEFORE running t3-t5, VC_*, B0_*, or ANY gap jobs — leaving E1/E2/E4 uncomputed for t3-t5 even though R2 only affects E3! (Matches prereg:L44 stop rule, but note the operational cost.)
+
+  [6] li2s_stage2.py:L272 (FAREND depends only on [C], not [C, rel])
+      Minor: FAREND starts from UMA farend positions, so independent of REL runtime; however if REL fails, FAREND still runs and burns GPU time even though FAR (L275, deps includes rel) will be skipped! Adding rel to FAREND deps avoids wasted relax.
+
+  [7] li2s_stage1.py:L635-638 (do_big embeds ONLY 3x3x3 C* into 4x4x4 without re-checking near-degenerate configs)
+      For Zn_8c, V27 (3rd shell) beat V28 (1st shell) by only 0.0328 eV in 3x3x3, yet V27 shifts UP by +0.0598 eV in 4x4x4 while 1st-shell V28 (Mg_8c) shifts -0.0107 eV. Embedding only V27 locks Zn_8c into a likely metastable 4x4x4 configuration!
+
+  [8] li2s_stage1.py:L567-569 & L839-855 (e1_used ignores already-computed 4x4x4 C* for non-G3 dopants)
+      Causes Ga_8c to use 4x4x4 for E2/E3 but 3x3x3 for E1_corr (0.987 eV), masking that cs:Ga_8c@4 has E1_corr(4x4x4)=1.042 eV (Tier 3).
+
+  [9] li2s_stage1.py:L517-519 vs L542-543 (Undoped residual stress P_und=-0.150 GPa not subtracted in E1_corr)
+      ctl:undoped has P = -0.1499 GPa at sealed a_uma, so E1_corr uses raw P^2*V0/(2B0) rather than (P - P_und)^2*V0/(2B0). Magnitude is tiny (~0.001-0.003 eV at small P), so P2 cosmetic/precision note only.

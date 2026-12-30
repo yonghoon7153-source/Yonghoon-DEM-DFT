@@ -1,0 +1,750 @@
+{
+  "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+  "cell_A": [
+    [
+      0.0,
+      8.557756580658609,
+      8.557756580658609
+    ],
+    [
+      8.557756580658609,
+      0.0,
+      8.557756580658609
+    ],
+    [
+      8.557756580658609,
+      8.557756580658609,
+      0.0
+    ]
+  ],
+  "known_phases": {
+    "mp-1153": -725.7439469908984
+  },
+  "counts": {
+    "mp-10695": {
+      "Zn": 1,
+      "S": 1
+    },
+    "mp-1106183": {
+      "Li": 1,
+      "Al": 1,
+      "S": 2
+    },
+    "mp-1153": {
+      "Li": 2,
+      "S": 1
+    },
+    "mp-1185319": {
+      "Li": 1,
+      "Cl": 1
+    },
+    "mp-1315": {
+      "Mg": 1,
+      "S": 1
+    },
+    "mp-3647": {
+      "Li": 1,
+      "Ga": 1,
+      "S": 2
+    }
+  },
+  "redo_at_444": [
+    "E2",
+    "dE3",
+    "far_KRA"
+  ],
+  "eos": {
+    "fractions": [
+      0.94,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.04,
+      1.06
+    ],
+    "prim_cell_A": [
+      [
+        3.4936895112694275,
+        5.389999984987852e-07,
+        2.0170833443820495
+      ],
+      [
+        1.1645630077564764,
+        3.2938817558259292,
+        2.0170833443820495
+      ],
+      [
+        -3.99999998885926e-09,
+        -1.99999999442963e-09,
+        4.034165689764102
+      ]
+    ],
+    "V_ref_A3": 46.42437
+  },
+  "targets": [
+    {
+      "key": "Zn_8c",
+      "rank": 1,
+      "tag": "t1",
+      "element": "Zn",
+      "k_V": 1,
+      "win": [
+        {
+          "name": "Li2S__host_uma",
+          "material_id": "mp-1153",
+          "alpha": 26.0
+        },
+        {
+          "name": "ZnS__mp-10695",
+          "material_id": "mp-10695",
+          "alpha": 1.0
+        }
+      ],
+      "comp": {
+        "Li": 52,
+        "S": 27,
+        "Zn": 1
+      },
+      "uma": {
+        "E1_raw": 0.49154671508823,
+        "E1_corr": 0.4913673638042574,
+        "E2": -0.21529868542107,
+        "E3_escape_min": null,
+        "E3_far_KRA": 0.293561393720438,
+        "E_eff": 0.508860079141508,
+        "tier": 2
+      },
+      "orbit": "8c+1V|n3|X-|V27",
+      "n_escape": 0,
+      "second": {
+        "orbit": "8c+1V|n3|X-|V28"
+      },
+      "rel": {
+        "w": 27,
+        "orbit": "8c+1V|n3|X-|V53"
+      },
+      "escape": []
+    },
+    {
+      "key": "Al_8c",
+      "rank": 2,
+      "tag": "t2",
+      "element": "Al",
+      "k_V": 2,
+      "win": [
+        {
+          "name": "Li2S__host_uma",
+          "material_id": "mp-1153",
+          "alpha": 25.0
+        },
+        {
+          "name": "LiAlS2__mp-1106183",
+          "material_id": "mp-1106183",
+          "alpha": 1.0
+        }
+      ],
+      "comp": {
+        "Li": 51,
+        "S": 27,
+        "Al": 1
+      },
+      "uma": {
+        "E1_raw": 0.8995419111842,
+        "E1_corr": 0.8995163623420106,
+        "E2": -0.3487072870475,
+        "E3_escape_min": 0.3690703140234177,
+        "E3_far_KRA": 0.29932203305321536,
+        "E_eff": 0.6480293201007153,
+        "tier": 2
+      },
+      "orbit": "8c+2V|n3|X-|V27.31",
+      "n_escape": 2,
+      "second": {
+        "orbit": "8c+2V|n3|X-|V27.28"
+      },
+      "rel": {
+        "w": 27,
+        "orbit": "8c+2V|n3|X-|V04.36"
+      },
+      "escape": [
+        {
+          "hop_id": "31->19|8c+2V|n3|X-|V01.33"
+        }
+      ]
+    },
+    {
+      "key": "Ga_8c",
+      "rank": 3,
+      "tag": "t3",
+      "element": "Ga",
+      "k_V": 2,
+      "win": [
+        {
+          "name": "Li2S__host_uma",
+          "material_id": "mp-1153",
+          "alpha": 25.0
+        },
+        {
+          "name": "LiGaS2__mp-3647",
+          "material_id": "mp-3647",
+          "alpha": 1.0
+        }
+      ],
+      "comp": {
+        "Li": 51,
+        "S": 27,
+        "Ga": 1
+      },
+      "uma": {
+        "E1_raw": 0.9872751020122,
+        "E1_corr": 0.987220977191043,
+        "E2": -0.35934023853984,
+        "E3_escape_min": 0.37534181390657295,
+        "E3_far_KRA": 0.29474568196258133,
+        "E_eff": 0.6540859205024213,
+        "tier": 2
+      },
+      "orbit": "8c+2V|n3|X-|V27.31",
+      "n_escape": 2,
+      "second": {
+        "orbit": "8c+2V|n3|X-|V27.28"
+      },
+      "rel": {
+        "w": 27,
+        "orbit": "8c+2V|n3|X-|V04.36"
+      },
+      "escape": [
+        {
+          "hop_id": "31->19|8c+2V|n3|X-|V01.33"
+        }
+      ]
+    },
+    {
+      "key": "Mg_8c",
+      "rank": 4,
+      "tag": "t4",
+      "element": "Mg",
+      "k_V": 1,
+      "win": [
+        {
+          "name": "Li2S__host_uma",
+          "material_id": "mp-1153",
+          "alpha": 26.0
+        },
+        {
+          "name": "MgS__mp-1315",
+          "material_id": "mp-1315",
+          "alpha": 1.0
+        }
+      ],
+      "comp": {
+        "Li": 52,
+        "S": 27,
+        "Mg": 1
+      },
+      "uma": {
+        "E1_raw": 0.51530248080082,
+        "E1_corr": 0.515129539802441,
+        "E2": -0.21874244182904,
+        "E3_escape_min": 0.37857588577850265,
+        "E3_far_KRA": 0.2889444959328671,
+        "E_eff": 0.5076869377619071,
+        "tier": 2
+      },
+      "orbit": "8c+1V|n3|X-|V28",
+      "n_escape": 1,
+      "second": {
+        "orbit": "8c+1V|n3|X-|V27"
+      },
+      "rel": {
+        "w": 28,
+        "orbit": "8c+1V|n3|X-|V53"
+      },
+      "escape": [
+        {
+          "hop_id": "28->6|8c+1V|n3|X-|V01"
+        }
+      ]
+    },
+    {
+      "key": "Cl_4a",
+      "rank": 5,
+      "tag": "t5",
+      "element": "Cl",
+      "k_V": 1,
+      "win": [
+        {
+          "name": "Li2S__host_uma",
+          "material_id": "mp-1153",
+          "alpha": 26.0
+        },
+        {
+          "name": "LiCl__mp-1185319",
+          "material_id": "mp-1185319",
+          "alpha": 1.0
+        }
+      ],
+      "comp": {
+        "Li": 53,
+        "S": 26,
+        "Cl": 1
+      },
+      "uma": {
+        "E1_raw": 0.7484296157924,
+        "E1_corr": 0.7483231203221277,
+        "E2": -0.3338305468958,
+        "E3_escape_min": 0.366893644876086,
+        "E3_far_KRA": 0.30715521756224007,
+        "E_eff": 0.6409857644580401,
+        "tier": 2
+      },
+      "orbit": "4a+1V|n3|X-|V00",
+      "n_escape": 1,
+      "second": {
+        "orbit": "4a+1V|n3|X-|V05"
+      },
+      "rel": {
+        "w": 0,
+        "orbit": "4a+1V|n3|X-|V13"
+      },
+      "escape": [
+        {
+          "hop_id": "0->31|4a+1V|n3|X-|V05"
+        }
+      ]
+    }
+  ],
+  "calib": [
+    {
+      "name": "Zr",
+      "E_ini_eV": -20151.569348144065,
+      "escape_eV": 0.4166263000006438,
+      "hop_id": "30->5|8c+3V|n3|X-|V01.30.36"
+    },
+    {
+      "name": "CuI",
+      "E_ini_eV": -25255.956094473397,
+      "escape_eV": 0.29519381999853067,
+      "hop_id": "28->7|8c+4a+1V|n3|X00|V05"
+    }
+  ],
+  "controls": [
+    {
+      "tag": "c1",
+      "key": "Cu_8c"
+    },
+    {
+      "tag": "c2",
+      "key": "I_4a"
+    }
+  ],
+  "inventory": [
+    {
+      "job": "CAL_ZR",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "CAL_CUI",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "T1_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "T1_SECOND",
+      "kind": "sp",
+      "deps": [
+        "T1_CSTAR"
+      ]
+    },
+    {
+      "job": "T1_REL",
+      "kind": "relax",
+      "deps": [
+        "T1_CSTAR"
+      ]
+    },
+    {
+      "job": "T1_FAREND",
+      "kind": "relax",
+      "deps": [
+        "T1_CSTAR"
+      ]
+    },
+    {
+      "job": "T1_FAR",
+      "kind": "sp",
+      "deps": [
+        "T1_CSTAR",
+        "T1_REL",
+        "T1_FAREND",
+        "R1"
+      ]
+    },
+    {
+      "job": "T2_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "T2_SECOND",
+      "kind": "sp",
+      "deps": [
+        "T2_CSTAR"
+      ]
+    },
+    {
+      "job": "T2_REL",
+      "kind": "relax",
+      "deps": [
+        "T2_CSTAR"
+      ]
+    },
+    {
+      "job": "T2_FAREND",
+      "kind": "relax",
+      "deps": [
+        "T2_CSTAR"
+      ]
+    },
+    {
+      "job": "T2_ESC1",
+      "kind": "sp",
+      "deps": [
+        "T2_CSTAR",
+        "R1"
+      ]
+    },
+    {
+      "job": "T2_FAR",
+      "kind": "sp",
+      "deps": [
+        "T2_CSTAR",
+        "T2_REL",
+        "T2_FAREND",
+        "R1"
+      ]
+    },
+    {
+      "job": "T3_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "T3_SECOND",
+      "kind": "sp",
+      "deps": [
+        "T3_CSTAR"
+      ]
+    },
+    {
+      "job": "T3_REL",
+      "kind": "relax",
+      "deps": [
+        "T3_CSTAR"
+      ]
+    },
+    {
+      "job": "T3_FAREND",
+      "kind": "relax",
+      "deps": [
+        "T3_CSTAR"
+      ]
+    },
+    {
+      "job": "T3_ESC1",
+      "kind": "sp",
+      "deps": [
+        "T3_CSTAR",
+        "R1"
+      ]
+    },
+    {
+      "job": "T3_FAR",
+      "kind": "sp",
+      "deps": [
+        "T3_CSTAR",
+        "T3_REL",
+        "T3_FAREND",
+        "R1"
+      ]
+    },
+    {
+      "job": "T4_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "T4_SECOND",
+      "kind": "sp",
+      "deps": [
+        "T4_CSTAR"
+      ]
+    },
+    {
+      "job": "T4_REL",
+      "kind": "relax",
+      "deps": [
+        "T4_CSTAR"
+      ]
+    },
+    {
+      "job": "T4_FAREND",
+      "kind": "relax",
+      "deps": [
+        "T4_CSTAR"
+      ]
+    },
+    {
+      "job": "T4_ESC1",
+      "kind": "sp",
+      "deps": [
+        "T4_CSTAR",
+        "R1"
+      ]
+    },
+    {
+      "job": "T4_FAR",
+      "kind": "sp",
+      "deps": [
+        "T4_CSTAR",
+        "T4_REL",
+        "T4_FAREND",
+        "R1"
+      ]
+    },
+    {
+      "job": "T5_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "T5_SECOND",
+      "kind": "sp",
+      "deps": [
+        "T5_CSTAR"
+      ]
+    },
+    {
+      "job": "T5_REL",
+      "kind": "relax",
+      "deps": [
+        "T5_CSTAR"
+      ]
+    },
+    {
+      "job": "T5_FAREND",
+      "kind": "relax",
+      "deps": [
+        "T5_CSTAR"
+      ]
+    },
+    {
+      "job": "T5_ESC1",
+      "kind": "sp",
+      "deps": [
+        "T5_CSTAR",
+        "R1"
+      ]
+    },
+    {
+      "job": "T5_FAR",
+      "kind": "sp",
+      "deps": [
+        "T5_CSTAR",
+        "T5_REL",
+        "T5_FAREND",
+        "R1"
+      ]
+    },
+    {
+      "job": "VC_mp_10695",
+      "kind": "vcrelax",
+      "deps": []
+    },
+    {
+      "job": "VC_mp_1315",
+      "kind": "vcrelax",
+      "deps": []
+    },
+    {
+      "job": "VC_mp_1185319",
+      "kind": "vcrelax",
+      "deps": []
+    },
+    {
+      "job": "VC_mp_1106183",
+      "kind": "vcrelax",
+      "deps": []
+    },
+    {
+      "job": "VC_mp_3647",
+      "kind": "vcrelax",
+      "deps": []
+    },
+    {
+      "job": "B0_1",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "B0_2",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "B0_3",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "B0_4",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "B0_5",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "B0_6",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "B0_7",
+      "kind": "sp",
+      "deps": []
+    },
+    {
+      "job": "T1_SCF",
+      "kind": "scf",
+      "deps": [
+        "T1_CSTAR"
+      ]
+    },
+    {
+      "job": "T1_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "T1_SCF"
+      ]
+    },
+    {
+      "job": "T2_SCF",
+      "kind": "scf",
+      "deps": [
+        "T2_CSTAR"
+      ]
+    },
+    {
+      "job": "T2_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "T2_SCF"
+      ]
+    },
+    {
+      "job": "T3_SCF",
+      "kind": "scf",
+      "deps": [
+        "T3_CSTAR"
+      ]
+    },
+    {
+      "job": "T3_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "T3_SCF"
+      ]
+    },
+    {
+      "job": "T4_SCF",
+      "kind": "scf",
+      "deps": [
+        "T4_CSTAR"
+      ]
+    },
+    {
+      "job": "T4_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "T4_SCF"
+      ]
+    },
+    {
+      "job": "T5_SCF",
+      "kind": "scf",
+      "deps": [
+        "T5_CSTAR"
+      ]
+    },
+    {
+      "job": "T5_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "T5_SCF"
+      ]
+    },
+    {
+      "job": "C1_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "C1_SCF",
+      "kind": "scf",
+      "deps": [
+        "C1_CSTAR"
+      ]
+    },
+    {
+      "job": "C1_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "C1_SCF"
+      ]
+    },
+    {
+      "job": "C2_CSTAR",
+      "kind": "relax",
+      "deps": []
+    },
+    {
+      "job": "C2_SCF",
+      "kind": "scf",
+      "deps": [
+        "C2_CSTAR"
+      ]
+    },
+    {
+      "job": "C2_NSCF",
+      "kind": "nscf",
+      "deps": [
+        "C2_SCF"
+      ]
+    }
+  ],
+  "constants": {
+    "ARR_EV": 0.05,
+    "SIGN_MIN": 0.05,
+    "TIE_EV": 0.05,
+    "FORCE_MAX": 0.25,
+    "CAL_EV": 0.05,
+    "GAP_EV": 0.1,
+    "AXES": {
+      "E1_raw": 0.15,
+      "E2": 0.1,
+      "E3_escape_min": 0.1,
+      "E3_far_KRA": 0.1
+    }
+  },
+  "sha": "d00492af427ccaa30a95b48080f1939264fb675c1f3518d9533f0c324e1e8fea",
+  "slice_sha": "1bcdb76458c1ef781ac909f4d4b8b8f71d187930df54338eeb943ae888d125d4"
+}

@@ -1,0 +1,130 @@
+{
+  "baseline": "623032829ba00c2586aed2ef34d26503ad0713bd",
+  "system": "Windows",
+  "python": "3.13.17",
+  "packages": {
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "ase": "3.30.0",
+    "spglib": "2.8.0"
+  },
+  "prereg_state": [
+    false,
+    "아직 비준되지 않았다"
+  ],
+  "seal": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+  "ledger_file_hash": "8882816d9f5a026d05099c84f515577ab4ba490650c4eafc78a69a2c5169270b",
+  "reader": {
+    "two_runs": [
+      {
+        "bytes_sha256": "f456a5610669712854c40088edd29bcef1164eb5001085c47cede19e720ac8ef",
+        "lf_only_sha256": "c5775398f7ae7e317b4da8ca0e9e4460fd602fc32a4ca7cf70b801703b241104"
+      },
+      {
+        "bytes_sha256": "f456a5610669712854c40088edd29bcef1164eb5001085c47cede19e720ac8ef",
+        "lf_only_sha256": "c5775398f7ae7e317b4da8ca0e9e4460fd602fc32a4ca7cf70b801703b241104"
+      }
+    ],
+    "pin_byte_sha": "c5775398f7ae7e317b4da8ca0e9e4460fd602fc32a4ca7cf70b801703b241104",
+    "equal_after_LF": true
+  },
+  "HC_checks": {
+    "lines": 28,
+    "same_lines": true,
+    "pin": "910afe004b28f652cd4e5850a5094ae4f1ec202e79db819d83d979f969b94de8"
+  },
+  "targets": {
+    "bytes_sha256": "0a92ed3fc58f8ce0cb8f2fe34c18243a2d627166d1d4b9ff52cdf583c461fe3e",
+    "lf_only_sha256": "b4717d8ef0d9e5be6d06f0d34c647ae1cbda685fd42f1a1d17368c19c2ad9acf",
+    "canonical": "7b3fc82b4ac42efce01cf91e547affa7ca82e9cdde2c4a9852158e37bc0501dc",
+    "plan": "8014be362ad846f1fd6272007f7b6a2569a84960b40701ed26466f6595e66725",
+    "stage1_plan": "4186b1c7757d69f2b96666e3a7a8a573b1e3c2cae4de8c78ff72ef97646d6700",
+    "n": 59,
+    "jobs": {
+      "sp": 23,
+      "relax": 17,
+      "vcrelax": 5,
+      "scf": 7,
+      "nscf": 7
+    },
+    "controls": [
+      "Cu_8c",
+      "I_4a"
+    ],
+    "candidates": [
+      "Zn_8c",
+      "Al_8c",
+      "Ga_8c",
+      "Mg_8c",
+      "Cl_4a"
+    ],
+    "hops": [
+      [
+        "Zn_8c",
+        0,
+        0
+      ],
+      [
+        "Al_8c",
+        2,
+        1
+      ],
+      [
+        "Ga_8c",
+        2,
+        1
+      ],
+      [
+        "Mg_8c",
+        1,
+        1
+      ],
+      [
+        "Cl_4a",
+        1,
+        1
+      ]
+    ]
+  },
+  "offline_plan_calls": {
+    "original": {
+      "load": true,
+      "plan": "8014be362ad846f1fd6272007f7b6a2569a84960b40701ed26466f6595e66725",
+      "expected_pin_pass": true,
+      "no_expected_pin_pass": true,
+      "njobs": 59,
+      "R1_empty_log": null,
+      "first": "CAL_ZR"
+    },
+    "empty_calibration": {
+      "load": true,
+      "plan": "afc53c72346fddb7c12b273f5d0bfb8bf67cc4499f025e20fe48501dddd903a5",
+      "expected_pin_pass": false,
+      "no_expected_pin_pass": true,
+      "njobs": 57,
+      "R1_empty_log": [],
+      "first": "T1_CSTAR"
+    },
+    "one_calibration": {
+      "load": true,
+      "plan": "ad5247348b07b0d9bf0696afd337a6964fde87a9b755f12e79f7f77d666d21b7",
+      "expected_pin_pass": false,
+      "no_expected_pin_pass": true,
+      "njobs": 58,
+      "R1_empty_log": null,
+      "first": "CAL_ZR"
+    },
+    "omit_tail_target": {
+      "load": true,
+      "plan": "3b5850adad48054c630c307af6b4c2ab4e834e80acafd6fec3c4b27f975e5451",
+      "expected_pin_pass": false,
+      "no_expected_pin_pass": true,
+      "njobs": 51,
+      "R1_empty_log": null,
+      "first": "CAL_ZR"
+    },
+    "other_seal": {
+      "load": false
+    }
+  }
+}

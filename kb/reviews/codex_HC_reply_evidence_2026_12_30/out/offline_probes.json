@@ -1,0 +1,3290 @@
+{
+  "scope": "Synthetic response tests ONLY, no Stage 2 measurements",
+  "cases": {
+    "control": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6
+      }
+    },
+    "six_inversions": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.39256139,
+            "E_eff": 0.60786008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.20032203,
+            "E_eff": 0.54902932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.19574568,
+            "E_eff": 0.55508592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.3879445,
+            "E_eff": 0.60668694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.20815522,
+            "E_eff": 0.54198576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 뒤집힌 쌍이 있다",
+        "pairs": 6,
+        "flips": [
+          [
+            "Zn_8c",
+            "Al_8c"
+          ],
+          [
+            "Zn_8c",
+            "Ga_8c"
+          ],
+          [
+            "Zn_8c",
+            "Cl_4a"
+          ],
+          [
+            "Mg_8c",
+            "Al_8c"
+          ],
+          [
+            "Mg_8c",
+            "Ga_8c"
+          ],
+          [
+            "Mg_8c",
+            "Cl_4a"
+          ]
+        ],
+        "dft_groups": [
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ],
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.39256139,
+        "FAREND": 0.39256139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 뒤집힌 쌍이 있다 (견준 쌍 6 · 뒤집힌 쌍 6 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "reversed": 6
+      }
+    },
+    "all_tied": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.36558774,
+            "E_eff": 0.58088643
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0.07202635
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.23217914,
+            "E_eff": 0.58088643
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.06714289
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.22154619,
+            "E_eff": 0.58088643
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.07319949
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.36214399,
+            "E_eff": 0.58088643
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0.07319949
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.24705588,
+            "E_eff": 0.58088643
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.06009934
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Zn_8c",
+            "Al_8c",
+            "Cl_4a",
+            "Mg_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.36558774,
+        "FAREND": 0.36558774
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "tie": 6
+      }
+    },
+    "joint_axes": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.31429869,
+            "E3_far_KRA": 0.39256139,
+            "E_eff": 0.70686008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": -0.099,
+            "E3_far_KRA": 0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.24970729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.20032203,
+            "E_eff": 0.45002932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0.099,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.26034024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.19574568,
+            "E_eff": 0.45608592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0.099,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.31774244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.3879445,
+            "E_eff": 0.70568694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": -0.099,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.23483055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.20815522,
+            "E_eff": 0.44298576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0.099,
+            "E3_escape_min": 0,
+            "E3_far_KRA": -0.099
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 뒤집힌 쌍이 있다",
+        "pairs": 6,
+        "flips": [
+          [
+            "Zn_8c",
+            "Al_8c"
+          ],
+          [
+            "Zn_8c",
+            "Ga_8c"
+          ],
+          [
+            "Zn_8c",
+            "Cl_4a"
+          ],
+          [
+            "Mg_8c",
+            "Al_8c"
+          ],
+          [
+            "Mg_8c",
+            "Ga_8c"
+          ],
+          [
+            "Mg_8c",
+            "Cl_4a"
+          ]
+        ],
+        "dft_groups": [
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ],
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.39256139,
+        "FAREND": 0.39256139
+      },
+      "T1_synthetic_R_minus_C": 0.31429869,
+      "headlines": [
+        "  R6 순서: 순서가 뒤집힌 쌍이 있다 (견준 쌍 6 · 뒤집힌 쌍 6 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "reversed": 6
+      }
+    },
+    "no_SECOND": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인 못 함",
+          "why": [
+            "둘째 배치 단일점이 없다"
+          ],
+          "off": [],
+          "dft": {
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인 못 함",
+          "why": [
+            "둘째 배치 단일점이 없다"
+          ],
+          "off": [],
+          "dft": {
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인 못 함",
+          "why": [
+            "둘째 배치 단일점이 없다"
+          ],
+          "off": [],
+          "dft": {
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인 못 함",
+          "why": [
+            "둘째 배치 단일점이 없다"
+          ],
+          "off": [],
+          "dft": {
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인 못 함",
+          "why": [
+            "둘째 배치 단일점이 없다"
+          ],
+          "off": [],
+          "dft": {
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 0,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6,
+        "held_or_excluded": 6
+      }
+    },
+    "one_SECOND_failed": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인 못 함",
+          "why": [
+            "둘째 배치 단일점이 없다"
+          ],
+          "off": [],
+          "dft": {
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 4,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6,
+        "held_or_excluded": 3
+      }
+    },
+    "no_B0": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인 못 함",
+          "why": [
+            "B₀ 가 없어 E1 의 층을 못 정한다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인 못 함",
+          "why": [
+            "B₀ 가 없어 E1 의 층을 못 정한다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인 못 함",
+          "why": [
+            "B₀ 가 없어 E1 의 층을 못 정한다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인 못 함",
+          "why": [
+            "B₀ 가 없어 E1 의 층을 못 정한다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인 못 함",
+          "why": [
+            "B₀ 가 없어 E1 의 층을 못 정한다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 0,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6,
+        "held_or_excluded": 6
+      }
+    },
+    "R4_fail": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인 못 함",
+          "why": [
+            "가장 낮은 배치가 바뀐다 (R4)"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": -0.07,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 3,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": [
+          "Zn_8c"
+        ]
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 4,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 3 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 Zn_8c)"
+      ],
+      "auditor_counts": {
+        "no_numeric_key": 3,
+        "same": 3
+      }
+    },
+    "R7_Ga": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 1.0172751,
+            "E1_corr": 1.0172751,
+            "tier": 3,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0.03,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R7: 층이 다르다 (UMA 2 · DFT 3) — DFT 의 층을 쓴다",
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6,
+        "held_or_excluded": 2
+      }
+    },
+    "R3_miss": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "어긋남",
+          "why": [],
+          "off": [
+            "E3_far_KRA"
+          ],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.43715522,
+            "E_eff": 0.77098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0.13
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Al_8c",
+            "Ga_8c"
+          ],
+          [
+            "Cl_4a"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 4,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6
+      }
+    },
+    "force_fail": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인 못 함",
+          "why": [
+            "먼 홉 안장점: 남은 힘이 문턱을 넘는다 (R2)"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 3,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": [
+          "Zn_8c"
+        ]
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 4,
+      "R2_tags": [
+        "t1"
+      ],
+      "eligible_by_R6": [
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 3 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 Zn_8c)"
+      ],
+      "auditor_counts": {
+        "no_numeric_key": 3,
+        "same": 3
+      }
+    },
+    "esc_fail": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인 못 함",
+          "why": [
+            "탈출 홉 1 안장점: 남은 힘이 문턱을 넘는다 (R2)"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_far_KRA": 0.2889445
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 3,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": [
+          "Mg_8c"
+        ]
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 4,
+      "R2_tags": [
+        "t4"
+      ],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 3 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 Mg_8c)"
+      ],
+      "auditor_counts": {
+        "same": 3,
+        "no_numeric_key": 3
+      }
+    },
+    "cal_miss": {
+      "R1": {
+        "pass": false,
+        "failed": [
+          "Zr",
+          "CuI"
+        ],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0.06,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0.06,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인 못 함",
+          "why": [
+            "R1 을 못 지나 E3 을 안 쓴다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인 못 함",
+          "why": [
+            "R1 을 못 지나 E3 을 안 쓴다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인 못 함",
+          "why": [
+            "R1 을 못 지나 E3 을 안 쓴다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인 못 함",
+          "why": [
+            "R1 을 못 지나 E3 을 안 쓴다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인 못 함",
+          "why": [
+            "R1 을 못 지나 E3 을 안 쓴다"
+          ],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "말하지 않는다 (셀 수 있는 도펀트가 둘보다 적다)",
+        "pairs": 0,
+        "flips": [],
+        "dft_groups": [],
+        "left_out": [
+          "Zn_8c",
+          "Al_8c",
+          "Ga_8c",
+          "Mg_8c",
+          "Cl_4a"
+        ]
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 0,
+      "R2_tags": [],
+      "eligible_by_R6": [],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 말하지 않는다 (셀 수 있는 도펀트가 둘보다 적다) (견준 쌍 0 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 Zn_8c, Al_8c, Ga_8c, Mg_8c, Cl_4a)"
+      ],
+      "auditor_counts": {
+        "no_numeric_key": 6
+      }
+    },
+    "cal_large_force": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.4
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.4
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6
+      }
+    },
+    "peak_below_end": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": -0.21529869,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.50886008
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Mg_8c",
+            "Zn_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 5,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.66712279,
+        "FAREND": -0.08
+      },
+      "T1_synthetic_R_minus_C": 0.21529869,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6
+      }
+    },
+    "lower_R": {
+      "R1": {
+        "pass": true,
+        "failed": [],
+        "hops": [
+          {
+            "name": "Zr",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          },
+          {
+            "name": "CuI",
+            "diff_eV": 0,
+            "max_force_eV_A": 0.02
+          }
+        ]
+      },
+      "targets": [
+        {
+          "key": "Zn_8c",
+          "rank": 1,
+          "verdict": "어긋남",
+          "why": [],
+          "off": [
+            "E2"
+          ],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.49154672,
+            "E1_corr": 0.49154672,
+            "tier": 2,
+            "E2": 0.08,
+            "E3_far_KRA": 0.29356139,
+            "E_eff": 0.21356139
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0.29529869,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Al_8c",
+          "rank": 2,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.89954191,
+            "E1_corr": 0.89954191,
+            "tier": 2,
+            "E2": -0.34870729,
+            "E3_escape_min": 0.36907031,
+            "E3_far_KRA": 0.29932203,
+            "E_eff": 0.64802932
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Ga_8c",
+          "rank": 3,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.9872751,
+            "E1_corr": 0.9872751,
+            "tier": 2,
+            "E2": -0.35934024,
+            "E3_escape_min": 0.37534181,
+            "E3_far_KRA": 0.29474568,
+            "E_eff": 0.65408592
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Mg_8c",
+          "rank": 4,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.51530248,
+            "E1_corr": 0.51530248,
+            "tier": 2,
+            "E2": -0.21874244,
+            "E3_escape_min": 0.37857589,
+            "E3_far_KRA": 0.2889445,
+            "E_eff": 0.50768694
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        },
+        {
+          "key": "Cl_4a",
+          "rank": 5,
+          "verdict": "확인",
+          "why": [],
+          "off": [],
+          "dft": {
+            "second_minus_cstar_eV": 0.04,
+            "E1_raw": 0.74842962,
+            "E1_corr": 0.74842962,
+            "tier": 2,
+            "E2": -0.33383055,
+            "E3_escape_min": 0.36689364,
+            "E3_far_KRA": 0.30715522,
+            "E_eff": 0.64098576
+          },
+          "diff": {
+            "E1_raw": 0,
+            "E2": 0,
+            "E3_escape_min": 0,
+            "E3_far_KRA": 0
+          },
+          "notes": [
+            "R8: 띠틈을 못 읽었다"
+          ]
+        }
+      ],
+      "order": {
+        "say": "순서가 유지된다",
+        "pairs": 6,
+        "flips": [],
+        "dft_groups": [
+          [
+            "Zn_8c"
+          ],
+          [
+            "Mg_8c"
+          ],
+          [
+            "Cl_4a",
+            "Al_8c",
+            "Ga_8c"
+          ]
+        ],
+        "left_out": []
+      },
+      "controls": [
+        {
+          "key": "Cu_8c",
+          "state": "missing",
+          "dgap_eV": null
+        },
+        {
+          "key": "I_4a",
+          "state": "missing",
+          "dgap_eV": null
+        }
+      ],
+      "redo_at_444": [
+        "E2",
+        "dE3",
+        "far_KRA"
+      ],
+      "n_confirmed": 4,
+      "R2_tags": [],
+      "eligible_by_R6": [
+        "Zn_8c",
+        "Al_8c",
+        "Ga_8c",
+        "Mg_8c",
+        "Cl_4a"
+      ],
+      "T1_synthetic_endpoint_check": {
+        "REL": 0.29356139,
+        "FAREND": 0.29356139
+      },
+      "T1_synthetic_R_minus_C": -0.08,
+      "headlines": [
+        "  R6 순서: 순서가 유지된다 (견준 쌍 6 · 뒤집힌 쌍 0 · E_eff 를 못 센 도펀트 없음)"
+      ],
+      "auditor_counts": {
+        "same": 6
+      }
+    }
+  }
+}

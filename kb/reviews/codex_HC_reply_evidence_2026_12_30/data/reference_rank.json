@@ -1,0 +1,2769 @@
+{
+  "schema": "li2s_s1_rank/v1",
+  "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+  "plan_sha256": "4186b1c7757d69f2b96666e3a7a8a573b1e3c2cae4de8c78ff72ef97646d6700",
+  "probe": "Zr_8c",
+  "g4": {
+    "exceeded": {
+      "E2": true,
+      "dE3": true,
+      "far_KRA": true
+    },
+    "redo_at_444": [
+      "E2",
+      "dE3",
+      "far_KRA"
+    ],
+    "cannot_judge": []
+  },
+  "redo_at_444": [
+    "E2",
+    "dE3",
+    "far_KRA"
+  ],
+  "volume_dropped": [
+    "mp-639751",
+    "mp-998864"
+  ],
+  "failed_phases": [],
+  "ranking": {
+    "ranked": [
+      {
+        "element": "Zn",
+        "group": "M2+",
+        "notes": [
+          "준안정"
+        ],
+        "state": "8c",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.4913673638042574,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+1V|n3|X-|V27",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.4913673638042574,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": -0.04322088609298072,
+          "sigma_dev_GPa": 0.005493165423156089,
+          "flag": false,
+          "sign": "P ≤ 0",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2,
+        "E_eff_record": {
+          "escape_term": false,
+          "note": "C* 에 첫 껍질 공공 없음 — 탈출 항 빠짐",
+          "status": "ok",
+          "value": 0.5110380417536402,
+          "unit": "eV"
+        },
+        "E_eff": 0.5110380417536402,
+        "rank": 1
+      },
+      {
+        "element": "Al",
+        "group": "M3+",
+        "notes": [
+          "준안정"
+        ],
+        "state": "8c",
+        "k_V": 2,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.8995163623420106,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+2V|n3|X-|V27.31",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.8995163623420106,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 3.0897483098501417,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": -0.016312744465545984,
+          "sigma_dev_GPa": 0.12492375577250699,
+          "flag": false,
+          "sign": "P ≤ 0",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2,
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.635777328861264,
+          "unit": "eV"
+        },
+        "E_eff": 0.635777328861264,
+        "rank": 2
+      },
+      {
+        "element": "Ga",
+        "group": "M3+",
+        "notes": [
+          "준안정"
+        ],
+        "state": "8c",
+        "k_V": 2,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.987220977191043,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+2V|n3|X-|V27.31",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.987220977191043,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 3.0832728419718247,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.023743222286095572,
+          "sigma_dev_GPa": 0.10645874972768604,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2,
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.6387049156790614,
+          "unit": "eV"
+        },
+        "E_eff": 0.6387049156790614,
+        "rank": 3
+      },
+      {
+        "element": "Mg",
+        "group": "M2+",
+        "notes": [
+          "준안정"
+        ],
+        "state": "8c",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.515129539802441,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+1V|n3|X-|V28",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.515129539802441,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.042441468483224616,
+          "sigma_dev_GPa": 0.1015112666700862,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2,
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.615003520575579,
+          "unit": "eV"
+        },
+        "E_eff": 0.615003520575579,
+        "rank": 4
+      },
+      {
+        "element": "Cl",
+        "group": "X-",
+        "notes": [
+          "준안정"
+        ],
+        "state": "4a",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.7483231203221277,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+1V|n3|X-|V00",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 0.7483231203221277,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": -0.03330481220115558,
+          "sigma_dev_GPa": 0.044712318877289034,
+          "flag": false,
+          "sign": "P ≤ 0",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2,
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.7108888159936653,
+          "unit": "eV"
+        },
+        "E_eff": 0.7108888159936653,
+        "rank": 5
+      },
+      {
+        "element": "Br",
+        "group": "X-",
+        "notes": [
+          "준안정"
+        ],
+        "state": "4a",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.7550405122946594,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+1V|n3|X-|V00",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 0.7550405122946594,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.15910737287237658,
+          "sigma_dev_GPa": 0.12089240075362145,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2,
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.6698530724805483,
+          "unit": "eV"
+        },
+        "E_eff": 0.6698530724805483,
+        "rank": 6
+      }
+    ],
+    "held": [],
+    "references": [
+      {
+        "element": "Se",
+        "group": "ref",
+        "notes": [],
+        "state": "4a",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.07959742278327672,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 0.07959742278327672,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.09209532451492984,
+          "sigma_dev_GPa": 8.751861515981405e-07,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 1,
+        "mark": "기준"
+      },
+      {
+        "element": "Cu+I",
+        "group": "ref",
+        "notes": [],
+        "state": "8c+4a",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.0742480473974318,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+4a+1V|n3|X00|V28",
+        "states_E1_corr": {
+          "8c+4a": {
+            "status": "ok",
+            "value": 1.0742480473974318,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.3735690179130649,
+          "sigma_dev_GPa": 0.3094481088714337,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "mark": "기준",
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.5845931506497574,
+          "unit": "eV"
+        }
+      },
+      {
+        "element": "Zr",
+        "group": "ref",
+        "notes": [],
+        "state": "8c",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.5360508506505601,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+3V|n3|X-|V28.30.37",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.5360508506505601,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 1.7490873826609146,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.2458871683163417,
+          "sigma_dev_GPa": 0.19624218626385667,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "mark": "기준",
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.6042868622525581,
+          "unit": "eV"
+        }
+      }
+    ],
+    "internal": [
+      {
+        "element": "I",
+        "group": "internal",
+        "notes": [],
+        "state": "4a",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.0092080023026546,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+1V|n3|X-|V00",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 1.0092080023026546,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.47384525354314944,
+          "sigma_dev_GPa": 0.2581505772590235,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "mark": "내부 대조",
+        "E_eff_record": {
+          "escape_term": true,
+          "status": "ok",
+          "value": 0.588517100814477,
+          "unit": "eV"
+        }
+      }
+    ],
+    "isoelectronic": [
+      {
+        "element": "Na",
+        "group": "iso",
+        "notes": [
+          "준안정"
+        ],
+        "state": "8c",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.4460148860089189,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.4460148860089189,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.29900795877499736,
+          "sigma_dev_GPa": 1.4115587079649397e-06,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2
+      },
+      {
+        "element": "K",
+        "group": "iso",
+        "notes": [],
+        "state": "8c",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.7716620981881088,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.7716620981881088,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.9370549222505797,
+          "sigma_dev_GPa": 4.788693987989346e-06,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3
+      },
+      {
+        "element": "Ag",
+        "group": "iso",
+        "notes": [],
+        "state": "8c",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.11481521478563789,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.11481521478563789,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.11379029604783052,
+          "sigma_dev_GPa": 1.247952349197972e-06,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 1
+      },
+      {
+        "element": "O",
+        "group": "iso",
+        "notes": [],
+        "state": "4a",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.0775407518839466,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 1.0775407518839466,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": -0.89725457001461,
+          "sigma_dev_GPa": 6.485976674068642e-07,
+          "flag": false,
+          "sign": "P ≤ 0",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3
+      },
+      {
+        "element": "Te",
+        "group": "iso",
+        "notes": [
+          "준안정"
+        ],
+        "state": "4a",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.5422837106956833,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 0.5422837106956833,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.528257435606409,
+          "sigma_dev_GPa": 1.845385562758548e-06,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 2
+      },
+      {
+        "element": "Cu",
+        "group": "internal",
+        "notes": [],
+        "state": "8c",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.12530201495936216,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 0.12530201495936216,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": -0.2909336634458442,
+          "sigma_dev_GPa": 2.465104474713294e-06,
+          "flag": false,
+          "sign": "P ≤ 0",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 1,
+        "mark": "내부 대조"
+      },
+      {
+        "element": "Se",
+        "group": "ref",
+        "notes": [],
+        "state": "4a",
+        "k_V": 0,
+        "E1_corr": {
+          "status": "ok",
+          "value": 0.07959742278327672,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+0V|n3|X-|V-",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 0.07959742278327672,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.09209532451492984,
+          "sigma_dev_GPa": 8.751861515981405e-07,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 1,
+        "mark": "기준"
+      }
+    ],
+    "out_of_ranking": [
+      {
+        "element": "Ca",
+        "group": "M2+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.4648883296171458,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+1V|n3|X-|V28",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.4648883296171458,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.562153092837332,
+          "sigma_dev_GPa": 0.5174903331297314,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Sr",
+        "group": "M2+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 2.0021274802899773,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+1V|n3|X-|V28",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 2.0021274802899773,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.8565368187810356,
+          "sigma_dev_GPa": 1.0166719962376336,
+          "flag": true,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": "그 도펀트 E1 을 UMA 4×4×4 로 다시 (G4 (나))"
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": true,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "F",
+        "group": "X-",
+        "notes": [],
+        "state": "4a",
+        "k_V": 1,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.5483958899300925,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4a+1V|n3|X-|V00",
+        "states_E1_corr": {
+          "4a": {
+            "status": "ok",
+            "value": 1.5483958899300925,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": -0.25933903446659085,
+          "sigma_dev_GPa": 0.17149692702809205,
+          "flag": false,
+          "sign": "P ≤ 0",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "In",
+        "group": "M3+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 2,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.0355567555237015,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+2V|n3|X-|V28.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.0355567555237015,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.592329277991608,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.24338965388859543,
+          "sigma_dev_GPa": 0.0799399208319217,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Sc",
+        "group": "M3+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 2,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.3990229848621056,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+2V|n3|X-|V28.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.3990229848621056,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.086348833899314,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.178085392233816,
+          "sigma_dev_GPa": 0.15992774443813587,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Y",
+        "group": "M3+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 2,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.705673686746706,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+2V|n3|X-|V28.30",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.705673686746706,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 1.9393236608507467,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.4831155010033634,
+          "sigma_dev_GPa": 0.4953929422209754,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "La",
+        "group": "M3+",
+        "notes": [
+          "자리 미정"
+        ],
+        "state": "4b",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.9362744982030737,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "4b+3V|n3|X-|V00.01.31",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.9794288580725714,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 1.9362744982030737,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.4715268307177802,
+          "sigma_dev_GPa": 1.0367496942955179,
+          "flag": true,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": "그 도펀트 E1 을 UMA 4×4×4 로 다시 (G4 (나))"
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": true,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Si",
+        "group": "M4+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.4033649608708043,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+3V|n3|X-|V27.28.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.4033649608708043,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 3.6985022256074154,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.01124909572457008,
+          "sigma_dev_GPa": 0.13292418533259187,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Ge",
+        "group": "M4+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.612080846514932,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+3V|n3|X-|V27.28.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.612080846514932,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 3.1723414482344134,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.15193305273168656,
+          "sigma_dev_GPa": 0.10114020567885272,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Sn",
+        "group": "M4+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.5078288641961635,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+3V|n3|X-|V28.30.37",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.5078288641961635,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.044078196831726,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.26743704606249663,
+          "sigma_dev_GPa": 0.11872369858981176,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Ti",
+        "group": "M4+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.3450848920398366,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+3V|n3|X-|V27.28.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.3450848920398366,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.33888030175838,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.1536827803237224,
+          "sigma_dev_GPa": 0.05547002169759937,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Hf",
+        "group": "M4+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 3,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.5658933297256925,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+3V|n3|X-|V28.30.37",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.5658933297256925,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 1.8523336529212429,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.2198558719811734,
+          "sigma_dev_GPa": 0.17355151728082147,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "P",
+        "group": "M5+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 4,
+        "E1_corr": {
+          "status": "ok",
+          "value": 2.676371465093376,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+4V|n3|X-|V28.30.37.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 2.676371465093376,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 3.5802375077354394,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.08020111724967217,
+          "sigma_dev_GPa": 0.10719905658455937,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Sb",
+        "group": "M5+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 4,
+        "E1_corr": {
+          "status": "ok",
+          "value": 2.4026431144713367,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+4V|n3|X-|V28.30.37.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 2.4026431144713367,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.8255590549710434,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.3223275834642179,
+          "sigma_dev_GPa": 0.1682977303660841,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Nb",
+        "group": "M5+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 4,
+        "E1_corr": {
+          "status": "ok",
+          "value": 2.159467191777136,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+4V|n3|X-|V28.30.37.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 2.159467191777136,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.83886858543165,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.17027068065733095,
+          "sigma_dev_GPa": 0.055939447371825005,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      },
+      {
+        "element": "Ta",
+        "group": "M5+",
+        "notes": [],
+        "state": "8c",
+        "k_V": 4,
+        "E1_corr": {
+          "status": "ok",
+          "value": 1.8213144340731013,
+          "unit": "eV/cluster"
+        },
+        "orbit_cstar": "8c+4V|n3|X-|V28.30.37.39",
+        "states_E1_corr": {
+          "8c": {
+            "status": "ok",
+            "value": 1.8213144340731013,
+            "unit": "eV/cluster"
+          },
+          "4b": {
+            "status": "ok",
+            "value": 2.4845364435544965,
+            "unit": "eV/cluster"
+          }
+        },
+        "G3": {
+          "P_GPa": 0.14510510075392644,
+          "sigma_dev_GPa": 0.06808329262683989,
+          "flag": false,
+          "sign": "P > 0 (부풀고 싶어 함)",
+          "next": null
+        },
+        "g3_valid": true,
+        "g3_error": null,
+        "g3_444_verified": false,
+        "g3_waiver": null,
+        "G2_tier": 3,
+        "why": "G2 층 3 (E1_corr > 1.0)"
+      }
+    ],
+    "g2_mode": "active",
+    "stage2": [
+      "Zn",
+      "Al",
+      "Ga",
+      "Mg",
+      "Cl"
+    ]
+  },
+  "states": {
+    "Na_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.45459874656404,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.4460148860089189,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "NaLiS__mp-8452",
+          "alpha": 1.0,
+          "material_id": "mp-8452"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "K_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.85596591743983,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.7716620981881088,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "KLiS__mp-8430",
+          "alpha": 1.0,
+          "material_id": "mp-8430"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "Ag_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.11605837645829,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.11481521478563789,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Ag2S__mp-2766207",
+          "alpha": 0.5,
+          "material_id": "mp-2766207"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.5,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "O_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.1548352382389,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.0775407518839466,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2O__mp-1960",
+          "alpha": 1.0,
+          "material_id": "mp-1960"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "Te_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.5690759118394,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.5422837106956833,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li2Te__mp-2530",
+          "alpha": 1.0,
+          "material_id": "mp-2530"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "Mg_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.51530248080082,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.515129539802441,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "MgS__mp-1315",
+          "alpha": 1.0,
+          "material_id": "mp-1315"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+1V|n3|X-|V53"
+      }
+    },
+    "Ca_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.49522908340771,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.4648883296171458,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "CaS__mp-1672",
+          "alpha": 1.0,
+          "material_id": "mp-1672"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+1V|n3|X-|V53"
+      }
+    },
+    "Sr_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.01811831174,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.0244255002406937,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 63.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "SrS__mp-1087",
+          "alpha": 1.0,
+          "material_id": "mp-1087"
+        }
+      ],
+      "E1_cell": 4,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+1V|n3|X-|V53"
+      }
+    },
+    "Zn_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.49154671508823,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.4913673638042574,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "ZnS__mp-10695",
+          "alpha": 1.0,
+          "material_id": "mp-10695"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 27,
+        "orbit_id": "8c+1V|n3|X-|V53"
+      }
+    },
+    "F_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.5548532192644,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.5483958899300925,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiF__mp-1185301",
+          "alpha": 1.0,
+          "material_id": "mp-1185301"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4a+1V|n3|X-|V13"
+      }
+    },
+    "Cl_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.7484296157924,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.7483231203221277,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiCl__mp-1185319",
+          "alpha": 1.0,
+          "material_id": "mp-1185319"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4a+1V|n3|X-|V13"
+      }
+    },
+    "Br_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.7574710242812,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.7550405122946594,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiBr__mp-976280",
+          "alpha": 1.0,
+          "material_id": "mp-976280"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4a+1V|n3|X-|V13"
+      }
+    },
+    "Al_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.8995419111842,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.8995163623420106,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiAlS2__mp-1106183",
+          "alpha": 1.0,
+          "material_id": "mp-1106183"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 27,
+        "orbit_id": "8c+2V|n3|X-|V04.36"
+      }
+    },
+    "Al_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 3.09274371229274,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 3.0897483098501417,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiAlS2__mp-1106183",
+          "alpha": 1.0,
+          "material_id": "mp-1106183"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 234,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 7,
+        "orbit_id": "4b+3V|n3|X-|V00.01.13"
+      }
+    },
+    "Ga_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.9872751020122,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.987220977191043,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiGaS2__mp-3647",
+          "alpha": 1.0,
+          "material_id": "mp-3647"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 27,
+        "orbit_id": "8c+2V|n3|X-|V04.36"
+      }
+    },
+    "Ga_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 3.10589945554654,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 3.0832728419718247,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiGaS2__mp-3647",
+          "alpha": 1.0,
+          "material_id": "mp-3647"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 290,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4b+3V|n3|X-|V04.22.27"
+      }
+    },
+    "In_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.04124425518364,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.0355567555237015,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiInS2__mp-1188392",
+          "alpha": 1.0,
+          "material_id": "mp-1188392"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+2V|n3|X-|V04.36"
+      }
+    },
+    "In_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.59238931567359,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.592329277991608,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiInS2__mp-1188392",
+          "alpha": 1.0,
+          "material_id": "mp-1188392"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 154,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4b+3V|n3|X-|V00.01.13"
+      }
+    },
+    "Sc_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.40206788989333,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.3990229848621056,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiScS2__mp-1001786",
+          "alpha": 1.0,
+          "material_id": "mp-1001786"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 39,
+        "orbit_id": "8c+2V|n3|X-|V04.36"
+      }
+    },
+    "Sc_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.0894297351329,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.086348833899314,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiScS2__mp-1001786",
+          "alpha": 1.0,
+          "material_id": "mp-1001786"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 17,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 1,
+        "orbit_id": "4b+3V|n3|X-|V00.26.31"
+      }
+    },
+    "Y_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.72808251262273,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.705673686746706,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiYS2__mp-15788",
+          "alpha": 1.0,
+          "material_id": "mp-15788"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 2,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+2V|n3|X-|V04.36"
+      }
+    },
+    "Y_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.9417530854845,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.9393236608507467,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiYS2__mp-15788",
+          "alpha": 1.0,
+          "material_id": "mp-15788"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 301,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 1,
+        "orbit_id": "4b+3V|n3|X-|V00.26.31"
+      }
+    },
+    "La_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.9860852893758,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.003228342193619,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "La2S3__mp-7475",
+          "alpha": 0.5,
+          "material_id": "mp-7475"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 62.5,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 4,
+      "n_flagged": 39,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+2V|n3|X-|V04.36"
+      }
+    },
+    "La_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.9391900836468,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.9769524187912917,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "La2S3__mp-7475",
+          "alpha": 0.5,
+          "material_id": "mp-7475"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 62.5,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 4,
+      "n_flagged": 524,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "Si_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.40337711020231,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.4033649608708043,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li2SiS3__mp-1210789",
+          "alpha": 1.0,
+          "material_id": "mp-1210789"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 1,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+3V|n3|X-|V27.31.35"
+      }
+    },
+    "Si_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 3.73954630496607,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 3.6985022256074154,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li2SiS3__mp-1210789",
+          "alpha": 1.0,
+          "material_id": "mp-1210789"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 707,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "Ge_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.6142971115025,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.612080846514932,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li4GeS4__mp-30249",
+          "alpha": 1.0,
+          "material_id": "mp-30249"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 3,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+3V|n3|X-|V27.31.35"
+      }
+    },
+    "Ge_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 3.1951095467234,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 3.1723414482344134,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li4GeS4__mp-30249",
+          "alpha": 1.0,
+          "material_id": "mp-30249"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 552,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "Sn_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.5146957573631,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.5078288641961635,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li4SnS4__mp-1195718",
+          "alpha": 1.0,
+          "material_id": "mp-1195718"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 30,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+3V|n3|X-|V28.32.39"
+      }
+    },
+    "Sn_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.04930077188056,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.044078196831726,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li4SnS4__mp-1195718",
+          "alpha": 1.0,
+          "material_id": "mp-1195718"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 351,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 1,
+        "orbit_id": "4b+4V|n3|X-|V00.01.31.35"
+      }
+    },
+    "Ti_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.3473524979239,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.3450848920398366,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li4TiS4__mp-766540",
+          "alpha": 1.0,
+          "material_id": "mp-766540"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 27,
+        "orbit_id": "8c+3V|n3|X-|V28.32.39"
+      }
+    },
+    "Ti_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.3686038805666,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.33888030175838,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li4TiS4__mp-766540",
+          "alpha": 1.0,
+          "material_id": "mp-766540"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 53,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 1,
+        "orbit_id": "4b+4V|n3|X-|V00.01.31.35"
+      }
+    },
+    "Hf_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.57053413446797,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.5658933297256925,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "HfS2__mp-985829",
+          "alpha": 1.0,
+          "material_id": "mp-985829"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 22,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+3V|n3|X-|V28.32.39"
+      }
+    },
+    "Hf_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.86725286681083,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.8523336529212429,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "HfS2__mp-985829",
+          "alpha": 1.0,
+          "material_id": "mp-985829"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 261,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 37,
+        "orbit_id": "4b+4V|n3|X-|V00.01.31.35"
+      }
+    },
+    "P_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.67698902343756,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.676371465093376,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li3PS4__mp-985583",
+          "alpha": 1.0,
+          "material_id": "mp-985583"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 28,
+        "orbit_id": "8c+4V|n3|X-|V14.28.30.37"
+      }
+    },
+    "P_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 3.5802836172368,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 4.5201392271323195,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 60.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li3PS4__mp-985583",
+          "alpha": 1.0,
+          "material_id": "mp-985583"
+        }
+      ],
+      "E1_cell": 4,
+      "n_flagged": 3106,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4b+5V|n3|X-|V00.05.21.31.53"
+      }
+    },
+    "Sb_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.41261809604117,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.4026431144713367,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li3SbS4__mp-756316",
+          "alpha": 1.0,
+          "material_id": "mp-756316"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 37,
+        "orbit_id": "8c+4V|n3|X-|V14.28.30.37"
+      }
+    },
+    "Sb_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.8262675465852,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.8255590549710434,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 23.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li3SbS4__mp-756316",
+          "alpha": 1.0,
+          "material_id": "mp-756316"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 2256,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 4,
+        "orbit_id": "4b+5V|n3|X-|V00.01.17.31.37"
+      }
+    },
+    "Nb_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.1622507281568,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.159467191777136,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.142857143,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li5(NbS2)7__mp-767171",
+          "alpha": 0.142857143,
+          "material_id": "mp-767171"
+        },
+        {
+          "name": "S__mp-994911",
+          "alpha": 0.857142857,
+          "material_id": "mp-994911"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 39,
+        "orbit_id": "8c+4V|n3|X-|V14.28.30.37"
+      }
+    },
+    "Nb_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.8486223407577,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.83886858543165,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.142857143,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li5(NbS2)7__mp-767171",
+          "alpha": 0.142857143,
+          "material_id": "mp-767171"
+        },
+        {
+          "name": "S__mp-994911",
+          "alpha": 0.857142857,
+          "material_id": "mp-994911"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 1649,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 4,
+        "orbit_id": "4b+5V|n3|X-|V00.01.17.31.37"
+      }
+    },
+    "Ta_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.8233359748949,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.8213144340731013,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2(TaS2)3__mp-755664",
+          "alpha": 0.333333333,
+          "material_id": "mp-755664"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.166666667,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "S__mp-994911",
+          "alpha": 0.833333333,
+          "material_id": "mp-994911"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 39,
+        "orbit_id": "8c+4V|n3|X-|V14.28.30.37"
+      }
+    },
+    "Ta_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 2.49344877948377,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 2.4845364435544965,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2(TaS2)3__mp-755664",
+          "alpha": 0.333333333,
+          "material_id": "mp-755664"
+        },
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.166666667,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "S__mp-994911",
+          "alpha": 0.833333333,
+          "material_id": "mp-994911"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 1605,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 4,
+        "orbit_id": "4b+5V|n3|X-|V00.01.17.31.37"
+      }
+    },
+    "Cu_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.13342854431965,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.12530201495936216,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li3CuS2__mp-1177695",
+          "alpha": 1.0,
+          "material_id": "mp-1177695"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": null
+    },
+    "I_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.03076509686876,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.0092080023026546,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "LiI__mp-570935",
+          "alpha": 1.0,
+          "material_id": "mp-570935"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": 0,
+      "n_failed": 0,
+      "released_winner": {
+        "w": 0,
+        "orbit_id": "4a+1V|n3|X-|V13"
+      }
+    },
+    "Se_4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 0.08041173757294,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 0.07959742278327672,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 26.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li2Se__mp-2286",
+          "alpha": 1.0,
+          "material_id": "mp-2286"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": null,
+      "n_failed": null,
+      "released_winner": null
+    },
+    "Cu+I_8c+4a": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.08764663002449,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.0742480473974318,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 24.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "Li3CuS2__mp-1177695",
+          "alpha": 1.0,
+          "material_id": "mp-1177695"
+        },
+        {
+          "name": "LiI__mp-570935",
+          "alpha": 1.0,
+          "material_id": "mp-570935"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": null,
+      "n_failed": null,
+      "released_winner": null
+    },
+    "Zr_8c": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.54185567240463,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.5360508506505601,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "ZrS2__mp-1186",
+          "alpha": 1.0,
+          "material_id": "mp-1186"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": null,
+      "n_failed": null,
+      "released_winner": null
+    },
+    "Zr_4b": {
+      "E1_raw": {
+        "status": "ok",
+        "value": 1.76022504486357,
+        "unit": "eV/cluster"
+      },
+      "E1_corr_333": {
+        "status": "ok",
+        "value": 1.7490873826609146,
+        "unit": "eV/cluster"
+      },
+      "decomposition": [
+        {
+          "name": "Li2S__host_uma",
+          "alpha": 25.0,
+          "material_id": "mp-1153"
+        },
+        {
+          "name": "ZrS2__mp-1186",
+          "alpha": 1.0,
+          "material_id": "mp-1186"
+        }
+      ],
+      "E1_cell": 3,
+      "n_flagged": null,
+      "n_failed": null,
+      "released_winner": null
+    }
+  }
+}

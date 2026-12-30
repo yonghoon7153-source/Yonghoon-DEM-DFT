@@ -1,0 +1,88 @@
+==============================================================================
+Q2 PHYSICS AUDIT: E_eff vs KROGER-VINK, MASS-ACTION, SOLUBILITY & OVERLAP
+==============================================================================
+
+[1] DECOMPOSITION OF CARD E_eff (4x4x4): WHY E_eff REDUCES TO const + (-E2)
+  4x4x4 E3_far_KRA range across all 6 ranked dopants: [0.28786, 0.29351] eV (spread = 5.66 meV!)
+  4x4x4 (-E2)      range across all 6 ranked dopants: [0.22273, 0.42154] eV (spread = 198.81 meV)
+  Fraction of E_eff variance driven by (-E2) alone  : 0.9767
+  El   kV  E1_corr   -E2(4)  E3_esc(4)  E3_far(4)  E_eff(4)  KV(-0.5E2+far)  max(esc,KV)
+  Zn    1   0.4914  0.22273     absent    0.28831   0.51104         0.39967      0.39967
+  Mg    1   0.5151  0.32715    0.37876    0.28786   0.61500         0.45143      0.45143
+  Al    2   0.8995  0.34339    0.39876    0.29239   0.63578         0.46408      0.46408
+  Ga    2   0.9872  0.34519    0.40462    0.29351   0.63870         0.46611      0.46611
+  Br    1   0.7550  0.37855    0.34747    0.29130   0.66985         0.48058      0.48058
+  Cl    1   0.7483  0.42154    0.36455    0.28935   0.71089         0.50012      0.50012
+
+[2] KROGER-VINK DILUTE ACTIVATION ENERGY E_act_KV = -0.5*E2 + E3_far
+
+  --- Cell 4x4x4 ---
+  E_act_KV raw order: Zn(0.39967) < Mg(0.45143) < Al(0.46408) < Ga(0.46611) < Br(0.48058) < Cl(0.50012)
+  Total spread (max - min): E_eff = 0.19985 eV -> E_act_KV = 0.10044 eV
+  Spread among non-Zn 5 (Mg..Cl): E_eff = 0.09589 eV -> E_act_KV = 0.04869 eV (< 0.05 eV tie threshold!)
+  Gap Mg - Zn: E_eff = +0.10397 eV -> E_act_KV = +0.05176 eV
+  Leader tie-groups (tol=0.05 eV) under E_act_KV: [['Zn'], ['Mg', 'Al', 'Ga', 'Br', 'Cl']]
+  Card tie-broken order under E_act_KV (tol=0.05): ['Zn', 'Al', 'Ga', 'Mg', 'Cl', 'Br']
+  Dopants where E3_escape_min > E_act_KV: none (still non-binding, margin shrinks to 0.06-0.14 eV)
+
+  --- Cell 3x3x3 ---
+  E_act_KV raw order: Mg(0.39832) < Zn(0.40121) < Br(0.45326) < Al(0.47368) < Cl(0.47407) < Ga(0.47442)
+  Total spread (max - min): E_eff = 0.14640 eV -> E_act_KV = 0.07610 eV
+  Spread among non-Zn 5 (Mg..Cl): E_eff = 0.13330 eV -> E_act_KV = 0.07575 eV (> 0.05 eV)
+  Gap Mg - Zn: E_eff = -0.00117 eV -> E_act_KV = -0.00290 eV
+  Leader tie-groups (tol=0.05 eV) under E_act_KV: [['Mg', 'Zn'], ['Br', 'Al', 'Cl', 'Ga']]
+  Card tie-broken order under E_act_KV (tol=0.05): ['Zn', 'Mg', 'Al', 'Ga', 'Cl', 'Br']
+  Dopants where E3_escape_min > E_act_KV: none (still non-binding, margin shrinks to 0.06-0.14 eV)
+
+[3] ALTERNATIVE PHYSICALLY GROUNDED KEYS ON EXISTING 4x4x4 DATA
+
+  Detailed Fixed-x (x=0.02, T=300 K) & Solubility-Weighted (T_synth=773 K, T_op=300 K) Indices:
+  El    fV(x=.02)  M_fix(300K)   rel_Zn | x_eq(773K)     fV_sol  M_sol(300K)    rel_Zn
+  Zn    7.624e-04    1.093e-08   1.0000 |  6.257e-04  1.232e-04    1.767e-09   1.00000
+  Mg    1.454e-04    2.122e-09   0.1940 |  4.380e-04  2.107e-05    3.074e-10   0.17398
+  Al    1.301e-04    1.593e-09   0.1457 |  1.366e-06  7.337e-07    8.986e-12   0.00508
+  Ga    1.257e-04    1.473e-09   0.1348 |  3.661e-07  2.725e-07    3.196e-12   0.00181
+  Br    4.670e-05    5.965e-10   0.0546 |  1.195e-05  1.089e-06    1.392e-11   0.00787
+  Cl    2.035e-05    2.803e-10   0.0256 |  1.322e-05  5.130e-07    7.068e-12   0.00400
+
+  RANKING COMPARISON ACROSS ALL KEYS (1 = best .. 6 = worst; Kendall tau vs Card ranked):
+  Key Name                                 Order (1 -> 6)                   Top-5 drops     tau    rho
+  Card_E_eff_444_raw                       Zn > Mg > Al > Ga > Br > Cl      Cl           +0.600 +0.771
+  Card_E_eff_444_ranked                    Zn > Al > Ga > Mg > Cl > Br      Br           +1.000 +1.000
+  Card_E_eff_333_raw                       Mg > Zn > Br > Cl > Al > Ga      Ga           -0.067 -0.086
+  KV_E_act_444                             Zn > Mg > Al > Ga > Br > Cl      Cl           +0.600 +0.771
+  KV_E_act_333                             Mg > Zn > Br > Al > Cl > Ga      Ga           +0.067 +0.086
+  M_fixed_x002_300K_geomZ (-log10M)        Zn > Mg > Al > Ga > Br > Cl      Cl           +0.600 +0.771
+  M_fixed_x002_300K_unifZ (-log10M)        Zn > Mg > Al > Ga > Br > Cl      Cl           +0.600 +0.771
+  M_sol_Ts773_Top300 (-log10M)             Zn > Mg > Br > Al > Cl > Ga      Ga           +0.200 +0.257
+  M_sol_Ts1000_Top300 (-log10M)            Zn > Mg > Al > Br > Ga > Cl      Cl           +0.467 +0.600
+  M_sol_Ts1500_Top300 (-log10M)            Zn > Mg > Al > Br > Ga > Cl      Cl           +0.467 +0.600
+  M_fixed_x002_333K_geomZ (-log10M)        Zn > Mg > Al > Ga > Br > Cl      Cl           +0.600 +0.771
+  M_fixed_x002_333K_unifZ (-log10M)        Zn > Mg > Al > Ga > Br > Cl      Cl           +0.600 +0.771
+  M_sol_Ts773_Top333 (-log10M)             Zn > Mg > Br > Cl > Al > Ga      Ga           +0.067 +0.086
+  M_sol_Ts1000_Top333 (-log10M)            Zn > Mg > Br > Al > Cl > Ga      Ga           +0.200 +0.257
+  M_sol_Ts1500_Top333 (-log10M)            Zn > Mg > Al > Br > Ga > Cl      Cl           +0.467 +0.600
+  HighX_E3_esc_444 (Zn=E3_far)             Zn > Br > Cl > Mg > Al > Ga      Ga           -0.200 -0.086
+  HighX_kV_escRate_300K (-log10)           Zn > Br > Cl > Mg > Al > Ga      Ga           -0.200 -0.086
+
+[4] ANTIFLUORITE Li2S TRAP-OVERLAP & HIGH-DOPING GEOMETRY (a_uma = 5.70517 A)
+  V_fu = 46.424 A^3 (1 Li2S = 2 Li + 1 S), V_Li = 23.212 A^3
+  8c dopant Li-shells: r1 = 2.853 A (6 Li), r2 = 4.034 A (12 Li), r3 = 4.941 A (8 Li)
+  4a dopant Li-shells: r1 = 2.470 A (8 Li), r2 = 4.730 A (24 Li)
+  Shell-overlap thresholds (d_dop <= 2*r_shell):
+    1st-shell overlap (8c, d <= 5.71 A): mean x_fu >= 25.00% | Poisson <r_NN> <= 2*r1 at x_fu >= 4.25%
+    2nd-shell overlap (8c, d <= 8.07 A): mean x_fu >= 8.84% | Poisson <r_NN> <= 2*r2 at x_fu >= 1.50%
+    2nd-shell overlap (4a, d <= 9.46 A): mean x_fu >= 5.48% | Poisson <r_NN> <= 2*r2 at x_fu >= 0.93%
+
+  x (per f.u.)  x_Li (8c)  d_dop(A)  <r_NN>(A)  f_Li_in_S1(8c)  f_Li_in_S1+2(8c)  f_Li_in_S1(4a)  f_Li_in_S1+2(4a)
+         0.50%      0.25%    21.018     11.644            1.5%              4.4%            2.0%              7.7%
+         1.00%      0.50%    16.682      9.242            3.0%              8.6%            3.9%             14.9%
+         2.00%      1.00%    13.241      7.335            5.9%             16.5%            7.8%             27.6%
+         3.70%      1.85%    10.786      5.975           10.6%             28.5%           14.0%             45.3%
+         5.00%      2.50%     9.756      5.405           14.1%             36.6%           18.5%             56.0%
+        10.00%      5.00%     7.743      4.290           26.5%             60.3%           34.4%             81.5%
+        15.00%      7.50%     6.764      3.747           37.4%             75.4%           47.8%             92.6%
+
+  Cell-concentration note:
+    3x3x3 cell (1 dopant / 27 f.u.): x_fu = 3.70%, lattice L = 12.10 A (min periodic dopant-dopant image = 12.10 A)
+    4x4x4 cell (1 dopant / 64 f.u.): x_fu = 1.56%, lattice L = 16.14 A (min periodic dopant-dopant image = 16.14 A)

@@ -3,7 +3,7 @@ title: "Zn 배터리 4 단계 — 한 종 (coo_w4_out1) 을 시작 수 두 배�
 date: 2026-12-30
 updated: 2026-12-30
 tags: [zn-battery, Zn 배터리, orca, gabia, cpu, desolvation, runbook]
-status: 줄을 드렸다 (12-30) · 결과 0 건
+status: 도는 중 (12-30 10:48:21 KST 시작 · 단일점 44 부터 · 어림 저녁 7 시쯤 끝) · 결과 0 건
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

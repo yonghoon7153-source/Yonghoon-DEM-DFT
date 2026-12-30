@@ -1,0 +1,659 @@
+{
+  "units": "Angstrom, eV; geometric connectivity in ideal lattice only",
+  "six_classes": {
+    "Al": {
+      "inequivalent": 104,
+      "all": 1378,
+      "used": 104
+    },
+    "Br": {
+      "inequivalent": 5,
+      "all": 54,
+      "used": 5
+    },
+    "Cl": {
+      "inequivalent": 5,
+      "all": 54,
+      "used": 5
+    },
+    "Ga": {
+      "inequivalent": 104,
+      "all": 1378,
+      "used": 104
+    },
+    "Mg": {
+      "inequivalent": 9,
+      "all": 53,
+      "used": 9
+    },
+    "Zn": {
+      "inequivalent": 9,
+      "all": 53,
+      "used": 9
+    }
+  },
+  "lattice": {
+    "Al_3": {
+      "canonical_C": [
+        27,
+        31
+      ],
+      "canonical_R": [
+        4,
+        36
+      ],
+      "C_shells": {
+        "27": 3,
+        "31": 1
+      },
+      "release_origin": 27,
+      "escape_origin": [
+        31,
+        31
+      ],
+      "destination": 10,
+      "far_hop_to": 46,
+      "far_min_A": 6.378575167515116,
+      "far_end_min_A": 6.378575167515116,
+      "tied_maxmin": 8,
+      "tied_after_sum": 8,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.037037037037037035,
+      "nominal_vacancy_site_fraction": 0.037037037037037035,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        1,
+        33
+      ],
+      "min_more_edges_from_escape": 4,
+      "runner_up": [
+        27,
+        28
+      ],
+      "runner_up_shells": [
+        3,
+        1
+      ],
+      "A": [
+        "8c+2V|n3|X-|V27.28",
+        "8c+2V|n3|X-|V28.39",
+        "8c+2V|n3|X-|V01.33"
+      ]
+    },
+    "Br_3": {
+      "canonical_C": [
+        0
+      ],
+      "canonical_R": [
+        13
+      ],
+      "C_shells": {
+        "0": 1
+      },
+      "release_origin": 0,
+      "escape_origin": [
+        0
+      ],
+      "destination": 13,
+      "far_hop_to": 44,
+      "far_min_A": 7.4112346188954685,
+      "far_end_min_A": 7.4112346188954685,
+      "tied_maxmin": 10,
+      "tied_after_sum": 10,
+      "min_100_edges_to_any_symmetric_R": 2,
+      "dopant_per_formula": 0.037037037037037035,
+      "nominal_vacancy_site_fraction": 0.018518518518518517,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        5
+      ],
+      "min_more_edges_from_escape": 1,
+      "runner_up": [
+        5
+      ],
+      "runner_up_shells": [
+        2
+      ],
+      "A": [
+        "4a+1V|n3|X-|V05"
+      ],
+      "single_vacancy_series": [
+        {
+          "orbit": 0,
+          "multiplicity": 8,
+          "shell": 1,
+          "d_A": 2.4704115396318227,
+          "E_minus_C": 0.0
+        },
+        {
+          "orbit": 5,
+          "multiplicity": 24,
+          "shell": 2,
+          "d_A": 4.730477950715157,
+          "E_minus_C": 0.22243573105191672
+        },
+        {
+          "orbit": 13,
+          "multiplicity": 8,
+          "shell": 4,
+          "d_A": 7.4112346188954685,
+          "E_minus_C": 0.28689886968157907
+        },
+        {
+          "orbit": 1,
+          "multiplicity": 12,
+          "shell": 3,
+          "d_A": 6.217066037067522,
+          "E_minus_C": 0.29123214865848013
+        },
+        {
+          "orbit": 26,
+          "multiplicity": 2,
+          "shell": 4,
+          "d_A": 7.4112346188954685,
+          "E_minus_C": 0.30901530573265745
+        }
+      ]
+    },
+    "Cl_3": {
+      "canonical_C": [
+        0
+      ],
+      "canonical_R": [
+        13
+      ],
+      "C_shells": {
+        "0": 1
+      },
+      "release_origin": 0,
+      "escape_origin": [
+        0
+      ],
+      "destination": 13,
+      "far_hop_to": 44,
+      "far_min_A": 7.4112346188954685,
+      "far_end_min_A": 7.4112346188954685,
+      "tied_maxmin": 10,
+      "tied_after_sum": 10,
+      "min_100_edges_to_any_symmetric_R": 2,
+      "dopant_per_formula": 0.037037037037037035,
+      "nominal_vacancy_site_fraction": 0.018518518518518517,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        5
+      ],
+      "min_more_edges_from_escape": 1,
+      "runner_up": [
+        5
+      ],
+      "runner_up_shells": [
+        2
+      ],
+      "A": [
+        "4a+1V|n3|X-|V05"
+      ],
+      "single_vacancy_series": [
+        {
+          "orbit": 0,
+          "multiplicity": 8,
+          "shell": 1,
+          "d_A": 2.4704115396318227,
+          "E_minus_C": 0.0
+        },
+        {
+          "orbit": 5,
+          "multiplicity": 24,
+          "shell": 2,
+          "d_A": 4.730477950715157,
+          "E_minus_C": 0.26438408867272756
+        },
+        {
+          "orbit": 1,
+          "multiplicity": 12,
+          "shell": 3,
+          "d_A": 6.217066037067522,
+          "E_minus_C": 0.3046385154254949
+        },
+        {
+          "orbit": 13,
+          "multiplicity": 8,
+          "shell": 4,
+          "d_A": 7.4112346188954685,
+          "E_minus_C": 0.33383309141788686
+        },
+        {
+          "orbit": 26,
+          "multiplicity": 2,
+          "shell": 4,
+          "d_A": 7.4112346188954685,
+          "E_minus_C": 0.3390453756046554
+        }
+      ]
+    },
+    "Ga_3": {
+      "canonical_C": [
+        27,
+        31
+      ],
+      "canonical_R": [
+        4,
+        36
+      ],
+      "C_shells": {
+        "27": 3,
+        "31": 1
+      },
+      "release_origin": 27,
+      "escape_origin": [
+        31,
+        31
+      ],
+      "destination": 10,
+      "far_hop_to": 46,
+      "far_min_A": 6.378575167515116,
+      "far_end_min_A": 6.378575167515116,
+      "tied_maxmin": 8,
+      "tied_after_sum": 8,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.037037037037037035,
+      "nominal_vacancy_site_fraction": 0.037037037037037035,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        1,
+        33
+      ],
+      "min_more_edges_from_escape": 4,
+      "runner_up": [
+        27,
+        28
+      ],
+      "runner_up_shells": [
+        3,
+        1
+      ],
+      "A": [
+        "8c+2V|n3|X-|V27.28",
+        "8c+2V|n3|X-|V28.39"
+      ]
+    },
+    "Mg_3": {
+      "canonical_C": [
+        28
+      ],
+      "canonical_R": [
+        53
+      ],
+      "C_shells": {
+        "28": 1
+      },
+      "release_origin": 28,
+      "escape_origin": [
+        28
+      ],
+      "destination": 53,
+      "far_hop_to": 14,
+      "far_min_A": 8.557756604493544,
+      "far_end_min_A": 5.705171069662363,
+      "tied_maxmin": 1,
+      "tied_after_sum": 1,
+      "min_100_edges_to_any_symmetric_R": 2,
+      "dopant_per_formula": 0.037037037037037035,
+      "nominal_vacancy_site_fraction": 0.018518518518518517,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        1
+      ],
+      "min_more_edges_from_escape": 3,
+      "runner_up": [
+        27
+      ],
+      "runner_up_shells": [
+        3
+      ],
+      "A": [
+        "8c+1V|n3|X-|V27"
+      ],
+      "single_vacancy_series": [
+        {
+          "orbit": 28,
+          "multiplicity": 6,
+          "shell": 1,
+          "d_A": 2.8525855348311815,
+          "E_minus_C": 0.0
+        },
+        {
+          "orbit": 27,
+          "multiplicity": 4,
+          "shell": 3,
+          "d_A": 4.940823079263645,
+          "E_minus_C": 0.11692796428582142
+        },
+        {
+          "orbit": 1,
+          "multiplicity": 12,
+          "shell": 2,
+          "d_A": 4.034165151187566,
+          "E_minus_C": 0.13897747940188765
+        },
+        {
+          "orbit": 14,
+          "multiplicity": 6,
+          "shell": 4,
+          "d_A": 5.705171069662363,
+          "E_minus_C": 0.19907481157912343
+        },
+        {
+          "orbit": 8,
+          "multiplicity": 4,
+          "shell": 6,
+          "d_A": 6.987379007980644,
+          "E_minus_C": 0.20211517639336307
+        },
+        {
+          "orbit": 40,
+          "multiplicity": 4,
+          "shell": 3,
+          "d_A": 4.940823079263645,
+          "E_minus_C": 0.20773988522773834
+        },
+        {
+          "orbit": 53,
+          "multiplicity": 1,
+          "shell": 7,
+          "d_A": 8.557756604493544,
+          "E_minus_C": 0.21874719160371114
+        },
+        {
+          "orbit": 32,
+          "multiplicity": 12,
+          "shell": 5,
+          "d_A": 6.378575167515116,
+          "E_minus_C": 0.22666540556457448
+        },
+        {
+          "orbit": 4,
+          "multiplicity": 4,
+          "shell": 6,
+          "d_A": 6.987379007980644,
+          "E_minus_C": 0.2501016853047986
+        }
+      ]
+    },
+    "Zn_3": {
+      "canonical_C": [
+        27
+      ],
+      "canonical_R": [
+        53
+      ],
+      "C_shells": {
+        "27": 3
+      },
+      "release_origin": 27,
+      "escape_origin": [],
+      "destination": 53,
+      "far_hop_to": 14,
+      "far_min_A": 8.557756604493544,
+      "far_end_min_A": 5.705171069662363,
+      "tied_maxmin": 1,
+      "tied_after_sum": 1,
+      "min_100_edges_to_any_symmetric_R": 4,
+      "dopant_per_formula": 0.037037037037037035,
+      "nominal_vacancy_site_fraction": 0.018518518518518517,
+      "omitted_escape": true,
+      "runner_up": [
+        28
+      ],
+      "runner_up_shells": [
+        1
+      ],
+      "A": [
+        "8c+1V|n3|X-|V28",
+        "8c+1V|n3|X-|V01"
+      ],
+      "single_vacancy_series": [
+        {
+          "orbit": 27,
+          "multiplicity": 4,
+          "shell": 3,
+          "d_A": 4.940823079263645,
+          "E_minus_C": 0.0
+        },
+        {
+          "orbit": 28,
+          "multiplicity": 6,
+          "shell": 1,
+          "d_A": 2.8525855348311815,
+          "E_minus_C": 0.032781970680957784
+        },
+        {
+          "orbit": 1,
+          "multiplicity": 12,
+          "shell": 2,
+          "d_A": 4.034165151187566,
+          "E_minus_C": 0.09404634798659117
+        },
+        {
+          "orbit": 8,
+          "multiplicity": 4,
+          "shell": 6,
+          "d_A": 6.987379007980644,
+          "E_minus_C": 0.14037160193612408
+        },
+        {
+          "orbit": 40,
+          "multiplicity": 4,
+          "shell": 3,
+          "d_A": 4.940823079263645,
+          "E_minus_C": 0.1704750176617722
+        },
+        {
+          "orbit": 14,
+          "multiplicity": 6,
+          "shell": 4,
+          "d_A": 5.705171069662363,
+          "E_minus_C": 0.18889366916727113
+        },
+        {
+          "orbit": 32,
+          "multiplicity": 12,
+          "shell": 5,
+          "d_A": 6.378575167515116,
+          "E_minus_C": 0.1896430733776242
+        },
+        {
+          "orbit": 4,
+          "multiplicity": 4,
+          "shell": 6,
+          "d_A": 6.987379007980644,
+          "E_minus_C": 0.21194714673976023
+        },
+        {
+          "orbit": 53,
+          "multiplicity": 1,
+          "shell": 7,
+          "d_A": 8.557756604493544,
+          "E_minus_C": 0.21530069983430167
+        }
+      ]
+    },
+    "Al_4": {
+      "canonical_C": [
+        64,
+        69
+      ],
+      "canonical_R": [
+        26,
+        69
+      ],
+      "C_shells": {
+        "64": 3,
+        "69": 1
+      },
+      "release_origin": 64,
+      "escape_origin": [
+        69,
+        69
+      ],
+      "destination": 26,
+      "far_hop_to": 95,
+      "far_min_A": 9.020667510516114,
+      "far_end_min_A": 9.020667510516114,
+      "tied_maxmin": 8,
+      "tied_after_sum": 8,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.015625,
+      "nominal_vacancy_site_fraction": 0.015625,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        1,
+        72
+      ],
+      "min_more_edges_from_escape": 4
+    },
+    "Br_4": {
+      "canonical_C": [
+        0
+      ],
+      "canonical_R": [
+        26
+      ],
+      "C_shells": {
+        "0": 1
+      },
+      "release_origin": 0,
+      "escape_origin": [
+        0
+      ],
+      "destination": 26,
+      "far_hop_to": 106,
+      "far_min_A": 10.185767716646755,
+      "far_end_min_A": 10.185767716646755,
+      "tied_maxmin": 8,
+      "tied_after_sum": 8,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.015625,
+      "nominal_vacancy_site_fraction": 0.0078125,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        7
+      ],
+      "min_more_edges_from_escape": 2
+    },
+    "Cl_4": {
+      "canonical_C": [
+        0
+      ],
+      "canonical_R": [
+        26
+      ],
+      "C_shells": {
+        "0": 1
+      },
+      "release_origin": 0,
+      "escape_origin": [
+        0
+      ],
+      "destination": 26,
+      "far_hop_to": 106,
+      "far_min_A": 10.185767716646755,
+      "far_end_min_A": 10.185767716646755,
+      "tied_maxmin": 8,
+      "tied_after_sum": 8,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.015625,
+      "nominal_vacancy_site_fraction": 0.0078125,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        7
+      ],
+      "min_more_edges_from_escape": 2
+    },
+    "Ga_4": {
+      "canonical_C": [
+        64,
+        69
+      ],
+      "canonical_R": [
+        26,
+        69
+      ],
+      "C_shells": {
+        "64": 3,
+        "69": 1
+      },
+      "release_origin": 64,
+      "escape_origin": [
+        69,
+        69
+      ],
+      "destination": 26,
+      "far_hop_to": 95,
+      "far_min_A": 9.020667510516114,
+      "far_end_min_A": 9.020667510516114,
+      "tied_maxmin": 8,
+      "tied_after_sum": 8,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.015625,
+      "nominal_vacancy_site_fraction": 0.015625,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        1,
+        72
+      ],
+      "min_more_edges_from_escape": 4
+    },
+    "Mg_4": {
+      "canonical_C": [
+        65
+      ],
+      "canonical_R": [
+        42
+      ],
+      "C_shells": {
+        "65": 1
+      },
+      "release_origin": 65,
+      "escape_origin": [
+        65
+      ],
+      "destination": 42,
+      "far_hop_to": 107,
+      "far_min_A": 11.410342139324726,
+      "far_end_min_A": 8.557756604493544,
+      "tied_maxmin": 1,
+      "tied_after_sum": 1,
+      "min_100_edges_to_any_symmetric_R": 3,
+      "dopant_per_formula": 0.015625,
+      "nominal_vacancy_site_fraction": 0.0078125,
+      "omitted_escape": false,
+      "canonical_after_escape": [
+        1
+      ],
+      "min_more_edges_from_escape": 4
+    },
+    "Zn_4": {
+      "canonical_C": [
+        64
+      ],
+      "canonical_R": [
+        42
+      ],
+      "C_shells": {
+        "64": 3
+      },
+      "release_origin": 64,
+      "escape_origin": [],
+      "destination": 42,
+      "far_hop_to": 107,
+      "far_min_A": 11.410342139324726,
+      "far_end_min_A": 8.557756604493544,
+      "tied_maxmin": 1,
+      "tied_after_sum": 1,
+      "min_100_edges_to_any_symmetric_R": 5,
+      "dopant_per_formula": 0.015625,
+      "nominal_vacancy_site_fraction": 0.0078125,
+      "omitted_escape": true
+    }
+  }
+}

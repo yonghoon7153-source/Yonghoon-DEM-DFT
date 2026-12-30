@@ -1,0 +1,216 @@
+==============================================================================
+Q1 INDEPENDENT STAGE-1 RECOMPUTATION & AUDIT (from kgy_END_0 raw records)
+==============================================================================
+
+[1] SHA256SUMS & ARTIFACT INTEGRITY VERIFICATION
+  kgy_END_0/SHA256SUMS sha256 = 3251cf00a4e98822150464acd725aee1de150b08afd281d306139c1531e33d42 | matches reading: True
+  read/rank.json       sha256 = c5775398f7ae7e317b4da8ca0e9e4460fd602fc32a4ca7cf70b801703b241104 | matches reading: True
+  OK   configs.jsonl.gz     5b2d9d11515b8b71...
+  OK   gpumem.csv           bbe52d0f5c955390...
+  OK   paths.jsonl.gz       2160ea01ae23ab08...
+  OK   phases.jsonl.gz      7b23bf4e69862f77...
+  OK   released.jsonl.gz    48a6a4b9d6649f13...
+  OK   software.json        196993d69e2a8c7b...
+  OK   stage1_meta.json     d99b1b5b8168e7d0...
+  OK   stage1_plan.json     211df0823e8d1b92...
+  OK   state.json           4412fa5abb328c7f...
+  Total SHA256SUMS matched: 9/9
+
+[2] RUN METADATA: stage=END left=0 n_records=34511 used_h=41.279
+  manifest_sha256=0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe
+  plan_sha256    =4186b1c7757d69f2b96666e3a7a8a573b1e3c2cae4de8c78ff72ef97646d6700
+  Loaded records: host=1, ctl=5, phase=930, cfg=33224, cs=11, rel=120, neb=220 => total=34511 (state.json=34511)
+  a_uma (from ctl:undoped S-S) = 5.705170 A | V0_333 = 1253.4573 A3 | V0_444 = 2971.1580 A3
+  V0_333/B0_uma consistency across 22 states: mean=30.765044815, max-min=3.382e-12 => B0_uma=40.742905 GPa
+
+[3] REFERENCE PHASES & VOLUME-RULE AUDIT (930 phases)
+  host:Li2S=-12.001348174 eV/fu | ctl:undoped/27=-12.001347681 (diff=4.932e-07) | mp-1153=-12.000673028 (diff=6.751e-04)
+  Non-ok phases: 0 ([])
+  Volume-dropped phases (2):
+    mp-639751    formula=I        vol_ratio=2.376617 e_fu=-2.580982 eV/fu (n_fu=1, nat=1)
+    mp-998864    formula=Br       vol_ratio=2.795777 e_fu=-2.716963 eV/fu (n_fu=1, nat=1)
+  Nearest KEPT phases to volume-guard bounds [0.667, 1.500] (top 8):
+    mp-1524462   formula=O2       vol_ratio=1.363342
+    mp-2204849   formula=O2       vol_ratio=1.360834
+
+[4] INDEPENDENT E1 RECOMPUTATION (ALL 48 STATES, 3x3x3 + 4x4x4, GUARD vs NO-GUARD)
+  Parity vs rank.json across all 48 states: max |dE1_raw|=5.237e-06 eV | max |dE1_corr_333|=5.335e-06 eV | max |dE1_corr_444|=6.484e-14 eV
+
+  Impact of DROPPING vs KEEPING the 2 volume-rule phases (mp-639751 I, mp-998864 Br): 1 states affected
+    Cu+I_8c+4a   E1_corr(guard)=1.0743 (L3) vs E1_corr(no-guard)=1.4405 (L3) | delta=+0.3662 eV
+      guard winner   : [('Li2S__host_uma', 24.0), ('Li3CuS2__mp-1177695', 1.0), ('LiI__mp-570935', 1.0)]
+      no-guard winner: [('Cu__mp-30', 1.0), ('I__mp-639751', 1.0), ('Li2S__host_uma', 26.0)]
+
+  4x4x4 vs 3x3x3 E1_corr for ALL 11 states with cs:*@4 records:
+  State      G3?   E1_c(3x3x3)  E1_c(4x4x4)  Delta(4-3)  Tier3->Tier4      P3      P4
+  Al_8c      False     0.899516     0.951782   +0.052266      L2 -> L2  -0.016  -0.091
+  Br_4a      False     0.755041     0.759565   +0.004525      L2 -> L2   0.159  -0.017
+  Cl_4a      False     0.748323     0.749590   +0.001267      L2 -> L2  -0.033  -0.099
+  Ga_8c      False     0.987221     1.041648   +0.054427      L2 -> L3   0.024  -0.073
+  La_4b      True     1.976952     1.936274   -0.040678      L3 -> L3   0.472   0.113
+  La_8c      True     2.003228     1.979429   -0.023799      L3 -> L3   0.616   0.171
+  Mg_8c      False     0.515130     0.503557   -0.011572      L2 -> L2   0.042  -0.069
+  P_4b       True     4.520139     3.580238   -0.939902      L3 -> L3   0.178  -0.014
+  Sr_8c      True     2.024426     2.002127   -0.022298      L3 -> L3   0.857   0.265
+  Zn_8c      False     0.491367     0.548809   +0.057442      L2 -> L2  -0.043  -0.105
+  Zr_8c      False     1.536049     1.490655   -0.045394      L3 -> L3   0.246   0.027
+
+  ELEMENT-LEVEL E1_corr, 8c vs 4b WINNER, |dE|<0.10 FLAG, AND LAYER ASSIGNMENT (all 32 elements):
+  El    Grp      Win    kV   E1_corr   AltSite |dE_site| Undet? L(f) L(lit) G3?   DistTo1.0
+  Se    ref      4a      0    0.0796       ---       --- False  L1   L1     False    -0.9204
+  Ag    iso      8c      0    0.1148       ---       --- False  L1   L1     False    -0.8852
+  Cu    internal 8c      0    0.1253       ---       --- False  L1   L1     False    -0.8747
+  Na    iso      8c      0    0.4460       ---       --- False  L2   L2     False    -0.5540
+  Zn    M2+      8c      1    0.4914       ---       --- False  L2   L2     False    -0.5086
+  Mg    M2+      8c      1    0.5151       ---       --- False  L2   L2     False    -0.4849
+  Te    iso      4a      0    0.5423       ---       --- False  L2   L2     False    -0.4577
+  Cl    X-       4a      1    0.7483       ---       --- False  L2   L2     False    -0.2517
+  Br    X-       4a      1    0.7550       ---       --- False  L2   L2     False    -0.2450
+  Al    M3+      8c      2    0.8995    3.0897    2.1902 False  L2   L2     False    -0.1005
+  Ga    M3+      8c      2    0.9872    3.0833    2.0961 False  L2   L2     False    -0.0128
+  I     internal 4a      1    1.0092       ---       --- False  L3   L3     False    +0.0092
+  In    M3+      8c      2    1.0356    2.5923    1.5568 False  L3   L3     False    +0.0356
+  Cu+I  ref      8c+4a   1    1.0743       ---       --- False  L3   L3     False    +0.0743
+  O     iso      4a      0    1.0775       ---       --- False  L3   L3     False    +0.0775
+  Ti    M4+      8c      3    1.3451    2.3389    0.9938 False  L3   L3     False    +0.3451
+  Sc    M3+      8c      2    1.3990    2.0863    0.6873 False  L3   L3     False    +0.3990
+  Si    M4+      8c      3    1.4034    3.6985    2.2951 False  L3   L3     False    +0.4034
+  Ca    M2+      8c      1    1.4649       ---       --- False  L3   L3     False    +0.4649
+  Sn    M4+      8c      3    1.5078    2.0441    0.5362 False  L3   L3     False    +0.5078
+  Zr    ref      8c      3    1.5360    1.7491    0.2130 False  L3   L3     False    +0.5360
+  F     X-       4a      1    1.5484       ---       --- False  L3   L3     False    +0.5484
+  Hf    M4+      8c      3    1.5659    1.8523    0.2864 False  L3   L3     False    +0.5659
+  Ge    M4+      8c      3    1.6121    3.1723    1.5603 False  L3   L3     False    +0.6121
+  Y     M3+      8c      2    1.7057    1.9393    0.2336 False  L3   L3     False    +0.7057
+  K     iso      8c      0    1.7717       ---       --- False  L3   L3     False    +0.7717
+  Ta    M5+      8c      4    1.8213    2.4845    0.6632 False  L3   L3     False    +0.8213
+  La    M3+      4b      3    1.9363    1.9794    0.0432 True   L3   L3     True    +0.9363
+  Sr    M2+      8c      1    2.0021       ---       --- False  L3   L3     True    +1.0021
+  Nb    M5+      8c      4    2.1595    2.8389    0.6794 False  L3   L3     False    +1.1595
+  Sb    M5+      8c      4    2.4026    2.8256    0.4229 False  L3   L3     False    +1.4026
+  P     M5+      8c      4    2.6764    3.5802    0.9039 False  L3   L3     False    +1.6764
+
+  BOUNDARY SENSITIVITY AROUND 1.0 eV CUTOFF (vs R3 |dE1| <= 0.15 eV):
+  Included (Layer 2) within 0.30 eV BELOW 1.0 eV:
+    Cl    (X-      , 4a   , kV=1): E1_corr=0.7483 eV (margin below 1.0 = 0.2517 eV)
+    Br    (X-      , 4a   , kV=1): E1_corr=0.7550 eV (margin below 1.0 = 0.2450 eV)
+    Al    (M3+     , 8c   , kV=2): E1_corr=0.8995 eV (margin below 1.0 = 0.1005 eV)
+    Ga    (M3+     , 8c   , kV=2): E1_corr=0.9872 eV (margin below 1.0 = 0.0128 eV)
+  Excluded (Layer 3) within 0.35 eV ABOVE 1.0 eV:
+    I     (internal, 4a   , kV=1): E1_corr=1.0092 eV (margin above 1.0 = 0.0092 eV)
+    In    (M3+     , 8c   , kV=2): E1_corr=1.0356 eV (margin above 1.0 = 0.0356 eV)
+    Cu+I  (ref     , 8c+4a, kV=1): E1_corr=1.0743 eV (margin above 1.0 = 0.0743 eV)
+    Ti    (M4+     , 8c   , kV=3): E1_corr=1.3451 eV (margin above 1.0 = 0.3451 eV)
+
+[5] INDEPENDENT E2, E3_escape_min, E3_far_KRA, E_eff RECOMPUTATION (3x3x3 & 4x4x4)
+  RANKED 6 + Zr_8c PROBE (3x3x3 vs 4x4x4):
+  Key     Cell         E2    E3_esc    E3_far  farAsym   -E2+far     E_eff  gap(T-E)
+  Zn_8c   3x3x3 -0.215299    absent  0.293561  0.02880  0.508860  0.508860       ---
+  Zn_8c   4x4x4 -0.222729    absent  0.288309  0.00995  0.511038  0.511038       ---
+  Mg_8c   3x3x3 -0.218742  0.378576  0.288944  0.02013  0.507687  0.507687 +0.129111
+  Mg_8c   4x4x4 -0.327146  0.378760  0.287858  0.00927  0.615004  0.615004 +0.236243
+  Al_8c   3x3x3 -0.348707  0.369070  0.299322  0.04917  0.648029  0.648029 +0.278959
+  Al_8c   4x4x4 -0.343386  0.398760  0.292392  0.01949  0.635777  0.635777 +0.237017
+  Ga_8c   3x3x3 -0.359340  0.375342  0.294746  0.06109  0.654086  0.654086 +0.278744
+  Ga_8c   4x4x4 -0.345190  0.404622  0.293515  0.02042  0.638705  0.638705 +0.234083
+  Br_4a   3x3x3 -0.286903  0.347538  0.309806  0.00299  0.596708  0.596708 +0.249170
+  Br_4a   4x4x4 -0.378548  0.347470  0.291305  0.00151  0.669853  0.669853 +0.322383
+  Cl_4a   3x3x3 -0.333831  0.366894  0.307155  0.00366  0.640986  0.640986 +0.274092
+  Cl_4a   4x4x4 -0.421542  0.364553  0.289347  0.00549  0.710889  0.710889 +0.346335
+  Zr_8c   4x4x4 -0.542761  0.408059  0.289601  0.00698  0.832362  0.832362 +0.424303
+
+  NEAR-CUTOFF EXCLUDED CANDIDATES (3x3x3 E2/E3/E_eff if DFT lowered E1_corr <= 1.0 eV):
+    I_4a       (E1=1.0092, +0.0092): E2=-0.2787, E3_esc=0.3239, E3_far=0.3098, E_eff_333=0.5885
+    In_8c      (E1=1.0356, +0.0356): E2=-0.3459, E3_esc=0.3962, E3_far=0.3006, E_eff_333=0.6465
+    Ti_8c      (E1=1.3451, +0.3451): E2=-0.2848, E3_esc=0.4052, E3_far=0.2485, E_eff_333=0.5333
+
+  Parity of 4x4x4 E_eff vs rank.json (ranked 6): max |dE_eff| = 6.883e-14 eV
+  Zr_8c@4 (G4 probe): E2=-0.542761, E3_esc=0.408059, E3_far=0.289601, E_eff=0.832362
+  rank.json g4 verdict: {'exceeded': {'E2': True, 'dE3': True, 'far_KRA': True}, 'redo_at_444': ['E2', 'dE3', 'far_KRA'], 'cannot_judge': []}
+
+[6] TIE-GRAPH & RANKING ALGORITHM AUDIT (|dE_eff| < 0.05 eV)
+
+  --- Cell 4x4x4 ---
+  Raw E_eff order: Zn(0.51104) < Mg(0.61500) < Al(0.63578) < Ga(0.63870) < Br(0.66985) < Cl(0.71089)
+  Pairwise (col - row) dE_eff matrix (eV) [* = |d| < 0.05 tie]:
+                   Zn        Mg        Al        Ga        Br        Cl
+       Zn   +0.00000  +0.10397  +0.12474  +0.12767  +0.15882  +0.19985 
+       Mg   -0.10397  +0.00000  +0.02077* +0.02370* +0.05485  +0.09589 
+       Al   -0.12474  -0.02077* +0.00000  +0.00293* +0.03408* +0.07511 
+       Ga   -0.12767  -0.02370* -0.00293* +0.00000  +0.03115* +0.07218 
+       Br   -0.15882  -0.05485  -0.03408* -0.03115* +0.00000  +0.04104*
+       Cl   -0.19985  -0.09589  -0.07511  -0.07218  -0.04104* +0.00000 
+  D14='leader' groups: [['Zn'], ['Mg', 'Al', 'Ga'], ['Br', 'Cl']] -> ranked: ['Zn', 'Al', 'Ga', 'Mg', 'Cl', 'Br']
+  D14='chain'  groups: [['Zn'], ['Mg', 'Al', 'Ga', 'Br', 'Cl']] -> ranked: ['Zn', 'Al', 'Ga', 'Mg', 'Cl', 'Br']
+  Raw E_eff top-5   : ['Zn', 'Mg', 'Al', 'Ga', 'Br'] | cutoff: Cl
+  [CRITICAL 4x4x4 BOUNDARY]:
+    Br - Mg = 0.054850 eV (exceeds 0.05 eV leader threshold by ONLY 4.850 meV!)
+    Br - Al = 0.034076 eV (< 0.05 tie!), Br - Ga = 0.031148 eV (< 0.05 tie!)
+    Cl - Br = 0.041036 eV (< 0.05 tie!), Cl - Ga = 0.072184 eV (> 0.05!), Cl - Al = 0.075111 eV (> 0.05!)
+    Tie-break E1_corr_333(Br - Cl) = +0.006717 eV (6.717 meV)
+    Tie-break E1_corr_444(Br - Cl) = +0.009975 eV (9.975 meV)
+    Matches rank.json ranked order: True
+
+  --- Cell 3x3x3 ---
+  Raw E_eff order: Mg(0.50769) < Zn(0.50886) < Br(0.59671) < Cl(0.64099) < Al(0.64803) < Ga(0.65409)
+  Pairwise (col - row) dE_eff matrix (eV) [* = |d| < 0.05 tie]:
+                   Mg        Zn        Br        Cl        Al        Ga
+       Mg   +0.00000  +0.00117* +0.08902  +0.13330  +0.14034  +0.14640 
+       Zn   -0.00117* +0.00000  +0.08785  +0.13213  +0.13917  +0.14523 
+       Br   -0.08902  -0.08785  +0.00000  +0.04428* +0.05132  +0.05738 
+       Cl   -0.13330  -0.13213  -0.04428* +0.00000  +0.00704* +0.01310*
+       Al   -0.14034  -0.13917  -0.05132  -0.00704* +0.00000  +0.00606*
+       Ga   -0.14640  -0.14523  -0.05738  -0.01310* -0.00606* +0.00000 
+  D14='leader' groups: [['Mg', 'Zn'], ['Br', 'Cl'], ['Al', 'Ga']] -> ranked: ['Zn', 'Mg', 'Cl', 'Br', 'Al', 'Ga']
+  D14='chain'  groups: [['Mg', 'Zn'], ['Br', 'Cl', 'Al', 'Ga']] -> ranked: ['Zn', 'Mg', 'Al', 'Ga', 'Cl', 'Br']
+  Raw E_eff top-5   : ['Mg', 'Zn', 'Br', 'Cl', 'Al'] | cutoff: Ga
+
+[7] COMPLETE ANOMALY CENSUS ACROSS kgy_END_0 (ALL 34,511 RECORDS)
+  configs (33,224): ok=21067, flagged=12157, failed=0, moved=12157
+  E2 > 0 ('search incomplete') among all 38 vacancy families (3x3x3): 0 -> []
+  E2 > 0 in 4x4x4: 0 -> []
+  cs@4 (11): non-ok=0
+  rel (120): non-ok=18 (all flagged site_reconstructed on 4b/high-valence states)
+    by family: {'Al_4b@3': 2, 'Ga_4b@3': 2, 'Ge_4b@3': 4, 'La_4b@3': 3, 'P_4b@3': 2, 'Sb_4b@3': 1, 'Si_4b@3': 4}
+  paths (220): ok=156, flagged=62, failed=2
+    failed paths (2):
+      neb:Ga_4b@3:escape:0->28|4b+3V|n3|X-|V04.05.21 | NEB 미수렴
+      neb:Sb_4b@3:escape:0->36|4b+5V|n3|X-|V00.01.15.31.34 | NEB 미수렴
+    flagged paths breakdown: {('site_reconstructed',): 37, ('안장점 하나 아님',): 25}
+    far paths with asym_eV > 0.03 (18):
+      neb:Al_4b@3:far:13->52|4b+3V|n3|X-|V00.01.52 | asym=0.24006 eV | state=ok
+      neb:Al_8c@3:far:10->46|8c+2V|n3|X-|V28.51 | asym=0.04917 eV | state=ok
+      neb:Ga_4b@3:far:13->49|4b+3V|n3|X-|V02.07.19 | asym=0.22684 eV | state=ok
+      neb:Ga_8c@3:far:10->46|8c+2V|n3|X-|V28.51 | asym=0.06109 eV | state=ok
+      neb:Ge_8c@3:far:51->12|8c+3V|n3|X-|V04.27.31 | asym=0.27045 eV | state=ok
+      neb:Hf_4b@3:far:35->25|4b+4V|n3|X-|V00.01.25.31 | asym=0.05911 eV | state=ok
+      neb:Hf_8c@3:far:34->22|8c+3V|n3|X-|V14.30.37 | asym=0.03586 eV | state=ok
+      neb:In_4b@3:far:13->49|4b+3V|n3|X-|V00.01.52 | asym=0.23091 eV | state=ok
+      neb:In_8c@3:far:4->32|8c+2V|n3|X-|V28.51 | asym=0.06006 eV | state=ok
+      neb:La_8c@3:far:10->47|8c+2V|n3|X-|V28.51 | asym=0.04558 eV | state=ok
+      neb:P_4b@3:far:17->51|4b+5V|n3|X-|V00.05.17.21.31 | asym=0.10936 eV | state=ok
+      neb:P_8c@3:far:25->34|8c+4V|n3|X-|V28.30.37.42 | asym=0.06542 eV | state=ok
+      neb:Sc_8c@3:far:12->51|8c+2V|n3|X-|V28.51 | asym=0.04998 eV | state=ok
+      neb:Si_8c@3:far:51->12|8c+3V|n3|X-|V04.27.31 | asym=0.26041 eV | state=ok
+      neb:Sn_4b@3:far:26->35|4b+4V|n3|X-|V00.01.25.31 | asym=0.09571 eV | state=ok
+      neb:Sr_8c@3:far:53->14|8c+1V|n3|X-|V14 | asym=0.04121 eV | state=ok
+      neb:Ti_4b@3:far:26->35|4b+4V|n3|X-|V00.01.25.31 | asym=0.06864 eV | state=ok
+      neb:Y_8c@3:far:10->47|8c+2V|n3|X-|V28.51 | asym=0.06296 eV | state=ok
+  Ranked-6 anomaly check (3x3x3 + 4x4x4):
+    Zn_8c : cfg_flagged=0, rel_non_ok=0, path_non_ok=0, far_asym_333=0.02880, far_asym_444=0.00995
+    Mg_8c : cfg_flagged=0, rel_non_ok=0, path_non_ok=0, far_asym_333=0.02013, far_asym_444=0.00927
+    Al_8c : cfg_flagged=0, rel_non_ok=0, path_non_ok=0, far_asym_333=0.04917, far_asym_444=0.01949
+    Ga_8c : cfg_flagged=0, rel_non_ok=0, path_non_ok=0, far_asym_333=0.06109, far_asym_444=0.02042
+    Br_4a : cfg_flagged=0, rel_non_ok=0, path_non_ok=0, far_asym_333=0.00299, far_asym_444=0.00151
+    Cl_4a : cfg_flagged=0, rel_non_ok=0, path_non_ok=0, far_asym_333=0.00366, far_asym_444=0.00549
+
+[8] INDEPENDENT REPRODUCTION OF kb/reviews/claude_HC_repro_2026_12_30/checks.out
+  Independent recomputation reproduces checks.out byte-for-byte: True
+
+  Exact near-C* competing arrangements within 0.15 eV (3x3x3, for Change A audit):
+    Zn_8c  (total ok=  9, C*=8c+1V|n3|X-|V27): [('8c+1V|n3|X-|V28', 0.03278), ('8c+1V|n3|X-|V01', 0.09405), ('8c+1V|n3|X-|V08', 0.14037)]
+    Al_8c  (total ok=104, C*=8c+2V|n3|X-|V27.31): [('8c+2V|n3|X-|V27.28', 0.03644), ('8c+2V|n3|X-|V28.39', 0.06729), ('8c+2V|n3|X-|V01.33', 0.08465), ('8c+2V|n3|X-|V28.30', 0.11929), ('8c+2V|n3|X-|V01.30', 0.12486), ('8c+2V|n3|X-|V27.29', 0.12729)]
+    Ga_8c  (total ok=104, C*=8c+2V|n3|X-|V27.31): [('8c+2V|n3|X-|V27.28', 0.02472), ('8c+2V|n3|X-|V28.39', 0.06282), ('8c+2V|n3|X-|V01.33', 0.10829), ('8c+2V|n3|X-|V28.30', 0.10983), ('8c+2V|n3|X-|V27.29', 0.13429), ('8c+2V|n3|X-|V01.30', 0.14146)]
+    Mg_8c  (total ok=  9, C*=8c+1V|n3|X-|V28): [('8c+1V|n3|X-|V27', 0.11693), ('8c+1V|n3|X-|V01', 0.13898)]
+    Cl_4a  (total ok=  5, C*=4a+1V|n3|X-|V00): []
+    Br_4a  (total ok=  5, C*=4a+1V|n3|X-|V00): []

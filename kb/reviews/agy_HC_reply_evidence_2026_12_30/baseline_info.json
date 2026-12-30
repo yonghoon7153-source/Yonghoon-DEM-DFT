@@ -1,0 +1,70 @@
+{
+  "baseline_short": "623032829",
+  "baseline_full": "623032829ba00c2586aed2ef34d26503ad0713bd",
+  "branch_head": "efb18994a9b8bbeb5084d46323f7a20082f96665",
+  "later_commits_touched_targets": [],
+  "kgy_END_0": {
+    "type": "dir",
+    "file_count": 10,
+    "sample_files": [
+      "SHA256SUMS",
+      "configs.jsonl.gz",
+      "gpumem.csv",
+      "paths.jsonl.gz",
+      "phases.jsonl.gz",
+      "released.jsonl.gz",
+      "software.json",
+      "stage1_meta.json",
+      "stage1_plan.json",
+      "state.json"
+    ]
+  },
+  "litdb_extracted_count": 11,
+  "files": {
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": {
+      "size": 54731,
+      "sha256": "5d3209d3351a581f10f6c2277b599b0c3d23bc106bc8309cf35dd9ab120f9777",
+      "lines": 327
+    },
+    "db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json": {
+      "size": 11146,
+      "sha256": "c62a42792e9de6042d8e88b5495461bbd720a460d87f8c97c6176ccf22a4e913",
+      "lines": 127
+    },
+    "db/properties/li2s_cathode_doping_stage1_reading_2026_12_30.json": {
+      "size": 8453,
+      "sha256": "7978573d1e431655a287c260809b6d53831116522e3878d4033c1de0a0ca56f8",
+      "lines": 145
+    },
+    "db/raw/li2s_cathode_doping_stage1_2026_12_28/read/rank.json": {
+      "size": 54552,
+      "sha256": "c5775398f7ae7e317b4da8ca0e9e4460fd602fc32a4ca7cf70b801703b241104",
+      "lines": 2769
+    },
+    "tools/doping/li2s_stage1.py": {
+      "size": 75844,
+      "sha256": "3a75299e103eeaf4761f3b9ce70046103cc462ed1c4c8781506aa39645f4b478",
+      "lines": 1275
+    },
+    "tools/doping/li2s_stage2.py": {
+      "size": 111623,
+      "sha256": "d00492af427ccaa30a95b48080f1939264fb675c1f3518d9533f0c324e1e8fea",
+      "lines": 1636
+    },
+    "kb/reviews/claude_HC_repro_2026_12_30/checks.py": {
+      "size": 4063,
+      "sha256": "d24533a30d68e7a51d5f7a35acec20a64f4e747a6606a3b0cee4cf34e34eabe1",
+      "lines": 39
+    },
+    "kb/reviews/claude_HC_repro_2026_12_30/checks.out": {
+      "size": 1592,
+      "sha256": "910afe004b28f652cd4e5850a5094ae4f1ec202e79db819d83d979f969b94de8",
+      "lines": 28
+    },
+    "kb/reviews/claude_HC_repro_2026_12_30/memory.txt": {
+      "size": 670,
+      "sha256": "b4f58c2b7e90690a49e2c72aabb3558fc3082647e42ade0408a7b8c69cb3112f",
+      "lines": 6
+    }
+  }
+}

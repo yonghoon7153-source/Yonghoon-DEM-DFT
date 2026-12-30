@@ -1,0 +1,128 @@
+================================================================================
+Q9 LITERATURE CITATION & QUOTE AUDIT (REPO litdb/papers/*.md NOTES ONLY)
+Scope note: Audited repository notes (litdb/papers/*.md), NOT original PDFs.
+================================================================================
+
+================================================================================
+PART 1: PROGRAMMATIC AUDIT OF EVERY INLINE QUOTE (slug / line / text)
+================================================================================
+
+  [stage1_prereg row 1] hong2026_high_valence_cation_lattice_expansion_li2s_cathode.md:L491 -> EXACT_MATCH=True
+    Quoted : E2 (도펀트–공공 결합) 가 카드의 결정적 양이다.
+    Actual : 1. **E2 (도펀트–공공 결합) 가 카드의 결정적 양이다.** 이 논문 자신의 측정 σ 와 명목 공공이 ✎ ≈1200 배 어긋난다 → 공공이 붙잡혀 있거나 (≈0.18 eV) 장벽이 높거나 (≈0.48 eV) 고용이 적다. 저자도 "Zr 와 묶인 결함 복합체" 라고 쓴다. E3 만으로 '빠르다' 를 말하지 않는다.
+
+  [stage1_prereg row 3] panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd.md:L51 -> EXACT_MATCH=True
+    Quoted : 결함 형성 에너지 — 3×3×3 초격자 (원자 324
+    Actual : - **계산 두 갈래**: ① 결함 형성 에너지 — 3×3×3 초격자 (원자 324 [카드 산술] · 크기 명시는 '3×3×3' 뿐) · ② AIMD — 2×2×2 초격자 (원자 96 · 빈자리 넣은 셀 95 [카드 산술]).
+
+  [stage2_prereg row 0] ahn2026_cej_agno3_pvp_li3n_anodefree.md:L102 -> EXACT_MATCH=True
+    Quoted : CI-NEB(UMA-oc20) **+ QE 단일점**
+    Actual : | **LiC₆ (0001) 확산장벽** | **0.290 eV** | CI-NEB(UMA-oc20) **+ QE 단일점** ← §4.6 이 뒷단을 안 씀 | Fig. 5e, Table S2 |
+
+  [stage2_prereg row 0] sjolin2023_accelerated_workflow_antiperovskite_sse.md:L39 -> EXACT_MATCH=True
+    Quoted : 비용을 **10–30배** 줄이면서 **평균절대오차 73 meV**를 유지했다
+    Actual : DTU/BIG-MAP 이 **antiperovskite `X₃BA` (X = Li·Na·Mg) 1317 조성**을 대상으로 *relax → 구조적합 → convex hull → 밴드갭 → grand-potential ESW → 이동장벽* 순의 **6단 다중타깃 깔때기**를 돌려 **14종**을 남기고, 그 마지막 단에서 **CI-NEB 대신 "정적 전하밀도 위의 NEB + 단일점 SCF 2회"(S-NEB)** 를 써 비용을 **10–30배** 줄이면서 **평균절대오차 73 meV**를 유지했다.
+
+  [stage2_prereg row 2] qu2026_chi0_empirical_scaling_laws_graph_free_mlip.md:L183 -> EXACT_MATCH=True
+    Quoted : 장벽 비교는 24 개 반응 · 짝지은 순열 검정 p = 0.0065
+    Actual : 단위 meV · VASP 단일점 또는 CI-NEB 대비. **진 칸**: 용매 속 흡착은 L · M · S 가 UMA-S-1.2.1 (56) 과 eSEN (54) 에 모두 진다. S 는 진공 흡착 (124 대 116) 과 장벽 (66.7 대 57.6) 에서도 UMA 보다 나쁘고, 유사 용매화 (89 대 104) 만 낫다. 장벽 비교는 24 개 반응 · 짝지은 순열 검정 p = 0.0065 (p.5–6). `Fig. 6a` 에는 표에 없는 UMA-S-1.2 막대 (478 · 58 · 490 meV) 가 더 있다.
+
+  Summary: 5/5 inline quotes match exact file and line number verbatim.
+
+[SLUG COVERAGE CHECK]
+  Cited slugs (11): ['agarwal2026_umlip_applicability_domain_ssb_interfaces', 'ahn2026_cej_agno3_pvp_li3n_anodefree', 'gao2024_cu_i_codoped_li2s_redox_kinetics', 'hong2026_high_valence_cation_lattice_expansion_li2s_cathode', 'miura2025_li2s_cus_disordered_antifluorite_cu_dual_site', 'pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity', 'panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd', 'qu2026_chi0_empirical_scaling_laws_graph_free_mlip', 'sjolin2023_accelerated_workflow_antiperovskite_sse', 'wang2026_dual_conductivity_li2sexs1x_cathode', 'zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector']
+  Available in <litdb/papers> (11): ['agarwal2026_umlip_applicability_domain_ssb_interfaces', 'ahn2026_cej_agno3_pvp_li3n_anodefree', 'gao2024_cu_i_codoped_li2s_redox_kinetics', 'hong2026_high_valence_cation_lattice_expansion_li2s_cathode', 'miura2025_li2s_cus_disordered_antifluorite_cu_dual_site', 'pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity', 'panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd', 'qu2026_chi0_empirical_scaling_laws_graph_free_mlip', 'sjolin2023_accelerated_workflow_antiperovskite_sse', 'wang2026_dual_conductivity_li2sexs1x_cathode', 'zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector']
+  Missing from extracted litdb: NONE
+
+================================================================================
+PART 2: DEEP CONTENT & CLAIM-FIDELITY AUDIT OF ALL 11 LITDB NOTES
+================================================================================
+
+[ 1] sjolin2023_accelerated_workflow_antiperovskite_sse.md (566 lines) | Cited in: stage2_prereg:L66,L71,L79-82,L111
+     AUDIT VERDICT: OVERSTRETCHED PRECEDENT (P1) — Quote exact, but method analogy in stage2_prereg:L66/L71 is invalid
+     - Verify [S-NEB method = static CHGCAR NEB + 2 unrelaxed SCF SPs]: hits=[181, 190] | 1. **전하밀도 경로 최소화** — 완화된 단위격자의 **정적 원자가 전하밀도(VASP `CHGCAR`)를 퍼텐셜 에너지면 대신** 쓴다. 격자점 사이는 **삼선형(tri-linear) 보간**으로 기울기를 얻는다. NEB 구현은 **PyTorch-
+     - Verify [Empirical scaling w_S = 0.470 = 1/2.13, range 1.36-3.31]: hits=[65, 88, 115, 192, 360] | > ⚠ `E‡_S` 열은 **이미 w_S = 0.470 로 스케일된 값**이다(표 캡션 명시). 원값은 우리가 역산해 붙였다.
+     - Verify [Table 1 MAE/SD/MRE (73/96 meV, Mg 171 meV)]: hits=[100, 101, 117, 239, 377] | | **Mg₃BA (5종)** | **171** | **91** | 23 |
+     - Verify [Rank drop #1 Li3SI -> #6 under S-NEB]: hits=[69, 90, 121, 240, 395] | | 1 | **Li₃SI** | **0.195** | 3.7 | **2.52** | 272 | **175** | 579 | **1.554** | **1 → 6** 🔴 |
+     - Verify [Step 6 still runs full CI-NEB on all 10 top candidates]: hits=[171] | | **6** | **CI-NEB** | (검증층, 탈락 없음) | 10 | — | **10** | ASE CI-NEB + FIRE |
+     * stage2_prereg:L66 cites sjolin2023 as '범위 안' precedent for UMA-relaxed saddle SP + DFT-relaxed endpoints.
+     * In fact, sjolin2023 S-NEB (L177-193) NEVER used MLIP saddles or relaxed endpoints: it ran NEB on frozen unit-cell CHGCAR, evaluated 2 UNRELAXED 2x2x2 SCF SPs, and multiplied by empirical fudge factor w_S = 0.470 (~1/2.13) to absorb missing relaxation.
+     * Key caveats in sjolin2023.md omitted from L66: SD = 96 meV (nearly 2x Stage-2's 0.05 eV tie band), Mg2+ MAE = 171 meV (divalent fails), and CI-NEB #1 winner Li3SI dropped 5 ranks to #6 under S-NEB (L90); moreover sjolin2023 STILL ran full CI-NEB (Step 6, L171) as final verification.
+     * stage2_prereg:L111 ('어긋나는_논문') candidly notes the 2.13x ratio and 2.4x spread, which partially mitigates L66, but '범위 안' in L71 overstates support.
+
+[ 2] ahn2026_cej_agno3_pvp_li3n_anodefree.md (663 lines) | Cited in: stage2_prereg:L66,L71,L73-77,L96
+     AUDIT VERDICT: CIRCULAR SELF-CITATION (P1) — Unpublished internal manuscript, unvalidated against full DFT NEB, different estimator
+     - Verify [Banner: internal unpublished manuscript (NOT external literature)]: hits=[10] | ## 🔴 배너 — 이건 외부 문헌이 아니라 **우리 원고다**
+     - Verify [P0-2: Methods §4.6 omitted QE SP step]: hits=[21, 416, 444] | | 🔴 **P0-2** | **Methods §4.6 이 LiC₆ 를 "UMA-oc20 CI-NEB" 로만 기술하고 QE DFT 단일점 단계를 빠뜨렸다.** 그 경로만으로 나오는 우리 값은 **0.241 eV** 이지 0.290 이 아니다. 그 결과 
+     - Verify [0.241 eV (UMA-oc20) -> 0.2866 eV (img3) / 0.28968 (spline overshoot)]: hits=[21, 22, 416, 455, 456] | | 🔴 **P0-2** | **Methods §4.6 이 LiC₆ 를 "UMA-oc20 CI-NEB" 로만 기술하고 QE DFT 단일점 단계를 빠뜨렸다.** 그 경로만으로 나오는 우리 값은 **0.241 eV** 이지 0.290 이 아니다. 그 결과 
+     - Verify [Full DFT CI-NEB validation on LiC6?]: hits=[] | <NOT FOUND>
+     * ahn2026.md:L10 explicitly banners this as an internal unpublished manuscript (CEJ submission, DOI n/a, L3/L57), NOT peer-reviewed external literature.
+     * Zero full DFT CI-NEB validation exists in ahn2026.md: it only compared UMA-oc20 CI-NEB (0.241 eV) to QE SP on all 7 UMA images (0.2866 eV img3; reported 0.290 eV is a spline overshoot at xi=0.4100, L479-483). Citing it as '범위 안' method precedent (L66/L71) is circular.
+     * Moreover, ahn2026 used SP-vs-SP across all 7 UMA images (cancelling endpoint relaxation), on a 2D metallic/graphitic LiC6 surface with UMA-oc20 — not Stage-2's E_DFT(sad_UMA) - E_DFT(end_DFT) in bulk insulating Li2S with UMA-s-1p1(omat).
+     * Using 0.241 -> 0.287/0.290 eV in L96 to motivate DFT re-checking of UMA barriers is fair (noting 0.290 is spline max vs 0.2866 calculated img3).
+
+[ 3] qu2026_chi0_empirical_scaling_laws_graph_free_mlip.md (655 lines) | Cited in: stage2_prereg:L96,L102-108
+     AUDIT VERDICT: PARTIAL DOMAIN MISMATCH & QUOTE CONTEXT (P2) — Quote exact; p=0.0065 is chi0 vs UMA, not UMA vs DFT
+     - Verify [Preprint status (arXiv:2612.35451v1, unreviewed)]: hits=[9, 11, 17, 540] | # χ0: Empirical Laws Guide Atomistic Modeling at Scale — Qu, Kreiman et al. (arXiv:2612.35451v1, 2026-12-21)
+     - Verify [Zero solid-electrolyte / ionic-diffusion benchmarks]: hits=[29] | 4. **고체 전해질 증거는 0** — 본문 · 부록 · 표에 lithium · sulfide · argyrodite · solid electrolyte · ionic conductivity · diffusion 이 한 번도 나오지 않는다 (참고문헌을
+     - Verify [Table 3 catalysis barriers (UMA-S-1.2.1 = 57.6 meV, 24 reactions, p=0.0065)]: hits=[180, 183] | | UMA-S-1.2.1 | 56 | 116 | 104 | 57.6 |
+     - Verify [Alkali halide r > 8 A long-range electrostatic failure of UMA-S (23.9 kcal/mol!)]: hits=[202] | - **반대로 크게 이긴 줄**: 알칼리 할라이드 r > 8 Å 2.04 대 23.9 · O24 5.43 대 26.4 · O24x4 7.35 대 28.3 · ALK8 8.13 대 16.0. 앞 줄은 떨어진 이온 쌍의 정전기인데, 이 장거리 능력은 **
+     * Unreviewed arXiv preprint (L11) with ZERO solid-electrolyte or bulk ionic-diffusion data (L29).
+     * stage2_prereg:L96 accurately specifies '표면 반응 24 개의 장벽' and 'UMA-S-1.2.1 (우리 것은 1.1)', which is transparent.
+     * However, quoting 'p = 0.0065' (L106) right under UMA-vs-DFT error can confuse readers: p = 0.0065 is the paired permutation test of chi0 vs UMA-S-1.2.1 (Table 3, L183), not UMA vs DFT.
+     * Bonus Q3 cross-link: qu2026.md:L202 reports that for alkali halides at r > 8 A, UMA-S-1.2.1 has MAE = 23.9 kcal/mol (~1.04 eV) vs chi0's 2.04 kcal/mol — directly corroborating UMA's lack of long-range 1/r Coulomb physics highlighted in Q3!
+
+[ 4] hong2026_high_valence_cation_lattice_expansion_li2s_cathode.md (536 lines) | Cited in: stage1_prereg:L72-85,L88-98,L148-149
+     AUDIT VERDICT: ACCURATE CITATION (minor note: L491 quote is internal digest synthesis, not primary Hong text)
+     - Verify [L491 quoted line (digest editorial synthesis + 1200x arithmetic)]: hits=[491] | 1. **E2 (도펀트–공공 결합) 가 카드의 결정적 양이다.** 이 논문 자신의 측정 σ 와 명목 공공이 ✎ ≈1200 배 어긋난다 → 공공이 붙잡혀 있거나 (≈0.18 eV) 장벽이 높거나 (≈0.48 eV) 고용이 적다. 저자도 "Zr 와 묶인 
+     - Verify [Uncompensated metallic n-type DFT cell (E_F in Zr-d band)]: hits=[133] | | DFT Li₂S-Zr (`Fig. S16` 오른쪽 · 단순입방 경로 Γ-X-M-Γ-R-X\|R-M) | figure-read ≈ VB 꼭대기 −3.1 eV · **띠틈 안 띠 0 → +0.35 eV (E_F = 0 이 그 바닥)** · 위 띠 무리
+     - Verify [Zr 8c site assumed in Rietveld, not determined]: hits=[501] | - "In that work the Zr site was assumed (Zr-for-Li) in the Rietveld refinement rather than determined, and the refined Zr content correspond
+     - Verify [Lattice expansion contradiction (5.71->5.78 A vs ~0-0.2% internal XRD)]: hits=[66] | ### 3b. 격자 — 네 증거가 서로 안 맞는다 ★★
+     * stage1_prereg accurately cites hong2026's uncompensated electron DFT cell (L90, L96, L148) and labels '~1200x' as 'digest 의 셈' (L74).
+     * Minor provenance note: the inline quote at stage1_prereg:L81-83 ('E2 (도펀트–공공 결합) 가 카드의 결정적 양이다.') is the digest author's own §6 commentary (L491), not a quote from Hong et al.
+
+[ 5] zhang2026_anode_free_asslsb_li2s_pi3_na_current_collector.md (578 lines) | Cited in: stage1_prereg:L148
+     AUDIT VERDICT: ACCURATE CITATION
+     - Verify [XRD: LiI appears, Li2S peaks broaden/weaken, NO peak shift -> non-solid-solution]: hits=[] | <NOT FOUND>
+     - Verify [Reaction-derived nanocrystalline Li2S + LiI + ~62% amorphous thiophosphate]: hits=[85] | | Rietveld (8 %) | 결정상 상대분율 **Li₂S 93.86 % · LiI 6.14 %** · **Rwp 2.08 %** · 비정질 기여 **~62.31 %**(내부표준 없음 → 논문 스스로 "정성") · Li₂S a = **5.7189 
+     * stage1_prereg:L148 accurately cites zhang2026's non-solid-solution XRD reading (zero Li2S peak shift, in situ LiI + amorphous thiophosphate, L67/L84-85).
+
+[ 6] pan2023_li2s_pi3_cation_anion_dual_doping_li_vacancy_tof_neutron_conductivity.md (369 lines) | Cited in: stage1_prereg:L90,L148
+     AUDIT VERDICT: ACCURATE CITATION (minor note: ~6th power is digest arithmetic, not stated by Pan et al.)
+     - Verify [TOF neutron Rietveld V_Li = 0.017 - 0.044]: hits=[45, 70, 73, 89, 93] | **한 줄 판정**: 계산 0 의 실험 논문이다. 가장 단단한 결과는 **TOF 중성자 Rietveld 의 Li 8c 공공 분율 (0.017 → 0.044)** 과 **25 °C σ 의 다섯 자릿수 상승 (10⁻⁹ 인용 → 8.5×10⁻⁵ S cm⁻¹
+     - Verify [P3+ on 8c constrained model (single free variable g_I, ~29% of nominal)]: hits=[75, 76] | - ✎ **정련 점유는 전하 중성 + P : I = 1 : 3 으로 묶인 한 변수 꼴이다** [카드 산술]: 단위포 양전하 8(g_Li + 3g_P) 와 음전하 4(2g_S + g_I) 가 x 6.25 에서 7.808 = 7.808 로 같고 (다른 x
+     - Verify [Superlinear sigma ~ (V_Li)^6.2 (digest arithmetic)]: hits=[45, 96] | **한 줄 판정**: 계산 0 의 실험 논문이다. 가장 단단한 결과는 **TOF 중성자 Rietveld 의 Li 8c 공공 분율 (0.017 → 0.044)** 과 **25 °C σ 의 다섯 자릿수 상승 (10⁻⁹ 인용 → 8.5×10⁻⁵ S cm⁻¹
+     * stage1_prereg:L90 & L148 accurately capture V_Li = 0.017-0.044 (L70-73), P3+ refinement vs Stage-1's P5+ (L56, L75), and ~6th power superlinear conductivity scaling (L45, L96).
+     * Note: V_Li^~6.2 is [카드 산술] from Table S1 + Fig. 1d (L96), and Table S1's g_Li = g_S constraint means only 1 free occupancy variable (g_I) was refined while ~71% of PI3 is unaccounted for (L75-76).
+
+[ 7] miura2025_li2s_cus_disordered_antifluorite_cu_dual_site.md (402 lines) | Cited in: stage1_prereg:L130-137,L148
+     AUDIT VERDICT: ACCURATE CITATION
+     - Verify [SXRD+ND Rietveld: 8c 0.106 : 4b 0.054 per S (~1/3 in 4b)]: hits=[90] | | Cu 자리 나눔 | 8c 0.106 : 4b 0.054 per S ≈ 2 : 1 (Cu 의 1/3 이 팔면체) | [카드 산술] |
+     - Verify [DFT: 8c-only (7.81% tet, 0% oct) lowest in both dilute (+1.6 eV) and solid-solution]: hits=[120, 126] | | 같은 조성 (Li₆₃CuS₃₂) 의 자리 차 | 팔면체 − 사면체 ≈ **+1.6 eV / Cu** — μ 와 무관 | [카드 산술] (2) − (1) · 판독값 |
+     * stage1_prereg:L132, L148 accurately cites Miura 2025's split between diffraction refinement (~1/3 Cu on 4b, L90) and DFT (8c-only lowest by +1.6 eV dilute / -7.7 meV/at solid solution, L120, L126).
+
+[ 8] panahianjand2017_li2s_superionic_phase_transition_defect_thermo_aimd.md (285 lines) | Cited in: stage1_prereg:L100-115
+     AUDIT VERDICT: ACCURATE CITATION WITH IMPORTANT Q3 CAVEAT (324 atoms is digest inference; paper itself corrected electrostatics even at 324 atoms!)
+     - Verify [L51 quote: 3x3x3 supercell (324 atoms [digest arithmetic])]: hits=[51] | - **계산 두 갈래**: ① 결함 형성 에너지 — 3×3×3 초격자 (원자 324 [카드 산술] · 크기 명시는 '3×3×3' 뿐) · ② AIMD — 2×2×2 초격자 (원자 96 · 빈자리 넣은 셀 95 [카드 산술]).
+     - Verify [Uses static dielectric eps_s ~ 10 for charged-defect electrostatic correction!]: hits=[71, 105] | | 하전 결함 보정 유전율 | ε_s ≈ **10** (Yang ref 24 의 정적 유전율 추정) | [인쇄] p2 · `txt_p2_eps_10_333_cell` |
+     * Inline quote at stage1_prereg:L111-113 matches L51 verbatim.
+     * Caveat 1: panahianjand2017.md:L51 explicitly notes '324' is [카드 산술] (assuming conventional 12-atom cell; the paper wrote only '3x3x3').
+     * Caveat 2 (direct Q3 relevance): panahianjand2017 (L71, L105) applied finite-size electrostatic interaction corrections with eps_s ~ 10 EVEN IN A 324-ATOM SUPERCELL (4x larger than Stage-2's 81-atom cell!).
+
+[ 9] gao2024_cu_i_codoped_li2s_redox_kinetics.md (617 lines) | Cited in: stage1_prereg:L118-127
+     AUDIT VERDICT: ACCURATE CITATION
+     - Verify [Li2S barrier = 1.71 eV -> Cu/I 0.60 eV; cell/vacancy/charge omitted]: hits=[17, 33, 43, 46, 52] | > **계보**: 같은 그룹의 LPSCl 합성 [70] (*eTransportation* 2023 · 이 논문 셀의 SE) · 앞선 황화물 양극 작업 [23] (*ACS AMI* 2023) · [54] (*ChemElectroChem* 2022 · R
+     * stage1_prereg:L120 accurately cites Gao 2024's 1.71 eV Li2S CI-NEB barrier and missing cell/vacancy/charge definitions (L43, L125).
+
+[10] wang2026_dual_conductivity_li2sexs1x_cathode.md (566 lines) | Cited in: stage1_prereg:L118-127 (and estimand G2 500 C / 773 K)
+     AUDIT VERDICT: ACCURATE CITATION
+     - Verify [Li2S barrier = 0.42 eV -> Se 0.22 eV; cell/vacancy/charge omitted; path label contradiction]: hits=[45, 143, 144, 252, 254] | - 그리고 논문 자신의 '높은' 장벽 0.42 eV 도 홉 하나 평균 대기가 ≈1.3 µs 다 (298 K · ν₀ 10¹³ s⁻¹ 가정 · 차수 검산). 셀 시간 (분–시간) 에 비해 짧다 ⇒ Li₂S 가 느리다면 그 원인은 장벽이 아니라 **운반자
+     * stage1_prereg:L120 accurately cites Wang 2026's 0.42 eV barrier and missing vacancy/charge definitions (L252-254; note digest L253 infers a 96-atom 2x2x2 conventional cell from Fig. 4c, though not stated in text).
+
+[11] agarwal2026_umlip_applicability_domain_ssb_interfaces.md (681 lines) | Cited in: stage1_prereg:L61-70
+     AUDIT VERDICT: MOSTLY ACCURATE, MINOR OMISSION (P2) — Omitted 'unreviewed preprint' tag required by agarwal2026.md:L56
+     - Verify [Unreviewed ChemRxiv preprint (instruction to label as unreviewed preprint!)]: hits=[56] | - 랩 표준 표기: *ChemRxiv*, (2026). DOI 10.26434/chemrxiv.15011777/v1 — 권 · 쪽이 없는 프리프린트다. 인용할 때 **'미심사 프리프린트'** 를 같이 적는다.
+     - Verify [UMA MAE < 10 meV/atom across 6 interfaces (avg 3.9, Li2S/Li 5.2, LiCl/Li 8.2)]: hits=[154] | | **UMA** | **1.3** | **5.2** | **8.2** | **2.3** | **2.3** | **4.1** | **3.9** |
+     - Verify [UMA force error 42.8 (Li2S/Li) to 92.4 (LiPON/Li) meV/A, avg 64.5 meV/A]: hits=[165] | | **UMA** | **35.7** | **42.8** | **55.2** | **80.2** | **81.0** | **92.4** | **64.5** | **1.90** |
+     * stage1_prereg:L63 accurately quotes UMA interface energy MAE < 10 meV/atom (max 8.2 at LiCl/Li, avg 3.9 meV/atom, L154; overall < 5 meV/atom, L140) and rightly notes it is NOT doped Li2S bulk (L68).
+     * Minor P2 omission: agarwal2026.md:L56 explicitly instructs '인용할 때 미심사 프리프린트 를 같이 적는다' (ChemRxiv 2026, unreviewed), which stage1_prereg:L63 omitted.

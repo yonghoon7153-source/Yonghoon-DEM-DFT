@@ -1,0 +1,101 @@
+{
+  "n_cfg": 33224,
+  "states": [
+    [
+      "flagged",
+      12157
+    ],
+    [
+      "ok",
+      21067
+    ]
+  ],
+  "n_phases": 930,
+  "volume_dropped": [
+    "mp-639751",
+    "mp-998864"
+  ],
+  "n_fam": 48,
+  "n_new": 27,
+  "n_cohorts": 44,
+  "n_ref_records": 2200,
+  "n_E1_verified": 48,
+  "n_key_verified": 6,
+  "new_iso": [
+    "Ag",
+    "K",
+    "Na",
+    "O",
+    "Te"
+  ],
+  "excluded": [
+    "Ca",
+    "F",
+    "Ge",
+    "Hf",
+    "In",
+    "La",
+    "Nb",
+    "P",
+    "Sb",
+    "Sc",
+    "Si",
+    "Sn",
+    "Sr",
+    "Ta",
+    "Ti",
+    "Y"
+  ],
+  "refs": {
+    "Se": 1,
+    "Cu+I": 3,
+    "Zr": 3
+  },
+  "probe": "Zr_8c",
+  "g4": {
+    "E2": true,
+    "dE3": true,
+    "far_KRA": true
+  },
+  "stress_redo": [
+    "La_4b",
+    "La_8c",
+    "P_4b",
+    "Sr_8c"
+  ],
+  "queue": [
+    "Zn",
+    "Al",
+    "Ga",
+    "Mg",
+    "Cl",
+    "Br"
+  ],
+  "stage2": [
+    "Zn",
+    "Al",
+    "Ga",
+    "Mg",
+    "Cl"
+  ],
+  "A_total": 9,
+  "counts_pairs_all": {
+    "separated3": 10,
+    "separated4": 9,
+    "separated_both": 6,
+    "reversal": 0,
+    "raw_flip": 5
+  },
+  "counts_pairs_top5": {
+    "separated3": 6,
+    "separated4": 7,
+    "separated_both": 4,
+    "reversal": 0,
+    "raw_flip": 3
+  },
+  "layer_risk": [
+    "Al",
+    "Ga"
+  ],
+  "detailed_registration": "D09 formula / D10 Frobenius / D13 both / D14 leader"
+}

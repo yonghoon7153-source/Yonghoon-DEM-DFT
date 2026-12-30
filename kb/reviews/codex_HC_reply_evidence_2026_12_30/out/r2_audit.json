@@ -1,0 +1,740 @@
+{
+  "method": "max energy internal image at each matched iteration, vs last such peak of that hop; same endpoints, not independent calibrations",
+  "n_paths": 2,
+  "series": {
+    "Zr": {
+      "steps": [
+        {
+          "step": 1,
+          "image": 4,
+          "E_ry": -1481.06152128,
+          "max_force": 2.1173035272936502,
+          "atoms": 78,
+          "signed_diff_to_final": 0.2841671459967143,
+          "R2_pass": false
+        },
+        {
+          "step": 2,
+          "image": 4,
+          "E_ry": -1481.06669856,
+          "max_force": 1.6163502128716754,
+          "atoms": 78,
+          "signed_diff_to_final": 0.21372666310492625,
+          "R2_pass": false
+        },
+        {
+          "step": 3,
+          "image": 4,
+          "E_ry": -1481.07599156,
+          "max_force": 0.561203368129106,
+          "atoms": 78,
+          "signed_diff_to_final": 0.08728895691507596,
+          "R2_pass": false
+        },
+        {
+          "step": 4,
+          "image": 4,
+          "E_ry": -1481.07661107,
+          "max_force": 0.5041294401972459,
+          "atoms": 78,
+          "signed_diff_to_final": 0.07886009396874086,
+          "R2_pass": false
+        },
+        {
+          "step": 5,
+          "image": 4,
+          "E_ry": -1481.07718341,
+          "max_force": 0.42625677408049484,
+          "atoms": 78,
+          "signed_diff_to_final": 0.07107301156414415,
+          "R2_pass": false
+        },
+        {
+          "step": 6,
+          "image": 4,
+          "E_ry": -1481.07805145,
+          "max_force": 0.2977316535949157,
+          "atoms": 78,
+          "signed_diff_to_final": 0.059262725707203256,
+          "R2_pass": false
+        },
+        {
+          "step": 7,
+          "image": 4,
+          "E_ry": -1481.07911587,
+          "max_force": 0.14636237826464424,
+          "atoms": 78,
+          "signed_diff_to_final": 0.04478055383430663,
+          "R2_pass": true
+        },
+        {
+          "step": 8,
+          "image": 4,
+          "E_ry": -1481.07950649,
+          "max_force": 0.23420365772890575,
+          "atoms": 78,
+          "signed_diff_to_final": 0.039465897984027144,
+          "R2_pass": true
+        },
+        {
+          "step": 9,
+          "image": 4,
+          "E_ry": -1481.07962597,
+          "max_force": 0.22489065843153622,
+          "atoms": 78,
+          "signed_diff_to_final": 0.03784028977014567,
+          "R2_pass": true
+        },
+        {
+          "step": 10,
+          "image": 4,
+          "E_ry": -1481.07985844,
+          "max_force": 0.18564946641780447,
+          "atoms": 78,
+          "signed_diff_to_final": 0.03467737429119312,
+          "R2_pass": true
+        },
+        {
+          "step": 11,
+          "image": 4,
+          "E_ry": -1481.0802098,
+          "max_force": 0.1235258980798949,
+          "atoms": 78,
+          "signed_diff_to_final": 0.029896877955935697,
+          "R2_pass": true
+        },
+        {
+          "step": 12,
+          "image": 4,
+          "E_ry": -1481.08050485,
+          "max_force": 0.1286914200883519,
+          "atoms": 78,
+          "signed_diff_to_final": 0.025882518200309495,
+          "R2_pass": true
+        },
+        {
+          "step": 13,
+          "image": 4,
+          "E_ry": -1481.08065109,
+          "max_force": 0.17438304011342082,
+          "atoms": 78,
+          "signed_diff_to_final": 0.023892821637334173,
+          "R2_pass": true
+        },
+        {
+          "step": 14,
+          "image": 4,
+          "E_ry": -1481.08072298,
+          "max_force": 0.1636317535006036,
+          "atoms": 78,
+          "signed_diff_to_final": 0.022914708357742297,
+          "R2_pass": true
+        },
+        {
+          "step": 15,
+          "image": 4,
+          "E_ry": -1481.08091053,
+          "max_force": 0.12392845079192633,
+          "atoms": 78,
+          "signed_diff_to_final": 0.020362960613012182,
+          "R2_pass": true
+        },
+        {
+          "step": 16,
+          "image": 4,
+          "E_ry": -1481.08111597,
+          "max_force": 0.10018179650695856,
+          "atoms": 78,
+          "signed_diff_to_final": 0.017567807018570483,
+          "R2_pass": true
+        },
+        {
+          "step": 17,
+          "image": 4,
+          "E_ry": -1481.08119126,
+          "max_force": 0.11584198613832981,
+          "atoms": 78,
+          "signed_diff_to_final": 0.016543434382786576,
+          "R2_pass": true
+        },
+        {
+          "step": 18,
+          "image": 4,
+          "E_ry": -1481.08126722,
+          "max_force": 0.12311978603791209,
+          "atoms": 78,
+          "signed_diff_to_final": 0.015509945933112784,
+          "R2_pass": true
+        },
+        {
+          "step": 19,
+          "image": 4,
+          "E_ry": -1481.08132297,
+          "max_force": 0.11657363861324067,
+          "atoms": 78,
+          "signed_diff_to_final": 0.014751428541487456,
+          "R2_pass": true
+        },
+        {
+          "step": 20,
+          "image": 4,
+          "E_ry": -1481.08142992,
+          "max_force": 0.09901032676487952,
+          "atoms": 78,
+          "signed_diff_to_final": 0.013296299663104893,
+          "R2_pass": true
+        },
+        {
+          "step": 21,
+          "image": 4,
+          "E_ry": -1481.08155201,
+          "max_force": 0.11940438892387821,
+          "atoms": 78,
+          "signed_diff_to_final": 0.011635180588297638,
+          "R2_pass": true
+        },
+        {
+          "step": 22,
+          "image": 4,
+          "E_ry": -1481.08159937,
+          "max_force": 0.09874678559609669,
+          "atoms": 78,
+          "signed_diff_to_final": 0.010990814961268391,
+          "R2_pass": true
+        },
+        {
+          "step": 23,
+          "image": 4,
+          "E_ry": -1481.08165665,
+          "max_force": 0.09255164298801123,
+          "atoms": 78,
+          "signed_diff_to_final": 0.010211480859666007,
+          "R2_pass": true
+        },
+        {
+          "step": 24,
+          "image": 4,
+          "E_ry": -1481.08175841,
+          "max_force": 0.08834257953708388,
+          "atoms": 78,
+          "signed_diff_to_final": 0.008826965527377153,
+          "R2_pass": true
+        },
+        {
+          "step": 25,
+          "image": 4,
+          "E_ry": -1481.08181563,
+          "max_force": 0.08625483788576954,
+          "atoms": 78,
+          "signed_diff_to_final": 0.00804844776800974,
+          "R2_pass": true
+        },
+        {
+          "step": 26,
+          "image": 4,
+          "E_ry": -1481.08188048,
+          "max_force": 0.09123089821051357,
+          "atoms": 78,
+          "signed_diff_to_final": 0.007166118566648221,
+          "R2_pass": true
+        },
+        {
+          "step": 27,
+          "image": 4,
+          "E_ry": -1481.08190783,
+          "max_force": 0.08550696872154637,
+          "atoms": 78,
+          "signed_diff_to_final": 0.006794002859977782,
+          "R2_pass": true
+        },
+        {
+          "step": 28,
+          "image": 4,
+          "E_ry": -1481.0819665,
+          "max_force": 0.08545345067821902,
+          "atoms": 78,
+          "signed_diff_to_final": 0.005995756846946606,
+          "R2_pass": true
+        },
+        {
+          "step": 29,
+          "image": 4,
+          "E_ry": -1481.08205647,
+          "max_force": 0.16668078748721793,
+          "atoms": 78,
+          "signed_diff_to_final": 0.004771652635445863,
+          "R2_pass": true
+        },
+        {
+          "step": 30,
+          "image": 4,
+          "E_ry": -1481.08209699,
+          "max_force": 0.11708521140868187,
+          "atoms": 78,
+          "signed_diff_to_final": 0.004220349948957319,
+          "R2_pass": true
+        },
+        {
+          "step": 31,
+          "image": 4,
+          "E_ry": -1481.0821466,
+          "max_force": 0.07971666995161765,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0035453715144121104,
+          "R2_pass": true
+        },
+        {
+          "step": 32,
+          "image": 4,
+          "E_ry": -1481.0821691,
+          "max_force": 0.07853565270427322,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0032392434175974624,
+          "R2_pass": true
+        },
+        {
+          "step": 33,
+          "image": 4,
+          "E_ry": -1481.08217215,
+          "max_force": 0.07831232171933614,
+          "atoms": 78,
+          "signed_diff_to_final": 0.003197746056229302,
+          "R2_pass": true
+        },
+        {
+          "step": 34,
+          "image": 4,
+          "E_ry": -1481.08217842,
+          "max_force": 0.07821933647469352,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0031124383591868694,
+          "R2_pass": true
+        },
+        {
+          "step": 35,
+          "image": 4,
+          "E_ry": -1481.0822129,
+          "max_force": 0.0958504264681792,
+          "atoms": 78,
+          "signed_diff_to_final": 0.002643314059386829,
+          "R2_pass": true
+        },
+        {
+          "step": 36,
+          "image": 4,
+          "E_ry": -1481.08221334,
+          "max_force": 0.07706803469879628,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0026373275558508715,
+          "R2_pass": true
+        },
+        {
+          "step": 37,
+          "image": 4,
+          "E_ry": -1481.08221331,
+          "max_force": 0.07720226462563995,
+          "atoms": 78,
+          "signed_diff_to_final": 0.002637735725421568,
+          "R2_pass": true
+        },
+        {
+          "step": 38,
+          "image": 4,
+          "E_ry": -1481.08221736,
+          "max_force": 0.07680995945234179,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0025826326694179764,
+          "R2_pass": true
+        },
+        {
+          "step": 39,
+          "image": 4,
+          "E_ry": -1481.08224671,
+          "max_force": 0.10649731659936461,
+          "atoms": 78,
+          "signed_diff_to_final": 0.002183305576570252,
+          "R2_pass": true
+        },
+        {
+          "step": 40,
+          "image": 4,
+          "E_ry": -1481.08225385,
+          "max_force": 0.23631675115102807,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0020861609279482773,
+          "R2_pass": true
+        },
+        {
+          "step": 41,
+          "image": 4,
+          "E_ry": -1481.08231612,
+          "max_force": 0.16196453908702954,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0012389344148482642,
+          "R2_pass": true
+        },
+        {
+          "step": 42,
+          "image": 4,
+          "E_ry": -1481.08238441,
+          "max_force": 0.06658022957985553,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0003098016322316468,
+          "R2_pass": true
+        },
+        {
+          "step": 43,
+          "image": 4,
+          "E_ry": -1481.08238812,
+          "max_force": 0.06639066466709927,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0002593245124659735,
+          "R2_pass": true
+        },
+        {
+          "step": 44,
+          "image": 4,
+          "E_ry": -1481.08240718,
+          "max_force": 0.06586040328186171,
+          "atoms": 78,
+          "signed_diff_to_final": 0.0,
+          "R2_pass": true
+        }
+      ],
+      "inside": {
+        "n": 38,
+        "max_abs": 0.04478055383430663,
+        "n_within_R1": 38,
+        "n_above": 37,
+        "n_below": 0
+      },
+      "outside": {
+        "n": 6,
+        "max_abs": 0.2841671459967143,
+        "n_within_R1": 0,
+        "n_above": 6,
+        "n_below": 0
+      },
+      "not_final": {
+        "n": 37,
+        "max_abs": 0.04478055383430663,
+        "n_within_R1": 37,
+        "n_above": 37,
+        "n_below": 0
+      }
+    },
+    "CuI": {
+      "steps": [
+        {
+          "step": 1,
+          "image": 4,
+          "E_ry": -1856.24854635,
+          "max_force": 0.8652251130905945,
+          "atoms": 80,
+          "signed_diff_to_final": 0.11281895160379282,
+          "R2_pass": false
+        },
+        {
+          "step": 2,
+          "image": 4,
+          "E_ry": -1856.24973057,
+          "max_force": 0.7699252404849224,
+          "atoms": 80,
+          "signed_diff_to_final": 0.09670681769176155,
+          "R2_pass": false
+        },
+        {
+          "step": 3,
+          "image": 4,
+          "E_ry": -1856.25472683,
+          "max_force": 0.15429859506301616,
+          "atoms": 80,
+          "signed_diff_to_final": 0.028729237370830163,
+          "R2_pass": true
+        },
+        {
+          "step": 4,
+          "image": 4,
+          "E_ry": -1856.25483691,
+          "max_force": 0.14791301431889992,
+          "atoms": 80,
+          "signed_diff_to_final": 0.02723152267167257,
+          "R2_pass": true
+        },
+        {
+          "step": 5,
+          "image": 4,
+          "E_ry": -1856.25562952,
+          "max_force": 0.09391132220426826,
+          "atoms": 80,
+          "signed_diff_to_final": 0.01644751424597027,
+          "R2_pass": true
+        },
+        {
+          "step": 6,
+          "image": 4,
+          "E_ry": -1856.25571741,
+          "max_force": 0.09271749813519364,
+          "atoms": 80,
+          "signed_diff_to_final": 0.015251709876960104,
+          "R2_pass": true
+        },
+        {
+          "step": 7,
+          "image": 4,
+          "E_ry": -1856.25584017,
+          "max_force": 0.08911644883519092,
+          "atoms": 80,
+          "signed_diff_to_final": 0.01358147498826296,
+          "R2_pass": true
+        },
+        {
+          "step": 8,
+          "image": 4,
+          "E_ry": -1856.25599724,
+          "max_force": 0.08263438905346315,
+          "atoms": 80,
+          "signed_diff_to_final": 0.011444428770978314,
+          "R2_pass": true
+        },
+        {
+          "step": 9,
+          "image": 4,
+          "E_ry": -1856.25608838,
+          "max_force": 0.07662798364616714,
+          "atoms": 80,
+          "signed_diff_to_final": 0.010204405899816756,
+          "R2_pass": true
+        },
+        {
+          "step": 10,
+          "image": 4,
+          "E_ry": -1856.25614255,
+          "max_force": 0.07249757186724512,
+          "atoms": 80,
+          "signed_diff_to_final": 0.009467385501817503,
+          "R2_pass": true
+        },
+        {
+          "step": 11,
+          "image": 4,
+          "E_ry": -1856.25617095,
+          "max_force": 0.07191629913915809,
+          "atoms": 80,
+          "signed_diff_to_final": 0.009080983816862613,
+          "R2_pass": true
+        },
+        {
+          "step": 12,
+          "image": 4,
+          "E_ry": -1856.2564614,
+          "max_force": 0.06537894345255335,
+          "atoms": 80,
+          "signed_diff_to_final": 0.005129210249753527,
+          "R2_pass": true
+        },
+        {
+          "step": 13,
+          "image": 4,
+          "E_ry": -1856.25648185,
+          "max_force": 0.06612711445650521,
+          "atoms": 80,
+          "signed_diff_to_final": 0.004850973825858761,
+          "R2_pass": true
+        },
+        {
+          "step": 14,
+          "image": 4,
+          "E_ry": -1856.25651978,
+          "max_force": 0.06950691138760225,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0043349098862176735,
+          "R2_pass": true
+        },
+        {
+          "step": 15,
+          "image": 4,
+          "E_ry": -1856.25653229,
+          "max_force": 0.06735575360093125,
+          "atoms": 80,
+          "signed_diff_to_final": 0.004164702664797081,
+          "R2_pass": true
+        },
+        {
+          "step": 16,
+          "image": 4,
+          "E_ry": -1856.25655569,
+          "max_force": 0.0674292021751008,
+          "atoms": 80,
+          "signed_diff_to_final": 0.003846329446832194,
+          "R2_pass": true
+        },
+        {
+          "step": 17,
+          "image": 4,
+          "E_ry": -1856.25661881,
+          "max_force": 0.0669253479337898,
+          "atoms": 80,
+          "signed_diff_to_final": 0.002987538096230962,
+          "R2_pass": true
+        },
+        {
+          "step": 18,
+          "image": 4,
+          "E_ry": -1856.25664669,
+          "max_force": 0.0663522005572144,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0026082113711253232,
+          "R2_pass": true
+        },
+        {
+          "step": 19,
+          "image": 4,
+          "E_ry": -1856.25664668,
+          "max_force": 0.06636698958160457,
+          "atoms": 80,
+          "signed_diff_to_final": 0.002608347429711273,
+          "R2_pass": true
+        },
+        {
+          "step": 20,
+          "image": 4,
+          "E_ry": -1856.25679988,
+          "max_force": 0.06173948366076664,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0005239552417253084,
+          "R2_pass": true
+        },
+        {
+          "step": 21,
+          "image": 4,
+          "E_ry": -1856.25674126,
+          "max_force": 0.0637594371021863,
+          "atoms": 80,
+          "signed_diff_to_final": 0.001321520974201041,
+          "R2_pass": true
+        },
+        {
+          "step": 22,
+          "image": 4,
+          "E_ry": -1856.25674623,
+          "max_force": 0.06343624978032565,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0012539006767817349,
+          "R2_pass": true
+        },
+        {
+          "step": 23,
+          "image": 4,
+          "E_ry": -1856.25675224,
+          "max_force": 0.06306834648692407,
+          "atoms": 80,
+          "signed_diff_to_final": 0.001172130462757504,
+          "R2_pass": true
+        },
+        {
+          "step": 24,
+          "image": 4,
+          "E_ry": -1856.2567585,
+          "max_force": 0.06259931189483958,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0010869588243010212,
+          "R2_pass": true
+        },
+        {
+          "step": 25,
+          "image": 4,
+          "E_ry": -1856.25677171,
+          "max_force": 0.06149081574745857,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0009072276163262694,
+          "R2_pass": true
+        },
+        {
+          "step": 26,
+          "image": 4,
+          "E_ry": -1856.25679972,
+          "max_force": 0.058733333311364565,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0005261321543518941,
+          "R2_pass": true
+        },
+        {
+          "step": 27,
+          "image": 4,
+          "E_ry": -1856.2568372,
+          "max_force": 0.05222116047615909,
+          "atoms": 80,
+          "signed_diff_to_final": 1.6190773739136973e-05,
+          "R2_pass": true
+        },
+        {
+          "step": 28,
+          "image": 4,
+          "E_ry": -1856.25682462,
+          "max_force": 0.05531655690929198,
+          "atoms": 80,
+          "signed_diff_to_final": 0.00018735039288707227,
+          "R2_pass": true
+        },
+        {
+          "step": 29,
+          "image": 4,
+          "E_ry": -1856.25682583,
+          "max_force": 0.055069333476415315,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0001708875050696121,
+          "R2_pass": true
+        },
+        {
+          "step": 30,
+          "image": 4,
+          "E_ry": -1856.25683219,
+          "max_force": 0.05411792738015103,
+          "atoms": 80,
+          "signed_diff_to_final": 8.435529622151321e-05,
+          "R2_pass": true
+        },
+        {
+          "step": 31,
+          "image": 4,
+          "E_ry": -1856.2568377,
+          "max_force": 0.052776929082036135,
+          "atoms": 80,
+          "signed_diff_to_final": 9.38792796820962e-06,
+          "R2_pass": true
+        },
+        {
+          "step": 32,
+          "image": 4,
+          "E_ry": -1856.25683839,
+          "max_force": 0.05299258047562228,
+          "atoms": 80,
+          "signed_diff_to_final": 0.0,
+          "R2_pass": true
+        }
+      ],
+      "inside": {
+        "n": 30,
+        "max_abs": 0.028729237370830163,
+        "n_within_R1": 30,
+        "n_above": 29,
+        "n_below": 0
+      },
+      "outside": {
+        "n": 2,
+        "max_abs": 0.11281895160379282,
+        "n_within_R1": 0,
+        "n_above": 2,
+        "n_below": 0
+      },
+      "not_final": {
+        "n": 29,
+        "max_abs": 0.028729237370830163,
+        "n_within_R1": 29,
+        "n_above": 29,
+        "n_below": 0
+      }
+    }
+  }
+}
