@@ -1,0 +1,125 @@
+state,quantity,unit,value,condition,kind,source,note
+HC|Na 세 사이클 뒤,H2,umol/m2_HC,9.6,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,BET 5.2 m2/g 기준
+HC|Na 세 사이클 뒤,H2,umol/g_HC,50,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,
+HC|Na 세 사이클 뒤,C2H4,umol/m2_HC,13.3,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,BET 5.2 m2/g 기준
+HC|Na 세 사이클 뒤,C2H4,umol/g_HC,69,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,
+HC|Na 세 사이클 뒤,CO,umol/m2_HC,3.8,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,BET 5.2 m2/g 기준
+HC|Na 세 사이클 뒤,CO,umol/g_HC,20,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,
+HC|Li 세 사이클 뒤,H2,umol/m2_HC,6.9,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,BET 5.2 m2/g 기준
+HC|Li 세 사이클 뒤,C2H4,umol/m2_HC,11.9,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,BET 5.2 m2/g 기준
+HC|Li 세 사이클 뒤,CO,umol/m2_HC,2.5,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,BET 5.2 m2/g 기준
+HC|Li 세 사이클 뒤,CO,umol/g_HC,13,25 C · C/5 · EC + 염,인쇄,p.8-9 본문,
+HC|Na 9.0 h (첫 소듐화 끝),H2,umol/g_HC,23.5,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 9.0 h (첫 소듐화 끝),C2H4,umol/g_HC,63.9,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 9.0 h (첫 소듐화 끝),CO,umol/g_HC,11.4,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 14.5 h (첫 사이클 끝),H2,umol/g_HC,36.5,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 14.5 h (첫 사이클 끝),C2H4,umol/g_HC,65.8,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 14.5 h (첫 사이클 끝),CO,umol/g_HC,13.6,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 25.2 h (둘째 사이클 끝),H2,umol/g_HC,48.3,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 25.2 h (둘째 사이클 끝),C2H4,umol/g_HC,69.2,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 25.2 h (둘째 사이클 끝),CO,umol/g_HC,17.7,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 30.4 h (셋째 소듐화 끝),H2,umol/g_HC,50.4,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 30.4 h (셋째 소듐화 끝),CO,umol/g_HC,18.8,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 36.3 h (그림 끝),H2,umol/g_HC,56.5,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na 36.3 h (그림 끝),C2H4,umol/g_HC,72.4,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5 · 25.1 h 뒤는 점이 없는 곧은 선
+HC|Na 36.3 h (그림 끝),CO,umol/g_HC,19.8,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 9.0 h (첫 리튬화 끝),H2,umol/g_HC,24.3,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 9.0 h (첫 리튬화 끝),C2H4,umol/g_HC,52.7,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 9.0 h (첫 리튬화 끝),CO,umol/g_HC,11.4,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 14.2 h (첫 사이클 끝),H2,umol/g_HC,29.1,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 14.2 h (첫 사이클 끝),C2H4,umol/g_HC,53.7,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 14.2 h (첫 사이클 끝),CO,umol/g_HC,11.5,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 25.2 h (둘째 사이클 끝),H2,umol/g_HC,33.1,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 25.2 h (둘째 사이클 끝),C2H4,umol/g_HC,56.5,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 25.2 h (둘째 사이클 끝),CO,umol/g_HC,12.4,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 30.3 h (셋째 리튬화 끝),H2,umol/g_HC,34.5,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 30.3 h (셋째 리튬화 끝),C2H4,umol/g_HC,58.7,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 30.3 h (셋째 리튬화 끝),CO,umol/g_HC,12.3,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 36.3 h (그림 끝),H2,umol/g_HC,35.6,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 36.3 h (그림 끝),C2H4,umol/g_HC,61.7,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Li 36.3 h (그림 끝),CO,umol/g_HC,12.9,25 C · C/5,판독,Fig. 4,figure-read · 벡터 선을 축 눈금에 맞춤 · 선의 흔들림 0.3-0.5
+HC|Na,C2H4 · CO 시작,V_cell,0.5,첫 반 사이클 · 두 극 셀 전압,인쇄,p.9 본문,시작을 정한 기준은 적혀 있지 않음
+HC|Li,C2H4 · CO 시작,V_cell,0.8,첫 반 사이클 · 두 극 셀 전압,인쇄,p.9 본문,시작을 정한 기준은 적혀 있지 않음
+HC|Na,C2H4 가 1 umol/g 에 닿는 셀 전압,V_cell,0.57,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 1 umol/g 에 닿는 셀 전압,V_cell,0.80,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 2 umol/g 에 닿는 셀 전압,V_cell,0.52,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 2 umol/g 에 닿는 셀 전압,V_cell,0.75,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 5 umol/g 에 닿는 셀 전압,V_cell,0.47,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 5 umol/g 에 닿는 셀 전압,V_cell,0.70,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 10 umol/g 에 닿는 셀 전압,V_cell,0.43,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 10 umol/g 에 닿는 셀 전압,V_cell,0.66,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 20 umol/g 에 닿는 셀 전압,V_cell,0.39,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 20 umol/g 에 닿는 셀 전압,V_cell,0.60,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 1 umol/g 에 닿는 셀 전압,V_cell,0.47,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 1 umol/g 에 닿는 셀 전압,V_cell,0.70,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 2 umol/g 에 닿는 셀 전압,V_cell,0.42,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 2 umol/g 에 닿는 셀 전압,V_cell,0.66,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 5 umol/g 에 닿는 셀 전압,V_cell,0.29,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 5 umol/g 에 닿는 셀 전압,V_cell,0.58,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,H2 가 1 umol/g 에 닿는 셀 전압,V_cell,0.68,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,H2 가 1 umol/g 에 닿는 셀 전압,V_cell,1.04,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,H2 가 2 umol/g 에 닿는 셀 전압,V_cell,0.54,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,H2 가 2 umol/g 에 닿는 셀 전압,V_cell,1.00,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,H2 가 5 umol/g 에 닿는 셀 전압,V_cell,0.30,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,H2 가 5 umol/g 에 닿는 셀 전압,V_cell,0.93,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,H2 가 10 umol/g 에 닿는 셀 전압,V_cell,0.07,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,H2 가 10 umol/g 에 닿는 셀 전압,V_cell,0.72,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 첫 반 사이클 끝 값의 1 % 에 닿는 셀 전압,V_cell,0.59,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 첫 반 사이클 끝 값의 1 % 에 닿는 셀 전압,V_cell,0.87,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 첫 반 사이클 끝 값의 2 % 에 닿는 셀 전압,V_cell,0.55,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 첫 반 사이클 끝 값의 2 % 에 닿는 셀 전압,V_cell,0.80,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 첫 반 사이클 끝 값의 10 % 에 닿는 셀 전압,V_cell,0.46,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 첫 반 사이클 끝 값의 10 % 에 닿는 셀 전압,V_cell,0.69,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 첫 반 사이클 끝 값의 50 % 에 닿는 셀 전압,V_cell,0.33,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 첫 반 사이클 끝 값의 50 % 에 닿는 셀 전압,V_cell,0.57,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 첫 반 사이클 끝 값의 70 % 에 닿는 셀 전압,V_cell,0.24,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 첫 반 사이클 끝 값의 70 % 에 닿는 셀 전압,V_cell,0.47,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,C2H4 가 첫 반 사이클 끝 값의 80 % 에 닿는 셀 전압,V_cell,0.16,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,C2H4 가 첫 반 사이클 끝 값의 80 % 에 닿는 셀 전압,V_cell,0.34,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 첫 반 사이클 끝 값의 2 % 에 닿는 셀 전압,V_cell,0.54,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 첫 반 사이클 끝 값의 2 % 에 닿는 셀 전압,V_cell,0.79,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 첫 반 사이클 끝 값의 10 % 에 닿는 셀 전압,V_cell,0.46,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 첫 반 사이클 끝 값의 10 % 에 닿는 셀 전압,V_cell,0.70,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 첫 반 사이클 끝 값의 50 % 에 닿는 셀 전압,V_cell,0.26,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 첫 반 사이클 끝 값의 50 % 에 닿는 셀 전압,V_cell,0.56,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 첫 반 사이클 끝 값의 70 % 에 닿는 셀 전압,V_cell,0.11,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 첫 반 사이클 끝 값의 70 % 에 닿는 셀 전압,V_cell,0.44,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Na,CO 가 첫 반 사이클 끝 값의 80 % 에 닿는 셀 전압,V_cell,0.03,첫 소듐화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li,CO 가 첫 반 사이클 끝 값의 80 % 에 닿는 셀 전압,V_cell,0.31,첫 리튬화 · C/5,판독,Fig. 5,figure-read · 벡터 선을 축 눈금에 맞춤
+HC|Li - HC|Na,C2H4 의 셀 전압 이동,V_cell,0.23-0.25,끝 값의 2-70 % 에서 잰 폭,판독,Fig. 5,figure-read · 1 % 에서는 0.28 · 80 % 에서는 0.18
+HC|Li - HC|Na,CO 의 셀 전압 이동,V_cell,0.24-0.34,끝 값의 2-70 % 에서 잰 폭,판독,Fig. 5,figure-read · 80 % 에서는 0.28 · 1 % 는 흔들림에 묻혀 못 읽음
+HC|Na 첫 소듐화 끝,셀 전압,V_cell,-0.05,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Na 첫 쉼 (15 분) 끝,셀 전압,V_cell,0.046,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Na 둘째 소듐화 끝,셀 전압,V_cell,-0.091,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Na 셋째 소듐화 끝,셀 전압,V_cell,-0.098,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Li 첫 리튬화 끝,셀 전압,V_cell,-0.068,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Li 첫 쉼 (15 분) 끝,셀 전압,V_cell,0.038,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Li 둘째 리튬화 끝,셀 전압,V_cell,-0.114,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+HC|Li 셋째 리튬화 끝,셀 전압,V_cell,-0.151,C/5,판독,Fig. 4a,figure-read · 첫 사이클은 안쪽 그림과 같음
+끝 전압 (두 셀),셀 전압,mV,-150,C/5 끝,인쇄,p.8 본문,roughly · 몇째 사이클인지 없음
+쉰 뒤 (두 셀),셀 전압,mV,40,15 분 OCV 끝,인쇄,p.8 본문,
+HC|Na,첫 끝과 쉰 뒤의 차,mV,115,0.76 mA/cm2,인쇄,p.8 본문,그림 4a 판독은 96
+HC|Li,첫 끝과 쉰 뒤의 차,mV,110,0.60 mA/cm2,인쇄,p.8 본문,그림 4a 판독은 106
+BASE · 막힌 조건,넓이 저항,ohm cm2,38,PEIS · SS 셀,인쇄,p.7 본문,2.6 mS/cm
+BASE · Na|Na 셀,넓이 저항,ohm cm2,106,0.1 mA/cm2 위,인쇄,p.7 본문,점선과 맞음
+BASE · Na|Na 셀,넓이 저항,ohm cm2,93,0.2 mA/cm2 이상,인쇄,Fig. 2 설명,점선과 안 맞음
+BASE · HC|Na 반쪽 셀,넓이 저항,ohm cm2,150,0.76 mA/cm2,인쇄,p.8 본문,분리막만이 아니라 전극 몫도 든 값
+Ohara · HC|Li 반쪽 셀,넓이 저항,ohm cm2,180,0.60 mA/cm2,인쇄,p.8 본문,분리막만이 아니라 전극 몫도 든 값
+Ohara · 제조사 전도도,넓이 저항,ohm cm2,190,0.15 mm · 0.08 mS/cm,인쇄,Table I,
+BASE · 제조사 전도도,넓이 저항,ohm cm2,50,1.00 mm · 2.00 mS/cm,인쇄,Table I,
+Ohara · 앞 연구 (ref 13),넓이 저항,ohm cm2,900,Li 셀,인쇄,p.6-7 본문,재인용
+BASE · Na|Na 셀,넓이 저항,ohm cm2,113,-1.0 mA/cm2,판독,Fig. 2c,figure-read · 오차 3 · 여섯 점의 평균 106
+BASE · Na|Na 셀,넓이 저항,ohm cm2,102,-0.5 mA/cm2,판독,Fig. 2c,figure-read · 오차 3 · 여섯 점의 평균 106
+BASE · Na|Na 셀,넓이 저항,ohm cm2,98,-0.2 mA/cm2,판독,Fig. 2c,figure-read · 오차 3 · 여섯 점의 평균 106
+BASE · Na|Na 셀,넓이 저항,ohm cm2,93,0.2 mA/cm2,판독,Fig. 2c,figure-read · 오차 3 · 여섯 점의 평균 106
+BASE · Na|Na 셀,넓이 저항,ohm cm2,110,0.5 mA/cm2,판독,Fig. 2c,figure-read · 오차 3 · 여섯 점의 평균 106
+BASE · Na|Na 셀,넓이 저항,ohm cm2,118,1.0 mA/cm2,판독,Fig. 2c,figure-read · 오차 3 · 여섯 점의 평균 106
+한 칸 셀 · HC|NFP,그 시각의 셀 전압,V_cell,2.2,6.5 h,판독,Fig. 3a,figure-read
+두 칸 셀 (HC 가 질량 분석 칸) · HC|NFP,그 시각의 셀 전압,V_cell,2.42,6.5 h,판독,Fig. 3a,figure-read
+한 칸 셀 · HC|NFP,C2H4 마지막 농도,ppm,2320,22.5 h,판독,Fig. 3b,figure-read
+두 칸 셀 · HC|NFP,C2H4 마지막 농도,ppm,2250,18.3 h,판독,Fig. 3b,figure-read
+흑연 (ref 14),H2,umol/m2,6.9,세 사이클 뒤 · 7 m2/g,인쇄,p.8-9 본문,재인용 Solchenbach 2018
+흑연 (ref 14),C2H4,umol/m2,11.4,세 사이클 뒤 · 7 m2/g,인쇄,p.8-9 본문,재인용 Solchenbach 2018
+흑연 (ref 14),CO,umol/m2,2.9,세 사이클 뒤 · 7 m2/g,인쇄,p.8-9 본문,재인용 Solchenbach 2018
+HC|NVP (ref 5),H2,umol/g_HC,96,한 칸 셀,인쇄,p.8 본문,재인용 Zhang 2021
+HC|NVP (ref 5),C2H4,umol/g_HC,68,한 칸 셀,인쇄,p.8 본문,재인용 Zhang 2021

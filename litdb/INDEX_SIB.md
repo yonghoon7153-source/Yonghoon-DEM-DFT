@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 13편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 14편 · 생성 2026-12-30
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -26,6 +26,12 @@
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `mogensen2016_sei_solubility_na_vs_li_self_discharge` | 100 h 쉬는 동안 소듐 셀은 충전 용량의 75 % 를, 리튬 셀은 20 % 를 잃는다 (첫 쉼 · Super P 탄소) — 용해도를 잰 논문이 아니다. 'SEI 가 녹았다' 를 따로 가리키는 자료는 72 h 와 168 h 쉰 소듐 전극의 C 1s HAXPES 하나이고, 녹은 물질의 이름도 농도도 없다 — Mogense | exp | 2026-12-30 | 🖼 28 |
+
+## 기체 · NMR · XPS · 비교할 실험 (1편)
+
+| slug | 논문 | 유형 | digest | 그림 |
+|---|---|---|---|---|
+| `rapp2026_hard_carbon_gassing_lithiation_sodiation_oems` | 하드카본에서 나오는 기체는 소듐이든 리튬이든 C₂H₄ · H₂ · CO 로 같고, C₂H₄ 와 CO 는 소듐 셀에서 약 0.3 V 낮은 셀 전압에서 나오기 시작한다 — 저자는 이것이 두 금속의 표준 전위 차와 같다는 데서 느린 단계가 양이온에 기대지 않음을 시사한다고 본다. 그림을 같은 잣대 (끝 값의 2–70 %) 로  | exp | 2026-12-30 | 🖼 27 |
 
 ## 환원 전위 · 분해 경로 (DFT) (9편)
 

@@ -7505,5 +7505,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "rapp2026_hard_carbon_gassing_lithiation_sodiation_oems": {
+  "figures": 27,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }

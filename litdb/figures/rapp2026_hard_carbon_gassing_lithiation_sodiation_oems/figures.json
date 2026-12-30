@@ -1,0 +1,722 @@
+{
+ "slug": "rapp2026_hard_carbon_gassing_lithiation_sodiation_oems",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-30",
+ "sources": [
+  "main.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic representation of the two-compartment OEMS cell and the BASE separator (in purple) with the laminated edge seal (in green). (a) The upper compartment (in pale red) houses the working electrode (WE) (in dark red) and is connected via a crimped capillary with the MS, enabling the quantification of evolved/consumed gases; therefore, this compartment is further on referred to as the MS-compartment. The lower compartment (in pale blue) houses the counter electrode (CE) (in dark blue); the permeation of gases between the CE- and the MS-compartment is prevented by the BASE separator with the laminated edge seal that seals against the PTFE O-ring (in yellow). The scheme is not drawn to scale (b) Technical drawing of the “symmetric” seal region of the cells, with the BASE separator laminated via the same method as used for two-compartment OEMS cells with a ∼0.15 mm thick Ohara glass separator. The resulting symmetric edge seal configuration with the ∼1 mm thick BASE separator is not leak-tight. (c) Photo showing the leakage of electrolyte from the CE- to the MS-compartment when using a symmetric edge seal. (d) Technical drawing of the “asymmetric” seal region of the cells, using a modified lamination procedure that results in an asymmetric edge seal configuration, which provides a gas-tight seal between the CE- and MS-compartment. (e) Two photographs of the BASE separator with the asymmetric edge seal.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    62,
+    290.0,
+    549
+   ],
+   "w": 1070,
+   "h": 2030,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "가스가 새지 않게 막은 두 칸 셀의 구조. 고체 전해질 가장자리의 봉한 꼴이 대칭이면 새고 비대칭이면 안 샌다"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Determination of the ionic conductivity and the areal resistance of the 1 mm thick BASE separator under blocking conditions and its effective areal resistance in a symmetric Na∣Na cell, which includes the resistance at the interface between the liquid and the solid electrolyte under non-blocking conditions, both conducted with NP00 electrolyte (EC with 1 M NaPF6) at 25 °C. (a) Nyquist plots of the impedance of a symmetric stainless steel (SS) cell with two NP00 electrolyte-soaked GF separators (black symbols: SS∣GF∣GF∣SS), and of an analogously assembled cell with the edge-sealed BASE separator between the two GF separators (blue symbols: SS∣GF∣BASE∣GF∣SS). (b) Galvanostatic cycling of symmetric Na∣Na cells at different current densities (0.01–1 mAcm−2) with alternatingly positive and negative values (2 h each, two cycles per current density), as depicted in the upper panel (the numbers in the figure mark the current densities). The resulting voltage response for cells with an edge-sealed BASE separator (SS∣Na∣GF∣BASE∣GF∣Na∣SS; blue line) and without (SS∣Na∣GF∣GF∣Na∣SS; black line) is shown in the lower panel. (c) Effective areal resistance of the edge-sealed BASE separator, calculated from the voltage difference of the cells with and without the BASE separator (as shown in panel b); the error bars represent the error propagation of the standard deviation of the voltage during the constant current charge/discharge. The values obtained for ⩽ 0.1 mA cm−2 are depicted by the open gray symbols, and those obtained for ⩾0.2 mA cm−2 by the solid blue symbols. The average value of the latter is 93 Ω cm2 (marked by the dashed blue line).",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    60,
+    290.0,
+    752
+   ],
+   "w": 1070,
+   "h": 2884,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "BASE 분리막의 저항. 점선은 약 106 Ω cm² 인데 설명에는 93 으로 인쇄됨"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Assessment of the leak-tightness between the MS- and the CE- compartment of two-compartment full-cells with the edge-sealed BASE separator, using an NFP cathode and a HC anode (with an n/p-ratio of ∼2.8) in NP00 electrolyte (EC with 1 M NaPF6) at 25 °C. The cells were charged at C/10 (w.r.t. the capacity-limiting NFP electrode) to 4.0 V, held for 1 h at 4.0 V, and then rested at OCV for 15 min; this was followed by a C/10 discharge to 1.0 V and a final 1 h hold at 1.0 V. Three cell configurations were evaluated: (i) a one-compartment cell (HC∣GF∣GF∣NFP), serving as reference case (black lines); (ii) a two-compartment cell (HC∣GF∣BASE∣GF∣NFP) with the HC anode in the MS-compartment (blue lines); and, (iii) a two-compartment cell with the HC anode in the CE-compartment (yellow lines). (a) Cell voltage vs time response. (b) Ethylene concentration (determined at m/z = 26) vs time, detected in the cell head-space of the one-compartment cell or in the head-space of the MS-compartment of the two- compartment cells. For the latter, no ethylene is detected when the HC anode is located in the CE-compartment, validating the leak-tight seal between the MS- and CE-compartment of the two-compartment cell with the edge-sealed BASE separator.",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    60,
+    558.0,
+    451
+   ],
+   "w": 1071,
+   "h": 1630,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "에틸렌이 다른 칸으로 새지 않음 (노란 선이 0). 새는지를 본 기체는 에틸렌뿐"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Comparison of the voltage profiles and the gassing of HC anodes upon charge/discharge cycling at 25 °C in either HC∣Na half-cells with NP00 electrolyte (EC with 1 M NaPF6) or in HC∣Li half-cells with LP00 electrolyte (EC with 1 M LiPF6), using two-compartment OEMS cells in which the HC anodes are located in the MS-compartment. After an initial 4 h OCV phase, the cells were sodiated/lithiated at C/5 (referenced to the nominal HC sodiation/lithiation capacity of 300/240 mAh g−1) for 5 h, followed by a 15 min OCV phase, and then desodiated/delithiated at C/5 to an upper cutoff voltage of 2.0 V, followed by a 1 h hold at 2.0 V and another 15 min OCV phase; three such cycles were conducted. (a) Voltage profiles of the HC anodes in the HC∣Na (dotted lines) and in the HC∣Li (solid lines) half-cells; the inset is a zoomed-in view of the end of the first C/5 charge, followed by the OCV phase and the beginning of the subsequent C/5 charge. The other panels show the concomitant evolution of the following gases on the HC anodes in the HC∣Na (dotted lines) and in the HC∣Li (solid lines) half-cells (given in units of either g mol HC 1 (left y-axis) or m mol HC 2 (right y-axis)): (b) hydrogen (at m/z = 2), (c) ethylene (at m/z = 26), and, (d) carbon monoxide (at m/z = 28).",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    56,
+    290.0,
+    550
+   ],
+   "w": 1070,
+   "h": 2059,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "세 사이클 동안의 H₂ · C₂H₄ · CO 누적량 (Na 점선 · Li 실선). 왼쪽 축은 하드카본 g, 오른쪽 축은 BET 넓이 기준"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Comparison of the capacity and the gassing of HC anodes as a function of the cell voltage of the HC∣Na and the HC∣Li half-cell over the first C/5 sodiation/lithiation (i.e., without the subsequent OCV phase), using the data shown in Fig. 4. While the cell voltages of the HC∣Na and the HC∣Li half-cell do not correspond exactly to the HC anode potential referenced vs Na+/Na or vs Li+/Li, respectively, their absolute offset from the respective metal+/metal potential is expected to be similar (see text). (a) Capacity during the first sodiation (dotted line) or lithiation (solid line) half-cycle. The other panels show the concomitant gas evolution on the HC anodes in the HC∣Na (dotted lines) and in the HC∣Li (solid lines) half-cells (given in units of either g mol HC 1 (left y-axis) or m mol HC 2 (right y-axis)): (b) hydrogen (at m/z = 2), (c) ethylene (at m/z = 26), and, (d) carbon monoxide (at m/z = 28).",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    60,
+    558.0,
+    484
+   ],
+   "w": 1071,
+   "h": 1767,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 도구 크롭에 캡션이 빠져 캡션 끝 줄까지 다시 자름 (300 dpi · RGB 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "첫 소듐화 · 리튬화에서 셀 전압에 대한 기체량. C₂H₄ · CO 의 선이 Na 쪽에서 낮은 데로 옮겨 있음 (저자 ∼0.3 V · 끝 값의 2–70 % 에서 figure-read ≈ C₂H₄ 0.23–0.25 · CO 0.24–0.34 V)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "I",
+   "page": 7,
+   "file": "tab_1.png",
+   "caption": "Table I. Thickness of the solid electrolyte separators used for the two-compartment OEMS cells as well as their manufacturer-specified ionic conductivities. The resulting areal resistances are listed in the right-most column. Material x/mm σ/mS cm−1 R/Ω cm2 Ohara glass separator 0.15 0.08 190 BASE ceramic separator 1.00 2.00 50",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    62,
+    290.0,
+    155
+   ],
+   "w": 1070,
+   "h": 388,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 도구가 쪽 전체를 잘라 표만 다시 자름 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "제조사 전도도로 셈한 넓이 저항: Ohara 190 · BASE 50 Ω cm²"
+  },
+  {
+   "key": "eq1",
+   "kind": "equation",
+   "label": "[1]",
+   "page": 9,
+   "file": "eq_1_hf_lithiated_carbon.png",
+   "caption": "HF + Li|in graphite or HC → 0.5 H2 + LiF [1]",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    275,
+    558.0,
+    299
+   ],
+   "w": 1071,
+   "h": 101,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 식 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "HF 가 탄소 속 리튬과 만나 H₂ 와 LiF 를 낸다는 식"
+  },
+  {
+   "key": "eq2",
+   "kind": "equation",
+   "label": "[2]",
+   "page": 9,
+   "file": "eq_2_hf_sodiated_hc.png",
+   "caption": "HF + Na|in HC → 0.5 H2 + NaF [2]",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    321,
+    558.0,
+    345
+   ],
+   "w": 1071,
+   "h": 101,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 식 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "같은 기전을 소듐으로 옮겨 적은 식 (저자의 가정)"
+  },
+  {
+   "key": "txt1",
+   "kind": "text",
+   "label": "p.2",
+   "page": 2,
+   "file": "txt_p2_abstract_1p5M_and_300mV.png",
+   "caption": "Interfacial degradation processes in lithium-ion and sodium-ion batteries frequently result in gas formation, making online electrochemical mass spectrometry (OEMS) a powerful tool to gain mechanistic insights. This …",
+   "rotated_deg": 0,
+   "bbox": [
+    80.0,
+    158,
+    506.0,
+    257.6
+   ],
+   "w": 1776,
+   "h": 416,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "초록: 염 1.5 M · 시작이 약 300 mV 낮음"
+  },
+  {
+   "key": "txt2",
+   "kind": "text",
+   "label": "p.2",
+   "page": 2,
+   "file": "txt_p2_ec_reduction_products_and_water.png",
+   "caption": "(3) Furthermore, it is instrumental to use an electrolyte with well- established gassing behavior upon its reduction on a HC anode, facilitating the comparison with literature data. The electrolyte must also have a low …",
+   "rotated_deg": 0,
+   "bbox": [
+    297.0,
+    555,
+    558.0,
+    697
+   ],
+   "w": 1088,
+   "h": 593,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "EC 만 쓴 까닭 (증기압) · LEDC + C₂H₄ 가 큰 길, 글리콜레이트 + CO 가 작은 길 · 물 환원은 1.5 V vs Li⁺/Li 아래"
+  },
+  {
+   "key": "txt3",
+   "kind": "text",
+   "label": "p.2–3",
+   "page": 2,
+   "file": "txt_p2_p3_1M_and_rate_step_assumption.png",
+   "caption": "The first part of this study thus provides a detailed description of the two-compartment OEMS design for SIB studies, and a validation of its performance and gas-tightness. Subsequently, this cell is used to evaluate …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    704,
+    558.0,
+    758
+   ],
+   "w": 1071,
+   "h": 805,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "서론: 염 1 M · 속도 결정 단계가 전자 이동이라고 두면 금속 전위의 차만큼만 달라진다는 가정",
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      301.0,
+      704,
+      558.0,
+      758
+     ]
+    },
+    {
+     "page": 3,
+     "bbox": [
+      33.5,
+      64,
+      290.0,
+      197
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt4",
+   "kind": "text",
+   "label": "p.3",
+   "page": 3,
+   "file": "txt_p3_hc_electrode_loading_bet.png",
+   "caption": "The hard carbon (HC) electrodes were prepared similarly, dissolving 600 mg PVdF in 6.00 g NMP at 2000 rpm for 15 min. Subsequently, 9.40 g HC (KURANODE TYPE1, with d50 = 9 μm and BET = 5.2 m2g−1, from Kuraray, Japan) …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    470,
+    290.0,
+    599.6
+   ],
+   "w": 1070,
+   "h": 541,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "하드카본 전극: BET 5.2 m²/g · 94/6 · 12.58 mg/cm² · 이름 용량 300 · 240 mAh/g"
+  },
+  {
+   "key": "txt5",
+   "kind": "text",
+   "label": "p.3",
+   "page": 3,
+   "file": "txt_p3_ec_only_electrolyte_1p5M_water_hf.png",
+   "caption": "For OEMS experiments, EC-only electrolytes were used. They were prepared by dissolving the respective salts in EC at 50 °C, yielding electrolytes solutions that remained liquid at room tempera- ture. The two thus …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    85,
+    558.0,
+    187
+   ],
+   "w": 1071,
+   "h": 426,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "실험 절: EC 만 · 1.5 M · 물 10 ppm 아래 · HF 40 ppm 아래"
+  },
+  {
+   "key": "txt6",
+   "kind": "text",
+   "label": "p.4",
+   "page": 4,
+   "file": "txt_p4_half_cell_assembly.png",
+   "caption": "Experiments to quantify the gas evolution of HC anodes in either Na-ion cells with NP00 electrolyte or in Li-ion cells with LP00 electrolyte were conducted in half-cell configuration (data shown in Figs. 4 and 5). For …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    544,
+    558.0,
+    656
+   ],
+   "w": 1071,
+   "h": 468,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "반쪽 셀: 하드카본이 질량 분석 칸, 금속이 다른 칸 · 하드카본 쪽 유리 섬유에 전해질 150 µL"
+  },
+  {
+   "key": "txt7",
+   "kind": "text",
+   "label": "p.5",
+   "page": 5,
+   "file": "txt_p5_half_cell_protocol.png",
+   "caption": "The Na-ion and Li-ion two-compartment OEMS half-cell experi- ments with HC anodes were performed using the same potentiostat. After an initial 4 h OCV hold, a CC sodiation/lithiation at 60/48 mA gHC −1, corresp onding …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    573,
+    558.0,
+    753
+   ],
+   "w": 1071,
+   "h": 751,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "반쪽 셀 절차: 4 h 쉼 · C/5 로 5 h (용량으로 끊음) · 2.0 V · 1 h · 세 번"
+  },
+  {
+   "key": "txt8",
+   "kind": "text",
+   "label": "p.6",
+   "page": 6,
+   "file": "txt_p6_oems_data_treatment_mz.png",
+   "caption": "OEMS data treatment.—MS data was processed using a Python- based workflow. All ion currents were baseline corrected via exponential fitting of the ion currents over the 4 h OCV period prior to initiating the …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    561,
+    290.0,
+    753
+   ],
+   "w": 1071,
+   "h": 909,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "질량 신호 처리: 4 h 쉼으로 바탕선 · Ar (m/z 36) 로 나눔 · 2000 ppm 교정 · CO 는 m/z 28 에서 CO₂ 몫을 뺌 · 에틸렌 26",
+   "parts": [
+    {
+     "page": 6,
+     "bbox": [
+      33.5,
+      561,
+      290.0,
+      753
+     ]
+    },
+    {
+     "page": 6,
+     "bbox": [
+      301.0,
+      498,
+      558.0,
+      518
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt9",
+   "kind": "text",
+   "label": "p.7",
+   "page": 7,
+   "file": "txt_p7_base_resistance_mean_106.png",
+   "caption": "The average voltage difference between the cell with and the cell without the edge-sealed BASE separator was used to calculate the BASE separator-induced areal resistance at each current density, which is shown in Fig. …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    65,
+    558.0,
+    336
+   ],
+   "w": 1071,
+   "h": 1130,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "BASE 넓이 저항의 평균 106 Ω cm² (본문) · 막힌 조건의 38 보다 2.8 배"
+  },
+  {
+   "key": "txt10",
+   "kind": "text",
+   "label": "p.8",
+   "page": 8,
+   "file": "txt_p8_full_cell_ethylene_onset.png",
+   "caption": "Figures 3a and 3b present the cell voltage and the ethylene concentration vs time for HC∣NFP full-cells with the NP00 electro- lyte, acquired with different cell configurations at 25 °C. After an initial 4 h OCV phase, …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    175,
+    290.0,
+    424
+   ],
+   "w": 1070,
+   "h": 1038,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "온전지에서 에틸렌이 나기 시작한 때 (약 6.5 h · 2.2 V) 와 용량 36 % 라는 말"
+  },
+  {
+   "key": "txt11",
+   "kind": "text",
+   "label": "p.8",
+   "page": 8,
+   "file": "txt_p8_negative_voltage_and_resistance.png",
+   "caption": "Figure 4a displays the voltage response for the HC∣Na (dotted lines) and the HC∣Li (solid lines) half-cells. Notably, the (de) sodiation profile exhibits a voltage plateau between ∼50%–100% of sodation while the …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    205,
+    558.0,
+    447
+   ],
+   "w": 1071,
+   "h": 1009,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "끝 전압 약 −150 mV · 쉰 뒤 40 mV · 차 115 · 110 mV → 150 · 180 Ω cm²"
+  },
+  {
+   "key": "txt12",
+   "kind": "text",
+   "label": "p.8",
+   "page": 8,
+   "file": "txt_p8_hydrogen_amounts.png",
+   "caption": "Figure 4b presents the evolution of hydrogen over the course of the three cycles. The hydrogen gas likely originates from residual water in the electrolyte (< 10 ppm), from HF (∼40 ppm), and from other protic impurities …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    447,
+    558.0,
+    651
+   ],
+   "w": 1071,
+   "h": 851,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "H₂ 6.9 (Li) ↔ 9.6 (Na) µmol/m² · 불순물에서 왔을 것 · 쉬는 동안 안 난다는 말"
+  },
+  {
+   "key": "txt13",
+   "kind": "text",
+   "label": "p.8–9",
+   "page": 8,
+   "file": "txt_p8_p9_ethylene_amounts_12pct.png",
+   "caption": "The total amount of ethylene evolved on the HC anode in the HC∣Li half-cell (solid line in Fig. 4c) over the three cycles (∼11.9 m mol HC 2) again closely agrees with that reported for graphite anodes (∼11.4 m mol …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    651,
+    558.0,
+    757
+   ],
+   "w": 1071,
+   "h": 734,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "C₂H₄ 11.9 (Li) ↔ 13.3 (Na) µmol/m² · 12 % 차를 SEI 조성이나 녹음에 돌림",
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      301.0,
+      651,
+      558.0,
+      757
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      33.5,
+      62,
+      290.0,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt14",
+   "kind": "text",
+   "label": "p.9",
+   "page": 9,
+   "file": "txt_p9_co_and_volume_change.png",
+   "caption": "Figure 4d shows the evolution of CO, which is quasi identical over the first half-cycle (up to t ≈10 h) for both the HC∣Na and the HC∣Li half-cell. The CO evolution then stops in the case of the HC∣Li half-cell, and the …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    125,
+    290.0,
+    347
+   ],
+   "w": 1070,
+   "h": 926,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "CO 는 첫 반 사이클에 같고 그 뒤 Na 만 는다 · 까닭은 분명하지 않음 · 에틸렌은 같은 비율로 늘어 SEI 자람은 같다는 말 · 부피 변화 가설"
+  },
+  {
+   "key": "txt15",
+   "kind": "text",
+   "label": "p.9",
+   "page": 9,
+   "file": "txt_p9_cell_voltage_is_not_potential.png",
+   "caption": "Finally, we examine the voltage dependence of gas evolution recorded for the HC∣Na and the HC∣Li half-cells over the course of the first C/5 sodiation/lithiation half-cycle in the two-compartment configuration. Figure 5 …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    346,
+    290.0,
+    545.6
+   ],
+   "w": 1070,
+   "h": 833,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "셀 전압 = 하드카본 전위 + 금속 쪽 과전압 + 분리막 저항 · 두 셀의 어긋남이 비슷할 것이라는 근거"
+  },
+  {
+   "key": "txt16",
+   "kind": "text",
+   "label": "p.9",
+   "page": 9,
+   "file": "txt_p9_onset_shift_rate_step.png",
+   "caption": "With regards to gas evolution, the concentration vs cell voltage profiles for ethylene and carbon monoxide are remarkably similar in shape for both the HC∣Na and the HC∣Li half-cell (dotted vs solid lines in Figs. 5c …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    546,
+    290.0,
+    736
+   ],
+   "w": 1070,
+   "h": 792,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "시작 0.5 ↔ 0.8 V · 0.3 V 차 = 표준 전위 차 → 속도 결정 단계가 양이온에 기대지 않음을 \"suggests\""
+  },
+  {
+   "key": "txt17",
+   "kind": "text",
+   "label": "p.9",
+   "page": 9,
+   "file": "txt_p9_apparent_rise_below_0V.png",
+   "caption": "Additionally, the apparent increase in CO and hydrogen evolution rates below 0 V during sodiation results from differences in plotting / rather than a genuine increase in reaction rate. The voltage profile of hard …",
+   "rotated_deg": 0,
+   "bbox": [
+    33.5,
+    735,
+    290.0,
+    757
+   ],
+   "w": 1071,
+   "h": 497,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "0 V 아래의 가파른 오름은 전압으로 그린 탓이라는 설명",
+   "parts": [
+    {
+     "page": 9,
+     "bbox": [
+      33.5,
+      735,
+      290.0,
+      757
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      301.0,
+      65,
+      558.0,
+      156
+     ]
+    }
+   ]
+  },
+  {
+   "key": "txt18",
+   "kind": "text",
+   "label": "p.9",
+   "page": 9,
+   "file": "txt_p9_hydrogen_hf_mechanism.png",
+   "caption": "In contrast to the ethylene and CO evolution profiles, the hydrogen evolution profiles of the HC∣Na half-cell (dotted line in Fig. 5b and of the HC∣Li half-cell (solid line) are rather different in shape. For one, as …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    155,
+    558.0,
+    389
+   ],
+   "w": 1071,
+   "h": 976,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "H₂ 선의 꼴이 다른 까닭: 불순물 농도 · HF 환원의 양이온 의존 · 식 [1] · [2]"
+  },
+  {
+   "key": "txt19",
+   "kind": "text",
+   "label": "p.9",
+   "page": 9,
+   "file": "txt_p9_conclusions_gases.png",
+   "caption": "Gas evolution studies conducted on hard carbon anodes in sodium-ion half-cells revealed gas evolution profiles comparable to hard carbon anodes in lithium-ion half-cells, but with discernible shifts in the gas evolution …",
+   "rotated_deg": 0,
+   "bbox": [
+    301.0,
+    476,
+    558.0,
+    585.4
+   ],
+   "w": 1071,
+   "h": 457,
+   "dpi": 300,
+   "src": "main.pdf",
+   "manual_crop": "2026-12-30 듀엣2 SIB-14: 근거 문단 손 크롭 (300 dpi)",
+   "viewed": true,
+   "viewed_how": "2026-12-30 듀엣2 (SIB-14): 자른 뒤 Read 로 열어 봄 (모음 또는 낱장 · 가장자리와 캡션 확인)",
+   "meaning": "결론: 검출한 것은 C₂H₄ · H₂ · CO"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "main.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
