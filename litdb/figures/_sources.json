@@ -7433,5 +7433,28 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "kim2026_pc_reduction_defective_hard_carbon_na_dft": {
+  "figures": 38,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf"
+  ]
+ },
+ "hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc": {
+  "figures": 55,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark": {
+  "figures": 34,
+  "generated": "2026-12-30",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

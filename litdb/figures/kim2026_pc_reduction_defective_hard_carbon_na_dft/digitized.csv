@@ -1,0 +1,171 @@
+state,quantity,unit,value,condition,kind,source,note
+perfect,E_b (식 1 · Na 하나마다) · Na 1,eV,0.76,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 1,eV,1.33,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 2,eV,0.51,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 2,eV,1.05,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 1,eV,0.76,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 1,eV,1.33,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 2,eV,0.54,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b (식 1 · Na 하나마다) · Na 2,eV,1.16,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 1,eV,2.30,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 1,eV,2.62,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 2,eV,1.85,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 2,eV,2.24,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 1,eV,2.39,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 1,eV,2.92,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 2,eV,1.56,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+MV,E_b (식 1 · Na 하나마다) · Na 2,eV,2.03,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 1,eV,1.10,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 1,eV,1.73,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 2,eV,1.07,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 2,eV,1.41,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 1,eV,1.35,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 1,eV,1.88,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 2,eV,0.87,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+DV,E_b (식 1 · Na 하나마다) · Na 2,eV,1.27,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 1,eV,0.74,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 1,eV,1.23,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 2,eV,0.73,진공 · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 2,eV,1.11,SMD · 다 풀기,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 1,eV,0.82,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 1,eV,1.30,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 2,eV,0.78,진공 · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+SW,E_b (식 1 · Na 하나마다) · Na 2,eV,1.20,SMD · H 고정,인쇄,Table 1 (p.4),기준 = 떨어진 그래핀 + 떨어진 Na 원자 · 양수 = 붙음
+perfect,E_b · Na 1 (남의 값),eV,0.62,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 44
+perfect,E_b · Na 1 (남의 값),eV,0.75,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 60
+perfect,E_b · Na 1 (남의 값),eV,1.14,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 60 · DFT-D
+perfect,E_b · Na 2 (남의 값),eV,0.60,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 42
+perfect,E_b · Na 2 (남의 값),eV,0.93,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 42 · DFT-D
+MV,E_b · Na 1 (남의 값),eV,2.00,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 44
+MV,E_b · Na 1 (남의 값),eV,1.96,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 60
+MV,E_b · Na 1 (남의 값),eV,2.15,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 60 · DFT-D
+DV,E_b · Na 1 (남의 값),eV,1.73,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 60
+DV,E_b · Na 1 (남의 값),eV,2.00,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 60 · DFT-D
+DV,E_b · Na 2 (남의 값),eV,1.22,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 42
+DV,E_b · Na 2 (남의 값),eV,1.60,진공 · 앞선 논문,인쇄 · 재인용,Table 1 (p.4),ref 42 · DFT-D
+perfect,E_b · Na 1 (저자의 앞선 값),eV,1.23,PC 용매 · 6 × 6 주기 모형,인쇄 · 재인용,p.3,ref 40
+perfect,ΔE_b (식 2),eV,0.14,진공 · 다 풀기,인쇄,p.4–5,Na¹ · Na² 자리의 값이 없어 되셈 못 함
+SW,ΔE_b (식 2),eV,0.10,진공 · 다 풀기,인쇄,p.4–5,Na¹ · Na² 자리의 값이 없어 되셈 못 함
+MV,ΔE_b (식 2),eV,0.09,진공 · 다 풀기,인쇄,p.4–5,Na¹ · Na² 자리의 값이 없어 되셈 못 함
+DV,ΔE_b (식 2),eV,0.23,진공 · 다 풀기,인쇄,p.4–5,Na¹ · Na² 자리의 값이 없어 되셈 못 함
+perfect,E_b (식 3 · 착물 하나마다) · NaPC,eV,1.69,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+perfect,E_b (식 3 · 착물 하나마다) · Na2PC,eV,1.46,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+MV,E_b (식 3 · 착물 하나마다) · NaPC,eV,3.18,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+MV,E_b (식 3 · 착물 하나마다) · Na2PC,eV,2.06,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+DV,E_b (식 3 · 착물 하나마다) · NaPC,eV,1.97,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+DV,E_b (식 3 · 착물 하나마다) · Na2PC,eV,1.82,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+SW,E_b (식 3 · 착물 하나마다) · NaPC,eV,1.62,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+SW,E_b (식 3 · 착물 하나마다) · Na2PC,eV,1.33,SMD · H 고정,인쇄,Fig. 6 (p.6),기준 = 떨어진 그래핀 + 떨어진 착물
+perfect,ΔE · 1전자 TS,kcal/mol,28.25,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+perfect,ΔE · 1전자 FS (NaCO3 + C3H6),kcal/mol,22.64,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+perfect,ΔG · 1전자 TS,kcal/mol,6.25,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+perfect,ΔG · 1전자 FS (NaCO3 + C3H6),kcal/mol,4.05,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+perfect,ΔE · 2전자 IM,kcal/mol,−34.93,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+perfect,ΔE · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−35.48,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+perfect,ΔG · 2전자 IM,kcal/mol,−42.21,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+perfect,ΔG · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−40.31,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+SW,ΔE · 1전자 TS,kcal/mol,13.47,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+SW,ΔE · 1전자 FS (NaCO3 + C3H6),kcal/mol,8.03,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+SW,ΔG · 1전자 TS,kcal/mol,12.32,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+SW,ΔG · 1전자 FS (NaCO3 + C3H6),kcal/mol,9.95,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+SW,ΔE · 2전자 IM,kcal/mol,−39.80,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+SW,ΔE · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−42.00,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+SW,ΔG · 2전자 IM,kcal/mol,−47.33,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+SW,ΔG · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−44.29,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+MV,ΔE · 1전자 TS,kcal/mol,0.0,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기) · 본문은 전이 상태를 못 찾았다고 적음
+MV,ΔE · 1전자 FS (NaCO3 + C3H6),kcal/mol,34.08,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+MV,ΔG · 1전자 TS,kcal/mol,0.0,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기) · 본문은 전이 상태를 못 찾았다고 적음
+MV,ΔG · 1전자 FS (NaCO3 + C3H6),kcal/mol,23.90,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+MV,ΔE · 2전자 IM,kcal/mol,−18.25,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+MV,ΔE · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−37.18,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+MV,ΔG · 2전자 IM,kcal/mol,−20.99,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+MV,ΔG · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−39.58,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+DV,ΔE · 1전자 TS,kcal/mol,0.0,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기) · 본문은 전이 상태를 못 찾았다고 적음
+DV,ΔE · 1전자 FS (NaCO3 + C3H6),kcal/mol,13.63,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+DV,ΔG · 1전자 TS,kcal/mol,0.0,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기) · 본문은 전이 상태를 못 찾았다고 적음
+DV,ΔG · 1전자 FS (NaCO3 + C3H6),kcal/mol,5.82,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 NaPC (카드의 읽기)
+DV,ΔE · 2전자 IM,kcal/mol,2.78,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기) · 본문은 활성화 장벽이라 부름
+DV,ΔE · 2전자 FS (Na2CO3 + C3H6),kcal/mol,0.48,SMD · 0 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+DV,ΔG · 2전자 IM,kcal/mol,−1.36,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+DV,ΔG · 2전자 FS (Na2CO3 + C3H6),kcal/mol,−0.36,SMD · 298.15 K,인쇄,Table 2 (p.8),0 = 그 모형에 붙은 Na2PC (카드의 읽기)
+perfect,에너지 (그림의 선) · 1전자 TS 자리,kcal/mol,6.45,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),DV 점에 일부 가림 · 표 2 는 6.25
+SW,에너지 (그림의 선) · 1전자 TS 자리,kcal/mol,12.29,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 12.32
+MV,에너지 (그림의 선) · 1전자 TS 자리,kcal/mol,17.94,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 0.0 · 본문은 전이 상태 없음
+DV,에너지 (그림의 선) · 1전자 TS 자리,kcal/mol,4.32,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 0.0 · 본문은 전이 상태 없음
+SW,에너지 (그림의 선) · 1전자 FS,kcal/mol,9.96,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 9.95
+MV,에너지 (그림의 선) · 1전자 FS,kcal/mol,23.88,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 23.90
+DV,에너지 (그림의 선) · 1전자 FS,kcal/mol,5.82,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 5.82
+perfect,에너지 (그림의 선) · 2전자 IM 자리,kcal/mol,−42.13,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −42.21
+SW,에너지 (그림의 선) · 2전자 IM 자리,kcal/mol,−47.26,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −47.33
+MV,에너지 (그림의 선) · 2전자 IM 자리,kcal/mol,−21.02,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −20.99
+DV,에너지 (그림의 선) · 2전자 IM 자리,kcal/mol,−1.40,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −1.36 · 점이 주황으로 그려짐
+SW,에너지 (그림의 선) · 2전자 FS,kcal/mol,−44.29,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −44.29
+MV,에너지 (그림의 선) · 2전자 FS,kcal/mol,−39.53,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −39.58
+DV,에너지 (그림의 선) · 2전자 FS,kcal/mol,−0.34,SMD · 298.15 K 로 읽힘,판독 · figure-read ≈ (±0.2),Fig. 10 (p.8),표 2 는 −0.36
+perfect,그래핀이 받은 전하 · NaPC 흡착,e,0.77,Mulliken · 상 안 적힘,인쇄,p.6,받은 전자를 양수로 적음
+perfect,그래핀이 받은 전하 · Na2PC 흡착,e,1.26,Mulliken · 상 안 적힘,인쇄,p.7,받은 전자를 양수로 적음
+SW,그래핀이 받은 전하 · NaPC 흡착,e,0.72,Mulliken · 상 안 적힘,인쇄,p.6,받은 전자를 양수로 적음
+SW,그래핀이 받은 전하 · Na2PC 흡착,e,1.12,Mulliken · 상 안 적힘,인쇄,p.7,받은 전자를 양수로 적음
+MV,그래핀이 받은 전하 · NaPC 흡착,e,0.68,Mulliken · 상 안 적힘,인쇄,p.6,받은 전자를 양수로 적음
+MV,그래핀이 받은 전하 · Na2PC 흡착,e,1.09,Mulliken · 상 안 적힘,인쇄,p.7,받은 전자를 양수로 적음
+DV,그래핀이 받은 전하 · NaPC 흡착,e,0.62,Mulliken · 상 안 적힘,인쇄,p.6,받은 전자를 양수로 적음
+DV,그래핀이 받은 전하 · Na2PC 흡착,e,1.15,Mulliken · 상 안 적힘,인쇄,p.7,받은 전자를 양수로 적음
+MV,PC 의 전하 · NaPC 흡착,e,−0.15,Mulliken · 상 안 적힘,인쇄,p.7,부호의 뜻 안 적힘 · 전자를 내준 것인지 더 가진 것인지 본문으로 정할 수 없음 (그래핀은 받은 전자를 양수로 적음)
+MV,PC 의 전하 · Na2PC 흡착,e,−0.18,Mulliken · 상 안 적힘,인쇄,p.7,부호의 뜻 안 적힘 · 전자를 내준 것인지 더 가진 것인지 본문으로 정할 수 없음 (그래핀은 받은 전자를 양수로 적음)
+perfect,Na–O (PC) 거리 · NaPC,Å,2.181,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+perfect,Na–그래핀 높이 · NaPC,Å,2.342,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+MV,Na–O (PC) 거리 · NaPC,Å,2.294,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+MV,Na–그래핀 높이 · NaPC,Å,2.232,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+DV,Na–O (PC) 거리 · NaPC,Å,2.239,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+DV,Na–그래핀 높이 · NaPC,Å,1.978,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+SW,Na–O (PC) 거리 · NaPC,Å,2.187,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+SW,Na–그래핀 높이 · NaPC,Å,2.274,H 고정 · 흡착 구조,인쇄,Fig. 4 (p.5),
+perfect,Na–O (PC) 거리 1 · Na2PC,Å,2.350,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+perfect,Na–O (PC) 거리 2 · Na2PC,Å,2.412,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+perfect,Na–그래핀 높이 1 · Na2PC,Å,2.275,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+perfect,Na–그래핀 높이 2 · Na2PC,Å,2.267,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+MV,Na–O (PC) 거리 1 · Na2PC,Å,2.268,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+MV,Na–O (PC) 거리 2 · Na2PC,Å,2.507,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+MV,Na–O (PC) 거리 3 · Na2PC,Å,2.564,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+MV,Na–그래핀 높이 1 · Na2PC,Å,2.288,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+MV,Na–그래핀 높이 2 · Na2PC,Å,2.406,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+DV,Na–O (PC) 거리 1 · Na2PC,Å,2.382,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+DV,Na–O (PC) 거리 2 · Na2PC,Å,2.321,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+DV,Na–그래핀 높이 1 · Na2PC,Å,2.073,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+DV,Na–그래핀 높이 2 · Na2PC,Å,2.272,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+SW,Na–O (PC) 거리 1 · Na2PC,Å,2.320,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+SW,Na–O (PC) 거리 2 · Na2PC,Å,2.350,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+SW,Na–그래핀 높이 1 · Na2PC,Å,2.233,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+SW,Na–그래핀 높이 2 · Na2PC,Å,2.238,H 고정 · 흡착 구조,인쇄,Fig. 5 (p.5),
+perfect,Na–그래핀 높이 · Na 1,Å,2.24,진공 · H 고정,인쇄,Fig. 2 (p.3),
+perfect,Na–그래핀 높이 · Na 1,Å,2.42,SMD · H 고정,인쇄,Fig. 2 (p.3),
+perfect,Na–그래핀 높이 · Na 1,Å,2.24,진공 · 다 풀기,인쇄,Fig. 2 (p.3),
+perfect,Na–그래핀 높이 · Na 1,Å,2.42,SMD · 다 풀기,인쇄,Fig. 2 (p.3),
+MV,Na–그래핀 높이 · Na 1,Å,2.18,진공 · H 고정,인쇄,Fig. 2 (p.3),
+MV,Na–그래핀 높이 · Na 1,Å,2.31,SMD · H 고정,인쇄,Fig. 2 (p.3),
+DV,Na–그래핀 높이 · Na 1,Å,1.87,진공 · H 고정,인쇄,Fig. 2 (p.3),
+DV,Na–그래핀 높이 · Na 1,Å,2.10,SMD · H 고정,인쇄,Fig. 2 (p.3),
+SW,Na–그래핀 높이 · Na 1,Å,2.10,진공 · H 고정,인쇄,Fig. 2 (p.3),
+SW,Na–그래핀 높이 · Na 1,Å,2.24,SMD · H 고정,인쇄,Fig. 2 (p.3),
+SW,Na–그래핀 높이 · Na 1,Å,2.10,진공 · 다 풀기,인쇄,Fig. 2 (p.3),
+SW,Na–그래핀 높이 · Na 1,Å,2.23,SMD · 다 풀기,인쇄,Fig. 2 (p.3),
+perfect,Na–Na 거리 · Na 2,Å,3.75,진공 · H 고정,인쇄,Fig. 3 (p.4),
+perfect,Na–Na 거리 · Na 2,Å,4.57,SMD · H 고정,인쇄,Fig. 3 (p.4),
+perfect,Na–Na 거리 · Na 2,Å,3.64,진공 · 다 풀기,인쇄,Fig. 3 (p.4),
+perfect,Na–Na 거리 · Na 2,Å,4.53,SMD · 다 풀기,인쇄,Fig. 3 (p.4),
+MV,Na–Na 거리 · Na 2,Å,3.86,진공 · H 고정,인쇄,Fig. 3 (p.4),
+MV,Na–Na 거리 · Na 2,Å,4.38,SMD · H 고정,인쇄,Fig. 3 (p.4),
+MV,Na–Na 거리 · Na 2,Å,3.27,진공 · 다 풀기,인쇄,Fig. 3 (p.4),
+MV,Na–Na 거리 · Na 2,Å,3.82,SMD · 다 풀기,인쇄,Fig. 3 (p.4),
+DV,Na–Na 거리 · Na 2,Å,3.67,진공 · H 고정,인쇄,Fig. 3 (p.4),
+DV,Na–Na 거리 · Na 2,Å,3.99,SMD · H 고정,인쇄,Fig. 3 (p.4),
+DV,Na–Na 거리 · Na 2,Å,4.01,진공 · 다 풀기,인쇄,Fig. 3 (p.4),
+DV,Na–Na 거리 · Na 2,Å,4.20,SMD · 다 풀기,인쇄,Fig. 3 (p.4),
+SW,Na–Na 거리 · Na 2,Å,3.51,진공 · H 고정,인쇄,Fig. 3 (p.4),
+SW,Na–Na 거리 · Na 2,Å,3.87,SMD · H 고정,인쇄,Fig. 3 (p.4),
+SW,Na–Na 거리 · Na 2,Å,3.45,진공 · 다 풀기,인쇄,Fig. 3 (p.4),
+SW,Na–Na 거리 · Na 2,Å,3.85,SMD · 다 풀기,인쇄,Fig. 3 (p.4),
+perfect,가장 가까운 C–O · 처음 → TS,Å,1.45 → 3.94,1전자 · SMD,인쇄,p.7,두 C–O 가 다 끊긴 TS3 에서 찾은 전이 상태
+SW,O–H (NaCO3 의 O ↔ C3H6 의 H) · TS,Å,2.44,1전자 · SMD,인쇄,p.7,
+MV,O–C (Na2CO3 의 O ↔ 결함 곁 C),Å,1.37,2전자 끝 상태,인쇄,p.8,
+DV,Na2CO3 ↔ 그래핀,Å,1.46,2전자 끝 상태,인쇄,p.8,
