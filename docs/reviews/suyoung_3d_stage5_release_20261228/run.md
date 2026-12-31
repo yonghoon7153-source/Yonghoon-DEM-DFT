@@ -1,6 +1,6 @@
 # 붙이는 법 — 수영 3D 단계 ⑤ · 놓기 (누른 침대에서 압력을 뺀다)
 
-> `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `docs/reviews/suyoung_3d_stage5_release_20261228/registration_draft.md`.  **단계 ④ 가 끝나고 1저자가 GO 한 뒤에 낸다.**
+> `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `docs/reviews/suyoung_3d_stage5_release_20261228/registration_draft.md`.  ✅ 1저자 GO = 2026-12-31 16:08 KST (*"둘 다 권고대로"*).
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
 > 지문 (저장소 이름을 채우기 전) — `block5r.txt` md5 `cc0a73aab1636ac8816a809c370c3bff` · `plan.json` sha256 `81d131d6a86cc2f838eb5e352362a69fa2c90feb5a8e796bbf595052abd413f2` · 코드를 받는 커밋 `dd720e4623ed383dbeb0d2a6ad77f4fa7951b73b`
 

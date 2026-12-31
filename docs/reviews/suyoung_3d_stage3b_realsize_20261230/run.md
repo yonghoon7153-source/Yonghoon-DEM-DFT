@@ -1,6 +1,6 @@
 # 붙이는 법 — 수영 3D 단계 ③ 덧붙임 · 실제 입도의 전해질
 
-> `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = 같은 폴더의 `registration_draft.md`.  **④ 가 끝나고 1저자가 GO 한 뒤에 낸다** (아직 낸 적 없음).
+> `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = 같은 폴더의 `registration_draft.md`.  ✅ 1저자 GO = 2026-12-31 16:08 KST (*"둘 다 권고대로"*).
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
 > 지문 (저장소 이름을 채우기 전) — `block3b.txt` md5 `406c6cd8fc85a926be8e86f2382ee9b1` · `plan.json` sha256 `4a747d1cb5be9791917fe8c6f083b06a0df05752a59ab747ff81e53a6f88ed35` · 코드를 받는 커밋 `96a2fbfa922152dc3f98cbd409b54ed9935e1ac7`
 
