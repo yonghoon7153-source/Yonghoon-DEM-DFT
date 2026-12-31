@@ -863,15 +863,22 @@ HALO = {"i3": "I₃⁻", "i2": "I₂"}
 
 
 def iodine_reading(where=None):
-    import json
-    r = json.load(open(newest(where or CHAINS, "zn_step6_reading_", ".json"), encoding="utf-8")); late = [f"{t['X']}_{t['토막']}" for t in r["토막"] if t["말"] in ("아직", "손으로 본다")]
-    if late:                                                              # 안 끝난 것을 '떨어졌다' 로 그리지 않는다
-        raise Refuse(f"값이 다 모이지 않았다: {late}")
+    import zn_iodine as I
+    import zn_rules as Q
+    try:
+        r = Q.accept(newest(where or CHAINS, "zn_step6_reading_", ".json"), I.KIND)      # 개정 10 의 확정 기록만
+    except Q.Refuse as x:
+        raise Refuse(str(x))
     return {(t["X"], t["토막"]): t for t in r["토막"]}
 
 
+def star6(t, en):
+    """토막의 이름 — '더 낮은 꼴이 남아 있을 수 있다' 가 붙은 줄이면 별표를 단다 (규칙 8: 그 종이 든 모든 그림과 표에)."""
+    return en + "*" * bool(t["표지"])
+
+
 def fig_touch(x, where=None, kept=None, most=19.5):
-    """요오드종 x 가 토막에 닿은 구조 — 물속에서 이완 · 토막마다 답이 된 것 · 모두 같은 눈금 (칸에 다 들어가는 가장 큰 것). 이완하면 떨어진 토막은 그릴 모양이 없어서 뺀다."""
+    """요오드종 x 가 토막에 닿은 구조 — 물속에서 이완 · 토막마다 답이 된 것 · 모두 같은 눈금 (칸에 다 들어가는 가장 큰 것). 떨어진 토막은 그릴 모양이 없어서, 보류인 토막은 값이 없어서 뺀다."""
     import zn_iodine as I
     r, d, got = iodine_reading(where), newest(kept or KEPT, "zn_step6_relaxed_"), []
     W, H = 300, 226; near = {"H (O–H)": "I···H–O", "H (C–H)": "I···H–C", "O": "I···O", "C": "I···C", "F": "I···F"}
@@ -887,7 +894,7 @@ def fig_touch(x, where=None, kept=None, most=19.5):
         P = place(at, VIEW.get("step6_" + nm) or best_view(at)); a, b_, c, e = extent(P)
         if e - c > b_ - a:                                                # 긴 쪽을 가로로
             P = [(q, (y[1], -y[0], y[2])) for q, y in P]; a, b_, c, e = extent(P)
-        got.append((en + (" " + more if more else ""), near[k], f"{v:.2f} Å", P, min((W - 6) / (b_ - a), (H - 6) / (e - c)), {q for q, _ in at}))
+        got.append((star6(r[x, p], en + (" " + more if more else "")), near[k], f"{v:.2f} Å", P, min((W - 6) / (b_ - a), (H - 6) / (e - c)), {q for q, _ in at}))
     if not got:
         raise Refuse(f"{HALO[x]} 가 닿은 채로 남은 토막이 없다")
     s, out = min(most, *(g[4] for g in got)), []
@@ -897,8 +904,8 @@ def fig_touch(x, where=None, kept=None, most=19.5):
 
 
 def fig_held(x, where=None):
-    """요오드종 x 가 토막에 닿을 때의 에너지 (채운 점) 와 1 M 자유 에너지 (빈 고리) — 음수면 닿은 쪽이 낮다. 띠는 결과 전에 정한 '말하지 않는' 범위 (토막마다 다르다). 떨어진 토막은 뺀다."""
-    r = iodine_reading(where); got = [(en, more, r[x, p]) for p, en, more in HOLD if "없음" not in r[x, p]["결합"]]
+    """요오드종 x 가 토막에 닿을 때의 에너지 (채운 점) 와 1 M 자유 에너지 (빈 고리) — 음수면 닿은 쪽이 낮다. 띠는 결과 전에 정한 '말하지 않는' 범위 (토막마다 다르다). 떨어졌거나 보류인 토막은 뺀다."""
+    r = iodine_reading(where); got = [(en if more else star6(r[x, p], en), more and star6(r[x, p], more), r[x, p]) for p, en, more in HOLD if "없음" not in r[x, p]["결합"]]
     if not got:
         raise Refuse(f"{HALO[x]} 가 닿은 채로 남은 토막이 없다")
     v = [z for _, _, t in got for z in (t["결합"]["E"], t["결합"]["G"], -t["문턱"], t["문턱"])]; st = next((s for s in (0.05, 0.1, 0.2, 0.5, 1.0) if (max(v) - min(v)) / s <= 6), None)
@@ -1185,10 +1192,11 @@ def selftest():
     # 6 단계 — 요오드종이 닿은 모양 · 닿을 때의 에너지와 자유 에너지
     with tempfile.TemporaryDirectory() as tmp:
         import zn_iodine as I
-        k6 = os.path.join(tmp, "zn_step6_relaxed_2026_01_01"); I.toy_kept(k6)
+        import zn_rules as Q
+        k6 = os.path.join(tmp, "zn_step6_relaxed_2026_01_01"); I.toy_kept(k6); one6 = {n_: Q.seal_of(n_) for n_ in list(Q.CHAIN_SETS)[:1]}
 
-        def put6(change=None, **k):
-            r_ = I.toy(**k); change and change(r_); json.dump(r_, open(os.path.join(tmp, "zn_step6_reading_2026_01_01.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        def put6(change=None, seal=True, **k):
+            r_ = I.toy(**k); change and change(r_); json.dump(Q.close(r_, I.KIND, one6) if seal else r_, open(os.path.join(tmp, "zn_step6_reading_2026_01_01.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
         def held_(x):
             """그린 자리에서 되읽은 줄마다의 [채운 점, 빈 고리, 띠의 두 끝, 이음줄의 두 끝] (eV)."""
@@ -1206,11 +1214,13 @@ def selftest():
         ok(all(len(set(w)) == 1 and w[0] > 9 for w in big) and legend(["I", "Zn", "O", "C", "H", "F"]) in m3, "닿은 모양: 칸이 달라도 한 눈금이다 · 원소의 이름표")
         put6(gone=("i3_pvdf", "i3_paa3rr_m")); ok(fig_touch("i3", tmp, tmp).count('class="mol"') == 3 and legend(["I", "Zn", "O", "C", "H"]) in fig_touch("i3", tmp, tmp) and len(held_(fig_held("i3", tmp))) == 3 and ">PVDF<" not in fig_held("i3", tmp), "떨어진 토막은 두 그림에서 다 빠진다 · F 의 이름표도")
         put6(i3_cell={"w": 0.25}); ok(held_(fig_held("i3", tmp))[4][2:4] == [-0.25, 0.25], "닿을 때의 에너지: 훑기 폭이 넓으면 그 폭이 띠다")
+        put6(blind=("i3_cell",), mixed=("i2_pvdf",)); ok(fig_touch("i3", tmp, tmp).count('class="mol"') == 4 and len(held_(fig_held("i3", tmp))) == 4 and "Cellulose" not in fig_held("i3", tmp) and len(held_(fig_held("i2", tmp))) == 4, "보류인 토막은 두 그림에서 빠진다")
+        put6(mark=("zn_paa3rr_m", "i3_pvdf")); q_ = fig_held("i3", tmp), fig_held("i2", tmp), fig_touch("i3", tmp, tmp); ok(q_[0].count("*") - q_[1].count("*") == q_[0].count("PVDF*") > 0 and "with Zn²⁺*" in q_[0] and "with Zn²⁺*" in q_[1] and "PVDF*" not in q_[1] and "PVDF*" in q_[2] and "PAA, –COO⁻ with Zn²⁺*" in q_[2] and "Cellulose*" not in q_[2], "'더 낮은 꼴이 남아 있을 수 있다' 가 붙은 줄은 두 그림의 이름에 별표 — 토막에 붙었으면 두 요오드종에 다")
         put6(i3_paa3rr_m={"e": 0.40, "g": 0.10}); q_ = fig_held("i3", tmp); ok(near6([held_(q_)[2]], [[0.40, 0.10, -0.1, 0.1, 0.10, 0.40]]) and re.search(r'text-anchor="start"[^>]*>\+0\.40<', q_) and re.search(r'text-anchor="end"[^>]*>\+0\.10<', q_), "닿을 때의 에너지: 자유 에너지가 더 낮으면 숫자의 자리를 바꾼다")
         put6(gone=tuple(f"i2_{p}" for p, *_ in HOLD)); ok(refused(lambda: fig_held("i2", tmp), "남은 토막이 없다") and refused(lambda: fig_touch("i2", tmp, tmp), "남은 토막이 없다"), "⛔음성: 다 떨어졌으면 그리지 않는다")
         put6(i3_cell={"e": 0.05, "g": 0.10, "w": 0.95}, i3_zn_paa3rr_m={"e": 0.0, "g": 0.1}); q_ = [float(b.replace("−", "-")) for b in re.findall(r'text-anchor="middle" font-size="11.5"[^>]*>(−?[\d.]+)</text>', fig_held("i3", tmp))]; ok(min(q_) <= -0.95 and max(q_) >= 0.95, "닿을 때의 에너지: 띠가 점보다 넓으면 축이 띠를 담는다")
         put6(i3_cell={"e": -7.0}); ok(refused(lambda: fig_held("i3", tmp), "벌어졌다"), "⛔음성: 한 축에 못 담을 만큼 벌어진 값은 까닭을 말하고 멈춘다")
-        put6(hole=("i2_cell",)); ok(refused(lambda: fig_held("i3", tmp), "모이지 않았다") and refused(lambda: fig_touch("i3", tmp, tmp), "모이지 않았다"), "⛔음성: 덜 모인 판독은 그리지 않는다"); put6(hand=("i2_cell",)); ok(refused(lambda: fig_held("i3", tmp), "모이지 않았다"), "⛔음성: 손으로 볼 종이 있으면 그리지 않는다")
+        put6(seal=False); ok(refused(lambda: fig_held("i3", tmp), "확정 기록이 아니다") and refused(lambda: fig_touch("i3", tmp, tmp), "확정 기록이 아니다"), "⛔음성: 확정 기록이 아니면 그리지 않는다")
         put6(change=lambda r_: r_["토막"][0]["결합"]["요오드"]["닿은_원자_Å"].update(F=3.40)); ok(refused(lambda: fig_touch("i3", tmp, tmp), "판독의 것과 다르다"), "⛔음성: 남긴 구조의 거리가 판독과 다르면 그리지 않는다")
         far = [(e, [p[0] + 9.0 * (e == "I"), p[1], p[2]]) for e, p in I.toy_at("i3_pvdf")]; put6(change=lambda r_: r_["토막"][0]["결합"].update(요오드=I.facts(far))); open(os.path.join(k6, "i3_pvdf.xyz"), "w").write(S.xyz_text(far, "far")); ok(refused(lambda: fig_touch("i3", tmp, tmp), "닿은 모양이 아니다"), "⛔음성: 떨어진 구조를 닿은 모양이라고 그리지 않는다")
     # 3 일차 (중간 기록) — 전지의 단면 · 붙은 구조 넷 · 두 번 찾은 답의 어긋남

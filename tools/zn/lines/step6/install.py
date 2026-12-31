@@ -101,10 +101,10 @@ d += f"""
 
 ```
 python3 tools/zn/zn_collect.py --unpack db/raw/{c['세트']}/<런> --to <새 폴더>            (기계마다)
-python3 tools/zn/zn_iodine.py read {setp} --work <푼 폴더…> --with <다른 묶음의 판독 JSON> --json <파일>
+bash tools/zn/lines/day_page.sh iodine <YYYY-MM-DD> <N> <단계 표의 글 JSON> zn_step6a_<날짜>=<푼 폴더,…> zn_step6b_<날짜>=<푼 폴더,…>
 ```
 
-토막마다의 말과 토막 짝마다의 말은 두 묶음 (PAA 쪽 · PVDF 와 셀룰로스 쪽) 이 다 있어야 다 나와요.
+두 묶음 (PAA 쪽 · PVDF 와 셀룰로스 쪽) 이 다 올라온 뒤에 한꺼번에 읽어요. 하나만 있으면 값의 표를 내지 않아요.
 
 ## {n + 1}. 멈췄을 때
 

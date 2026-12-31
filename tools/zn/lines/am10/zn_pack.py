@@ -528,16 +528,21 @@ _F6 = {"pvdf": (0, "PVDF3", "PVDF fragment, three units"), "paa3rr_h": (0, "PAA3
        "zn_paa3rr_m": (1, "Zn_5H2O_PAA3_COO-", "PAA fragment, three units, -COO- bound to Zn2+ with five water molecules"), "cell": (0, "cellulose", "cellulose fragment, two rings")}
 _X6 = {"i3": (-1, "I3-", "I3- ion"), "i2": (0, "I2", "I2 molecule")}
 NAMES6 = {**_X6, **_F6, **{f"{x}_{p}": (_X6[x][0] + q, f"{n}_with_{_X6[x][1]}", f"{say}, one {_X6[x][2]} next to it") for x in _X6 for p, (q, n, say) in _F6.items()}, "i3_2paa3rr_h": (-1, "two_PAA3_COOH_with_I3-", "two PAA fragments, three units, -COOH, around one I3- ion")}
-WORD6 = {"붙는다": "bound", "밀려난다": "pushed away", "가르지 못한다": "cannot tell"}
-CHECK6 = {"에너지": "energy", "자유 에너지": "free energy at 1 M", "다른 방법": "energy with wB97X-D4", "Zn 반지름": "Zn radius 1.39 Angstrom", "–COO⁻ 보정": "-COO- weakened by 0.38 eV"}
+WORD6 = {"접촉이 유리하다": "contact favourable", "접촉이 불리하다": "contact unfavourable", "이어지는 접촉을 찾지 못했다": "no lasting contact found", "가르지 못했다": "cannot tell", "보류": "on hold"}
+CHECK6 = {"에너지": "energy", "자유 에너지": "free energy at 1 M", "다른 방법": "energy with wB97X-D4", "Zn 반지름": "Zn radius 1.39 Angstrom", "–COO⁻ 보정": "0.38 eV taken off the -COO- side"}
 KIND6 = {"H (O–H)": "H of O-H", "H (C–H)": "H of C-H", "C": "C", "O": "O", "F": "F", "Zn": "Zn"}
 
 
 def step6(reading, kept, date, root=REPO):
     """요오드종의 기록 — 판독의 표와, 종마다의 구조. 이완하면 떨어진 종은 구조가 없어서 뺀다 (INDEX.json 의 '없음')."""
-    d = json.load(open(os.path.join(root, reading), encoding="utf-8"))
-    if any(t["말"] in ("아직", "손으로 본다") for t in d["토막"]) or not d["기준"]:
-        raise Refuse("판독이 아직이다")
+    import zn_iodine as I
+    import zn_rules as Q
+    try:
+        d = Q.accept(os.path.join(root, reading), I.KIND)                 # 개정 10 의 확정 기록만
+    except Q.Refuse as x:
+        raise Refuse(str(x))
+    if not d["기준"]:
+        raise Refuse("I₂ + I⁻ → I₃⁻ 의 값이 없다")
     ix, rows = json.load(open(os.path.join(root, kept, "INDEX.json"), encoding="utf-8"))["종"], []
     for sp, (q, nm, say) in NAMES6.items():
         if sp not in ix or "없음" in ix[sp]:
@@ -546,36 +551,38 @@ def step6(reading, kept, date, root=REPO):
             raise Refuse(f"{sp}: 구조 파일이 INDEX.json 과 다르다")
         rows.append({"이름": f"{len(rows) + 1:02d}_{nm}", "종": sp, "구조": os.path.join(kept, sp + ".xyz"), "전하": q, "설명": say, "방법": f"r2SCAN-3c, {'SMD18' if sp[:2] in _X6 else 'SMD'} water, ORCA 6.1.1", "상태": "final"})
     need = {f"{t['X']}_{t['토막']}" for t in d["토막"] if "없음" not in t["결합"]} | set(_X6) | set(_F6); have = {r["종"] for r in rows}
-    if need - have or {f"{t['X']}_{t['토막']}" for t in d["토막"] if "없음" in t["결합"]} & have:
+    if need - have or {f"{t['X']}_{t['토막']}" for t in d["토막"] if t["말"] == I.NONE} & have:      # 보류인 종은 구조가 있을 수도 없을 수도 있다
         raise Refuse(f"판독과 구조가 안 맞는다: 없는 구조 {sorted(need - have)}")
-    return {"schema": "zn_pack/step6", "date": date, "title": "I₂ 와 I₃⁻ 가 바인더에 닿을 때 — 페이지와 함께 보내는 자료", "판독": reading, "봉인": d["봉인"], "자료": rows, **{k: d[k] for k in ("기준", "토막", "짝", "사슬_둘")}}
+    return {"schema": "zn_pack/step6", "date": date, "title": "I₂ 와 I₃⁻ 가 바인더에 닿을 때 — 페이지와 함께 보내는 자료", "판독": reading, "봉인": d["봉인"], "자료": rows, **{k: d[k] for k in ("기준", "토막", "짝", "사슬_둘")}, "표지": sorted(d["표지"][Q.LOWER])}
 
 
 def tables6(rec, got):
     import zn_iodine as I
     ev, T = (lambda v: None if v is None else f"{v:.3f}"), {(t["X"], t["토막"]): t for t in rec["토막"]}; at = {r["종"]: (r["이름"], a) for r, a in got}
-    X, P = (lambda x: _X6[x][1]), (lambda p: _F6[p][1]); low = lambda b: ((b.get("점수") or {}).get("말") or "").startswith("더")
+    X, P = (lambda x: _X6[x][1]), (lambda p: _F6[p][1]); low = lambda t: ["a lower structure may exist: " + ", ".join(NAMES6[n][1] for n in t["표지"])] * bool(t["표지"]); CNT = ("본_것", "남은_것", "떨어진_것", "다른_꼴", "실패")
 
     def note(t):
         b = t["결합"]
-        if "없음" in b:
-            return "every start moves farther than 5 Angstrom away on relaxation; this is not the same as being pushed away"
+        if t["말"] == I.NONE:
+            return "; ".join(["every relaxed shape moved farther than 5 Angstrom away; this does not measure a repulsion"] + low(t))
+        if t["말"] == I.HOLD:
+            return "; ".join(["a contact was left in only one of the two searches, so its reliability could not be measured" if "폭을 못 쟀다" in t["까닭"][0] else "no contact was left, but not every shape simply fell off"] + low(t))
         fail = [CHECK6[k] for k, _, y in I.checks(b, t["토막"], t["X"]) if y is False]
-        return "; ".join(["did not pass: " + ", ".join(fail)] * bool(fail) + ["a lower shape may exist, the quick ranking of start shapes worked less well here"] * low(b))
-    bind = [(X(x), P(p), t["전하"], "falls off on relaxation" if "없음" in t["결합"] else WORD6[t["말"]], *([ev(t["결합"][k]) for k in ("E", "G")] if "없음" not in t["결합"] else [None] * 2), t["문턱"] and f"{t['문턱']:.2f}",
-             *([ev(t["결합"][k]) if k != "반지름E" or I.PIECE[p][2] else None for k in ("반지름E", "혼성E", "D4", "폭")] if "없음" not in t["결합"] else [None] * 4), note(t)) for (x, p), t in T.items()]
+        return "; ".join(["did not pass: " + ", ".join(fail)] * bool(fail) + ["several shapes share the lowest free energy and give different answers"] * (I.SAME_G in t["까닭"]) + low(t))
+    bind = [(X(x), P(p), t["전하"], WORD6[t["말"]], *([ev(t["결합"][k]) for k in ("E", "G")] if "없음" not in t["결합"] else [None] * 2), t["문턱"] and f"{t['문턱']:.2f}",
+             *([ev(t["결합"][k]) if k != "반지름E" or I.PIECE[p][2] else None for k in ("반지름E", "혼성E", "D4", "폭")] if "없음" not in t["결합"] else [None] * 4), *[(t["결합"].get("수") or {}).get(k) for k in CNT], note(t)) for (x, p), t in T.items()]
     two = rec["사슬_둘"]; v2 = two["둘이_감쌀_때 (2 L + I₃⁻)"]
     if v2 is not None:
-        bind.append(("I3-", "two PAA3_COOH", -1, "no answer given", ev(v2), None, None, None, None, None, None, "one start shape only, hydrogen bonds between the two chains are mixed in; not used for any order"))
-    WHY = ((r"차 .+", "difference within the threshold"), (r"ΔE 와 ΔG .+", "energy and free energy point to different sides"), (r"혼성 .+", "sign changes with wB97X-D4"), (r"Zn 반지름을 .+", "Zn radius 1.39 Angstrom"), (r"–COO⁻ 를 .+", "-COO- weakened by 0.38 eV"))
+        bind.append(("I3-", "two PAA3_COOH", -1, "no answer given", ev(v2), *[None] * 11, "one start shape only, hydrogen bonds between the two chains are mixed in; not used for any order"))
+    WHY = ((r"차 .+", "difference within the threshold"), (r"ΔE 와 ΔG .+", "energy and free energy point to different sides"), (r"혼성 .+", "sign changes with wB97X-D4"), (r"Zn 반지름을 1\.39 Å 로 바꾸면 .+", "Zn radius 1.39 Angstrom"), (r"–COO⁻ 를 .+", "0.38 eV taken off the -COO- side"), (r"Zn 반지름을 1\.39 Å 로 바꾸고 .+", "Zn radius 1.39 Angstrom with 0.30 eV taken off the -COO- side"), (r"G 가 똑같은 구조 .+", "several shapes share the lowest free energy"))
 
     def why(s):
         w = next((e for k, e in WHY if re.fullmatch(k, s)), None)
         if w is None:
             raise Refuse(f"모르는 까닭: {s}")
         return w
-    ans = {"앞이 더 낮다": "A is lower", "뒤가 더 낮다": "B is lower", "갈리지 않는다": "cannot tell", "셈하지 않는다": "no value"}
-    pairs = [(X(t["X"]), P(t["앞"]), P(t["뒤"]), ev(t["차"] and t["차"]["E"]), ev(t["차"] and t["차"]["G"]), t["문턱"] and f"{t['문턱']:.2f}", ans[t["말"]], "; ".join(map(why, t["까닭"])) if t["말"] == "갈리지 않는다" else "the iodine species falls off one of the two" if t["말"] == "셈하지 않는다" else "") for t in rec["짝"]]
+    ans = {I.FRONT: "contact with A more favourable", I.BACK: "contact with B more favourable", I.TIE: "cannot tell", I.SKIP: "no value", I.HOLD: "on hold"}; WHY2 = {I.SKIP: "no lasting contact found with one of the two", I.HOLD: "one of the two is on hold"}
+    pairs = [(X(t["X"]), P(t["앞"]), P(t["뒤"]), ev(t["차"] and t["차"]["E"]), ev(t["차"] and t["차"]["G"]), ev(t["폭"]), t["문턱"] and f"{t['문턱']:.2f}", ans[t["말"]], "; ".join(map(why, t["까닭"])) if t["말"] == I.TIE else WHY2.get(t["말"], ""), "; ".join(low(t))) for t in rec["짝"]]
     checks = [(X(x), P(p), CHECK6[k], ev(v), "yes" if y else "no") for (x, p), t in T.items() if "없음" not in t["결합"] for k, v, y in I.checks(t["결합"], p, x) if y is not None]
     touch = []
     for n, (nm, a) in at.items():
@@ -585,8 +592,8 @@ def tables6(rec, got):
     g = rec["기준"]
     return {
         "0_structures_list.csv": table(["file", "description", "net_charge", "atoms", "formula", "method", "state"], [(r["이름"], r["설명"], r["전하"], len(a), formula(a), r["방법"], r["상태"]) for r, a in got]),
-        "1_binding.csv": table(["iodine_species", "fragment", "net_charge", "answer", "dE_eV", "dG_1M_eV", "threshold_eV", "dE_Zn_radius_1.39_eV", "dE_wB97X-D4_eV", "dispersion_part_eV", "difference_between_two_searches_eV", "note"], bind),
-        "2_pairs.csv": table(["iodine_species", "fragment_A", "fragment_B", "dE_A_minus_B_eV", "dG_A_minus_B_eV", "threshold_eV", "answer", "why_not"], pairs),
+        "1_binding.csv": table(["iodine_species", "fragment", "net_charge", "answer", "dE_eV", "dG_1M_eV", "threshold_eV", "dE_Zn_radius_1.39_eV", "dE_wB97X-D4_eV", "dispersion_part_eV", "difference_between_two_searches_eV", "shapes_relaxed", "stayed_in_contact", "moved_away", "changed_shape", "not_finished", "note"], bind),
+        "2_pairs.csv": table(["iodine_species", "fragment_A", "fragment_B", "dE_A_minus_B_eV", "dG_A_minus_B_eV", "difference_between_two_searches_eV", "threshold_eV", "answer", "why_not", "note"], pairs),
         "3_checks.csv": table(["iodine_species", "fragment", "quantity", "value_eV", "passed"], checks + [("I2 + I- -> I3-", "none", "free energy at 1 M, measured " + ev(g["잰_값"]) + " eV", ev(g["ΔG"]), "yes" if g["된다"] else "no")]),
         "4_contacts.csv": table(["file", "I_I_1_Angstrom", "I_I_2_Angstrom", "I_I_I_degree", "tightest_contact", "distance_1_Angstrom", "second_contact", "distance_2_Angstrom", "third_contact", "distance_3_Angstrom"], touch)}
 
@@ -598,8 +605,8 @@ def readme6(rec, got):
 
 [tables] 표 — CSV 파일. 엑셀이나 Origin 에서 바로 열린다. 글은 영어다.
   0_structures_list.csv   구조 파일마다 무엇인지, 전하, 원자 수, 화학식, 계산 방법
-  1_binding.csv           토막마다의 결합 에너지 (dE) 와 자유 에너지 (dG, 1 M), 그리고 답. 음수면 닿아 있는 쪽이 낮다
-  2_pairs.csv             같은 요오드종에서 토막 둘씩 견준 답. 음수면 A 가 낮다
+  1_binding.csv           토막마다의 결합 에너지 (dE) 와 자유 에너지 (dG, 1 M), 답, 이완해 본 모양의 수. 음수면 닿아 있는 쪽이 낮다
+  2_pairs.csv             같은 요오드종에서 토막 둘씩 견준 답. 음수면 A 와의 접촉이 더 유리하다
   3_checks.csv            조건을 바꿨을 때의 값. 하나라도 no 면 cannot tell 로 적는다. 마지막 줄은 잰 값과 맞대 본 반응이다
   4_contacts.csv          요오드와 토막이 닿은 원자와 거리, 요오드끼리의 거리와 각
 
@@ -610,7 +617,9 @@ def readme6(rec, got):
   이름의 PAA3 은 반복 단위가 셋이고 곁가지가 양쪽으로 번갈아 놓였다는 뜻이다.
 
 [쓰기 전에]
-  · bound 는 에너지와 자유 에너지가 둘 다 정해 둔 폭보다 더 내려가고 나머지 확인도 넘었을 때만 쓴 말이다.
+  · contact favourable 은 에너지와 자유 에너지가 둘 다 정해 둔 폭보다 더 내려가고 나머지 확인도 넘었을 때만 쓴 말이다.
+  · contact unfavourable 이나 no lasting contact found 는 밀어내는 힘을 쟀다는 뜻이 아니다.
+  · a lower structure may exist 가 적힌 줄은 더 안정한 모양이 남아 있을 수 있다.
   · 물속의 값이다. 용매 없이 계산한 논문의 값과 크기를 견주지 않는다.
   · 분리막을 지나는 양이나 속도, 전지의 수명은 이 값에 들어 있지 않다.
   · 분자 여러 모양 가운데 찾은 가장 안정한 것 하나씩이다. 물속에서 이완한 구조다.
@@ -953,30 +962,34 @@ def selftest():
     chk(refuses(lambda: files({**r5, "모양": {k: v for k, v in r5["모양"].items() if k != "cell__A2"}}, d), "목록이 값과 다르다"), "5 단계: 모양의 목록과 값이 어긋남")
     # 6 단계 — 만든 판독과 구조 (zn_iodine.toy · toy_kept)
     import zn_iodine as I
+    import zn_rules as Q6
+    one6 = {n_: Q6.seal_of(n_) for n_ in list(Q6.CHAIN_SETS)[:1]}
 
-    def put6(nm, gone=(), lost=None, change=None, **k):
-        I.toy_kept(os.path.join(d, "kept6" + nm), gone if lost is None else lost); r_ = I.toy(gone=gone, **k); change and change(r_); json.dump(r_, open(os.path.join(d, f"i{nm}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    def put6(nm, gone=(), lost=None, change=None, seal=True, **k):
+        I.toy_kept(os.path.join(d, "kept6" + nm), gone if lost is None else lost); r_ = I.toy(gone=gone, **k); change and change(r_); json.dump(Q6.close(r_, I.KIND, one6) if seal else r_, open(os.path.join(d, f"i{nm}.json"), "w", encoding="utf-8"), ensure_ascii=False)
         return lambda: step6(f"i{nm}.json", "kept6" + nm, "2026-01-06", d)
     csv6 = lambda F_: {q[7:-4]: list(csv.reader(io.StringIO(v.decode()))) for q, v in F_.items() if q.endswith(".csv")}
     r6 = put6("a", mark=("i2_paa3rr_h",), i3_paa3rr_h={"e": -0.60, "g": 0.20, "hy": -0.05}, i3_zn_paa3rr_m={"rz": -0.20})(); F6 = files(r6, d); T6 = csv6(F6)
     chk(len(F6) == 1 + 5 + 36 and [x["전하"] for x in r6["자료"]] == [-1, 0, 0, 0, -1, 1, 0, -1, -1, -2, 0, -1, 0, 0, -1, 1, 0, -1] and r6["자료"][10]["이름"] == "11_Zn_5H2O_PAA3_COO-_with_I3-" and [x["방법"].split(", ")[1] for x in r6["자료"]] == ["SMD18 water"] * 2 + ["SMD water"] * 5 + ["SMD18 water"] * 11 and name_of(r6) == "zn_iodine_data_2026_01_06", f"6 단계: 파일 {len(F6)} · 이름 · 전하 · 물 모형")
     b6 = {(x[0], x[1]): x[2:] for x in T6["1_binding"][1:]}
-    chk(len(b6) == 11 and b6["I3-", "PVDF3"] == ["-1", "cannot tell", "-0.180", "0.120", "0.10", "", "-0.180", "-0.200", "0.020", "did not pass: free energy at 1 M"] and b6["I3-", "Zn_5H2O_PAA3_COO-"] == ["0", "cannot tell", "-0.420", "-0.170", "0.10", "-0.200", "-0.420", "-0.200", "0.020", "did not pass: Zn radius 1.39 Angstrom"]
-        and b6["I2", "PAA3_COOH"][-1] == "did not pass: free energy at 1 M; a lower shape may exist, the quick ranking of start shapes worked less well here" and b6["I2", "PAA3_COO-"][4] == "0.10" and b6["I2", "cellulose"][4] == "0.05" and b6["I3-", "two PAA3_COOH"][1:3] == ["no answer given", "-0.350"], "6 단계: 토막마다의 값 · 답 · 못 넘은 확인 · 점수가 덜 맞은 표시 · 사슬 둘은 답 없이")
+    N6 = ["9", "8", "1", "0", "0"]; chk(len(b6) == 11 and b6["I3-", "PVDF3"] == ["-1", "cannot tell", "-0.180", "0.120", "0.10", "", "-0.180", "-0.200", "0.022", *N6, "did not pass: free energy at 1 M"] and b6["I3-", "Zn_5H2O_PAA3_COO-"] == ["0", "cannot tell", "-0.420", "-0.170", "0.10", "-0.200", "-0.420", "-0.200", "0.022", *N6, "did not pass: Zn radius 1.39 Angstrom"]
+        and b6["I2", "PAA3_COOH"][-1] == "did not pass: free energy at 1 M; a lower structure may exist: PAA3_COOH_with_I2" and b6["I2", "PAA3_COO-"][4] == "0.10" and b6["I2", "cellulose"][4] == "0.05" and b6["I3-", "two PAA3_COOH"][1:3] == ["no answer given", "-0.350"] and all(len(x) == len(T6["1_binding"][0]) for x in T6["1_binding"]) and r6["표지"] == ["i2_paa3rr_h"], "6 단계: 토막마다의 값 · 답 · 못 넘은 확인 · 본 모양의 수 · 더 낮은 꼴의 표지 · 사슬 둘은 답 없이")
     p6 = {tuple(x[:3]): x[3:] for x in T6["2_pairs"][1:]}
-    chk(len(p6) == 20 and p6["I3-", "PVDF3", "PAA3_COO-"] == ["-0.210", "-0.150", "0.10", "A is lower", ""] and p6["I3-", "PVDF3", "PAA3_COOH"] == ["0.420", "-0.080", "0.05", "cannot tell", "energy and free energy point to different sides; sign changes with wB97X-D4"] and p6["I3-", "PAA3_COOH", "cellulose"][3:] == ["cannot tell", "energy and free energy point to different sides; sign changes with wB97X-D4"]
-        and p6["I2", "PVDF3", "PAA3_COO-"][3:] == ["cannot tell", "-COO- weakened by 0.38 eV"] and p6["I3-", "PVDF3", "Zn_5H2O_PAA3_COO-"][3:] == ["cannot tell", "Zn radius 1.39 Angstrom"] and p6["I3-", "PAA3_COO-", "Zn_5H2O_PAA3_COO-"][3:] == ["B is lower", ""], "6 단계: 짝의 답과 까닭 다섯 가지")
-    c6 = T6["3_checks"]; chk(["I3-", "Zn_5H2O_PAA3_COO-", "Zn radius 1.39 Angstrom", "0.050", "no"] in c6 and ["I2", "PAA3_COO-", "-COO- weakened by 0.38 eV", "0.080", "no"] in c6 and c6[-1] == ["I2 + I- -> I3-", "none", "free energy at 1 M, measured -0.168 eV", "-0.150", "yes"] and len(c6) == 1 + 10 * 3 + 2 + 1 + 1, f"6 단계: 확인마다의 값과 잰 값에 맞댄 줄 ({len(c6)})")
+    chk(len(p6) == 20 and p6["I3-", "PVDF3", "PAA3_COO-"] == ["-0.210", "-0.150", "0.032", "0.10", "contact with A more favourable", "", ""] and p6["I3-", "PVDF3", "PAA3_COOH"] == ["0.420", "-0.080", "0.032", "0.05", "cannot tell", "energy and free energy point to different sides; sign changes with wB97X-D4", ""] and p6["I3-", "PAA3_COOH", "cellulose"][4:6] == ["cannot tell", "energy and free energy point to different sides; sign changes with wB97X-D4"]
+        and p6["I2", "PVDF3", "PAA3_COO-"][4:] == ["cannot tell", "0.38 eV taken off the -COO- side", ""] and p6["I3-", "PVDF3", "Zn_5H2O_PAA3_COO-"][4:6] == ["cannot tell", "Zn radius 1.39 Angstrom"] and p6["I3-", "PAA3_COO-", "Zn_5H2O_PAA3_COO-"][4:] == ["contact with B more favourable", "", ""] and p6["I2", "PVDF3", "PAA3_COOH"][-1] == "a lower structure may exist: PAA3_COOH_with_I2", "6 단계: 짝의 답과 까닭 다섯 가지")
+    c6 = T6["3_checks"]; chk(["I3-", "Zn_5H2O_PAA3_COO-", "Zn radius 1.39 Angstrom", "0.050", "no"] in c6 and ["I2", "PAA3_COO-", "0.38 eV taken off the -COO- side", "0.080", "no"] in c6 and c6[-1] == ["I2 + I- -> I3-", "none", "free energy at 1 M, measured -0.168 eV", "-0.150", "yes"] and len(c6) == 1 + 10 * 3 + 2 + 1 + 1, f"6 단계: 확인마다의 값과 잰 값에 맞댄 줄 ({len(c6)})")
     t6 = {x[0][3:]: x[1:] for x in T6["4_contacts"][1:]}; chk(len(t6) == 13 and t6["I2"] == ["2.720"] + [""] * 8 and t6["PVDF3_with_I3-"][:5] == ["2.930", "2.930", "180.0", "F", "3.45"] and t6["PAA3_COOH_with_I3-"][3:7] == ["O", "3.50", "H of O-H", "2.69"] and t6["two_PAA3_COOH_with_I3-"][3] == "O", "6 단계: 닿은 원자와 거리 · 홀로인 요오드에는 닿은 원자가 없다")
     m6 = F6["README.txt"].decode("utf-8-sig"); chk("구조 18 개" in m6 and all(q.split("/")[1] in m6 for q in F6 if q.startswith("tables/")) and "견주지 않는다" in m6 and "셔틀" not in m6, "6 단계: 설명 파일이 표와 구조를 다 말한다")
-    rg = put6("b", ("i3_paa3rr_m",), two=None)(); Tg = csv6(files(rg, d)); chk(len(rg["자료"]) == 17 and [x[2:] for x in Tg["1_binding"] if x[:2] == ["I3-", "PAA3_COO-"]] == [["-2", "falls off on relaxation"] + [""] * 7 + ["every start moves farther than 5 Angstrom away on relaxation; this is not the same as being pushed away"]] and len(Tg["1_binding"]) == 11 and [x[3:] for x in Tg["2_pairs"] if x[:3] == ["I3-", "PVDF3", "PAA3_COO-"]] == [["", "", "", "no value", "the iodine species falls off one of the two"]] and not any(x[:2] == ["I3-", "PAA3_COO-"] for x in Tg["3_checks"]), "6 단계: 떨어진 토막은 값 없이 그 말만 · 사슬 둘의 값이 없으면 그 줄도 없다")
+    rg = put6("b", ("i3_paa3rr_m",), two=None)(); Tg = csv6(files(rg, d)); chk(len(rg["자료"]) == 17 and [x[2:] for x in Tg["1_binding"] if x[:2] == ["I3-", "PAA3_COO-"]] == [["-2", "no lasting contact found"] + [""] * 7 + ["12", "0", "12", "0", "0", "every relaxed shape moved farther than 5 Angstrom away; this does not measure a repulsion"]] and len(Tg["1_binding"]) == 11 and [x[3:] for x in Tg["2_pairs"] if x[:3] == ["I3-", "PVDF3", "PAA3_COO-"]] == [["", "", "", "", "no value", "no lasting contact found with one of the two", ""]] and not any(x[:2] == ["I3-", "PAA3_COO-"] for x in Tg["3_checks"]), "6 단계: 떨어진 토막은 값 없이 그 말만 · 사슬 둘의 값이 없으면 그 줄도 없다")
     chk(csv6(files(put6("j", tri=-0.5)(), d))["3_checks"][-1][3:] == ["-0.500", "no"], "6 단계: 잰 값과 어긋나면 그 줄은 no 다")
     P6 = os.path.join(d, "kept6b", "i3_cell.xyz"); a6 = S.read_xyz(P6); open(P6, "w").write(f"{len(a6)}\nx\n" + "".join(f"{e} {p[0] + 9.0 * (e == 'I')} {p[1]} {p[2]}\n" for e, p in a6)); chk(refuses(lambda: files({**r6, "자료": [dict(x, 구조="kept6b/i3_cell.xyz") if x["종"] == "i3_cell" else x for x in r6["자료"]]}, d), "이름과 다른 구조"), "6 단계: 떨어진 모양을 닿았다고 적음")
-    chk(refuses(put6("c", hole=("i2_cell",)), "아직이다") and refuses(put6("d", hand=("i2_cell",)), "아직이다") and refuses(put6("e", change=lambda r_: r_.update(기준=None)), "아직이다"), "6 단계: 덜 모였거나 손으로 볼 판독")
+    chk(refuses(put6("c", seal=False), "확정 기록이 아니다") and refuses(put6("e", change=lambda r_: r_.update(기준=None)), "값이 없다"), "6 단계: 확정 기록이 아니거나 견줄 기준이 없는 판독")
+    rk = put6("k", lost=("i3_pvdf",), mixed=("i3_pvdf",), blind=("i3_cell",), i3_zn_paa3rr_m={"same": (-0.05,)}, i3_paa3rr_m={"e": 0.33, "g": 0.57})(); Tk = {(x[0], x[1]): x[2:] for x in csv6(files(rk, d))["1_binding"][1:]}; pk = {tuple(x[:3]): x[3:] for x in csv6(files(rk, d))["2_pairs"][1:]}
+    chk(Tk["I3-", "PVDF3"][1:] == ["on hold"] + [""] * 7 + ["12", "0", "10", "2", "0", "no contact was left, but not every shape simply fell off"] and Tk["I3-", "cellulose"][1] == "on hold" and "only one of the two searches" in Tk["I3-", "cellulose"][-1] and "i3_cell" in {x["종"] for x in rk["자료"]} and Tk["I3-", "PAA3_COO-"][1] == "contact unfavourable" and Tk["I3-", "Zn_5H2O_PAA3_COO-"][-1] == "several shapes share the lowest free energy and give different answers" and pk["I3-", "PVDF3", "PAA3_COOH"][4:6] == ["on hold", "one of the two is on hold"] and pk["I3-", "PAA3_COOH", "Zn_5H2O_PAA3_COO-"][5] == "several shapes share the lowest free energy", "6 단계: 보류 · 불리함 · 자유 에너지가 똑같은 모양의 말")
     chk(refuses(put6("f", lost=("i3_pvdf",)), "안 맞는다") and refuses(put6("g", ("i3_pvdf",), lost=()), "안 맞는다") and refuses(put6("h", lost=("cell",)), "안 맞는다"), "6 단계: 값은 있는데 구조가 없거나, 떨어졌다는데 구조가 있음")
     open(os.path.join(d, "kept6a", "i2.xyz"), "a").write("\n"); chk(refuses(lambda: step6("ia.json", "kept6a", "2026-01-06", d), "INDEX.json 과 다르다"), "6 단계: 기록과 다른 구조 파일")
     chk(refuses(lambda: files({**r6, "자료": [dict(x, 구조="kept6a/i3_paa3rr_h.xyz") if x["종"] == "i3_paa3rr_m" else x for x in r6["자료"]]}, d), "홀수") and refuses(lambda: files({**r6, "자료": [dict(x, 구조="kept6a/i3_cell.xyz") if x["종"] == "i3_paa3rr_h" else x for x in r6["자료"]]}, d), "이름과 다른 구조"), "6 단계: 다른 종의 구조를 그 이름으로 적음")
-    r7 = json.loads(json.dumps(r6)); r7["짝"][0]["까닭"] = ["모르는 말"]; r7["짝"][0]["말"] = "갈리지 않는다"; chk(refuses(lambda: files(r7, d), "모르는 까닭"), "6 단계: 모르는 까닭은 옮기지 않는다")
+    r7 = json.loads(json.dumps(r6)); r7["짝"][0]["까닭"] = ["모르는 말"]; r7["짝"][0]["말"] = I.TIE; chk(refuses(lambda: files(r7, d), "모르는 까닭"), "6 단계: 모르는 까닭은 옮기지 않는다")
     print(f"{n - len(bad)} 통과 · {len(bad)} 실패" + "".join(f"\n  ✗ {m}" for m in bad))
     return 1 if bad else 0
 

@@ -15,8 +15,13 @@ def keep(dest, *parts):
     if os.path.exists(dest):
         sys.exit(f"⛔ 이미 있다: {dest}")
     for part in parts:
-        reading, root, works = part.split("="); d = json.load(open(reading, encoding="utf-8")); seals[d["세트"]] = d["봉인"]
-        for r in d["종"]:
+        reading, root, works = part.split("="); d = json.load(open(reading, encoding="utf-8")); rows = d["종"]
+        if isinstance(d["봉인"], dict):                                  # 세트 둘을 담은 기록 (6 단계) — 이 세트에 적힌 종만
+            nm = os.path.basename(root); own = {s["name"] for s in json.load(open(os.path.join(root, "FUNNEL.json"), encoding="utf-8"))["species"]}; rows = [r for r in rows if r["종"] in own]; d = {"세트": nm, "봉인": d["봉인"][nm]}
+            if {r["종"] for r in rows} != own:
+                sys.exit(f"⛔ {nm}: 기록에 이 세트의 종이 다 있지 않다")
+        seals[d["세트"]] = d["봉인"]
+        for r in rows:
             n, a = r["종"], r.get("답")
             if n in idx:
                 sys.exit(f"⛔ {n}: 세트 둘에 다 있다")
@@ -122,6 +127,12 @@ def selftest():
     six = "6 단계 (요오드종의 결합)"; ok("3 단계 (교환 에너지)" in I["_설명"] and "r2SCAN-3c smd\n" in open(os.path.join(tmp, "k1", "cell.xyz"), encoding="utf-8").read(), "남긴 구조: 어느 단계의 것이고 어느 물 모형인지 적는다")
     put(wk[0], "i2_cell__A2_opt", 5); sums(); open(os.path.join(wk[0], "SHA256SUMS"), "a").write(f"{H(os.path.join(wk[0], 'i2_cell__A2_opt', 'i2_cell__A2_opt_final.xyz'))}  i2_cell__A2_opt/i2_cell__A2_opt_final.xyz\n"); rc, e = kept("k6", {"세트": "zn_step6a_2026_01_01", "봉인": "c", "종": [rec("i2_cell", "A2")]}, B_); I6 = json.load(open(os.path.join(tmp, "k6", "INDEX.json"), encoding="utf-8")) if rc == 0 else {"_설명": ""}
     ok(rc == 0 and six in I6["_설명"] and "r2SCAN-3c smd18\n" in open(os.path.join(tmp, "k6", "i2_cell.xyz"), encoding="utf-8").read(), "남긴 구조: 요오드가 든 종은 SMD18 이라고 적는다 (6 단계)")
+    both = os.path.join(tmp, "both.json"); sets2 = {"zn_step6a_2026_01_01": ["i2_cell"], "zn_step6b_2026_01_01": ["paa3rr_m"]}; json.dump({"세트": "a + b", "봉인": {k: k[-14] * 64 for k in sets2}, "종": [rec("i2_cell", "A2"), rec("paa3rr_m", "R1")]}, open(both, "w", encoding="utf-8"), ensure_ascii=False); put(wk[0], "i2_cell__A2_opt", 5)
+    for k, v in sets2.items():
+        os.makedirs(os.path.join(tmp, k, "starts")); json.dump({"species": [{"name": x} for x in v]}, open(os.path.join(tmp, k, "FUNNEL.json"), "w")); shutil.copy(os.path.join(st, "paa3rr_m__R1.xyz"), os.path.join(tmp, k, "starts"))
+    def k_both(name): return subprocess.run([sys.executable, "-B", os.path.abspath(__file__), "keep", os.path.join(tmp, name), *[f"{both}={os.path.join(tmp, k)}={wk[0]}" for k in sets2]], capture_output=True, text=True)      # noqa: E704
+    p7 = k_both("k7"); I7 = json.load(open(os.path.join(tmp, "k7", "INDEX.json"), encoding="utf-8")) if p7.returncode == 0 else {"종": {}, "봉인": {}}; json.dump({"species": [{"name": "paa3rr_m"}, {"name": "cell"}]}, open(os.path.join(tmp, "zn_step6b_2026_01_01", "FUNNEL.json"), "w")); p8 = k_both("k8")
+    ok({n_: x["세트"] for n_, x in I7["종"].items()} == {"i2_cell": "zn_step6a_2026_01_01", "paa3rr_m": "zn_step6b_2026_01_01"} and set(I7["봉인"]) == set(sets2) and p8.returncode != 0 and "다 있지 않다" in p8.stderr + p8.stdout, "구조 남기기: 두 세트를 담은 기록은 세트마다 제 종만 · ⛔음성: 기록에 빠진 종이 있으면 멈춘다" + p7.stderr[-200:])
     ok("세트 둘에 다 있다" in kept("k2", A, {**B_, "종": A["종"]})[1] and "아직 안 끝났다" in kept("k3", A, {**B_, "종": [rec("pvdf", "A1", ["pvdf__A1_fq"])]})[1] and not os.path.exists(os.path.join(tmp, "k3")), "⛔음성: 같은 종이 두 세트에 있거나 덜 끝났으면 아무것도 안 남긴다")
     sums(True); ok("지문과 다르다" in kept("k4", A, B_)[1], "⛔음성: 올린 지문과 다른 구조"); sums(); put(wk[1], "cell_w5__A2_opt", 5); ok("구조가 다르다" in kept("k5", A, B_)[1], "⛔음성: 폴더 둘에 다른 구조가 있으면 고르지 않는다")
     shutil.rmtree(tmp); print(f"통과 {n[0]} · 실패 {n[1]}"); return 1 if n[1] else 0

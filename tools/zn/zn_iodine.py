@@ -537,7 +537,7 @@ class Iodine(Base):
 
 def adopt(order):
     """러너 (zn_strip.py) 가 이 단계의 종 · 꼴 · 세트로 돌리고 읽게 한다."""
-    B.adopt(order); P.TOOL, P.STAGE, P.TITLE, P.LATER = TOOL, "6", TITLE, "결합 에너지를 셈해 붙는다 · 밀려난다 · 가르지 못한다로 적는다 (말하는 규칙은 계산 전에 적었다)"
+    B.adopt(order); P.TOOL, P.STAGE, P.TITLE, P.LATER = TOOL, "6", TITLE, "접촉이 유리한지 · 불리한지 · 가르지 못하는지 적는다 (말하는 규칙은 계산 전에 적었다)"
     P.GIVEN = {n: {} for n in order if spec(n)["mode"] == "given"}; P.ORDER = list(order)
     P.check = F.check = check; P.Strip = F.Funnel = Iodine; Z.parse_out, Z.read_job = parse_out, read_job
 
