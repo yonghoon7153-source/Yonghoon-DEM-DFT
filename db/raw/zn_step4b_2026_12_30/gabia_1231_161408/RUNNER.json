@@ -1,0 +1,21 @@
+{
+ "pid": 2410929,
+ "start": 2175992856,
+ "started": "12-30 10:48:21",
+ "t0": 1798595301.1798449,
+ "budget": 8,
+ "cores": 10,
+ "seal": "e963867daf03fe606518d71c81525a603e5e4953ab612d88dad85f1926a48759",
+ "tool_sha256": "552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b",
+ "todo": [
+  "coo_w4_out1"
+ ],
+ "cap_h": null,
+ "species": "coo_w4_out1",
+ "job": null,
+ "job_sid": null,
+ "job_start": null,
+ "job_t0": 1798632309.0224087,
+ "np": 8,
+ "maxcore_mb": 2500
+}
