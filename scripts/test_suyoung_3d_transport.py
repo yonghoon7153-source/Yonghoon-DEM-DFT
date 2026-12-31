@@ -200,6 +200,17 @@ class Boundaries(unittest.TestCase):
             self.assertAlmostEqual(got / (1.0 / (h / w ** 2 + long * math.cos(tilt) / w ** 2) * h / 4.0), 1.0, delta=0.03)
 
 
+    def test_between_two_cuts_floor_and_lid_do_not_count(self):
+        """A column that stands on the floor and does not reach the lid; one with a boundary at half its height; and nothing where nothing leads across."""
+        short = bed([brick((0.5, 0.5, -0.002), (1.5, 1.5, 1.5 - 0.5 * CELL), many=20000)], ["SE"], (2.0, 2.0), 1.5)
+        self.assertEqual(one(short)["f_z"], 0.0)
+        self.assertAlmostEqual(one(short)["f_z_inside"], 0.25, delta=0.004)
+        self.assertAlmostEqual(short["carriers"]["SE"]["part_inside"], 0.25, delta=0.004)
+        got = self.slabs(REST, boundaries_um=(0.0, 1.5))
+        self.assertAlmostEqual(one(got)["f_z_inside"], 1.0, delta=1e-6)
+        self.assertAlmostEqual(one(got, k=1)["f_z_inside"] * (0.75 + 1.5) / 0.75, 1.0, delta=0.01)
+        self.assertEqual(one(self.slabs(0.12 * CELL))["f_z_inside"], 0.0)
+
     def test_what_lies_between_two_heights(self):
         """A bed with one boundary: below it 1 / area per um, with the boundary in between its length more; the three parts make the whole."""
         got = self.slabs(REST, boundaries_um=(0.0, 1.5))
@@ -337,6 +348,8 @@ FAULTS = {
     "voxels without a way stay": ("ways = float(way.sum() / max(1, voxels.sum())), net.only(way)", "ways = float(way.sum() / max(1, voxels.sum())), net"),
     "a floating piece is held by almost nothing": ("hold[g] = max(own[g], 1e-3 * d.max())", "hold[g] = 1e-9 * d.max()"),
     "the plates are not where the fall begins": ("[1.0] + [v for _, v in there] + [0.0]", "[there[0][1]] + [v for _, v in there] + [there[-1][1]]"),
+    "the cuts lie at floor and lid": ("low, high = (int(round(q * grid.n[2])) for q in band)", "low, high = 0, grid.n[2]"),
+    "the bed between the cuts keeps its whole height": ("(high - low) * grid.h[2], 1.0)", "grid.size[2], 1.0)"),
     "layers counted along another side": ("at % label.shape[2]", "at % label.shape[1]"),
     "only one of the two surfaces is asked": ("gap[part] += d", "gap[part] = d"),
     "a slanted boundary counts face by face": ("boundary_um * f.differ * f.slant", "boundary_um * f.differ"),

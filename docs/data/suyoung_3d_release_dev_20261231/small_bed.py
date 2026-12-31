@@ -17,7 +17,8 @@ ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "docs/data/suyoung_3d_seam_20261228")]
 SPEED = dict(fold_steps=3000, rest_steps=2000)                                    # one e-fold: ten passages of the wave through the lower bed
 ARMS = {"none": {}, "energy": dict(bonds=dict(energy_j_m2=0.28)), "never": dict(bonds=dict(strength_gpa=1000.0)),
-        "none_slow": dict(slow=2), "never_slow": dict(slow=2, bonds=dict(strength_gpa=1000.0)), "none_undamped": dict(damp=0.0), "strong": dict(bonds=dict(energy_j_m2=5.3))}
+        "none_slow": dict(slow=2), "never_slow": dict(slow=2, bonds=dict(strength_gpa=1000.0)), "none_undamped": dict(damp=0.0), "strong": dict(bonds=dict(energy_j_m2=5.3)),
+        "se_tied": dict(bonds=dict(strength_gpa=1000.0, kinds=("SE-SE",)), stops=(0.1, 0.05, 0.03, 0.01, 0.003))}       # electrolyte never parts from electrolyte, NCM parts from everything
 
 
 def run(arm, which, states, out):
@@ -34,7 +35,7 @@ def run(arm, which, states, out):
     if bonds is not None:
         print(json.dumps(bonds["told"]), flush=True)
     k = a.get("slow", 1)
-    program = R.ReleaseProgram(fold_steps=k * SPEED["fold_steps"], rest_steps=k * SPEED["rest_steps"], free_mach=0.0005 / k)
+    program = R.ReleaseProgram(fold_steps=k * SPEED["fold_steps"], rest_steps=k * SPEED["rest_steps"], free_mach=0.0005 / k, **({"stops_gpa": a["stops"]} if "stops" in a else {}))
     pr = seam.PROGRAM
     rec = R.run_bed(bed, out, name=f"{which}_{arm}", target_gpa=pr["target_gpa"], platen_mach=pr["platen_mach"], slow_at=pr["slow_at"], slow_factor=pr["slow_factor"], hold_steps=pr["hold_steps"],
                     damp_hold=seam.DAMP_HOLD, damp_unload=a.get("damp", 0.05), stop_after="unload", max_unload_steps=60000, state_every_steps=0, resume=str(state), allow_change=f"opened: {arm}",

@@ -15,6 +15,8 @@ boundary    what a boundary between two grains resists by itself, given as a len
 across      z: from the floor (1) to the lid (0), which touch a grain by the same limit.  x, y: a mean fall of 1 per um, the box repeats; nothing passes floor and lid.
 f           conductivity of the bed / of the grains (no unit).  f_z_inner: the same flow with the fall between 1/4 and 3/4 of the height, without the two ends.  level_z: mean potential of
             the carrier in every layer of voxels, floor 1, lid 0.
+f_z_inside  z once more, with plates that do not press but cut: every voxel of the carrier in the layers at 1/4 and 3/4 of the height is held.  Nothing in it depends on how floor and lid touch
+            the grains: for beds that are being opened, where the lid still stands on AM and has left the SE.
 transport tortuosity   volume part of the carrier / f, no square root (CLAUDE.md: tau2 of the literature).  Volume part: from the surfaces, not from the voxels.
 network     beside it, from the contact areas alone: every contact 2 sqrt(area / pi), floor and lid 4 sqrt(area / pi), grains that resist nothing.
 
@@ -107,7 +109,7 @@ class Net:
     def only(self, m):
         new = np.full(len(m), -1)
         new[m] = np.arange(int(m.sum()))
-        return Net([f.only(m[f.below], new) for f in self.faces], self.grain[m], self.layer[m], new[self.floor[m[self.floor]]], new[self.lid[m[self.lid]]])
+        return Net([f.only(m[f.below] & m[f.above], new) for f in self.faces], self.grain[m], self.layer[m], new[self.floor[m[self.floor]]], new[self.lid[m[self.lid]]])
 
 
 def neighbours(label, carrier, skins, grid, sides_um, touch_um):
@@ -269,6 +271,19 @@ def through(net, grid, boundary_um=0.0):
     return dict(f=f, f_inner=f * (BAND[1] - BAND[0]) / fall if fall > 0 else None, steps=steps, unknowns=n, level=[float(q) if k else None for q, k in zip(mean, many)])
 
 
+def inside(net, grid, boundary_um=0.0, band=BAND):
+    """(z between two cuts through the bed, volume part of the carrier there)"""
+    low, high = (int(round(q * grid.n[2])) for q in band)
+    m = (net.layer >= low) & (net.layer < high)
+    cut, less = net.only(m), Grid((grid.size[0], grid.size[1]), 0.0, (high - low) * grid.h[2], 1.0)
+    less.n = (grid.n[0], grid.n[1], high - low)
+    less.h, less.face = grid.h, grid.face
+    cut.layer = cut.layer - low
+    cut.floor, cut.lid = np.flatnonzero(cut.layer == 0), np.flatnonzero(cut.layer == high - low - 1)
+    way, part = live(cut), len(cut.layer) / math.prod(less.n)
+    return (through(cut.only(way), less, boundary_um)["f"] if way.any() else 0.0), part
+
+
 def along(axis, net, grid, boundary_um=0.0):
     """x or y: the mean flow for a mean fall of 1 per um in a box that repeats, as a part of what the full box would carry."""
     n, g = len(net.grain), weights(net.faces, grid, boundary_um)
@@ -328,6 +343,8 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um, l
                         s = dict(f=0.0, steps=0, unknowns=0)
                         a["f_z_inner"], a["level_z"] = 0.0, None
                     a[f"f_{axis}"], a[f"steps_{axis}"], a[f"unknowns_{axis}"] = s["f"], s["steps"], s["unknowns"]
+                    if axis == "z":
+                        a["f_z_inside"], q["part_inside"] = inside(net, grid, boundary)
                     for k in (axis, "z_inner") if axis == "z" else (axis,):
                         a[f"tortuosity_{k}"] = part / a[f"f_{k}"] if (a[f"f_{k}"] or 0.0) > 1e-9 else None
                 q["answers"].append(a)
