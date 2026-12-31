@@ -2,6 +2,7 @@
 
     <venv>/bin/python bms-balancing/scripts/reil_c6_profile.py emit  <out_dir>   # 측정 → 봉인 파일 (결정적인 것만)
     <venv>/bin/python bms-balancing/scripts/reil_c6_profile.py check <out_dir>   # 같은 venv 에서 다시 만들어 바이트 대조 (다르면 rc 1)
+    <venv>/bin/python bms-balancing/scripts/reil_c6_profile.py emit-v2 | check-v2 <out_dir>   # 같은 일을 옵션 세대 v2 (첫 반경 0.1) 로
 
 재는 것: 판 · 플랫폼 · 설치 배포판 전부 (lock — `degradation-degeneracy/tools/env_profile.py` 의 `measure()` 를 venv 의 site-packages 에만) ·
 NumPy · SciPy 의 빌드 의존성 (BLAS · LAPACK) · COBYQA 옵션 8 개 (부속 A §3-1) 의 이름 · 설명과 실제 전달 (합성 이차 함수 하나 — REIL 자료
@@ -31,6 +32,14 @@ ENV_PROFILE = REPO / "degradation-degeneracy" / "tools" / "env_profile.py"
 #: 부속 A §3-1 — 판 기본값에 기대지 않고 모두 명시해 전달한다
 COBYQA_OPTIONS = {"maxfev": 2000, "maxiter": 4000, "f_target": float("-inf"), "feasibility_tol": 1e-12,
                   "scale": True, "initial_tr_radius": 1.0, "final_tr_radius": 1e-6, "disp": False}
+#: 옵션의 세대 (옵션 v2 구현 요청서 v6 §4-1 · 원장 §182 · §239). 위의 표는 옛 세대다 — 옛 봉인과 C5 · C4-E 가 쓰므로 글자까지 그대로 둔다.
+#: 세대 이름은 봉인 파일 안에 적지 않는다. 봉인이 어느 세대인지는 `initial_tr_radius` 와 구현 파일 이름 (4 · 5) 으로 정해진다.
+OPTS_V1, OPTS_V2 = "cobyqa-opts-v1", "cobyqa-opts-v2"
+GENERATIONS = {
+    OPTS_V1: {"options": COBYQA_OPTIONS, "impl": ("main.py", "problem.py", "framework.py", "settings.py")},
+    OPTS_V2: {"options": dict(COBYQA_OPTIONS, initial_tr_radius=0.1),
+              "impl": ("main.py", "problem.py", "framework.py", "settings.py", "models.py")},
+}
 #: x = (m_P, m_N, d_P, d_N) — A0 = 그들 상자 (v2 §1-1) · A1 · A2 = 넓힌 상자 (v2 §4-1)
 BOXES = {"A0_their_box": ([0.6, 0.5, 0.005, 0.0], [1.1, 1.1, 0.5, 1.0]),
          "A1_A2_wide_box": ([0.3, 0.3, -0.5, -0.5], [1.5, 1.5, 1.5, 1.5])}
@@ -146,14 +155,22 @@ def profile() -> dict:
     }
 
 
-def cobyqa_options() -> dict:
+def generation(gen) -> dict:
+    """그 세대의 옵션과 구현 파일 이름 — 모르는 이름은 거부한다."""
+    if gen not in GENERATIONS:
+        raise ValueError(f"모르는 옵션 세대 {gen!r} — {sorted(GENERATIONS)}")
+    return GENERATIONS[gen]
+
+
+def cobyqa_options(gen=OPTS_V1) -> dict:
     import numpy as np
     from scipy.optimize import Bounds, minimize, show_options
     import scipy
+    planned, names = generation(gen)["options"], generation(gen)["impl"]
     text = show_options("minimize", "cobyqa", disp=False)
     lines = text.splitlines()
     table = {}
-    for name, value in COBYQA_OPTIONS.items():
+    for name, value in planned.items():
         hit = [i for i, ln in enumerate(lines) if " : " in ln and not ln.startswith(" ") and ln.split(" : ")[0].strip() == name]
         desc = []
         if hit:
@@ -164,11 +181,11 @@ def cobyqa_options() -> dict:
         table[name] = {"planned": repr(value), "documented": bool(hit), "type": lines[hit[0]].split(" : ", 1)[1].strip() if hit else None,
                        "description": " ".join(desc) or None}
     impl = Path(scipy.__file__).parent / "_lib" / "cobyqa"
-    impl_files = {f"scipy/_lib/cobyqa/{n}": _sha((impl / n).read_bytes()) for n in ("main.py", "problem.py", "framework.py", "settings.py")}
+    impl_files = {f"scipy/_lib/cobyqa/{n}": _sha((impl / n).read_bytes()) for n in names}
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         res = minimize(lambda x: float(np.sum((x - 0.3) ** 2)), np.full(4, 0.9), method="COBYQA",
-                       bounds=Bounds([0.0] * 4, [1.0] * 4), options=dict(COBYQA_OPTIONS))
+                       bounds=Bounds([0.0] * 4, [1.0] * 4), options=dict(planned))
     messages = sorted({f"{w.category.__name__}: {w.message}" for w in caught})
     unknown = [m for m in messages if "Unknown solver options" in m]
     return {
@@ -219,13 +236,13 @@ def sobol(out: Path) -> dict:
             "seal_note": "식별 — 정식 봉인은 부속 B §2-1 의 '맞춤 전 (P0 뒤 · 첫 지역 실행 전)' 에 같은 판에서 다시 만들어 이 sha256 과 대조"}
 
 
-def emit(out: Path) -> None:
+def emit(out: Path, gen=OPTS_V1) -> None:
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise SystemExit(f"{out} 가 비어 있지 않다 — emit 은 빈 디렉터리에만 쓴다 (봉인을 덮어쓰지 않는다 · 다시 대조는 check)")
     (out / "REIL_C6.lock.txt").write_text(lock_text(), encoding="utf-8")
     (out / "PROFILE.json").write_text(_dump(profile()), encoding="utf-8")
-    cob = cobyqa_options()
+    cob = cobyqa_options(gen)
     (out / "COBYQA_OPTIONS.json").write_text(_dump(cob), encoding="utf-8")
     if not cob["accepted"]:   # 실패 기록은 남기고 Sobol · MANIFEST 는 쓰지 않는다 (완결된 봉인처럼 보이지 않게)
         raise SystemExit("COBYQA 옵션 대조 실패 — 부속 A §3-1 의 fail-closed: 실행하지 않고 표를 새 등록으로 고친다")
@@ -234,12 +251,12 @@ def emit(out: Path) -> None:
     (out / "MANIFEST.json").write_text(_dump({n: _sha((out / n).read_bytes()) for n in names}), encoding="utf-8")
 
 
-def check(sealed: Path) -> int:
+def check(sealed: Path, gen=OPTS_V1) -> int:
     man = json.loads((sealed / "MANIFEST.json").read_text(encoding="utf-8"))
     bad = [n for n, h in man.items() if not (sealed / n).is_file() or _sha((sealed / n).read_bytes()) != h]
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp) / "fresh"
-        emit(fresh)
+        emit(fresh, gen)
         # MANIFEST.json 도 대조 (항목을 뺀 MANIFEST 를 잡는다) · 봉인 쪽에만 있는 파일도 대조 대상 (fresh 에 없으니 다름)
         names = sorted((set(man) | {p.name for p in fresh.iterdir()} | {p.name for p in sealed.iterdir()}) - set(HUMAN_RECORDS))
         bad += [n for n in names if not (sealed / n).is_file() or not (fresh / n).is_file()
@@ -251,10 +268,12 @@ def check(sealed: Path) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("emit", "check"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("emit", "check", "emit-v2", "check-v2"):
         raise SystemExit(__doc__)
-    if sys.argv[1] == "emit":
-        emit(Path(sys.argv[2]))
+    word, _, new = sys.argv[1].partition("-")
+    gen = OPTS_V2 if new else OPTS_V1
+    if word == "emit":
+        emit(Path(sys.argv[2]), gen)
         print("emit OK", sys.argv[2])
     else:
-        sys.exit(check(Path(sys.argv[2])))
+        sys.exit(check(Path(sys.argv[2]), gen))

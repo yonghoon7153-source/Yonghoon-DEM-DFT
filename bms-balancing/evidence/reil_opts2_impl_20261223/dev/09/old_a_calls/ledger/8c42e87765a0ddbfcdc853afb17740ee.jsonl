@@ -1,0 +1,2 @@
+{"aseq":64,"bucket":"tests/test_reil_c5_pilot.py::test_02_unknown_option_warning_is_fail_closed","detail":{"func":"scipy.optimize.minimize","method":"COBYQA"},"ev":"reserve","kinds":["K1"],"main":28874,"phase":"call","pid":28874,"ppid":28870,"ptok":"28874@main","res":"28874@main#64","t":7314.783819938}
+{"bucket":"tests/test_reil_c5_pilot.py::test_02_unknown_option_warning_is_fail_closed","ev":"end","exc":null,"extra":{},"kinds":["K1"],"main":28874,"outcome":"returned","phase":"call","pid":28874,"ppid":28870,"ptok":"28874@main","res":"28874@main#64","t":7314.865415272}

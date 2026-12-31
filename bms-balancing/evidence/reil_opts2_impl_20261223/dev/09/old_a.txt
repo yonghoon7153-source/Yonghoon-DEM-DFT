@@ -1,0 +1,19 @@
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+........................                                                 [100%]C4A_CALLCOUNT {"stage": "RED", "ok": true, "calls": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/09/old_a_calls/CALLS_RED_A.json"}
+
+============================= slowest 12 durations =============================
+11.11s call     tests/test_c4a_callcount.py::test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid
+4.18s call     tests/test_c4a_callcount.py::test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid
+1.87s call     tests/test_c4a_callcount.py::test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table
+1.48s call     tests/test_c4a_callcount.py::test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs
+1.33s call     tests/test_c4a_callcount.py::test_t16d_a_program_outside_the_allowed_set_is_blocked
+1.32s call     tests/test_c4a_callcount.py::test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked
+1.32s call     tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[corrupt_line]
+1.27s call     tests/test_c4a_callcount.py::test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test
+1.27s call     tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[end_without_reserve]
+1.23s call     tests/test_c4a_callcount.py::test_t16g_git_without_k6_is_blocked_even_with_k3_left
+1.18s call     tests/test_c4a_callcount.py::test_t16e_setup_call_teardown_and_module_fixture_attribution
+1.17s call     tests/test_c4a_callcount.py::test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test
+240 passed in 60.29s (0:01:00)

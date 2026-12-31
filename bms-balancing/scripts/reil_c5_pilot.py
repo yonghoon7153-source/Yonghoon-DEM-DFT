@@ -655,8 +655,9 @@ def check_options(table: dict, options: dict) -> list:
     return bad
 
 
-def env_identity(*, venv, sealed=SEALED, options=OPTIONS, impl_root=None) -> dict:
-    """계산 없는 환경 식별 (부록 A1 1–5). 합성 최적화 · Sobol · emit · full check 를 부르지 않는다."""
+def env_identity(*, venv, options, sealed=SEALED, impl=None, impl_root=None) -> dict:
+    """계산 없는 환경 식별 (부록 A1 1–5). 합성 최적화 · Sobol · emit · full check 를 부르지 않는다.
+    `options` 에 기본값이 없다 — 어느 세대의 옵션으로 돌지 부르는 쪽이 적는다. `impl` (구현 파일 이름) 이 오면 봉인에 적힌 이름 집합도 본다."""
     probs, rec = [], {}
     rec.update(executable=os.path.realpath(sys.executable), prefix=sys.prefix, version=sys.version, venv=str(venv))
     if os.path.realpath(sys.prefix) != os.path.realpath(str(venv)):
@@ -688,6 +689,11 @@ def env_identity(*, venv, sealed=SEALED, options=OPTIONS, impl_root=None) -> dic
     try:
         cob = json.loads((sealed / "COBYQA_OPTIONS.json").read_text(encoding="utf-8"))
         probs += check_options(cob["options"], options)
+        if cob.get("accepted") is not True:
+            probs.append(f"COBYQA_OPTIONS 봉인: accepted {cob.get('accepted')!r} 가 True 가 아니다")
+        names = sorted(Path(rel).name for rel in cob["implementation_files_sha256"])
+        if impl is not None and names != sorted(impl):
+            probs.append(f"COBYQA 구현 파일: 봉인의 이름 {names} ≠ 그 세대의 이름 {sorted(impl)}")
         if impl_root is None:
             import scipy
             impl_root = Path(scipy.__file__).resolve().parents[1]
@@ -842,7 +848,7 @@ def _new_out(out: Path) -> Path:
 
 
 def cmd_identity(venv, out) -> int:
-    r = env_identity(venv=venv)
+    r = env_identity(venv=venv, options=OPTIONS)
     Path(out).write_bytes(dump(r))
     print(json.dumps({"ok": r["ok"], "problems": r["problems"], "full_c6_check": r["full_c6_check"]}, ensure_ascii=False))
     return 0 if r["ok"] else 3

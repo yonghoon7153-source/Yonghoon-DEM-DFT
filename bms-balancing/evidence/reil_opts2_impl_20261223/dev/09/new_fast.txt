@@ -1,0 +1,26 @@
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+....................................F...........                         [100%]C4A_CALLCOUNT {"stage": "RED", "ok": true, "calls": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/09/new_fast_calls/CALLS_RED_A.json"}
+
+=================================== FAILURES ===================================
+_______________ test_f1_the_candidate_seal_is_the_registered_one _______________
+tests/test_reil_c4a_opts2.py:2516: in test_f1_the_candidate_seal_is_the_registered_one
+    names, old = sorted(os.listdir(NEW_SEAL)), _json(OLD_SEAL / "MANIFEST.json")
+                        ^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_opts2_20261223'
+============================= slowest 12 durations =============================
+4.87s call     tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[complete]
+4.34s call     tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_never_observed]
+4.24s call     tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[last_wave_not_started]
+3.62s call     tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped]
+3.42s call     tests/test_reil_c4a_opts2.py::test_t06_prepare_a_writes_what_the_judge_expects
+3.13s call     tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[no_call_row]
+3.11s call     tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden]
+2.73s call     tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden_before_the_stop]
+2.71s call     tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[rho_precondition]
+2.64s call     tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_data_gate]
+2.62s call     tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped_no_call_partial]
+2.57s call     tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_wrong_reason]
+=========================== short test summary info ============================
+FAILED tests/test_reil_c4a_opts2.py::test_f1_the_candidate_seal_is_the_registered_one
+1 failed, 191 passed, 34 deselected in 93.43s (0:01:33)

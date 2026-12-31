@@ -10,7 +10,9 @@
                                                                     --approval-section §N --work W --evidence E --out E/run
 
 근거: 구현 요청서 v4 `docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md` (§3 I1 · I2 · I4 · §4 · §5-1 · §8) · 환경 결속 정정 기록
-`docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md` (C6 봉인 = `reil_c6_rebuild_20261124` · MANIFEST `44e7900e…`). 구현 · 무자료 시험 승인 = 원장 §135.
+`docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md`. 구현 · 무자료 시험 승인 = 원장 §135. 옵션 세대 v2 (첫 반경 0.1 · 원장 §182 · §239):
+`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md` — C6 봉인은 후보 `reil_c6_opts2_20261223` (MANIFEST `dc4a6d04…`) 이고, 행마다 실제 시작점의 예측과
+첫 호출의 관측을 적어 대조한다. v1 (반경 1.0) 의 실행은 그때의 커밋에서만 재현한다 — 세대를 고르는 인자는 없다.
 **이 요청서는 실행 승인이 아니다** — `run-a` 는 별도 실행 요청서 (`--execution-request`) 와 그것을 승인한 원장 § 의 `c4a-approval` 블록 · 요청서 안의
 `c4a-binding` 블록을 시작 전에 대조하고, 하나라도 없거나 다르면 시작 전 거부한다 (§4-2 · fail-closed).
 
@@ -80,8 +82,8 @@ SOURCES_A_NAME, FRAME_NAME = "SOURCES_A.json", "SOURCES_A_FRAME.json"   # seal-s
 #: §4-3 입력 (환경 결속 정정 1 — C6 봉인 새 세대) — 기대값은 커밋된 기록에서 읽어 고정했다 (c)
 P0_RESULT = BMS / "evidence" / "reil_p0_20261006" / "P0_RESULT.json"
 P0_RESULT_SHA256 = "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"      # reil_c4e_run.py 63–64 의 고정 sha
-SEAL = BMS / "reil_c6_rebuild_20261124"
-SEAL_MANIFEST_SHA256 = "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+SEAL = BMS / "reil_c6_opts2_20261223"                                                         # 옵션 v2 의 후보 봉인 (요청서 v6 §4-2 · 사전 등록한 바이트)
+SEAL_MANIFEST_SHA256 = "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473"
 ARRAYS = BMS / "reil_c4_arrays_20261013"
 ARRAYS_MANIFEST_SHA256 = "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
 E3A_RUN = BMS / "evidence" / "reil_c4e1_20261106" / "run"                                     # E3a 완료 근거 (§122 의 수용 범위)
@@ -102,6 +104,7 @@ E3A_PREFIX = "E3A_"
 #: §4-2 — 실행 승인 기록 (원장 §N 의 `c4a-approval` 블록) · 실행 요청서의 결속 블록 (`c4a-binding`)
 LEDGER = BMS / "docs" / "REIL_PREREQUISITES_STATUS_20261004.md"
 IMPL_REQUEST = "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md"         # implementation_basis — 실행 승인으로 받지 않는다
+IMPL_REQUEST_OPTS = "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md"      # 옵션 v2 의 구현 기준 — 이것도 실행 승인으로 받지 않는다
 APPROVAL_KIND = "C4A_EXECUTION"
 APPROVAL_DECISION = "APPROVED"
 APPROVAL_SCOPE = "C4-A phase_a 실자료 실행 1 회"                    # run-a 의 고정 문자열 = 승인 블록 scope = 결속 블록 approval_scope
@@ -109,9 +112,9 @@ APPROVAL_KEYS = ("kind", "decision", "scope", "execution_request", "user_text")
 BINDING_KEYS = ("approval_scope", "sources_a", "sources_a_frame", "inputs", "limits_a", "times_s", "n_workers", "tick_s", "disk_every_s",
                 "paths")
 
-#: §3 I2 — STORE_A 의 store 키 (+ 행 무결성 결과 `row_integrity`)
+#: §3 I2 — STORE_A 의 store 키 (+ 게시할 때 더하는 행 무결성 결과 `row_integrity` · 시작할 때의 옵션 확인 `options`)
 STORE_A_KEYS = ("planned_units", "phase_a", "not_run", "summaries", "rho_denominators", "events", "next_task_id", "seq")
-STORE_A_NAME, STORE_A_SCHEMA = "STORE_A.json", "reil-c4a-store-a-v1"
+STORE_A_NAME, STORE_A_SCHEMA = "STORE_A.json", "reil-c4a-store-a-v2"
 #: §3 I1 — supervise 반환 열한 키 (states 는 STORE_A 에)
 SUPERVISOR_KEYS = ("samples", "structural", "owned_alive_after", "drain_ok", "exitcodes", "workers", "worker_end", "worker_deadline", "t_stop",
                    "deadline_rel", "global_stop")
@@ -120,7 +123,7 @@ SUPERVISOR_NAME = "SUPERVISOR_A.jsonl"
 RECORD_FILES_A = ("HEADER.json", "IDENTITY.json", "ROWS_A.json", "COUNTS.json", "ROW_INTEGRITY_A.json", "WARNINGS.json", "RULE_A.json",
                   "RESOURCES.json", "OPERATION.json", "END_RECORD.json")
 PLAN_A_NAME, PLAN_A_SCHEMA = "PLAN_A.json", "reil-c4a-plan-a-v1"
-END_SCHEMA = "reil-c4a-end-record-v1"
+END_SCHEMA = "reil-c4a-end-record-v2"
 #: §3 I1 · I4 — 사유 문구의 머리
 REMAINING_REASON = "단계 경계 — 남은 측정 시간"
 PERSISTENT_PREFIX = "지속 전역 중지 — "
@@ -141,6 +144,7 @@ class C4AStop(Exception):
 
 # ---------------------------------------------------------------- 작은 도우미 (c)
 _TERMINATIONS = ("converged", "budget", "solver_error")
+_START_KINDS = ("start_mismatch", "start_unobserved", "options_mismatch")      # 행 무결성이 더 보는 셋 (옵션 v2 요청서 v6 §4-5)
 _COST_FORMAT_HEAD = "비용 표본 형식 오류 — "            # cost_sample_judgment 의 reason 머리 (규칙 사유에서는 task 번호 뒤로 옮긴다)
 _RULE_ERROR_PREFIX = "StopRule_A 내부 예외 — "          # 규칙 안 예외 (꼴 밖 snapshot · 계산 예외) 의 사유 머리 — 던지지 않고 멈춘다
 _DISK_SAMPLE_HEAD = "디스크 표본:"                      # 감시의 wave 안 디스크 표본 초과 사유 머리 (reil_c4_monitor.py 329) — 용량 확인 ①
@@ -159,6 +163,9 @@ _RULE_TEXT = {"samples": "N5 판정 함수 하나 (h.cost_sample_judgment) — f
 _STDERR_NOTE = "run-a 끝 기록 시점 (최종 아님) — 최종 크기는 launcher_a meta (확인 ④)"
 _ROW_KEYS_P0 = ("n_points", "V_first", "V_last", "Q_first", "Q_exp_max")
 _REF_KEYS_P0 = ("sheet", "step_idx", "cell_idx", "n_points", "V_first", "V_last", "Q_first", "Q_last")
+#: 부분 기록의 신원 아홉 (옵션 v2 요청서 v6 §4-5 의 `partial_identity`) · 감시가 적는 평가 수의 하한
+_PARTIAL_IDENTITY = ("task_id", "run_id", "unit", "objective", "region", "row", "seed", "x0", "worker")
+_EVAL_BOUND = re.compile(r"≥ ([0-9]+) · 미확인")
 
 
 def _sha(b: bytes) -> str:
@@ -331,6 +338,11 @@ def _same_raw(a, b) -> bool:
         return len(a) == len(b) and all(type(x) is type(y) and bool(x == y or (x != x and y != y)) for x, y in zip(a, b))
     except Exception:  # noqa: BLE001
         return False
+
+
+def _all_of(v, kind, n=None) -> bool:
+    """그 형만 든 목록 (bool 은 int 가 아니다) — n 이 오면 길이까지."""
+    return isinstance(v, list) and all(type(x) is kind for x in v) and (n is None or len(v) == n)
 
 
 def _wall_ok(d) -> bool:
@@ -970,6 +982,54 @@ def _check1_disk(stop, samples, limits) -> dict:
     return {"by_reason": by_reason, "samples_over": n, "first_over": first}
 
 
+def _partial_fails(structural, rows, plan) -> list:
+    """감시가 돌려준 `structural[]` ↔ 행의 `structural_partial` (옵션 v2 요청서 v6 §4-5) → [(P3 의 항목 이름, task_id, 값)]. 예외를 내지 않는다.
+    번호가 null 인 항목은 작업에 매이지 않은 사건 둘뿐이다 — 작업자 자체의 예외 (monitor 189) 와 비용 규칙의 예외 (monitor 232). 둘 다 `partial` 이 없다."""
+    if not isinstance(structural, list):
+        return [("partial_entry", None, {"why": f"structural 이 목록이 아니다 ({type(structural).__name__})"})]
+    out, seen = [], Counter()
+    for i, e in enumerate(structural):
+        if not isinstance(e, dict):
+            out.append(("partial_entry", None, {"index": i, "why": f"항목이 dict 가 아니다 ({type(e).__name__})"}))
+            continue
+        tid = e.get("task_id", "(칸 없음)")
+        if tid is None:
+            known = (e.get("origin"), e.get("stage")) == ("ours", "stop_rule") or (e.get("origin") == "worker" and "stage" not in e)
+            if not known or "partial" in e:
+                out.append(("partial_entry", None, {"index": i, "why": f"번호 없는 사건의 꼴이 아니다 — origin {_brief(e.get('origin'))} · stage "
+                                                                       f"{_brief(e.get('stage'))} · partial {'있음' if 'partial' in e else '없음'}"}))
+            continue
+        if not _is_int(tid) or tid not in plan:
+            out.append(("partial_entry", None, {"index": i, "why": f"작업 번호 {_brief(tid)} 가 이 wave 의 계획에 없다"}))
+            continue
+        part = e.get("partial")
+        if not isinstance(part, dict):
+            out.append(("partial_entry", tid, {"index": i, "why": f"부분 기록이 dict 가 아니다 ({type(part).__name__})"}))
+            continue
+        seen[tid] += 1
+        row = rows.get(tid) or {}
+        if row.get("state") != "STARTED_INTERRUPTED" or "structural_partial" not in row or _canon(row["structural_partial"]) != _canon(part):
+            out.append(("partial_pair", tid, {"index": i, "why": f"행 (상태 {_brief(row.get('state'))}) 의 부분 기록이 없거나 다르다"}))
+            continue
+        differ = [k for k in _PARTIAL_IDENTITY if k not in part or _canon(part[k]) != _canon(plan[tid].get(k))]
+        if differ:
+            out.append(("partial_identity", tid, {"index": i, "keys": differ}))
+        low, n = _EVAL_BOUND.fullmatch(str(row.get("n_eval_observed"))), part.get("n_eval", 0)
+        if low is None or not _is_int(n) or n < int(low[1]):
+            out.append(("partial_eval_bound", tid, {"index": i, "n_eval": _brief(n), "observed": _brief(row.get("n_eval_observed"))}))
+    out += [("partial_pair", tid, {"entries": seen[tid], "why": "부분 기록이 있는 행에 항목이 정확히 하나가 아니다"})
+            for tid, row in rows.items() if "structural_partial" in row and seen[tid] != 1]
+    return out
+
+
+def _brief(v) -> str:
+    """사유에 넣는 짧은 repr — 예외를 내지 않는다."""
+    try:
+        return repr(v)[:80]
+    except Exception:  # noqa: BLE001
+        return f"<{type(v).__name__}>"
+
+
 def _first_fail(fails):
     i = min(range(len(fails)), key=lambda k: (_CHECK_ORDER.get(fails[k]["check"], 9), k))
     return fails[i]
@@ -1216,6 +1276,9 @@ class RunnerA:
                 fail("P3", "missing", task_id=tid, unit=task_unit.get(tid))
             elif count[tid] > 1:
                 fail("P3", "duplicate", task_id=tid, unit=task_unit.get(tid), count=count[tid])
+        if "structural" in res_d:                                     # 구조 사건 ↔ 행의 부분 기록 (빠진 키는 P2 가 적는다)
+            for item, tid, val in _partial_fails(res_d["structural"], rows, {t.get("task_id"): t for t in tasks}):
+                fail("P3", item, task_id=tid, unit=task_unit.get(tid), **val)
         # P4 최종 반환 재검증 — 모든 COMPLETED (받은 때와 무관)
         time_ok = {}
         for s in states:
@@ -1361,6 +1424,38 @@ def _completed_errors(r, task) -> list:
             else:
                 if xs != want:
                     errs.append(("x0_mismatch", "x0 가 계획 (봉인 배열) 과 다르다"))
+        errs += _start_errors(r, task)
+    return errs
+
+
+def _start_errors(r, task) -> list:
+    """실제 시작점 · 받은 옵션 (옵션 v2 요청서 v6 §4-5) — 완료 행과 돌려받은 부분 기록 → [(kind, detail)].
+    "start_mismatch" — 예측 다섯 칸이 없음 · 형이 다름 · 계획의 `x0` 와 그 영역의 상자로 다시 계산한 값과 다름 · 첫 인자가 예측과 다름 (정확 일치) ·
+    "start_unobserved" — 평가가 있었는데 첫 인자가 없거나 온전한 점이 아니거나 까닭이 적혀 있음 / 평가가 없었는데 첫 인자가 있거나 까닭이 없음 ·
+    "options_mismatch" — 받은 옵션이 이 세대의 것이 아님. 값은 `==` 로 견주고 (0.0 = −0.0), 형은 따로 본다 (True 를 1.0 으로 받지 않는다)."""
+    if not isinstance(r, dict):
+        return [("start_mismatch", f"부분 기록이 dict 가 아니다 ({type(r).__name__})")]
+    errs = []
+    if r.get("options_received") != {k: repr(v) for k, v in h.OPTIONS.items()}:
+        errs.append(("options_mismatch", f"받은 옵션이 {h.OPTIONS_GEN} 의 값과 다르다: {_brief(r.get('options_received'))}"))
+    try:
+        lo, hi = h.region_bounds(task["region"])
+        want = h.predict_start(task["x0"], lo, hi, radius=h.OPTIONS["initial_tr_radius"], scale=h.OPTIONS["scale"])
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        return errs + [("start_mismatch", f"계획의 시작점으로 예측하지 못한다 — {type(e).__name__}: {e}")]
+    n = len(want["x_base"])
+    typed = (_all_of(r.get("x_base"), float, n) and _all_of(r.get("start_moved"), bool, n) and type(r.get("start_moved_any")) is bool
+             and _all_of(r.get("start_fixed"), int) and _all_of(r.get("start_projected"), int))
+    if not typed or any(r[k] != v for k, v in want.items()):
+        errs.append(("start_mismatch", "예측 다섯 칸이 없거나 형이 다르거나 다시 계산한 값과 다르다"))
+    first, note, calls = r.get("x_first"), r.get("x_first_note"), r.get("n_eval", 0)
+    if _is_int(calls) and calls == 0:
+        if first is not None or not (isinstance(note, str) and note):
+            errs.append(("start_unobserved", "평가가 없었는데 첫 인자가 있거나 까닭이 없다"))
+    elif not (_all_of(first, float, n) and all(math.isfinite(v) for v in first)) or note is not None or "x_first_note" not in r:
+        errs.append(("start_unobserved", "평가가 있었는데 첫 인자가 없거나 온전한 점이 아니거나 까닭이 적혀 있다"))
+    elif first != want["x_base"]:
+        errs.append(("start_mismatch", "첫 인자가 예측과 다르다"))
     return errs
 
 
@@ -1375,7 +1470,10 @@ def row_integrity_a(store, planned_tasks) -> dict:
     STARTED_INTERRUPTED: task_id · interrupt_reason / NOT_STARTED: task_id · interrupt_reason / 그 밖 상태).
     `unit` 이 없는 미완 행은 계획 unit 으로 분류만 한다 (오류 아님). 필드가 바른 NOT_STARTED · STARTED_INTERRUPTED = 정당한 미완.
     반환 {"ok": 모든 run unit 의 integrity_ok, "units": {unit: {"integrity_ok", "n_rows", "n_planned", "structural": [오류 …],
-    "legit_incomplete": [task_id …]}}} — `phase_a_complete` 의 false 나 그 사유 문자열만으로 구조 오류를 판정하지 않는다."""
+    "legit_incomplete": [task_id …], "start": {수 여섯}}}} — `phase_a_complete` 의 false 나 그 사유 문자열만으로 구조 오류를 판정하지 않는다.
+    옵션 v2 (요청서 v6 §4-5): 완료 행과 돌려받은 부분 기록의 시작점 · 옵션 오류 셋 (`_start_errors`) 을 더 보고, 거기 걸리지 않은 것을 "start" 에 센다 —
+    checked (예측과 맞는 완료 행) · observed (그 가운데 첫 인자까지 본 것) · unobserved (평가 수 0 인 것) · partials (돌려받은 부분 기록) ·
+    partials_unobserved (그 가운데 평가 수 0 인 것) · not_returned (시작했지만 부분 기록이 돌아오지 않은 행 — 볼 값이 없다 · AD5)."""
     plan, by_unit = {}, {}
     for t in planned_tasks or []:
         tid = t.get("task_id") if isinstance(t, dict) else None
@@ -1390,6 +1488,7 @@ def row_integrity_a(store, planned_tasks) -> dict:
         pids = by_unit.get(u, [])
         pset = set(pids)
         errs, legit, count = [], [], Counter()
+        start = dict.fromkeys(("checked", "observed", "unobserved", "partials", "partials_unobserved", "not_returned"), 0)
         if not isinstance(phase_a[u], list):
             errs.append({"kind": "field", "task_id": None, "detail": f"행 목록이 list 가 아니다 ({type(phase_a[u]).__name__})"})
         for r in rows:
@@ -1415,15 +1514,26 @@ def row_integrity_a(store, planned_tasks) -> dict:
             elif state in ("STARTED_INTERRUPTED", "NOT_STARTED"):
                 if not (isinstance(r.get("interrupt_reason"), str) and r["interrupt_reason"]):
                     row_errs.append(("field", f"{state} 의 interrupt_reason {r.get('interrupt_reason')!r}"))
+                if planned_here and "structural_partial" in r:
+                    row_errs += _start_errors(r["structural_partial"], plan[tid])
             else:
                 row_errs.append(("field", f"상태 {state!r} ∉ {{COMPLETED, STARTED_INTERRUPTED, NOT_STARTED}}"))
             errs += [{"kind": k, "task_id": tid, "detail": d} for k, d in row_errs]
+            seen = r if state == "COMPLETED" else r.get("structural_partial")
+            if planned_here and state == "STARTED_INTERRUPTED" and "structural_partial" not in r:
+                start["not_returned"] += 1
+            elif planned_here and isinstance(seen, dict) and not any(k in _START_KINDS for k, _ in row_errs):
+                called = seen.get("x_first") is not None
+                for k in (("checked", "observed" if called else "unobserved") if state == "COMPLETED"
+                          else ("partials",) if called else ("partials", "partials_unobserved")):
+                    start[k] += 1
             if not row_errs and state in ("STARTED_INTERRUPTED", "NOT_STARTED"):
                 legit.append(tid)
         for tid in pids:
             if count[tid] == 0:
                 errs.append({"kind": "missing", "task_id": tid, "detail": f"계획 task {tid!r} 의 행 없음"})
-        units[u] = {"integrity_ok": not errs, "n_rows": len(rows), "n_planned": len(pids), "structural": errs, "legit_incomplete": legit}
+        units[u] = {"integrity_ok": not errs, "n_rows": len(rows), "n_planned": len(pids), "structural": errs, "legit_incomplete": legit,
+                    "start": start}
     return {"ok": all(v["integrity_ok"] for v in units.values()), "units": units}
 
 
@@ -1477,8 +1587,9 @@ def warnings_summary_a(rows) -> dict:
 
 
 # ---------------------------------------------------------------- STORE_A — 한 번의 공통 최종 게시 (§3 I2 · C1 · T13)
-def publish_store_a(out_dir, store, *, integrity) -> dict:
-    """`out_dir/STORE_A.json` = {"schema", store 의 `STORE_A_KEYS`, "row_integrity": integrity} 의 JSON 사본. 임시 파일에 쓰고 sha 를 잰 뒤 배타
+def publish_store_a(out_dir, store, *, integrity, options) -> dict:
+    """`out_dir/STORE_A.json` = {"schema", store 의 `STORE_A_KEYS`, "row_integrity": integrity, "options": 시작할 때의 옵션 확인 (`options_meta_a`)}
+    의 JSON 사본. 임시 파일에 쓰고 sha 를 잰 뒤 배타
     이름 바꾸기 (대상이 있으면 실패 — 덮어쓰지 않는다). 시도는 한 번 — 재시도 없음 · 예외를 올리지 않는다.
     반환 성공 {"ok": True, "path", "sha256" (게시한 바이트), "bytes", "error": None} · 실패 {"ok": False, "path", "sha256": None, "error": 문자열}.
     run-a 는 `finally` 에서 이 모듈 함수를 정확히 한 번 부르고 반환을 END_RECORD.store_publish 에 넣는다 (실패 = 실행 유효성 false)."""
@@ -1487,7 +1598,7 @@ def publish_store_a(out_dir, store, *, integrity) -> dict:
     tmp = out_dir / f"{STORE_A_NAME}.{os.getpid()}.tmp"
     created = False
     try:
-        data = _dumpb({"schema": STORE_A_SCHEMA, **{k: store[k] for k in STORE_A_KEYS}, "row_integrity": integrity})
+        data = _dumpb({"schema": STORE_A_SCHEMA, **{k: store[k] for k in STORE_A_KEYS}, "row_integrity": integrity, "options": options})
         sha = _sha(data)
         with open(tmp, "xb") as f:
             created = True
@@ -1509,11 +1620,15 @@ def publish_store_a(out_dir, store, *, integrity) -> dict:
 
 
 def load_store_a(path, sha256) -> dict:
-    """STORE_A 읽기 — 바이트 sha256 = 인자일 때만 JSON 객체를 돌려준다 (다르면 · JSON 객체가 아니면 C4AStop)."""
+    """STORE_A 읽기 — 바이트 sha256 = 인자일 때만 JSON 객체를 돌려준다 (다르면 · JSON 객체가 아니면 · 스키마가 지금 것이 아니면 C4AStop — 옵션이
+    적히지 않은 v1 은 읽지 않는다)."""
     b = _read_bytes(path, "STORE_A")
     if _sha(b) != sha256:
         raise C4AStop(f"STORE_A sha256 {_sha(b)} ≠ 인자 {sha256}")
-    return _json_obj(b, "STORE_A")
+    doc = _json_obj(b, "STORE_A")
+    if doc.get("schema") != STORE_A_SCHEMA:
+        raise C4AStop(f"STORE_A 스키마 {doc.get('schema')!r} ≠ {STORE_A_SCHEMA}")
+    return doc
 
 
 # ---------------------------------------------------------------- 판정 — 실행 유효성 · 인계 (§5-1 · T06 · T10 · T13 · T14 · T17 · T18)
@@ -1688,6 +1803,32 @@ def _binding_problems_a(loaded, res) -> list:
     return probs
 
 
+def options_meta_a(seal, options, gen) -> dict:
+    """옵션의 확인 (옵션 v2 요청서 v6 §4-5) — 실제로 넘길 옵션 = 그 세대의 표 (이름 여덟 · repr 값) = 봉인의 표. 봉인의 `accepted` · `all_documented` 가
+    True 이고, 구현 파일의 이름 집합이 그 세대의 것이고, 읽은 `COBYQA_OPTIONS.json` 이 그 봉인 MANIFEST 의 항목과 같아야 한다. 하나라도 아니면 C4AStop.
+    반환 {"generation", "sealed_sha256", "seal_manifest_sha256", "passed"} — HEADER · STORE_A (시작 값) · END_RECORD (끝에서 다시 만든 값) 에 적는다."""
+    table = h.prof.GENERATIONS.get(gen) if isinstance(gen, str) else None
+    if table is None:
+        raise C4AStop(f"모르는 옵션 세대 {gen!r}")
+    passed = {k: repr(v) for k, v in sorted(options.items())}
+    if passed != {k: repr(v) for k, v in table["options"].items()}:
+        raise C4AStop(f"옵션이 세대 {gen} 의 표와 다르다: {passed}")
+    man_b, cob_b = (_read_bytes(Path(seal) / n, f"C6 {n}") for n in ("MANIFEST.json", "COBYQA_OPTIONS.json"))
+    man, cob, sha = _json_obj(man_b, "C6 MANIFEST.json"), _json_obj(cob_b, "C6 COBYQA_OPTIONS.json"), _sha(cob_b)
+    if man.get("COBYQA_OPTIONS.json") != sha:
+        raise C4AStop(f"COBYQA_OPTIONS.json 의 sha256 {sha} ≠ 봉인 MANIFEST 의 항목 {man.get('COBYQA_OPTIONS.json')}")
+    if cob.get("accepted") is not True or cob.get("all_documented") is not True:
+        raise C4AStop(f"C6 옵션 봉인이 받아들여진 것이 아니다 — accepted {cob.get('accepted')!r} · all_documented {cob.get('all_documented')!r}")
+    bad = h.c5.check_options(cob.get("options") if isinstance(cob.get("options"), dict) else {}, options)
+    if bad:
+        raise C4AStop(f"옵션이 C6 봉인과 다르다: {bad}")
+    impl = cob.get("implementation_files_sha256")
+    names = sorted(PurePosixPath(k).name for k in impl) if isinstance(impl, dict) else None
+    if names != sorted(table["impl"]):
+        raise C4AStop(f"봉인의 구현 파일 이름 {names} ≠ 세대 {gen} 의 {sorted(table['impl'])}")
+    return {"generation": gen, "sealed_sha256": sha, "seal_manifest_sha256": _sha(man_b), "passed": passed}
+
+
 def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sources, sources_sha256, execution_request,
               execution_request_sha256, approval_section, work, evidence, out, t_a0, clock=time.monotonic) -> dict:
     """run-a 준비 (§3 I1 — 이 순서 · 앞에서 어긋나면 C4AStop · 뒤 단계 0): 실행 승인 결속 (`check_approval_a`) → 소스 목록 (`load_sources_a`) →
@@ -1727,7 +1868,7 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
     src = load_sources_a(sources, sources_sha256)
     # 4. 환경 identity
     try:
-        ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=seal_manifest_sha256)
+        ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=seal_manifest_sha256, gen=h.OPTIONS_GEN)
     except Exception as e:  # noqa: BLE001 — 식별 중 읽기 · 경로 예외도 시작 전 거부
         raise C4AStop(f"환경 identity 예외: {type(e).__name__}: {e}"[:600]) from None
     if not isinstance(ident, dict) or not ident.get("ok"):
@@ -1762,13 +1903,9 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
         raise C4AStop(f"자료 적재 · P0 대조 실패: {type(e).__name__}: {e}"[:600]) from None
     if probs:
         raise C4AStop("P0 적재 대조 불일치 — optimizer 를 부르지 않는다: " + "; ".join(probs[:20]))
-    # 9. 옵션 (C6 COBYQA_OPTIONS.json 바이트의 표 ↔ 실제 전달)
-    cob_b = _read_bytes(seal / "COBYQA_OPTIONS.json", "C6 COBYQA_OPTIONS.json")
-    cob = _json_obj(cob_b, "C6 COBYQA_OPTIONS.json")
+    # 9. 옵션 (세대의 표 ↔ C6 COBYQA_OPTIONS.json 의 표 ↔ 실제 전달)
     options = dict(h.OPTIONS)
-    bad = c5.check_options(cob.get("options") if isinstance(cob.get("options"), dict) else {}, options)
-    if bad:
-        raise C4AStop(f"옵션이 C6 봉인과 다르다: {bad}")
+    meta = options_meta_a(seal, options, h.OPTIONS_GEN)
     maxfev = options.get("maxfev")
     if not _is_int(maxfev) or maxfev < 1:
         raise C4AStop(f"옵션 maxfev {maxfev!r} 가 양의 int 가 아니다")
@@ -1785,14 +1922,15 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
     ctx = {"util": util, "util_file": uf, "models": loaded["models"], "halfcell": loaded["halfcell"], "options": options, "gates": gates,
            "denominators": {}}
     header = {"kind": "REIL C4-A run-a HEADER (사전 기록)", "argv": list(sys.argv), "cwd": os.getcwd(), "start_utc": _utc(), "t_a0": t_a0,
-              "implementation_basis": {"path": IMPL_REQUEST, "note": "구현 기준 — 실행 승인으로 받지 않는다 (§4-2)"},
+              "implementation_basis": {"path": IMPL_REQUEST, "note": "구현 기준 — 실행 승인으로 받지 않는다 (§4-2)",
+                                       "opts_path": IMPL_REQUEST_OPTS},
               "execution_request": {"path": str(request), "sha256": execution_request_sha256}, "approval_section": approval_section,
               "ledger": str(LEDGER), "approval": approval, "consumed_binding": consumed,
               "sources": {"path": str(sources), "sha256": sources_sha256, "files": src}, "identity": ident, "inputs_start": id_start,
               "arrays": arr, "consumed": {"models": {str(r): c5.model_digest(loaded["models"][r]) for r in sorted(loaded["models"])},
                                           "halfcell": c5.model_digest(loaded["halfcell"])},
               "p0_binding": {"equal": True, "rows": loaded["rows"], "references": loaded["references"], "PE": loaded["PE"], "NE": loaded["NE"]},
-              "options": {"sealed_sha256": _sha(cob_b), "passed": {k: repr(v) for k, v in sorted(options.items())}, "maxfev": maxfev},
+              "options": dict(meta, maxfev=maxfev),
               "gates": {str(r): g for r, g in gates.items()}, "util_file": uf, "xlsx": str(xlsx), "work": str(work),
               "evidence": str(evidence), "out": str(out), "blas_env": {k: os.environ.get(k) for k in c5.BLAS_VARS},
               "h_arrays": "소비 안 함 (C4-B 입력)", "prepare_elapsed_s": clock() - t_a0}
@@ -1800,7 +1938,8 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
                                                  "배열 결속 (C6 직접 대조)", "util sha · 정적 검사", "P0 적재 정확 대조", "옵션 (C6 봉인)",
                                                  "게이트 (int 키)", "Phase A 배열 적재"]}
     return {"out": out, "evidence": evidence, "ctx": ctx, "arrays": phase_a, "units": [u["unit"] for u in h.units()], "maxfev": maxfev,
-            "header": header, "pre": pre, "id_start": id_start, "rehash": lambda: _binding_table(files_all, expected_all)[0]}
+            "header": header, "pre": pre, "id_start": id_start, "rehash": lambda: _binding_table(files_all, expected_all)[0],
+            "options_meta": meta, "options_now": lambda: options_meta_a(seal, ctx["options"], h.OPTIONS_GEN)}      # 끝에서 봉인과 실제 옵션으로 다시 만든다
 
 
 def _identity_changed(start, end) -> list:
@@ -1841,12 +1980,21 @@ def _finish_a(prep, *, store, runner, stage, dl, t_a0, t_run0, t_rec0, prep_exce
         pre_problems.append(f"끝 식별 변화 {changed}")
     if rehash_error is not None:
         pre_problems.append(f"끝 식별 재해시 실패 — {rehash_error}")
-    pre_v = {"ok": pre_in.get("ok") is True and not changed and rehash_error is None, "problems": pre_problems}
+    # 옵션 — 끝에서 봉인 파일과 실제 옵션으로 다시 만들어 시작 값과 견준다 (예외는 까닭으로 적는다 — 기록을 막지 않는다)
+    opt_start, opt_end, opt_error = prep.get("options_meta"), None, None
+    try:
+        opt_end = prep["options_now"]()
+    except Exception as e:  # noqa: BLE001 — 끝에서 읽지 못한 것도 기록한다 (유효성 false)
+        opt_error = f"{type(e).__name__}: {e}"[:300]
+    opt_ok = opt_start is not None and opt_error is None and _canon(opt_end) == _canon(opt_start)
+    if not opt_ok:
+        pre_problems.append(f"끝의 옵션 — {opt_error or ('시작 값이 없다' if opt_start is None else '시작 값과 다르다')}")
+    pre_v = {"ok": pre_in.get("ok") is True and not changed and rehash_error is None and opt_ok, "problems": pre_problems}
 
     # STORE_A 게시 — 쓰기 전 D_rec 확인 · 이 모듈 전역 함수를 한 번 (재시도 0)
     files, problems, states = {}, [], []
     if clock() <= d_rec:
-        pub = publish_store_a(out, store, integrity=integrity)
+        pub = publish_store_a(out, store, integrity=integrity, options=opt_start)
     else:
         pub = {"ok": False, "path": str(out / STORE_A_NAME), "sha256": None,
                "error": f"D_rec {_n3(d_rec)} 초과 — 게시를 시작하지 않았다 (쓰기 전 확인)"}
@@ -1909,7 +2057,7 @@ def _finish_a(prep, *, store, runner, stage, dl, t_a0, t_run0, t_rec0, prep_exce
                                    "row_count_mismatch": counts_v["row_count_mismatch"], "plan_units_missing_from_store": missing},
            "runner": {k: rec[k] for k in ("calls", "supervise_calls", "supervisor_lines", "persistent_stop", "ok", "problems", "line_errors",
                                           "supervise_errors")},
-           "row_integrity_ok": integrity["ok"], "pre": pre_v}
+           "row_integrity_ok": integrity["ok"], "pre": pre_v, "options": opt_end, "options_error": opt_error}
     end_written = False
     if can_end:
         fr2 = mon.final_record(out, {"END_RECORD.json": _plain(end)}, roots=roots, limit_bytes=LIMITS_A["disk_new"], clock=clock, t0=0.0,
@@ -1935,7 +2083,8 @@ def _finish_a(prep, *, store, runner, stage, dl, t_a0, t_run0, t_rec0, prep_exce
 def execute_a(prep, *, t_a0, clock=time.monotonic, supervise=None, disk_sample=None) -> dict:
     """run-a 실행 — 준비가 끝난 prep 로 wave 들 → 기록. prep 키: "out" (run-a 출력 폴더 — 있음 · 비어 있음) · "evidence" (증거 폴더) · "ctx"
     (stage_a ctx — gates 는 int 키) · "arrays" (`h.load_phase_a_arrays` 의 반환) · "units" (계획 unit 이름 목록 — 실행에서는 77) · "maxfev" ·
-    "header" (HEADER 의 사전 기록) · "pre" ({"ok", "problems"} — 사전 대조) · "id_start" (시작 식별 표) · "rehash" (끝 식별 표를 돌려주는 함수).
+    "header" (HEADER 의 사전 기록) · "pre" ({"ok", "problems"} — 사전 대조) · "id_start" (시작 식별 표) · "rehash" (끝 식별 표를 돌려주는 함수) ·
+    "options_meta" (시작할 때의 `options_meta_a`) · "options_now" (끝에서 그것을 다시 만드는 함수).
 
     순서: t_run0 = 첫 clock() → `deadlines_a(t_a0=…, t_run0=…)` → t_run0 > D_prep 이면 wave 0 (runner_a 호출 0 · t_rec0 = t_run0) · 아니면
     RunnerA(d_meas=D_meas, supervisor_path=out/"SUPERVISOR_A.jsonl", out_roots=(out, evidence), free_path=out, maxfev=prep["maxfev"], clock=clock,

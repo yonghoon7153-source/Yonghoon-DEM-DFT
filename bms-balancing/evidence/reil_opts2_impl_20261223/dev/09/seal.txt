@@ -1,0 +1,4 @@
+emit-v2 rc 0 · emit OK /tmp/claude-0/s/949229781174/scratchpad/reil_opts2_run/tmp_dev_09/tmp5xg9v1o6/seal · 
+check-v2 rc 0 · check OK · 
+check rc 0 · check OK · 
+파일 11 · 문제 0

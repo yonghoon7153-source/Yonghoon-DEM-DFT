@@ -1,0 +1,18 @@
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+................................                                         [100%]C4A_CALLCOUNT {"stage": "RED", "ok": true, "calls": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/09/old_b_calls/CALLS_RED_A.json"}
+
+============================= slowest 12 durations =============================
+6.07s call     tests/test_reil_c4_0a_fix.py::test_out_the_synthetic_nsga2_outcome_is_kept_as_evidence
+6.06s call     tests/test_reil_c4_0b1.py::test_10_dryrun_writes_only_the_plan
+5.55s call     tests/test_reil_c4_0a.py::test_07_the_preserved_util_copy_runs_one_nsga2_case_on_synthetic_curves
+4.84s call     tests/test_reil_c4_0b1_fix.py::test_a1_a_the_dryrun_only_reads
+4.13s call     tests/test_reil_c4e1_launch.py::test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited
+3.12s call     tests/test_reil_c4e1_launch.py::test_l11_timeout_kills_the_whole_process_group_including_grandchildren
+1.62s call     tests/test_reil_c4_0a.py::test_02_a_slow_sample_past_the_deadline_stops_before_new_tasks_start
+1.32s call     tests/test_reil_c4_0a.py::test_02_a_late_rss_sample_inside_supervise_is_a_global_stop
+0.90s call     tests/test_reil_c4e1_launch.py::test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child
+0.89s call     tests/test_reil_c4e1_launch.py::test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder
+0.72s call     tests/test_reil_c4e1_launch.py::test_l24_fetch_postcheck_binds_the_received_repository_to_the_fixed_source
+0.70s call     tests/test_reil_c4e.py::test_r_6_call_cap_three_paths_fork_fork_and_pure_final_drain
+176 passed, 1 skipped in 46.38s

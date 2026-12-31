@@ -1,0 +1,2 @@
+{"aseq":370,"bucket":"tests/test_reil_c4a_opts2.py::test_t07_structural_partial_keeps_x_first","detail":{"func":"scipy.optimize.minimize","method":"COBYQA"},"ev":"reserve","kinds":["K1"],"main":28876,"phase":"call","pid":28876,"ppid":28870,"ptok":"28876@main","res":"28876@main#370","t":7350.752690542}
+{"bucket":"tests/test_reil_c4a_opts2.py::test_t07_structural_partial_keeps_x_first","ev":"end","exc":"TypeError","extra":{},"kinds":["K1"],"main":28876,"outcome":"raised","phase":"call","pid":28876,"ppid":28870,"ptok":"28876@main","res":"28876@main#370","t":7350.754251996}

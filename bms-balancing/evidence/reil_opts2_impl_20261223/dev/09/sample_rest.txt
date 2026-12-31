@@ -1,0 +1,15 @@
+..........                                                               [100%]
+============================= slowest 12 durations =============================
+143.98s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_refuses
+83.98s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_accepts
+68.15s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_longer_fields
+32.66s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_facts[pinned]
+29.41s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_copies
+23.42s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_full_refused[a1-5-0]
+22.00s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_facts[diverging]
+13.14s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_full_refused[a2-50-5]
+12.25s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_full_refused[later-50-8]
+3.27s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_unreadable
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+10 passed, 19 deselected in 433.43s (0:07:13)

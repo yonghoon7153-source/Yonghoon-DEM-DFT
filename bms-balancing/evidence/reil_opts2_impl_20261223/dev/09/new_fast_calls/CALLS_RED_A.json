@@ -1,0 +1,4856 @@
+{
+ "alias_audit": [],
+ "buckets": {
+  "tests/test_reil_c4a_opts2.py::test_t02_branch_values_and_their_neighbours[A0_their_box]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 56,
+     "blocked": 0,
+     "raised": 56,
+     "reserved": 56,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/ef1fb6e1e1bd85ece1e7d62988e8f1fa.jsonl",
+   "ledger_lines": 112,
+   "ledger_problems": [],
+   "ledger_sha256": "fef854f4d2fd8fc88a62e32c8085d96df4815e2cc9a16c8da8bafc182d0eaaec",
+   "limits": {
+    "K1": 56,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 56
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_branch_values_and_their_neighbours[A1_A2_wide_box]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 56,
+     "blocked": 0,
+     "raised": 56,
+     "reserved": 56,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/e3e6f17eeaf3bdea8147a14bda802d96.jsonl",
+   "ledger_lines": 112,
+   "ledger_problems": [],
+   "ledger_sha256": "1520c91fe8527d304d3aabef00639cec5af5ffdb02e576bfb9cf597a1ddc5135",
+   "limits": {
+    "K1": 56,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 56
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A0_their_box-seed0]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 64,
+     "blocked": 0,
+     "raised": 64,
+     "reserved": 64,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/d048a22396e143723140952006b9256d.jsonl",
+   "ledger_lines": 128,
+   "ledger_problems": [],
+   "ledger_sha256": "9017caeb9f84788fc498651652b6cba2ef317cdb39cdf9b3b9bd75c2d86ee381",
+   "limits": {
+    "K1": 64,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 64
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A0_their_box-seed1]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 64,
+     "blocked": 0,
+     "raised": 64,
+     "reserved": 64,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/f9ed1adaf93510f4efba8edf10d1b460.jsonl",
+   "ledger_lines": 128,
+   "ledger_problems": [],
+   "ledger_sha256": "22a1ba62f2cd6c5a4f34d8f1c77635f2bf756deaeb050bf4d399662165b7785b",
+   "limits": {
+    "K1": 64,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 64
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A1_A2_wide_box-seed0]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 64,
+     "blocked": 0,
+     "raised": 64,
+     "reserved": 64,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/12f1302eedebe42c402bd8914acc8b57.jsonl",
+   "ledger_lines": 128,
+   "ledger_problems": [],
+   "ledger_sha256": "3527ec69959b1565d6c67ddbeedc1c182f8e18a28b0af5a4df3f6d543db6e2c7",
+   "limits": {
+    "K1": 64,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 64
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A1_A2_wide_box-seed1]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 64,
+     "blocked": 0,
+     "raised": 64,
+     "reserved": 64,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/cd6777f0ef2344f7d8492e2a1820ef50.jsonl",
+   "ledger_lines": 128,
+   "ledger_problems": [],
+   "ledger_sha256": "50c01ec69d8e6bc1ed5144050c501d0c07622f2aed173baba0fe6a4f7994b8ec",
+   "limits": {
+    "K1": 64,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 64
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_a_partly_fixed_box": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 1,
+     "reserved": 1,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/063f1ec4f8a6419e50f7342654dce479.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "2ab15aa5627e1c52c93ad8be56dc67e4d3f6a22bd0c07e887e3b2d87537a8056",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_first_call_error_keeps_x_first": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 1,
+     "reserved": 1,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/9be5cc69d9b49e0570bb69a202293258.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "1b1867e5984880c93882719893decfa0684e6367658d25688451214237c48435",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_structural_partial_keeps_x_first": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 1,
+     "reserved": 1,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/916edde597086e4c9f939e2ae92e0b6a.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "523d3d45f3f2de93fbbf9efb85117e874dfb72caebcc446bb5267a1a800ee4c0",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 1
+    }
+   },
+   "problems": []
+  }
+ },
+ "collect": {
+  "errors": [],
+  "skips": []
+ },
+ "head": {
+  "allow": {
+   "kind": "C4A_ALLOW_RUN",
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/m2/calls/ALLOW_A.json",
+   "sha256": "c8d0d74f0fd02eac17ee7615fb387fbc440fd7178985c761e410435d767ef8d1"
+  },
+  "argv": [
+   "-p",
+   "no:cacheprovider",
+   "-p",
+   "tests.c4a_callcount",
+   "--c4a-mode",
+   "run",
+   "--c4a-allow",
+   "evidence/reil_opts2_impl_20261223/m2/calls/ALLOW_A.json",
+   "--c4a-allow-sha256",
+   "c8d0d74f0fd02eac17ee7615fb387fbc440fd7178985c761e410435d767ef8d1",
+   "--c4a-calls",
+   "evidence/reil_opts2_impl_20261223/dev/09/new_fast_calls",
+   "--rootdir",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "-q",
+   "-rfE",
+   "--tb=short",
+   "--durations=12",
+   "tests/test_reil_c4a_opts2.py",
+   "-k",
+   "not (synthetic_records or direct_cases or longer_table or one_field_changes or partial_changes or copied_values or full_size_records)"
+  ],
+  "calls_dir": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/09/new_fast_calls",
+  "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+  "end_utc": "2026-12-31T12:28:56Z",
+  "exitstatus": 1,
+  "kind": "C4A_CALLS",
+  "main_pid": 28876,
+  "mode": "run",
+  "plugin": {
+   "bytes": 79493,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/tests/c4a_callcount.py",
+   "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+  },
+  "pytest": "9.1.1",
+  "python": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "result_table": null,
+  "schema": "c4a-calls-v1",
+  "selfcheck_file": "tests/test_c4a_callcount.py",
+  "stage": "RED",
+  "start_utc": "2026-12-31T12:27:23Z",
+  "table": null
+ },
+ "installed": [
+  "scipy.optimize.minimize",
+  "pymoo.optimize.minimize",
+  "subprocess.Popen",
+  "os.kill",
+  "posix.kill",
+  "os.killpg",
+  "posix.killpg",
+  "multiprocessing.process.BaseProcess.start",
+  "multiprocessing.process.BaseProcess._bootstrap",
+  "openpyxl.load_workbook",
+  "openpyxl.open",
+  "openpyxl.reader.excel.load_workbook",
+  "pandas.read_excel",
+  "pandas.io.excel.read_excel",
+  "pandas.io.excel._base.read_excel"
+ ],
+ "items": [
+  "tests/test_reil_c4a_opts2.py::test_t01_sealed_starts_have_the_registered_counts[A0_their_box]",
+  "tests/test_reil_c4a_opts2.py::test_t01_sealed_starts_have_the_registered_counts[A1_A2_wide_box]",
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A0_their_box-seed0]",
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A0_their_box-seed1]",
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A1_A2_wide_box-seed0]",
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A1_A2_wide_box-seed1]",
+  "tests/test_reil_c4a_opts2.py::test_t02_branch_values_and_their_neighbours[A0_their_box]",
+  "tests/test_reil_c4a_opts2.py::test_t02_branch_values_and_their_neighbours[A1_A2_wide_box]",
+  "tests/test_reil_c4a_opts2.py::test_t02_a_reused_buffer_and_later_calls_keep_the_first_point",
+  "tests/test_reil_c4a_opts2.py::test_t02_a_failed_first_progress_notice_keeps_x_first",
+  "tests/test_reil_c4a_opts2.py::test_t03_one_dimension_keeps_more_than_three_images",
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[low_0.95]",
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[low_0.9]",
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[high_0.9]",
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[high_0.95]",
+  "tests/test_reil_c4a_opts2.py::test_t03_fixed_width_is_strict[just_below]",
+  "tests/test_reil_c4a_opts2.py::test_t03_fixed_width_is_strict[equal]",
+  "tests/test_reil_c4a_opts2.py::test_t03_fixed_width_is_strict[just_above]",
+  "tests/test_reil_c4a_opts2.py::test_t04_three_and_four_dimensions[three]",
+  "tests/test_reil_c4a_opts2.py::test_t04_three_and_four_dimensions[four]",
+  "tests/test_reil_c4a_opts2.py::test_t04_clip_replacement_projection_and_fixed_stay_apart",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[normal]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[first_call_error]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_normal]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_no_call]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[interrupted_not_returned]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[not_started]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_length]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_nonfinite]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_base_and_x_first_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[moved_flag_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[center_options_only]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call_with_value]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call_without_note]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[evaluated_without_value]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[evaluated_with_note]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[bool_in_x_base]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[bool_in_x_first]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[moved_flag_as_int]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[prediction_missing]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_not_dict]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_x_base_and_x_first_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_options_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_no_call_with_value]",
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_prediction_missing]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[normal]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[event_without_a_number]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[worker_event_without_a_number]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[first_notice_failed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[partial_with_nan]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_without_partial]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_without_partial]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_differs_from_entry]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_for_an_unplanned_task]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_partial_without_entry]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[identity_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[fewer_evaluations_than_observed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[boolean_task_number]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_twice]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[copies_differ_in_type]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[optimizer_event_without_a_number]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[worker_event_with_a_stage]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[event_without_a_number_but_with_a_partial]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_is_not_a_dict]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[malformed_lower_bound]",
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[count_is_not_an_integer]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[complete]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[no_call_row]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped_no_call_partial]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[rho_precondition]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[last_wave_not_started]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[first_wave_stop_no_call]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[box_file]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[npy_file]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[arrays_manifest]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_wrong_reason]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_data_gate]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden_before_the_stop]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[supervisor_x0]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[pair_swap]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_swap]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[row_order_in_unit]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[duplicate_row]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[missing_row]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rows_a_only]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[x_base_and_x_first_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[x_first_only]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[moved_flag_only]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[no_call_with_value]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[no_call_without_note]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[evaluated_without_value]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_x_base_and_x_first_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_missing_in_row]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_missing_in_line]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_no_call_with_value]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_never_observed]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_a_run_without_waves",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[STORE_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[ROWS_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[SUPERVISOR_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[HEADER]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[IDENTITY]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[COUNTS]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[ROW_INTEGRITY_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[WARNINGS]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RULE_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RESOURCES]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[OPERATION]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[END_RECORD]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RUN_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[META]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[PRECHECK]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[record_rewritten]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stderr_longer]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stderr_missing]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[state_text_longer]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stdout_with_the_radius]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_verdict_has_three_words",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[monitor]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[rule]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[runner]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_center_row_needs_the_options_item",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[new_options_new_seal]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[old_options_old_seal]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[new_options_old_seal]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[old_options_new_seal]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[models_file_changed]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[impl_name_missing]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[gen_omitted]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[unknown_gen]",
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[accepted_false]",
+  "tests/test_reil_c4a_opts2.py::test_t06_c5_identity_needs_explicit_options",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[match]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[old_seal]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[impl_name_missing]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[unknown_gen]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[accepted_false]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[all_documented_false]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[non_radius_option_differs]",
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[manifest_entry_differs]",
+  "tests/test_reil_c4a_opts2.py::test_t06_prepare_a_passes_the_generation",
+  "tests/test_reil_c4a_opts2.py::test_t06_prepare_a_writes_what_the_judge_expects",
+  "tests/test_reil_c4a_opts2.py::test_t06_dry_entries_pass_the_generation[phase_a]",
+  "tests/test_reil_c4a_opts2.py::test_t06_dry_entries_pass_the_generation[phase_b]",
+  "tests/test_reil_c4a_opts2.py::test_t06_the_synthetic_call_uses_the_generation[v1]",
+  "tests/test_reil_c4a_opts2.py::test_t06_the_synthetic_call_uses_the_generation[v2]",
+  "tests/test_reil_c4a_opts2.py::test_t06_dry_options_are_fixed",
+  "tests/test_reil_c4a_opts2.py::test_t06_minimize_receives_the_recorded_options",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[seal_manifest]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[options_file]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[planned_value]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[documented_false]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[accepted_false]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[implementation_names]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[header_options]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[store_options]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[end_options]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_value_everywhere]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[header_generation]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[store_schema_v1]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[end_schema_v1]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_row]",
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_partial]",
+  "tests/test_reil_c4a_opts2.py::test_t07_first_call_error_keeps_x_first",
+  "tests/test_reil_c4a_opts2.py::test_t07_no_call_is_recorded_as_unobserved",
+  "tests/test_reil_c4a_opts2.py::test_t07_a_structural_error_before_any_call",
+  "tests/test_reil_c4a_opts2.py::test_t07_structural_partial_keeps_x_first",
+  "tests/test_reil_c4a_opts2.py::test_t07_a_partly_fixed_box",
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[all_fixed]",
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[scale_false]",
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[radius_zero]",
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[nonfinite]",
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[dimension]",
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[reversed_bounds]",
+  "tests/test_reil_c4a_opts2.py::test_t07_an_unsupported_input_stops_with_a_partial",
+  "tests/test_reil_c4a_opts2.py::test_t08_exact_bounds_and_round_trips_are_not_moves",
+  "tests/test_reil_c4a_opts2.py::test_f1_the_candidate_seal_is_the_registered_one",
+  "tests/test_reil_c4a_opts2.py::test_f2_pinned_constants_match_the_committed_files",
+  "tests/test_reil_c4a_opts2.py::test_f2_frame_lists_agree",
+  "tests/test_reil_c4a_opts2.py::test_f3_outer_v4_is_outer_v3_except_for_names",
+  "tests/test_reil_c4a_opts2.py::test_f4_judge_v4_keeps_the_old_items",
+  "tests/test_reil_c4a_opts2.py::test_f5_the_old_generation_is_kept",
+  "tests/test_reil_c4a_opts2.py::test_f6_implementation_requests_are_not_execution_requests",
+  "tests/test_reil_c4a_opts2.py::test_f7_store_and_end_record_carry_the_options",
+  "tests/test_reil_c4a_opts2.py::test_f7_options_read_again_at_the_end[changed]",
+  "tests/test_reil_c4a_opts2.py::test_f7_options_read_again_at_the_end[unreadable]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_unit_table_matches_the_plan",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_uses_each_regions_own_box"
+ ],
+ "not_run": [],
+ "ok": true,
+ "out_of_scope_note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+ "pre_configure_blocks": [],
+ "problems": [],
+ "results": {
+  "tests/test_reil_c4a_opts2.py::test_f1_the_candidate_seal_is_the_registered_one": {
+   "call": {
+    "c4a": [],
+    "exc_type": "FileNotFoundError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/tests/test_reil_c4a_opts2.py:2516:test_f1_the_candidate_seal_is_the_registered_one",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f2_frame_lists_agree": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f2_pinned_constants_match_the_committed_files": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f3_outer_v4_is_outer_v3_except_for_names": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f4_judge_v4_keeps_the_old_items": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f5_the_old_generation_is_kept": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f6_implementation_requests_are_not_execution_requests": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f7_options_read_again_at_the_end[changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f7_options_read_again_at_the_end[unreadable]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f7_store_and_end_record_carry_the_options": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_unit_table_matches_the_plan": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_uses_each_regions_own_box": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t01_sealed_starts_have_the_registered_counts[A0_their_box]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t01_sealed_starts_have_the_registered_counts[A1_A2_wide_box]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_a_failed_first_progress_notice_keeps_x_first": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_a_reused_buffer_and_later_calls_keep_the_first_point": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_branch_values_and_their_neighbours[A0_their_box]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_branch_values_and_their_neighbours[A1_A2_wide_box]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A0_their_box-seed0]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A0_their_box-seed1]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A1_A2_wide_box-seed0]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t02_the_first_fun_argument_equals_the_prediction[A1_A2_wide_box-seed1]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_fixed_width_is_strict[equal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_fixed_width_is_strict[just_above]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_fixed_width_is_strict[just_below]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_one_dimension_keeps_more_than_three_images": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[high_0.95]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[high_0.9]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[low_0.95]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t03_thresholds_and_their_neighbours[low_0.9]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t04_clip_replacement_projection_and_fixed_stay_apart": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t04_three_and_four_dimensions[four]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t04_three_and_four_dimensions[three]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[complete]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[first_wave_stop_no_call]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[last_wave_not_started]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[no_call_row]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[rho_precondition]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped_no_call_partial]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_center_row_needs_the_options_item": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[record_rewritten]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[state_text_longer]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stderr_longer]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stderr_missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stdout_with_the_radius]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_a_run_without_waves": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[COUNTS]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[END_RECORD]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[HEADER]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[IDENTITY]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[META]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[OPERATION]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[PRECHECK]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RESOURCES]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[ROWS_A]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[ROW_INTEGRITY_A]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RULE_A]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RUN_A]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[STORE_A]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[SUPERVISOR_A]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[WARNINGS]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[monitor]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[rule]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[runner]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[arrays_manifest]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[box_file]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[duplicate_row]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[evaluated_without_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[missing_row]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[moved_flag_only]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[no_call_with_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[no_call_without_note]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[npy_file]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[pair_swap]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_missing_in_line]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_missing_in_row]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_no_call_with_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_x_base_and_x_first_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden_before_the_stop]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[row_order_in_unit]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rows_a_only]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[supervisor_x0]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_data_gate]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_wrong_reason]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_never_observed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_swap]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[x_base_and_x_first_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[x_first_only]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_verdict_has_three_words": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[bool_in_x_base]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[bool_in_x_first]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[center_options_only]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[evaluated_with_note]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[evaluated_without_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[first_call_error]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[interrupted_not_returned]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[moved_flag_as_int]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[moved_flag_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call_with_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call_without_note]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[normal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[not_started]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_no_call]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_no_call_with_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_normal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_not_dict]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_options_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_prediction_missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_x_base_and_x_first_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[prediction_missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_base_and_x_first_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_length]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_nonfinite]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[boolean_task_number]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[copies_differ_in_type]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[count_is_not_an_integer]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_for_an_unplanned_task]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_is_not_a_dict]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_twice]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_without_partial]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[event_without_a_number]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[event_without_a_number_but_with_a_partial]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[fewer_evaluations_than_observed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[first_notice_failed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[identity_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[malformed_lower_bound]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[normal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[optimizer_event_without_a_number]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[partial_with_nan]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_differs_from_entry]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_partial_without_entry]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_without_partial]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[worker_event_with_a_stage]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[worker_event_without_a_number]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[accepted_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[all_documented_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[impl_name_missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[manifest_entry_differs]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[match]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[non_radius_option_differs]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[old_seal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_back_check[unknown_gen]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_c5_identity_needs_explicit_options": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_dry_entries_pass_the_generation[phase_a]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_dry_entries_pass_the_generation[phase_b]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_dry_options_are_fixed": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[accepted_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[gen_omitted]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[impl_name_missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[models_file_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[new_options_new_seal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[new_options_old_seal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[old_options_new_seal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[old_options_old_seal]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_front_identity[unknown_gen]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[accepted_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[documented_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[end_options]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[end_schema_v1]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[header_generation]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[header_options]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[implementation_names]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_partial]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_row]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_value_everywhere]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[options_file]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[planned_value]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[seal_manifest]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[store_options]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[store_schema_v1]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_minimize_receives_the_recorded_options": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_prepare_a_passes_the_generation": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_prepare_a_writes_what_the_judge_expects": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_the_synthetic_call_uses_the_generation[v1]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t06_the_synthetic_call_uses_the_generation[v2]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_a_partly_fixed_box": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_a_structural_error_before_any_call": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_an_unsupported_input_stops_with_a_partial": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_first_call_error_keeps_x_first": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_no_call_is_recorded_as_unobserved": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_structural_partial_keeps_x_first": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[all_fixed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[dimension]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[nonfinite]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[radius_zero]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[reversed_bounds]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[scale_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a_opts2.py::test_t08_exact_bounds_and_round_trips_are_not_moves": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  }
+ },
+ "stopped": null
+}

@@ -1419,7 +1419,7 @@ def dryrun_b(out, *, venv, seal, manifest_sha256, arrays_dir, h_arrays_dir, h_ma
     if out.exists():
         raise HStop(f"{out} 가 이미 있다 — 덮어쓰지 않는다")
     t0 = time.monotonic()
-    ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=manifest_sha256, env_identity=env_identity)
+    ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=manifest_sha256, gen=h.OPTIONS_GEN, env_identity=env_identity)
     if not ident["ok"]:
         raise HStop(f"identity 실패: {ident['problems']}")
     ub = e3a._read(util_copy)

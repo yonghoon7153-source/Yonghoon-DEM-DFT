@@ -424,11 +424,19 @@ def check_arrays(arrays_dir, *, seal, manifest_sha256) -> dict:
 
 
 # ---------------------------------------------------------------- identity · 건조
-def identity(*, venv, seal, manifest_sha256, env_identity=None) -> dict:
+def identity(*, venv, seal, manifest_sha256, gen=None, env_identity=None) -> dict:
     """계산 없는 환경 식별 (C5 `env_identity` 재사용) + 명시한 봉인의 전체 MANIFEST sha256 대조. full C6 check 는 부르지 않는다 —
-    C4-ENV 의 check 1 회로 인정 (상태 문서 §38)."""
+    C4-ENV 의 check 1 회로 인정 (상태 문서 §38).
+    `gen` (옵션의 세대) 이 없으면 옛 세대의 옵션을 적어서 넘긴다 (C4-E 실행기는 그대로다). 오면 그 세대의 옵션과 구현 파일 이름을 넘기고 결과에
+    적는다 — 옛 봉인의 check 인정은 새 옵션으로 옮기지 않는다 (§208). 모르는 이름은 식별을 부르기 전에 거부한다."""
     seal = Path(seal)
-    r = dict((env_identity or c5.env_identity)(venv=venv, sealed=seal))
+    if gen is None:
+        given, credit = {"options": c5.OPTIONS}, "CREDITED — C4-ENV 의 C6 check 1 회 (상태 문서 §38) · 여기서는 부르지 않음"
+    elif gen in c5.prof.GENERATIONS:
+        given, credit = dict(c5.prof.GENERATIONS[gen]), "NOT_RUN"
+    else:
+        return {"ok": False, "problems": [f"모르는 옵션 세대 {gen!r} — {sorted(c5.prof.GENERATIONS)}"], "options_generation": gen, "full_c6_check": "NOT_RUN"}
+    r = dict((env_identity or c5.env_identity)(venv=venv, sealed=seal, **given))
     r["problems"] = list(r.get("problems", []))
     try:
         got = _sha(seal.joinpath("MANIFEST.json").read_bytes())
@@ -438,7 +446,9 @@ def identity(*, venv, seal, manifest_sha256, env_identity=None) -> dict:
     if got is not None and got != manifest_sha256:
         r["problems"].append(f"봉인 MANIFEST sha256 {got} ≠ 명시 {manifest_sha256}")
     r.update(ok=bool(r.get("ok")) and not r["problems"], seal_path=str(seal), manifest_sha256_expected=manifest_sha256,
-             manifest_sha256_actual=got, full_c6_check="CREDITED — C4-ENV 의 C6 check 1 회 (상태 문서 §38) · 여기서는 부르지 않음")
+             manifest_sha256_actual=got, full_c6_check=credit)
+    if gen is not None:
+        r["options_generation"] = gen
     return r
 
 

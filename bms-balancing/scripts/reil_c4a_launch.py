@@ -6,7 +6,8 @@
                         --sources <SOURCES_A.json> --sources-sha256 <sha256> --frame-sources <SOURCES_A_FRAME.json> --frame-sources-sha256 <sha256>
 
 근거: 구현 요청서 v4 `docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md` §3 I5 · §4-1 · §4-2 · §8 · 환경 결속 정정 기록
-`docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md` (봉인 venv = `SP/reil_env18/venv` · C6 봉인 = `reil_c6_rebuild_20261124`).
+`docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md` (봉인 venv = `SP/reil_env18/venv`) · 옵션 v2 구현 요청서 v6
+`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md` §4-8 (C6 봉인 = 후보 `reil_c6_opts2_20261223` · 원장 §239).
 E1 단계 실행기 v6 (`scripts/reil_c4e1_launch.py` — 바꾸지 않는다) 의 형식을 따른다: 준비 (의도된 거부는 어떤 파일 · 폴더도 만들기 전 SystemExit) →
 사전 대조 (실패하면 자식 0) → 시작 기록 → 자식 (새 세션 · `-I -B -X pycache_prefix=<새 빈 폴더>`) → 정리 (공통 절대 기한) → 끝 기록 → 사후 대조 →
 확인 ④ → 단계 판정 → meta. **v6 와 다른 것:** 단계 하나 `phase_a` (작업 폴더 `SP/c4a` · 자료 `SP/c4e1/data` 읽기만 — U3) · 승인 문자열과 meta 의
@@ -48,14 +49,14 @@ WORK = SP / "c4a"                                                     # §3 I5 �
 DATA = SP / "c4e1" / "data"                                           # §3 I5 · U3 — E1-2 의 고정 자료 (읽기만)
 VENV = SP / "reil_env18" / "venv"                                     # 정정 기록 2 — C4-ENV 새 세대
 PY = VENV / "bin" / "python"
-SEAL = BMS / "reil_c6_rebuild_20261124"                               # 정정 기록 1
-SEAL_MANIFEST_SHA256 = "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+SEAL = BMS / "reil_c6_opts2_20261223"                                 # 옵션 v2 의 후보 봉인 (요청서 v6 §4-2 · 사전 등록한 바이트)
+SEAL_MANIFEST_SHA256 = "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473"
 C6_LOCK = "REIL_C6.lock.txt"
 C6_LOCK_SHA256 = "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59"   # 새 봉인 MANIFEST 의 lock 항목 (저장소 바이트)
 #: S1 (v6) — 신뢰 목록 밖에서 경로로 실행되는 저장소 파일 (REPO 기준 · 새 봉인 lock 머리줄의 env_profile sha 와 같은 바이트)
 ENV_PROFILE = "degradation-degeneracy/tools/env_profile.py"
-EXTRA_EXECUTED = {"bms-balancing/scripts/reil_c6_profile.py": {"bytes": 15_915,
-                                                              "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"},
+EXTRA_EXECUTED = {"bms-balancing/scripts/reil_c6_profile.py": {"bytes": 17_193,
+                                                              "sha256": "4385e66e8f5adb84b342bfa1a2774230d8f0927101000d3b518b5f3e712e562a"},
                   ENV_PROFILE: {"bytes": 22_333, "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"}}
 DATA_FILES = {"LFP_Data.xlsx": {"bytes": 10_841_377, "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"},
               "util_LFP.py": {"bytes": 33_754, "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"}}
@@ -64,6 +65,7 @@ ARRAYS = BMS / "reil_c4_arrays_20261013"
 E3A_RUN = BMS / "evidence" / "reil_c4e1_20261106" / "run"
 LEDGER = BMS / "docs" / "REIL_PREREQUISITES_STATUS_20261004.md"
 IMPL_REQUEST = "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md"           # implementation_basis — argv · meta 의 request 로 쓰지 않는다
+IMPL_REQUEST_OPTS = "docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md"      # 옵션 v2 의 구현 기준 — 이것도 실행 요청으로 받지 않는다
 
 STEP = "phase_a"
 STEP_NAME = "07_phase_a"                                              # 증거 폴더의 기록 이름 머리 (`<STEP_NAME>.meta.json` 등) · pycache 폴더 이름
@@ -74,8 +76,8 @@ RUN_SCRIPT = "scripts/reil_c4a_run.py"
 SOURCES_A_RELPATHS = ("scripts/reil_c4a_run.py", "scripts/reil_c4_h.py", "scripts/reil_c4_hb.py", "scripts/reil_c4_monitor.py",
                       "scripts/reil_c5_pilot.py", "scripts/reil_p0.py", "scripts/reil_c4_e3a.py")
 SOURCES_A_SCHEMA = "reil-c4a-sources-v1"
-FRAME_RELPATHS = ("scripts/reil_c4a_launch.py", "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
-                  "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt", "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt")
+FRAME_RELPATHS = ("scripts/reil_c4a_launch.py", "docs/REIL_C4A_OUTER_DRAFT_v4_20261223.py.txt",
+                  "docs/REIL_C4A_JUDGE_DRAFT_v4_20261223.py.txt", "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt")
 FRAME_SCHEMA = "reil-c4a-frame-sources-v1"
 #: 패키지 import (`from scripts import …` — run-a 와 그 의존) 로 적재되는 것 — 탐침의 적재 선택 대조 (v6 N1)
 LEAVES = ("reil_c4_h", "reil_c4_hb", "reil_c4_monitor", "reil_c5_pilot", "reil_c4_e3a")
@@ -960,8 +962,10 @@ def precheck(evidence, argv, prefix, *, env, execution_request, execution_reques
                                          consumed=consumed, bms=bms)
     probs += aprobs
     try:
-        if Path(execution_request).resolve() == (bms / IMPL_REQUEST).resolve():
-            probs.append(f"실행 요청서 자리에 구현 요청서 {IMPL_REQUEST} — implementation_basis 는 실행 승인이 아니다")
+        given = Path(execution_request).resolve()
+        for rel in (IMPL_REQUEST, IMPL_REQUEST_OPTS):
+            if given == (bms / rel).resolve():
+                probs.append(f"실행 요청서 자리에 구현 요청서 {rel} — implementation_basis 는 실행 승인이 아니다")
     except (OSError, ValueError, RuntimeError) as e:
         probs.append(f"실행 요청서 경로 {execution_request} 를 풀지 못했다 ({e.__class__.__name__})")
     if not _is_int(limits.get("disk_new")) or limits["disk_new"] <= 0:

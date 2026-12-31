@@ -1,0 +1,11 @@
+seal rc 0 · 파일 11 · 문제 0 · 5 s 
+old_b rc 0 · 176 passed, 1 skipped in 46.38s · 48 s 
+old_a rc 0 · 240 passed in 60.29s (0:01:00) · 62 s 
+new_fast rc 1 · 1 failed, 191 passed, 34 deselected in 93.43s (0:01:33) · 95 s 
+sample_fields rc 0 · 15 passed, 14 deselected in 238.66s (0:03:58) · 241 s 
+replay_0 rc 0 · 1 passed in 203.61s (0:03:23) · 204 s 
+replay_1 rc 0 · 1 passed in 178.52s (0:02:58) · 179 s 
+replay_2 rc 0 · 1 passed in 147.71s (0:02:27) · 148 s 
+replay_3 rc 0 · 1 passed in 167.82s (0:02:47) · 168 s 
+sample_rest rc 0 · 10 passed, 19 deselected in 433.43s (0:07:13) · 435 s 
+모두 484 s

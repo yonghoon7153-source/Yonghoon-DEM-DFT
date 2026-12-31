@@ -1,0 +1,15 @@
+...............                                                          [100%]
+============================= slowest 12 durations =============================
+42.16s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[STORE_A]
+21.14s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[RESOURCES]
+20.42s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[COUNTS]
+18.74s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[OPERATION]
+18.54s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[ROW_INTEGRITY_A]
+17.89s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[RUN_A]
+16.51s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[WARNINGS]
+13.72s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[HEADER]
+13.33s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[META]
+12.29s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[IDENTITY]
+12.02s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[PRECHECK]
+11.19s call     evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_s_fields[RULE_A]
+15 passed, 14 deselected in 238.66s (0:03:58)

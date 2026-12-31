@@ -71,8 +71,10 @@ DELTA_MAIN = "0.1"
 PHASE_A_SEEDS, PHASE_A_N = (0, 1), 64
 REGION_ARRAY = {"A0": "A0_their_box", "A1": "A1_A2_wide_box", "A2": "A1_A2_wide_box"}
 CONTROL_STAGES = frozenset({"control_pos", "control_neg"})
-OPTIONS = dict(c5.OPTIONS)            # 부속 A §3-1 의 8 개 = C6 봉인 COBYQA_OPTIONS
-DRY_OPTIONS = dict(c5.DRY_OPTIONS)    # 건조 전용 (maxfev 50 · maxiter 100) — 경로 확인
+#: C4-A 의 옵션 — 새 세대 (첫 반경 0.1 · 원장 §182 · 옵션 v2 구현 요청서 v6 §4-1). C5 · C4-E 는 `c5.OPTIONS` (옛 세대) 그대로다.
+OPTIONS_GEN = prof.OPTS_V2
+OPTIONS = dict(prof.GENERATIONS[OPTIONS_GEN]["options"])      # 부속 A §3-1 의 8 개 = 새 C6 봉인 COBYQA_OPTIONS
+DRY_OPTIONS = dict(OPTIONS, maxfev=50, maxiter=100)           # 건조 전용 — 경로 확인
 ANNEX_A = BMS / "docs" / "REIL_EXTERNAL_VALIDATION_PROTOCOL_v2_ANNEX_A.md"
 ANNEX_B = BMS / "docs" / "REIL_EXTERNAL_VALIDATION_PROTOCOL_v2_ANNEX_B.md"
 #: 규칙 기록에 원문 그대로 싣는 절 (파일 · 규칙 · 줄 범위) — 문서 sha256 과 함께 봉인
@@ -748,6 +750,65 @@ def _partial(acc, info) -> dict:
     return part
 
 
+# ---------------------------------------------------------------- 실제 시작점의 예측 (옵션 v2 구현 요청서 v6 §4-3 · 넘파이 없이)
+NO_FIRST_CALL = "fun 이 한 번도 불리지 않았다"                    # `x_first_note` 의 글은 이 하나뿐이다 — 판정기가 글자 그대로 본다
+_EPS = 2.0 ** -52                                                # numpy.finfo(float).eps
+
+
+def shift_one(z, r, low=-1, high=1):
+    """COBYQA `models.py` 45–67 의 옮김 — 정규화 좌표 하나 · 네 갈래를 위에서부터 차례로. float 와 Fraction 에 같은 식을 쓴다."""
+    half = r / 2
+    if z <= low + half:
+        z = low
+    if low + half < z <= low + r:
+        z = min(low + r, high)
+    if z >= high - half:
+        z = high
+    if high - r <= z < high - half:
+        z = max(high - r, low)
+    return z
+
+
+def predict_start(x0, lo, hi, *, radius, scale) -> dict:
+    """COBYQA (SciPy 1.17.1) 가 정말로 처음 평가하는 점 — 준 시작점을 투영하고 [−1, 1] 로 옮겨, 경계에서 반경 안에 있는 좌표를 경계나 경계에서
+    반경만큼 떨어진 자리로 놓은 뒤 되돌린다. 원문과 같은 순서의 `float` 계산이라 같은 값이 나온다.
+
+    반환 (좌표의 순서와 단위는 `fun` 이 받는 벡터와 같다): `x_base` · `start_moved` (좌표마다) · `start_moved_any` · `start_fixed` (COBYQA 가
+    고정으로 빼는 좌표의 번호) · `start_projected` (경계 밖이라 투영된 좌표의 번호). '옮김' 은 정규화 좌표가 바뀐 것이다 — 원 단위로 정확히 경계에
+    있고 COBYQA 도 그 경계로 놓은 좌표만은 옮김이 아니다 (AD3).
+    전제: 첫 반경 ≥ 마지막 반경 (1e-6) — 아니면 COBYQA 가 거부한다 (`main.py` 983–988). 두 세대 모두 그렇다.
+    다루지 않는 입력은 ValueError 다 (모두 고정 · scale 이 True 가 아님 · 비유한 · 뒤집힌 경계 · 반경 · 차원) — 값을 바꿔 계속하지 않는다."""
+    x0, lo, hi = ([float(v) for v in side] for side in (x0, lo, hi))
+    n = len(x0)
+    if not n or len(lo) != n or len(hi) != n:
+        raise ValueError(f"시작점 예측: 차원이 맞지 않는다 ({n} · {len(lo)} · {len(hi)})")
+    if scale is not True:
+        raise ValueError(f"시작점 예측: scale 이 True 가 아니다 ({scale!r})")
+    if not all(math.isfinite(v) for v in x0 + lo + hi) or any(a > b for a, b in zip(lo, hi)):
+        raise ValueError("시작점 예측: 유한하지 않은 값이나 뒤집힌 경계")
+    if not isinstance(radius, float) or not (math.isfinite(radius) and radius > 0.0):
+        raise ValueError(f"시작점 예측: 반경이 유한한 양의 실수가 아니다 ({radius!r})")
+    tol = 10.0 * _EPS * max(float(n), 1.0) * max([1.0] + [abs(v) for v in lo + hi])      # problem.py 689–701 · utils/math.py 28–33
+    fixed = [j for j in range(n) if abs(lo[j] - hi[j]) < tol]
+    if len(fixed) == n:
+        raise ValueError("시작점 예측: 모든 좌표가 고정이다")
+    r = min(radius, 1.0)                                                                 # models.py 33–43 — 정규화 상자의 가장 큰 반경은 1
+    base, moved = [], []
+    for j, (v, a, b) in enumerate(zip(x0, lo, hi)):
+        if j in fixed:
+            base.append(min(max(0.5 * (a + b), a), b))
+            moved.append(False)
+            continue
+        x = min(max(v, a), b)                                                            # problem.py 703–710
+        f, s = 0.5 * (b - a), 0.5 * (b + a)                                              # problem.py 728–760
+        z0 = (x - s) / f
+        z = float(shift_one(z0, r))
+        base.append(min(max((z + 0.0) * f + s, a), b))                                   # problem.py 1144–1150
+        moved.append(z != z0 and not ((x == a and z == -1.0) or (x == b and z == 1.0)))
+    return {"x_base": base, "start_moved": moved, "start_moved_any": any(moved), "start_fixed": fixed,
+            "start_projected": [j for j in range(n) if x0[j] < lo[j] or x0[j] > hi[j]]}
+
+
 _ROW_KEYS = ("task_id", "run_id", "unit", "objective", "region", "row", "seed")
 
 
@@ -818,10 +879,20 @@ def _run_local(task, ctx, notify, progress, acc, prob) -> dict:
     if prob.get("free"):
         row["x0_free"] = [float(v) for v in prob["x0"]]
     acc["row"] = row
+    # 실제 시작점 (옵션 v2 구현 요청서 v6 §4-4) — 옵션을 예측보다 먼저 읽어, 다루지 않는 입력으로 멈춰도 받은 옵션이 부분 기록에 남는다
+    row.update(x_first=None, x_first_note=NO_FIRST_CALL)
+    opts = dict(ctx["options"])
+    row["options_received"] = {k: repr(v) for k, v in sorted(opts.items())}
+    row.update(predict_start(prob["x0"], prob["lo"], prob["hi"], radius=opts["initial_tr_radius"], scale=opts["scale"]))
     model_run = copy.deepcopy(ctx["models"][task["row"]])
     count = acc["count"] = {"n": 0, "nonfinite": 0}
+    seen = {"first": False}                                      # 첫 호출의 전용 표지 — 평가 수와 따로 둔다
 
     def fun(x):
+        if not seen["first"]:                                    # 세기 · 통지 · 복원 · 평가보다 먼저 — 첫 호출이 실패해도 남는다
+            seen["first"] = True
+            row["x_first"] = [float(v) for v in x]               # 복사 — 뒤에 같은 버퍼가 바뀌어도 그대로다
+            row["x_first_note"] = None
         count["n"] += 1
         if progress is not None:
             progress(count["n"])
@@ -829,8 +900,6 @@ def _run_local(task, ctx, notify, progress, acc, prob) -> dict:
         if not math.isfinite(v):
             count["nonfinite"] += 1
         return v
-    opts = dict(ctx["options"])
-    row["options_received"] = {k: repr(v) for k, v in sorted(opts.items())}
     cons = [LinearConstraint(a, lb, ub) for a, lb, ub in prob["cons"]]
     res, err, box = None, None, _WarnBox()
     with warnings.catch_warnings():                             # I3 (N3) — 상한 있는 기록기 · 블록을 나가면 원래 필터 · 갈고리로 돌아간다
@@ -1141,7 +1210,7 @@ def dryrun(out, *, venv, seal, manifest_sha256, arrays_dir, h_arrays_dir, h_mani
     if out.exists():
         raise HStop(f"{out} 가 이미 있다 — 덮어쓰지 않는다")
     t0 = time.monotonic()
-    ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=manifest_sha256, env_identity=env_identity)
+    ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=manifest_sha256, gen=OPTIONS_GEN, env_identity=env_identity)
     if not ident["ok"]:
         raise HStop(f"identity 실패: {ident['problems']}")
     ub = e3a._read(util_copy)
