@@ -1,0 +1,29 @@
+{
+ "basis": "요청서 v6 §7-1 M1 · 정정 기록 둘 · 원장 §239 · §241",
+ "files": {
+  "evidence/reil_opts2_impl_20261223/m1/ALLOW_COLLECT.json": "2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41",
+  "evidence/reil_opts2_impl_20261223/m1/ALLOW_TABLE.json": "4d800d8baf7dc59c94bf33555c142b3edc00f80553dfb23b47377a978c4c2548",
+  "evidence/reil_opts2_impl_20261223/m1/EXPECTED_NODEIDS.txt": "65c901c739a4b4e569b93d8842dd208d43c814008a6428de5c92cce1ab24f9fc",
+  "evidence/reil_opts2_impl_20261223/m1/RED_EXPECT.json": "e0ff3656702cba56147196962867b8b2b6d2df0216686d18b194eef8cb3f2dfb",
+  "tests/test_c4a_callcount.py": "60b3e4aa60b7ae1f3a07d6ef6ea7588d56b5fa60a841f5661089e1ca820643da",
+  "tests/test_reil_c4_0a.py": "6b2635d4a97e296a4d2d8749209b66461d3bbfd9009465aaeac3d80a57197e17",
+  "tests/test_reil_c4_0a_fix.py": "b2137e1119049f4f2b87c096fbb77a3de26304ea355adac98da85d796728004c",
+  "tests/test_reil_c4_0b1.py": "1040e531aa4a6696bb1f37ac1075f23db361ff99d0d3f7b6008afb590c346b2c",
+  "tests/test_reil_c4_0b1_fix.py": "7133c550628c819c2eadca1d2e4e468ce9373d0907ccd9dc098a4c471f4e1297",
+  "tests/test_reil_c4_0b1_fix2.py": "b861f16b7fe651b5c68ad57ed77d9079f918bf4ec59d2028cc5b82101f847602",
+  "tests/test_reil_c4_0b2.py": "8e81dcbf529002e6d99312a9e4d29f2c176e4fca6dad070a3a5072cbbba12e1c",
+  "tests/test_reil_c4_0b2_fix.py": "169c9ebb1621ee8ee3b05049daec33c6822ebf48b4fac79d883d5c18b99d10f6",
+  "tests/test_reil_c4a.py": "1abdd086759d8f53dd884c92b6f8c809d214ed077f801521489a4ece434622b5",
+  "tests/test_reil_c4a_opts2.py": "729fa84ee1dac6b03a468fd5c2564788ab000b8c40edede4fe7fe03d30687a5a",
+  "tests/test_reil_c4e.py": "687de63c3a7614834fa9063d26f29122b9876c381de9f3d43f759ec5e204d38e",
+  "tests/test_reil_c4e1_launch.py": "49d3fa36b5928b92584da158a3ac234ddf83bbc79c7d3c349fd96bc5c1bf9001",
+  "tests/test_reil_c4e1_runner.py": "b34fb9a98eb6e852d4c30038ee988adee57d03c2b138e767ca742ea327a45e13",
+  "tests/test_reil_c4e_fix.py": "7a09d4386a740e9eba9145372e59ed7e1385ce5523fd7ce38dc095d5e4053bd2",
+  "tests/test_reil_c5_pilot.py": "cba386cc053efc8b657c021e0ff1277b783f21ef5ba9204dc8dd8796afeb9a3f",
+  "tests/test_reil_c6_profile.py": "b13c59f38be6c488db6d8cd26e2cab0f16b77f30e292b3d786241eff20fa3224"
+ },
+ "k1_new_tests": 371,
+ "kind": "OPTS2_M1_FROZEN",
+ "names": 642,
+ "red_names": 466
+}

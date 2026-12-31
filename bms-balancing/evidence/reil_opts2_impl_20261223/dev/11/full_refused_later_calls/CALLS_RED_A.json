@@ -1,0 +1,104 @@
+{
+ "alias_audit": [],
+ "buckets": {},
+ "collect": {
+  "errors": [],
+  "skips": []
+ },
+ "head": {
+  "allow": {
+   "kind": "C4A_ALLOW_RUN",
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/m2/calls/ALLOW_A.json",
+   "sha256": "c8d0d74f0fd02eac17ee7615fb387fbc440fd7178985c761e410435d767ef8d1"
+  },
+  "argv": [
+   "-p",
+   "no:cacheprovider",
+   "-p",
+   "tests.c4a_callcount",
+   "--c4a-mode",
+   "run",
+   "--c4a-allow",
+   "evidence/reil_opts2_impl_20261223/m2/calls/ALLOW_A.json",
+   "--c4a-allow-sha256",
+   "c8d0d74f0fd02eac17ee7615fb387fbc440fd7178985c761e410435d767ef8d1",
+   "--c4a-calls",
+   "evidence/reil_opts2_impl_20261223/dev/11/full_refused_later_calls",
+   "--rootdir",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "-q",
+   "-rfE",
+   "--tb=short",
+   "--durations=12",
+   "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]"
+  ],
+  "calls_dir": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/11/full_refused_later_calls",
+  "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+  "end_utc": "2026-12-31T22:45:40Z",
+  "exitstatus": 0,
+  "kind": "C4A_CALLS",
+  "main_pid": 30072,
+  "mode": "run",
+  "plugin": {
+   "bytes": 79493,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/tests/c4a_callcount.py",
+   "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+  },
+  "pytest": "9.1.1",
+  "python": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "result_table": null,
+  "schema": "c4a-calls-v1",
+  "selfcheck_file": "tests/test_c4a_callcount.py",
+  "stage": "RED",
+  "start_utc": "2026-12-31T22:41:48Z",
+  "table": null
+ },
+ "installed": [
+  "scipy.optimize.minimize",
+  "pymoo.optimize.minimize",
+  "subprocess.Popen",
+  "os.kill",
+  "posix.kill",
+  "os.killpg",
+  "posix.killpg",
+  "multiprocessing.process.BaseProcess.start",
+  "multiprocessing.process.BaseProcess._bootstrap",
+  "openpyxl.load_workbook",
+  "openpyxl.open",
+  "openpyxl.reader.excel.load_workbook",
+  "pandas.read_excel",
+  "pandas.io.excel.read_excel",
+  "pandas.io.excel._base.read_excel"
+ ],
+ "items": [
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]"
+ ],
+ "not_run": [],
+ "ok": true,
+ "out_of_scope_note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+ "pre_configure_blocks": [],
+ "problems": [],
+ "results": {
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  }
+ },
+ "stopped": null
+}

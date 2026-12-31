@@ -1,0 +1,9 @@
+full_refused_a2 rc 0 · 1 passed in 166.46s (0:02:46) · 169 s 
+full_refused_later rc 0 · 1 passed in 231.71s (0:03:51) · 235 s 
+fields_SUPERVISOR_A rc 0 · 1 passed in 441.49s (0:07:21) · 446 s 
+fields_HEADER rc 0 · 1 passed in 624.86s (0:10:24) · 628 s 
+fields_RULE_A rc -9 · · 491 s · 그칠 때가 되어 끝냄
+fields_PRECHECK rc -9 · · 425 s · 그칠 때가 되어 끝냄
+fields_META rc -9 · · 214 s · 그칠 때가 되어 끝냄
+fields_END_RECORD rc -9 · · 32 s · 그칠 때가 되어 끝냄
+시작하지 못한 묶음 ['fields_OPERATION', 'synthetic_invalid', 'fields_small']

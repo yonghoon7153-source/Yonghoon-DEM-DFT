@@ -14,7 +14,7 @@
   "tests/test_reil_c4_0b2.py": "8e81dcbf529002e6d99312a9e4d29f2c176e4fca6dad070a3a5072cbbba12e1c",
   "tests/test_reil_c4_0b2_fix.py": "169c9ebb1621ee8ee3b05049daec33c6822ebf48b4fac79d883d5c18b99d10f6",
   "tests/test_reil_c4a.py": "1abdd086759d8f53dd884c92b6f8c809d214ed077f801521489a4ece434622b5",
-  "tests/test_reil_c4a_opts2.py": "729fa84ee1dac6b03a468fd5c2564788ab000b8c40edede4fe7fe03d30687a5a",
+  "tests/test_reil_c4a_opts2.py": "cde499cc653e6ad37c78e7c96b81598cb99ff7961e9b1036d6ffe15256090b0e",
   "tests/test_reil_c4e.py": "687de63c3a7614834fa9063d26f29122b9876c381de9f3d43f759ec5e204d38e",
   "tests/test_reil_c4e1_launch.py": "49d3fa36b5928b92584da158a3ac234ddf83bbc79c7d3c349fd96bc5c1bf9001",
   "tests/test_reil_c4e1_runner.py": "b34fb9a98eb6e852d4c30038ee988adee57d03c2b138e767ca742ea327a45e13",

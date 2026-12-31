@@ -1,0 +1,7 @@
+.                                                                        [100%]C4A_CALLCOUNT {"stage": "RED", "ok": true, "calls": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/11/fields_SUPERVISOR_A_calls/CALLS_RED_A.json"}
+
+============================= slowest 12 durations =============================
+440.07s call     tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[SUPERVISOR_A]
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+1 passed in 441.49s (0:07:21)

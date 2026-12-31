@@ -2721,7 +2721,7 @@ def test_f8_the_judge_accepts_full_size_records(monkeypatch, fixed, name):
     J.CALM.clear()
 
 
-@pytest.mark.parametrize("part, n, held", [("a2", 50, 5), ("later", 50, 8), ("a1", 5, 0)], ids=["a2", "later", "a1"])
+@pytest.mark.parametrize("part, n, held", [("a2", 50, 6), ("later", 50, 7), ("a1", 5, 0)], ids=["a2", "later", "a1"])
 def test_f8_the_judge_refuses_full_size_records(monkeypatch, fixed, part, n, held):
     """줄인 표에 없는 unit 의 완료 행 하나를 고친 전체 크기의 기록 — 답 · 번호 · 이름 · 자리가 등록한 것과 같다."""
     V = fixed(_judge_v4())

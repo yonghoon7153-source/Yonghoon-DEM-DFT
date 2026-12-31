@@ -1,0 +1,144 @@
+{
+ "command_end_utc": "2026-12-31T22:52:47.021+00:00",
+ "descendants": [],
+ "elapsed_s": 660.145,
+ "end_utc": "2026-12-31T22:52:47.027+00:00",
+ "files": [
+  {
+   "bytes": 0,
+   "path": "fields_END_RECORD.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 520,
+   "path": "fields_HEADER.txt",
+   "sha256": "08f0a8ac7f5e05ee378b357b15f9803d243877a8d3cd95400043977f84ede6a5"
+  },
+  {
+   "bytes": 2985,
+   "path": "fields_HEADER_calls/CALLS_RED_A.json",
+   "sha256": "176e00596c8babb3c10d98aa3cbf82857aa1f093aad758626ce65a0e6f08d277"
+  },
+  {
+   "bytes": 0,
+   "path": "fields_META.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 0,
+   "path": "fields_PRECHECK.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 0,
+   "path": "fields_RULE_A.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 532,
+   "path": "fields_SUPERVISOR_A.txt",
+   "sha256": "f97f199fe24b001548e29138aec41457117fd614ae06c0331d880d367d1d8c50"
+  },
+  {
+   "bytes": 3015,
+   "path": "fields_SUPERVISOR_A_calls/CALLS_RED_A.json",
+   "sha256": "78d1651736d879d866ee1bccb9bcd13df599712c1edfe099f48f61e986ffb1a0"
+  },
+  {
+   "bytes": 529,
+   "path": "full_refused_a2.txt",
+   "sha256": "f69702b701abee0e66410a95c0f016bd7afecd082745c00cee2e86db2db5fb0a"
+  },
+  {
+   "bytes": 3010,
+   "path": "full_refused_a2_calls/CALLS_RED_A.json",
+   "sha256": "2a39e4d9b13e88d40601fdfa13f4f8d08020c7a4c09f9c452bebe7ca2460adfc"
+  },
+  {
+   "bytes": 535,
+   "path": "full_refused_later.txt",
+   "sha256": "31342afe7a0f146b7b23f99f0b9eca8b7f98a2cddf11dfc40a958689ce69c928"
+  },
+  {
+   "bytes": 3025,
+   "path": "full_refused_later_calls/CALLS_RED_A.json",
+   "sha256": "719d918d196b881d349638d1ba073c733233742b9e85956e64d57e400a2f4964"
+  },
+  {
+   "bytes": 73482,
+   "path": "mpl/fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  },
+  {
+   "bytes": 0,
+   "path": "stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 601,
+   "path": "stdout.log",
+   "sha256": "d3c820fed0f9b47ce4e10ea9b02418f3256d789a60b66d174b8513435478be78"
+  }
+ ],
+ "gate": {
+  "argv": [
+   "/usr/bin/python3.11",
+   "-I",
+   "-B",
+   "bms-balancing/scripts/reil_c4a_env_gate.py",
+   "--out",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/gates/dev_11.json"
+  ],
+  "elapsed_s": 11.464,
+  "end_utc": "2026-12-31T22:41:46.873+00:00",
+  "rc": 0,
+  "report": {
+   "bytes": 3847,
+   "path": "gates/dev_11.json",
+   "sha256": "b27e91244a00a7fb636becac3e3cba05c4905468976fa3dcc0425ca80195336a"
+  },
+  "start_utc": "2026-12-31T22:41:35.409+00:00",
+  "stderr": {
+   "bytes": 0,
+   "path": "gates/dev_11.stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+   "bytes": 334,
+   "path": "gates/dev_11.stdout.log",
+   "sha256": "409d3201133f85448b36fb357465a3f45b9881b90b6318798790743c3fefaeba"
+  },
+  "timed_out": false,
+  "verdict": "pass",
+  "why": []
+ },
+ "killed_by": [],
+ "kind": "OPTS2_DEV_RUN_END",
+ "launch_utc": "2026-12-31T22:41:46.876+00:00",
+ "launched": true,
+ "made": {},
+ "mpl_after": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "ok": true,
+ "rc": 9,
+ "run": "dev_11",
+ "staged_after": [],
+ "stderr": {
+  "bytes": 0,
+  "path": "dev/11/stderr.log",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "stdout": {
+  "bytes": 601,
+  "path": "dev/11/stdout.log",
+  "sha256": "d3c820fed0f9b47ce4e10ea9b02418f3256d789a60b66d174b8513435478be78"
+ },
+ "timed_out": false,
+ "total_s": 671.734,
+ "trouble": []
+}
