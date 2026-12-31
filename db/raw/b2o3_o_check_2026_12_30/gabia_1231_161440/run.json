@@ -1,0 +1,47 @@
+{
+ "schema": "b2o3_o_check/v1",
+ "decision": "D-2026-12-30-b2o3-oxygen-check",
+ "pp": {
+  "Li": {
+   "file": "li_pbe_v1.4.uspp.F.UPF",
+   "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+   "md5": "e912e257baa3777c20ea3d68f190483c",
+   "z": 3.0
+  },
+  "P": {
+   "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+   "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+   "md5": "8b930f418f0a4573dca56cd030ffe088",
+   "z": 5.0
+  },
+  "B": {
+   "file": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+   "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+   "md5": "8c825a5969375aca5c2c6ad5945b3059",
+   "z": 3.0
+  },
+  "S": {
+   "file": "s_pbe_v1.4.uspp.F.UPF",
+   "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+   "md5": "88d86576ff6df21479756cfb9bdac1df",
+   "z": 6.0
+  },
+  "O": {
+   "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+   "sha256": "7c4b6ed541f83d0afdf5c1d3a8c611340f073f3e2b11e95b7963bb2ee26929aa",
+   "md5": "0234752ac141de4415c5fc33072bef88",
+   "z": 6.0
+  },
+  "Cl": {
+   "file": "cl_pbe_v1.4.uspp.F.UPF",
+   "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+   "md5": "fc6f6913ecf08c9257cb748ef0700058",
+   "z": 7.0
+  }
+ },
+ "n_el": 596,
+ "tool": "5e14556f05a162ef001d3859f8a4c5a09852f89afb615454c5956e4892616cff",
+ "made": "2026-12-30T16:25:48+09:00",
+ "carry": true,
+ "carry_why": ""
+}
