@@ -14,7 +14,7 @@
 #   order (3 단계 · 바인더끼리 견주기) 는 저장소에 있는 가장 새 4 단계 판독과 사슬 길이의 판독을 같이 읽는다. 둘 가운데 하나라도 없으면 시작하지 않는다. 앞부분 (3a) 도 그 사슬 판독으로 다시 읽어 새 날짜로 남긴다.
 #   zn_step3c_… (여섯째 확인) 를 같이 주면 3b 까지의 판독을 OUT 에 먼저 내고, 거기에 여섯째 확인을 더한 것이 저장소의 판독이 된다.
 #   iodine (6 단계 · I₂ · I₃⁻ 와 토막의 접촉) 은 두 세트를 한꺼번에 읽어 확정 기록 하나를 남긴다. 저장소에 있는 가장 새 사슬 길이의 판독과 3 단계의 판독 (바인더끼리) 을 같이 받고, 하나라도 없으면 시작하지 않는다. 구조는 두 세트의 것을 한 폴더에 남긴다.
-#   esp (5 단계 · 겉면의 정전 퍼텐셜) 의 폴더는 zn_esp.py pick 이 모으고 run 이 다 셈한 것이다 (토막마다 나눠 모았으면 다 적는다). 그림과 cube 는 커서 저장소에 안 넣고 OUT 에 ZIP 으로 따로 낸다.
+#   esp (5 단계 · 겉면의 정전 퍼텐셜) 의 폴더는 zn_esp.py pick 이 모으고 run 이 다 셈한 것이다 (토막마다 나눠 모았으면 다 적는다). 모으는 것도 개정 10 의 것이어야 한다 — 이 도구가 만든 고친 사본 (reading_fixes.py shadow) 의 pick 을 쓴다. 그림과 cube 는 커서 저장소에 안 넣고 OUT 에 ZIP 으로 따로 낸다.
 #   FROM=page   판독과 구조는 있는 것을 쓰고 페이지부터 다시 짓는다 (페이지와 묶음 기록은 먼저 지운다)
 #   OUT=<폴더>  묶음마다의 판독 · 화면을 둘 곳 (기본 /tmp/zn_day_page_<날짜>) · SHOTS=0 이면 화면을 안 찍는다
 #   도는 줄이 지문으로 묶어 둔 판독 도구에 고칠 것이 남아 있으면 (reading_fixes.py) 고친 사본을 OUT 에 만들어 거기서 읽고 짓는다. 결과가 가는 곳은 같다.
@@ -64,7 +64,7 @@ zn_pack.py check db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day0
   ck "$([ "$(calls | sed -n 8p)" = "chain_page.py db/properties/zn_step2_chain_reading_2099_01_03.json docs/collab/zn_day05_2099_01_03.html 2099-01-03 --day 5 --kept db/structures/zn_step2_relaxed_2099_01_03 --where T/w.json" ] && [ "$(calls | wc -l)" = 13 ] && ! calls | grep -q -- "--again" && echo 1)" "사슬: 페이지와 자료 묶음은 확정한 판독 하나만 받는다"
   : > "$T/calls"; go chain 2099-01-04 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2"; r1=$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"모자라다: zn_step2f_"* ]] && echo 1); go chain 2099-01-04 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"; ck "$([ "$r1" = 1 ] && [ $rc = 0 ] && echo 1)" "⛔음성: 다시 찾은 세트가 빠지면 아무것도 읽지 않는다"
   F="zn_chain.py read"; : > "$T/calls"; go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 6 ] && [ ! -e "$T/docs/collab/zn_day06_2099_01_05.html" ] && [[ $o == *"가짜 거부"* ]] && echo 1)" "⛔음성: 사슬 판독이 말하지 않으면 구조도 페이지도 만들지 않는다"
-  for x in "chain zn_chain zn_step2a_x zn_step2d_x zn_step2e_x zn_step2f_x" "order zn_rank zn_step3a_x zn_step3b_x" "order zn_bind zn_step3a_x zn_step3b_x" "order lines/order_page zn_step3a_x zn_step3b_x" "iodine zn_iodine zn_step6a_x zn_step6b_x" "iodine lines/iodine_page zn_step6a_x zn_step6b_x" "esp zn_esp zn_step5_x"; do read -r k q s <<< "$x"; cp "$T/tools/zn/$q.py" "$T/q.py"; sed -i 's/  # zn_rules//' "$T/tools/zn/$q.py"; w=(); for y in $s; do w+=("$y=$T/w1"); done
+  for x in "chain zn_chain zn_step2a_x zn_step2d_x zn_step2e_x zn_step2f_x" "order zn_rank zn_step3a_x zn_step3b_x" "order zn_bind zn_step3a_x zn_step3b_x" "order lines/order_page zn_step3a_x zn_step3b_x" "iodine zn_iodine zn_step6a_x zn_step6b_x" "iodine lines/iodine_page zn_step6a_x zn_step6b_x" "esp zn_esp zn_step5_x" "esp lines/esp_page zn_step5_x"; do read -r k q s <<< "$x"; cp "$T/tools/zn/$q.py" "$T/q.py"; sed -i 's/  # zn_rules//' "$T/tools/zn/$q.py"; w=(); for y in $s; do w+=("$y=$T/w1"); done
     : > "$T/calls"; go "$k" 2099-01-05 6 "$T/w.json" "${w[@]}"; r1=$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"$q.py 가 아직 개정 10"* ]] && echo 1); mv "$T/q.py" "$T/tools/zn/$q.py"; ck "$r1" "⛔음성: $q.py 가 개정 10 의 규칙을 안 쓰면 $k 를 읽지 않는다"; done
   : > "$T/calls"; go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"모자라다"* ]] && echo 1)" "⛔음성: 두 배 세트가 빠지면 아무것도 읽지 않는다"
   go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/none" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"폴더가 없다"* ]] && echo 1)" "⛔음성: 푼 폴더가 없으면 아무것도 읽지 않는다"
@@ -136,7 +136,7 @@ KIND=$1; D=$2; DN=$3; WH=$4
 WH=$(realpath "$WH"); shift 4; U=${D//-/_}; J3=; O=${OUT:-/tmp/zn_day_page_$U}; mkdir -p "$O"; FX=$ROOT/tools/zn/lines/reading_fixes.py
 if [ -f "$FX" ] && ! python3 -B "$FX" done; then ROOT=$(python3 -B "$FX" shadow "$(mktemp -d "$O/fixed_XXXXXX")/repo"); echo "판독 도구 · 고친 사본 $ROOT"; fi
 cd "$ROOT"; P=docs/collab/zn_day$(printf %02d "$DN")_$U.html
-case $KIND in chain) N=zn_chain.py;; order) N="zn_bind.py zn_rank.py lines/order_page.py";; iodine) N="zn_iodine.py lines/iodine_page.py";; esp) N=zn_esp.py;; *) N=;; esac
+case $KIND in chain) N=zn_chain.py;; order) N="zn_bind.py zn_rank.py lines/order_page.py";; iodine) N="zn_iodine.py lines/iodine_page.py";; esp) N="zn_esp.py lines/esp_page.py";; *) N=;; esac
 for x in $N; do grep -q zn_rules "tools/zn/$x" || { echo "⛔ $x 가 아직 개정 10 의 규칙을 쓰지 않는다 — 그 도구가 들어간 뒤에 읽는다"; exit 1; }; done
 case $KIND in
   step4) J=db/properties/zn_step4_reading_$U.json; K=db/structures/zn_step4_relaxed_$U; Q=db/properties/zn_step4_pack_$U.json; [ $# = 1 ] || { echo "⛔ 4 단계는 세트 하나다"; exit 1; };;
