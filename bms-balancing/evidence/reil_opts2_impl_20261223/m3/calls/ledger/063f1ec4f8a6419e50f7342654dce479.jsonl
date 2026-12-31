@@ -1,0 +1,2 @@
+{"aseq":65,"bucket":"tests/test_reil_c4a_opts2.py::test_t07_a_partly_fixed_box","detail":{"func":"scipy.optimize.minimize","method":"COBYQA"},"ev":"reserve","kinds":["K1"],"main":27791,"phase":"call","pid":27791,"ppid":27744,"ptok":"27791@main","res":"27791@main#65","t":7227.574947855}
+{"bucket":"tests/test_reil_c4a_opts2.py::test_t07_a_partly_fixed_box","ev":"end","exc":"ValueError","extra":{},"kinds":["K1"],"main":27791,"outcome":"raised","phase":"call","pid":27791,"ppid":27744,"ptok":"27791@main","res":"27791@main#65","t":7227.576223114}
