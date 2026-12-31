@@ -35,7 +35,9 @@ ALLOWED = [re.compile(x) for x in (
     r"bms-balancing/docs/REIL_C4A_(JUDGE|OUTER)_DRAFT_v4_20261223\.py\.txt",
     r"bms-balancing/tests/test_(reil_c4a_opts2|c4a_callcount|reil_c4a|reil_c4_0b2|reil_c5_pilot|reil_c6_profile)\.py",
     r"bms-balancing/\.gitattributes", r"bms-balancing/evidence/reil_opts2_impl_20261223/.+", r"bms-balancing/reil_c6_opts2_20261223/[^/]+",
-    r"bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004\.md", r"bms-balancing/docs/REIL_COBYQA_OPTS_IMPL_RESULT_\d{8}\.md")]
+    r"bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004\.md", r"bms-balancing/docs/REIL_COBYQA_OPTS_IMPL_RESULT_\d{8}\.md",
+    # 정정 기록 2 와 그 근거 (원장 §241 · AM1)
+    r"bms-balancing/docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_CORRECTION2_20261231\.md", r"bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/[^/]+")]
 
 
 def pairs(items):
@@ -149,7 +151,7 @@ def failures(text):
     if len(body) < 2:
         return []
     part = re.split(r"(?m)^=+ (?:PASSES|short test summary info|warnings summary|\d+ .+ in .+) =+$", "\n".join(body[1:]))[0]
-    cut = re.split(r"(?m)^_{3,} (.+?) _{3,}$", part)
+    cut = re.split(r"(?m)^_+ (.+?) _+$", part)                          # 제목 줄은 80 칸에 맞춘다 — 이름이 길면 한쪽 밑줄이 하나까지 줄어든다
     return list(zip(cut[1::2], cut[2::2]))
 
 

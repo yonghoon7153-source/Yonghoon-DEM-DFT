@@ -1,5 +1,5 @@
-"""REIL COBYQA 옵션 v2 의 시험 — 구현 요청서 v6 (`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md`) §6-1 의 T1 – T8 · F1 – F8 을 정정 기록
-(`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_CORRECTION_20261230.md`) 으로 고쳐 읽은 것 (원장 §239). 함수 57 · 이름 226.
+"""REIL COBYQA 옵션 v2 의 시험 — 구현 요청서 v6 (`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_20261228.md`) §6-1 의 T1 – T8 · F1 – F8 을 정정 기록 둘
+(`docs/REIL_COBYQA_OPTS_IMPL_REQUEST_v6_CORRECTION_20261230.md` · `…_CORRECTION2_20261231.md`) 로 고쳐 읽은 것 (원장 §239 · §241). 함수 57 · 이름 226.
 
 자료는 모두 가짜다. 하나만 다르다 — `test_f8_the_judge_accepts_full_size_records` 의 `full_20261208` 은 커밋된 2026-12-08 실행의 행과 감시 줄을 넣는다.
 REIL 원자료 · `util_LFP.py` · 보존된 util 사본은 어느 시험도 열지 않는다. 실제 COBYQA 를 부르는 것은 T2 의 둘과 T7 의 셋뿐이고, 그때도 목적함수는 가짜
@@ -9,7 +9,7 @@ util 이다 (이름마다의 상한은 64 · 56 · 1 — 허용표). 새 프로�
 - 가짜로 바꾼 함수 안에서는 단언하지 않는다 — 받은 것만 모으고 바깥에서 견준다.
 - 거부를 보는 시험은 까닭의 이름까지 본다.
 - 판정기 시험은 판정기 v4 파일을 가장 먼저 불러온다 — 구현 전의 실패는 그 파일이 없다는 것 하나다.
-- 기록 · 등록한 경우 · 칸 표 · 사실 표 · 사본 표는 근거 폴더 (`evidence/reil_opts2_impl_correction_v6_20261230/`) 의 파일을 sha256 을 맞춘 뒤 쓴다. 모형의 판정 함수를
+- 기록 · 등록한 경우 · 칸 표 · 사실 표 · 사본 표는 근거 폴더 (`evidence/reil_opts2_impl_correction2_v6_20261231/`) 의 파일을 sha256 을 맞춘 뒤 쓴다. 모형의 판정 함수를
   판정기 대신 쓰지 않는다 (`_answers` 가 그 자리에 판정기 v4 의 두 확인 함수를 넣는다). 정정 기록에서 더한 기록의 답은 여기에 글자로 적었다.
 - 온전한 실행 폴더는 실행기 (`execute_a`) 가 쓴다. 가짜 감시가 돌려주는 줄과 행은 같은 이름의 정상 기록의 것이고, 그 줄은 모형의 감시 고리 (`loop_v6.supervise`)
   가 낸 것이다."""
@@ -325,14 +325,16 @@ def _free_problem(n):
 
 @pytest.mark.parametrize("n", [3, 4], ids=["three", "four"])
 def test_t04_three_and_four_dimensions(monkeypatch, lab, n):
-    """안쪽의 좌표는 그대로 두고, −0.99 와 −0.96 은 둘 다 −1 이 된다. 같은 점에서 시작하게 된 두 행을 합치거나 빼지 않는다."""
+    """안쪽의 좌표는 그대로 두고, −0.99 와 −0.96 은 둘 다 −1 이 된다. 같은 점에서 시작하게 된 두 행을 합치거나 빼지 않는다. 적히는 첫 인자는 `fun` 이 받은 자유 좌표다 (완전한 네 좌표가 아니다)."""
     predict, starts = h.predict_start, [[z, -0.37, 0.23, -0.37][:n] for z in (-0.99, -0.96)]
     want = [-1.0, -0.37, 0.23, -0.37][:n]
     got = [predict(x0, [-1.0] * n, [1.0] * n, radius=0.1, scale=True) for x0 in starts]
     assert [p["x_base"] for p in got] == [want, want] and [p["start_moved"] for p in got] == [[True] + [False] * (n - 1)] * 2
-    _minimize(monkeypatch, _scipy_fault())
+    lab.mod.MODE["kind"] = "fail"                                      # 첫 평가에서 util 의 오류로 끝난다
+    _minimize(monkeypatch, lambda fun, x0, **kw: fun(np.asarray(x0, dtype=float)))
     rows = [h.run_local(_task(x0, tid=i), lab.ctx, _free_problem(n)) for i, x0 in enumerate(starts)]
     assert [r["x0_free"] for r in rows] == starts and [r["x_base"] for r in rows] == [want, want] and [r["run_id"] for r in rows] == [0, 1]
+    assert [r["x_first"] for r in rows] == starts and [(r["n_eval"], r["error"]["origin"]) for r in rows] == [(1, "util")] * 2
 
 
 def test_t04_clip_replacement_projection_and_fixed_stay_apart(tmp_path):
@@ -410,19 +412,20 @@ ACCEPTED = {                                                           # 경우 
     "not_started": (lambda t, r: base._ns(t, STOP), (127, 127, 0, 0, 0, 0)),
 }
 NO_PREDICTION = SEVEN[2:]
-REFUSED = {                                                            # 경우 → (고친 행, 오류의 종류, 계획의 시작점을 바꿀 때 그 값)
+REFUSED = {                                                            # 경우 → (고친 행 — 여럿이면 저마다 따로, 오류의 종류, 계획의 시작점을 바꿀 때 그 값)
     "x_first_length": (lambda t, r: dict(r, x_first=r["x_first"][:3]), "start_unobserved", None),
     "x_first_nonfinite": (lambda t, r: dict(r, x_first=[*r["x_first"][:3], math.nan]), "start_unobserved", None),
     "x_first_changed": (lambda t, r: dict(r, x_first=_nudged(r["x_first"])), "start_mismatch", None),
     "x_base_and_x_first_changed": (lambda t, r: dict(r, **_both(r)), "start_mismatch", None),
-    "moved_flag_changed": (lambda t, r: dict(r, start_moved=[not r["start_moved"][0], *r["start_moved"][1:]]), "start_mismatch", None),
+    "moved_flag_changed": ([lambda t, r: dict(r, start_moved=[not r["start_moved"][0], *r["start_moved"][1:]]), lambda t, r: dict(r, start_moved_any=not r["start_moved_any"]),
+                            lambda t, r: dict(r, start_fixed=[0]), lambda t, r: dict(r, start_projected=[0])], "start_mismatch", None),
     "center_options_only": (lambda t, r: dict(r, options_received=dict(RECEIVED, initial_tr_radius="1.0")), "options_mismatch", CENTRE),
     "no_call_with_value": (lambda t, r: dict(_failed(t, 0), x_first=list(r["x_base"])), "start_unobserved", None),
-    "no_call_without_note": (lambda t, r: dict(_failed(t, 0), x_first_note=None), "start_unobserved", None),
+    "no_call_without_note": ([lambda t, r: dict(_failed(t, 0), x_first_note=None), lambda t, r: dict(_failed(t, 0), x_first_note="")], "start_unobserved", None),
     "evaluated_without_value": (lambda t, r: dict(r, x_first=None), "start_unobserved", None),
     "evaluated_with_note": (lambda t, r: dict(r, x_first_note=NOT_CALLED), "start_unobserved", None),
     "bool_in_x_base": (lambda t, r: dict(r, x_base=[*r["x_base"][:3], True]), "start_mismatch", AT_ONE),
-    "bool_in_x_first": (lambda t, r: dict(r, x_first=[*r["x_first"][:3], True]), "start_unobserved", AT_ONE),
+    "bool_in_x_first": (lambda t, r: dict(r, x_first=[*r["x_first"][:3], True]), "start_unobserved", AT_ONE),      # 온전한 점이 아니다 — 좌표는 실수여야 한다 (§4-5 의 형)
     "moved_flag_as_int": (lambda t, r: dict(r, start_moved=[int(v) for v in r["start_moved"]]), "start_mismatch", None),
     "prediction_missing": (lambda t, r: {k: v for k, v in r.items() if k not in NO_PREDICTION}, "start_mismatch", None),
     "partial_not_dict": (lambda t, r: _cut(t, "글"), "start_mismatch", None),
@@ -436,24 +439,25 @@ REFUSED = {                                                            # 경우 
 @pytest.mark.parametrize("case", [*ACCEPTED, *REFUSED])
 def test_t05_row_integrity(case):
     """실행기의 행 무결성이 실제 시작점과 받은 옵션을 본다 — 받아들이는 것은 세는 수까지, 거부하는 것은 오류의 종류까지."""
-    change, want, start = (*ACCEPTED[case], None) if case in ACCEPTED else REFUSED[case]
-    tasks = base._tasks([U0, U2], _arrays())
-    if start is not None:
-        tasks[K]["x0"] = list(start)
-    rows = {u: [base._done(t, 0.0) for t in tasks if t["unit"] == u] for u in (U0, U2)}
-    assert start is not AT_ONE or rows[U0][K]["x_base"][3] == 1.0
-    rows[U0][K] = change(tasks[K], rows[U0][K])
-    before = _canon(rows)
-    got = c4a.row_integrity_a(base._store(rows), tasks)
-    one, other = got["units"][U0], got["units"][U2]
-    if case in ACCEPTED:
-        assert (got["ok"], one["structural"], other["structural"]) == (True, [], [])
-        assert one["start"] == dict(zip(COUNTED, want)) and other["start"] == dict(zip(COUNTED, (128, 128, 0, 0, 0, 0)))
-    else:
-        assert ({e["kind"] for e in one["structural"]}, {e["task_id"] for e in one["structural"]}) == ({want}, {tasks[K]["task_id"]})
-        assert (got["ok"], one["integrity_ok"], other["integrity_ok"]) == (False, False, True)
-        assert one["start"] == dict(zip(COUNTED, (127, 127, 0, 0, 0, 0)))      # 걸린 행은 어느 수에도 넣지 않는다
-    assert _canon(rows) == before                                      # 행은 고치지 않는다
+    changes, want, start = (*ACCEPTED[case], None) if case in ACCEPTED else REFUSED[case]
+    for change in changes if isinstance(changes, list) else [changes]:
+        tasks = base._tasks([U0, U2], _arrays())
+        if start is not None:
+            tasks[K]["x0"] = list(start)
+        rows = {u: [base._done(t, 0.0) for t in tasks if t["unit"] == u] for u in (U0, U2)}
+        assert start is not AT_ONE or rows[U0][K]["x_base"][3] == 1.0
+        rows[U0][K] = change(tasks[K], rows[U0][K])
+        before = _canon(rows)
+        got = c4a.row_integrity_a(base._store(rows), tasks)
+        one, other = got["units"][U0], got["units"][U2]
+        if case in ACCEPTED:
+            assert (got["ok"], one["structural"], other["structural"]) == (True, [], [])
+            assert one["start"] == dict(zip(COUNTED, want)) and other["start"] == dict(zip(COUNTED, (128, 128, 0, 0, 0, 0)))
+        else:
+            assert ({e["kind"] for e in one["structural"]}, {e["task_id"] for e in one["structural"]}) == ({want}, {tasks[K]["task_id"]})
+            assert (got["ok"], one["integrity_ok"], other["integrity_ok"]) == (False, False, True)
+            assert one["start"] == dict(zip(COUNTED, (127, 127, 0, 0, 0, 0)))      # 걸린 행은 어느 수에도 넣지 않는다
+        assert _canon(rows) == before                                  # 행은 고치지 않는다
 
 
 def _entry(part, tid=K) -> dict:
@@ -479,11 +483,11 @@ MAPPED = _pairs(
 NINE = ("task_id", "run_id", "unit", "objective", "region", "row", "seed", "x0", "worker")
 
 
-def _reported(tmp, structural, part=None, observed="≥ 3 · 미확인"):
-    """가짜 감시가 그 목록과 부분 기록을 돌려준 wave 하나 → (P3 의 항목 이름들, 남은 감시 줄)."""
+def _reported(tmp, structural, part=None, observed="≥ 3 · 미확인", whole=False):
+    """가짜 감시가 그 목록과 부분 기록을 돌려준 wave 하나 → (P3 의 항목 이름들, 남은 감시 줄). whole = 부분 기록이 끝난 행에 붙어 있다."""
     tasks = base._tasks([U0], _arrays())
     rows = [base._done(t, 0.0) for t in tasks[:K]] + [_cut(t) for t in tasks[K:K + 4]] + [base._ns(t, STOP) for t in tasks[K + 4:]]
-    rows[K]["n_eval_observed"] = observed
+    rows[K] = base._done(tasks[K], 0.0) if whole else dict(rows[K], n_eval_observed=observed)
     if part is not None:
         rows[K]["structural_partial"] = part
     fake = base.FakeSupervise(lambda k, given, kw: dict(base._sup(rows, global_stop=STOP, measure=kw["limits"]["measure"]), structural=structural))
@@ -512,18 +516,18 @@ def test_t05_structural_partials_are_mapped(tmp_path, case):
         "partial_with_nan": lambda: [([_entry(_part(task, fun=math.nan))], _part(task, fun=math.nan), bound)],
         "entry_without_partial": lambda: [([{k: v for k, v in _entry(part).items() if k != "partial"}], None, bound)],
         "row_without_partial": lambda: [([_entry(part)], None, bound)],
-        "row_differs_from_entry": lambda: [([_entry(part)], dict(part, n_nonfinite=1), bound)],
+        "row_differs_from_entry": lambda: [([_entry(part)], dict(part, n_nonfinite=1), bound), ([_entry(part)], part, bound, True)],
         "entry_for_an_unplanned_task": lambda: [([_entry(part, 9999)], None, bound)],
         "row_partial_without_entry": lambda: [([], part, bound)],
         "identity_changed": lambda: [([_entry(q)], q, bound) for q in (dict(part, **{k: "다름"}) for k in NINE)],
         "fewer_evaluations_than_observed": lambda: [([_entry(part)], part, "≥ 4 · 미확인")],
-        "boolean_task_number": lambda: [([_entry(part, True)], None, bound)],
+        "boolean_task_number": lambda: [([e], None, bound) for e in (_entry(part, True), _entry(part, "5"), _entry(part, [5]), {k: v for k, v in _entry(part).items() if k != "task_id"})],
         "entry_twice": lambda: [([_entry(part), _entry(part)], part, bound)],
         "copies_differ_in_type": lambda: [([_entry(dict(part, n_nonfinite=1))], dict(part, n_nonfinite=True), bound)],
         "optimizer_event_without_a_number": lambda: [([_event(stage="optimize")], None, bound)],
         "worker_event_with_a_stage": lambda: [([_event("worker", "optimize")], None, bound)],
         "event_without_a_number_but_with_a_partial": lambda: [([_event(partial=part)], None, bound)],
-        "entry_is_not_a_dict": lambda: [(["글"], None, bound)],
+        "entry_is_not_a_dict": lambda: [(v, None, bound) for v in (["글"], None, {})],      # 항목이 dict 가 아님 · 목록 자체가 목록이 아님
         "malformed_lower_bound": lambda: [([_entry(part)], part, "3 이상")],
         "count_is_not_an_integer": lambda: [([_entry(q)], q, bound) for q in (dict(part, n_eval=3.0), dict(part, n_eval=True))],
     }[case]()
@@ -533,9 +537,9 @@ def test_t05_structural_partials_are_mapped(tmp_path, case):
 
 
 # ======================================================================== 판정기 v4 와 근거 폴더의 모형
-EVIDENCE = BMS / "evidence" / "reil_opts2_impl_correction_v6_20261230"
-PINNED = {                                                             # 정정 기록 §8 — 이 바이트일 때만 쓴다
-    "judge_model_v6.py": "a8b86b059c0bf471f72770421f400da92908438d203c58c5820d13c9d49a5d3a",
+EVIDENCE = BMS / "evidence" / "reil_opts2_impl_correction2_v6_20261231"
+PINNED = {                                                             # 정정 기록 2 의 표 — 이 바이트일 때만 쓴다
+    "judge_model_v6.py": "7908e2c1723b8bd3ce7d04d2c1c9b48032c1f74c7a73ac1339951261cf2dce29",
     "loop_v6.py": "1892acf12eff9dd6f7a60d478679c373978882826ac8d34ef427f7d9dc02caed",
     "field_table_v6.py": "4d25f267e2a0b5c165d053f3e783faaa8a470d9149b5ee8e4d5eed8febb4fc4b",
     "FIELD_TABLE_v6.json": "d4377605770d7f32779a4e9814fad16861e48d90d3c791eee97634d1b234d2d8",
@@ -914,7 +918,7 @@ def test_t05_synthetic_records_match_the_runner(tmp_path, kind):
     _judge_v4()
     J = _model()
     names = [n for n in J.NORMAL if (n == "waves_zero" or n.startswith("invalid_")) is (kind == "invalid")]
-    assert len(names) == {"valid": 175, "invalid": 21}[kind]
+    assert len(names) == {"valid": 174, "invalid": 22}[kind]
     wrong = []
     for i, name in enumerate(names):
         rec, heard = _normal(J, name)
@@ -1543,6 +1547,11 @@ def _registered(cases, new):
     return [(name, new[name], _written(want)) for name, want in cases if name in new and _written(want) != new[name]]
 
 
+def _fits(want, said) -> bool:
+    """칸 표의 답과 맞는가 — 표에 '읽지 못함' 으로 적힌 것은 받음이 아니기만 하면 되고, 이름이 적힌 것은 글자까지 같아야 한다 (그것을 '읽지 못함' 으로 답하면 틀린 것이다)."""
+    return said != "받음" if "읽지 못함" in want else said == want
+
+
 @pytest.mark.parametrize("part", ["accepts", "refuses", "unreadable"])
 def test_t05_judge_direct_cases(monkeypatch, fixed, part):
     """정상 기록 196 · 받지 않아야 하는 경우 837 · 깨진 파일 75 를 두 확인 함수에 바로 넣는다. 답 · 번호 · 이름 (등록한 것은 자리까지) 이 등록한 것과 같다."""
@@ -1611,7 +1620,7 @@ def test_t05_judge_on_a_longer_table(monkeypatch, fixed, part):
         want = F.as_registered(F.registered(table, jobs), jobs, late)
         for _, job in late:
             said, n = F.text(F.on_joined(job, functools.partial(judge, pin=J.PIN_JOINED))), n + 1
-            wrong += [] if said == want[job] else [(job, want[job], said)]
+            wrong += [] if _fits(want[job], said) else [(job, want[job], said)]
         assert (len({k for k, _ in late}), n, wrong) == (467, 934, [])
         F.BASE.clear()
     J.BASE.clear()
@@ -1682,7 +1691,7 @@ def test_t05_judge_one_field_changes(monkeypatch, fixed, name):
     wrong = []
     for job in by.get(name, []):
         said = F.text(F.outcome(job, judge))
-        if said != want[job]:
+        if not _fits(want[job], said):
             wrong.append((job, want[job], said))
     assert wrong == []
     if name == RECORDS[-1]:
@@ -2137,11 +2146,19 @@ def test_t06_front_identity(tmp_path, monkeypatch, case):
         assert len(asked) == (0 if case == "unknown_gen" else 1)        # 모르는 세대는 식별을 부르기 전에 거부한다
 
 
-def test_t06_c5_identity_needs_explicit_options():
-    """옵션을 빠뜨리고 식별을 부를 수 없다 — 기본값이 옛 세대로 돌아가지 않게."""
+def test_t06_c5_identity_needs_explicit_options(tmp_path, monkeypatch):
+    """옵션을 빠뜨리고 식별을 부를 수 없다 — 기본값이 옛 세대로 돌아가지 않게. C5 의 식별 명령은 제 옵션 (옛 세대) 을 적어 넘긴다."""
     assert inspect.signature(c5.env_identity).parameters["options"].default is inspect.Parameter.empty
     with pytest.raises(TypeError, match="options"):
         c5.env_identity(venv=sys.prefix, sealed=OLD_SEAL)
+    asked = []
+
+    def env_identity(**kw):
+        asked.append(kw)
+        return {"ok": True, "problems": [], "record": {}, "full_c6_check": "NOT_RUN"}
+    monkeypatch.setattr(c5, "env_identity", env_identity)
+    assert c5.cmd_identity(sys.prefix, tmp_path / "identity.json") == 0
+    assert [kw.get("options") for kw in asked] == [OLD_OPTIONS]
 
 
 BACK = {                                                               # 이름 → (봉인, 고침, 넘기는 옵션, 세대, 예외의 글에 있어야 하는 이름 — 없으면 받아들임)
@@ -2151,7 +2168,7 @@ BACK = {                                                               # 이름 
     "unknown_gen": (V2, None, NEW_OPTIONS, "cobyqa-opts-v9", "cobyqa-opts-v9"),
     "accepted_false": (V2, lambda t: t.update(accepted=False), NEW_OPTIONS, V2, "accepted"),
     "all_documented_false": (V2, lambda t: t.update(all_documented=False), NEW_OPTIONS, V2, "all_documented"),
-    "non_radius_option_differs": (V2, None, dict(NEW_OPTIONS, maxfev=1999), V2, "maxfev"),
+    "non_radius_option_differs": (V2, lambda t: t["options"]["maxfev"].update(planned="1999"), dict(NEW_OPTIONS, maxfev=1999), V2, "maxfev"),      # 봉인과는 같고 세대의 표와만 다르다
     "manifest_entry_differs": (V2, None, NEW_OPTIONS, V2, "MANIFEST"),
 }
 
@@ -2237,6 +2254,18 @@ def test_t06_prepare_a_writes_what_the_judge_expects(shelf_root, fixed):
                              execution_request_sha256=arg["--execution-request-sha256"], approval_section=arg["--approval-section"], work=arg["--work"], evidence=arg["--evidence"], out=arg["--out"],
                              t_a0=t_a0, clock=lambda: t_a0 + ready)
     assert binding["paths"]["evidence"] == str(shelf.ev) and prep["header"]["options"]["generation"] == V2
+    again, sealed, options = prep["options_now"], shelf.bms / "reil_c6_opts2_20261223" / "COBYQA_OPTIONS.json", prep["ctx"]["options"]
+    kept = sealed.read_bytes()
+    assert again() == prep["options_meta"] == {"generation": V2, "sealed_sha256": NEW_OPTIONS_SHA, "seal_manifest_sha256": NEW_SEAL_MANIFEST, "passed": RECEIVED}
+    sealed.write_bytes(kept + b" ")                                    # 끝의 확인은 봉인 파일과 실제로 넘긴 옵션을 정말로 다시 읽는다 — 시작 값을 그대로 돌려주지 않는다
+    with pytest.raises(c4a.C4AStop, match="MANIFEST"):
+        again()
+    sealed.write_bytes(kept)
+    options["maxfev"] = 1999
+    with pytest.raises(c4a.C4AStop, match="maxfev"):
+        again()
+    options["maxfev"] = 2000
+    assert again() == prep["options_meta"]
     rec, heard = _normal(J, "complete")
     rec = {k: shelf._moved(v) for k, v in rec.items() if k != "mat"}
     units = list(V.UNITS_A)
@@ -2280,8 +2309,8 @@ def test_t06_dry_entries_pass_the_generation(tmp_path, monkeypatch, entry):
 
 
 @pytest.mark.parametrize("gen, options, names", [(V1, OLD_OPTIONS, IMPL_V1), (V2, NEW_OPTIONS, IMPL_V2)], ids=["v1", "v2"])
-def test_t06_the_synthetic_call_uses_the_generation(monkeypatch, gen, options, names):
-    """봉인을 만들 때의 합성 호출에도 그 세대의 옵션을 넘긴다 — 봉인 파일에는 적히지 않아 바이트로는 드러나지 않는다."""
+def test_t06_the_synthetic_call_uses_the_generation(tmp_path, monkeypatch, gen, options, names):
+    """봉인을 만들 때의 합성 호출에도 그 세대의 옵션을 넘긴다 — 봉인 파일에는 적히지 않아 바이트로는 드러나지 않는다. 모르는 세대는 셋 모두 거부한다."""
     got = []
 
     def fake(fun, x0, **kw):
@@ -2292,6 +2321,12 @@ def test_t06_the_synthetic_call_uses_the_generation(monkeypatch, gen, options, n
     assert [(kw["options"], kw["method"]) for kw in got] == [(options, "COBYQA")] and {k: type(v) for k, v in got[0]["options"].items()} == {k: type(v) for k, v in options.items()}
     assert {k: v["planned"] for k, v in made["options"].items()} == {k: repr(v) for k, v in options.items()} and made["accepted"] is True
     assert sorted(Path(k).name for k in made["implementation_files_sha256"]) == names
+    for name, cheap in (("lock_text", lambda: "lock\n"), ("profile", lambda: {}), ("sobol", lambda out: {})):
+        monkeypatch.setattr(prof, name, cheap)
+    for call in (prof.cobyqa_options, functools.partial(prof.emit, tmp_path / "seal"), functools.partial(prof.check, OLD_SEAL)):
+        with pytest.raises(ValueError, match="cobyqa-opts-v9"):
+            call("cobyqa-opts-v9")
+    assert len(got) == 1 and not (tmp_path / "seal" / "MANIFEST.json").exists()
 
 
 def test_t06_dry_options_are_fixed():
@@ -2532,6 +2567,9 @@ def test_f4_judge_v4_keeps_the_old_items(tmp_path):
     old, new = V3.judge(empty, "phase_a", "§99"), V.judge(empty, "phase_a", "§99")
     assert [i for i in new["items"] if i["id"] not in NEW_ITEMS] == old["items"]
     assert new["answers"] == dict.fromkeys(NEW_ITEMS, "거부") and new["held"] == [] and new["execution_validity"] is False and new["handoff"] == []
+    tree = ast.walk(ast.parse(JUDGE_V4.read_text(encoding="utf-8")))    # 증거 폴더에서 홀로 도는 파일이다 — 표준 라이브러리만 쓰고 실행기의 함수를 가져다 쓰지 않는다
+    used = {name.partition(".")[0] for n in tree if isinstance(n, (ast.Import, ast.ImportFrom)) for name in ([a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or "."])}
+    assert used and used <= sys.stdlib_module_names, sorted(used - sys.stdlib_module_names)
 
 
 def test_f5_the_old_generation_is_kept():
@@ -2577,17 +2615,20 @@ def test_f6_implementation_requests_are_not_execution_requests(tmp_path, monkeyp
 META = {"generation": V2, "sealed_sha256": NEW_OPTIONS_SHA, "seal_manifest_sha256": NEW_SEAL_MANIFEST, "passed": RECEIVED}
 
 
-def _short_run(tmp, **over) -> tuple:
-    """unit 하나를 가짜 감시로 끝까지 돌린 실행 → (STORE_A, END_RECORD, HEADER, 반환)."""
-    prep = base._prep(tmp, [U0], _arrays(), **over)
+def _short_run(tmp, now=None, **over) -> tuple:
+    """unit 하나를 가짜 감시로 끝까지 돌린 실행 → (STORE_A, END_RECORD, HEADER, 반환). now(감시를 돌린 뒤인가) = 옵션을 다시 읽는 함수."""
     fake = base.FakeSupervise(base._complete_plan)
+    if now is not None:
+        over["options_now"] = lambda: now(bool(fake.calls))
+    prep = base._prep(tmp, [U0], _arrays(), **over)
     res = c4a.execute_a(prep, t_a0=0.0, clock=base._Clock(1.0), supervise=fake, disk_sample=base._disk_ok)
     run = prep["out"]
     return _json(run / "STORE_A.json"), _json(run / "END_RECORD.json"), _json(run / "HEADER.json"), res
 
 
 def test_f7_store_and_end_record_carry_the_options(tmp_path):
-    """옵션의 확인을 세 곳에 적는다 — `STORE_A` · `END_RECORD` · `HEADER` (+ maxfev). 옵션이 적히지 않은 옛 `STORE_A` 는 sha256 이 맞아도 읽지 않는다."""
+    """옵션의 확인을 세 곳에 적는다 — `STORE_A` · `END_RECORD` · `HEADER` (+ maxfev). 옵션이 적히지 않은 옛 `STORE_A` 는 sha256 이 맞아도 읽지 않는다. 게시할 때 옵션을 빠뜨릴 수 없고, 시작 값이 없는
+    실행은 무효다."""
     store, end, header, res = _short_run(tmp_path, options_meta=copy.deepcopy(META), options_now=lambda: copy.deepcopy(META), header={"options": dict(META, maxfev=2000)})
     options = store["options"]
     assert options == end["options"] == {k: v for k, v in header["options"].items() if k != "maxfev"} == META and end["options_error"] is None
@@ -2599,21 +2640,27 @@ def test_f7_store_and_end_record_carry_the_options(tmp_path):
     old.write_text(json.dumps(dict(store, schema="reil-c4a-store-a-v1")), encoding="utf-8")
     with pytest.raises(c4a.C4AStop, match="스키마"):
         c4a.load_store_a(old, _sha(old.read_bytes()))
+    assert inspect.signature(c4a.publish_store_a).parameters["options"].default is inspect.Parameter.empty
+    _, end, _, res = _short_run(tmp_path / "without", options_meta=None, options_now=lambda: None)
+    assert end["pre"]["problems"] == ["끝의 옵션 — 시작 값이 없다"] and res["validity"]["valid"] is False and res["handoff"]["units"] == []
 
 
 @pytest.mark.parametrize("case", ["changed", "unreadable"])
 def test_f7_options_read_again_at_the_end(tmp_path, case):
-    """끝에서 옵션이 달라졌거나 봉인을 읽지 못했다 — 예외 없이 끝 기록까지 쓰고, 까닭을 적고, 무효로 하고, 아무것도 넘기지 않는다."""
+    """끝에서 옵션이 달라졌거나 봉인을 읽지 못했다 — 예외 없이 끝 기록까지 쓰고, 까닭을 적고, 무효로 하고, 아무것도 넘기지 않는다. 감시를 돌리기 앞에는 시작 값 그대로였다 — 미리 읽어 둔 값을 끝에 적는
+    실행기는 여기서 떨어진다. 읽지 못한 때의 예외는 진짜 확인 함수가 내는 것 (`C4AStop`) 이다."""
     other = dict(META, seal_manifest_sha256="0" * 64)
 
-    def now():
+    def now(ran):
+        if not ran:
+            return copy.deepcopy(META)
         if case == "unreadable":
-            raise OSError("합성")
+            raise c4a.C4AStop("합성")
         return copy.deepcopy(other)
-    store, end, _, res = _short_run(tmp_path, options_meta=copy.deepcopy(META), options_now=now)
+    store, end, _, res = _short_run(tmp_path, now, options_meta=copy.deepcopy(META))
     error = end["options_error"]
-    assert (error, end["options"]) == ((None, other) if case == "changed" else ("OSError: 합성", None)) and store["options"] == META
-    assert end["pre"]["ok"] is False and end["pre"]["problems"] == ["끝의 옵션 — " + ("시작 값과 다르다" if case == "changed" else "OSError: 합성")]
+    assert (error, end["options"]) == ((None, other) if case == "changed" else ("C4AStop: 합성", None)) and store["options"] == META
+    assert end["pre"]["ok"] is False and end["pre"]["problems"] == ["끝의 옵션 — " + ("시작 값과 다르다" if case == "changed" else "C4AStop: 합성")]
     for v in (end["validity"], res["validity"]):
         assert v["valid"] is False and [r for r in v["reasons"] if r.startswith("사전 대조 — ") and "끝의 옵션" in r] == v["reasons"]
     assert res["handoff"]["units"] == end["handoff"]["units"] == [] and res["record"]["state"] == "COMPLETE"

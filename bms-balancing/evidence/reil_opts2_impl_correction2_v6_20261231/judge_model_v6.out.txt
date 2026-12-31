@@ -1,0 +1,1179 @@
+A. 정상 기록 196 — 받음 97 · 보류 99 · 거부 0. 거부가 없어야 하고, 보류는 `WAITS` 에 적은 것과 걸린 확인까지 같아야 하고, 저마다 제 이름이 말하는 일이 기록에 있어야 한다 (앞의 7 은 폴더 시험에도 쓴다 · invalid_ 와 waves_zero 는 무효인 실행의 앞뒤가 맞는 기록이다)
+  complete: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  no_call_row: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,271 · 미관측 9 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_no_call_partial: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 3 · 시작 안 함 119
+  rho_precondition: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  last_wave_not_started: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 128
+  first_wave_stop_no_call: start_match 받음 · options_binding 받음 · 대조 1 (관측 일치 0 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 3 · 시작 안 함 892
+  waves_zero: start_match 받음 · options_binding 받음 · 볼 행 없음
+  zero_denominator_rho_not_run: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  first_wave_stop_midway: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 301 (관측 일치 300 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 592
+  stopped_after_all_rows_finished: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  measurement_deadline: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  late_structural_after_the_deadline: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  partial_with_nan: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  first_notice_failed: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  stop_rule_event: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  two_partials: start_match 받음 · options_binding 받음 · 대조 1,031 (관측 일치 1,029 · 미관측 0 · 부분 기록 2, 그 가운데 미관측 0) · 돌려받지 못함 2 · 시작 안 함 119
+  partial_without_a_count: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 3 · 시작 안 함 119
+  stopped_in_reevaluation: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  stopped_by_an_unclassified_end: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  two_different_errors: start_match 받음 · options_binding 받음 · 대조 1,031 (관측 일치 1,029 · 미관측 0 · 부분 기록 2, 그 가운데 미관측 0) · 돌려받지 못함 2 · 시작 안 함 119
+  rule_event_before_a_partial: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  worker_event: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  wave_that_never_began: start_match 받음 · options_binding 받음 · 대조 1,024 (관측 일치 1,024 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 128
+  cost_stop: start_match 받음 · options_binding 받음 · 대조 1,032 (관측 일치 1,032 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 116
+  unit_over_900_s: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  memory_stop: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  late_memory_sample: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  dead_worker: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  dead_worker_with_a_long_text: start_match 받음 · options_binding 받음 · 대조 1,151 (관측 일치 1,151 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 0
+  slow_unit_in_a_stopped_wave: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  rows_without_a_witness: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  starts_without_a_value: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  own_start_returned_by_all_three: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  ratio_over_a_denominator_near_zero: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  unit_that_took_895_s: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 257 (관측 일치 256 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 636
+  last_task_seen_too_late: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  first_notice_came_after_the_stop: start_match 받음 · options_binding 받음 · 대조 1,027 (관측 일치 1,027 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 121
+  task_finished_just_after_the_stop: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,030 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  workers_saw_the_deadline_too: start_match 받음 · options_binding 받음 · 대조 1,033 (관측 일치 1,033 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 119
+  failed_memory_sample: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  memory_gap_during_a_disk_sample: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  cost_stop_when_a_unit_was_slow_too: start_match 받음 · options_binding 받음 · 대조 1,279 (관측 일치 1,279 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 0
+  rows_accepted_within_the_tolerance: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  rows_that_failed_early_together: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  row_cut_before_its_warnings: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  same_result_from_other_starts: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  many_rows_at_one_corner: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  optimizer_failed_after_the_ninth_evaluation: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  rows_that_failed_later_in_their_own_ways: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_after_an_early_failure_was_recorded: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  stopped_in_util: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  stopped_in_the_optimizer: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  row_stopped_in_the_evaluation_that_failed_in_the_others: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  notices_piled_up: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  error_read_long_after: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 701 (관측 일치 700 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 192
+  notices_lost_at_the_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 136 (관측 일치 136 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 757
+  notices_held_back_at_the_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 441 (관측 일치 441 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 452
+  dead_worker_while_the_others_went_on: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 744 (관측 일치 744 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 149
+  request_path_written_another_way: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  ledger_grew_after_the_precheck: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  warnings_of_another_environment: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_disk_stop: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_output_over_the_limit_in_a_wave: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_rule_error: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_bad_wall_time: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_two_bad_wall_times: start_match 받음 · options_binding 받음 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_format_error: start_match 받음 · options_binding 받음 · 대조 1,043 (관측 일치 1,043 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 105
+  invalid_process_left_behind: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_queue_left_unread: start_match 받음 · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_child_killed_at_the_limit: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_output_over_the_limit_after_a_wave: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_disk_check_failed_after_a_wave: start_match 받음 · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_input_changed_at_the_end: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_arrays_changed_at_the_end: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_inputs_not_read_again_at_the_end: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_returned_too_late: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_too_large_after_the_end_record: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_too_late_after_the_end_record: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_too_large_and_too_late_after_the_end_record: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  launcher_size_check_failed: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  launcher_postcheck_failed: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  returned_just_before_the_cleaning_deadline: start_match 보류 12 launcher_copy (정리 마감) · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 128
+  notice_held_back_after_a_rest: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 411 (관측 일치 411 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 482
+  first_notice_of_a_late_worker_held_back: start_match 받음 · options_binding 받음 · 대조 1,051 (관측 일치 1,051 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 98
+  rows_without_labels: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  worker_held_by_one_task_until_a_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 508 (관측 일치 508 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 384
+  unit_of_895_s_in_a_wave_that_ended: start_match 보류 4 unit_verdict (900 s 바로 아래) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  first_unit_lost_a_row_before_a_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 299 (관측 일치 299 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 5 · 시작 안 함 592
+  late_memory_sample_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 300 (관측 일치 300 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 592
+  failed_memory_sample_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 300 (관측 일치 300 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 592
+  memory_gap_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 300 (관측 일치 300 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 592
+  failed_disk_sample_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 300 (관측 일치 300 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 592
+  stop_rule_event_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 300 (관측 일치 300 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 592
+  worker_event_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 300 (관측 일치 300 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 592
+  deadline_with_one_unit_left: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 892 (관측 일치 892 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 0
+  deadline_during_a_memory_sample_with_one_unit_left: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 892 (관측 일치 892 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 0
+  deadline_during_a_disk_sample_with_one_unit_left: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 892 (관측 일치 892 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 0
+  cost_stop_after_two_units: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 256 (관측 일치 256 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 636
+  unit_first_seen_whole_after_900_s: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 896 (관측 일치 896 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  only_the_last_unit_left_whole: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 890 (관측 일치 890 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 6 · 시작 안 함 0
+  late_first_memory_sample_after_a_whole_wave: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  late_first_disk_sample_after_a_whole_wave: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  finished_notice_sent_late: start_match 보류 13 loop_relation (완료 통지가 늦은 정도) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  worker_born_late: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  error_notice_held_back: start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  watch_froze_into_the_deadline: start_match 보류 13 loop_relation (마지막 표본 뒤) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  worker_fell_at_the_exit: start_match 보류 13 loop_relation (스스로 끝난 작업자의 코드) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  workers_left_slowly: start_match 보류 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  workers_left_slowly_after_a_stop: start_match 보류 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  invalid_queue_broken_after_everyone_left: start_match 보류 13 loop_relation (깨진 큐) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  row_without_its_line: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  words_that_are_not_of_a_row: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  watch_file_counted_twice: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_words_before_the_end_record: start_match 보류 13 output_size (끝 기록을 쓰기 전) + 13 output_size (돌아온 행의 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  evaluation_with_fifteen_warnings: start_match 보류 6 row_type (경고와 평가 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  another_text_among_the_warnings: start_match 보류 6 row_type (경고와 평가 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  partial_with_a_warning_less: start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  more_processor_time_than_time: start_match 보류 6 row_type (프로세서 시간) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  pairs_of_starts_at_four_points: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  launcher_waited_70_s_longer: start_match 보류 12 launcher_copy (기다린 시간의 위쪽) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  precheck_of_320_s: start_match 보류 12 launcher_copy (기다리는 한도의 아래쪽) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  memory_counted_in_two_ways: start_match 보류 12 launcher_copy (메모리) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  memory_error_before_the_first_count: start_match 보류 7 partial_no_call_error (세기 앞의 메모리 오류) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 1) · 돌려받지 못함 3 · 시작 안 함 119
+  records_written_70_s_later: start_match 보류 12 deadline_copy (마지막 반환 뒤) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  run_started_2_s_after_its_header: start_match 보류 12 deadline_copy (준비의 끝의 위쪽) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  reevaluation_failed_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  reevaluation_of_a_ratio_failed_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  data_of_another_library: start_match 보류 12 header_copy (읽은 자료의 지문) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  start_of_a_worker_lost_in_the_queue: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  invalid_finished_notice_lost_in_the_queue: start_match 보류 4 missing_stop (끝나지 않은 작업) + 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,279 (관측 일치 1,279 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 0
+  both_notices_of_a_task_lost_in_the_queue: start_match 보류 4 missing_stop (끝나지 않은 작업) + 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,151 (관측 일치 1,151 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 1
+  last_word_of_a_worker_lost_in_the_queue: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  return_notice_lost_in_the_queue: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  notices_lost_while_they_piled_up: start_match 보류 13 loop_relation (빠진 통지) + 13 output_size (돌아온 행의 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  worker_that_could_not_say_a_word: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,024 (관측 일치 1,024 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 125
+  both_notices_of_a_task_lost_before_a_stop: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,059 (관측 일치 1,059 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 89
+  start_of_a_worker_lost_before_it_died: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,028 (관측 일치 1,028 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 121
+  last_row_lost_before_the_deadline_was_seen: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,032 (관측 일치 1,032 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 119
+  start_of_a_late_worker_lost_at_the_stop: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,027 (관측 일치 1,027 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 122
+  last_task_lost_before_the_deadline_was_seen: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,033 (관측 일치 1,033 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 119
+  last_row_lost_just_after_the_stop: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  worker_broke_after_it_saw_the_deadline: start_match 받음 · options_binding 받음 · 대조 1,033 (관측 일치 1,033 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 119
+  memory_error_before_the_first_warning_was_kept: start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  memory_error_while_the_cells_were_filled: start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  linear_algebra_failed_in_an_early_evaluation: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 390 (관측 일치 389 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 503
+  linear_algebra_failed_in_the_first_evaluation: start_match 받음 · options_binding 받음 · 대조 4 (관측 일치 3 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 889
+  rows_that_came_back_in_rare_ways: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  failures_in_linear_algebra_left_in_the_rows: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  values_lost_before_the_failures: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_just_after_a_value_was_lost: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  one_value_not_finite_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  rule_failed_twice: start_match 보류 9 rule_record (tick 이 없는 부름) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  rule_failed_twice_after_closing_a_unit: start_match 보류 9 rule_record (tick 이 없는 부름) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 129 (관측 일치 129 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 763
+  rule_failed_twice_after_telling_a_slow_unit: start_match 보류 9 rule_record (tick 이 없는 부름) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  one_more_word_after_the_last_end: start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  one_more_word_before_the_last_end: start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  error_and_one_more_word: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  four_errors_and_four_more_words: start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) · options_binding 받음 · 대조 1,033 (관측 일치 1,029 · 미관측 0 · 부분 기록 4, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 119
+  failure_named_like_a_stop: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  label_failure_named_like_a_stop: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stop_named_like_an_ordinary_failure: start_match 보류 7 entry_form (오류의 이름) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  row_misjudged_for_lack_of_memory: start_match 보류 9 rule_record (판정 함수의 메모리 오류) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  row_misjudged_in_the_first_wave: start_match 보류 9 rule_record (판정 함수의 메모리 오류) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 304 (관측 일치 304 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 588
+  row_judged_again_for_lack_of_memory: start_match 보류 9 rule_record (판정 함수의 메모리 오류) · options_binding 받음 · 대조 1,028 (관측 일치 1,028 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 120
+  failed_row_judged_again_for_lack_of_memory: start_match 보류 9 rule_record (판정 함수의 메모리 오류) · options_binding 받음 · 대조 1,028 (관측 일치 1,028 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 120
+  two_rows_judged_again_in_the_first_wave: start_match 보류 9 rule_record (판정 함수의 메모리 오류) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 304 (관측 일치 304 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 588
+  bounds_of_a_row_refused_for_lack_of_memory: start_match 보류 7 twin_rows (불리지 않음) · options_binding 받음 · 대조 1,280 (관측 일치 1,279 · 미관측 1 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  sample_missing_from_the_summary: start_match 보류 9 resources_copy (표본의 요약) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  last_word_left_unread: start_match 보류 9 stop_text (다 읽지 못한 큐) · options_binding 받음 · 대조 1,277 (관측 일치 1,277 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 0
+  completion_not_compared_before_the_end_record: start_match 보류 8 handoff_list (완료 대조의 메모리 오류) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  completion_not_compared_after_the_end_record: start_match 보류 8 handoff_list (완료 대조의 메모리 오류) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  completion_of_an_unfinished_unit_not_compared: start_match 보류 8 handoff_list (완료 대조의 메모리 오류) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  number_told_by_its_type_in_a_slow_unit: start_match 보류 9 stop_text (수 대신 적힌 이름) · options_binding 받음 · 대조 1,029 (관측 일치 1,029 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 119
+  number_told_by_its_type_in_a_cost_stop: start_match 보류 9 stop_text (수 대신 적힌 이름) · options_binding 받음 · 대조 1,032 (관측 일치 1,032 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 4 · 시작 안 함 116
+  number_told_by_its_type_in_a_wave_not_started: start_match 보류 9 stop_text (수 대신 적힌 이름) · options_binding 받음 · 대조 1,152 (관측 일치 1,152 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 128
+  stopped_after_a_failure_named_like_a_stop: start_match 보류 7 partial_type (오류의 이름) · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  returned_beside_a_number_that_nothing_gives: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  start_returned_by_two_objectives: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  evaluated_again_a_little_closer: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_in_the_last_evaluation: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  disk_sample_over_the_limit_left_uncounted: start_match 보류 9 post_items (세지 않은 용량 표본) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  rows_that_never_saw_a_value: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  values_beside_the_points_that_failed: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  reevaluation_failed_at_a_point_that_had_failed: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  value_at_a_second_point_that_was_never_evaluated: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  converged_a_hair_over_the_tolerance: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_a_hair_inside_the_tolerance: start_match 받음 · options_binding 받음 · 대조 1,030 (관측 일치 1,029 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  partials_that_came_back_to_the_points_of_other_rows: start_match 받음 · options_binding 받음 · 대조 1,033 (관측 일치 1,029 · 미관측 0 · 부분 기록 4, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 119
+  stopped_where_other_rows_had_a_value: start_match 받음 · options_binding 받음 · 대조 1,036 (관측 일치 1,033 · 미관측 0 · 부분 기록 3, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 115
+  linear_algebra_failed_in_the_second_evaluation: start_match 받음 · options_binding 받음 · 대조 8 (관측 일치 7 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 885
+  better_value_than_the_ninth_that_was_closer: start_match 받음 · options_binding 받음 · 대조 1,280 (관측 일치 1,280 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  stopped_after_the_value_was_recalculated: start_match 받음 · options_binding 받음 · 대조 1,032 (관측 일치 1,029 · 미관측 0 · 부분 기록 3, 그 가운데 미관측 0) · 돌려받지 못함 1 · 시작 안 함 119
+  linear_algebra_failed_before_the_better_value: start_match 받음 · options_binding 받음 · 대조 12 (관측 일치 11 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 881
+  linear_algebra_failed_where_a_closer_point_was_worse: start_match 받음 · options_binding 받음 · 대조 17 (관측 일치 16 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 876
+  ratio_of_a_partial_that_multiplies_back_to_less_than_its_part: start_match 받음 · options_binding 받음 · 대조 1,034 (관측 일치 1,033 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 115
+B. 참이 아니거나 앞뒤가 어긋난 기록 942 — 받음 0 · 보류 135 · 거부 807. 적힌 항목만 참이 아니고 답 · 번호 · 이름 (보류는 걸린 확인 전부) 이 맞아야 한다 ([ ] 안은 바꾼 기록 · 파일의 sha256 은 그 뒤에 맞춘다)
+  폴더의 사본으로도 보는 것 40 — 받음 0 · 보류 1 · 거부 39
+    box_file: start_match 거부 1 box_file · options_binding 받음 [재료]
+    npy_file: start_match 거부 1 npy_files (봉인 MANIFEST) · options_binding 받음 [재료]
+    arrays_manifest: start_match 거부 1 arrays_manifest · options_binding 받음 [재료]
+    unit_hidden_wrong_reason: start_match 거부 2 not_run_reason (J_V · J_D) · options_binding 받음 [기록을 다시 만듦]
+    unit_hidden_data_gate: start_match 거부 2 not_run_reason (J_V · J_D) · options_binding 받음 [기록을 다시 만듦]
+    rho_hidden: start_match 거부 2 rho_not_run_without_cause · options_binding 받음 [기록을 다시 만듦]
+    rho_hidden_before_the_stop: start_match 거부 2 rho_not_run_without_cause · options_binding 받음 [기록을 다시 만듦]
+    supervisor_x0: start_match 거부 4 line_plan (task_run_x0) · options_binding 받음 [SUPERVISOR_A]
+    pair_swap: start_match 거부 5 row_identity (run_id) · options_binding 받음 [STORE_A · ROWS_A]
+    unit_swap: start_match 거부 5 task_order · options_binding 받음 [STORE_A · ROWS_A]
+    row_order_in_unit: start_match 거부 5 task_order · options_binding 받음 [STORE_A · ROWS_A]
+    duplicate_row: start_match 거부 5 task_order · options_binding 받음 [STORE_A · ROWS_A]
+    missing_row: start_match 거부 5 task_order · options_binding 받음 [STORE_A · ROWS_A]
+    rows_a_only: start_match 거부 5 rows_copy · options_binding 받음 [ROWS_A]
+    x_base_and_x_first_changed: start_match 거부 6 start_value (x_base) · options_binding 받음 [STORE_A · ROWS_A]
+    x_first_only: start_match 거부 6 first_call (값) · options_binding 받음 [STORE_A · ROWS_A]
+    moved_flag_only: start_match 거부 6 start_value (start_moved) · options_binding 받음 [STORE_A · ROWS_A]
+    no_call_with_value: start_match 거부 6 no_call_value · options_binding 받음 [STORE_A · ROWS_A]
+    no_call_without_note: start_match 거부 6 no_call_note · options_binding 받음 [STORE_A · ROWS_A]
+    evaluated_without_value: start_match 거부 6 first_call (형) · options_binding 받음 [STORE_A · ROWS_A]
+    partial_x_base_and_x_first_changed: start_match 거부 7 partial_start_value (x_base) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_missing_in_row: start_match 거부 7 pair (두 사본이 같음) · options_binding 받음 [STORE_A · ROWS_A]
+    partial_missing_in_line: start_match 거부 7 pair (행마다 항목 하나) · options_binding 받음 [SUPERVISOR_A]
+    partial_no_call_with_value: start_match 거부 7 partial_no_call_value · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unit_never_observed: start_match 보류 8 handoff_unobserved · options_binding 받음 [기록을 다시 만듦]
+    seal_manifest: start_match 거부 1 seal_manifest · options_binding 거부 1 seal_manifest [재료]
+    options_file: start_match 받음 · options_binding 거부 1 options_file (적어 둔 값) [재료]
+    planned_value: start_match 받음 · options_binding 거부 2 planned [STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK · 재료 · 고정값 둘]
+    documented_false: start_match 받음 · options_binding 거부 2 documented [STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK · 재료 · 고정값 둘]
+    accepted_false: start_match 받음 · options_binding 거부 2 accepted [STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK · 재료 · 고정값 둘]
+    implementation_names: start_match 받음 · options_binding 거부 2 implementation [STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK · 재료 · 고정값 둘]
+    header_options: start_match 받음 · options_binding 거부 3 meta (HEADER) [HEADER]
+    store_options: start_match 받음 · options_binding 거부 3 meta (STORE_A) [STORE_A]
+    end_options: start_match 받음 · options_binding 거부 3 meta (END_RECORD) [END_RECORD]
+    one_value_everywhere: start_match 받음 · options_binding 거부 3 meta (HEADER) [STORE_A · ROWS_A · HEADER · END_RECORD]
+    header_generation: start_match 받음 · options_binding 거부 4 identity (세대) [HEADER]
+    store_schema_v1: start_match 받음 · options_binding 거부 5 schema (STORE_A) [STORE_A]
+    end_schema_v1: start_match 받음 · options_binding 거부 5 schema (END_RECORD) [END_RECORD]
+    one_row: start_match 받음 · options_binding 거부 6 row_options [STORE_A · ROWS_A]
+    one_partial: start_match 받음 · options_binding 거부 6 partial_options [STORE_A · ROWS_A · SUPERVISOR_A]
+  확인 함수를 바로 불러서만 보는 것 49 — 받음 0 · 보류 2 · 거부 47
+    no_call_but_converged: start_match 거부 6 no_call_termination · options_binding 받음 [기록을 다시 만듦]
+    data_unit_hidden_alone: start_match 거부 2 not_run_reason (J_V · J_D) · options_binding 받음 [기록을 다시 만듦]
+    rho_run_on_a_zero_denominator: start_match 거부 2 rho_run_without_precondition · options_binding 받음 [STORE_A · ROWS_A]
+    denominator_changed: start_match 거부 2 rho_denominators (값) · options_binding 받음 [STORE_A]
+    call_flag_only: start_match 거부 4 uncalled_line (까닭 = 중지) · options_binding 받음 [SUPERVISOR_A]
+    partial_task_id_changed: start_match 거부 7 partial_identity (task_id) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_count_erased: start_match 거부 7 partial_eval_bound · options_binding 받음 [STORE_A · ROWS_A]
+    rule_maxfev: start_match 거부 13 loop_relation (비용의 투영) · options_binding 거부 3 maxfev (RULE_A.rules) [RULE_A]
+    record_file_changed_later: start_match 거부 1 record_files (STORE_A.json) · options_binding 거부 1 record_files (STORE_A.json) [재료]
+    waves_zero_without_the_deadline: start_match 거부 2 waves_zero (준비가 마감을 넘김) · options_binding 받음 [END_RECORD]
+    waves_zero_with_leftovers: start_match 거부 2 waves_zero (모두 비었음) · options_binding 받음 [STORE_A]
+    deadline_flag_with_waves: start_match 거부 2 waves_zero (wave 가 있으면 준비가 마감 안) · options_binding 받음 [END_RECORD]
+    stop_only_in_the_last_line: start_match 거부 2 stop (끝 기록과 같음) · options_binding 받음 [기록을 다시 만듦]
+    stop_in_an_earlier_line: start_match 거부 2 stop (마지막 줄에만) · options_binding 받음 [SUPERVISOR_A]
+    stop_without_a_cause: start_match 거부 2 stop (까닭이 있음) · options_binding 받음 [기록을 다시 만듦]
+    stop_seen_by_the_monitor_only: start_match 거부 2 stop (감시의 중지와 같음) · options_binding 받음 [SUPERVISOR_A]
+    unknown_name_among_the_not_run: start_match 거부 2 not_run_reason (표 밖의 이름) · options_binding 받음 [STORE_A]
+    rho_hidden_as_a_gate: start_match 거부 2 not_run_reason (ρ) · options_binding 받음 [STORE_A]
+    denominator_for_a_rho_that_did_not_run: start_match 거부 2 rho_denominators (이름) · options_binding 받음 [STORE_A]
+    rho_value_does_not_follow_the_denominators: start_match 거부 2 rho_value · options_binding 받음 [STORE_A · ROWS_A]
+    next_task_id_is_short: start_match 거부 3 next_task_id · options_binding 받음 [STORE_A]
+    one_line_missing: start_match 거부 4 line_count · options_binding 받음 [SUPERVISOR_A · RULE_A · END_RECORD]
+    call_flag_and_count: start_match 거부 4 uncalled_line (까닭 = 중지) · options_binding 거부 3 rule_wave (차례) [SUPERVISOR_A · RULE_A · END_RECORD]
+    uncalled_wave_marked_as_called: start_match 거부 4 called_line (칸의 이름) · options_binding 거부 3 rule_wave (한 wave 에 규칙 하나) [SUPERVISOR_A · RULE_A · END_RECORD]
+    uncalled_line_with_a_structural_list: start_match 거부 4 uncalled_line (칸의 이름) · options_binding 받음 [SUPERVISOR_A]
+    finished_rows_in_an_uncalled_wave: start_match 거부 4 uncalled_line (칸의 이름) · options_binding 받음 [SUPERVISOR_A · RULE_A · END_RECORD]
+    unfinished_rows_without_a_stop: start_match 거부 4 row_reason · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · END_RECORD]
+    finished_unit_marked_incomplete: start_match 거부 4 unit_verdict (미완 표시) · options_binding 받음 [SUPERVISOR_A]
+    call_count_only: start_match 거부 4 call_counts (부른 수) · options_binding 거부 3 maxfev (규칙 기록의 수) [END_RECORD]
+    rows_of_a_unit_that_did_not_run: start_match 거부 5 unit_set · options_binding 받음 [STORE_A]
+    true_in_x_base: start_match 거부 6 start_type (x_base) · options_binding 받음 [STORE_A · ROWS_A]
+    true_in_x_first: start_match 거부 6 first_call (형) · options_binding 받음 [STORE_A · ROWS_A]
+    partial_x0_changed: start_match 거부 7 partial_identity (x0) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_copies_differ_in_type: start_match 거부 7 pair (두 사본이 같음) · options_binding 받음 [SUPERVISOR_A]
+    entry_twice: start_match 거부 7 pair (행마다 항목 하나) · options_binding 받음 [SUPERVISOR_A]
+    entry_number_is_true: start_match 거부 7 entry_task (번호의 형) · options_binding 받음 [기록을 다시 만듦]
+    entry_for_a_task_of_an_earlier_wave: start_match 거부 7 entry_task (그 wave 의 작업) · options_binding 받음 [SUPERVISOR_A]
+    partial_on_a_finished_row: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    entry_moved_to_an_earlier_line: start_match 거부 4 missing_stop (구조 사건) · options_binding 받음 [SUPERVISOR_A]
+    entry_without_partial: start_match 거부 7 entry_partial · options_binding 받음 [SUPERVISOR_A]
+    returned_partial_without_a_number: start_match 거부 7 entry_task (번호 없는 항목의 꼴) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    returned_partial_erased_everywhere: start_match 거부 7 structural_missing · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    finished_unit_dropped_from_the_handoff: start_match 거부 8 handoff_list (인계) · options_binding 받음 [END_RECORD]
+    unfinished_unit_in_the_handoff: start_match 거부 8 handoff_list (인계) · options_binding 받음 [END_RECORD]
+    nothing_checked: start_match 보류 8 nothing_checked · options_binding 받음 [기록을 다시 만듦]
+    first_wave_not_started: start_match 보류 8 nothing_checked · options_binding 받음 [기록을 다시 만듦]
+    all_documented_false: start_match 받음 · options_binding 거부 2 all_documented [STORE_A · HEADER · IDENTITY · END_RECORD · META · PRECHECK · 재료 · 고정값 둘]
+    options_error_without_a_field: start_match 받음 · options_binding 거부 3 options_error [END_RECORD]
+    identity_with_problems: start_match 받음 · options_binding 거부 4 identity (문제 없음) [HEADER]
+  v4 에서 더한 것 60 — 받음 0 · 보류 1 · 거부 59
+    returned_partial_made_an_unnumbered_event: start_match 거부 7 entry_task (번호 없는 항목의 꼴) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    returned_partial_made_a_worker_event: start_match 거부 7 structural_reason · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    first_of_two_events_erased: start_match 거부 7 structural_reason · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    reason_replaced_except_in_the_rows: start_match 거부 4 row_reason · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · END_RECORD]
+    over_900_s_called_within: start_match 거부 4 unit_verdict (행의 시각) · options_binding 받음 [SUPERVISOR_A · END_RECORD]
+    over_900_s_called_within_and_the_check_erased: start_match 거부 4 unit_verdict (행의 시각) · options_binding 받음 [SUPERVISOR_A · END_RECORD]
+    over_900_s_without_its_post_check: start_match 거부 4 post_checks (P5) · options_binding 받음 [SUPERVISOR_A]
+    rules_of_two_waves_swapped: start_match 거부 9 rule_copy (waves 의 칸) · options_binding 거부 3 rule_wave (차례) [RULE_A]
+    rule_of_one_wave_written_twice: start_match 받음 · options_binding 거부 3 rule_wave (한 wave 에 규칙 하나) [RULE_A]
+    nan_component_in_a_valid_rho_row: start_match 거부 2 valid_value · options_binding 받음 [STORE_A · ROWS_A]
+    nan_value_in_a_denominator_unit: start_match 거부 2 valid_value · options_binding 받음 [STORE_A · ROWS_A]
+    partial_count_is_text: start_match 거부 7 partial_type (수와 경고) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    called_with_59_s_left: start_match 거부 4 line_time (부르는 조건) · options_binding 받음 [기록을 다시 만듦]
+    bad_wall_time_in_a_row: start_match 거부 4 unit_verdict (행의 시각) · options_binding 받음 [STORE_A · ROWS_A]
+    bad_wall_time_without_its_post_check: start_match 거부 4 post_checks (P4) · options_binding 받음 [SUPERVISOR_A]
+    unknown_row_state: start_match 거부 5 row_state · options_binding 받음 [STORE_A · ROWS_A]
+    started_row_without_a_start_time: start_match 거부 5 row_form · options_binding 받음 [STORE_A · ROWS_A]
+    solver_error_with_a_result: start_match 거부 6 row_result · options_binding 받음 [STORE_A · ROWS_A]
+    witness_against_the_residuals: start_match 거부 6 row_witness (증인) · options_binding 받음 [STORE_A · ROWS_A]
+    class_against_the_residuals: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [STORE_A · ROWS_A]
+    reason_replaced_everywhere: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    sample_over_the_limit_erased: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    remaining_time_reworded_everywhere: start_match 거부 9 stop_text (남은 시간) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    post_check_count_reworded_everywhere: start_match 거부 9 stop_text (사후 검사) · options_binding 받음 [STORE_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    process_left_behind_erased: start_match 거부 9 post_items · options_binding 받음 [SUPERVISOR_A]
+    sample_summary_changed_in_both: start_match 보류 9 resources_copy (표본의 요약) · options_binding 받음 [RESOURCES · OPERATION]
+    cost_projection_changed_in_both: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [RULE_A]
+    unit_closed_before_its_last_row: start_match 거부 9 rule_record (closed_units) · options_binding 받음 [RULE_A]
+    gate_reason_reworded_everywhere: start_match 거부 10 not_run_text (J_Vs) · options_binding 받음 [STORE_A · COUNTS · END_RECORD]
+    rho_reason_reworded_everywhere: start_match 거부 10 not_run_text (ρ) · options_binding 받음 [STORE_A · COUNTS · OPERATION · END_RECORD]
+    event_erased_and_renumbered: start_match 거부 10 store_copy (events) · options_binding 받음 [STORE_A]
+    start_count_changed_in_both: start_match 거부 11 integrity_copy (units) · options_binding 받음 [STORE_A · ROW_INTEGRITY_A]
+    run_count_changed_in_both: start_match 거부 11 counts_copy (executed_runs) · options_binding 받음 [COUNTS · END_RECORD]
+    late_return_called_valid: start_match 거부 12 valid_pieces (유효성) · options_binding 받음 [END_RECORD · RUN_A · META]
+    changed_input_not_listed: start_match 거부 12 identity_copy (changed) · options_binding 받음 [IDENTITY]
+    arrays_changed_at_the_end_not_told: start_match 거부 12 arrays_copy (IDENTITY.end) · options_binding 받음 [IDENTITY]
+    seal_changed_at_the_end: start_match 받음 · options_binding 거부 3 meta (END_RECORD) [기록을 다시 만듦]
+    seal_changed_at_the_end_not_told: start_match 거부 12 identity_copy (changed) · options_binding 거부 3 meta (END_RECORD) [기록을 다시 만듦]
+    seal_changed_at_the_end_but_the_options_as_before: start_match 받음 · options_binding 거부 4 seal_copy (IDENTITY.end) [기록을 다시 만듦]
+    options_not_read_again_at_the_end: start_match 받음 · options_binding 거부 3 meta (END_RECORD) [기록을 다시 만듦]
+    deadline_moved_in_all_three: start_match 거부 12 deadline_copy (식) · options_binding 받음 [HEADER · OPERATION · END_RECORD]
+    recording_began_late_without_a_wave: start_match 거부 12 deadline_copy (wave 0 의 t_rec0) · options_binding 받음 [HEADER · OPERATION · END_RECORD]
+    no_wave_although_the_preparation_was_in_time: start_match 거부 12 prep_time (END_RECORD) · options_binding 받음 [HEADER · OPERATION · END_RECORD]
+    returned_point_moved_out_of_the_box: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    uncalled_line_with_samples: start_match 거부 4 uncalled_line (칸의 이름) · options_binding 받음 [SUPERVISOR_A]
+    called_line_without_its_exit_codes: start_match 거부 4 called_line (칸의 이름) · options_binding 받음 [SUPERVISOR_A]
+    wave_returned_before_it_began: start_match 거부 4 line_time (차례) · options_binding 받음 [SUPERVISOR_A · OPERATION]
+    wave_returned_before_the_watch_stopped: start_match 거부 9 stop_text (멈춘 뒤에 돌아옴) · options_binding 받음 [SUPERVISOR_A · OPERATION]
+    time_limit_changed_in_one_approval_copy: start_match 거부 12 approval_copy (HEADER.approval) · options_binding 받음 [HEADER]
+    gate_voltage_changed: start_match 거부 12 header_copy (P0 와 견준 수) · options_binding 받음 [HEADER]
+    input_already_different_at_the_start: start_match 거부 12 identity_copy (시작의 입력) · options_binding 받음 [HEADER · IDENTITY]
+    failed_input_check_called_equal: start_match 거부 12 identity_copy (기대값과의 비교) · options_binding 받음 [IDENTITY]
+    output_over_the_limit_called_complete: start_match 거부 12 run_a_copy (validity) · options_binding 받음 [RUN_A]
+    size_check_failed_but_the_stage_is_complete: start_match 거부 12 launcher_copy (stage 의 여섯) · options_binding 받음 [META]
+    precheck_failed_but_the_run_was_handed_over: start_match 거부 12 launcher_copy (stage 의 여섯) · options_binding 받음 [PRECHECK]
+    started_row_in_a_wave_that_was_not_called: start_match 거부 4 uncalled_line (행이 모두 시작 안 함) · options_binding 받음 [STORE_A · ROWS_A]
+    evaluation_count_is_not_an_integer: start_match 거부 6 eval_count · options_binding 받음 [기록을 다시 만듦]
+    span_of_the_long_unit_changed_in_both: start_match 거부 9 post_items · options_binding 받음 [SUPERVISOR_A · RULE_A]
+    integrity_called_bad_in_all_three: start_match 거부 11 integrity_copy (ok) · options_binding 받음 [STORE_A · ROW_INTEGRITY_A · END_RECORD]
+    missing_columns_listed_for_a_good_row: start_match 거부 11 integrity_copy (structural) · options_binding 받음 [STORE_A · ROW_INTEGRITY_A]
+  v5 에서 더한 것 211 — 받음 0 · 보류 52 · 거부 159
+    rule_event_after_a_partial: start_match 거부 7 entry_task (규칙의 사건은 맨 앞에 하나) · options_binding 받음 [SUPERVISOR_A]
+    second_partial_replaced_by_a_rule_event: start_match 거부 7 entry_task (규칙의 사건은 맨 앞에 하나) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    undetermined_only_in_the_rule_record: start_match 거부 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5) · options_binding 받음 [STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    undetermined_everywhere_but_the_rule_record: start_match 거부 4 post_checks (P5) · options_binding 받음 [SUPERVISOR_A]
+    undetermined_with_its_post_check_but_not_in_the_basis: start_match 거부 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5) · options_binding 받음 [SUPERVISOR_A · RULE_A · OPERATION · END_RECORD]
+    format_error_in_a_tick_without_a_finished_row: start_match 거부 13 loop_relation (tick 의 셈) · options_binding 받음 [RULE_A]
+    nine_samples_before_the_projection: start_match 거부 13 loop_relation (비용의 투영) · options_binding 받음 [RULE_A]
+    time_of_the_last_tick_moved: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [RULE_A]
+    request_sha256_in_the_two_nested_copies: start_match 거부 14 argv_copy (--execution-request-sha256) · options_binding 받음 [HEADER · PRECHECK]
+    second_seal_argument_in_the_launcher_record: start_match 받음 · options_binding 거부 4 argv_form (launcher 가 띄운 명령 = 자식이 적은 명령) [META]
+    second_seal_argument_in_both: start_match 받음 · options_binding 거부 4 argv_form (인자 열넷이 정해진 차례대로 한 번씩) [HEADER · META]
+    second_seal_argument_with_an_equals_sign: start_match 받음 · options_binding 거부 4 argv_form (launcher 가 띄운 명령 = 자식이 적은 명령) [META]
+    request_sha256_argument_in_both: start_match 거부 14 argv_copy (--execution-request-sha256) · options_binding 받음 [HEADER · META]
+    request_sha256_argument_in_the_launcher_record: start_match 받음 · options_binding 거부 4 argv_form (launcher 가 띄운 명령 = 자식이 적은 명령) [META]
+    sources_sha256_in_the_header: start_match 거부 14 argv_copy (--sources-sha256) · options_binding 받음 [HEADER]
+    worker_four: start_match 거부 13 loop_relation (작업자의 번호) · options_binding 받음 [SUPERVISOR_A]
+    deadline_seen_before_a_finished_task: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [SUPERVISOR_A]
+    run_called_valid_after_it_grew_too_large: start_match 거부 12 run_a_copy (validity) · options_binding 받음 [RUN_A · META]
+    memory_sample_began_before_the_rule_of_the_round_before: start_match 거부 13 loop_relation (표본의 차례) · options_binding 받음 [SUPERVISOR_A]
+    disk_sample_lost: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    tick_lost: start_match 거부 13 loop_relation (표본의 차례) · options_binding 받음 [RULE_A]
+    sample_after_the_deadline: start_match 거부 13 loop_relation (마감과 표본) · options_binding 받음 [SUPERVISOR_A · RULE_A]
+    one_more_round_after_the_cost_stop: start_match 거부 13 loop_relation (멈춘 종류의 차례) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · RESOURCES · OPERATION · END_RECORD]
+    tick_with_fewer_finished_tasks: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [RULE_A]
+    tick_ahead_of_the_rows: start_match 거부 13 loop_relation (tick 과 행) · options_binding 받음 [RULE_A]
+    unit_closed_one_tick_too_late: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [RULE_A]
+    task_before_the_worker_began: start_match 거부 13 loop_relation (작업자의 시작) · options_binding 받음 [SUPERVISOR_A]
+    two_tasks_of_one_worker_overlap: start_match 거부 13 loop_relation (한 번에 한 작업) · options_binding 받음 [STORE_A · ROWS_A]
+    worker_ended_before_its_last_task: start_match 거부 13 loop_relation (끝을 알린 작업자) · options_binding 받음 [SUPERVISOR_A]
+    deadline_seen_before_somebody_elses_task: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [SUPERVISOR_A]
+    five_worker_events: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    exit_code_missing_without_a_process_left: start_match 거부 13 loop_relation (종료 코드) · options_binding 받음 [SUPERVISOR_A]
+    more_evaluations_than_maxfev: start_match 거부 13 loop_relation (하던 작업의 평가 수) · options_binding 받음 [STORE_A · ROWS_A]
+    worker_ended_after_the_last_tick: start_match 거부 13 loop_relation (중지 없이 끝난 wave) · options_binding 받음 [SUPERVISOR_A]
+    worker_began_in_a_wave_that_never_began: start_match 거부 13 loop_relation (시작하지 못한 wave) · options_binding 받음 [SUPERVISOR_A]
+    deadline_told_as_seen_by_the_workers: start_match 거부 13 loop_relation (규칙을 부른 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    exit_code_differs_from_the_reason: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A]
+    length_of_the_memory_gap_reworded_everywhere: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    memory_gap_shorter_than_the_samples_say: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    memory_gap_told_as_the_deadline: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A · RULE_A · RESOURCES · OPERATION]
+    one_more_round_after_the_sample_over_the_limit: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · RESOURCES · OPERATION]
+    disk_sample_of_the_memory_gap_lost: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    tick_before_the_memory_gap_lost: start_match 거부 13 loop_relation (규칙을 부른 수) · options_binding 받음 [RULE_A]
+    recording_finished_before_it_began: start_match 거부 12 deadline_copy (차례) · options_binding 받음 [RUN_A]
+    preparation_longer_than_the_time_it_had: start_match 거부 12 deadline_copy (준비의 끝) · options_binding 받음 [HEADER]
+    no_call_note_reworded: start_match 거부 6 no_call_note · options_binding 받음 [STORE_A · ROWS_A]
+    more_nonfinite_values_than_evaluations: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    structural_error_in_a_finished_row: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [STORE_A · ROWS_A]
+    warning_count_without_its_text: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [STORE_A · ROWS_A]
+    partial_with_half_of_its_counts: start_match 거부 7 partial_type (수와 경고) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    partial_began_after_it_was_sent: start_match 거부 7 partial_type (시작한 때) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    counts_of_another_stage: start_match 거부 11 counts_copy (다른 단계의 칸) · options_binding 받음 [COUNTS]
+    process_left_in_the_group: start_match 거부 12 launcher_copy (자식의 끝) · options_binding 받음 [META]
+    empty_group_with_a_living_process: start_match 거부 12 launcher_copy (자식의 정리) · options_binding 받음 [META]
+    killed_although_it_ended_in_time: start_match 거부 12 launcher_copy (자식의 정리) · options_binding 받음 [META]
+    another_environment_profile: start_match 거부 14 file_copy (봉인의 환경 표) · options_binding 받음 [HEADER]
+    another_ledger: start_match 거부 14 argv_copy (원장과 구현 기준) · options_binding 받음 [HEADER]
+    another_implementation_basis: start_match 거부 14 argv_copy (원장과 구현 기준) · options_binding 받음 [HEADER]
+    raw_data_not_equal_to_p0: start_match 거부 12 header_copy (P0 와 견준 수) · options_binding 받음 [HEADER]
+    module_loaded_by_another_loader: start_match 거부 14 file_copy (모듈을 찾은 자리) · options_binding 받음 [PRECHECK]
+    four_threads_in_both: start_match 거부 14 argv_copy (환경 변수) · options_binding 받음 [HEADER · META]
+    commit_moved_during_the_run: start_match 거부 14 argv_copy (저장소의 기록) · options_binding 받음 [META]
+    approval_scope_in_the_two_nested_copies: start_match 거부 12 approval_copy (승인의 뜻) · options_binding 받음 [HEADER · PRECHECK]
+    approval_called_rejected_in_both: start_match 거부 12 approval_copy (승인의 뜻) · options_binding 받음 [HEADER · PRECHECK]
+    expected_hash_of_the_changed_input: start_match 거부 12 identity_copy (끝의 이름과 기대값) · options_binding 받음 [IDENTITY]
+    first_sample_over_the_limit_moved_in_both: start_match 거부 9 post_items · options_binding 받음 [SUPERVISOR_A · RULE_A]
+    judgment_of_the_bad_row_reworded_in_all_three: start_match 거부 9 post_items · options_binding 받음 [SUPERVISOR_A · RULE_A]
+    detail_of_the_broken_row_changed_in_both: start_match 거부 11 integrity_copy (structural) · options_binding 받음 [STORE_A · ROW_INTEGRITY_A]
+    kind_of_the_stop_error_in_every_copy: start_match 거부 7 entry_form (작업의 사건) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    worker_event_with_a_traceback: start_match 거부 7 entry_form (번호 없는 사건) · options_binding 받음 [SUPERVISOR_A]
+    text_of_the_rule_in_every_copy: start_match 거부 9 rule_record (설명 글) · options_binding 받음 [RULE_A]
+    name_of_a_tick_field_in_every_copy: start_match 거부 9 rule_record (설명 글) · options_binding 받음 [RULE_A]
+    path_of_a_module_in_every_copy: start_match 거부 14 file_copy (자리) · options_binding 받음 [HEADER · IDENTITY · META · PRECHECK]
+    path_of_an_input_in_every_copy: start_match 거부 14 file_copy (자리) · options_binding 받음 [HEADER · IDENTITY]
+    path_of_the_environment_profile_in_every_copy: start_match 거부 14 file_copy (자리) · options_binding 받음 [META · PRECHECK]
+    sha256_of_an_input_in_every_copy: start_match 거부 12 identity_copy (입력의 기대값) · options_binding 받음 [HEADER · IDENTITY · PRECHECK]
+    sha256_of_a_data_file_in_every_copy: start_match 거부 12 identity_copy (입력의 기대값) · options_binding 받음 [HEADER · IDENTITY · META · PRECHECK]
+    size_of_a_data_file_in_every_copy: start_match 거부 12 identity_copy (입력의 기대값) · options_binding 받음 [HEADER · IDENTITY · META · PRECHECK]
+    sha256_of_a_file_outside_the_lists_in_every_copy: start_match 거부 14 file_copy (소스 목록 밖 파일의 기대값) · options_binding 받음 [META · PRECHECK]
+    rule_event_with_a_partial: start_match 거부 7 entry_task (번호 없는 항목의 꼴) · options_binding 받음 [SUPERVISOR_A]
+    recording_began_later_in_a_run_without_waves: start_match 거부 12 deadline_copy (wave 0 의 t_rec0) · options_binding 받음 [HEADER · OPERATION · END_RECORD]
+    module_row_not_ok_in_the_precheck: start_match 거부 14 file_copy (두 대조의 판정) · options_binding 받음 [PRECHECK]
+    called_row_told_as_not_called: start_match 거부 6 no_call_error · options_binding 받음 [STORE_A · ROWS_A · ROW_INTEGRITY_A]
+    called_partial_told_as_not_called: start_match 거부 7 partial_no_call_error · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    counts_missing_in_a_stop_during_the_optimization: start_match 거부 7 partial_type (수와 경고) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    returned_value_in_a_stop_during_the_optimization: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    stop_in_the_reevaluation_without_the_returned_point: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    stop_in_the_reevaluation_with_another_count: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    another_text_of_the_unclassified_end: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    only_the_recomputed_value_is_not_finite: start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음 [STORE_A · ROWS_A]
+    converged_without_a_finite_value: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    converged_against_the_constraint: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    value_not_finite_without_such_an_evaluation: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    launcher_told_nothing_of_the_changed_source: start_match 거부 14 file_copy (launcher 가 다시 견준 IDENTITY) · options_binding 받음 [META]
+    smallest_cost_told_as_the_median: start_match 거부 13 loop_relation (tick 과 행) · options_binding 받음 [RULE_A]
+    slow_unit_not_told_in_a_cost_stop: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [RULE_A]
+    point_within_the_tolerance_told_as_exact: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [STORE_A · ROWS_A]
+    error_before_the_option_warning_told_as_structural: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 거부 6 unknown_option (부분 기록) [기록을 다시 만듦]
+    broken_units_in_the_order_of_their_letters: start_match 거부 12 valid_pieces (runner_a) · options_binding 받음 [OPERATION · END_RECORD · RUN_A · META]
+    partial_of_a_task_that_never_began: start_match 거부 5 row_form · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    rows_of_a_slow_unit_made_up: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) + 13 output_size (돌아온 행의 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    last_row_of_a_slow_unit_made_up: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [기록을 다시 만듦]
+    next_unit_told_as_the_slow_one: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) · options_binding 받음 [기록을 다시 만듦]
+    late_end_moved_inside_900_s: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · OPERATION · END_RECORD · RUN_A]
+    running_tasks_told_as_never_begun: start_match 보류 13 loop_relation (쉬지 않는 작업자) + 13 loop_relation (빠진 통지) · options_binding 받음 [STORE_A · ROWS_A · COUNTS · ROW_INTEGRITY_A · END_RECORD · RUN_A]
+    slow_unit_told_as_a_dead_worker: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    error_told_as_the_deadline: start_match 거부 13 output_size (stderr 보다 작지 않음) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · HEADER · COUNTS · OPERATION · END_RECORD · RUN_A · META]
+    error_told_as_the_deadline_without_the_clock_of_the_launcher: start_match 거부 12 launcher_copy (기다린 시간) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · HEADER · COUNTS · OPERATION · END_RECORD · RUN_A]
+    structural_error_long_before_the_stop: start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음 [기록을 다시 만듦]
+    last_word_of_a_worker_dropped: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    running_tasks_told_as_never_begun_in_a_busy_wave: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 [STORE_A · ROWS_A · COUNTS · ROW_INTEGRITY_A · END_RECORD]
+    slow_row_told_as_ended_early: start_match 보류 13 loop_relation (완료 통지가 늦은 정도) · options_binding 받음 [기록을 다시 만듦]
+    worker_told_as_resting_before_a_slow_task: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [기록을 다시 만듦]
+    last_finished_task_never_counted: start_match 거부 13 loop_relation (중지 없이 끝난 wave) · options_binding 받음 [기록을 다시 만듦]
+    error_long_before_the_stop_in_a_busy_wave: start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음 [기록을 다시 만듦]
+    piled_up_notices_told_as_counted_at_once: start_match 거부 13 loop_relation (바퀴와 통지) · options_binding 받음 [RULE_A]
+    rows_of_a_slow_unit_spread_over_its_900_s: start_match 거부 13 loop_relation (바퀴와 통지) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · OPERATION · END_RECORD · RUN_A]
+    last_wave_hidden_behind_a_dead_worker: start_match 거부 13 loop_relation (바퀴와 통지) · options_binding 받음 [기록을 다시 만듦]
+    rows_of_a_slow_unit_squeezed_into_its_last_moments: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) + 13 output_size (돌아온 행의 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    rows_made_up_before_a_memory_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 output_size (돌아온 행의 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    best_rows_told_as_failed_before_the_first_evaluation: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 [기록을 다시 만듦]
+    output_of_a_wave_smaller_than_before: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    late_return_told_as_in_time_in_the_table_of_deadlines: start_match 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (정리 마감) · options_binding 받음 [HEADER · OPERATION · END_RECORD · RUN_A · META]
+    late_return_told_as_just_in_time: start_match 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (정리 마감) · options_binding 받음 [기록을 다시 만듦]
+    late_return_after_a_wave_that_was_not_called: start_match 보류 12 launcher_copy (정리 마감) · options_binding 받음 [기록을 다시 만듦]
+    data_of_another_digest: start_match 보류 12 header_copy (읽은 자료의 지문) · options_binding 받음 [HEADER]
+    half_cell_of_another_digest: start_match 보류 12 header_copy (읽은 자료의 지문) · options_binding 받음 [HEADER]
+    another_number_of_points: start_match 거부 12 header_copy (P0 와 견준 수) · options_binding 받음 [HEADER]
+    evaluations_not_told_but_their_warnings: start_match 거부 6 no_call_warnings · options_binding 받음 [기록을 다시 만듦]
+    evaluations_not_told_but_their_warnings_in_a_partial: start_match 거부 7 partial_no_call_warnings · options_binding 받음 [기록을 다시 만듦]
+    option_warning_told_as_an_exception_of_the_worker: start_match 받음 · options_binding 거부 6 unknown_option (멈춘 까닭과 사건) [기록을 다시 만듦]
+    option_warning_in_a_second_event: start_match 받음 · options_binding 거부 6 unknown_option (멈춘 까닭과 사건) [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    option_warning_only_in_a_partial: start_match 받음 · options_binding 거부 6 unknown_option (부분 기록) [STORE_A · ROWS_A · SUPERVISOR_A]
+    value_over_another_denominator: start_match 거부 2 rho_value · options_binding 받음 [기록을 다시 만듦]
+    objective_below_zero: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    denominator_below_zero: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    two_evaluations_not_told: start_match 거부 7 partial_eval_bound · options_binding 받음 [STORE_A · ROWS_A]
+    unknown_option_in_every_row: start_match 받음 · options_binding 거부 6 unknown_option (완료 행) [STORE_A · ROWS_A · WARNINGS]
+    stopped_by_an_option_warning: start_match 받음 · options_binding 거부 6 unknown_option (부분 기록) [기록을 다시 만듦]
+    stopped_by_an_option_warning_after_an_error: start_match 받음 · options_binding 거부 6 unknown_option (부분 기록) [기록을 다시 만듦]
+    late_return_told_as_in_time: start_match 보류 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · options_binding 받음 [META]
+    last_wave_told_as_not_started: start_match 거부 12 launcher_copy (기다린 시간) · options_binding 받음 [META]
+    time_out_of_the_launcher_not_told: start_match 보류 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · options_binding 받음 [META]
+    time_out_of_the_launcher_made_up: start_match 거부 12 launcher_copy (기다린 시간) · options_binding 받음 [META]
+    waiting_limit_shortened: start_match 보류 12 launcher_copy (기다리는 한도의 아래쪽) · options_binding 받음 [META]
+    memory_stop_made_up: start_match 보류 12 launcher_copy (메모리) · options_binding 받음 [META]
+    ledger_sha256_of_the_precheck_without_its_form: start_match 거부 12 approval_copy (원장의 sha256) · options_binding 받음 [PRECHECK]
+    approval_names_another_request_in_both: start_match 거부 14 argv_copy (승인한 요청서의 자리) · options_binding 받음 [HEADER · PRECHECK]
+    row_never_evaluated_told_as_evaluated: start_match 보류 6 row_type (경고와 평가 수) + 7 twin_rows (불리지 않음) · options_binding 받음 [STORE_A · ROWS_A · ROW_INTEGRITY_A]
+    partial_never_evaluated_told_as_evaluated: start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · ROW_INTEGRITY_A]
+    option_warning_told_as_an_error_of_the_reevaluation: start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음 [기록을 다시 만듦]
+    option_warning_left_in_the_trace_of_another_error: start_match 거부 7 entry_form (작업의 사건) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    error_of_a_row_without_its_trace: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [STORE_A · ROWS_A]
+    spent_budget_told_as_converged: start_match 보류 6 row_type (경고와 평가 수) · options_binding 받음 [기록을 다시 만듦]
+    warnings_counted_without_a_text: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [STORE_A · ROWS_A · WARNINGS]
+    late_end_moved_inside_900_s_with_its_cpu_left: start_match 보류 6 row_type (프로세서 시간) + 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · OPERATION · END_RECORD · RUN_A]
+    late_end_moved_a_little_inside_900_s: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · RULE_A · OPERATION · END_RECORD · RUN_A]
+    slow_task_told_as_shorter_than_its_notices: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [기록을 다시 만듦]
+    unread_queue_told_as_read: start_match 거부 13 loop_relation (돌아오기까지 걸린 시간) · options_binding 받음 [기록을 다시 만듦]
+    queue_left_unread_although_everyone_ended_by_itself: start_match 보류 13 loop_relation (깨진 큐) · options_binding 받음 [SUPERVISOR_A]
+    worker_failed_in_a_wave_without_a_stop: start_match 보류 13 loop_relation (스스로 끝난 작업자의 코드) · options_binding 받음 [SUPERVISOR_A]
+    process_left_behind_told_as_gone: start_match 보류 13 loop_relation (돌아온 때의 위쪽 끝) · options_binding 받음 [기록을 다시 만듦]
+    process_left_behind_made_up: start_match 거부 13 loop_relation (돌아오기까지 걸린 시간) · options_binding 받음 [기록을 다시 만듦]
+    finished_wave_told_as_never_begun: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [기록을 다시 만듦]
+    median_of_a_tick_dropped: start_match 거부 13 loop_relation (비용의 투영) · options_binding 받음 [RULE_A]
+    preparation_told_as_shorter: start_match 보류 12 deadline_copy (준비의 끝의 위쪽) · options_binding 받음 [HEADER]
+    output_at_the_end_smaller_than_after_the_last_wave: start_match 거부 13 output_size (stderr 보다 작지 않음) · options_binding 받음 [RUN_A · META]
+    output_of_the_launcher_smaller_than_of_the_runner: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [META]
+    output_of_the_launcher_larger_than_what_was_written: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 [META]
+    output_over_the_limit_told_as_under: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [RUN_A · META]
+    output_over_the_limit_before_the_end_record_not_told: start_match 보류 13 output_size (끝 기록을 쓰기 전) · options_binding 받음 [기록을 다시 만듦]
+    reevaluation_error_on_a_point_that_has_a_value: start_match 거부 6 row_result (재평가의 오류) · options_binding 받음 [기록을 다시 만듦]
+    returned_after_too_few_evaluations: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    budget_spent_in_too_few_iterations: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    converged_before_the_radius_could_shrink: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [기록을 다시 만듦]
+    converged_over_the_tolerance_of_the_constraint: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [기록을 다시 만듦]
+    returned_point_just_outside_the_box: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    returned_point_that_is_not_a_number: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    value_far_from_the_one_of_the_neighbouring_point: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 [기록을 다시 만듦]
+    unclassified_end_with_a_good_result: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unclassified_end_with_the_status_of_the_budget: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [기록을 다시 만듦]
+    early_failure_in_one_objective_only: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    minimum_made_from_a_row_that_failed_early: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    early_failures_of_two_kinds: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    row_never_called_alone: start_match 보류 7 twin_rows (불리지 않음) · options_binding 받음 [기록을 다시 만듦]
+    one_point_with_two_values: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    many_starts_with_one_result: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음 [기록을 다시 만듦]
+    many_starts_with_one_point_and_other_counts: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음 [기록을 다시 만듦]
+    many_starts_with_one_point_on_an_edge: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음 [기록을 다시 만듦]
+    failure_in_the_ninth_evaluation_alone: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    early_failure_told_by_a_partial_alone: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    value_left_in_a_partial_that_failed: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    early_failure_told_as_an_error_of_the_optimizer: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [기록을 다시 만듦]
+    error_of_the_optimizer_told_as_from_util: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [기록을 다시 만듦]
+    early_failure_of_the_optimizer_alone: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    stop_in_util_told_as_ours: start_match 거부 7 entry_form (작업의 사건) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    early_failure_before_an_evaluation_already_begun: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    error_in_our_code_told_as_of_the_optimizer: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [기록을 다시 만듦]
+    stop_in_our_code_told_as_of_the_optimizer: start_match 거부 7 entry_form (작업의 사건) · options_binding 받음 [기록을 다시 만듦]
+    error_of_the_optimizer_in_a_stop_during_the_reevaluation: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    sizes_told_as_smaller_than_the_stderr_file: start_match 거부 13 output_size (stderr 보다 작지 않음) · options_binding 받음 [기록을 다시 만듦]
+    run_told_as_without_a_wave_with_its_output_left: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 [END_RECORD · RUN_A · META · 재료]
+    lengths_of_the_watch_lines_missing: start_match 보류 13 unreadable (TypeError) · options_binding 받음 [재료]
+    watch_line_longer_than_told: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [재료]
+    child_ended_by_a_signal_in_time: start_match 거부 12 launcher_copy (rc) · options_binding 받음 [META]
+    no_exit_code_although_the_child_ended: start_match 거부 12 launcher_copy (rc) · options_binding 받음 [기록을 다시 만듦]
+    stderr_file_larger_than_told: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 [재료]
+    stderr_file_smaller_than_told: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [재료]
+    stderr_file_missing: start_match 보류 13 unreadable (TypeError) · options_binding 받음 [재료]
+    state_text_longer_than_told: start_match 보류 13 output_size (줄지 않음) + 13 output_size (돌아온 행의 수) · options_binding 받음 [재료]
+    optimizer_printed_its_radius: start_match 받음 · options_binding 거부 6 printed_option [재료]
+  v6 에서 더한 것 312 — 받음 0 · 보류 45 · 거부 267
+    invalid_run_whose_rule_broke_after_closing_a_unit: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [기록을 다시 만듦]
+    late_end_moved_one_second_inside_900_s: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [기록을 다시 만듦]
+    late_end_moved_half_a_second_inside_900_s: start_match 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [기록을 다시 만듦]
+    value_a_little_off_the_one_of_the_neighbouring_point: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 [기록을 다시 만듦]
+    finders_erased_from_the_probe: start_match 거부 14 file_copy (찾은 도구) · options_binding 받음 [PRECHECK]
+    deadline_seen_after_the_worker_ended: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [SUPERVISOR_A]
+    deadline_seen_after_the_wave_returned: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [SUPERVISOR_A]
+    called_partial_told_as_not_called_with_a_system_error: start_match 거부 7 partial_no_call_error · options_binding 받음 [기록을 다시 만듦]
+    memory_of_the_child_is_a_text: start_match 거부 12 launcher_copy (메모리의 형) · options_binding 받음 [META]
+    returned_value_in_a_stop_short_of_memory: start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    counts_missing_in_a_stop_short_of_memory: start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    tasks_told_as_finished_after_the_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    tasks_told_as_finished_after_the_deadline: start_match 거부 13 loop_relation (한 번에 한 작업) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    tasks_told_as_finished_just_before_the_stop: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    late_return_told_as_time_spent_on_the_records: start_match 보류 12 launcher_copy (정리 마감) · options_binding 받음 [기록을 다시 만듦]
+    very_late_return_told_as_time_spent_on_the_records: start_match 보류 12 launcher_copy (정리 마감) · options_binding 받음 [기록을 다시 만듦]
+    slow_unit_told_as_ended_ten_seconds_sooner: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [기록을 다시 만듦]
+    one_point_written_with_a_negative_zero: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    memory_error_kept_as_the_failure_of_a_row: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    array_memory_error_kept_as_the_failure_of_a_row: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    system_error_kept_as_the_failure_of_a_label: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    ordinary_error_in_util_told_as_a_stop: start_match 보류 7 entry_form (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    memory_never_sampled_in_a_wave: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    unit_dropped_from_the_handoff_behind_a_held_row: start_match 거부 8 handoff_list (인계) · options_binding 받음 [END_RECORD · RUN_A]
+    deadline_seen_before_the_last_task_ended: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [SUPERVISOR_A]
+    old_check_of_the_seal_told_as_credited: start_match 받음 · options_binding 거부 4 identity (전체 대조) [HEADER]
+    stop_entry_moved_to_the_line_before: start_match 거부 4 missing_stop (구조 사건) · options_binding 받음 [SUPERVISOR_A]
+    undetermined_only_in_the_rule_record_of_a_later_wave: start_match 거부 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5) · options_binding 받음 [기록을 다시 만듦]
+    sample_of_a_later_wave_written_as_a_float: start_match 거부 9 resources_copy (표본의 형) · options_binding 받음 [SUPERVISOR_A]
+    later_wave_returned_before_the_watch_stopped: start_match 거부 9 stop_text (멈춘 뒤에 돌아옴) · options_binding 받음 [SUPERVISOR_A · OPERATION]
+    strange_cell_in_the_operation_record_of_a_later_wave: start_match 거부 9 operation_copy (waves 의 칸) · options_binding 받음 [OPERATION]
+    exclusion_reason_of_a_first_wave_unit_reworded: start_match 거부 12 handoff_reason · options_binding 받음 [기록을 다시 만듦]
+    exclusion_reason_of_a_ratio_unit_reworded: start_match 거부 12 handoff_reason · options_binding 받음 [END_RECORD · RUN_A]
+    gate_reason_of_one_unit_reworded: start_match 거부 10 not_run_text (J_Vs) · options_binding 받음 [STORE_A · COUNTS · END_RECORD]
+    another_reason_for_a_unit_behind_the_gate: start_match 거부 2 not_run_reason (J_Vs) · options_binding 받음 [기록을 다시 만듦]
+    request_path_written_with_two_dots: start_match 거부 14 argv_copy (승인한 요청서의 자리) · options_binding 받음 [HEADER · PRECHECK]
+    stopped_wave_called_with_59_s_left: start_match 거부 4 line_time (부르는 조건) · options_binding 받음 [기록을 다시 만듦]
+    bad_wall_time_in_a_stopped_wave_without_its_post_check: start_match 거부 4 post_checks (P4) · options_binding 받음 [기록을 다시 만듦]
+    sample_of_a_stopped_wave_written_as_a_float: start_match 거부 9 resources_copy (표본의 형) · options_binding 받음 [SUPERVISOR_A]
+    stopped_wave_returned_before_the_watch_stopped: start_match 거부 9 stop_text (멈춘 뒤에 돌아옴) · options_binding 받음 [SUPERVISOR_A · OPERATION]
+    memory_sample_of_a_stopped_wave_began_too_early: start_match 거부 13 loop_relation (표본의 차례) · options_binding 받음 [SUPERVISOR_A]
+    tick_with_fewer_finished_tasks_in_a_stopped_wave: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [RULE_A]
+    tick_ahead_of_the_rows_in_a_stopped_wave: start_match 거부 13 loop_relation (tick 과 행) · options_binding 받음 [RULE_A]
+    post_checks_written_as_a_table: start_match 거부 4 post_checks (목록) · options_binding 받음 [SUPERVISOR_A]
+    undetermined_in_a_wave_that_ended_without_its_post_check: start_match 거부 4 post_checks (P5) · options_binding 받음 [SUPERVISOR_A]
+    undetermined_only_in_the_rule_record_of_a_wave_that_ended: start_match 거부 9 rule_copy (감시 줄의 P5 = 규칙 기록의 P5) · options_binding 받음 [RULE_A]
+    time_spent_in_a_lost_task_changed: start_match 거부 9 stop_text (중단 행의 지난 시간) · options_binding 받음 [STORE_A · ROWS_A]
+    last_tick_of_a_wave_that_ended_lost: start_match 거부 13 loop_relation (규칙을 부른 수) · options_binding 받음 [RULE_A]
+    sample_after_the_deadline_in_a_wave_that_ended: start_match 거부 13 loop_relation (마감과 표본) · options_binding 받음 [기록을 다시 만듦]
+    projection_over_the_deadline_in_a_wave_that_ended: start_match 거부 13 loop_relation (멈춘 종류의 차례) · options_binding 받음 [기록을 다시 만듦]
+    worker_event_beside_four_ends: start_match 보류 7 entry_task (마지막 말 뒤의 메모리 오류) · options_binding 받음 [SUPERVISOR_A]
+    row_misjudged_by_another_error: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    misjudged_row_that_had_not_ended: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    two_misjudged_rows_told_of_one: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    misjudged_row_counted_as_sound_too: start_match 거부 13 loop_relation (tick 과 행) · options_binding 받음 [RULE_A]
+    two_rows_counted_as_misjudged: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [RULE_A]
+    eligible_row_counted_back_beside_a_misjudged_row: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [RULE_A]
+    failed_row_counted_back_beside_a_misjudged_row: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [기록을 다시 만듦]
+    finished_row_counted_back_beside_a_misjudged_row: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [RULE_A]
+    unread_last_word_of_a_worker_with_another_code: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    completion_not_compared_for_another_error: start_match 거부 8 handoff_list (인계) · options_binding 받음 [END_RECORD]
+    unit_handed_over_beside_its_failed_comparison: start_match 거부 8 handoff_list (인계) · options_binding 받음 [END_RECORD]
+    failed_comparison_beside_another_reason: start_match 거부 8 handoff_list (인계) · options_binding 받음 [END_RECORD]
+    failed_comparison_only_after_the_end_record_reworded: start_match 거부 12 run_a_copy (handoff) · options_binding 받음 [RUN_A]
+    number_told_by_another_type: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    another_number_beside_the_type: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    evaluation_time_told_by_its_type: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    time_for_measuring_reworded_beside_the_type: start_match 거부 9 stop_text (남은 시간) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    worker_event_of_another_kind_beside_four_ends: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    worker_event_of_another_kind_in_a_wave_that_ended: start_match 거부 4 missing_stop (구조 사건) · options_binding 받음 [SUPERVISOR_A]
+    one_more_word_before_the_wave: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    fifth_worker_event_beside_four_errors: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    one_call_more_than_the_ticks: start_match 거부 9 rule_record (ticks) · options_binding 받음 [RULE_A]
+    two_calls_without_a_tick: start_match 거부 9 rule_record (ticks) · options_binding 받음 [RULE_A]
+    reason_told_beside_a_call_without_a_tick: start_match 거부 9 rule_record (ticks) · options_binding 받음 [RULE_A]
+    unit_closed_before_the_last_sample_of_a_call_without_a_tick: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [RULE_A]
+    unit_closed_after_the_event_of_the_rule: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [RULE_A]
+    reason_of_a_slow_unit_beside_an_event_of_the_rule: start_match 거부 9 rule_record (unit_reasons) · options_binding 받음 [RULE_A]
+    more_evaluations_than_maxfev_in_a_lost_task: start_match 거부 13 loop_relation (하던 작업의 평가 수) · options_binding 받음 [STORE_A · ROWS_A]
+    watch_idle_for_eight_seconds_in_a_wave_that_ended: start_match 보류 13 loop_relation (마지막 표본 뒤) · options_binding 받음 [기록을 다시 만듦]
+    unknown_option_in_a_stopped_wave: start_match 거부 11 warnings_copy · options_binding 거부 6 unknown_option (완료 행) [STORE_A · ROWS_A]
+    rho_run_on_a_zero_denominator_before_a_stop: start_match 거부 2 rho_run_without_precondition · options_binding 받음 [STORE_A · ROWS_A]
+    data_unit_hidden_before_a_first_wave_stop: start_match 거부 2 not_run_reason (J_V · J_D) · options_binding 받음 [기록을 다시 만듦]
+    wave_number_of_a_stopped_wave_changed: start_match 거부 4 line_plan (wave) · options_binding 받음 [SUPERVISOR_A]
+    first_point_missing_in_a_stopped_wave: start_match 거부 6 first_call (형) · options_binding 받음 [STORE_A · ROWS_A]
+    two_values_on_an_edge_in_a_stopped_wave: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 [STORE_A · ROWS_A]
+    reevaluation_error_on_an_edge_in_a_stopped_wave: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 [STORE_A · ROWS_A]
+    pieces_in_a_stopped_wave: start_match 거부 6 row_result (목적함수의 조각) · options_binding 받음 [STORE_A · ROWS_A]
+    reevaluation_error_in_a_stopped_wave: start_match 거부 6 row_result (재평가의 오류) · options_binding 받음 [STORE_A · ROWS_A]
+    shape_of_an_error_in_a_stopped_wave: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [STORE_A · ROWS_A]
+    unknown_row_state_in_a_wave_that_ended: start_match 거부 5 row_state · options_binding 받음 [STORE_A · ROWS_A]
+    lost_row_without_a_start_time: start_match 거부 5 row_form · options_binding 받음 [STORE_A · ROWS_A]
+    no_call_but_converged_in_a_wave_that_ended: start_match 거부 6 no_call_termination · options_binding 받음 [기록을 다시 만듦]
+    exclusion_reason_in_a_wave_that_ended_reworded: start_match 거부 12 handoff_reason · options_binding 받음 [END_RECORD · RUN_A]
+    failure_named_like_a_stop_in_a_stopped_wave: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    reason_of_a_unit_in_a_wave_that_ended: start_match 거부 9 rule_record (unit_reasons) · options_binding 받음 [RULE_A]
+    worker_event_with_a_stage_beside_four_ends: start_match 거부 7 entry_task (번호 없는 항목의 꼴) · options_binding 받음 [SUPERVISOR_A]
+    worker_event_with_a_trace_beside_four_ends: start_match 거부 7 entry_form (번호 없는 사건) · options_binding 받음 [SUPERVISOR_A]
+    ratio_piece_unlike_the_value_at_the_same_point: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [STORE_A · ROWS_A]
+    worker_rested_while_the_watch_was_awake: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [기록을 다시 만듦]
+    worker_silent_long_before_the_stop: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [기록을 다시 만듦]
+    watch_went_on_after_the_last_words: start_match 보류 13 loop_relation (멈출 일이 난 뒤) · options_binding 받음 [기록을 다시 만듦]
+    rule_error_beside_a_memory_stop: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A]
+    zero_waves_with_a_plan: start_match 거부 2 waves_zero (모두 비었음) · options_binding 받음 [STORE_A]
+    zero_waves_with_an_empty_unit: start_match 거부 2 waves_zero (모두 비었음) · options_binding 받음 [STORE_A]
+    zero_waves_with_a_denominator: start_match 거부 2 waves_zero (모두 비었음) · options_binding 받음 [STORE_A]
+    zero_waves_with_a_task_number_used: start_match 거부 2 waves_zero (모두 비었음) · options_binding 받음 [STORE_A]
+    zero_waves_written_as_a_float: start_match 거부 2 waves_zero (wave 가 있으면 준비가 마감 안) · options_binding 받음 [END_RECORD]
+    best_row_told_as_infeasible_with_its_witness: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [기록을 다시 만듦]
+    label_error_beside_the_counted_labels: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [기록을 다시 만듦]
+    label_error_on_a_row_that_failed: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [기록을 다시 만듦]
+    more_evaluations_than_allowed: start_match 거부 6 eval_count · options_binding 받음 [기록을 다시 만듦]
+    more_iterations_than_allowed: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    budget_told_as_spent_too_early: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [기록을 다시 만듦]
+    iterations_told_as_spent_too_early: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [기록을 다시 만듦]
+    negative_piece_of_a_ratio: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    third_piece_of_a_ratio: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    trace_with_seven_places: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_after_three_iterations: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    linear_algebra_failure_in_the_tenth_evaluation: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unclassified_end_before_the_radius_could_shrink: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    input_changed_at_the_end_told_as_passed: start_match 거부 12 valid_pieces (사전 대조) · options_binding 받음 [END_RECORD · RUN_A · META]
+    failed_post_check_told_as_passed: start_match 거부 12 valid_pieces (runner_a) · options_binding 받음 [OPERATION · END_RECORD · RUN_A · META]
+    valid_beside_its_own_reasons: start_match 거부 12 valid_pieces (유효성) · options_binding 받음 [END_RECORD]
+    allowed_after_a_failed_postcheck: start_match 거부 12 launcher_copy (인계 허용) · options_binding 받음 [META]
+    module_changed_after_the_run_told_as_passed: start_match 거부 14 file_copy (두 대조의 판정) · options_binding 받음 [META]
+    launched_after_a_failed_precheck: start_match 거부 12 launcher_copy (사전 대조) · options_binding 받음 [META · PRECHECK]
+    preparing_deadline_moved_in_all_three: start_match 거부 12 deadline_copy (식) · options_binding 받음 [HEADER · OPERATION · END_RECORD]
+    recording_deadline_moved_in_all_three: start_match 거부 12 deadline_copy (식) · options_binding 받음 [HEADER · OPERATION · END_RECORD]
+    measuring_deadline_moved_everywhere: start_match 거부 12 deadline_copy (식) · options_binding 받음 [SUPERVISOR_A · HEADER · RULE_A · OPERATION · END_RECORD]
+    approval_of_other_limits: start_match 거부 12 approval_copy (한도) · options_binding 받음 [HEADER · PRECHECK]
+    approval_of_other_times: start_match 거부 12 approval_copy (한도) · options_binding 받음 [HEADER · PRECHECK]
+    approval_of_five_workers: start_match 거부 12 approval_copy (한도) · options_binding 받음 [HEADER · PRECHECK]
+    approval_of_another_tick: start_match 거부 12 approval_copy (한도) · options_binding 받음 [HEADER · PRECHECK]
+    approval_of_another_interval_of_the_disk: start_match 거부 12 approval_copy (한도) · options_binding 받음 [HEADER · PRECHECK]
+    approval_of_another_run: start_match 거부 12 approval_copy (승인의 뜻) · options_binding 받음 [HEADER · PRECHECK]
+    approval_without_words: start_match 거부 12 approval_copy (승인의 뜻) · options_binding 받음 [HEADER · PRECHECK]
+    event_of_an_option_warning: start_match 받음 · options_binding 거부 6 unknown_option (멈춘 까닭과 사건) [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    event_that_tells_of_unknown_options: start_match 받음 · options_binding 거부 6 unknown_option (멈춘 까닭과 사건) [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    another_command_in_both: start_match 받음 · options_binding 거부 4 argv_form (인자 열넷이 정해진 차례대로 한 번씩) [HEADER · META]
+    two_arguments_swapped_in_both: start_match 받음 · options_binding 거부 4 argv_form (인자 열넷이 정해진 차례대로 한 번씩) [HEADER · META]
+    zero_waves_with_a_call: start_match 거부 2 waves_zero (부른 수 0) · options_binding 받음 [OPERATION · END_RECORD]
+    zero_waves_with_a_watched_call: start_match 거부 2 waves_zero (부른 수 0) · options_binding 거부 3 maxfev (규칙 기록의 수) [OPERATION · END_RECORD]
+    zero_waves_with_a_line: start_match 거부 2 waves_zero (부른 수 0) · options_binding 받음 [OPERATION · END_RECORD]
+    zero_waves_with_a_stop: start_match 거부 2 waves_zero (부른 수 0) · options_binding 받음 [OPERATION · END_RECORD]
+    warning_texts_in_another_order: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [기록을 다시 만듦]
+    twenty_one_warning_texts: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [기록을 다시 만듦]
+    warnings_left_out_beside_three_texts: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [기록을 다시 만듦]
+    fewer_warnings_than_texts: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [기록을 다시 만듦]
+    row_that_ended_before_it_began: start_match 거부 4 unit_verdict (행의 시각) · options_binding 받음 [기록을 다시 만듦]
+    first_gap_shorter_than_its_sample: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A]
+    first_gap_longer_than_the_wave: start_match 거부 9 stop_text (감시) · options_binding 받음 [SUPERVISOR_A]
+    gap_told_with_another_limit: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    deadline_told_as_seen_by_workers_who_did_not: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    death_of_a_worker_who_had_said_its_last_word: start_match 보류 9 stop_text (다 읽지 못한 큐) · options_binding 받음 [STORE_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    slow_unit_told_too_early: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    one_input_more_than_the_runner_reads: start_match 거부 12 identity_copy (입력의 기대값) · options_binding 받음 [HEADER · IDENTITY]
+    data_file_the_launcher_never_read: start_match 거부 12 identity_copy (launcher 가 읽은 자료 파일) · options_binding 받음 [META · PRECHECK]
+    options_read_again_beside_the_failure: start_match 거부 12 valid_pieces (사전 대조) · options_binding 받음 [기록을 다시 만듦]
+    size_before_the_end_record_told_below_the_limit: start_match 거부 12 run_a_copy (record 의 상태) · options_binding 받음 [기록을 다시 만듦]
+    unknown_state_before_the_end_record: start_match 거부 12 run_a_copy (record 의 상태) · options_binding 받음 [END_RECORD · RUN_A]
+    exit_code_of_a_child_that_never_ended: start_match 거부 12 launcher_copy (rc) · options_binding 받음 [기록을 다시 만듦]
+    longer_limit_of_waiting: start_match 거부 12 launcher_copy (기다린 시간) · options_binding 받음 [META]
+    another_lock_in_all_three: start_match 거부 14 file_copy (봉인의 환경 표) · options_binding 받음 [HEADER · PRECHECK]
+    package_found_by_another_finder: start_match 거부 14 file_copy (모듈을 찾은 자리) · options_binding 받음 [PRECHECK]
+    interpreter_argument_0_changed: start_match 거부 14 argv_copy (해석기) · options_binding 받음 [META · PRECHECK]
+    interpreter_argument_1_changed: start_match 거부 14 argv_copy (해석기) · options_binding 받음 [META]
+    interpreter_argument_2_changed: start_match 거부 14 argv_copy (해석기) · options_binding 받음 [META]
+    interpreter_argument_3_changed: start_match 거부 14 argv_copy (해석기) · options_binding 받음 [META]
+    interpreter_argument_4_changed: start_match 거부 14 argv_copy (해석기) · options_binding 받음 [META]
+    another_cache_in_both: start_match 거부 14 argv_copy (해석기) · options_binding 받음 [META · PRECHECK]
+    another_name_of_the_step: start_match 거부 14 argv_copy (단계의 이름) · options_binding 받음 [META · PRECHECK]
+    head_of_39_letters: start_match 거부 14 argv_copy (저장소의 기록) · options_binding 받음 [META]
+    one_module_more: start_match 거부 14 file_copy (이름) · options_binding 받음 [META · PRECHECK]
+    changed_input_read_elsewhere: start_match 거부 12 identity_copy (끝의 이름과 기대값) · options_binding 받음 [IDENTITY]
+    partial_with_a_negative_value: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    task_event_from_an_unknown_place: start_match 거부 7 entry_form (작업의 사건) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    task_event_whose_message_is_a_number: start_match 거부 7 entry_form (작업의 사건) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    partial_in_reevaluation_with_a_warning_less: start_match 보류 7 partial_type (경고와 평가 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    own_stop_in_other_words: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    own_stop_with_a_trace: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unclassified_stop_beside_a_converged_end: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    unclassified_end_with_the_status_of_a_budget: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    unclassified_end_with_the_message_of_a_budget: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    rule_event_from_another_place: start_match 거부 7 entry_task (번호 없는 항목의 꼴) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    result_not_published_without_an_error: start_match 거부 12 valid_pieces (STORE_A 게시) · options_binding 받음 [END_RECORD · RUN_A · META]
+    another_lock_before_the_run: start_match 거부 14 file_copy (봉인의 lock) · options_binding 받음 [PRECHECK]
+    request_approved_from_the_root: start_match 거부 14 argv_copy (승인한 요청서의 자리) · options_binding 받음 [HEADER · PRECHECK]
+    death_of_a_worker_without_a_code: start_match 거부 9 stop_text (감시) · options_binding 받음 [기록을 다시 만듦]
+    timed_out_child_without_a_word_about_its_end: start_match 거부 12 launcher_copy (자식의 정리) · options_binding 받음 [META]
+    no_frame_beside_a_passed_postcheck: start_match 거부 14 file_copy (이름) · options_binding 받음 [META]
+    frame_file_missing_after_the_run: start_match 거부 14 file_copy (이름) · options_binding 받음 [META]
+    slow_unit_told_as_a_lower_bound_it_did_not_reach: start_match 거부 9 rule_record (까닭의 글) · options_binding 받음 [STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD · RUN_A · META]
+    launched_beside_a_problem_of_the_approval: start_match 거부 12 launcher_copy (사전 대조) · options_binding 받음 [PRECHECK]
+    gap_told_as_longer_than_the_wave: start_match 거부 9 stop_text (감시) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    cost_told_though_the_projection_fits: start_match 거부 13 loop_relation (멈춘 종류의 차례) · options_binding 받음 [기록을 다시 만듦]
+    error_of_the_rule_before_the_last_tick: start_match 거부 13 loop_relation (멈춘 종류의 차례) · options_binding 받음 [RULE_A]
+    closed_unit_told_as_slow_too: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [기록을 다시 만듦]
+    unit_closed_before_its_last_row_was_counted: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [RULE_A]
+    slow_unit_of_a_cost_stop_left_out: start_match 거부 13 loop_relation (unit 이 닫힌 때) · options_binding 받음 [HEADER · RULE_A · OPERATION · END_RECORD · RUN_A]
+    row_that_ended_after_the_return: start_match 거부 13 loop_relation (한 번에 한 작업) · options_binding 받음 [STORE_A · ROWS_A]
+    row_that_began_after_the_return: start_match 거부 13 loop_relation (한 번에 한 작업) · options_binding 받음 [STORE_A · ROWS_A]
+    last_word_beside_an_event: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    second_event_after_the_return: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    event_before_the_wave: start_match 거부 13 loop_relation (마지막 말은 하나) · options_binding 받음 [SUPERVISOR_A]
+    worker_that_began_after_the_return: start_match 거부 13 loop_relation (작업자의 시작) · options_binding 받음 [기록을 다시 만듦]
+    last_word_after_the_return: start_match 거부 13 loop_relation (끝을 알린 작업자) · options_binding 받음 [SUPERVISOR_A · HEADER · OPERATION · END_RECORD · RUN_A]
+    deadline_seen_before_the_deadline: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · HEADER · OPERATION · END_RECORD · RUN_A]
+    next_task_of_the_deadline_already_finished: start_match 거부 13 loop_relation (마감을 본 작업자) · options_binding 받음 [SUPERVISOR_A · HEADER · OPERATION · END_RECORD · RUN_A]
+    rule_not_called_beside_an_event: start_match 거부 13 loop_relation (규칙을 부른 수) · options_binding 받음 [RULE_A]
+    gap_told_after_the_rule: start_match 거부 13 loop_relation (규칙을 부른 수) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · RESOURCES · OPERATION · END_RECORD]
+    disk_sample_twice_in_the_last_round: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    disk_sample_too_early: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    disk_sample_left_out: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    last_disk_sample_left_out: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    disk_sample_twice_in_a_round: start_match 거부 13 loop_relation (디스크 표본의 때) · options_binding 받음 [SUPERVISOR_A · RESOURCES · OPERATION]
+    event_in_a_wave_that_never_began: start_match 거부 13 loop_relation (시작하지 못한 wave) · options_binding 받음 [SUPERVISOR_A · HEADER · OPERATION · END_RECORD · RUN_A]
+    row_in_a_wave_that_never_began: start_match 거부 13 loop_relation (시작하지 못한 wave) · options_binding 받음 [STORE_A · ROWS_A · HEADER · COUNTS · ROW_INTEGRITY_A · OPERATION · END_RECORD · RUN_A]
+    worker_left_in_a_wave_that_never_began: start_match 거부 13 loop_relation (종료 코드) · options_binding 받음 [SUPERVISOR_A · HEADER · RULE_A · OPERATION · END_RECORD · RUN_A · META]
+    five_workers_left: start_match 거부 13 loop_relation (종료 코드) · options_binding 받음 [STORE_A · SUPERVISOR_A · COUNTS · RULE_A · OPERATION · END_RECORD]
+    stopped_wave_back_too_soon: start_match 거부 13 loop_relation (돌아오기까지 걸린 시간) · options_binding 받음 [기록을 다시 만듦]
+    eligible_rows_counted_back: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [기록을 다시 만듦]
+    excluded_rows_counted_back: start_match 거부 13 loop_relation (tick 은 줄지 않음) · options_binding 받음 [기록을 다시 만듦]
+    rows_counted_before_their_notices: start_match 보류 13 loop_relation (빠진 통지) · options_binding 받음 [기록을 다시 만듦]
+    partial_that_began_long_after_its_notice: start_match 보류 13 loop_relation (쉬지 않는 작업자) · options_binding 받음 [기록을 다시 만듦]
+    growth_beside_a_wave_that_never_began: start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음 [기록을 다시 만듦]
+    late_linear_algebra_failure_with_another_status: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    late_linear_algebra_failure_with_another_message: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · OPERATION · END_RECORD]
+    nan_value_in_another_region: start_match 거부 2 valid_value · options_binding 받음 [STORE_A · ROWS_A]
+    warnings_left_in_a_partial_never_called: start_match 거부 7 partial_no_call_warnings · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    held_task_told_as_ended_a_minute_sooner: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · END_RECORD · RUN_A]
+    tasks_left_told_as_ended_in_one_round: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · RESOURCES · OPERATION · END_RECORD · RUN_A · META · 재료]
+    tasks_of_eight_seconds_told_as_never_begun: start_match 보류 13 loop_relation (쉬지 않는 작업자) + 13 loop_relation (빠진 통지) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_away_from_the_start: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_from_a_start_that_kept_it: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_by_a_hair_from_a_start_that_kept_it: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_at_a_point_worse_than_the_start: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_although_the_fourth_point_kept_it: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    partial_that_lost_its_value_at_a_point_worse_than_the_start: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    start_without_a_value_for_one_objective_only: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    start_without_a_value_left_by_the_ratio: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    start_without_a_ratio_alone: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    ratio_never_finite_while_its_parts_were: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    parts_never_finite_while_the_ratio_was: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    one_ratio_not_finite_among_nine_evaluations: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_in_the_second_objective: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_in_a_finished_ratio: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_in_a_late_run: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_when_the_iterations_ran_out: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_although_only_the_ninth_point_kept_it: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_beside_one_lost_value: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_in_a_wave_that_stopped: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_elsewhere_in_another_region: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_away_from_the_start: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_at_the_start_and_no_other: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    point_of_no_evaluation_after_nine: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_beside_both_lost_values_of_one_objective: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_its_seventh_point: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_of_the_second_objective: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    equal_value_at_an_earlier_point: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_its_third_point_beside_a_lost_one: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_its_fourth_point_beside_a_lost_one: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_among_the_nine_by_one_objective: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_by_a_row_that_failed_later: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_in_a_partial_alone: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_in_a_returned_partial: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_that_the_other_rows_passed: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_with_another_point: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    linear_algebra_failure_counted_among_the_lost_values: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    infinite_value_at_the_second_of_nine_evaluations: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [기록을 다시 만듦]
+    ratio_left_at_a_point_worse_than_the_ninth: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    ratio_that_never_overflowed: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_in_a_partial_before_its_fourth_point: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    rows_never_called_for_two_reasons: start_match 보류 7 twin_rows (불리지 않음) · options_binding 받음 [기록을 다시 만듦]
+    one_point_with_two_labels: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    one_point_that_failed_again_in_one_row_only: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_finite_though_no_evaluation_was: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_at_a_start_worse_than_its_fourth_point: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_at_the_fourth_of_nine_that_kept_the_gap: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_after_the_nine_with_one_loss_too_few: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_at_the_fifth_point_beside_kept_ones: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_beside_three_finite_ones: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_at_the_start_beside_finite_ones: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_at_the_fourth_point_beside_finite_ones: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_on_an_edge_beside_finite_ones: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_on_an_edge_at_the_fourth_point: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    ratio_at_a_point_that_the_lost_start_shut_out: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    ratio_after_the_nine_and_none_at_the_start: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    equal_value_of_the_second_objective_at_the_start: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    equal_value_at_a_point_that_broke_the_gap_less: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_a_point_that_kept_the_gap: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_inside_the_nine_left_in_the_rows: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_in_the_first_evaluation_left_in_the_rows: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_in_the_ninth_evaluation_left_in_the_rows: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_of_the_optimizer_after_two_evaluations: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_before_the_first_evaluation: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_inside_the_nine_noted_by_a_partial: start_match 보류 7 partial_type (오류의 이름) + 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [기록을 다시 만듦]
+    linear_algebra_failure_in_util_told_as_a_stop: start_match 보류 7 entry_form (오류의 이름) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_by_a_row_that_failed_right_after_the_ninth: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_by_a_row_that_failed_in_the_tenth_evaluation: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    values_lost_by_one_of_the_rows_that_failed_together: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_in_the_evaluation_that_failed: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    one_value_too_many_lost_in_a_partial: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    values_lost_in_an_early_partial_alone: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_its_own_start: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_its_third_point: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    better_value_at_its_fourth_point_from_outside: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    worse_ratio_than_its_parts_gave_at_the_start: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_part_at_the_start_counted_nowhere: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    worse_value_on_the_edge_of_the_gap: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_at_its_eighth_point_beside_a_ninth_that_broke_the_gap_less: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    failures_in_the_ninth_evaluation_that_the_ratio_finished: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [기록을 다시 만듦]
+  정정 기록에서 더한 것 104 — 받음 0 · 보류 20 · 거부 84
+    smallest_value_at_a_number_that_nothing_gives: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    returned_number_that_nothing_gives: start_match 거부 6 row_type (수와 점) · options_binding 받음 [기록을 다시 만듦]
+    returned_number_that_nothing_gives_in_a_partial: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    ratio_at_the_start_that_broke_the_gap_as_much: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_where_the_ninth_broke_the_gap_as_much: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_where_the_ninth_was_already_the_closest: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_one_step_beyond_the_ninth: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_a_little_beyond_the_ninth: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_beside_the_ninth_that_was_already_the_closest: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_a_little_beyond_the_ninth_that_was_smaller: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    equal_value_at_the_eighth_point_that_broke_the_gap_more: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    worse_value_a_hair_beyond_the_edge_of_the_gap: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_on_another_edge_beside_finite_ones: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_on_another_edge_at_the_fourth_point: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    partial_of_one_evaluation_too_many: start_match 거부 7 partial_eval_count · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    processor_time_held_beside_a_wrong_edge: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [기록을 다시 만듦]
+    row_without_one_of_its_labels: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [기록을 다시 만듦]
+    row_failed_again_beside_five_cells: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_point_outside: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_negative_value: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_one_more_evaluation: start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_unknown_status: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_one_label: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_other_label: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_no_label: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_label_error: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_class: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [STORE_A · ROWS_A]
+    row_failed_again_beside_witness: start_match 거부 6 row_witness (증인) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_five_cells: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_point_outside: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_negative_value: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_one_more_evaluation: start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_unknown_status: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_one_label: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_other_label: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_no_label: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_label_error: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_class: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [STORE_A · ROWS_A]
+    ratio_failed_again_beside_witness: start_match 거부 6 row_witness (증인) · options_binding 받음 [STORE_A · ROWS_A]
+    disk_stop_without_its_check: start_match 거부 9 post_items · options_binding 받음 [SUPERVISOR_A · RULE_A · OPERATION · END_RECORD]
+    ratio_found_where_a_part_never_had_a_value: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    two_ends_of_one_road: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    two_ends_of_one_road_in_two_data_rows: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    two_points_at_the_end_of_one_road: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    ratio_that_went_on_where_a_part_failed: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    ratio_that_went_on_after_the_ninth: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    value_too_small_for_a_root: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [기록을 다시 만듦]
+    value_too_large_for_a_root: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [기록을 다시 만듦]
+    part_too_small_for_a_root: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [기록을 다시 만듦]
+    value_between_two_roots: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [기록을 다시 만듦]
+    converged_beyond_the_tolerance: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [기록을 다시 만듦]
+    gap_broken_a_little_from_a_start_that_kept_it: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    unclassified_end_inside_the_tolerance: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [STORE_A · ROWS_A · SUPERVISOR_A]
+    gap_broken_a_little_beside_a_ratio_that_kept_it: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    partial_converged_beyond_the_tolerance: start_match 거부 7 partial_type (돌려받은 칸) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_start_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_of_the_second_objective_at_a_fifth_point_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_at_a_ninth_point_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_third_point_that_failed_in_the_other_region: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_point_where_a_partial_failed_in_linear_algebra: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_point_where_a_partial_had_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_at_a_fourth_point_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_second_point_that_failed: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_start_that_failed_in_linear_algebra: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_an_unmoved_start_that_failed_in_linear_algebra: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_start_where_a_partial_failed_in_linear_algebra: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_at_a_second_point_where_a_partial_failed_in_linear_algebra: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_at_a_fourth_point_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_at_a_second_point_that_failed: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_below_its_first_part: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_below_its_second_part: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_above_both_of_its_parts: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_lost_where_its_parts_were_not: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_of_a_partial_unlike_the_value_at_the_same_point: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_of_a_partial_unlike_the_second_part_at_the_same_point: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    first_part_told_by_a_partial_unlike_the_value_at_the_same_point: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    second_part_told_by_a_partial_unlike_the_value_at_the_same_point: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    part_told_by_a_partial_on_an_edge_unlike_the_value_there: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_unlike_its_own_parts: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    value_of_a_partial_unlike_its_own_recalculation: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    recalculation_of_a_partial_failed_where_it_had_a_value: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    recalculation_of_a_partial_failed_where_another_row_had_a_value: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    recalculation_failed_where_another_objective_had_a_value: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    recalculation_of_a_partial_failed_at_a_point_that_other_rows_had_passed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    recalculation_of_a_partial_failed_at_a_point_it_had_passed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    recalculation_failed_at_a_point_it_had_passed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    infinite_ratio_of_a_partial_where_a_part_was_infinite: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    infinite_ratio_of_a_partial_where_both_parts_were_finite: start_match 보류 7 twin_rows (넘친 비) · options_binding 받음 [기록을 다시 만듦]
+    first_part_worse_than_the_ratio_of_a_partial_allows: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    second_part_worse_than_the_ratio_of_a_partial_allows: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    ratio_worse_than_the_ratio_of_a_partial_allows: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    ratio_of_a_partial_at_a_start_that_lost_its_value: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_lost_in_the_evaluation_that_stopped_inside_util: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_returned_early_where_the_third_was_better: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_returned_early_where_a_point_further_out_was_better: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_returned_before_the_first_turn_where_a_point_further_out_was_better: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_returned_early_in_cells_cut_before_the_turns: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_returned_late_in_cells_cut_before_the_turns: start_match 보류 7 partial_type (메모리 오류로 끊긴 칸) · options_binding 받음 [기록을 다시 만듦]
+    value_returned_early_on_an_edge_unlike_the_value_there: start_match 거부 7 twin_rows (같은 점의 값) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_that_broke_the_gap_as_much_as_the_fourth: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    infinite_value_that_broke_the_gap_a_hair_more_than_the_fourth: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [기록을 다시 만듦]
+    value_that_the_ninth_beat_or_shut_out: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [기록을 다시 만듦]
+    value_never_seen_before_a_stop: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [기록을 다시 만듦]
+    part_too_small_for_a_root_before_a_stop: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [기록을 다시 만듦]
+  줄인 표 밖의 unit 의 부분 기록 (이은 표 · A2 하나 · 여섯째 wave 의 행 9 하나) 61 — 받음 0 · 보류 1 · 거부 60
+    a2_partial_base_type: start_match 거부 7 partial_start_type (x_base) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_base_type: start_match 거부 7 partial_start_type (x_base) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_moved_type: start_match 거부 7 partial_start_type (start_moved) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_moved_type: start_match 거부 7 partial_start_type (start_moved) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_any_type: start_match 거부 7 partial_start_type (start_moved_any) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_any_type: start_match 거부 7 partial_start_type (start_moved_any) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_fixed_type: start_match 거부 7 partial_start_type (start_fixed) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_fixed_type: start_match 거부 7 partial_start_type (start_fixed) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_projected_type: start_match 거부 7 partial_start_type (start_projected) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_projected_type: start_match 거부 7 partial_start_type (start_projected) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_base_value: start_match 거부 7 partial_start_value (x_base) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_base_value: start_match 거부 7 partial_start_value (x_base) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_moved_value: start_match 거부 7 partial_start_value (start_moved) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_moved_value: start_match 거부 7 partial_start_value (start_moved) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_any_value: start_match 거부 7 partial_start_value (start_moved_any) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_any_value: start_match 거부 7 partial_start_value (start_moved_any) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_fixed_value: start_match 거부 7 partial_start_value (start_fixed) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_fixed_value: start_match 거부 7 partial_start_value (start_fixed) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_projected_value: start_match 거부 7 partial_start_value (start_projected) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_projected_value: start_match 거부 7 partial_start_value (start_projected) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_count_type: start_match 거부 7 partial_type (수와 경고) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_count_type: start_match 거부 7 partial_type (수와 경고) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_first_type: start_match 거부 7 partial_first_call (형) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_first_type: start_match 거부 7 partial_first_call (형) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_first_value: start_match 거부 7 partial_first_call (값) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_first_value: start_match 거부 7 partial_first_call (값) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_first_note: start_match 거부 7 partial_first_call_note · options_binding 받음 [기록을 다시 만듦]
+    later_partial_first_note: start_match 거부 7 partial_first_call_note · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_run_id: start_match 거부 7 partial_identity (run_id) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_run_id: start_match 거부 7 partial_identity (run_id) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_unit: start_match 거부 7 partial_identity (unit) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_unit: start_match 거부 7 partial_identity (unit) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_objective: start_match 거부 7 partial_identity (objective) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_objective: start_match 거부 7 partial_identity (objective) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_region: start_match 거부 7 partial_identity (region) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_region: start_match 거부 7 partial_identity (region) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_row: start_match 거부 7 partial_identity (row) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_row: start_match 거부 7 partial_identity (row) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_seed: start_match 거부 7 partial_identity (seed) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_seed: start_match 거부 7 partial_identity (seed) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_x0: start_match 거부 7 partial_identity (x0) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_x0: start_match 거부 7 partial_identity (x0) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_identity_worker: start_match 거부 7 partial_identity (worker) · options_binding 받음 [기록을 다시 만듦]
+    later_partial_identity_worker: start_match 거부 7 partial_identity (worker) · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_no_call_value: start_match 거부 7 partial_no_call_value · options_binding 받음 [기록을 다시 만듦]
+    later_partial_no_call_value: start_match 거부 7 partial_no_call_value · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_no_call_note: start_match 거부 7 partial_no_call_note · options_binding 받음 [기록을 다시 만듦]
+    later_partial_no_call_note: start_match 거부 7 partial_no_call_note · options_binding 받음 [기록을 다시 만듦]
+    a2_partial_options: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 거부 6 partial_options [기록을 다시 만듦]
+    later_partial_options: start_match 받음 · options_binding 거부 6 partial_options [기록을 다시 만듦]
+    a2_partial_unknown_option: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 거부 6 unknown_option (부분 기록) [기록을 다시 만듦]
+    later_partial_unknown_option: start_match 받음 · options_binding 거부 6 unknown_option (부분 기록) [기록을 다시 만듦]
+    a2_partial_one_evaluation_too_many: start_match 거부 7 partial_eval_count · options_binding 받음 [기록을 다시 만듦]
+    later_partial_one_evaluation_too_many: start_match 거부 7 partial_eval_count · options_binding 받음 [기록을 다시 만듦]
+    a2_row_state_beside_a_partial: start_match 거부 5 row_state · options_binding 받음 [기록을 다시 만듦]
+    later_row_state_beside_a_partial: start_match 거부 5 row_state · options_binding 받음 [기록을 다시 만듦]
+    a2_row_form_beside_a_partial: start_match 거부 5 row_form · options_binding 받음 [기록을 다시 만듦]
+    later_row_form_beside_a_partial: start_match 거부 5 row_form · options_binding 받음 [기록을 다시 만듦]
+    a2_evaluation_count_is_not_an_integer: start_match 거부 6 eval_count · options_binding 받음 [기록을 다시 만듦]
+    later_evaluation_count_is_not_an_integer: start_match 거부 6 eval_count · options_binding 받음 [기록을 다시 만듦]
+    a1_infinite_value_left_after_nine_evaluations: start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 [기록을 다시 만듦]
+  줄인 표 밖의 unit 의 완료 행 (전체 크기 · A2 하나 · 행 3 – 10 하나) 105 — 받음 0 · 보류 13 · 거부 92
+    a2_base_type: start_match 거부 6 start_type (x_base) · options_binding 받음 [STORE_A · ROWS_A]
+    later_base_type: start_match 거부 6 start_type (x_base) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_moved_type: start_match 거부 6 start_type (start_moved) · options_binding 받음 [STORE_A · ROWS_A]
+    later_moved_type: start_match 거부 6 start_type (start_moved) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_any_type: start_match 거부 6 start_type (start_moved_any) · options_binding 받음 [STORE_A · ROWS_A]
+    later_any_type: start_match 거부 6 start_type (start_moved_any) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_fixed_type: start_match 거부 6 start_type (start_fixed) · options_binding 받음 [STORE_A · ROWS_A]
+    later_fixed_type: start_match 거부 6 start_type (start_fixed) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_projected_type: start_match 거부 6 start_type (start_projected) · options_binding 받음 [STORE_A · ROWS_A]
+    later_projected_type: start_match 거부 6 start_type (start_projected) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_base_value: start_match 거부 6 start_value (x_base) · options_binding 받음 [STORE_A · ROWS_A]
+    later_base_value: start_match 거부 6 start_value (x_base) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_moved_value: start_match 거부 6 start_value (start_moved) · options_binding 받음 [STORE_A · ROWS_A]
+    later_moved_value: start_match 거부 6 start_value (start_moved) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_any_value: start_match 거부 6 start_value (start_moved_any) · options_binding 받음 [STORE_A · ROWS_A]
+    later_any_value: start_match 거부 6 start_value (start_moved_any) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_fixed_value: start_match 거부 6 start_value (start_fixed) · options_binding 받음 [STORE_A · ROWS_A]
+    later_fixed_value: start_match 거부 6 start_value (start_fixed) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_projected_value: start_match 거부 6 start_value (start_projected) · options_binding 받음 [STORE_A · ROWS_A]
+    later_projected_value: start_match 거부 6 start_value (start_projected) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_count_type: start_match 거부 4 unit_verdict (P4) · options_binding 받음 [STORE_A · ROWS_A]
+    later_count_type: start_match 거부 4 unit_verdict (P4) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_first_type: start_match 거부 6 first_call (형) · options_binding 받음 [STORE_A · ROWS_A]
+    later_first_type: start_match 거부 6 first_call (형) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_first_value: start_match 거부 6 first_call (값) · options_binding 받음 [STORE_A · ROWS_A]
+    later_first_value: start_match 거부 6 first_call (값) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_first_note: start_match 거부 6 first_call_note · options_binding 받음 [STORE_A · ROWS_A]
+    later_first_note: start_match 거부 6 first_call_note · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_run_id: start_match 거부 5 row_identity (run_id) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_run_id: start_match 거부 5 row_identity (run_id) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_unit: start_match 거부 5 row_identity (unit) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_unit: start_match 거부 5 row_identity (unit) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_objective: start_match 거부 5 row_identity (objective) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_objective: start_match 거부 5 row_identity (objective) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_region: start_match 거부 5 row_identity (region) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_region: start_match 거부 5 row_identity (region) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_row: start_match 거부 5 row_identity (row) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_row: start_match 거부 5 row_identity (row) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_seed: start_match 거부 5 row_identity (seed) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_seed: start_match 거부 5 row_identity (seed) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_x0: start_match 거부 5 row_identity (x0) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_x0: start_match 거부 5 row_identity (x0) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_identity_worker: start_match 거부 5 row_identity (worker) · options_binding 받음 [STORE_A · ROWS_A]
+    later_identity_worker: start_match 거부 5 row_identity (worker) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_no_call_termination: start_match 거부 4 unit_verdict (P4) · options_binding 받음 [STORE_A · ROWS_A]
+    later_no_call_termination: start_match 거부 4 unit_verdict (P4) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_no_call_value: start_match 거부 6 no_call_value · options_binding 받음 [STORE_A · ROWS_A]
+    later_no_call_value: start_match 거부 6 no_call_value · options_binding 받음 [STORE_A · ROWS_A]
+    a2_no_call_note: start_match 거부 6 no_call_note · options_binding 받음 [STORE_A · ROWS_A]
+    later_no_call_note: start_match 거부 6 no_call_note · options_binding 받음 [STORE_A · ROWS_A]
+    a2_no_call_error: start_match 거부 6 no_call_error · options_binding 받음 [STORE_A · ROWS_A]
+    later_no_call_error: start_match 거부 6 no_call_error · options_binding 받음 [STORE_A · ROWS_A]
+    a2_no_call_warnings: start_match 거부 6 no_call_warnings · options_binding 받음 [STORE_A · ROWS_A]
+    later_no_call_warnings: start_match 거부 6 no_call_warnings · options_binding 받음 [STORE_A · ROWS_A]
+    a2_error_beside_a_result: start_match 거부 6 row_result · options_binding 받음 [STORE_A · ROWS_A]
+    later_error_beside_a_result: start_match 거부 6 row_result · options_binding 받음 [STORE_A · ROWS_A]
+    a2_reevaluation_error: start_match 거부 6 row_result (재평가의 오류) · options_binding 받음 [STORE_A · ROWS_A]
+    later_reevaluation_error: start_match 거부 6 row_result (재평가의 오류) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_reevaluation_error_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 [STORE_A · ROWS_A]
+    later_reevaluation_error_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 재평가 오류) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_pieces: start_match 거부 6 row_result (목적함수의 조각) · options_binding 받음 [STORE_A · ROWS_A]
+    later_pieces: start_match 거부 6 row_result (목적함수의 조각) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_message: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    later_message: start_match 거부 6 row_result (끝난 까닭) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_returned_point: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [STORE_A · ROWS_A]
+    later_returned_point: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_column: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    later_column: start_match 거부 6 row_result (칸의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_two_values: start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음 [STORE_A · ROWS_A]
+    later_two_values: start_match 거부 6 row_result (두 번 적힌 수) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_two_values_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 [STORE_A · ROWS_A]
+    later_two_values_on_an_edge: start_match 보류 6 row_result (끝자리 좌표의 두 수) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_numbers: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    later_numbers: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_processor_time: start_match 보류 6 row_type (프로세서 시간) · options_binding 받음 [STORE_A · ROWS_A]
+    later_processor_time: start_match 보류 6 row_type (프로세서 시간) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_shape_of_an_error: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [STORE_A · ROWS_A]
+    later_shape_of_an_error: start_match 거부 6 row_type (오류의 꼴) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_name_of_an_error: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    later_name_of_an_error: start_match 보류 6 row_type (오류의 이름) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_warnings: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [STORE_A · ROWS_A]
+    later_warnings: start_match 거부 6 row_type (경고의 수) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_residuals: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [STORE_A · ROWS_A]
+    later_residuals: start_match 거부 6 row_witness (잔차 · 등급 · 활성 경계) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_witness: start_match 거부 6 row_witness (증인) · options_binding 받음 [STORE_A · ROWS_A]
+    later_witness: start_match 거부 6 row_witness (증인) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_options: start_match 받음 · options_binding 거부 6 row_options [STORE_A · ROWS_A]
+    later_options: start_match 받음 · options_binding 거부 6 row_options [STORE_A · ROWS_A]
+    a2_unknown_option: start_match 거부 11 warnings_copy · options_binding 거부 6 unknown_option (완료 행) [STORE_A · ROWS_A]
+    later_unknown_option: start_match 거부 11 warnings_copy · options_binding 거부 6 unknown_option (완료 행) [STORE_A · ROWS_A]
+    a1_failed_early_alone: start_match 거부 7 twin_rows (처음 아홉 평가) · options_binding 받음 [STORE_A · ROWS_A]
+    a1_lost_its_values_alone: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a1_worse_than_the_same_point_in_the_other_region: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a1_worse_than_a_point_that_broke_the_gap_less: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_number_that_nothing_gives: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    later_number_that_nothing_gives: start_match 거부 6 row_type (수와 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a1_worse_than_its_own_start_in_the_other_region: start_match 거부 7 twin_rows (처음 아홉 점) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_value_never_seen: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [STORE_A · ROWS_A]
+    later_value_never_seen: start_match 보류 6 row_result (값이 없던 행) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_value_at_a_point_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [STORE_A · ROWS_A]
+    later_value_at_a_point_that_failed: start_match 거부 7 twin_rows (오류가 난 점의 값) · options_binding 받음 [STORE_A · ROWS_A]
+    later_value_at_a_second_point_that_failed: start_match 보류 7 twin_rows (둘째 평가의 오류가 난 점의 값) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_value_too_large_for_a_root: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [STORE_A · ROWS_A]
+    later_part_too_small_for_a_root: start_match 보류 6 row_type (제곱근의 크기) · options_binding 받음 [STORE_A · ROWS_A]
+    a2_infinite_beside_finite_evaluations: start_match 거부 6 row_result (돌려준 점) · options_binding 받음 [STORE_A · ROWS_A]
+  이은 표 — wave 일곱인 표 (`JOINED`) 로 다시 지은 정상 기록 196 과 경우 776: 답은 모두 줄인 표에서와 같고 (받음 97 · 보류 220 · 거부 655), 걸린 확인도 1 을 빼고 모두 같다. 확인 하나가 더 걸리는 것 1: last_row_of_a_slow_unit_made_up
+  읽지 못하거나 꼴이 다른 파일 15 × 5 = 75 — 그 파일을 읽는 항목만 받지 않고 (없거나 객체가 아니면 1 unreadable 로 거부) 예외로 끝나지 않는다 (옵션 항목이 읽지 않는 것 ROWS_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RESOURCES · OPERATION · RUN_A)
+  앞에서 보류하고 뒤에서 거부한 기록 (processor_time_held_beside_a_wrong_edge) — 답은 거부 6 row_witness (잔차 · 등급 · 활성 경계) 이고, 앞의 보류 6 row_type (프로세서 시간) 도 결과에 남는다
+  경계를 조금 옮긴 거짓 — 모두 맞춰 고쳐도 받지 않는다
+    slow_unit_in_a_stopped_wave — unit 의 마지막 행이 첫 시작에서 900.017 s 에 끝난 것을 한도 안으로: 899.950 s → 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · 899.500 s → 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · 899.000 s → 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) · 895.000 s → 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (쉬지 않는 작업자) · 890.100 s → 보류 4 unit_verdict (900 s 바로 아래) + 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · 888.000 s → 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자) · 840.000 s → 보류 9 rule_record (멈춘 wave 의 unit) + 13 loop_relation (완료 통지가 늦은 정도) + 13 loop_relation (쉬지 않는 작업자)
+    invalid_returned_too_late — 마지막 wave 가 돌아온 뒤 26177.4 s 에, 정리 마감을 3.720 s 넘겨 기록을 시작한 실행을 마감 앞에 시작했다고: 0.5 s 앞 → 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (정리 마감) · 60.0 s 앞 → 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · 600.0 s 앞 → 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · 6000.0 s 앞 → 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · 26000.0 s 앞 → 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · 26113.7 s 앞 → 보류 12 deadline_copy (마지막 반환 뒤) + 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감) · 26173.2 s 앞 → 보류 12 launcher_copy (기다린 시간의 위쪽) + 12 launcher_copy (정리 마감)
+    waves_zero — 돌아온 행이 있었는데 wave 를 부른 적이 없다고 적고 산출은 그대로 둔 것: 행 38 개 몫까지 받음 (인계는 어차피 0) · 39 개부터 start_match 보류 13 output_size (돌아온 행의 수) · options_binding 받음
+  멈춘 wave 에서 끝나지 않은 작업을 끝났다고 적은 거짓 — 그 wave 의 unit 을 넘기지 않는 확인 하나에 걸린다. 나머지 확인은 다 지나가게 적을 수 있다
+    worker_held_by_one_task_until_a_stop — 붙들고 있던 작업 하나가 멈추기 60 s 앞에 끝났다고 적은 것: 지어낸 완료 1 · 바퀴 +0 · 인계 1 → 2 · start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 이 확인을 빼면 start_match 받음 · options_binding 받음
+    worker_held_by_one_task_until_a_stop — 붙들고 있던 작업과 그 작업자의 남은 작업이 모두 한 바퀴 앞에 끝났고 감시가 그 바퀴에 다 읽었다고 적은 것: 지어낸 완료 161 · 바퀴 +0 · 인계 1 → 4 · start_match 보류 9 rule_record (멈춘 wave 의 unit) · options_binding 받음 · 이 확인을 빼면 start_match 받음 · options_binding 받음
+    그 확인을 반만 옮긴 판정기 41 — 정상 196 과 보류인 경우 137 가운데 답이 갈리는 기록의 수 (가장 적은 것 1): 첫 wave 에서만 16 · 첫 wave 는 빼고 35 · 그 wave 의 첫 unit 만 2 · 그 wave 의 끝 unit 만 31 · 규칙이 닫은 unit 만 15 · A0 의 unit 만 1 · J_V 의 unit 만 17 · J_D 의 unit 만 38 · ρ 의 unit 만 35 · 그 wave 의 첫 unit 은 빼고 22 · 그 wave 의 끝 unit 은 빼고 17 · 규칙이 닫은 unit 은 빼고 32 · A0 의 unit 은 빼고 23 · J_V 의 unit 은 빼고 22 · J_D 의 unit 은 빼고 1 · ρ 의 unit 은 빼고 16 · unit 이 모두 넘어갔을 때만 32 · 끝나지 않은 행이 있을 때만 20 · 행이 모두 끝났을 때만 31 · 까닭이 '작업의 구조 오류' 이면 빼고 8 · 까닭이 '작업자 자신의 예외' 이면 빼고 2 · 까닭이 '비용 규칙이 던진 예외' 이면 빼고 2 · 까닭이 '작업자의 비정상 종료' 이면 빼고 3 · 까닭이 '메모리 표본의 예외' 이면 빼고 1 · 까닭이 '첫 메모리 표본의 지연' 이면 빼고 1 · 까닭이 '늦은 메모리 표본' 이면 빼고 1 · 까닭이 '메모리 표본의 공백' 이면 빼고 1 · 까닭이 '메모리 상한' 이면 빼고 9 · 까닭이 '디스크 표본의 예외' 이면 빼고 1 · 까닭이 '첫 디스크 표본의 지연' 이면 빼고 2 · 까닭이 '늦은 디스크 표본' 이면 빼고 1 · 까닭이 '측정 마감' 이면 빼고 7 · 까닭이 '메모리 표본 뒤의 측정 마감' 이면 빼고 1 · 까닭이 '디스크 표본 뒤의 측정 마감' 이면 빼고 1 · 까닭이 '비용의 투영' 이면 빼고 1 · 까닭이 '비용 표본을 판정하다가 난 메모리 오류' 이면 빼고 2 · 까닭이 '진행 중인 unit 의 900 s' 이면 빼고 5 · 까닭이 '다 끝난 unit 의 900 s' 이면 빼고 1 · 까닭이 '늦게 본 unit 의 900 s' 이면 빼고 1 · 인계한 것이 없어도 114 · 멈춘 실행이면 어느 wave 의 unit 이든 99
+  적힌 자리를 모두 서로 맞게 고친 거짓 — 판정기가 가릴 수 없다 (한계 · 1저자 결정 AI1)
+    마지막 wave 에서 작업 하나만 남은 채 메모리로 멈춘 실행을, 그 작업까지 끝나 중지 없이 돌아왔다고 통째로 고쳐 적은 것: 지어낸 완료 1 · 다른 행은 그대로 · 인계 9 → 10 · start_match 받음 · options_binding 받음
+    complete — ρ 의 값을 정하지 않는 성분 (작업 903 의 J_V) 을 1.0 에서 0.9 로: start_match 받음 · options_binding 받음 (ρ 의 값은 1.02 그대로다). 반경 1.0 의 결과를 섞은 기록은 replay_v6.py 가 본다
+C. 모형이 나눈 확인 488 (시작점 433 · 옵션 55 · 그 가운데 어긋나면 보류인 것 47). 하나씩 뺀 판정기를 무엇이 알아채는지는 field_table_v6.py --checks 가 본다
+  앞에서 지난 행과 wave 를 다시 보지 않는 빠른 길과 매번 다시 보는 길 — 같은 결과 1033 / 1033 (작은 기록 전부 · 까닭과 쓴 확인의 이름까지)
+D. 77 unit 전체 크기의 기록과 틀린 판정기 — full_20261208 은 2026-12-08 실행의 행과 감시 줄에 2b 가 더하는 칸을 계산해 채우고 새 봉인의 값으로 지은 것이다 (그 실행의 반경 1.0 에서 한 점으로 모여 돌려준 점이 비트까지 같은 행은 1e-9 씩 떼어 놓았다)
+  full_complete: start_match 받음 · options_binding 받음 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  full_stopped_at_row_9: start_match 받음 · options_binding 받음 · 대조 6,790 (관측 일치 6,789 · 미관측 0 · 부분 기록 1, 그 가운데 미관측 0) · 돌려받지 못함 3 · 시작 안 함 119
+  full_without_the_rho_of_row_10: start_match 받음 · options_binding 받음 · 대조 6,912 (관측 일치 6,901 · 미관측 11 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  full_with_a_long_first_wave: start_match 받음 · options_binding 받음 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  full_20261208: start_match 받음 · options_binding 받음 · 대조 7,040 (관측 일치 7,040 · 미관측 0 · 부분 기록 0, 그 가운데 미관측 0) · 돌려받지 못함 0 · 시작 안 함 0
+  2026-12-08 의 결과를 한 점으로 모인 행까지 그대로 두고 반경 0.1 의 것이라고 적은 기록: start_match 보류 7 twin_rows (다른 시작점의 같은 점) · options_binding 받음 — 시작점이 다른데 돌려준 점이 비트까지 같은 행이 unit 55 모두에 있다: 적은 곳 36 · 많은 곳 104, 돌아온 행의 79 – 93 %
+  A2 행의 예측에 A0 의 상자를 씀: 줄인 표의 시험 972 가운데 깨진 것 0 · 줄인 표 밖의 부분 기록 61 가운데 깨진 것 56 · 전체 크기에서 받지 않은 정상 기록 full_complete (6 start_value) · full_stopped_at_row_9 (6 start_value) · full_without_the_rho_of_row_10 (6 start_value) · full_with_a_long_first_wave (6 start_value) · full_20261208 (6 start_value)
+  ρ 의 앞 조건을 볼 때 행 번호를 마지막 글자로 읽음: 줄인 표의 시험 972 가운데 깨진 것 0 · 줄인 표 밖의 부분 기록 61 가운데 깨진 것 0 · 전체 크기에서 받지 않은 정상 기록 full_without_the_rho_of_row_10 (2 rho_not_run_without_cause) · full_20261208 (2 rho_denominators)
+  인계 목록을 행 번호의 크기로 늘어놓음 (실행기는 글자 차례): 줄인 표의 시험 972 가운데 깨진 것 0 · 줄인 표 밖의 부분 기록 61 가운데 깨진 것 2 · 전체 크기에서 받지 않은 정상 기록 full_complete (8 handoff_list) · full_stopped_at_row_9 (8 handoff_list) · full_without_the_rho_of_row_10 (8 handoff_list) · full_with_a_long_first_wave (8 handoff_list) · full_20261208 (8 handoff_list)
+  중지 뒤의 ρ 인지를 이름의 글자 차례로 가름: 줄인 표의 시험 972 가운데 깨진 것 0 · 줄인 표 밖의 부분 기록 61 가운데 깨진 것 30 · 전체 크기에서 받지 않은 정상 기록 full_stopped_at_row_9 (2 rho_not_run_without_cause)
+  디스크 표본의 간격을 메모리 표본을 재기 시작한 때부터 셈: 줄인 표의 시험 972 가운데 깨진 것 0 · 줄인 표 밖의 부분 기록 61 가운데 깨진 것 0 · 전체 크기에서 받지 않은 정상 기록 full_20261208 (13 loop_relation)
+  긴 wave 의 첫 표본부터 감시가 돌아올 때까지 바깥 단계 실행기가 쓰는 파일을 봐주지 않음: 줄인 표의 시험 972 가운데 깨진 것 0 · 줄인 표 밖의 부분 기록 61 가운데 깨진 것 0 · 전체 크기에서 받지 않은 정상 기록 full_with_a_long_first_wave (13 output_size)
+E. 짓는 함수와 실제 기록 — 2026-12-08 실행의 행과 감시 줄만 넣고 지은 것을 원본과 견줌
+  같은 기록 15 / 15: STORE_A · ROWS_A · SUPERVISOR_A · HEADER · IDENTITY · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · RESOURCES · OPERATION · END_RECORD · RUN_A · META · PRECHECK

@@ -1,0 +1,3 @@
+test_e_ rc 0 · 17 passed, 116 deselected in 2.03s · 2 s
+test_a_stop rc 0 · 3 passed, 130 deselected in 3.97s · 4 s
+test_c_fields or test_c_longer rc 0 · 16 passed, 117 deselected in 124.88s (0:02:04) · 127 s

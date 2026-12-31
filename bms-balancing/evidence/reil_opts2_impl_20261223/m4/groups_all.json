@@ -1,0 +1,50 @@
+{
+ "seal": {
+  "script": "seal_try.py"
+ },
+ "old_a": [
+  "tests/test_reil_c4a.py",
+  "tests/test_reil_c4_0b2.py",
+  "tests/test_reil_c6_profile.py",
+  "tests/test_reil_c5_pilot.py"
+ ],
+ "new_fast": [
+  "tests/test_reil_c4a_opts2.py",
+  "-k",
+  "not (synthetic_records or direct_cases or longer_table or one_field_changes or partial_changes or copied_values or full_size_records)"
+ ],
+ "old_b": [
+  "tests/test_reil_c4_0a.py",
+  "tests/test_reil_c4_0a_fix.py",
+  "tests/test_reil_c4_0b1.py",
+  "tests/test_reil_c4_0b1_fix.py",
+  "tests/test_reil_c4_0b1_fix2.py",
+  "tests/test_reil_c4_0b2_fix.py",
+  "tests/test_reil_c4e.py",
+  "tests/test_reil_c4e1_launch.py",
+  "tests/test_reil_c4e1_runner.py",
+  "tests/test_reil_c4e_fix.py"
+ ],
+ "sample_fields": [
+  "evidence/reil_opts2_impl_20261223/m4/test_sample.py",
+  "-k",
+  "test_s_fields"
+ ],
+ "sample_rest": [
+  "evidence/reil_opts2_impl_20261223/m4/test_sample.py",
+  "-k",
+  "test_s_ and not test_s_fields"
+ ],
+ "replay_0": [
+  "evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_r_replay[0]"
+ ],
+ "replay_1": [
+  "evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_r_replay[1]"
+ ],
+ "replay_2": [
+  "evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_r_replay[2]"
+ ],
+ "replay_3": [
+  "evidence/reil_opts2_impl_20261223/m4/test_sample.py::test_r_replay[3]"
+ ]
+}

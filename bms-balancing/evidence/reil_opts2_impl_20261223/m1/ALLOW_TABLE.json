@@ -3903,8 +3903,8 @@
     "K7": 0
    },
    "lines": [
-    2379,
-    2385
+    2414,
+    2420
    ],
    "programs": [],
    "rules": [],
@@ -3924,8 +3924,8 @@
     "K7": 0
    },
    "lines": [
-    2408,
-    2414
+    2443,
+    2449
    ],
    "programs": [],
    "rules": [],
@@ -3945,8 +3945,8 @@
     "K7": 0
    },
    "lines": [
-    2417,
-    2427
+    2452,
+    2462
    ],
    "programs": [],
    "rules": [],
@@ -4299,9 +4299,9 @@
    "sha256": "169c9ebb1621ee8ee3b05049daec33c6822ebf48b4fac79d883d5c18b99d10f6"
   },
   "tests/test_reil_c4a_opts2.py": {
-   "bytes": 168773,
+   "bytes": 173666,
    "path": "tests/test_reil_c4a_opts2.py",
-   "sha256": "4f9f821bd8bb8861ef23d3c53d453cc010f139d7c0726469f62044a34e27fa09"
+   "sha256": "729fa84ee1dac6b03a468fd5c2564788ab000b8c40edede4fe7fe03d30687a5a"
   },
   "tests/test_reil_c4e.py": {
    "bytes": 57482,

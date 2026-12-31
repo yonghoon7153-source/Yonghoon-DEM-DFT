@@ -1,0 +1,40 @@
+이름과 등록한 답: 정상 196 · 경우 942 — 이름 하나가 바뀐 것 말고는 차례까지 같다. 보류인 확인 47 의 글도 같다
+유효한 실행 174 · 유효하지 않지만 앞뒤가 맞는 것 22
+두 모형으로 지은 기록 1143 — 내용이 다른 것 6 · 답이나 걸린 확인이 다른 것 0
+ invalid_finished_notice_lost_in_the_queue
+   다른 칸 44: END_RECORD 14 · META 8 · ROW_INTEGRITY_A 4 · RUN_A 14 · STORE_A 4
+   앞의 모형이 지은 것 — 앞의 판정 start_match 보류 4 missing_stop (끝나지 않은 작업) + 13 loop_relation (빠진 통지) · options_binding 받음
+                         지금 판정 start_match 거부 11 integrity_copy (units) · options_binding 받음
+   지금 모형이 지은 것 — 앞의 판정 start_match 거부 11 integrity_copy (units) · options_binding 받음
+                         지금 판정 start_match 보류 4 missing_stop (끝나지 않은 작업) + 13 loop_relation (빠진 통지) · options_binding 받음
+ time_spent_in_a_lost_task_changed
+   다른 칸 44: END_RECORD 14 · META 8 · ROW_INTEGRITY_A 4 · RUN_A 14 · STORE_A 4
+   앞의 모형이 지은 것 — 앞의 판정 start_match 거부 9 stop_text (중단 행의 지난 시간) · options_binding 받음
+                         지금 판정 start_match 거부 9 stop_text (중단 행의 지난 시간) · options_binding 받음
+   지금 모형이 지은 것 — 앞의 판정 start_match 거부 9 stop_text (중단 행의 지난 시간) · options_binding 받음
+                         지금 판정 start_match 거부 9 stop_text (중단 행의 지난 시간) · options_binding 받음
+ more_evaluations_than_maxfev_in_a_lost_task
+   다른 칸 44: END_RECORD 14 · META 8 · ROW_INTEGRITY_A 4 · RUN_A 14 · STORE_A 4
+   앞의 모형이 지은 것 — 앞의 판정 start_match 거부 13 loop_relation (하던 작업의 평가 수) · options_binding 받음
+                         지금 판정 start_match 거부 11 integrity_copy (units) · options_binding 받음
+   지금 모형이 지은 것 — 앞의 판정 start_match 거부 11 integrity_copy (units) · options_binding 받음
+                         지금 판정 start_match 거부 13 loop_relation (하던 작업의 평가 수) · options_binding 받음
+ unknown_row_state_in_a_wave_that_ended
+   다른 칸 44: END_RECORD 14 · META 8 · ROW_INTEGRITY_A 4 · RUN_A 14 · STORE_A 4
+   앞의 모형이 지은 것 — 앞의 판정 start_match 거부 5 row_state · options_binding 받음
+                         지금 판정 start_match 거부 5 row_state · options_binding 받음
+   지금 모형이 지은 것 — 앞의 판정 start_match 거부 5 row_state · options_binding 받음
+                         지금 판정 start_match 거부 5 row_state · options_binding 받음
+ lost_row_without_a_start_time
+   다른 칸 44: END_RECORD 14 · META 8 · ROW_INTEGRITY_A 4 · RUN_A 14 · STORE_A 4
+   앞의 모형이 지은 것 — 앞의 판정 start_match 거부 5 row_form · options_binding 받음
+                         지금 판정 start_match 거부 5 row_form · options_binding 받음
+   지금 모형이 지은 것 — 앞의 판정 start_match 거부 5 row_form · options_binding 받음
+                         지금 판정 start_match 거부 5 row_form · options_binding 받음
+ exclusion_reason_in_a_wave_that_ended_reworded
+   다른 칸 44: END_RECORD 14 · META 8 · ROW_INTEGRITY_A 4 · RUN_A 14 · STORE_A 4
+   앞의 모형이 지은 것 — 앞의 판정 start_match 거부 12 handoff_reason · options_binding 받음
+                         지금 판정 start_match 거부 11 integrity_copy (units) · options_binding 받음
+   지금 모형이 지은 것 — 앞의 판정 start_match 거부 11 integrity_copy (units) · options_binding 받음
+                         지금 판정 start_match 거부 12 handoff_reason · options_binding 받음
+나머지 1137 은 바이트까지 같은 기록이고, 두 판정의 답과 걸린 확인도 같다

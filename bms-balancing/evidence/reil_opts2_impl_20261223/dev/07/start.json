@@ -1,0 +1,70 @@
+{
+ "argv": [
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "-B",
+  "evidence/reil_opts2_impl_20261223/m1/rehearse.py"
+ ],
+ "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+ "env": {
+  "HOME": "/root",
+  "LANG": "C.UTF-8",
+  "MPLCONFIGDIR": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/07/mpl",
+  "PATH": "/usr/bin:/bin",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "REIL_C4_FIX_EVIDENCE": "evidence/reil_opts2_impl_20261223/dev/07/fix_outcome",
+  "REIL_C4_FIX_STEP": "dev_07",
+  "REIL_OPTS2_EVIDENCE": "evidence/reil_opts2_impl_20261223/dev/07/t2_points",
+  "TMPDIR": "/tmp/claude-0/s/949229781174/scratchpad/reil_opts2_run/tmp_dev_07"
+ },
+ "kind": "OPTS2_DEV_RUN",
+ "limit_s": 1800.0,
+ "mpl_before": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "n": 7,
+ "run": "dev_07",
+ "runner": {
+  "executable": "/usr/bin/python3.11",
+  "version": "3.11.18"
+ },
+ "start_utc": "2026-12-31T11:01:24.541+00:00",
+ "tool_sha256": "0c8ec6f655447d9738943c110838371dcfcf2fdbbd20282d0a152afc1ed0a0c3",
+ "tree": {
+  "changed": [
+   " M bms-balancing/evidence/reil_opts2_impl_20261223/m1/ALLOW_TABLE.json",
+   " M bms-balancing/evidence/reil_opts2_impl_20261223/m1/RED_EXPECT.json",
+   " M bms-balancing/evidence/reil_opts2_impl_20261223/tools/check_records.py",
+   " M bms-balancing/evidence/reil_opts2_impl_20261223/tools/selftest.out.txt",
+   " M bms-balancing/evidence/reil_opts2_impl_20261223/tools/selftest.py",
+   " M bms-balancing/tests/test_reil_c4a_opts2.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_20261223/m1/freeze.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_20261223/m1/rehearse.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_20261223/m4/par.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_20261223/m4/test_sample.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/CHECKS_v6.json",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/COPIES_v6.json",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/FACTS_v6.json",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/FIELD_TABLE_v6.json",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/cases_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/check_correction2.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/checks_table_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/copies_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/difference_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/edits2_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/facts_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/field_table_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/filter_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/judge_model_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/loop_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/random_runs_v6.py",
+   "?? bms-balancing/evidence/reil_opts2_impl_correction2_v6_20261231/replay_v6.py"
+  ],
+  "head": "0d4fb3ea0bed2a5f24129d91fe4534196b27c081",
+  "staged": []
+ },
+ "used_before_s": 852.879
+}

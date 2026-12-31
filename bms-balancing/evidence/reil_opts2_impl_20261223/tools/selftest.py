@@ -96,7 +96,8 @@ if "pytest" in a and "--c4a-calls" in a:
             for n, r in expect.items():
                 if r["exc_type"]:
                     results[n]["call"] = {"outcome": "failed", "exc_type": r["exc_type"], "exc_where": os.getcwd() + "/" + r["where"], "c4a": []}
-                    text += "_" * 20 + " " + n.split("::")[1] + " " + "_" * 20 + "\\n    x\\nE       " + r["exc_type"] + ": " + (r["key"] or "x") + "\\n"
+                    side = "_" * max((78 - len(n.split("::")[1])) // 2, 1)
+                    text += side + " " + n.split("::")[1] + " " + side + "\\n    x\\nE       " + r["exc_type"] + ": " + (r["key"] or "x") + "\\n"
             text += "=========================== short test summary info ============================\\n"
         print(text)
         (calls / "ledger").mkdir(parents=True)
@@ -137,7 +138,7 @@ class World:
         (self.root / "gate.py").write_text(GATE)
         (self.root / "command").write_text(COMMAND)
         (self.root / "command").chmod(0o755)
-        self.names = [f"tests/test_{'reil_c4a_opts2' if k < 6 else 'reil_c4a'}.py::test_{k}[x-{k}]" for k in range(12)]
+        self.names = [f"tests/test_{'reil_c4a_opts2' if k < 6 else 'reil_c4a'}.py::test_{k}{'_whose_name_is_longer_than_the_eighty_columns_of_a_title_line_in_the_output' if k == 1 else ''}[x-{k}]" for k in range(12)]
         self.k1 = dict(zip(self.names, (64, 64, 64, 64, 56, 56)))
         self.gate("pass")
         self.command()

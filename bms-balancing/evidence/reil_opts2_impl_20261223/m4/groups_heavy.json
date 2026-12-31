@@ -1,0 +1,42 @@
+{
+ "fields_store": [
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[STORE_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_direct_cases[accepts]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_direct_cases[unreadable]"
+ ],
+ "fields_rest": [
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[ROWS_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[SUPERVISOR_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[HEADER]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[IDENTITY]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[COUNTS]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[ROW_INTEGRITY_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[WARNINGS]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RULE_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RESOURCES]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[OPERATION]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[END_RECORD]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RUN_A]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[META]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[PRECHECK]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a2]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a1]"
+ ],
+ "facts_copies": [
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_partial_changes[diverging]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_partial_changes[pinned]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_copied_values"
+ ],
+ "cases": [
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_direct_cases[refuses]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[accepts]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[refuses]",
+  "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[fields]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_complete]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_stopped_at_row_9]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_without_the_rho_of_row_10]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_with_a_long_first_wave]",
+  "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_20261208]"
+ ]
+}

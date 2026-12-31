@@ -1375,189 +1375,189 @@
 "id": "tests/test_reil_c4a_opts2.py::test_t04_clip_replacement_projection_and_fixed_stay_apart",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:340:test_t04_clip_replacement_projection_and_fixed_stay_apart",
+"where": "tests/test_reil_c4a_opts2.py:342:test_t04_clip_replacement_projection_and_fixed_stay_apart",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[normal]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[first_call_error]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_normal]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_no_call]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[interrupted_not_returned]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[not_started]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:451:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:455:test_t05_row_integrity",
 "key": "'start'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_length]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_nonfinite]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_first_changed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[x_base_and_x_first_changed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[moved_flag_changed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[center_options_only]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call_with_value]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[no_call_without_note]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[evaluated_without_value]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[evaluated_with_note]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[bool_in_x_base]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[bool_in_x_first]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[moved_flag_as_int]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[prediction_missing]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_not_dict]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_x_base_and_x_first_changed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_options_changed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_no_call_with_value]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_row_integrity[partial_prediction_missing]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:453:test_t05_row_integrity",
+"where": "tests/test_reil_c4a_opts2.py:457:test_t05_row_integrity",
 "key": null
 },
 {
@@ -1599,1218 +1599,1218 @@
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_without_partial]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_without_partial]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_differs_from_entry]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_for_an_unplanned_task]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[row_partial_without_entry]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[identity_changed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[fewer_evaluations_than_observed]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[boolean_task_number]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_twice]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[copies_differ_in_type]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[optimizer_event_without_a_number]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[worker_event_with_a_stage]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[event_without_a_number_but_with_a_partial]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[entry_is_not_a_dict]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[malformed_lower_bound]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_structural_partials_are_mapped[count_is_not_an_integer]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:531:test_t05_structural_partials_are_mapped",
+"where": "tests/test_reil_c4a_opts2.py:535:test_t05_structural_partials_are_mapped",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_synthetic_records_match_the_runner[valid]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_synthetic_records_match_the_runner[invalid]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[complete]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[no_call_row]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[stopped_no_call_partial]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[rho_precondition]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[last_wave_not_started]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_accepts_normal_folders[first_wave_stop_no_call]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[box_file]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[npy_file]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[arrays_manifest]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_wrong_reason]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_hidden_data_gate]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rho_hidden_before_the_stop]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[supervisor_x0]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[pair_swap]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_swap]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[row_order_in_unit]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[duplicate_row]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[missing_row]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[rows_a_only]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[x_base_and_x_first_changed]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[x_first_only]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[moved_flag_only]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[no_call_with_value]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[no_call_without_note]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[evaluated_without_value]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_x_base_and_x_first_changed]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_missing_in_row]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_missing_in_line]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[partial_no_call_with_value]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_start_match_refuses[unit_never_observed]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_a_run_without_waves",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[STORE_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[ROWS_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[SUPERVISOR_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[HEADER]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[IDENTITY]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[COUNTS]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[ROW_INTEGRITY_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[WARNINGS]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RULE_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RESOURCES]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[OPERATION]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[END_RECORD]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[RUN_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[META]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_broken_files[PRECHECK]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[record_rewritten]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stderr_longer]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stderr_missing]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[state_text_longer]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_measures_the_files_itself[stdout_with_the_radius]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_direct_cases[accepts]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_direct_cases[refuses]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_direct_cases[unreadable]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[accepts]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[refuses]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[fields]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_verdict_has_three_words",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[STORE_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[ROWS_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[SUPERVISOR_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[HEADER]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[IDENTITY]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[COUNTS]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[ROW_INTEGRITY_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[WARNINGS]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RULE_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RESOURCES]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[OPERATION]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[END_RECORD]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RUN_A]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[META]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[PRECHECK]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_partial_changes[diverging]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_partial_changes[pinned]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_copied_values",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[monitor]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[rule]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_reads_the_real_stop_texts[runner]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t05_judge_center_row_needs_the_options_item",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[new_options_new_seal]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[old_options_old_seal]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[new_options_old_seal]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[old_options_new_seal]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[models_file_changed]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[impl_name_missing]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[gen_omitted]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[unknown_gen]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_front_identity[accepted_false]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2114:test_t06_front_identity",
+"where": "tests/test_reil_c4a_opts2.py:2123:test_t06_front_identity",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_c5_identity_needs_explicit_options",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2142:test_t06_c5_identity_needs_explicit_options",
+"where": "tests/test_reil_c4a_opts2.py:2151:test_t06_c5_identity_needs_explicit_options",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[match]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[old_seal]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[impl_name_missing]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[unknown_gen]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[accepted_false]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[all_documented_false]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[non_radius_option_differs]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_back_check[manifest_entry_differs]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2162:test_t06_back_check",
+"where": "tests/test_reil_c4a_opts2.py:2179:test_t06_back_check",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_prepare_a_passes_the_generation",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2194:test_t06_prepare_a_passes_the_generation",
+"where": "tests/test_reil_c4a_opts2.py:2211:test_t06_prepare_a_passes_the_generation",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_prepare_a_writes_what_the_judge_expects",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_dry_entries_pass_the_generation[phase_a]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2278:test_t06_dry_entries_pass_the_generation",
+"where": "tests/test_reil_c4a_opts2.py:2307:test_t06_dry_entries_pass_the_generation",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_dry_entries_pass_the_generation[phase_b]",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2278:test_t06_dry_entries_pass_the_generation",
+"where": "tests/test_reil_c4a_opts2.py:2307:test_t06_dry_entries_pass_the_generation",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_the_synthetic_call_uses_the_generation[v1]",
 "phase": "call",
 "exc_type": "TypeError",
-"where": "tests/test_reil_c4a_opts2.py:2291:test_t06_the_synthetic_call_uses_the_generation",
+"where": "tests/test_reil_c4a_opts2.py:2320:test_t06_the_synthetic_call_uses_the_generation",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_the_synthetic_call_uses_the_generation[v2]",
 "phase": "call",
 "exc_type": "TypeError",
-"where": "tests/test_reil_c4a_opts2.py:2291:test_t06_the_synthetic_call_uses_the_generation",
+"where": "tests/test_reil_c4a_opts2.py:2320:test_t06_the_synthetic_call_uses_the_generation",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_dry_options_are_fixed",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2299:test_t06_dry_options_are_fixed",
+"where": "tests/test_reil_c4a_opts2.py:2334:test_t06_dry_options_are_fixed",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_minimize_receives_the_recorded_options",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2313:test_t06_minimize_receives_the_recorded_options",
+"where": "tests/test_reil_c4a_opts2.py:2348:test_t06_minimize_receives_the_recorded_options",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[seal_manifest]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[options_file]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[planned_value]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[documented_false]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[accepted_false]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[implementation_names]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[header_options]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[store_options]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[end_options]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_value_everywhere]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[header_generation]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[store_schema_v1]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[end_schema_v1]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_row]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t06_judge_options_binding_refuses[one_partial]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_first_call_error_keeps_x_first",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2383:test_t07_first_call_error_keeps_x_first",
+"where": "tests/test_reil_c4a_opts2.py:2418:test_t07_first_call_error_keeps_x_first",
 "key": "'x_first'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_no_call_is_recorded_as_unobserved",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2392:test_t07_no_call_is_recorded_as_unobserved",
+"where": "tests/test_reil_c4a_opts2.py:2427:test_t07_no_call_is_recorded_as_unobserved",
 "key": "'x_first'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_a_structural_error_before_any_call",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2403:test_t07_a_structural_error_before_any_call",
+"where": "tests/test_reil_c4a_opts2.py:2438:test_t07_a_structural_error_before_any_call",
 "key": "'x_first'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_structural_partial_keeps_x_first",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2412:test_t07_structural_partial_keeps_x_first",
+"where": "tests/test_reil_c4a_opts2.py:2447:test_t07_structural_partial_keeps_x_first",
 "key": "'x_first'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_a_partly_fixed_box",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2424:test_t07_a_partly_fixed_box",
+"where": "tests/test_reil_c4a_opts2.py:2459:test_t07_a_partly_fixed_box",
 "key": "'x_first'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[all_fixed]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2435:test_t07_unsupported_inputs_are_refused",
+"where": "tests/test_reil_c4a_opts2.py:2470:test_t07_unsupported_inputs_are_refused",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[scale_false]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2435:test_t07_unsupported_inputs_are_refused",
+"where": "tests/test_reil_c4a_opts2.py:2470:test_t07_unsupported_inputs_are_refused",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[radius_zero]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2435:test_t07_unsupported_inputs_are_refused",
+"where": "tests/test_reil_c4a_opts2.py:2470:test_t07_unsupported_inputs_are_refused",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[nonfinite]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2435:test_t07_unsupported_inputs_are_refused",
+"where": "tests/test_reil_c4a_opts2.py:2470:test_t07_unsupported_inputs_are_refused",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[dimension]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2435:test_t07_unsupported_inputs_are_refused",
+"where": "tests/test_reil_c4a_opts2.py:2470:test_t07_unsupported_inputs_are_refused",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_unsupported_inputs_are_refused[reversed_bounds]",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2435:test_t07_unsupported_inputs_are_refused",
+"where": "tests/test_reil_c4a_opts2.py:2470:test_t07_unsupported_inputs_are_refused",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t07_an_unsupported_input_stops_with_a_partial",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2451:test_t07_an_unsupported_input_stops_with_a_partial",
+"where": "tests/test_reil_c4a_opts2.py:2486:test_t07_an_unsupported_input_stops_with_a_partial",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_t08_exact_bounds_and_round_trips_are_not_moves",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2458:test_t08_exact_bounds_and_round_trips_are_not_moves",
+"where": "tests/test_reil_c4a_opts2.py:2493:test_t08_exact_bounds_and_round_trips_are_not_moves",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f1_the_candidate_seal_is_the_registered_one",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:2481:test_f1_the_candidate_seal_is_the_registered_one",
+"where": "tests/test_reil_c4a_opts2.py:2516:test_f1_the_candidate_seal_is_the_registered_one",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f2_pinned_constants_match_the_committed_files",
 "phase": "call",
 "exc_type": "AssertionError",
-"where": "tests/test_reil_c4a_opts2.py:2492:test_f2_pinned_constants_match_the_committed_files",
+"where": "tests/test_reil_c4a_opts2.py:2527:test_f2_pinned_constants_match_the_committed_files",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f2_frame_lists_agree",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f3_outer_v4_is_outer_v3_except_for_names",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:2514:rest",
+"where": "tests/test_reil_c4a_opts2.py:2549:rest",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f4_judge_v4_keeps_the_old_items",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f5_the_old_generation_is_kept",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2539:test_f5_the_old_generation_is_kept",
+"where": "tests/test_reil_c4a_opts2.py:2577:test_f5_the_old_generation_is_kept",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f6_implementation_requests_are_not_execution_requests",
 "phase": "call",
 "exc_type": "AttributeError",
-"where": "tests/test_reil_c4a_opts2.py:2555:test_f6_implementation_requests_are_not_execution_requests",
+"where": "tests/test_reil_c4a_opts2.py:2593:test_f6_implementation_requests_are_not_execution_requests",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f7_store_and_end_record_carry_the_options",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2592:test_f7_store_and_end_record_carry_the_options",
+"where": "tests/test_reil_c4a_opts2.py:2633:test_f7_store_and_end_record_carry_the_options",
 "key": "'options'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f7_options_read_again_at_the_end[changed]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2614:test_f7_options_read_again_at_the_end",
+"where": "tests/test_reil_c4a_opts2.py:2661:test_f7_options_read_again_at_the_end",
 "key": "'options_error'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f7_options_read_again_at_the_end[unreadable]",
 "phase": "call",
 "exc_type": "KeyError",
-"where": "tests/test_reil_c4a_opts2.py:2614:test_f7_options_read_again_at_the_end",
+"where": "tests/test_reil_c4a_opts2.py:2661:test_f7_options_read_again_at_the_end",
 "key": "'options_error'"
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_unit_table_matches_the_plan",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_complete]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_stopped_at_row_9]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_without_the_rho_of_row_10]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_with_a_long_first_wave]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_accepts_full_size_records[full_20261208]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a2]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a1]",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {
 "id": "tests/test_reil_c4a_opts2.py::test_f8_the_judge_uses_each_regions_own_box",
 "phase": "call",
 "exc_type": "FileNotFoundError",
-"where": "tests/test_reil_c4a_opts2.py:556:_draft",
+"where": "tests/test_reil_c4a_opts2.py:560:_draft",
 "key": null
 },
 {

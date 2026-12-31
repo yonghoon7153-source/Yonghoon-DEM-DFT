@@ -1,0 +1,17 @@
+judge_model_v6.py: 판정 규칙 — 끝내지 못한 행에 사유가 없으면 무결성 오류다 (실행기 :1415–1417) (1 곳)
+judge_model_v6.py: 판정 규칙 — 오류가 있는 작업에 그런 행을 넣는다 (1 곳)
+judge_model_v6.py: 판정 규칙 — 정당한 미완에서 그런 행을 뺀다 (1 곳)
+judge_model_v6.py: 기록을 짓는 쪽 — 무결성 기록의 글 (1 곳)
+judge_model_v6.py: 기록을 짓는 쪽 — 정당한 미완 (1 곳)
+judge_model_v6.py: 기록이 보이는 것 — 무효이고 까닭은 행 무결성이다 (1 곳)
+judge_model_v6.py: 이름 — 정상 기록 하나 · 등록한 답 · 보이는 것 · 그것을 바탕으로 쓰는 경우 다섯 (8 곳)
+  judge_model_v6.py: 바꾸기를 넣은 것과 같다 True · 650083 B · sha256 7908e2c1723b8bd3ce7d04d2c1c9b48032c1f74c7a73ac1339951261cf2dce29
+  loop_v6.py: 앞 폴더와 같은 바이트 True · 91557 B · sha256 1892acf12eff9dd6f7a60d478679c373978882826ac8d34ef427f7d9dc02caed
+  field_table_v6.py: 앞 폴더와 같은 바이트 True · 49198 B · sha256 4d25f267e2a0b5c165d053f3e783faaa8a470d9149b5ee8e4d5eed8febb4fc4b
+  copies_v6.py: 앞 폴더와 같은 바이트 True · 18101 B · sha256 86c2f22f8006ed289a8853e760d8ad91b7d2c1edb1a20b873bd501a315420ba9
+  facts_v6.py: 앞 폴더와 같은 바이트 True · 89402 B · sha256 14a3e1ab44203819e593faedead7e577990133ee3c6d26ef2f9e85a642076cc7
+  replay_v6.py: 앞 폴더와 같은 바이트 True · 45115 B · sha256 f079a20f400cef6acb5f74661ccd5f3752c3e4a7556825391f377525fdfaecb9
+  filter_v6.py: 앞 폴더와 같은 바이트 True · 113004 B · sha256 3bcacde113804b98326dde20ad01af0ccf66c70a1fdd08d0166a9b13373013f9
+  random_runs_v6.py: 앞 폴더와 같은 바이트 True · 49229 B · sha256 96d37feaa5f352fefe734c55bb9b356c4e9afcf3f84b174d6cffbd886919dcde
+  cases_v6.py: 앞 폴더와 같은 바이트 True · 9836 B · sha256 fa2d775052254561346de3ec20f973dd3aaa594815b39290ac2c6bc28e83731f
+  checks_table_v6.py: 앞 폴더와 같은 바이트 True · 94922 B · sha256 dd7a885c391cb922296501d85badac7b400d7e6764928bc333d81c17ac1ac7a8
