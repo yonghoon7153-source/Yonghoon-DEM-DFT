@@ -1,9 +1,9 @@
 ---
 title: "Li₂S 양극 도핑 2 단계 — gabia 에서 큰 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용이 셀 크기에 얼마나 흔들리나)"
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [li2s-cathode, Li₂S 양극 도핑, dft, gabia, runbook]
-status: 준비 끝 — 사용자가 시작 줄을 붙이기를 기다린다
+status: 도는 중 (gabia · 12-31 16:19 KST 시작) · 결과 0 건
 kind: runbook
 system: Li₂S 양극 도핑
 confidence: medium

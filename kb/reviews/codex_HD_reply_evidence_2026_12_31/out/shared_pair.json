@@ -1,0 +1,13 @@
+{
+ "scope": "B.state_of / B.parse only. Rigid translation of sulfate, no energy read.",
+ "original": {
+  "min_sulfate_O_to_water_H_A": 1.5514,
+  "state": "w6o0_-",
+  "target": "w6o0_-"
+ },
+ "move_8A_outward": {
+  "min_sulfate_O_to_water_H_A": 9.3724,
+  "state": "w6o0_-",
+  "target": "w6o0_-"
+ }
+}

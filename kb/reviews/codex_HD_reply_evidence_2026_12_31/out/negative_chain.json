@@ -1,0 +1,120 @@
+{
+ "synthetic_only": true,
+ "checks": 18,
+ "observations": {
+  "C00_all": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 5,
+   "visible": true
+  },
+  "C01_without_mandatory_2f": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 1,
+   "visible": true
+  },
+  "C02_without_mandatory_2e": {
+   "status": "아직",
+   "table": true,
+   "n_double": 4,
+   "visible": true
+  },
+  "C03_missing_species": {
+   "status": "아직",
+   "table": false,
+   "n_double": 0,
+   "visible": false
+  },
+  "C04_only_small_runs": {
+   "status": "아직",
+   "table": true,
+   "n_double": 0,
+   "visible": true
+  },
+  "C05_partial_2f": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 4,
+   "visible": true
+  },
+  "C06_I3_old_rows_absent": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 1,
+   "visible": true
+  },
+  "C07_selected_old_lacks_width": {
+   "result": {
+    "status": "사슬 3 으로 굳힌다",
+    "table": true,
+    "n_double": 5,
+    "visible": true
+   },
+   "selected_old": true,
+   "width_from_new": 0.01
+  },
+  "C08_reduced_wide_card_narrow": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 5,
+   "visible": true
+  },
+  "C09_width_negative": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 5,
+   "visible": true
+  },
+  "C09_width_boolean": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 5,
+   "visible": true
+  },
+  "C09_width_missing": {
+   "status": "아직",
+   "table": true,
+   "n_double": 5,
+   "visible": true
+  },
+  "C10_nonfinite_species_refused": "refused",
+  "C11_bad_water_G_masks_change": {
+   "finite": {
+    "status": "사슬 4 를 더한다",
+    "table": true,
+    "n_double": 5,
+    "visible": true
+   },
+   "nan": {
+    "status": "사슬 3 으로 굳힌다",
+    "table": true,
+    "n_double": 5,
+    "visible": true
+   }
+  },
+  "C12_both_away": {
+   "status": "사슬 3 으로 굳힌다",
+   "table": true,
+   "n_double": 5,
+   "visible": true
+  },
+  "C13_stale_cli_chain_to_rank": {
+   "full_rc_table": [
+    0,
+    true
+   ],
+   "pending_rc_table": [
+    0,
+    false
+   ],
+   "same_old_file": true,
+   "accepted_by_rank": true
+  },
+  "C14_text_only_gate": "accepted",
+  "C15_exact_G_tie_order": [
+   "사슬 3 으로 굳힌다",
+   "사슬 4 를 더한다"
+  ]
+ }
+}

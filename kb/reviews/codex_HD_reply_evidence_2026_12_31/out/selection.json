@@ -1,0 +1,27 @@
+{
+ "synthetic_and_standins_only": true,
+ "checks": 5,
+ "data": {
+  "B01_valid_e": {
+   "rank_accepts": true,
+   "iodine_accepts": true,
+   "supplied_digest": "f6b147bca9b79ce09068545446b6bac3c413970cb1b4f63a24202750cf752d19"
+  },
+  "B02_stale_a_vs_e_same_tag": {
+   "rank_accepts": true,
+   "iodine_accepts": true,
+   "supplied_digest": "587bb92fd6749cc2fee421af4316cc20a85674db15d14e1818dd22dfcdce5f14"
+  },
+  "B03_wrong_phase_same_tag": {
+   "rank_accepts": true,
+   "iodine_accepts": true,
+   "supplied_digest": "f6b147bca9b79ce09068545446b6bac3c413970cb1b4f63a24202750cf752d19"
+  },
+  "B04_stale_absent_despite_selected_record": "stale missing record",
+  "B05_score_flag_not_carried_in_chain": {
+   "producer_warning": "더 낮은 꼴이 남아 있을 수 있다",
+   "visible": false,
+   "in_json": false
+  }
+ }
+}

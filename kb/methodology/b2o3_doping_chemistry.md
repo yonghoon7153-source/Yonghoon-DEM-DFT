@@ -363,6 +363,8 @@ Li-cage free-chalcogenide(4a) 회피. 더 oxophilic한 B³⁺가 thiophosphate�
 
 ## 6d. ★ Stage 1 O-distribution 실측 (2026-06-05, cfg0019) — 메커니즘 반전
 
+> ⛔ **2026-12-31 — 이 절과 6e · 6f 의 결론 (산소는 P 로 · B–O 없음) 은 뒤집혔다.** 6월 구조의 셀에서 두 꼴을 똑같이 어닐하고 DFT 로 끝까지 이완하니 산소 셋이 B 옆인 구조가 B₂O₃ 하나당 0.60 eV 낮다 (`db/properties/b2o3_oxygen_check_reading_2026_12_31.json`). 이 절의 값은 어닐하기 전의 UMA 다. 이번에도 어닐하기 전에는 두 꼴의 가장 낮은 것이 0.012 eV 차로 거의 같았고, 어닐로 Li 배치가 풀리면서 B 쪽이 0.4 – 0.8 eV 내려갔다. **꼴끼리의 순위는 어닐한 뒤에 정한다.** 아래 글은 6월의 기록으로 그대로 둔다.
+
 C(40,3)=9880 전수 + UMA relax → ground state unit 분포:
 
 | unit | ground | 300K ens | |
@@ -389,6 +391,8 @@ O-on-B(bo4 motif) DFT relax 비교 (6원소 Li P B S O Cl, B 비자성·U 불필
 ## 6e. ★★ Stage 2 DFT 확정 (2026-06-06, v100 small-cell) — O→P 락솔리드
 
 > ⚠ **2026-12-30 덧**: 이 절의 6.63 eV 는 산소 하나를 옮기는 에너지로 읽지 않는다. O-on-P 쪽이 이완 88 걸음에서 끝나지 않았고, 결정으로 어림한 값은 산소 하나에 0.1 eV 쯤이다. 두 셀이 이완하며 얼마나 달라졌는지가 섞였을 수 있다 (출력은 v100 에만 있다). 11월의 새 후보끼리의 DFT 는 반대 부호 (O-on-B 가 0.54 eV/B₂O₃ 낮음) 이고, 이 절로 고른 6월 구조는 그 비교에 들어가지 않았다 → 산소의 자리는 정해지지 않았다 (`db/properties/b2o3_oxygen_position_audit_2026_12_30.json`).
+
+> ⛔ **2026-12-31**: 확인 계산의 답은 이 절과 반대다 (산소가 B 옆인 쪽이 0.60 eV 낮다 · `db/properties/b2o3_oxygen_check_reading_2026_12_31.json`). 아래의 "O-on-P 승 확정" 을 쓰지 않는다.
 
 64원자 small-cell, O 위치만 다른 동일 조성, QE PBE relax (ecut 60/480, MV 0.01):
 

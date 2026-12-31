@@ -7983,7 +7983,7 @@ COLLAB_REPORTS = (
     {"slug": "zn-day03", "nav_parent": "/zn", "rel": "docs/collab/zn_day03_2026_12_29.html",
      "title": "Zn 분리막 바인더 계산 3일차 — 오늘까지 나온 것과 남은 것", "date": "2026-12-29",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "3일차: 처음 보는 사람도 따라오게 배경부터 · PAA 토막이 Zn²⁺ 에 붙은 구조 · 첫 ESP 지도 · 표와 구조 파일 (CSV · CIF) 내려받기 · 바인더를 견준 에너지는 아직 없음", "earlier": ()},
-    # 4일차 — 물을 하나씩 떼는 에너지. 그림 · 표 · 자료 묶음은 db/properties/zn_step4_reading_2026_12_30.json 에서 나온다 (tools/zn/lines/day_page.sh step4).
+    # 4일차 — 물을 하나씩 떼는 에너지. 그림 · 표 · 자료 묶음은 db/properties/zn_step4_reading_2026_12_31.json 에서 나온다 (tools/zn/lines/day_page.sh step4).
     {"slug": "zn-day04", "nav_parent": "/zn", "rel": "docs/collab/zn_day04_2026_12_30.html",
      "title": "Zn 분리막 바인더 계산 4일차 — Zn²⁺ 에서 물을 하나씩 떼는 에너지", "date": "2026-12-30",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "4일차: 물이 여섯에서 하나로 줄 때까지 드는 에너지 (용매 없이 첫 물 1.25 · 마지막 물 4.51 eV) · –COO⁻ 가 첫 물을 더 쉽게 떨어뜨리는지는 물 모형의 설정에 따라 바뀌어 가르지 못했다 · 표와 구조 파일 (CSV · CIF) 내려받기", "earlier": ()},

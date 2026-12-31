@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)"
 date: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-31
 tags: [zn-battery, Zn 배터리, orca, kgy, cpu, exchange, runbook]
-status: kgy 에 걸었다 (12-28 14:35) · 결과 0 건
+status: ✅ 끝 — kgy 의 일곱 종 (12-30 · 올라옴 0141481ae) 과 ibb 의 셀룰로스 두 종 (e1509a036 · a166db503) · 값은 아직 안 읽었다 (황산 이온의 꼴 기준을 정한 뒤)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

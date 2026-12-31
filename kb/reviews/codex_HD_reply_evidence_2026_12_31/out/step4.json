@@ -1,0 +1,44 @@
+{
+ "scope": "Step 4 only. Differences in eV. Cofactor-assisted water loss (ligated minus aquo), not binder exchange, not a kinetic barrier. mono-only diagnostic is post hoc, no matching rz or hybrid point inferred.",
+ "n_approved_files": 17,
+ "contrast": {
+  "먼": {
+   "E": -0.17100986617760675,
+   "G": -0.24974936832897188,
+   "hy": -0.11927736380684935,
+   "rz": 0.062018815359888506,
+   "sensitivity_change": 0.23302868153749526,
+   "mono_minus_bi_E": 0.08525788843216404,
+   "if_mono_only_E": -0.0857519777454427,
+   "mono_minus_bi_G": 0.15083679566928665,
+   "if_mono_only_G": -0.09891257265968523
+  },
+  "곁": {
+   "E": -0.15338853575741507,
+   "G": -0.17792654701133442,
+   "hy": -0.08447365706292026,
+   "rz": 0.037158157668979105,
+   "sensitivity_change": 0.1905466934263942,
+   "mono_minus_bi_E": 0.09728515448393521,
+   "if_mono_only_E": -0.05610338127347986,
+   "mono_minus_bi_G": 0.11423312733968315,
+   "if_mono_only_G": -0.06369341967165128
+  }
+ },
+ "reported_verdict": "Zn 반지름에 따라 바뀐다 — 가르지 못한다",
+ "start_ranks_20_or_higher": {
+  "coo_w4_out1": {
+   "A": 24,
+   "B": 14
+  },
+  "coo_w3": {
+   "A": 22,
+   "B": 20
+  },
+  "coo_w3_out2": {
+   "A": 24,
+   "B": 22
+  }
+ },
+ "separate_toy_diagnostic_nan_radius_passed": true
+}

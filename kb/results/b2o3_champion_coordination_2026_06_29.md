@@ -3,6 +3,8 @@
 **날짜** 2026-06-29 · **구조** `db/structures/b2o3_relaxV0.cif` (DFT V₀ 고정셀 relax, QE PBE)
 **조성** Li₅₈P₈S₄₁Cl₁₆**B₂O₃** (128 atoms = modelc Li₅.₄PS₄.₄Cl₁.₆ 2×10f.u. + B₂O₃)
 
+> ⛔ **2026-12-31 덧**: 여기서 "챔피언" 은 에너지가 가장 낮은 배치가 아니라 **원고에 쓴 모델**이다. 같은 셀에서 같은 과정을 거친 구조 가운데 산소 셋이 B 옆인 것이 B₂O₃ 하나당 0.60 eV 낮다 (`db/properties/b2o3_oxygen_check_reading_2026_12_31.json`). 아래의 배위와 결합 길이는 이 모델의 값으로 맞지만, "B–O 결합은 없다" 를 실제 재료의 답으로 쓰지 않는다.
+
 > **한 줄 결론.** B₂O₃-doped argyrodite의 DFT 챔피언 구조에서 **B³⁺는 삼각평면 BS₃**(4번째 S는 비가교 free-S²⁻로 방출)를 이루고, **O²⁻는 P corner에 들어가 phosphate-like P–O(1.55 Å)** 를 형성한다(PS₄₋ₓOₓ). **B–O 결합은 없다.** 이는 thioborate glass ¹¹B NMR·결정질 Li₃BS₃·oxysulfide ³¹P NMR 문헌과 **완전 정합**하며, 우리 DB의 기존 "BS₄/BS₃O-rich" 예측을 **정정**한다.
 
 ---

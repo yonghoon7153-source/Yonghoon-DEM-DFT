@@ -1,0 +1,493 @@
+{
+ "source": "atom index tracked assuming xTB preserves order. Coordination 2.60 A. Geometry only. No xTB or PBE run.",
+ "verified_index_hashes": 18,
+ "retained": {
+  "w6": 6,
+  "w5_out1": 3,
+  "coo_w5": 6,
+  "coo_w4_out1": 6
+ },
+ "radius_change_difference_eV_reconstructed_from_displayed_PBE_numbers": {
+  "unaugmented_local": 0.16,
+  "augmented_mean_of_available": 0.155,
+  "n_per_state": [
+   2,
+   2,
+   2,
+   1
+  ],
+  "rounding_only_worst_case_per_contrast": 0.02
+ },
+ "frames": {
+  "w6": [
+   {
+    "index": 0,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 1,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 2,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 3,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 4,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 5,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   }
+  ],
+  "w5_out1": [
+   {
+    "index": 0,
+    "water_total": 18,
+    "water_first": 5,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 1,
+    "water_total": 18,
+    "water_first": 5,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 2,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [
+     20
+    ],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 3,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [
+     47
+    ],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 4,
+    "water_total": 18,
+    "water_first": 5,
+    "carboxylate_first": 0,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   {
+    "index": 5,
+    "water_total": 18,
+    "water_first": 6,
+    "carboxylate_first": 0,
+    "enters_1based": [
+     20
+    ],
+    "leaves_1based": [],
+    "prefix_length": 19,
+    "CN_2.50_2.70": [
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   }
+  ],
+  "coo_w5": [
+   {
+    "index": 0,
+    "water_total": 17,
+    "water_first": 5,
+    "carboxylate_first": 1,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "index": 1,
+    "water_total": 17,
+    "water_first": 5,
+    "carboxylate_first": 1,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "index": 2,
+    "water_total": 17,
+    "water_first": 5,
+    "carboxylate_first": 1,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "index": 3,
+    "water_total": 17,
+    "water_first": 5,
+    "carboxylate_first": 1,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "index": 4,
+    "water_total": 17,
+    "water_first": 5,
+    "carboxylate_first": 1,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "index": 5,
+    "water_total": 17,
+    "water_first": 5,
+    "carboxylate_first": 1,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   }
+  ],
+  "coo_w4_out1": [
+   {
+    "index": 0,
+    "water_total": 17,
+    "water_first": 4,
+    "carboxylate_first": 2,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "index": 1,
+    "water_total": 17,
+    "water_first": 4,
+    "carboxylate_first": 2,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "index": 2,
+    "water_total": 17,
+    "water_first": 4,
+    "carboxylate_first": 2,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "index": 3,
+    "water_total": 17,
+    "water_first": 4,
+    "carboxylate_first": 2,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "index": 4,
+    "water_total": 17,
+    "water_first": 4,
+    "carboxylate_first": 2,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "index": 5,
+    "water_total": 17,
+    "water_first": 4,
+    "carboxylate_first": 2,
+    "enters_1based": [],
+    "leaves_1based": [],
+    "prefix_length": 29,
+    "CN_2.50_2.70": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   }
+  ]
+ }
+}

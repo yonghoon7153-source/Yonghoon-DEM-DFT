@@ -1,0 +1,62 @@
+{
+  "scope": "Simulations under the supplied assumptions only. I3 widths are placeholders. G spread does not identify E uncertainty. No lower or upper probability bound.",
+  "N": 200000,
+  "seed": 20261230,
+  "order": [
+    "M",
+    "H",
+    "M-H",
+    "I3_M",
+    "I3_H"
+  ],
+  "toy_runs": [
+    {
+      "width": "per-species",
+      "assumed_true_toy_offset_eV": 0,
+      "P_any5": 0.23153,
+      "P_first3": 0.130965
+    },
+    {
+      "width": "per-species",
+      "assumed_true_toy_offset_eV": 0.03,
+      "P_any5": 0.29761,
+      "P_first3": 0.195675
+    },
+    {
+      "width": "pair mean",
+      "assumed_true_toy_offset_eV": 0,
+      "P_any5": 0.13635,
+      "P_first3": 0.10787
+    },
+    {
+      "width": "pair mean",
+      "assumed_true_toy_offset_eV": 0.03,
+      "P_any5": 0.290875,
+      "P_first3": 0.266505
+    },
+    {
+      "width": "2x pair mean",
+      "assumed_true_toy_offset_eV": 0,
+      "P_any5": 0.55817,
+      "P_first3": 0.443145
+    },
+    {
+      "width": "2x pair mean",
+      "assumed_true_toy_offset_eV": 0.03,
+      "P_any5": 0.620215,
+      "P_first3": 0.51366
+    }
+  ],
+  "symmetric_half_width_envelope_eV": [
+    0.04245,
+    0.0275,
+    0.06995,
+    0.01975,
+    0.0355
+  ],
+  "zero_width_examples": {
+    "common_errors_cancel": true,
+    "one_shared_blind_spot_crosses_threshold": true
+  },
+  "illustrative_only_other_model": "For independent exponentials, minimum is independent of absolute within-pair difference conditional on fixed rate. One observed width does not identify that rate."
+}

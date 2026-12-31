@@ -1,0 +1,502 @@
+{
+ "scope": "Audits of references are not primary-page verification. To repeat against full notes pass path to pinned repository. Offline mode verifies the index derived from snapshot preregistrations.",
+ "n_table_rows": 41,
+ "n_rows_with_inline_cites": 28,
+ "n_distinct_slugs_in_table": 21,
+ "records": [
+  {
+   "id": "3a.1",
+   "item": "황산 이온의 짝을 방법의 점검으로",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3a.2",
+   "item": "맨 음이온을 연속 용매에 두는 것",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "3a.3",
+   "item": "셀룰로스의 교환 에너지",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "3a.4",
+   "item": "맞는다고 볼 폭",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3a.5",
+   "item": "덩어리 계산의 수준",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "3a.6",
+   "item": "물의 기준 상태",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "3b.1",
+   "item": "견주는 식",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3b.2",
+   "item": "PVDF 의 F 로 물 하나를 바꾸는 값",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3b.3",
+   "item": "산 꼴과 이온 꼴을 따로",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "3b.4",
+   "item": "배열 둘 (rr · mm) 과 사슬 길이",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3b.5",
+   "item": "순서의 문턱",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "3b.6",
+   "item": "맨 –COO⁻ 를 연속 용매에 두는 것",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3b.7",
+   "item": "이웃한 –COO⁻ 둘",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "3b.8",
+   "item": "덩어리 계산의 수준",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "3b.9",
+   "item": "물의 기준 상태",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "4.1",
+   "item": "물이 모두 Zn 에 붙은 꼴을 주 꼴로",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "4.2",
+   "item": "기체 칸",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "4.3",
+   "item": "물속 칸의 Zn 반지름",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "4.4",
+   "item": "뗀 물이 둘째 껍질에 남는 끝 상태",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "4.5",
+   "item": "바인더가 붙은 줄과 맨 줄의 차를 말하는 문턱",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "4.6",
+   "item": "단계 에너지로 말할 수 있는 것",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "4.7",
+   "item": "물의 기준 상태",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "4.8",
+   "item": "시작 구조를 고르는 법",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "4.9",
+   "item": "덩어리 계산의 수준",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "5.1",
+   "item": "등치면",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "5.2",
+   "item": "색 눈금 하나",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "5.3",
+   "item": "자리마다의 극값 표",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "5.4",
+   "item": "양이온이 다가가는 자리를 V_s,min 으로 보는 것",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "5.5",
+   "item": "순서를 말하는 문턱",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "5.6",
+   "item": "밀도의 계산 수준",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "6.1",
+   "item": "카복실기가 I₃⁻ 를 밀어내나",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "6.2",
+   "item": "용매",
+   "linked_excerpts": 3
+  },
+  {
+   "id": "6.3",
+   "item": "전하가 다른 토막을 따로 적는 것",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "6.4",
+   "item": "맨 –COO⁻ 와 Zn²⁺ 를 단 –COO⁻ 를 둘 다",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "6.5",
+   "item": "중성 I₂ 는 바인더 사이의 차가 작다고 보는 것",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "6.6",
+   "item": "PVDF 토막",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "6.7",
+   "item": "사슬 둘이 감싸는 시작 구조",
+   "linked_excerpts": 2
+  },
+  {
+   "id": "6.8",
+   "item": "이완이 끝난 구조만 값으로 쓰는 것",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "6.9",
+   "item": "잰 값과 견주는 식",
+   "linked_excerpts": 1
+  },
+  {
+   "id": "6.10",
+   "item": "δ = 0.38 eV 를 –COO⁻ 와 요오드의 결합에도 쓰는 것",
+   "linked_excerpts": 0
+  },
+  {
+   "id": "6.11",
+   "item": "덩어리 계산의 수준",
+   "linked_excerpts": 0
+  }
+ ],
+ "citations": [
+  {
+   "id": "3a.1",
+   "note": "litdb/papers/yang2020_mof_ionic_sieve_membrane_zn_iodide.md",
+   "line": 215,
+   "excerpt_sha256": "b4957854c0dc191d1513ce1892ca7126ef852320f9167a2aee67bf0e8895aa97",
+   "note_sha256": "4e9a064c16da921c0401ea5622774ece48146a0be1613fed94f893eb20c9abeb"
+  },
+  {
+   "id": "3a.2",
+   "note": "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md",
+   "line": 27,
+   "excerpt_sha256": "d44f2b3e7b4ed2951db1e3c7fb5fa63704ab7815e00e60dce25970ddb5c82482",
+   "note_sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9"
+  },
+  {
+   "id": "3a.2",
+   "note": "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md",
+   "line": 315,
+   "excerpt_sha256": "d253099d8c56ba897840955d5b1b1a2a1d85f0a3c9d3b96b08586ac591ab7244",
+   "note_sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9"
+  },
+  {
+   "id": "3a.3",
+   "note": "litdb/papers/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn.md",
+   "line": 86,
+   "excerpt_sha256": "8a030c6491dcd643a80658de505881376349f04ea9b3518704aecf1ea71ad9cc",
+   "note_sha256": "ad6073d1383dff25aa03c648111ecb1e3f04d8a284db5c3b98f218083031696e"
+  },
+  {
+   "id": "3a.3",
+   "note": "litdb/papers/xu2026_hydroxyl_regulated_cellulose_binder_zn.md",
+   "line": 41,
+   "excerpt_sha256": "958eeee76156853ce9b9cf08b9986bf4b34cff82f33216ac46527036446412fa",
+   "note_sha256": "ca74b3769190864d0012176be4e29e6c4240980b8693c38684c2e89b830b7ad3"
+  },
+  {
+   "id": "3a.4",
+   "note": "litdb/papers/yang2020_mof_ionic_sieve_membrane_zn_iodide.md",
+   "line": 215,
+   "excerpt_sha256": "3735c5ba013d574ba14326cf25c7e4ecacdac4488df16e6c4c633cf2a0a97392",
+   "note_sha256": "4e9a064c16da921c0401ea5622774ece48146a0be1613fed94f893eb20c9abeb"
+  },
+  {
+   "id": "3b.1",
+   "note": "litdb/papers/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn.md",
+   "line": 87,
+   "excerpt_sha256": "487d85f499aec80f9711dab95748d4105028727135dfc8717aaf152c3872520a",
+   "note_sha256": "ad6073d1383dff25aa03c648111ecb1e3f04d8a284db5c3b98f218083031696e"
+  },
+  {
+   "id": "3b.2",
+   "note": "litdb/papers/zhao2026_biomass_polymer_binder_review_zn.md",
+   "line": 127,
+   "excerpt_sha256": "e824fe958d555295aceb2256a483ed253453138b4f75532ed1376d8172ea1095",
+   "note_sha256": "87e8752a2aa4eb7d6491851bff9dc8ca1052c3fa8821ea03f9d4710982154475"
+  },
+  {
+   "id": "3b.3",
+   "note": "litdb/papers/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn.md",
+   "line": 22,
+   "excerpt_sha256": "5994fbe046c1cb2556badbec5ab625d16c0dbe5939e1beae2818657d86042f36",
+   "note_sha256": "ad6073d1383dff25aa03c648111ecb1e3f04d8a284db5c3b98f218083031696e"
+  },
+  {
+   "id": "3b.3",
+   "note": "litdb/papers/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn.md",
+   "line": 23,
+   "excerpt_sha256": "5e7f2d8bf574385760db29103c2c94148ae61324c56eaaae066f1bc39d56f474",
+   "note_sha256": "ad6073d1383dff25aa03c648111ecb1e3f04d8a284db5c3b98f218083031696e"
+  },
+  {
+   "id": "3b.4",
+   "note": "litdb/papers/wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2.md",
+   "line": 249,
+   "excerpt_sha256": "7a937f57efb73c6e0ce52e1e7572c7b8e4a7e7f16cb56ca88b85f3b5ab1bfb27",
+   "note_sha256": "a54fd6b98247437708d80e431e16f37107dc186827b64383b75bb22a11742b98"
+  },
+  {
+   "id": "3b.6",
+   "note": "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md",
+   "line": 27,
+   "excerpt_sha256": "d44f2b3e7b4ed2951db1e3c7fb5fa63704ab7815e00e60dce25970ddb5c82482",
+   "note_sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9"
+  },
+  {
+   "id": "3b.7",
+   "note": "litdb/papers/hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode.md",
+   "line": 21,
+   "excerpt_sha256": "3b19ccd7f646db324b4cd33d2f707e26c115951b648ee93c7c3636600398ef96",
+   "note_sha256": "79883e624979dfd5d1e694ce21d8063c5d41a54a62b252bd6947fd84d2ca7afc"
+  },
+  {
+   "id": "4.1",
+   "note": "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md",
+   "line": 105,
+   "excerpt_sha256": "c677bf9ae63e45fe08e8d40fb8a21a3cc9d293af907e33ff19a3573d4e72a851",
+   "note_sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9"
+  },
+  {
+   "id": "4.2",
+   "note": "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md",
+   "line": 208,
+   "excerpt_sha256": "a451084da8d32d6432f8543ff9006699e761a7824395ffe3f29632d4e749938b",
+   "note_sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9"
+  },
+  {
+   "id": "4.3",
+   "note": "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md",
+   "line": 93,
+   "excerpt_sha256": "e92f11cf433adaf96d4d89467c086014aff6ed02426d7347318f241f5c551d2d",
+   "note_sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9"
+  },
+  {
+   "id": "4.3",
+   "note": "litdb/papers/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2.md",
+   "line": 144,
+   "excerpt_sha256": "26396758c1d7ade5aa71a6a2423fcd68c60289cfdce5e38fef635e453c5367c4",
+   "note_sha256": "5f2bfa539da6af858062bae0de0ef026aca00f72784ef925c9989af503b96fd8"
+  },
+  {
+   "id": "4.4",
+   "note": "litdb/papers/wu2010_amoeba_polarizable_force_field_md_zn_water.md",
+   "line": 186,
+   "excerpt_sha256": "54e2705955335919a04c2786529f646b228e7abdbff50733ea3a0551b0f459f7",
+   "note_sha256": "526a93e0375e8ab36ec8b5a8263b987d6dcacc09d21a72dac350acfff7ba861a"
+  },
+  {
+   "id": "4.5",
+   "note": "litdb/papers/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2.md",
+   "line": 182,
+   "excerpt_sha256": "9ced782e91e8bd27fae574cd3895d304c3966d7709a69c2504ec2f57396aa4e5",
+   "note_sha256": "5f2bfa539da6af858062bae0de0ef026aca00f72784ef925c9989af503b96fd8"
+  },
+  {
+   "id": "5.1",
+   "note": "litdb/papers/xu2026_hydroxyl_regulated_cellulose_binder_zn.md",
+   "line": 325,
+   "excerpt_sha256": "deb68713a26973d2a6b67183bfaca132f9b1e1aa37db24c82695f773d067d86f",
+   "note_sha256": "ca74b3769190864d0012176be4e29e6c4240980b8693c38684c2e89b830b7ad3"
+  },
+  {
+   "id": "5.1",
+   "note": "litdb/papers/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2.md",
+   "line": 297,
+   "excerpt_sha256": "c9b6c9bd4a3507a2e14a74bb654eb4e2ded92bbbba89cf886fcaf4c3ef5c0b61",
+   "note_sha256": "5f2bfa539da6af858062bae0de0ef026aca00f72784ef925c9989af503b96fd8"
+  },
+  {
+   "id": "5.2",
+   "note": "litdb/papers/xu2026_hydroxyl_regulated_cellulose_binder_zn.md",
+   "line": 107,
+   "excerpt_sha256": "697abc026d27bb1147d72dd394c94ad33a21cce2d5315e0953dfdae89250b29a",
+   "note_sha256": "ca74b3769190864d0012176be4e29e6c4240980b8693c38684c2e89b830b7ad3"
+  },
+  {
+   "id": "5.2",
+   "note": "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md",
+   "line": 298,
+   "excerpt_sha256": "f7711d7063df0d9abba2beee32e19656b7f4424995c1cc6f81c24099ad33c25b",
+   "note_sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e"
+  },
+  {
+   "id": "5.3",
+   "note": "litdb/papers/zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.md",
+   "line": 275,
+   "excerpt_sha256": "c03f7e88f1554e51c299ed263d891c75a9d17fa2410c6c03d4c69f11bc7e4397",
+   "note_sha256": "2a80abbd12e1f086cb0ea9915685fdabe41c3aaf35c6e8cdf1d8bb73e9928af1"
+  },
+  {
+   "id": "5.6",
+   "note": "litdb/papers/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2.md",
+   "line": 68,
+   "excerpt_sha256": "a863f21f92f84c6045968253278f9b4482cda54cd12a94e8a4cf3d7ec8c59a00",
+   "note_sha256": "5f2bfa539da6af858062bae0de0ef026aca00f72784ef925c9989af503b96fd8"
+  },
+  {
+   "id": "6.1",
+   "note": "litdb/papers/yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2.md",
+   "line": 85,
+   "excerpt_sha256": "46800ff1fd67ca8a500f259c5c65723916579b6976835c5be337340df315a797",
+   "note_sha256": "e341a9401dcc4a2ab2ccfa97b357a80f591d93c09a4f5081c8d4d1e496a170de"
+  },
+  {
+   "id": "6.1",
+   "note": "litdb/papers/yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2.md",
+   "line": 25,
+   "excerpt_sha256": "c5868c28a55a95f184ee0df5e3b0cf56f4916b2afdbfc5ac4c2ffe4d7ad691ba",
+   "note_sha256": "e341a9401dcc4a2ab2ccfa97b357a80f591d93c09a4f5081c8d4d1e496a170de"
+  },
+  {
+   "id": "6.2",
+   "note": "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md",
+   "line": 47,
+   "excerpt_sha256": "ef07241c6c7c627436c03456cb182639ad8d9b2e4e1a071a997803102f75d910",
+   "note_sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e"
+  },
+  {
+   "id": "6.2",
+   "note": "litdb/papers/di2025_fluorine_modified_zif_polyiodide_shuttle_zn_i2.md",
+   "line": 152,
+   "excerpt_sha256": "3ee1decfe09d84a379e62a304ae9264327c6b9cf4c3133aa3c72c21ee08b847c",
+   "note_sha256": "9f3ddf6c32834941a2d7b8a3eb5c2a0c0cf6d8b142daf65f2303b22f23798fda"
+  },
+  {
+   "id": "6.2",
+   "note": "litdb/papers/meng2026_phase_inversion_binder_ultrathick_zn_iodine.md",
+   "line": 383,
+   "excerpt_sha256": "e6dc6328ec2461cf0516d95df53d7370ee0aad68f41b5f9d26011ca32f985815",
+   "note_sha256": "237662ce0fcd5404552c92d7e4fc70f579fd7cc73006211b2468b2fea413a846"
+  },
+  {
+   "id": "6.3",
+   "note": "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md",
+   "line": 90,
+   "excerpt_sha256": "0c93682eca4e442d55af8a979274e4cfccbf22ad212416c44cf32618544d9d6c",
+   "note_sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e"
+  },
+  {
+   "id": "6.3",
+   "note": "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md",
+   "line": 92,
+   "excerpt_sha256": "f672aba26a7aaa167f5fb704bc7bb707c44fe3278e7a8048ae6169978c85921d",
+   "note_sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e"
+  },
+  {
+   "id": "6.4",
+   "note": "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md",
+   "line": 291,
+   "excerpt_sha256": "2ee0dfce55232f44cd8c33198c458db14f170c72bba2336b4a4103076cf9e10d",
+   "note_sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e"
+  },
+  {
+   "id": "6.5",
+   "note": "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md",
+   "line": 95,
+   "excerpt_sha256": "c24931e97629202269d4548299812b47eda44673692a8a2f91df12d3f2b2512f",
+   "note_sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e"
+  },
+  {
+   "id": "6.5",
+   "note": "litdb/papers/zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.md",
+   "line": 94,
+   "excerpt_sha256": "e6d4a5be1d7c12fcf9374858edd6b32a791c2c39e3437099b9eafdb89395f2a1",
+   "note_sha256": "2a80abbd12e1f086cb0ea9915685fdabe41c3aaf35c6e8cdf1d8bb73e9928af1"
+  },
+  {
+   "id": "6.6",
+   "note": "litdb/papers/xu2026_hydroxyl_regulated_cellulose_binder_zn.md",
+   "line": 88,
+   "excerpt_sha256": "8ee6e251838541f33ba5ad2c0d6ac1e81368da623ee14eb7d8e17e0171395316",
+   "note_sha256": "ca74b3769190864d0012176be4e29e6c4240980b8693c38684c2e89b830b7ad3"
+  },
+  {
+   "id": "6.6",
+   "note": "litdb/papers/xu2026_hydroxyl_regulated_cellulose_binder_zn.md",
+   "line": 89,
+   "excerpt_sha256": "bff0b0cbad0fd8b9bc3b1902830da09d4eb692c9115933c35d1d892e2135c1e2",
+   "note_sha256": "ca74b3769190864d0012176be4e29e6c4240980b8693c38684c2e89b830b7ad3"
+  },
+  {
+   "id": "6.7",
+   "note": "litdb/papers/zhang2022_starch_polyiodide_confinement_zn_i2.md",
+   "line": 85,
+   "excerpt_sha256": "2bc4132f93cf1e22017cb20333b32904e70c97117706c1567b15f9c39f69f0a5",
+   "note_sha256": "54f0dd59510b990218cc0da52ec9d2320d1f87a61b46e47ee2d793ba0266df2c"
+  },
+  {
+   "id": "6.7",
+   "note": "litdb/papers/meng2026_phase_inversion_binder_ultrathick_zn_iodine.md",
+   "line": 85,
+   "excerpt_sha256": "9406007c82a701d3d2413617d3bd6f7292a37f01172f509c8bd934890f19aba3",
+   "note_sha256": "237662ce0fcd5404552c92d7e4fc70f579fd7cc73006211b2468b2fea413a846"
+  },
+  {
+   "id": "6.8",
+   "note": "litdb/papers/zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.md",
+   "line": 91,
+   "excerpt_sha256": "c778d9456d0b701f9298a7df680fc240a7f55f0f6c324ee15b22932046ff37f6",
+   "note_sha256": "2a80abbd12e1f086cb0ea9915685fdabe41c3aaf35c6e8cdf1d8bb73e9928af1"
+  },
+  {
+   "id": "6.9",
+   "note": "litdb/papers/meng2026_phase_inversion_binder_ultrathick_zn_iodine.md",
+   "line": 93,
+   "excerpt_sha256": "549ba04534d05c0a86a4d7b0ecbfe113289e515623a07807c4287ea12050aad2",
+   "note_sha256": "237662ce0fcd5404552c92d7e4fc70f579fd7cc73006211b2468b2fea413a846"
+  }
+ ]
+}

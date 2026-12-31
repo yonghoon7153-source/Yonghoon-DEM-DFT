@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서"
 date: 2026-12-29
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [zn-battery, Zn 배터리, orca, ibb, slurm, cpu, exchange, runbook]
-status: 셀룰로스 두 종은 끝나 올라왔다 (12-30 09:07) · I₃⁻ 네 종이 돈다 (개정 7 · 12-30 09:24 시작)
+status: ✅ 끝 — 셀룰로스 두 종 (12-30 09:07) 과 I₃⁻ 네 종 (12-31 16:03 – 16:10 · cc1075020 · e60942d46 · 3a749615d · 05f84bacc) 이 다 올라왔다
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

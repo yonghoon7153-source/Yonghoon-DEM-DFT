@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)"
 date: 2026-12-29
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [zn-battery, Zn 배터리, iodine, xtb, orca, start-structures]
-status: 승인 (사용자 2026-12-30 09:07 KST) — ibb CPU 에서 돌린다
+status: ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 값은 판독 규칙 (개정 10) 을 정한 뒤에 읽는다
 kind: plan
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

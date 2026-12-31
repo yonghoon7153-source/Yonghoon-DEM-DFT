@@ -28,6 +28,7 @@ reference 정리 · 정의를 정확하게 · compact) 을 맞췄다 (적용 표
 ---
 
 > ⏩ **2026-12-30 — 두 곳을 바꾼다 (제가 10월에 써 드린 문장이다)**: "the O site … was confirmed by DFT" 의 근거는 06-06 의 작은 셀 DFT 인데, 견준 두 구조 가운데 하나가 이완이 끝나지 않은 채 멈췄다. 확인했다고 쓸 수 없으므로 모델이 어떻게 생겼는지로만 적는다. 모델과 거기서 낸 값 (ELF · ICOHP · 띠틈 · V₀) 은 그대로다. 아래 본문 · SI 의 글과 Word 파일 둘은 10-21 판 그대로 두었다.
+> ⏩ **2026-12-31 — 확인 계산이 끝났고, 아래 두 곳은 꼭 바꿔야 한다**: 같은 셀에서 같은 과정을 거치게 하니 산소 셋이 B 옆인 구조가 B₂O₃ 하나당 0.60 eV 낮다 (`db/properties/b2o3_oxygen_check_reading_2026_12_31.json`). 원고에서 더 볼 것 셋: ① *B 는 BS₃ · 산소는 P 에 붙음 · B–O 결합 없음* 이 계산으로 알아낸 것처럼 적힌 문단은 "계산에 쓴 모델의 구조" 로 바꾸거나 실험을 근거로 댄다 ② 띠틈 · ELF · ICOHP · V₀ 는 "산소가 P 에 붙은 모델에서 계산했다" 고 적는다 (값은 그대로) ③ 그림의 *B at 4b, O at 16e* 는 그대로 둬도 된다 — 산소가 B 옆이어도 자리는 사면체의 꼭짓점 (16e) 이다. 1저자께 보낼 글은 사용자에게 파일로 드렸다.
 > · **본문 2.5 절** — *The anion and Li⁺ arrangements and the dopant sites were selected with … (UMA) machine-learning interatomic potential,[10] and the O site of BO-LPSC₁.₆ was confirmed by DFT.* → **The anion and Li⁺ arrangements and the O site of O-LPSC₁.₆ were selected with the Universal Model for Atoms (UMA) machine-learning interatomic potential;[10] in BO-LPSC₁.₆, B was placed on P sites and O on PS₄ corners.**
 > · **SI** — *the configuration was selected by Ewald pre-screening and UMA relaxation, with the O site confirmed by DFT.* → **the configuration was selected by Ewald pre-screening and UMA relaxation among the arrangements with O on PS₄ corners.**
 > 근거 = `db/properties/b2o3_oxygen_position_audit_2026_12_30.json` · `kb/methodology/b2o3_doping_chemistry.md` §6e–6f.

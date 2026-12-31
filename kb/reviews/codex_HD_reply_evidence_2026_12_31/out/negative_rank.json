@@ -1,0 +1,81 @@
+{
+ "synthetic_only": true,
+ "checks": 14,
+ "observations": {
+  "R01_sulfate_narrow_to_broad": [
+   [
+    "갈리지 않는다",
+    false
+   ],
+   [
+    "앞이 낫다",
+    false
+   ]
+  ],
+  "R02_ignored_mm": [
+   "앞이 낫다",
+   false
+  ],
+  "R03_sixth_broad": [
+   "앞이 낫다",
+   false
+  ],
+  "R03_sixth_missing": [
+   "앞이 낫다",
+   false
+  ],
+  "R04_reverse_mixed_gap_inside_048": [
+   "뒤가 낫다",
+   false
+  ],
+  "R05_separate_passes_joint_reverses": {
+   "individual": [
+    "앞이 낫다",
+    false
+   ],
+   "combined_sign_changes": true,
+   "scope": "only if both effects co-occur, not a validated correction"
+  },
+  "R06_no_doubling_proof": [
+   "앞이 낫다",
+   false
+  ],
+  "R07_missing_main_width": [
+   "아직",
+   false
+  ],
+  "R08_falloff_freq": {
+   "marked_fallen": true,
+   "order": [
+    "셈하지 않는다",
+    false
+   ]
+  },
+  "R08_falloff_other_coordination": {
+   "marked_fallen": true,
+   "order": [
+    "셈하지 않는다",
+    false
+   ]
+  },
+  "R08_falloff_failed": {
+   "marked_fallen": true,
+   "order": [
+    "셈하지 않는다",
+    false
+   ]
+  },
+  "R09_incomplete_excluded": [
+   "아직",
+   false
+  ],
+  "R10_width_False": [
+   "앞이 낫다",
+   false
+  ],
+  "R10_width_-0.5": [
+   "앞이 낫다",
+   false
+  ]
+ }
+}

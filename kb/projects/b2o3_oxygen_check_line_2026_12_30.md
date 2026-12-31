@@ -1,9 +1,9 @@
 ---
 title: "B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄"
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [b2o3, oxygen-position, uma, qe, gabia, runbook]
-status: 줄이 준비됐다 · 결과 0 건
+status: ✅ 끝 (12-31 11:13 · GPU 18.8 시간 · 올라옴 294cae1c3) · 판독 db/properties/b2o3_oxygen_check_reading_2026_12_31.json
 kind: runbook
 system: B2O3 를 넣은 LPSCl1.6 (Li58P8B2S41O3Cl16 · 128 원자)
 confidence: medium
@@ -16,6 +16,9 @@ evidenceScope: single-source
 ---
 
 # B₂O₃ 산소 자리의 확인 계산을 gabia 에서 도는 줄
+
+> ✅ **12-31 끝났고 읽었어요.** 6월 구조의 셀에서 같은 과정을 거치게 했을 때, 산소 셋이 B 옆인 구조가 B₂O₃ 하나당 **0.60 eV 낮아요** (산소 하나당 0.20 eV · 합성 온도의 열에너지 0.07 eV). 판독 `db/properties/b2o3_oxygen_check_reading_2026_12_31.json` · 구조 `db/structures/b2o3_oxygen_check_2026_12_31`.
+> 원고의 "산소 자리를 DFT 로 확인했다" 는 문장은 쓸 수 없어요. 12-30 에 적어 둔 두 문장으로 바꿔요 (`kb/papers/b2o3_bo_lpsc16_methods_2026_10_20.md`). 6월 구조의 값은 "산소가 P 에 붙은 모델에서 계산했다" 고 적어요. B 자리의 결론은 그대로예요. 이 줄은 이제 붙이지 않아요.
 
 원고의 모델 (6월 구조) 은 산소 셋이 P 에 붙어 있어요. 산소가 B 에 붙은 구조를 **6월 구조와 같은 과정** 으로 만들어서, 어느 쪽이 얼마나 낮은지 DFT 로 견줘요. 산소만 옮긴 구조는 거친 과정이 달라서 그대로는 견줄 수 없어요 (사용자 12-30).
 카드 (결과 전에 정한 규칙) `db/properties/b2o3_oxygen_check_estimand_2026_12_30.json` · 구동기 `tools/doping/b2o3_o_check.py` · 왜 하나 `db/properties/b2o3_oxygen_position_audit_2026_12_30.json`.

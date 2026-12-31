@@ -1,0 +1,34 @@
+{
+ "synthetic_only": true,
+ "checks": 11,
+ "observations": {
+  "E00_single_conformer": "pvdf 쪽이 더 음이다",
+  "E01_tie_iso": [
+   "pvdf 쪽이 더 음이다",
+   "순서를 말하지 않는다"
+  ],
+  "E02_reversal_iso": "순서를 말하지 않는다",
+  "E03_missing_finite_iso": "pvdf 쪽이 더 음이다",
+  "E01_tie_hybrid": [
+   "pvdf 쪽이 더 음이다",
+   "순서를 말하지 않는다"
+  ],
+  "E02_reversal_hybrid": "순서를 말하지 않는다",
+  "E03_missing_finite_hybrid": "pvdf 쪽이 더 음이다",
+  "E04_missing_site_gather": {
+   "n": 2,
+   "visible": 1,
+   "reported": "pvdf 쪽이 더 음이다"
+  },
+  "E05_old_JSON_new_XYZ": {
+   "reused": true,
+   "unchanged": true
+  },
+  "E06_unrounded_width_20.04_no_hold": [],
+  "E07_broad_stop_keeps_old_cli": {
+   "rc": 1,
+   "printed_order": true,
+   "prior_on_disk": true
+  }
+ }
+}

@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia)"
 date: 2026-12-28
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [zn-battery, Zn 배터리, orca, gabia, cpu, desolvation, runbook]
-status: ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d545b386`) · 판독 db/properties/zn_step4_reading_2026_12_30.json · 첫 단계의 차는 'Zn 반지름에 따라 바뀐다 — 가르지 못한다' · ⏭ 종 하나 (coo_w4_out1) 를 시작 수 두 배로 다시
+status: ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d545b386`) · 판독 db/properties/zn_step4_reading_2026_12_30.json · 첫 단계의 차는 'Zn 반지름에 따라 바뀐다 — 가르지 못한다' · ✅ 종 하나 (coo_w4_out1) 를 시작 수 두 배로 다시 (12-31 · 합친 판독 db/properties/zn_step4_reading_2026_12_31.json · 결론 그대로)
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium

@@ -2,13 +2,13 @@
  "schema": "zn_pack/step4",
  "date": "2026-12-30",
  "title": "Zn²⁺ 에서 물을 하나씩 떼는 에너지 — 페이지와 함께 보내는 자료",
- "판독": "db/properties/zn_step4_reading_2026_12_30.json",
+ "판독": "db/properties/zn_step4_reading_2026_12_31.json",
  "봉인": "3e1b7e4be5acaf85c3198458543d84223bf31a484ec4a546648e95d9c1e04e7b",
  "자료": [
   {
    "이름": "01_Zn_6H2O",
    "종": "w6",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w6.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w6.xyz",
    "전하": 2,
    "설명": "Zn2+ with six waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -17,7 +17,7 @@
   {
    "이름": "02_Zn_5H2O",
    "종": "w5",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w5.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w5.xyz",
    "전하": 2,
    "설명": "Zn2+ with five waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -26,7 +26,7 @@
   {
    "이름": "03_Zn_4H2O",
    "종": "w4",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w4.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w4.xyz",
    "전하": 2,
    "설명": "Zn2+ with four waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -35,7 +35,7 @@
   {
    "이름": "04_Zn_3H2O",
    "종": "w3",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w3.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w3.xyz",
    "전하": 2,
    "설명": "Zn2+ with three waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -44,7 +44,7 @@
   {
    "이름": "05_Zn_2H2O",
    "종": "w2",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w2.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w2.xyz",
    "전하": 2,
    "설명": "Zn2+ with two waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -53,7 +53,7 @@
   {
    "이름": "06_Zn_1H2O",
    "종": "w1",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w1.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w1.xyz",
    "전하": 2,
    "설명": "Zn2+ with one water",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -62,7 +62,7 @@
   {
    "이름": "07_Zn_5H2O_plus_1_outside",
    "종": "w5_out1",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w5_out1.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w5_out1.xyz",
    "전하": 2,
    "설명": "Zn2+ with five waters, one water in the second shell",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -71,7 +71,7 @@
   {
    "이름": "08_Zn_4H2O_plus_2_outside",
    "종": "w4_out2",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/w4_out2.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/w4_out2.xyz",
    "전하": 2,
    "설명": "Zn2+ with four waters, two waters in the second shell",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -80,7 +80,7 @@
   {
    "이름": "09_Zn_5H2O_COO-",
    "종": "coo_w5",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w5.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w5.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and five waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -89,7 +89,7 @@
   {
    "이름": "10_Zn_4H2O_COO-",
    "종": "coo_w4",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w4.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w4.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and four waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -98,7 +98,7 @@
   {
    "이름": "11_Zn_3H2O_COO-",
    "종": "coo_w3",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w3.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w3.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and three waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -107,7 +107,7 @@
   {
    "이름": "12_Zn_2H2O_COO-",
    "종": "coo_w2",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w2.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w2.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and two waters",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -116,7 +116,7 @@
   {
    "이름": "13_Zn_1H2O_COO-",
    "종": "coo_w1",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w1.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w1.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and one water",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -125,7 +125,7 @@
   {
    "이름": "14_Zn_COO-",
    "종": "coo_w0",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w0.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w0.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate)",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -134,7 +134,7 @@
   {
    "이름": "15_Zn_4H2O_COO-_plus_1_outside",
    "종": "coo_w4_out1",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w4_out1.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w4_out1.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and four waters, one water in the second shell",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -143,7 +143,7 @@
   {
    "이름": "16_Zn_3H2O_COO-_plus_2_outside",
    "종": "coo_w3_out2",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/coo_w3_out2.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/coo_w3_out2.xyz",
    "전하": 1,
    "설명": "Zn2+ with one carboxylate (isobutyrate) and three waters, two waters in the second shell",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -152,7 +152,7 @@
   {
    "이름": "17_H2O",
    "종": "h2o",
-   "구조": "db/structures/zn_step4_relaxed_2026_12_30/h2o.xyz",
+   "구조": "db/structures/zn_step4_relaxed_2026_12_31/h2o.xyz",
    "전하": 0,
    "설명": "one water molecule",
    "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
@@ -497,14 +497,14 @@
    {
     "줄": "–COO⁻ 있음",
     "밖의_물": 1,
-    "기체E": -0.033727639795975733,
-    "물속E": 0.04966925060149487,
-    "물속G": 0.062192711726912875,
-    "반지름E": -0.001458398930997189,
-    "혼성E": 0.03008383552957843,
+    "기체E": -0.02747615169985837,
+    "물속E": 0.032507684655183514,
+    "물속G": 0.05068937030592802,
+    "반지름E": -0.013516290956545697,
+    "혼성E": 0.0076272773123420325,
     "폭": [
      0.013025002146660582,
-     0.053620580818881845
+     0.05226871915433674
     ],
     "토막_산소": [
      1,
@@ -538,11 +538,11 @@
     "혼성E": -0.11927736380684933
    },
    "곁": {
-    "기체E": -0.13568765372176844,
-    "물속E": -0.15338853575741504,
-    "물속G": -0.17792654701133442,
-    "반지름E": 0.037158157668979105,
-    "혼성E": -0.08447365706292026
+    "기체E": -0.12943616562565108,
+    "물속E": -0.17055010170372642,
+    "물속G": -0.18942988843231928,
+    "반지름E": 0.025100265643430597,
+    "혼성E": -0.10693021528015666
    }
   },
   "첫_단계_종의_가장_넓은_훑기_폭": 0.022182177834301434

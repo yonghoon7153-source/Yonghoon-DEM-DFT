@@ -1,0 +1,1258 @@
+{
+  "commit": "b978447833828d50dc5174eb3e6c2c4f91911793",
+  "prompt_sha256": "d9ac762fd6d542cbe0e44a2ce52c2ccd851afc267bbbd8a9d0c2247f79e2f470",
+  "files": {
+    "tools/zn/zn_chain.py": {
+      "sha256": "f9607518112a817a1f49ae6880bec4932489c01a2f18d54da8a519ee63b9f282",
+      "bytes": 40086,
+      "in_snapshot": true,
+      "git_blob": "a1dd173c452a6cf8fde3313f3ac9c64742bd1d21"
+    },
+    "tools/zn/zn_rank.py": {
+      "sha256": "6031149be01b2503c65ee4f892a74e8fdfababd74e70bca53cf2a1e04b449eda",
+      "bytes": 68027,
+      "in_snapshot": true,
+      "git_blob": "c5e2b31a907b8d5eb3cfa9327261f7ee7e820254"
+    },
+    "tools/zn/zn_strip.py": {
+      "sha256": "f08616813e9d3574ae8b4cc882d6f9e00592ae1585b11cef961bbb1af27d9cdf",
+      "bytes": 65184,
+      "in_snapshot": true,
+      "git_blob": "a7fba67c2c66cd3ec1475a7402cb8218bd358c38"
+    },
+    "tools/zn/zn_iodine.py": {
+      "sha256": "64095a984d2b6df5145db14cd4a3d282750ca7eae49918fe01786b1e7751d5a8",
+      "bytes": 117333,
+      "in_snapshot": true,
+      "git_blob": "a24131d660c3dae1020cbf7466a2c1436634978a"
+    },
+    "tools/zn/zn_esp.py": {
+      "sha256": "3fe0034db35ed11f8aae79e273f3ac71da7ce69521eab671a40d3c0f22ab90a4",
+      "bytes": 84767,
+      "in_snapshot": true,
+      "git_blob": "0d6788075e0cbfe3b1e63cc5b437b0382c9d5d70"
+    },
+    "tools/zn/zn_bind.py": {
+      "sha256": "cbaf6c5f1b7b538b29d5d49a058ef720729db2a61cf022ba559f2aecb6d76d2a",
+      "bytes": 45007,
+      "in_snapshot": true,
+      "git_blob": "6fdd4a0c8f48ef3085617af57586a15a1e294652"
+    },
+    "tools/zn/zn_again.py": {
+      "sha256": "447bcc8f05aef4a23345e79367fe9ecb79d9bc0e3b97a1b4832eed4f480bb533",
+      "bytes": 39057,
+      "in_snapshot": true,
+      "git_blob": "9e70c7353269c0149886c8f8bb9409df861d0fb7"
+    },
+    "tools/zn/zn_funnel.py": {
+      "sha256": "552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b",
+      "bytes": 64363,
+      "in_snapshot": true,
+      "git_blob": "c04302dad73758ed2e29f68043ed7f4fd01e2953"
+    },
+    "tools/zn/zn_orca.py": {
+      "sha256": "faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5",
+      "bytes": 90111,
+      "in_snapshot": true,
+      "git_blob": "d350eba106faa6615473b5305fc4410284f77ba9"
+    },
+    "tools/zn/zn_search.py": {
+      "sha256": "9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93",
+      "bytes": 51853,
+      "in_snapshot": true,
+      "git_blob": "f55ba72488e4528447b53a5d73dfa968af71cc18"
+    },
+    "tools/zn/zn_starts.py": {
+      "sha256": "7092669d51dfb40e9ed2dea5827db31566a58139766fe5a42bcfcddfce8ddbfe",
+      "bytes": 26970,
+      "in_snapshot": true,
+      "git_blob": "8022108affd86edb8274a88f9dc53e41ccb27592"
+    },
+    "tools/zn/zn_draw.py": {
+      "sha256": "100ad0a1126940da07270836752073057cee66e957593782692ec9e62c147e11",
+      "bytes": 107423,
+      "in_snapshot": true,
+      "git_blob": "1d658a9ffa45dd968a8e5c4b869aae199d32076e"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/chain_noise.out": {
+      "sha256": "bd2c3a010713bb391d2bb5b314d52948e62ae70c54de79c57bb0b63d9f2967af",
+      "bytes": 638,
+      "in_snapshot": true,
+      "git_blob": "00c5ddfbd4cae3c9cb796b25d6907f1bc0ad0dd2"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/chain_noise.py": {
+      "sha256": "7b0dc6e1e82bc1238daf8e38e1d42d4bf9ecb95e3671f73f59114666036c0d00",
+      "bytes": 2747,
+      "in_snapshot": true,
+      "git_blob": "e8c990cf53f0bd43a960314eb6b17e7e3a2fb1bb"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/judges.out": {
+      "sha256": "761b0c46d61d66effef3eb99721045a87156e98609ba0fbdb3669569eea94eef",
+      "bytes": 2429,
+      "in_snapshot": true,
+      "git_blob": "81e84bf17d5a423fc726ae3f4eeb2f474e6c7c9e"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/judges.py": {
+      "sha256": "417e01c7474f3766d8c0fca5d0a7bd1b0fc09fec21ddc7fd9bd4fee7774d679e",
+      "bytes": 6633,
+      "in_snapshot": true,
+      "git_blob": "8ec4d13b9a0b514b19b888df5b114c84775d5c2f"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/README.md": {
+      "sha256": "cad584cd43673cab1acb632a5654f4a6b64d318d2bef55016ae51dc6d994ae5a",
+      "bytes": 1822,
+      "in_snapshot": false,
+      "git_blob": "7ac88f89b34b6c3a2d5bca684b4c492ea8bb773b"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2.out": {
+      "sha256": "6603713ec767cc8698d2cabcba25f6648ac5f527eca09c8f6e381f703f5a7a87",
+      "bytes": 1625,
+      "in_snapshot": true,
+      "git_blob": "75b22edd1aa243971c17bee9106eee873cf8132c"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2_build.py": {
+      "sha256": "0589f1dd0495ff3d456cc5af7e93b1ad7c7cbd2c7e82c423aaaaf5aa8133e0ea",
+      "bytes": 4354,
+      "in_snapshot": false,
+      "git_blob": "60dbb7e49425d0a8650460d2259246f2e75d309c"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2_radius.py": {
+      "sha256": "793753b8395db2455d4eefdb2a40a963a346e48eca44a6cfa3c73545d86a476f",
+      "bytes": 2873,
+      "in_snapshot": false,
+      "git_blob": "c84ef7d77d20c7773f970e4d6d2f7d3f6c25da12"
+    },
+    "kb/reviews/claude_HD_repro_2026_12_30/shell2_structures.xyz": {
+      "sha256": "60eeb407fd63b0d3c2ffab017e56a0b5b015c65cca37dde9989f3980ca9a9aa9",
+      "bytes": 54156,
+      "in_snapshot": true,
+      "git_blob": "44ee7994eb18622c9a381a501b974a86311115d2"
+    },
+    "db/inputs/zn_binder_cluster_2026_12_23/starts/cellobiose_me2.xyz": {
+      "sha256": "1788fe52b10df14286d64955bf19b0cdcf2c3b8ffc44bd717f729738b589d9be",
+      "bytes": 2535,
+      "in_snapshot": true,
+      "git_blob": "56afe5cefbbf341b7173a593fb63a4d6a9ba5dcb"
+    },
+    "db/inputs/zn_binder_cluster_2026_12_23/starts/paa3_rr.xyz": {
+      "sha256": "0154e7ef0226e974c395908a9ab5770bd239f90d63d2a9363abca085706f54aa",
+      "bytes": 1634,
+      "in_snapshot": true,
+      "git_blob": "216486896c5abc65090d82119e80eb11a02c39dc"
+    },
+    "db/inputs/zn_binder_cluster_2026_12_23/starts/pvdf3.xyz": {
+      "sha256": "5a8195f0f77c765d431abcc6e38a8360077932fa6a1cbb1b3c196f6776117dfc",
+      "bytes": 1195,
+      "in_snapshot": true,
+      "git_blob": "49bcdb88c7c964fcca1405da17d20e5c81b2f49c"
+    },
+    "db/inputs/zn_step2a_2026_12_24/FUNNEL.json": {
+      "sha256": "cd7dee6f7938d30a3ee0ffbe82ff6f96dca3a3cf82a61fceaf4cc91af91920c8",
+      "bytes": 30995,
+      "in_snapshot": true,
+      "git_blob": "27176a715415c0e2942b67223fd8f57f9fb9b424"
+    },
+    "db/inputs/zn_step2a_2026_12_24/SHA256SUMS": {
+      "sha256": "098bd61065b53654195ebf55ff45da29d1459690b80ad1337ce9e88ac96de553",
+      "bytes": 26979,
+      "in_snapshot": true,
+      "git_blob": "27480c2ec74d1f0bbbbe3934286317cf335f1ef1"
+    },
+    "db/inputs/zn_step2a_2026_12_24/starts/zn_paa3rr_m__A1.xyz": {
+      "sha256": "587bb92fd6749cc2fee421af4316cc20a85674db15d14e1818dd22dfcdce5f14",
+      "bytes": 2374,
+      "in_snapshot": true,
+      "git_blob": "dd96ae734dd4540aa18516934cb1f4d160bf8234"
+    },
+    "db/inputs/zn_step2b_2026_12_24/FUNNEL.json": {
+      "sha256": "3ea57c4758e7ab431444f7bf6c3368ea16ffb70bc221e9dbc015074ec581def4",
+      "bytes": 27055,
+      "in_snapshot": true,
+      "git_blob": "50ed0e7f41dacd65df71e676500f2507e45375d5"
+    },
+    "db/inputs/zn_step2b_2026_12_24/SHA256SUMS": {
+      "sha256": "59923b962671bdcc4464d5f63d6e212a5b25a9748a3ba6b720b9c973bd455009",
+      "bytes": 23806,
+      "in_snapshot": true,
+      "git_blob": "572687c3a7a439c7539c29e5a0a2f14872217777"
+    },
+    "db/inputs/zn_step2c_2026_12_25/FUNNEL.json": {
+      "sha256": "63b2a3140b822b0d2a6acffea4eba4924c43f43fdb31b1ac1f216528f1746e01",
+      "bytes": 18247,
+      "in_snapshot": true,
+      "git_blob": "abcd1042e3a72de37de32e8404e0be2ab6d7c25b"
+    },
+    "db/inputs/zn_step2c_2026_12_25/SHA256SUMS": {
+      "sha256": "cd0818c8a54ad475c10c34654c05ed61ca567fb7747d4fa8b2d2a0adeda481ae",
+      "bytes": 17958,
+      "in_snapshot": true,
+      "git_blob": "40b5b1ccda50a8c6c432832c4dbed5f2cde8aec0"
+    },
+    "db/inputs/zn_step2d_2026_12_28/FUNNEL.json": {
+      "sha256": "f7b4a09a6fa236d9208fd6c829c29204b810ae8c5d117077acc2bb95b42d769e",
+      "bytes": 44639,
+      "in_snapshot": true,
+      "git_blob": "2cd3af8273bb26321774926104e6b6828f1db2ee"
+    },
+    "db/inputs/zn_step2d_2026_12_28/SHA256SUMS": {
+      "sha256": "61b69b2ceead467c523b2657bc4501c88e8e29aa97bd1965813221e5fe1443e8",
+      "bytes": 41686,
+      "in_snapshot": true,
+      "git_blob": "1f25c500f3ae96b27203346d5ea1e3727058801b"
+    },
+    "db/inputs/zn_step2e_2026_12_28/FUNNEL.json": {
+      "sha256": "0d41395302a1d8cc092f7f2838231b135b77cd98489a9be1ec7c3ceba96b007d",
+      "bytes": 5037,
+      "in_snapshot": true,
+      "git_blob": "226a184087e30cbdfeb45e23f1464b88a6c987d9"
+    },
+    "db/inputs/zn_step2e_2026_12_28/SHA256SUMS": {
+      "sha256": "8a3d764343e02f889145280283115c0046a9743f6db5c89a2ddd82e0118935f4",
+      "bytes": 4292,
+      "in_snapshot": true,
+      "git_blob": "b5ebcabec8eec506850e19512b01a3f36c6e1e1a"
+    },
+    "db/inputs/zn_step2e_2026_12_28/starts/zn_paa3rr_m__A1.xyz": {
+      "sha256": "f6b147bca9b79ce09068545446b6bac3c413970cb1b4f63a24202750cf752d19",
+      "bytes": 2374,
+      "in_snapshot": true,
+      "git_blob": "cc91357725425beea540dac28147770f1bc1f6c8"
+    },
+    "db/inputs/zn_step2f_2026_12_29/FUNNEL.json": {
+      "sha256": "7323f38e1bcb65570f82e8e1caf5f59565531dd66740096ef41f51cb42053038",
+      "bytes": 18236,
+      "in_snapshot": true,
+      "git_blob": "35606ff6adebc17132b856d806dc8331047f3a1a"
+    },
+    "db/inputs/zn_step2f_2026_12_29/SHA256SUMS": {
+      "sha256": "eaefcb26b6283a6fbe456bbe3cd87b108b842f189bc99f32bb505a45c7302f89",
+      "bytes": 17864,
+      "in_snapshot": true,
+      "git_blob": "9a711b4919172b7f2c272e566def9ced73ecf372"
+    },
+    "db/inputs/zn_step3a_2026_12_28/FUNNEL.json": {
+      "sha256": "ccf016ad20439f49ced3c97deda0666eb947f0b0c6d2b081a1489430e3830767",
+      "bytes": 36182,
+      "in_snapshot": false,
+      "git_blob": "033f221ac9a7784d324c6453e37c305ecaa0865f"
+    },
+    "db/inputs/zn_step3a_2026_12_28/SHA256SUMS": {
+      "sha256": "c95f38253d808df46837b4ca4003e024983df3bfe56ccb01236e3fb686b1113a",
+      "bytes": 29635,
+      "in_snapshot": false,
+      "git_blob": "95bd190d00efe2fb2f400fbbda8f5ac5d4f4c4c5"
+    },
+    "db/inputs/zn_step3a_2026_12_28/starts/so4_w6x__A1.xyz": {
+      "sha256": "bd1aa9a450424ef71d46eab8cad41ebcc84b9e41a553fd9c8ae5bac7c93279f1",
+      "bytes": 1266,
+      "in_snapshot": true,
+      "git_blob": "f833bdd1b5076564aa02aef6e002adf621cf13cd"
+    },
+    "db/inputs/zn_step3b_2026_12_30/FUNNEL.json": {
+      "sha256": "8220d010ccc068fca4700ccdf9ac11870844212ac04a59c5bb1049c5dc6bba4f",
+      "bytes": 47415,
+      "in_snapshot": false,
+      "git_blob": "a15b393d4b2768d0cc6ff3d0d69ff1b574653fd9"
+    },
+    "db/inputs/zn_step3b_2026_12_30/SHA256SUMS": {
+      "sha256": "238b4e9310e58fe1afb48f2524135a6a011133a62dc1a6062b04c6012daf2de9",
+      "bytes": 41970,
+      "in_snapshot": false,
+      "git_blob": "7cab915920c94e38221a4da5db673d3678dfbc06"
+    },
+    "db/inputs/zn_step4_2026_12_28/FUNNEL.json": {
+      "sha256": "f2e03df1760dfbd04cab1b350dd205d3bc507bceaf9b4d0e52e2fd5063ade44e",
+      "bytes": 39784,
+      "in_snapshot": false,
+      "git_blob": "d6cb03f3606b479040959532a03469a5f9e30cac"
+    },
+    "db/inputs/zn_step4_2026_12_28/SHA256SUMS": {
+      "sha256": "3e1b7e4be5acaf85c3198458543d84223bf31a484ec4a546648e95d9c1e04e7b",
+      "bytes": 29650,
+      "in_snapshot": false,
+      "git_blob": "0461f3e00edf608f31ab8b5c19b8e01aa4954cb2"
+    },
+    "db/inputs/zn_step4b_2026_12_30/FUNNEL.json": {
+      "sha256": "b9e73203cff843973149e16628f02fd4114dd1236cbb1ed3d9c0998317bae0bf",
+      "bytes": 5408,
+      "in_snapshot": false,
+      "git_blob": "e7dbe2c31afcee462042adaca6c43b89ab059da2"
+    },
+    "db/inputs/zn_step4b_2026_12_30/SHA256SUMS": {
+      "sha256": "e963867daf03fe606518d71c81525a603e5e4953ab612d88dad85f1926a48759",
+      "bytes": 4198,
+      "in_snapshot": false,
+      "git_blob": "65b6766b0bea231620798179bb30957be6eeff7c"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w0.xyz": {
+      "sha256": "0b56f8c8c012118511ed376fca2173230d4a4ed2acc9cc85f15142fa2884dc1b",
+      "bytes": 1120,
+      "in_snapshot": true,
+      "git_blob": "ad14900448eb0cd1bc3bf6673d5f0da5d62d9627"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w1.xyz": {
+      "sha256": "aca14599ba04fc6f5f66dbe76aa0a35d966ebcec6b0022aa2df28528de481910",
+      "bytes": 1345,
+      "in_snapshot": true,
+      "git_blob": "d4d780abdfadcecd394f3c1d98b99b52ad8c03d6"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w2.xyz": {
+      "sha256": "ac06a23275e9d614401c313bd2f7d499695e023b70a022124b51c4454e16569a",
+      "bytes": 1570,
+      "in_snapshot": true,
+      "git_blob": "568078a203222b73c299b710998fd3deda50aad5"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w3.xyz": {
+      "sha256": "a01707042154399d94a8797e6d2ee1b03c0ec8e54fedde2af662fa862b341969",
+      "bytes": 1796,
+      "in_snapshot": true,
+      "git_blob": "e6f74db40cd9dfbcbbb6b230c0f95338cdd929e7"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w3_out2.xyz": {
+      "sha256": "ae5821ed4cda95a113a9d43db7ddd4c5d69ec977768ee42185b3f449f34b4ae9",
+      "bytes": 2256,
+      "in_snapshot": true,
+      "git_blob": "e080907456b8de0d1491bff1da9cc91e007d1bc8"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w4.xyz": {
+      "sha256": "87d5c3206f954d3824e4f56ff1d9e29ee8e2d1b05bdc6fce1ee95a533d472fa3",
+      "bytes": 2020,
+      "in_snapshot": true,
+      "git_blob": "f824332fb9366cd973fe1df4838123f3dc916ecf"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w4_out1.xyz": {
+      "sha256": "bfd50d399b334961c08715d285370352ab00aa466f19e3c408f49625c561777d",
+      "bytes": 2256,
+      "in_snapshot": true,
+      "git_blob": "03c068c8ad69a08feac3ab12d19ca2b3dfbb38e4"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/coo_w5.xyz": {
+      "sha256": "c7a2a323aa3ab5cfba1879078c35dbf61938f16b376288621527cc83b5017df7",
+      "bytes": 1456,
+      "in_snapshot": true,
+      "git_blob": "eb39aa8de479155663b292ca2b6abfefa3f45fa4"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/h2o.xyz": {
+      "sha256": "e453a9705d193b71e00809d780899df420c0fde0e38031dc2f9ee612ad3a7896",
+      "bytes": 204,
+      "in_snapshot": true,
+      "git_blob": "7dfb9d18bef62245139181da3b060239469ff579"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/INDEX.json": {
+      "sha256": "425e897443b238ad3e3bf5d785eab6b8e815d4582425d8e63ac5feb93db3a518",
+      "bytes": 4768,
+      "in_snapshot": true,
+      "git_blob": "c96ffc5d2761bda5d1c59473ca23b0fa7d5a881b"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w1.xyz": {
+      "sha256": "a2734aab3255b8f04a575a795aceabb10efa8d9d8bf85b81007e9d2e80e1c4f3",
+      "bytes": 361,
+      "in_snapshot": true,
+      "git_blob": "04ea5efc56377fe33054c81cd3894af70debf4be"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w2.xyz": {
+      "sha256": "362c2b461be12f898db29ccba8defccc9d1d2deb9ace56bf3cc03e1bde0ceb9f",
+      "bytes": 586,
+      "in_snapshot": true,
+      "git_blob": "4a659f7068cad6f3ed3eaacbd90367626889fcdc"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w3.xyz": {
+      "sha256": "6c9afa3503296865f830e8bb09536fd9af71ed350a944e299b2910ecd4e6b3b2",
+      "bytes": 812,
+      "in_snapshot": true,
+      "git_blob": "bf4762a8ee827323d15a42c984e796ff57cd4ab4"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w4.xyz": {
+      "sha256": "6a0ed3fc4fe40c10bc428cae788ee6f86bc22af4260809f63902bd357d285734",
+      "bytes": 1037,
+      "in_snapshot": true,
+      "git_blob": "443eaf0c3a9d801a8932af04ec60e6f83d6502fc"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w4_out2.xyz": {
+      "sha256": "0b63b8b2e63b796b64968056df84d7b62fcb888473481358d8e7dbe8b7ba7581",
+      "bytes": 1497,
+      "in_snapshot": true,
+      "git_blob": "3cfde937de8dc129dee009eb08a5570b5401ee8b"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w5.xyz": {
+      "sha256": "5e031afe5e9df8e79e8c7197511da4e6867d823f30e8650cc00116de4a1e1ec3",
+      "bytes": 1262,
+      "in_snapshot": true,
+      "git_blob": "529eaf63e0fcfcb0e23b69584aad1df581fa1127"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w5_out1.xyz": {
+      "sha256": "8041c04f51601179f18d9c6f299b211d252cc51d775ef2a4dc1cecb8bf89961a",
+      "bytes": 1497,
+      "in_snapshot": true,
+      "git_blob": "1baa37f7dd510cb3e30100f13f639ff418797989"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/w6.xyz": {
+      "sha256": "990b6d87da8c21b2934006322416564ddcb47747a172dd4ada0ec694f0c3aaa9",
+      "bytes": 1487,
+      "in_snapshot": true,
+      "git_blob": "c8ee852edd5d4b2790af877df7970ce4f98c4220"
+    },
+    "db/structures/zn_step4_relaxed_2026_12_30/zn.xyz": {
+      "sha256": "8ba842f64c63ccac985a4e711ccffbb4c87a66a90f5c3e52703f31811594d61b",
+      "bytes": 107,
+      "in_snapshot": true,
+      "git_blob": "a36c787977ef32f187dfced0df1d2555e85cfb08"
+    },
+    "db/properties/zn_binder_cluster_estimand_2026_12_23.json": {
+      "sha256": "bf563218cd15560083efdb9efd373f0562be8c649cb7f4470ba48c7ef7079ba8",
+      "bytes": 23933,
+      "in_snapshot": true,
+      "git_blob": "4abd037657b9455f9d5071efea3c3b02f6ed11bb"
+    },
+    "db/governance/decisions.json": {
+      "sha256": "8fc6e7e51e34d34c4973e82742f91751f135c1813e113b3cd0141b4032c95179",
+      "bytes": 1513103,
+      "in_snapshot": false,
+      "git_blob": "f5c96b37ff21302cf05013303743ef9e751c2aa4"
+    },
+    "kb/projects/zn_step2_plan_and_cost_2026_12_24.md": {
+      "sha256": "6650f8c29d9dd7e61c80aea2fec69e80bed30e51ca1f80a0c992aa17f887c2ec",
+      "bytes": 38865,
+      "in_snapshot": false,
+      "git_blob": "86267c38ab0109a842f992b1b0bfbc2d571eb174"
+    },
+    "db/properties/zn_step3a_exchange_prereg_2026_12_28.json": {
+      "sha256": "8a18ce269592509405d91877d70866f5e7f472ffcb21c6d0ec1ed1caace28db0",
+      "bytes": 14890,
+      "in_snapshot": true,
+      "git_blob": "016eba1730c9fc5abcb7f59e9d315cb90cbb9c9c"
+    },
+    "db/properties/zn_step3b_binder_order_prereg_2026_12_28.json": {
+      "sha256": "089a6821f05e2636ff2db2e234578b108bbd67139aead60ab89673162319dcfc",
+      "bytes": 20205,
+      "in_snapshot": true,
+      "git_blob": "272f004f342e5dde26fb21a6504e726a39915817"
+    },
+    "db/properties/zn_step5_esp_prereg_2026_12_28.json": {
+      "sha256": "ce5722af37af55d0458a4b6c9e0f2461e5ef576285f33bf7c56ad8734161bcca",
+      "bytes": 15103,
+      "in_snapshot": true,
+      "git_blob": "4ed5401d754866063061601a1dcac8d6674249aa"
+    },
+    "db/properties/zn_step6_iodine_prereg_2026_12_28.json": {
+      "sha256": "7accc823fe2e033444388594724cc392f9439ea60bb0d3cfe4aa1010ed9387d9",
+      "bytes": 29119,
+      "in_snapshot": true,
+      "git_blob": "92a1149bf05997505fe34c070a9be791eb69603f"
+    },
+    "db/properties/zn_step4_desolvation_prereg_2026_12_28.json": {
+      "sha256": "5ca1cb9b2a8d5ca9cbe432f77c7395a452b85d654d84d5e12f8e4152f03efc8f",
+      "bytes": 16571,
+      "in_snapshot": true,
+      "git_blob": "d8bbe235d12c8416142d71f5157114576e7abcc7"
+    },
+    "db/properties/zn_step4_reading_2026_12_30.json": {
+      "sha256": "a8a6744daa4edf229e7a4e1e2cac5f51b470da2dc2ad34beca027a655bf1786f",
+      "bytes": 37068,
+      "in_snapshot": true,
+      "git_blob": "e86ea891013a1def4378fd11c17049567b2c4a1c"
+    },
+    "litdb/papers/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2.md": {
+      "sha256": "5f2bfa539da6af858062bae0de0ef026aca00f72784ef925c9989af503b96fd8",
+      "bytes": 52652,
+      "in_snapshot": false,
+      "git_blob": "a2b09799f4f1ca74cff6204c15290f2392fa0cb3"
+    },
+    "litdb/papers/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn.md": {
+      "sha256": "ad6073d1383dff25aa03c648111ecb1e3f04d8a284db5c3b98f218083031696e",
+      "bytes": 54032,
+      "in_snapshot": false,
+      "git_blob": "87462dd9e514655b092bc455c193133e5b66a874"
+    },
+    "litdb/papers/di2025_fluorine_modified_zif_polyiodide_shuttle_zn_i2.md": {
+      "sha256": "9f3ddf6c32834941a2d7b8a3eb5c2a0c0cf6d8b142daf65f2303b22f23798fda",
+      "bytes": 49656,
+      "in_snapshot": false,
+      "git_blob": "80f7b53db095f2e0b792ce7be2a9c2492fa64667"
+    },
+    "litdb/papers/guo2025_non_coordinating_charge_transfer_desolvation_zn_anode.md": {
+      "sha256": "f0b22fdf4d30d99307736173be79b399cd594a4d6279ea734a3d40df6af23d99",
+      "bytes": 51821,
+      "in_snapshot": false,
+      "git_blob": "8c48a42bb1ef49d4b8454809faa81fabc358d67e"
+    },
+    "litdb/papers/hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode.md": {
+      "sha256": "79883e624979dfd5d1e694ce21d8063c5d41a54a62b252bd6947fd84d2ca7afc",
+      "bytes": 51339,
+      "in_snapshot": false,
+      "git_blob": "3351b4ecb2f0cb8f6655d4e9c8814dcbc37c3084"
+    },
+    "litdb/papers/ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn.md": {
+      "sha256": "a4dc3e794a8c047f951584da0558df155bf6f4f58bd98f83b69e5832ea87d7e3",
+      "bytes": 62728,
+      "in_snapshot": false,
+      "git_blob": "87b5e07fa75a8f746625cc49a9a4b6af30f7275d"
+    },
+    "litdb/papers/kalikadien2026_uma_tm_catalyst_conformer_ranking.md": {
+      "sha256": "d7e9af24d0524dd92d256abb220f7ae133c6c4134999b3d8e2a18c943cce429b",
+      "bytes": 56937,
+      "in_snapshot": false,
+      "git_blob": "c65148e9bef5362fb68e95487800fcbe58d26972"
+    },
+    "litdb/papers/li2023_eutectic_electrolyte_solvation_anodeless_zn.md": {
+      "sha256": "e93b291f50803025dc5e8057fb1c7d362d1335dff70fb3d87240ee55cca4fb22",
+      "bytes": 57426,
+      "in_snapshot": false,
+      "git_blob": "b23260fb554f4a6d150e17b49d08928ed860e3d5"
+    },
+    "litdb/papers/li2025_paa_modified_zn_anode_002_facet.md": {
+      "sha256": "dd47e6253f520f44f354985635629b5f9224c24d3d5b3a0841e3f0a60f17f936",
+      "bytes": 49831,
+      "in_snapshot": false,
+      "git_blob": "ed27596ecca59869bc8bb10382ef53a300edef70"
+    },
+    "litdb/papers/liu2025_paa_binder_v2o5_cathode_zn.md": {
+      "sha256": "1a97038819147e2e2dbd68e0d2f4a703e00cfd4f3e09670585e4c190ad9e0337",
+      "bytes": 48925,
+      "in_snapshot": false,
+      "git_blob": "f3dc052c21718128848a18a7507fd9f55c484079"
+    },
+    "litdb/papers/meng2026_phase_inversion_binder_ultrathick_zn_iodine.md": {
+      "sha256": "237662ce0fcd5404552c92d7e4fc70f579fd7cc73006211b2468b2fea413a846",
+      "bytes": 78793,
+      "in_snapshot": false,
+      "git_blob": "8f9e3edf1b0bed4c653664e1a461e0d40989e185"
+    },
+    "litdb/papers/qu2026_stepwise_desolvation_porous_carbon_zn_edlc.md": {
+      "sha256": "af6f6b92e052495c0650e2418eca9766adff90175365c052188929d7f9f759ef",
+      "bytes": 47590,
+      "in_snapshot": false,
+      "git_blob": "64acbc87d2fc91e79fa94abe2a6365eac6351b20"
+    },
+    "litdb/papers/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg.md": {
+      "sha256": "4c85e82040324860e0dbf9d74c1240befaf69a698d752169e3d875548230e9d9",
+      "bytes": 49911,
+      "in_snapshot": false,
+      "git_blob": "963443bd305b95f88205cc157ad10a4321e66b76"
+    },
+    "litdb/papers/wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode.md": {
+      "sha256": "f85933b0fe2193bcb3cbb205be7a53cc30bd0cd6a5bdd6a57c71832c7509e610",
+      "bytes": 53233,
+      "in_snapshot": false,
+      "git_blob": "552c0eaec4619060cfc1a0e1612acdade5327db3"
+    },
+    "litdb/papers/wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2.md": {
+      "sha256": "a54fd6b98247437708d80e431e16f37107dc186827b64383b75bb22a11742b98",
+      "bytes": 42701,
+      "in_snapshot": false,
+      "git_blob": "5b8dc5bae421627f2f32b64d2e05a2c04df25af8"
+    },
+    "litdb/papers/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2.md": {
+      "sha256": "be90e680ceb0af1da559e01789b01cb2210d41d8d29abb655cc46956824e3e9e",
+      "bytes": 53179,
+      "in_snapshot": false,
+      "git_blob": "2131df45128a48570493be64aba84619f1e9d817"
+    },
+    "litdb/papers/wu2010_amoeba_polarizable_force_field_md_zn_water.md": {
+      "sha256": "526a93e0375e8ab36ec8b5a8263b987d6dcacc09d21a72dac350acfff7ba861a",
+      "bytes": 48727,
+      "in_snapshot": false,
+      "git_blob": "57d071b55d13ed9e88a406f4a11a53e18e207948"
+    },
+    "litdb/papers/xu2026_hydroxyl_regulated_cellulose_binder_zn.md": {
+      "sha256": "ca74b3769190864d0012176be4e29e6c4240980b8693c38684c2e89b830b7ad3",
+      "bytes": 55045,
+      "in_snapshot": false,
+      "git_blob": "7f064a7251e98b353683b9a397450f2fa355cb28"
+    },
+    "litdb/papers/yang2020_mof_ionic_sieve_membrane_zn_iodide.md": {
+      "sha256": "4e9a064c16da921c0401ea5622774ece48146a0be1613fed94f893eb20c9abeb",
+      "bytes": 50788,
+      "in_snapshot": false,
+      "git_blob": "f34c2e1f97cfb3428fa6a8a0cc8befd62f0e8b5f"
+    },
+    "litdb/papers/yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2.md": {
+      "sha256": "e341a9401dcc4a2ab2ccfa97b357a80f591d93c09a4f5081c8d4d1e496a170de",
+      "bytes": 58744,
+      "in_snapshot": false,
+      "git_blob": "5335cc27691d441b4c9a637fd546b5e817edd53f"
+    },
+    "litdb/papers/zhang2022_starch_polyiodide_confinement_zn_i2.md": {
+      "sha256": "54f0dd59510b990218cc0da52ec9d2320d1f87a61b46e47ee2d793ba0266df2c",
+      "bytes": 60681,
+      "in_snapshot": false,
+      "git_blob": "f0f47a2303e6bfe55ed0344db70f02d502f64429"
+    },
+    "litdb/papers/zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2.md": {
+      "sha256": "c1f3072f958402a656c513810adcc93a8627ddef173a015ad8777c0c9ea45aa3",
+      "bytes": 51377,
+      "in_snapshot": false,
+      "git_blob": "2ff2b29f563adf890d863169d7e8f73b6e6da018"
+    },
+    "litdb/papers/zhao2026_biomass_polymer_binder_review_zn.md": {
+      "sha256": "87e8752a2aa4eb7d6491851bff9dc8ca1052c3fa8821ea03f9d4710982154475",
+      "bytes": 54496,
+      "in_snapshot": false,
+      "git_blob": "810351ac304bc1697f0d8d08f7afb3f355071eca"
+    },
+    "litdb/papers/zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2.md": {
+      "sha256": "2a80abbd12e1f086cb0ea9915685fdabe41c3aaf35c6e8cdf1d8bb73e9928af1",
+      "bytes": 50797,
+      "in_snapshot": false,
+      "git_blob": "df14762c10fdef2a5404bba938c2357541125517"
+    },
+    "litdb/figures/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2/figures.json": {
+      "sha256": "e4d1168451eb75f6265b0e370f91d22e4ae424436344e2258e32475d79043467",
+      "bytes": 44080,
+      "in_snapshot": false,
+      "git_blob": "7840fbe8edf7634055e5a8552c85bc6ecfea27d6"
+    },
+    "litdb/figures/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2/txt_esi_p8_dft_methods_orca_b3lyp_bp86_cpcm.png": {
+      "sha256": "4bb982bc3ca414e7890c02d75338b06fd5062bf0df68d8e621d1e930fd66bce1",
+      "bytes": 260397,
+      "in_snapshot": false,
+      "git_blob": "8e6676fcca8d9537e75a2126e79de408bd7320df"
+    },
+    "litdb/figures/cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2/txt_p6_le_desolvation_7p09_ev.png": {
+      "sha256": "6c103f55d75869a85adf321d369868be2556b29aa07256156a02657fb179873e",
+      "bytes": 115291,
+      "in_snapshot": false,
+      "git_blob": "4fe1a041554f685ff8a043f6ad72c6227c1d155d"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/fig_6.png": {
+      "sha256": "a6a36aac017ae94ca20883d963809155e80363f3aa4db283216caa42b41cd529",
+      "bytes": 1497063,
+      "in_snapshot": false,
+      "git_blob": "223650984a93e7da0b754e295ceb49cddc733197"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/fig_S16.png": {
+      "sha256": "7bc67b00a10223ba0ad36f14fa4a3170edd3b152b4df44eb0daac9fe32c83666",
+      "bytes": 673892,
+      "in_snapshot": false,
+      "git_blob": "71d3355b0b15de0ff2dc3b509daf16f898bf13e6"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/figures.json": {
+      "sha256": "6307d7f0be18180e34a1cfa7e81c9a524feb42944e71a018626372fb2f93049d",
+      "bytes": 51237,
+      "in_snapshot": false,
+      "git_blob": "f9e1bfae4dffb207d743ae2ee14df80d8550cffe"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/txt_p10_exchange_kinetics.png": {
+      "sha256": "b685e2f43af22cea65b6f63744ffa0f91c66a28d080d23515001236c4386d2ab",
+      "bytes": 190627,
+      "in_snapshot": false,
+      "git_blob": "4ae20a1b5fe71964c544a3caaec8f480d863f7a3"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/txt_p10_md_solvation.png": {
+      "sha256": "b318d3e37af7b0840d348b2e52e54c898fc93644efb016a85ced41916dbf1035",
+      "bytes": 314939,
+      "in_snapshot": false,
+      "git_blob": "bfc4a1a9f2a974a8e6c887b2783f9441c862b29a"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/txt_p5_coo_bands_ionization.png": {
+      "sha256": "67a571c0b1425ff88782697e8d8bb2e90b4d0e02cc1b3eaec77bcfbb2319d430",
+      "bytes": 380949,
+      "in_snapshot": false,
+      "git_blob": "11f28b65f77ef37e5f9558ca75950db5f15caafb"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/txt_p8_p9_binding_energy.png": {
+      "sha256": "d7bdb13a2f9318ebb8b9eb8e6d511e9d48f8c3f59fc0ad73c0a0ab4aea1eb3ab",
+      "bytes": 197270,
+      "in_snapshot": false,
+      "git_blob": "65f32b5a4a1b2bfcb1dddb5c02e98414d3edce3d"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/txt_p9_exchange_energy.png": {
+      "sha256": "ac542c9c56d34c60da7e66b571dc1baebd39f13f23c8b691aed4d73bb6916bf6",
+      "bytes": 275360,
+      "in_snapshot": false,
+      "git_blob": "d9617577bcee57904e909be94de5206baf3c8803"
+    },
+    "litdb/figures/choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn/txt_SIp7_p8_computational_methods.png": {
+      "sha256": "9d73e1c5b9200174ebc8da0e0ce66e4051dbc79bf4e2b4570925c83aa93490d3",
+      "bytes": 361628,
+      "in_snapshot": false,
+      "git_blob": "02536d3a3784ef30fbef6713226611f7f31b4392"
+    },
+    "litdb/figures/di2025_fluorine_modified_zif_polyiodide_shuttle_zn_i2/figures.json": {
+      "sha256": "572ce26cba9ea8434d5dd96157e44fee25b88816c5b71700da607ed53e85d8cc",
+      "bytes": 53443,
+      "in_snapshot": false,
+      "git_blob": "9ec3859d7ea55897894dd1210cec70c642f8ca04"
+    },
+    "litdb/figures/guo2025_non_coordinating_charge_transfer_desolvation_zn_anode/figures.json": {
+      "sha256": "4344e2b0ef49d4bcf85ae8ac1d587329e5d15a3320581be9231ff109091c2c5e",
+      "bytes": 44957,
+      "in_snapshot": false,
+      "git_blob": "82508d30cb36f1ea731b4c42e47f88df791cda79"
+    },
+    "litdb/figures/hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode/figures.json": {
+      "sha256": "4e9c1f67d50c41f9ed358f6ef185a4f3d20cbaba741270df7c745d6b76638518",
+      "bytes": 49046,
+      "in_snapshot": false,
+      "git_blob": "9fbc88710fa7e7e7142dd98b8b10767cd8909df6"
+    },
+    "litdb/figures/ji2026_hydrogel_electrolyte_multiscale_dft_md_review_zn/figures.json": {
+      "sha256": "24cb8028d5080ac1809508148d34f7a1a201118355c4cb0db357820f51cf0ada",
+      "bytes": 35593,
+      "in_snapshot": false,
+      "git_blob": "bac7e49c7141149230295659f6bb9d7654356339"
+    },
+    "litdb/figures/kalikadien2026_uma_tm_catalyst_conformer_ranking/figures.json": {
+      "sha256": "6d16a87852f9428ca5b885ae529b700a24952e61a14c6db01b948e7efc3ca2ad",
+      "bytes": 5462,
+      "in_snapshot": false,
+      "git_blob": "7559be825b2a1dcad3ecc3fc200f59218b25a2e7"
+    },
+    "litdb/figures/li2023_eutectic_electrolyte_solvation_anodeless_zn/figures.json": {
+      "sha256": "f8017f658e5171af2dfba5194b4595dad53368ad63bb0ce37fc16c26a00eb3b4",
+      "bytes": 62985,
+      "in_snapshot": false,
+      "git_blob": "fec0baf0e78254de2e6f54afc9111b317641e178"
+    },
+    "litdb/figures/li2025_paa_modified_zn_anode_002_facet/figures.json": {
+      "sha256": "d68fd8e7a471e1855a96fabb537dd03397a9f8728d3c5e48ee6e8d40d8fa6c76",
+      "bytes": 24354,
+      "in_snapshot": false,
+      "git_blob": "d5e08a2f687612bc6b985dbdb56f52692fa0b4c3"
+    },
+    "litdb/figures/liu2025_paa_binder_v2o5_cathode_zn/figures.json": {
+      "sha256": "90c1b05e1e603d9fc6a637d117241e740c9ad03f339eb0cabfde82bf47c5a3a1",
+      "bytes": 35033,
+      "in_snapshot": false,
+      "git_blob": "a761511e414310b097265c93754abc51482ac9ef"
+    },
+    "litdb/figures/meng2026_phase_inversion_binder_ultrathick_zn_iodine/figures.json": {
+      "sha256": "c6ad1dc202f041df07540fbfdf2497c59f3cc5be72d2e6d53a51ae82430d3d9e",
+      "bytes": 30263,
+      "in_snapshot": false,
+      "git_blob": "1c51f8f24863161e9613e74ffca846e2e9840ef7"
+    },
+    "litdb/figures/qu2026_stepwise_desolvation_porous_carbon_zn_edlc/figures.json": {
+      "sha256": "91938d05c562b2cc0420f646aac97df2c8e734b7d7ee064e61cd2a0641324b4f",
+      "bytes": 56176,
+      "in_snapshot": false,
+      "git_blob": "fe7445fd35eb3fefd6aa73d55f28de9f513965d9"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/figures.json": {
+      "sha256": "4004df51c611dc93291e38aa2ca1b651ef236e3a6b0a3221f5d1030a8c65b7bd",
+      "bytes": 56595,
+      "in_snapshot": false,
+      "git_blob": "0f15df69e0049ae8e101147b9b6c682f9773418a"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/tab_1.png": {
+      "sha256": "837aa87f68e1935e2a1b83c9f2ac0e6ce5eea04f83d511a1f4cac713aae2aace",
+      "bytes": 314262,
+      "in_snapshot": false,
+      "git_blob": "7186d35b7d1f3e193ae18d403771a662fccc521c"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/tab_2.png": {
+      "sha256": "d67a2bd9f743c5db4b1406f5324bfe9e2b005654133ab9dee1970992f99c3ce5",
+      "bytes": 417498,
+      "in_snapshot": false,
+      "git_blob": "e61e82af7c951716cbc92b4f0e92199111c42144"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/tab_3.png": {
+      "sha256": "a760c724d5def3517bc3fc3a208c4f6c78db8ebf3af78de8405f79df75ba91a9",
+      "bytes": 396439,
+      "in_snapshot": false,
+      "git_blob": "c8a660aaa7105545c775429d5788825a57a17f06"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/tab_S1.png": {
+      "sha256": "6f8f387dbaff68a13a4af4a61253bdbec47f8afde7d5c683bb42bf2a50fff3e6",
+      "bytes": 156797,
+      "in_snapshot": false,
+      "git_blob": "3878b904a0ec75d694a54c1930972741ee193027"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/txt_p13_recommend_constant_n.png": {
+      "sha256": "bd791ebeee8c27363941716178dde85bfecd3ee01b9832898a3de59ee04a8a11",
+      "bytes": 203108,
+      "in_snapshot": false,
+      "git_blob": "dd82b3087a84c9fe2d5b921abc86f82354768c97"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/txt_p13_relative_binding.png": {
+      "sha256": "f8428feb9517eaf5acb45ce86cf27f23e9344bcea0fb43e1fbdd1090714394d0",
+      "bytes": 207599,
+      "in_snapshot": false,
+      "git_blob": "94e35b0b466c32479915ae056682f8d294d82a6d"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/txt_p3_same_n_cancel.png": {
+      "sha256": "c2274079740a28f69b81d30a135ff0b9e2996b97e9cc9e278086863d735e0282",
+      "bytes": 122977,
+      "in_snapshot": false,
+      "git_blob": "90d7c675e9d3a00d5fb70350bc8a6af28759cc46"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/txt_p4_continuum_models.png": {
+      "sha256": "b8f5b7c40460ad6610d81f1a7e950aaa81ce1eafb91321fb5acb9d08acb7df2a",
+      "bytes": 387087,
+      "in_snapshot": false,
+      "git_blob": "1d8cbc2936133d03386e4c3038949cf9bea234cc"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/txt_p7_second_shell_stdev.png": {
+      "sha256": "e29b772a01e04e25ff03edba127323c5477ab5f76eb58ac013c0e91a1ec8ab27",
+      "bytes": 134507,
+      "in_snapshot": false,
+      "git_blob": "72cb58f3329c473f3c726f2141c1f61340ccda3b"
+    },
+    "litdb/figures/riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg/txt_p9_ten_water_best.png": {
+      "sha256": "9f13af99a58e64a68fc41ea11819237f00a018db309774bdde3f16dac14a0978",
+      "bytes": 379570,
+      "in_snapshot": false,
+      "git_blob": "3530e069781e772c5f112ac07ce644fdd90ea062"
+    },
+    "litdb/figures/wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode/figures.json": {
+      "sha256": "38f4af8b51f9b747aa8740f262568f0929dad724f64375e6d15b69a617fb710a",
+      "bytes": 38065,
+      "in_snapshot": false,
+      "git_blob": "f79966421e2a0a7ad209c9db9be714892679316a"
+    },
+    "litdb/figures/wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2/figures.json": {
+      "sha256": "2d53aa0b6a311c05d83b01cc2e39ee0e37a71ec98b3920d48d1a344d48be166f",
+      "bytes": 29839,
+      "in_snapshot": false,
+      "git_blob": "0dfc445f1e1d112af3e9f507316a6f5299eec90d"
+    },
+    "litdb/figures/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2/figures.json": {
+      "sha256": "419ead824f9a2e59e8f795a83a16b779a097b115a4990fc1665d92a8232e2721",
+      "bytes": 35774,
+      "in_snapshot": false,
+      "git_blob": "7f2087e79dc0b40827e977fb2756bcbcc672ae28"
+    },
+    "litdb/figures/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2/txt_p2_adsorption_energies_eV.png": {
+      "sha256": "048cc2dd18ec9650f42c10441f02d0cc0e0e263b03c8d97d4a2dde992ad563ce",
+      "bytes": 254370,
+      "in_snapshot": false,
+      "git_blob": "354248428d4487d8287285bd083f4ec20263a7e1"
+    },
+    "litdb/figures/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2/txt_p2_esp_max_min_au.png": {
+      "sha256": "5038fcb54bfac5e98909acb330279f67817946a93440028603fffeb52da2a623",
+      "bytes": 228396,
+      "in_snapshot": false,
+      "git_blob": "8ea4a79a2baf4ba2f48f472981e223a988b3917e"
+    },
+    "litdb/figures/wei2026_htcc_cationic_chitosan_binder_polyiodide_confinement_zn_i2/txt_SIp5_computational_b3lyp_d3bj_def2svp_m062x_tzvp.png": {
+      "sha256": "6059a0b854df4bbbd9418917a1f3bc089354e8894dda44ec9124d9ed380f5d26",
+      "bytes": 246564,
+      "in_snapshot": false,
+      "git_blob": "e17a3f4c120ce6f63b3bf05c28092a8befbd9c04"
+    },
+    "litdb/figures/wu2010_amoeba_polarizable_force_field_md_zn_water/figures.json": {
+      "sha256": "dffc361ca5717fd452db1b3442f42b0671086fd48573fdfb55592d9464bf8c11",
+      "bytes": 36177,
+      "in_snapshot": false,
+      "git_blob": "0306b02a382b607b006f613e107b7b93a4f87cd1"
+    },
+    "litdb/figures/wu2010_amoeba_polarizable_force_field_md_zn_water/txt_p8_cluster_energies.png": {
+      "sha256": "792b676e65ee642a5ac47a40ed9ef0c3309969542bbbb64f8979ffb4ad0b5a14",
+      "bytes": 142591,
+      "in_snapshot": false,
+      "git_blob": "1ff65c49e5675161557c74a049d878854a7a1077"
+    },
+    "litdb/figures/xu2026_hydroxyl_regulated_cellulose_binder_zn/figures.json": {
+      "sha256": "7b864b355ecb34c3e04ef6521563d174382c4b54d25ae38235405c1db90ac36c",
+      "bytes": 76490,
+      "in_snapshot": false,
+      "git_blob": "92c4d3461e2d247931d76907c0bde4771ed4186b"
+    },
+    "litdb/figures/xu2026_hydroxyl_regulated_cellulose_binder_zn/txt_p11_computational_vasp_dmol3_gromacs.png": {
+      "sha256": "805b19c8ba81ceebebb9d3a697e467940ad5e50904ababe75436db3d5055235a",
+      "bytes": 524532,
+      "in_snapshot": false,
+      "git_blob": "0ee97d6a20d9fd801a90bb225bc3ae42f2d2d150"
+    },
+    "litdb/figures/xu2026_hydroxyl_regulated_cellulose_binder_zn/txt_p7_dft_binding_i3_i5.png": {
+      "sha256": "db920cf44522288d17b625a4597797232a15b6d522aa8602ce5158aa23db3600",
+      "bytes": 188135,
+      "in_snapshot": false,
+      "git_blob": "31353a292f0f932d6460e6b35148149b7b8d988a"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/eq_S1.png": {
+      "sha256": "f0951fcc33765337d49285e66ca66775ca9761105a746e035c0a65e15a4826d3",
+      "bytes": 25001,
+      "in_snapshot": false,
+      "git_blob": "42e0baf964ca098e1b8ef2ff26e25a4c359ceb4a"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/eq_S2.png": {
+      "sha256": "24f793e7ad4e73868afc37381026bba535393a514c9d2424f1c1ea4d1a64e87e",
+      "bytes": 22311,
+      "in_snapshot": false,
+      "git_blob": "5064a28932c227def5e3040e7bfac3edd15eb8c4"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/fig_S8.png": {
+      "sha256": "5fc41c2744c9d6679c88ffb8747ab866411700601096ffca8d886053dad69acd",
+      "bytes": 261874,
+      "in_snapshot": false,
+      "git_blob": "9cf69959b9c912ea96ad81503b50259454bd6b3d"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/figures.json": {
+      "sha256": "bbd1faf4987313960abb0334dd3f8a987e28ab4d1a070c7933d26585829cca89",
+      "bytes": 41407,
+      "in_snapshot": false,
+      "git_blob": "a4fada13bd7869c72ca40b128ba3d9596bed4e37"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/txt_p4_btc_pore_cip_beyond_saturation.png": {
+      "sha256": "98aa48f83e061b5af0fc10258762b271272a9bd568152c829b5bbe7318686d45",
+      "bytes": 254197,
+      "in_snapshot": false,
+      "git_blob": "01d6fd2b82063848a6db0e15f2912cc69df8e417"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/txt_p4_ssip_cip_bands_390_260_983.png": {
+      "sha256": "b78f0dda8b451cc1054ace2d330e735fe577239595c52730d0de8b41e2bbee6d",
+      "bytes": 212630,
+      "in_snapshot": false,
+      "git_blob": "5f57483fe7cbfbf42c291e0abf244c1379320655"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/txt_p5_pvdf_only_control_150h.png": {
+      "sha256": "b7e38a4164ea0f76e300407c5e7b1b92337e6ec86411580f7f7ae267be0daa3a",
+      "bytes": 103588,
+      "in_snapshot": false,
+      "git_blob": "be9311aa0f8ed73fa24246999313ef9904973470"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/txt_pS12_ssip56_cip44_saturated.png": {
+      "sha256": "a7c6597411ce32076cc1c2b36c7862fa8831b831cb87790fd7d7cdb815173b05",
+      "bytes": 121268,
+      "in_snapshot": false,
+      "git_blob": "058089753afb2a17dcb6ec97bba4b40cecea6082"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/txt_pS3_electrolyte_catholyte_anolyte.png": {
+      "sha256": "6a6a29fa159abf231efafaf51f48e7e9751ef349d557a1b6d563c1e8058cf8f7",
+      "bytes": 216035,
+      "in_snapshot": false,
+      "git_blob": "88d8c3275bd8b2881178d7837ae9dd2aec2734ca"
+    },
+    "litdb/figures/yang2020_mof_ionic_sieve_membrane_zn_iodide/txt_pS3_zn_btc_synthesis_pvdf_31.png": {
+      "sha256": "c650451951de6dfd9a2b077b5e9eb0f477f3b93147d5b3155d95b5a5c4c165f6",
+      "bytes": 364516,
+      "in_snapshot": false,
+      "git_blob": "d84168f57d90b97108aee3498dd1972ece957ea8"
+    },
+    "litdb/figures/yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2/figures.json": {
+      "sha256": "2d2598b90e52b987e7cec5eb0059f1cd8518ed5a722ce0de93edd818044c875d",
+      "bytes": 52036,
+      "in_snapshot": false,
+      "git_blob": "e173fcc9b1a05174674bfe67eff0458f46894050"
+    },
+    "litdb/figures/yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2/txt_p6_dft_i3_m093_p041.png": {
+      "sha256": "6e333d343984e396bebeb24675c3a6dc22858fce687b57c5ead97975b7fd6eff",
+      "bytes": 83893,
+      "in_snapshot": false,
+      "git_blob": "a1863ed4d5e120801776a577df0096863ef50631"
+    },
+    "litdb/figures/yang2024_ionic_selective_separator_polyiodide_shuttle_zn_i2/txt_pS4_dft_method.png": {
+      "sha256": "79f199bccbcfcf717cccd7e74e038f2e47102401916339b32bd11586041c8077",
+      "bytes": 174716,
+      "in_snapshot": false,
+      "git_blob": "2afb06bff4a0da04c1eadf3f7cfe4f8b8b21c74d"
+    },
+    "litdb/figures/zhang2022_starch_polyiodide_confinement_zn_i2/figures.json": {
+      "sha256": "e737fbab26bf0f9a771bef24cba131069d3ff7d4b3eefc94a3b6dc9f1ccf731a",
+      "bytes": 57243,
+      "in_snapshot": false,
+      "git_blob": "03fe1973ebb2303d8944d5ad9315053e9c75cb1f"
+    },
+    "litdb/figures/zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2/figures.json": {
+      "sha256": "7f5b9ac359d79c3f1e5503de35f2102e1b2744052206086981939daea72bc4c9",
+      "bytes": 54489,
+      "in_snapshot": false,
+      "git_blob": "0f06eb1a349bdec81c06c142f0ffb4022ef7e2ba"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/figures.json": {
+      "sha256": "5eaafd118d7c497463ae1e0de2b07fed7a00d4c9acec75b8a7f66f5899577cb8",
+      "bytes": 21427,
+      "in_snapshot": false,
+      "git_blob": "42d5e2cc06789db33f6df8b0a9e032f93092475f"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/tab_3.png": {
+      "sha256": "9b2cb776a45f78d9715361307b682a4701b9156913a81392ffe28eb5f4a8c531",
+      "bytes": 350668,
+      "in_snapshot": false,
+      "git_blob": "8aeefa50595a5e5c056c8d93e0e71ed127781ad5"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/txt_p16_sa_iodine_chemisorption_zhang2025.png": {
+      "sha256": "9384bcaa2dfa8ddcce07eac0963bd1ba8b56c55c120343b9475e8e27f961c001",
+      "bytes": 220052,
+      "in_snapshot": false,
+      "git_blob": "46789dc5d115d4a669ff0f05d45ef335415b5414"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/txt_p4_pvdf_limits_aqueous.png": {
+      "sha256": "b0207efc9bbf3fff4a93e0056034754f0e57373d48bb81cc7820c5892ca2cb76",
+      "bytes": 154199,
+      "in_snapshot": false,
+      "git_blob": "bfea38a77a95c08a5db9245545b645a0c9a88dc0"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/txt_p7_ptfe_cf_desolvation_claim.png": {
+      "sha256": "e9730c76c9271bb95d08ebd8f42b3d64ddde6882d37c413705fcc68033f2bd91",
+      "bytes": 133563,
+      "in_snapshot": false,
+      "git_blob": "e26e8231cc75ec82c175a891978a80c61d26fb39"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/txt_p9_paa_cooh_coo_zn_mechanism.png": {
+      "sha256": "ea4e896b242a86b8c623099d1f646508af1ba12e379a5bfa6e411c5a80f5094b",
+      "bytes": 158586,
+      "in_snapshot": false,
+      "git_blob": "19c41edf76aa15b2145a8cfc1c8a6e354bbaf8a1"
+    },
+    "litdb/figures/zhao2026_biomass_polymer_binder_review_zn/txt_p9_paa_vs_pvdf_v2o5_liu2025.png": {
+      "sha256": "5de4ed88a14edceb31023d0bb7d44553f4bd66a40e22012b04add72577bcbe29",
+      "bytes": 237761,
+      "in_snapshot": false,
+      "git_blob": "f650d175f21cdb98345cd53c53d62e03934a5ada"
+    },
+    "litdb/figures/zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2/figures.json": {
+      "sha256": "3554a1988f04330723fc9b7df393b8c0dc4a0d85b1bf04d03aa4db86b432738e",
+      "bytes": 30756,
+      "in_snapshot": false,
+      "git_blob": "5bb65ea65384131d3f7d3053746e15232f5480ee"
+    },
+    "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/h2o_r2_gas/receipt.json": {
+      "sha256": "bf772310f84e1bacf4aef25b3bdd9557f08ac53c6941039cd7b4e25353db5e95",
+      "bytes": 1578,
+      "in_snapshot": false,
+      "slim_snapshot_sha256": "3fb281d8d7ce5f4d104076e90878da7ec9b2984d10ffd55e0f978d99490b6dc8",
+      "git_blob": "6c0967029a37afe84a29927cb3ad4f20a333dd23"
+    },
+    "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/h2o_r2_smd/receipt.json": {
+      "sha256": "b69b5d4f256b87ae40865524fe8dde778d00214e66dddfdb35857e72232d39ef",
+      "bytes": 1584,
+      "in_snapshot": false,
+      "slim_snapshot_sha256": "008f61d61a1f8dae810f379b816b633a9987e9dd9914e1cfd7a1254ef8fc4174",
+      "git_blob": "88252380f99ac053262b79c1eebec10af51e8dda"
+    },
+    "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/zn_w5_w1_r2_smd/receipt.json": {
+      "sha256": "717c667b53a53481f8117c23264116ec08d770609d14f508974bbaa8eb968c1c",
+      "bytes": 1589,
+      "in_snapshot": false,
+      "slim_snapshot_sha256": "a6f677b4603f93731bbd1eb382249176741f9699896189893e298f9452a2dd39",
+      "git_blob": "5b527b3d01b3f24141b9d3b11abdb09d37e1df53"
+    },
+    "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542/zn_w6_r2_smd/receipt.json": {
+      "sha256": "389785547fb5569a345cbfe1cccfb285e2b164cb1a36d6550eb6b96a21449a89",
+      "bytes": 1583,
+      "in_snapshot": false,
+      "slim_snapshot_sha256": "8155192bca0eebb0370d8f51a1c226179991c3fbe3fb2beb0f586720f95babac",
+      "git_blob": "c415b6d0118847b40153dec6fd9a817e8a207c28"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4__B8_fq/coo_w4__B8_fq.out.xz": {
+      "sha256": "470f76ef99388010e536b9c5fa23d105553f275974c2c2877391e960015622f0",
+      "bytes": 41044,
+      "in_snapshot": false,
+      "git_blob": "77aeb92140ee2a665ffa2a87125551913f2ca809"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4__B8_fq/receipt.json": {
+      "sha256": "61c8e0b780867d37b7513da1b390feb3776238a450f7799a14a1b749706f5ce7",
+      "bytes": 1531,
+      "in_snapshot": false,
+      "git_blob": "76a798c86a3a17bb632077618809d142ed8705be"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4__B8_hy/coo_w4__B8_hy.out.xz": {
+      "sha256": "b31d2d2104eb4bbc2e268817e7b8c842a44f5ce93975f0a07c039e9d08a81fe3",
+      "bytes": 19896,
+      "in_snapshot": false,
+      "git_blob": "b7668f8e91e3f74fe6b46426362a3389a6f546ce"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4__B8_hy/receipt.json": {
+      "sha256": "6e68f9b2a3edb66a436829220167165e44e3c80af11081bb0d566817982429fd",
+      "bytes": 1520,
+      "in_snapshot": false,
+      "git_blob": "d0834cb04123f0f88dcb67a0e3da5fb441a21300"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4__B8_rz/coo_w4__B8_rz.out.xz": {
+      "sha256": "91663290fab606beb6f74cee90f40e1916be53e47990e605e7610755a350fba5",
+      "bytes": 18480,
+      "in_snapshot": false,
+      "git_blob": "7f57a92a8e3afb0310b034dc8888bd5885105965"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4__B8_rz/receipt.json": {
+      "sha256": "6e2e467e398ded9b426f882aafe03a99b1babd8fc4470b8ac507d57060a57d6e",
+      "bytes": 1519,
+      "in_snapshot": false,
+      "git_blob": "f5aed63c6288bfda21d82c2fce5ccf052d17d15e"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4_out1__B14_fq/coo_w4_out1__B14_fq.out.xz": {
+      "sha256": "fb320eedffb8649c2f4d73e2abc3c2430d4db48edda830a7afdcd0dbba5e490b",
+      "bytes": 46220,
+      "in_snapshot": false,
+      "git_blob": "59349a4d1a03412631d501ec7d34c134504b858f"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4_out1__B14_fq/receipt.json": {
+      "sha256": "6fe274fbf43d1aca466c7b9d589c011b6c2bac13da6a527e1ccb5e3d9943b126",
+      "bytes": 1543,
+      "in_snapshot": false,
+      "git_blob": "3253e0b88ff65a163a5b1457729aa232154afa12"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4_out1__B14_hy/coo_w4_out1__B14_hy.out.xz": {
+      "sha256": "10faa32e25f89b099acf3e3e3e7176b10be8d226b72abc25e5817529d74a9d66",
+      "bytes": 20456,
+      "in_snapshot": false,
+      "git_blob": "27d91bbeea6408c820c084202e23d28f1c33e7c2"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4_out1__B14_hy/receipt.json": {
+      "sha256": "ea40cc7ee0cd1d767688ba3ad8a19b5f6c911c0f2c7beb073bd493272a8a2bad",
+      "bytes": 1532,
+      "in_snapshot": false,
+      "git_blob": "dd062fc25d20c828a1bd3840d04bee99c7f8a483"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4_out1__B14_rz/coo_w4_out1__B14_rz.out.xz": {
+      "sha256": "a80f7d8e83b7c252d733668d435e99446f8e39853c54a1fe4483f615f4b1fd43",
+      "bytes": 19012,
+      "in_snapshot": false,
+      "git_blob": "93c4207823df80f4e1efd18770a28b47f189e7a1"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w4_out1__B14_rz/receipt.json": {
+      "sha256": "24a4a8dd2475e0938530ee2b1fc8becdc04a55be9d4937d338ff12c9dd348571",
+      "bytes": 1531,
+      "in_snapshot": false,
+      "git_blob": "4786781fe8f30b501d3cc900e9d90de1fbfadaf6"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w5__R1_hy/coo_w5__R1_hy.out.xz": {
+      "sha256": "2d8addd813d83d7fefaccc82371a8d1521277ff5e9bce0ee33f2d8ec5c7a7399",
+      "bytes": 20428,
+      "in_snapshot": false,
+      "git_blob": "338282e4d8ad504909e9c22a4bda0e77d032441b"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w5__R1_hy/receipt.json": {
+      "sha256": "658c510f1219defbc3fae88b88daae202bb9abbd58b83cbd01f553809e3f8aa4",
+      "bytes": 1519,
+      "in_snapshot": false,
+      "git_blob": "58b571f96ab613a758bdfbf78d3537cc4ce86901"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w5__R1_rz/coo_w5__R1_rz.out.xz": {
+      "sha256": "738967648c152235a53e41fed07a482c3279ec2cb9d6e8c0d1375fd228e7230c",
+      "bytes": 18992,
+      "in_snapshot": false,
+      "git_blob": "1aa4d9ec1c7d2ac48b2599f9d5fdcf7533d360c8"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/coo_w5__R1_rz/receipt.json": {
+      "sha256": "ad0a81eb22f6bb131b53033ebfb4e2cb549d290a62504cdac2c47bd975b4eb3d",
+      "bytes": 1519,
+      "in_snapshot": false,
+      "git_blob": "dd472bbbd4909364f6b4980e0f910307623a391a"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/RAW_SHA256SUMS": {
+      "sha256": "b5debc039efdf659ba13739d6493f790c6a7fb9e4b6e67c16405fff07feae74f",
+      "bytes": 275902,
+      "in_snapshot": false,
+      "git_blob": "145ca635aff5ab5d59b0266c7a821327a7fa6862"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/SHA256SUMS": {
+      "sha256": "59ac31d25583814c0db03da3b63dfd7cd35217c64d2f9fc4d0a4b042faf7b08f",
+      "bytes": 277793,
+      "in_snapshot": false,
+      "git_blob": "78463dc5c0256159b86362993f1e9875b8e4b4bf"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/TEXT_SHA256SUMS": {
+      "sha256": "574fc0fb744a101a82d6787ae730d7bd910d0bec71fece9d4b35d2c4014c3027",
+      "bytes": 275902,
+      "in_snapshot": false,
+      "git_blob": "0da8dbd216faae107084ee6d8baff994b7a39646"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5__B1_fq/receipt.json": {
+      "sha256": "438d9d32921b9298c2ff8727f2f95a4affd0874cde2d05bd73d7f43acd1ca0e5",
+      "bytes": 1511,
+      "in_snapshot": false,
+      "git_blob": "1025fa509d71081b9e9259a73151acf7e92ab7b2"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5__B1_fq/w5__B1_fq.out.xz": {
+      "sha256": "732dc6f44ddf962cae70be2036df2a0ebf0c5a9e50527d598aeb57135897420e",
+      "bytes": 28176,
+      "in_snapshot": false,
+      "git_blob": "38bdcbc908d5f662639a5c5f78223e7bb611b892"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5__B1_hy/receipt.json": {
+      "sha256": "cf45b0a5d78a6f59fb1e67d16659f148ef51e77b8a177c642e0ba26f13cc6409",
+      "bytes": 1500,
+      "in_snapshot": false,
+      "git_blob": "086b0e1616493b3eeb00465444202672d3896e16"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5__B1_hy/w5__B1_hy.out.xz": {
+      "sha256": "3b63e3ff381df9ace454766acb76ea02fb917e661a9fdea35259152ef06240ff",
+      "bytes": 17792,
+      "in_snapshot": false,
+      "git_blob": "6ce14ae611e1f70b7f7b0ebd023fa5f52933f34b"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5__B1_rz/receipt.json": {
+      "sha256": "b15724ac8aac51b882c17fd7e10887e9d7a3b212b234b756ddaed06b14870227",
+      "bytes": 1500,
+      "in_snapshot": false,
+      "git_blob": "dacdc461cea3d5792031cf7a02dc789648c988de"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5__B1_rz/w5__B1_rz.out.xz": {
+      "sha256": "bfd0093aba7fb5d40b676be28e5e77f16191a59fb693710adc74c56451c81680",
+      "bytes": 16720,
+      "in_snapshot": false,
+      "git_blob": "2f6a76bd1a6eea2d72b10f51aad81a6b7ce52f7a"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5_out1__A9_fq/receipt.json": {
+      "sha256": "e429bb3193ab89887453a36ea70f427b22f67840cc91a5c7266b34e800a04597",
+      "bytes": 1519,
+      "in_snapshot": false,
+      "git_blob": "082f70e5b93f85eb76dcdb49057d3ab95072a443"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5_out1__A9_fq/w5_out1__A9_fq.out.xz": {
+      "sha256": "8ed5e34e939daec073f532697f71c8b38d5999a22e944099ca2fcd4952006e37",
+      "bytes": 31748,
+      "in_snapshot": false,
+      "git_blob": "622bba39bc0bd0c45d2aff706193bebe46e457be"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5_out1__A9_hy/receipt.json": {
+      "sha256": "73d6f831289e3df7b1f1a4c77dc9d6195b148bea586e5643dc77bbe9c089e4a7",
+      "bytes": 1510,
+      "in_snapshot": false,
+      "git_blob": "08d7039ce19e2c305457a0b44fbe4b678119501a"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5_out1__A9_hy/w5_out1__A9_hy.out.xz": {
+      "sha256": "8e8f6d74a92d3f715e0b1a914743c79ead8cf314b6ec0a9ce36ade2e79ac9557",
+      "bytes": 18424,
+      "in_snapshot": false,
+      "git_blob": "c61174837adcb5c79b7dae2ebbdbef0cb7b093c4"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5_out1__A9_rz/receipt.json": {
+      "sha256": "4cc9765b789460883d52e56310c2639d85846d207437f95339d1073ed54cbe14",
+      "bytes": 1509,
+      "in_snapshot": false,
+      "git_blob": "57c24d01b91c90e457c7f769fba166c009b02111"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w5_out1__A9_rz/w5_out1__A9_rz.out.xz": {
+      "sha256": "9964a03625d037f1469c59e5f3d52976bae8740c6bb0d445f61e775f4e8b30e5",
+      "bytes": 17208,
+      "in_snapshot": false,
+      "git_blob": "4c524ddc514caf423ffdcfd276dbec07d3c06d17"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_fq/receipt.json": {
+      "sha256": "21039f1486002e71278e1c550776c0d58843fddf6669d4916a06d6adfd2b7920",
+      "bytes": 1524,
+      "in_snapshot": false,
+      "git_blob": "816bde1ea75d36335d10581cfcc8c45ea04a25d5"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_fq/w6__A3_fq.out.xz": {
+      "sha256": "691d5cf4f08f32500d8fdad727bd0c6b0fcfe572a60dec27efe0492776ea4692",
+      "bytes": 31540,
+      "in_snapshot": false,
+      "git_blob": "48971f82743be016dc34ea44256540bc1a8441b4"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_hy/receipt.json": {
+      "sha256": "d1e9d6d48f04748542b2b8c2e67f31466470a7e702fee9c1c64b413e84f5e50e",
+      "bytes": 1512,
+      "in_snapshot": false,
+      "git_blob": "bb4ac43e26750dcff29a96cfe277f9c372c6c2b2"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_hy/w6__A3_hy.out.xz": {
+      "sha256": "d116aa60dc78c790816d3b0b416f86087e693b8ac768e33bc9b036db2c8f7613",
+      "bytes": 17940,
+      "in_snapshot": false,
+      "git_blob": "5e76b7e4c655a0770755a8a42afecd0ddb15e87b"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_rz/receipt.json": {
+      "sha256": "e4bd93b1e928ad3493a6976fb7532046a1f5e18c011998ec40a61c1a8277068e",
+      "bytes": 1512,
+      "in_snapshot": false,
+      "git_blob": "1e175bf371bc5dcf0348d8ce09e7e1075d4aa643"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_rz/w6__A3_rz.out.xz": {
+      "sha256": "45dfde0ba37e65474b2b7feebe5c65cd9c35d83b286040cb26864fa867e0e6ea",
+      "bytes": 16932,
+      "in_snapshot": false,
+      "git_blob": "ba33ba29d9596d5d37f656bbb1eb5fc75ce0f5f0"
+    },
+    "db/raw/zn_step4_2026_12_28/gabia_1230_092706/w6__A3_sp/w6__A3_sp.out.xz": {
+      "sha256": "60012f591d103a7dbc1419cc28234994418ab80316e5a8774cfa5665b807ce3f",
+      "bytes": 17016,
+      "in_snapshot": false,
+      "git_blob": "ba4d0d4ba6e1d651ec6277ba2b99add227222fee"
+    }
+  }
+}

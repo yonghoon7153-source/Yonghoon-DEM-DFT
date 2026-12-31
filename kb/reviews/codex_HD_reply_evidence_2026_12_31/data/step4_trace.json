@@ -1,0 +1,276 @@
+{
+ "source": "db/raw/zn_step4_2026_12_28/gabia_1230_092706",
+ "note": "Step 4 only. Matched compressed and decompressed uploaded files and the receipt. Pre-redaction digest compared with its record, not rehashed from private originals. coo_w5 main E and G are taken only from the released Step 4 reading.",
+ "verified": {
+  "w6__A3_fq": {
+   "xz": "691d5cf4f08f32500d8fdad727bd0c6b0fcfe572a60dec27efe0492776ea4692",
+   "uploaded_text": "241f8421b341b2eb95f3dd11744d2ef038c57c2d4a046ddb7c3606a9ffb9c4ce",
+   "receipt": "21039f1486002e71278e1c550776c0d58843fddf6669d4916a06d6adfd2b7920",
+   "original_sha_as_recorded": "05bcda139dc0004601e469c90dc036c69db51a3b4cf2663d89291c80358754d5",
+   "radius_line_A": [
+    702,
+    2.1
+   ],
+   "E_line_Eh": [
+    1337,
+    -2237.785342639248
+   ],
+   "G_line_Eh": [
+    2434,
+    -2237.67794322
+   ]
+  },
+  "w6__A3_hy": {
+   "xz": "d116aa60dc78c790816d3b0b416f86087e693b8ac768e33bc9b036db2c8f7613",
+   "uploaded_text": "33b0bb1db4123d2d26c3df6bc5fb40aefe897a4f6dbce98e0770d1edf719ae03",
+   "receipt": "d1e9d6d48f04748542b2b8c2e67f31466470a7e702fee9c1c64b413e84f5e50e",
+   "original_sha_as_recorded": "85410cbc7b74d49c2e6fedf16a21d5c15910804b32880841d00bcaf6488ede16",
+   "radius_line_A": [
+    761,
+    2.1
+   ],
+   "E_line_Eh": [
+    1572,
+    -2238.111854024165
+   ],
+   "G_line_Eh": null
+  },
+  "w6__A3_rz": {
+   "xz": "45dfde0ba37e65474b2b7feebe5c65cd9c35d83b286040cb26864fa867e0e6ea",
+   "uploaded_text": "e004e4c3423ab5ea232b3751a66b08b2420b4a270042626e22744860b63cbaff",
+   "receipt": "e4bd93b1e928ad3493a6976fb7532046a1f5e18c011998ec40a61c1a8277068e",
+   "original_sha_as_recorded": "7a06e1488561e1af23a7b7fd88bbe96feb2c0a93e41f5011681c9d7d0754abb6",
+   "radius_line_A": [
+    703,
+    1.39
+   ],
+   "E_line_Eh": [
+    1273,
+    -2237.804508807385
+   ],
+   "G_line_Eh": null
+  },
+  "w5__B1_fq": {
+   "xz": "732dc6f44ddf962cae70be2036df2a0ebf0c5a9e50527d598aeb57135897420e",
+   "uploaded_text": "11eed4061be98edf6f77ad44a7cfb7fd0ecba4fea0a469aa0fd14999b3176333",
+   "receipt": "438d9d32921b9298c2ff8727f2f95a4affd0874cde2d05bd73d7f43acd1ca0e5",
+   "original_sha_as_recorded": "aa7bc2efc66ce315c81b5d38914cef72b450ce85831d5cfcf519b4a0a85e37ef",
+   "radius_line_A": [
+    681,
+    2.1
+   ],
+   "E_line_Eh": [
+    1259,
+    -2161.335552750073
+   ],
+   "G_line_Eh": [
+    2141,
+    -2161.24745032
+   ]
+  },
+  "w5__B1_hy": {
+   "xz": "3b63e3ff381df9ace454766acb76ea02fb917e661a9fdea35259152ef06240ff",
+   "uploaded_text": "60e0c3cf49d53a4496c593b0afd4fa3140e8a31e527cfc5505f64843d8f5b13f",
+   "receipt": "cf45b0a5d78a6f59fb1e67d16659f148ef51e77b8a177c642e0ba26f13cc6409",
+   "original_sha_as_recorded": "6154df59e99342bc277a89850f89effa35bd6269c42e1c97ae892f3581144f35",
+   "radius_line_A": [
+    740,
+    2.1
+   ],
+   "E_line_Eh": [
+    1464,
+    -2161.604897727548
+   ],
+   "G_line_Eh": null
+  },
+  "w5__B1_rz": {
+   "xz": "bfd0093aba7fb5d40b676be28e5e77f16191a59fb693710adc74c56451c81680",
+   "uploaded_text": "ebfd9d3ddc6a9efb9ffb1f082a30fc76e1c29d60799f7114c15546d20dfb3d44",
+   "receipt": "b15724ac8aac51b882c17fd7e10887e9d7a3b212b234b756ddaed06b14870227",
+   "original_sha_as_recorded": "08bfce5c0de5a0674fe54d6092cd4132d773838e0b422e0273703df5acd9b91c",
+   "radius_line_A": [
+    682,
+    1.39
+   ],
+   "E_line_Eh": [
+    1197,
+    -2161.364904274664
+   ],
+   "G_line_Eh": null
+  },
+  "coo_w4__B8_fq": {
+   "xz": "470f76ef99388010e536b9c5fa23d105553f275974c2c2877391e960015622f0",
+   "uploaded_text": "8cc5c87aa21c3f772fdcd0dbfeefff02bb254f54fe70d6b3cd8820b2e9500c30",
+   "receipt": "61c8e0b780867d37b7513da1b390feb3776238a450f7799a14a1b749706f5ce7",
+   "original_sha_as_recorded": "c6650cb5fb56fd0eda96862c6d427d17f4ce508adc5644bc7bba48aa1bd57ee5",
+   "radius_line_A": [
+    753,
+    2.1
+   ],
+   "E_line_Eh": [
+    1538,
+    -2392.139783842539
+   ],
+   "G_line_Eh": [
+    3146,
+    -2391.97999605
+   ]
+  },
+  "coo_w4__B8_hy": {
+   "xz": "b31d2d2104eb4bbc2e268817e7b8c842a44f5ce93975f0a07c039e9d08a81fe3",
+   "uploaded_text": "9bcd794ec9b36728bb5aaa3df8166da80cde7e8413ea24d9dbee693ae2206387",
+   "receipt": "6e68f9b2a3edb66a436829220167165e44e3c80af11081bb0d566817982429fd",
+   "original_sha_as_recorded": "95ff8de2e1d73efa810b5f6d82addf9cc9fad067600a75f7fe423656dd8ef840",
+   "radius_line_A": [
+    812,
+    2.1
+   ],
+   "E_line_Eh": [
+    1857,
+    -2392.642568988836
+   ],
+   "G_line_Eh": null
+  },
+  "coo_w4__B8_rz": {
+   "xz": "91663290fab606beb6f74cee90f40e1916be53e47990e605e7610755a350fba5",
+   "uploaded_text": "ada4204f8f3899b142f2690d77789597a242d9a861763094eae0cbabdf057106",
+   "receipt": "6e2e467e398ded9b426f882aafe03a99b1babd8fc4470b8ac507d57060a57d6e",
+   "original_sha_as_recorded": "aab8297568ecbe2f57350be6747525462f7e89978d381797cb3f345dc599c770",
+   "radius_line_A": [
+    754,
+    1.39
+   ],
+   "E_line_Eh": [
+    1473,
+    -2392.157391496364
+   ],
+   "G_line_Eh": null
+  },
+  "w5_out1__A9_fq": {
+   "xz": "8ed5e34e939daec073f532697f71c8b38d5999a22e944099ca2fcd4952006e37",
+   "uploaded_text": "8aad19925d1a29862b58c9d175b37e7e9bc2b3fef15d744d8ad39cf65eff1989",
+   "receipt": "e429bb3193ab89887453a36ea70f427b22f67840cc91a5c7266b34e800a04597",
+   "original_sha_as_recorded": "1ee092602025c0e045289b99398fdaa4fc5b955d4670a5bb99c965cba4bffb1b",
+   "radius_line_A": [
+    702,
+    2.1
+   ],
+   "E_line_Eh": [
+    1335,
+    -2237.777880403237
+   ],
+   "G_line_Eh": [
+    2432,
+    -2237.669119
+   ]
+  },
+  "w5_out1__A9_hy": {
+   "xz": "8e8f6d74a92d3f715e0b1a914743c79ead8cf314b6ec0a9ce36ade2e79ac9557",
+   "uploaded_text": "668ba78c10c90253903b2a0cd0834ba5dae8630c5e8edde033c9f46c75381759",
+   "receipt": "73d6f831289e3df7b1f1a4c77dc9d6195b148bea586e5643dc77bbe9c089e4a7",
+   "original_sha_as_recorded": "ef7a7222333ef6bf444e0e9e13c9185bc3e097b8693b5a2df3fc8a1cad4edc41",
+   "radius_line_A": [
+    761,
+    2.1
+   ],
+   "E_line_Eh": [
+    1574,
+    -2238.107644113962
+   ],
+   "G_line_Eh": null
+  },
+  "w5_out1__A9_rz": {
+   "xz": "9964a03625d037f1469c59e5f3d52976bae8740c6bb0d445f61e775f4e8b30e5",
+   "uploaded_text": "120d55a1251e3198fb7a9cf107560c20e3dcea9e2571df8496a38a1d8c109a6c",
+   "receipt": "4cc9765b789460883d52e56310c2639d85846d207437f95339d1073ed54cbe14",
+   "original_sha_as_recorded": "402be7e8a6641418340a4cb569e40b6232af19e5306b607f203a8a68446b5b86",
+   "radius_line_A": [
+    703,
+    1.39
+   ],
+   "E_line_Eh": [
+    1272,
+    -2237.805927939665
+   ],
+   "G_line_Eh": null
+  },
+  "coo_w4_out1__B14_fq": {
+   "xz": "fb320eedffb8649c2f4d73e2abc3c2430d4db48edda830a7afdcd0dbba5e490b",
+   "uploaded_text": "ea38f5aa6290672b3fdf878eafa97b780dc076d6e4a20964415a60fec827cf12",
+   "receipt": "6fe274fbf43d1aca466c7b9d589c011b6c2bac13da6a527e1ccb5e3d9943b126",
+   "original_sha_as_recorded": "7012ec9cab9e378a66f92301e3cb1f3b54746ef40d74a888b503bb211845e399",
+   "radius_line_A": [
+    774,
+    2.1
+   ],
+   "E_line_Eh": [
+    1615,
+    -2468.581463923754
+   ],
+   "G_line_Eh": [
+    3543,
+    -2468.39902529
+   ]
+  },
+  "coo_w4_out1__B14_hy": {
+   "xz": "10faa32e25f89b099acf3e3e3e7176b10be8d226b72abc25e5817529d74a9d66",
+   "uploaded_text": "8a6f37db2b8def0a9922cb95780173deb29094638afacef8a6b952453f620052",
+   "receipt": "ea40cc7ee0cd1d767688ba3ad8a19b5f6c911c0f2c7beb073bd493272a8a2bad",
+   "original_sha_as_recorded": "514604c1ad6a80e494221bdb62b3970a78cecca4cfc9a7c7e42c239c190a45dc",
+   "radius_line_A": [
+    833,
+    2.1
+   ],
+   "E_line_Eh": [
+    1965,
+    -2469.144036362618
+   ],
+   "G_line_Eh": null
+  },
+  "coo_w4_out1__B14_rz": {
+   "xz": "a80f7d8e83b7c252d733668d435e99446f8e39853c54a1fe4483f615f4b1fd43",
+   "uploaded_text": "297d0ae506e1a42b31747541cc52b836f032a21eaeec24e50b614d8e62598d5b",
+   "receipt": "24a4a8dd2475e0938530ee2b1fc8becdc04a55be9d4937d338ff12c9dd348571",
+   "original_sha_as_recorded": "4157f365b31d33e36ae41439de7a552b6b9cc41930e798e0a9987679aca4edfe",
+   "radius_line_A": [
+    775,
+    1.39
+   ],
+   "E_line_Eh": [
+    1551,
+    -2468.599328773684
+   ],
+   "G_line_Eh": null
+  },
+  "coo_w5__R1_hy": {
+   "xz": "2d8addd813d83d7fefaccc82371a8d1521277ff5e9bce0ee33f2d8ec5c7a7399",
+   "uploaded_text": "58799edc6b0b227003e64181a23a51bf1f196572e504db9a4ac21990e93dc341",
+   "receipt": "658c510f1219defbc3fae88b88daae202bb9abbd58b83cbd01f553809e3f8aa4",
+   "original_sha_as_recorded": "182823108d0b141973d22ac4a80801182bd661c6db66870d278965b7ba8117d3",
+   "radius_line_A": [
+    833,
+    2.1
+   ],
+   "E_line_Eh": [
+    1966,
+    -2469.145141923182
+   ],
+   "G_line_Eh": null
+  },
+  "coo_w5__R1_rz": {
+   "xz": "738967648c152235a53e41fed07a482c3279ec2cb9d6e8c0d1375fd228e7230c",
+   "uploaded_text": "5d54722d50f4c3e6f37f0249062ea26cc462d8ff5d72f0e265019b98c40f79c2",
+   "receipt": "ad0a81eb22f6bb131b53033ebfb4e2cb549d290a62504cdac2c47bd975b4eb3d",
+   "original_sha_as_recorded": "05e05d011ca95c0f200d3c08cd67d6cd46dc59e7e204198593f4a793c4bbac5c",
+   "radius_line_A": [
+    775,
+    1.39
+   ],
+   "E_line_Eh": [
+    1550,
+    -2468.599275178512
+   ],
+   "G_line_Eh": null
+  }
+ }
+}

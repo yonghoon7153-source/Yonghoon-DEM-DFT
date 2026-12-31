@@ -1,9 +1,9 @@
 ---
 title: "Zn 배터리 4 단계 — 한 종 (coo_w4_out1) 을 시작 수 두 배로 한 번 더 도는 줄 (gabia)"
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [zn-battery, Zn 배터리, orca, gabia, cpu, desolvation, runbook]
-status: 도는 중 (12-30 10:48:21 KST 시작 · 단일점 44 부터 · 어림 저녁 7 시쯤 끝) · 결과 0 건
+status: ✅ 끝 (12-30 21:08 · 10.3 시간 · 올라옴 1e23d70d1) · 판독 db/properties/zn_step4_reading_2026_12_31.json
 kind: runbook
 system: Zn 배터리 (MOF-808 · PAA 바인더)
 confidence: medium
@@ -16,6 +16,8 @@ evidenceScope: single-source
 ---
 
 # 4 단계의 한 종을 시작 수 두 배로
+
+> ✅ **12-31 읽었어요.** 새 세트의 최저가 앞 세트보다 0.012 eV 낮아서 그 구조로 바꿨어요. 두 묶음의 최저 차는 0.052 eV 로 그대로라, 규칙대로 더 늘리지 않고 그 폭을 값 옆에 적어요. 결론 (가르지 못한다) 은 그대로고, 4일차 페이지는 마지막 줄 숫자 하나 (−0.15 → −0.17 eV) 와 글 두 곳만 바뀌었어요. 앞 세트와 같은 시작 23 개는 에너지가 똑같았어요.
 
 4 단계를 읽었더니 (`db/properties/zn_step4_reading_2026_12_30.json`) `coo_w4_out1` 에서 따로 찾은 두 묶음의 최저가 0.054 eV 벌어졌어요. –COO⁻ 토막 하나와 물 넷이 Zn 에 붙고, 물 하나가 둘째 껍질에 있는 종이에요. 계산 전에 정한 카드 3 절은 0.05 eV 를 넘으면 시작 수를 **한 번** 두 배로 늘리라고 해요. 그래서 묶음마다 480 → 960 으로 늘려 다시 골랐고 (`db/raw/zn_step4b_starts_2026_12_30`), 고른 44 구조를 같은 차례로 다시 돌려요.
 허브 `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` · 앞 줄 `kb/projects/zn_step4_desolvation_2026_12_28.md`.

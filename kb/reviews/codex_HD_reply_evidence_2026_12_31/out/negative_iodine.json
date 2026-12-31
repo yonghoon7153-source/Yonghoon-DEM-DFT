@@ -1,0 +1,52 @@
+{
+ "synthetic_only": true,
+ "checks": 13,
+ "observations": {
+  "I00_geometry_cut": {
+   "4.99": "i2",
+   "5.01": "i2_away",
+   "nearest": 4.99
+  },
+  "I01_SMD18_failure": {
+   "plan_no_pending": true,
+   "s8_status": false,
+   "reported": "밀려난다",
+   "success_control": "밀려난다",
+   "missing_from_delta_map": true
+  },
+  "I02_missing_geometry": "밀려난다",
+  "I03_width_None": "아직",
+  "I04_one_selection_width_absent": "밀려난다",
+  "I05_warning_bound": "붙는다",
+  "I06_valid_input_width_invalid": "밀려난다",
+  "I07_nan_control": "refused",
+  "I08_reference_stop_only_warning": {
+   "warning": true,
+   "verdict": "밀려난다"
+  },
+  "I09_mock_reader_reference_stop_cli": {
+   "exit": 0,
+   "wrote": true
+  },
+  "I10_split_in_losers": "밀려난다",
+  "I11_mixed_reject_control": "손으로",
+  "I12_auxiliary_job_env": {
+   "pvdf": {
+    "s8": "smd18",
+    "hy": "smd"
+   },
+   "zn_paa3rr_m": {
+    "s8": "smd18",
+    "rz": "smdz",
+    "hy": "smd"
+   },
+   "i2_pvdf": {
+    "hy": "smd18"
+   },
+   "i2_zn_paa3rr_m": {
+    "rz": "smd18z",
+    "hy": "smd18"
+   }
+  }
+ }
+}

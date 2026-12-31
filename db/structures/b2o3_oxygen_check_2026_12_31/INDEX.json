@@ -1,0 +1,25 @@
+{
+ "schema": "b2o3_structures/v1",
+ "_설명": "산소 자리의 확인 계산 (12-31) 에서 산소 셋이 B 에 붙은 두 구조. 셀은 6월 구조의 것 그대로다. 견준 6월 구조는 db/structures/b2o3_relaxV0.vasp. 에너지는 여기 없다 — 판독 기록이 정본이다",
+ "판독": "db/properties/b2o3_oxygen_check_reading_2026_12_31.json",
+ "구조": {
+  "B1": {
+   "파일": [
+    "B1.vasp",
+    "B1.xyz"
+   ],
+   "원본": "db/raw/b2o3_o_check_2026_12_30/gabia_1231_161440/dft/B1_1.out.gz",
+   "남은_힘_eV_A": 0.073,
+   "압력_GPa": -0.266
+  },
+  "B2": {
+   "파일": [
+    "B2.vasp",
+    "B2.xyz"
+   ],
+   "원본": "db/raw/b2o3_o_check_2026_12_30/gabia_1231_161440/dft/B2_1.out.gz",
+   "남은_힘_eV_A": 0.043,
+   "압력_GPa": -0.263
+  }
+ }
+}
