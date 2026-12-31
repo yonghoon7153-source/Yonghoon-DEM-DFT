@@ -1,0 +1,10 @@
+[1] energies of the relaxed configurations: UMA against the lattice model at factor 1 (eV per cell, copies removed)
+  Li7PS6    configurations 101, slope 1.28 (bootstrap 1.01 to 1.50), correlation 0.75, scatter 0.132 of 0.200
+  Li6PS5Cl  configurations 191, slope 0.82 (bootstrap 0.62 to 1.07), correlation 0.65, scatter 0.061 of 0.080
+[2] arrangement share (eV; P site minus Li site per metal, with the factor 4 to 48 for the number of metal sites; host and Li7PS6 per formula unit)
+  723 K, factor 0.6: Zn +0.23, M3+ +0.12, Ge +0.07; Li7PS6 -0.44 (Kam 2023 -0.27), host -0.29
+  723 K, factor 0.8: Zn +0.18, M3+ +0.05, Ge +0.03; Li7PS6 -0.41 (Kam 2023 -0.27), host -0.23
+  723 K, factor 1.0: Zn +0.14, M3+ +0.04, Ge -0.01; Li7PS6 -0.33 (Kam 2023 -0.27), host -0.19
+  823 K, factor 0.6: Zn +0.28, M3+ +0.15, Ge +0.08; Li7PS6 -0.53 (Kam 2023 -0.34), host -0.38
+  823 K, factor 0.8: Zn +0.23, M3+ +0.10, Ge +0.07; Li7PS6 -0.49 (Kam 2023 -0.34), host -0.29
+  823 K, factor 1.0: Zn +0.20, M3+ +0.04, Ge +0.01; Li7PS6 -0.41 (Kam 2023 -0.34), host -0.24

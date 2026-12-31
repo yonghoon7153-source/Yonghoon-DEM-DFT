@@ -1,0 +1,511 @@
+{
+  "scope": "All metal data SYNTHETIC. Real undoped archived records only. No potential or QE calls.",
+  "replay": {
+    "exact_json": true,
+    "net_tasks": [
+      22,
+      249
+    ],
+    "state": {
+      "kind": "STOP",
+      "stage": "G",
+      "what": [
+        [
+          "gauge",
+          "눈금 단계가 끝났다 — 눈금의 값과 굳힌 W · E 를 보이고 확인받은 뒤에 금속으로 간다"
+        ]
+      ]
+    }
+  },
+  "synthetic_stage_A": {
+    "clean_pair": {
+      "next": {
+        "kind": "UMA",
+        "stage": "B",
+        "what": "48 개"
+      },
+      "control_alarm": [],
+      "Z_G": {
+        "Zn": {
+          "line": 1,
+          "hold": "",
+          "sites_left": {
+            "Zn_P": false,
+            "Zn_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": 1.498405,
+            "823": 1.4
+          },
+          "line_by_endpoint": [
+            1,
+            1
+          ],
+          "W": 0.422307
+        },
+        "Ge": {
+          "line": 4,
+          "hold": "",
+          "sites_left": {
+            "Ge_P": false,
+            "Ge_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": -1.501595,
+            "823": -1.6
+          },
+          "line_by_endpoint": [
+            5,
+            4
+          ],
+          "W": 0.422307
+        }
+      },
+      "paired_contrast": {
+        "723": 2.54,
+        "823": 2.42
+      }
+    },
+    "both_line3": {
+      "next": {
+        "kind": "UMA",
+        "stage": "B",
+        "what": "48 개"
+      },
+      "control_alarm": [],
+      "Z_G": {
+        "Zn": {
+          "line": 3,
+          "hold": "",
+          "sites_left": {
+            "Zn_P": false,
+            "Zn_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": 0.548405,
+            "823": 0.45
+          },
+          "line_by_endpoint": [
+            3,
+            1
+          ],
+          "W": 0.422307
+        },
+        "Ge": {
+          "line": 3,
+          "hold": "",
+          "sites_left": {
+            "Ge_P": false,
+            "Ge_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": -0.351595,
+            "823": -0.45
+          },
+          "line_by_endpoint": [
+            3,
+            3
+          ],
+          "W": 0.422307
+        }
+      },
+      "paired_contrast": {
+        "723": 0.44,
+        "823": 0.32
+      }
+    },
+    "fails_distance": {
+      "next": {
+        "kind": "STOP",
+        "stage": "A",
+        "what": [
+          [
+            "10",
+            "⑩ 두 대조의 D* 가 +0.26 eV 벌어졌다 (Zn − Ge) — 0.30 보다 작으면 이 눈금으로 금속을 가를 힘이 없다"
+          ]
+        ]
+      },
+      "control_alarm": [
+        "⑩ 두 대조의 D* 가 +0.26 eV 벌어졌다 (Zn − Ge) — 0.30 보다 작으면 이 눈금으로 금속을 가를 힘이 없다"
+      ],
+      "Z_G": {
+        "Zn": {
+          "line": 3,
+          "hold": "",
+          "sites_left": {
+            "Zn_P": false,
+            "Zn_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": 0.518405,
+            "823": 0.42
+          },
+          "line_by_endpoint": [
+            3,
+            1
+          ],
+          "W": 0.422307
+        },
+        "Ge": {
+          "line": 3,
+          "hold": "",
+          "sites_left": {
+            "Ge_P": false,
+            "Ge_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": -0.321595,
+            "823": -0.42
+          },
+          "line_by_endpoint": [
+            3,
+            3
+          ],
+          "W": 0.422307
+        }
+      },
+      "paired_contrast": {
+        "723": 0.38,
+        "823": 0.26
+      }
+    },
+    "Zn_wrong": {
+      "next": {
+        "kind": "STOP",
+        "stage": "A",
+        "what": [
+          [
+            "10",
+            "⑩ Zn 이 P 자리 쪽 줄에 들었다"
+          ]
+        ]
+      },
+      "control_alarm": [
+        "⑩ Zn 이 P 자리 쪽 줄에 들었다"
+      ],
+      "Z_G": {
+        "Zn": {
+          "line": 4,
+          "hold": "",
+          "sites_left": {
+            "Zn_P": false,
+            "Zn_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": -1.501595,
+            "823": -1.6
+          },
+          "line_by_endpoint": [
+            5,
+            4
+          ],
+          "W": 0.422307
+        },
+        "Ge": {
+          "line": 5,
+          "hold": "",
+          "sites_left": {
+            "Ge_P": false,
+            "Ge_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": -3.001595,
+            "823": -3.1
+          },
+          "line_by_endpoint": [
+            5,
+            5
+          ],
+          "W": 0.422307
+        }
+      },
+      "paired_contrast": {
+        "723": 1.04,
+        "823": 0.92
+      }
+    },
+    "Ge_wrong": {
+      "next": {
+        "kind": "STOP",
+        "stage": "A",
+        "what": [
+          [
+            "10",
+            "⑩ Ge 가 Li 자리 쪽 줄에 들었다"
+          ]
+        ]
+      },
+      "control_alarm": [
+        "⑩ Ge 가 Li 자리 쪽 줄에 들었다"
+      ],
+      "Z_G": {
+        "Zn": {
+          "line": 1,
+          "hold": "",
+          "sites_left": {
+            "Zn_P": false,
+            "Zn_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": 3.098405,
+            "823": 3.0
+          },
+          "line_by_endpoint": [
+            1,
+            1
+          ],
+          "W": 0.422307
+        },
+        "Ge": {
+          "line": 1,
+          "hold": "",
+          "sites_left": {
+            "Ge_P": false,
+            "Ge_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": 1.398405,
+            "823": 1.3
+          },
+          "line_by_endpoint": [
+            1,
+            1
+          ],
+          "W": 0.422307
+        }
+      },
+      "paired_contrast": {
+        "723": 1.24,
+        "823": 1.12
+      }
+    },
+    "P_site_loss": {
+      "next": {
+        "kind": "UMA",
+        "stage": "B",
+        "what": "48 개"
+      },
+      "control_alarm": [],
+      "Z_G": {
+        "Zn": {
+          "line": null,
+          "hold": "",
+          "sites_left": {
+            "Zn_P": true,
+            "Zn_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": 1.498405,
+            "823": 1.4
+          },
+          "line_by_endpoint": [
+            1,
+            1
+          ],
+          "W": 0.422307
+        },
+        "Ge": {
+          "line": 4,
+          "hold": "",
+          "sites_left": {
+            "Ge_P": false,
+            "Ge_Li": false
+          },
+          "Dprime_excluding_arrangement": {
+            "723": -1.501595,
+            "823": -1.6
+          },
+          "line_by_endpoint": [
+            5,
+            4
+          ],
+          "W": 0.422307
+        }
+      },
+      "paired_contrast": {
+        "723": 2.54,
+        "823": 2.42
+      }
+    }
+  },
+  "equal_threshold_roundoff": [
+    {
+      "zn": 0.44,
+      "ge": -0.44,
+      "blocked": false
+    },
+    {
+      "zn": 0.33,
+      "ge": -0.55,
+      "blocked": false
+    },
+    {
+      "zn": 0.55,
+      "ge": -0.33,
+      "blocked": false
+    },
+    {
+      "zn": 0.41,
+      "ge": -0.47,
+      "blocked": true
+    },
+    {
+      "zn": 0.28,
+      "ge": -0.6,
+      "blocked": false
+    },
+    {
+      "zn": 0.5,
+      "ge": -0.38,
+      "blocked": false
+    }
+  ],
+  "dense_trigger": {
+    "dense": true,
+    "Zn_W": 0.421768,
+    "eps": {
+      "723": {
+        "raw": [
+          -0.17866,
+          0.067319
+        ],
+        "lo": -0.210111,
+        "hi": 0.035867
+      },
+      "823": {
+        "raw": [
+          -0.188883,
+          0.091117
+        ],
+        "lo": -0.226813,
+        "hi": 0.053187
+      }
+    },
+    "state": {
+      "kind": "UMA",
+      "stage": "B",
+      "what": "48 개"
+    }
+  },
+  "failed_EOS": {
+    "state": {
+      "kind": "STOP",
+      "stage": "A",
+      "what": [
+        [
+          "4:Zn_P",
+          "④ Zn_P: 두 부피의 에너지가 상태방정식에서 +0.050 eV 벗어난다"
+        ]
+      ]
+    },
+    "Zn_line": 1,
+    "Zn_checks": [],
+    "controls": [],
+    "text": "Li6PS5Cl 화학식 넷에 금속 하나를 넣은 두 셀을, 전하는 Li 수로 맞추고, 찾은 것 가운데 가장 낮은 배치끼리 견주면, 어느 식으로 달아 넣어도 Li 자리 쪽이 낮다 (호스트가 이 온도에서 평형이라고 볼 때 (실험은 550 °C 에서 단상으로 만든다))"
+  },
+  "opposite_orders": {
+    "order": {
+      "723": [
+        [
+          "Al",
+          -0.163
+        ],
+        [
+          "La",
+          0.019
+        ]
+      ],
+      "823": [
+        [
+          "La",
+          -0.075
+        ],
+        [
+          "Al",
+          0.105
+        ]
+      ]
+    },
+    "ties": [],
+    "state": {
+      "kind": "STOP",
+      "stage": "C",
+      "what": [
+        [
+          "same_line",
+          "Al 과 La 가 같은 줄 (줄 3) 에 들었다 — 가운데 셋을 할지 묻는다"
+        ]
+      ]
+    }
+  },
+  "trivalent_site_loss": {
+    "order": {
+      "723": [
+        [
+          "Al",
+          -2.023
+        ],
+        [
+          "La",
+          1.439
+        ]
+      ],
+      "823": [
+        [
+          "Al",
+          -1.755
+        ],
+        [
+          "La",
+          1.345
+        ]
+      ]
+    },
+    "ties": [],
+    "Al_line": null,
+    "state": {
+      "kind": "UMA",
+      "stage": "C",
+      "what": "48 개"
+    }
+  },
+  "archive_contract": {
+    "unchanged": {
+      "accepted_at_gauge_stop": true,
+      "stop": [],
+      "eps823": -0.2270826113132584,
+      "W": 0.4223069761823553
+    },
+    "missing_mode": {
+      "accepted_at_gauge_stop": true,
+      "stop": [],
+      "eps823": -0.2335475754117992,
+      "W": 0.4352369043794369
+    },
+    "missing_q": {
+      "accepted_at_gauge_stop": true,
+      "stop": [],
+      "eps823": -0.2281666441614702,
+      "W": 0.4244750418787789
+    },
+    "wrong_reps": {
+      "accepted_at_gauge_stop": true,
+      "stop": [],
+      "eps823": -0.2270826113132584,
+      "W": 0.4223069761823553
+    },
+    "wrong_hop": {
+      "accepted_at_gauge_stop": true,
+      "stop": [],
+      "eps823": -0.2270826113132584,
+      "W": 0.4223069761823553
+    },
+    "extra_task": {
+      "rejected": "규칙이 부르지 않은 기록이 있다: ['host/v9']"
+    },
+    "missing_mode_stale_sha": {
+      "rejected": "uma.jsonl.gz 의 지문이 다르다"
+    }
+  },
+  "native_path_validation": "파일이 목록과 다르다: 없음 ['dft/Li2S__p0/x.in.gz', 'dft/Li2S__p0/x.out.gz', 'dft/Li7__kd/x.in.gz'] · 남음 ['dft\\\\Li2S__p0\\\\x.in.gz', 'dft\\\\Li2S__p0\\\\x.out.gz', 'dft\\\\Li7__kd\\\\x.in.gz']"
+}

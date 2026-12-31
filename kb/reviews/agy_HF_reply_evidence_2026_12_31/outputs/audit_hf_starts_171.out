@@ -1,0 +1,456 @@
+===============================================================================================
+1. SEAL / SHA256SUMS INTEGRITY CHECK
+===============================================================================================
+Total entries in SHA256SUMS: 172 (1 SET.json + 171 .xyz starts)
+Actual files on disk:        172 (1 SET.json + 171 .xyz starts)
+Missing: 0, Extra: 0, Checksum mismatches: 0
+SHA256SUMS file sha256:      058ea3458e90c271008eb50d8873e1e76d1a613e117c8b86b78a17ba2d79c1bb
+Species count: 20, Starts in SET.json: 171
+
+===============================================================================================
+2. SPECIES INVENTORY & BOND-LABEL CHEMICAL MAPPING
+===============================================================================================
+
+[g0_fec     ] atoms=10 cation=None core=False cc=False | counts={'z': 3}
+   carbonyl=[0, 1, 2, 6]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C1(OOO)--O2(CC) (r0=1.3250)
+   bond e1 : O2(CC)--C3(CHHO) (r0=1.4303)
+   bond c2 : C1(OOO)--O6(CC) (r0=1.3430)
+   bond e2 : O6(CC)--C4(CFHO) (r0=1.3912)
+   bond f  : C4(CFHO)--F5(C) (r0=1.3711)
+
+[g0_mfdmc   ] atoms=12 cation=None core=False cc=False | counts={'z': 4}
+   carbonyl=[4, 3, 2, 5]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C3(OOO)--O2(CC) (r0=1.3372)
+   bond e1 : O2(CC)--C1(FHHO) (r0=1.4001)
+   bond c2 : C3(OOO)--O5(CC) (r0=1.3175)
+   bond e2 : O5(CC)--C6(HHHO) (r0=1.4481)
+   bond f  : F0(C)--C1(FHHO) (r0=1.3753)
+
+[g0_dfdmc   ] atoms=12 cation=None core=False cc=False | counts={'z': 4}
+   carbonyl=[5, 4, 3, 6]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C4(OOO)--O3(CC) (r0=1.3425)
+   bond e1 : O3(CC)--C1(FFHO) (r0=1.3747)
+   bond c2 : C4(OOO)--O6(CC) (r0=1.3165)
+   bond e2 : O6(CC)--C7(HHHO) (r0=1.4462)
+   bond f  : C1(FFHO)--F2(C) (r0=1.3440)
+
+[g0_tfdmc   ] atoms=12 cation=None core=False cc=False | counts={'z': 4}
+   carbonyl=[6, 5, 4, 7]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C5(OOO)--O4(CC) (r0=1.3560)
+   bond e1 : O4(CC)--C1(FFFO) (r0=1.3617)
+   bond c2 : C5(OOO)--O7(CC) (r0=1.3123)
+   bond e2 : O7(CC)--C8(HHHO) (r0=1.4507)
+   bond f  : C1(FFFO)--F3(C) (r0=1.3263)
+
+[na_ec      ] atoms=11 cation=Na   core=True  cc=True  | counts={'p': 1, 'b': 3, 't': 4, 'o': 2}
+   carbonyl=[1, 2, 3, 6]  same={'c2': 'c1', 'e2': 'e1'}
+   t_bonds={'c1': 2, 'e1': 2}  o_bonds={'c1': 1, 'e1': 1}
+   bond c1 : C2(OOO)--O3(CC) (r0=1.3290)
+   bond e1 : O3(CC)--C4(CHHO) (r0=1.4370)
+   bond c2 : C2(OOO)--O6(CC) (r0=1.3290)
+   bond e2 : O6(CC)--C5(CHHO) (r0=1.4372)
+
+[na_fec     ] atoms=11 cation=Na   core=True  cc=True  | counts={'p': 1, 'b': 4, 't': 8, 'o': 3}
+   carbonyl=[1, 2, 3, 7]  same={}
+   t_bonds={'c1': 1, 'e1': 2, 'c2': 1, 'e2': 1, 'f': 3}  o_bonds={'e1': 1, 'e2': 1, 'f': 1}
+   bond c1 : C2(OOO)--O3(CC) (r0=1.3250)
+   bond e1 : O3(CC)--C4(CHHO) (r0=1.4303)
+   bond c2 : C2(OOO)--O7(CC) (r0=1.3430)
+   bond e2 : O7(CC)--C5(CFHO) (r0=1.3912)
+   bond f  : C5(CFHO)--F6(C) (r0=1.3711)
+
+[na_pc      ] atoms=14 cation=Na   core=True  cc=False | counts={'p': 2, 'b': 5, 't': 12, 'o': 4}
+   carbonyl=[1, 2, 3, 7]  same={}
+   t_bonds={'c1': 3, 'e1': 3, 'c2': 3, 'e2': 3}  o_bonds={'c1': 1, 'e1': 1, 'c2': 1, 'e2': 1}
+   bond c1 : C2(OOO)--O3(CC) (r0=1.3304)
+   bond e1 : O3(CC)--C4(CHHO) (r0=1.4356)
+   bond c2 : C2(OOO)--O7(CC) (r0=1.3290)
+   bond e2 : O7(CC)--C5(CCHO) (r0=1.4417)
+
+[na_emc     ] atoms=16 cation=Na   core=True  cc=True  | counts={'p': 4, 'b': 6, 't': 8, 'o': 2}
+   carbonyl=[4, 3, 2, 5]  same={}
+   t_bonds={'c1': 1, 'e1': 3, 'c2': 1, 'e2': 3}  o_bonds={'e1': 1, 'e2': 1}
+   bond c1 : C3(OOO)--O2(CC) (r0=1.3228)
+   bond e1 : O2(CC)--C1(HHHO) (r0=1.4453)
+   bond c2 : C3(OOO)--O5(CC) (r0=1.3205)
+   bond e2 : O5(CC)--C6(CHHO) (r0=1.4499)
+
+[na_dmc     ] atoms=13 cation=Na   core=True  cc=False | counts={'p': 2, 'b': 4, 't': 6, 'o': 2}
+   carbonyl=[4, 3, 2, 5]  same={}
+   t_bonds={'c1': 1, 'e1': 2, 'c2': 1, 'e2': 2}  o_bonds={'e1': 1, 'e2': 1}
+   bond c1 : C3(OOO)--O2(CC) (r0=1.3225)
+   bond e1 : O2(CC)--C1(HHHO) (r0=1.4450)
+   bond c2 : C3(OOO)--O5(CC) (r0=1.3224)
+   bond e2 : O5(CC)--C6(HHHO) (r0=1.4450)
+
+[na_vc      ] atoms= 9 cation=Na   core=True  cc=False | counts={'p': 1, 'b': 2, 't': 4, 'o': 2}
+   carbonyl=[1, 2, 3, 6]  same={'c2': 'c1', 'e2': 'e1'}
+   t_bonds={'c1': 1, 'e1': 3}  o_bonds={'c1': 1, 'e1': 1}
+   bond c1 : C2(OOO)--O3(CC) (r0=1.3411)
+   bond e1 : O3(CC)--C4(CHO) (r0=1.3853)
+   bond c2 : C2(OOO)--O6(CC) (r0=1.3397)
+   bond e2 : O6(CC)--C5(CHO) (r0=1.3853)
+
+[na2_pf6    ] atoms= 9 cation=Na   core=True  cc=False | counts={'p': 2, 't': 4, 'o': 1}
+   carbonyl=None  same={}
+   t_bonds={'f6': 2, 'f4': 2}  o_bonds={'f6': 1}
+   bond f1 : P2(FFFFFF)--F3(P) (r0=1.6073)
+   bond f2 : P2(FFFFFF)--F4(P) (r0=1.6073)
+   bond f3 : P2(FFFFFF)--F5(P) (r0=1.6073)
+   bond f4 : P2(FFFFFF)--F6(P) (r0=1.6073)
+   bond f5 : P2(FFFFFF)--F7(P) (r0=1.6073)
+   bond f6 : P2(FFFFFF)--F8(P) (r0=1.6073)
+
+[na3_pf6_2  ] atoms=17 cation=Na   core=True  cc=False | counts={'p': 2, 't': 4, 'o': 2}
+   carbonyl=None  same={}
+   t_bonds={'f5': 2, 'f6': 2}  o_bonds={'f6': 1, 'f5': 1}
+   bond f1 : P3(FFFFFF)--F4(P) (r0=1.5683)
+   bond f2 : P3(FFFFFF)--F5(P) (r0=1.6484)
+   bond f3 : P3(FFFFFF)--F6(P) (r0=1.5683)
+   bond f4 : P3(FFFFFF)--F7(P) (r0=1.6484)
+   bond f5 : P3(FFFFFF)--F8(P) (r0=1.5683)
+   bond f6 : P3(FFFFFF)--F9(P) (r0=1.6484)
+   bond f7 : P10(FFFFFF)--F11(P) (r0=1.6484)
+   bond f8 : P10(FFFFFF)--F12(P) (r0=1.5683)
+   bond f9 : P10(FFFFFF)--F13(P) (r0=1.6484)
+   bond f10: P10(FFFFFF)--F14(P) (r0=1.5683)
+   bond f11: P10(FFFFFF)--F15(P) (r0=1.6484)
+   bond f12: P10(FFFFFF)--F16(P) (r0=1.5683)
+
+[li_ec      ] atoms=11 cation=Li   core=True  cc=False | counts={'p': 1, 'b': 3, 't': 3, 'o': 2}
+   carbonyl=[1, 2, 3, 6]  same={'c2': 'c1', 'e2': 'e1'}
+   t_bonds={'c1': 2, 'e1': 1}  o_bonds={'c1': 1, 'e1': 1}
+   bond c1 : C2(OOO)--O3(CC) (r0=1.3290)
+   bond e1 : O3(CC)--C4(CHHO) (r0=1.4370)
+   bond c2 : C2(OOO)--O6(CC) (r0=1.3290)
+   bond e2 : O6(CC)--C5(CHHO) (r0=1.4372)
+
+[li_fec     ] atoms=11 cation=Li   core=True  cc=False | counts={'p': 1, 'b': 6, 't': 9, 'o': 5}
+   carbonyl=[1, 2, 3, 7]  same={}
+   t_bonds={'c1': 1, 'e1': 1, 'c2': 2, 'e2': 2, 'f': 3}  o_bonds={'c1': 1, 'e1': 1, 'c2': 1, 'e2': 1, 'f': 1}
+   bond c1 : C2(OOO)--O3(CC) (r0=1.3250)
+   bond e1 : O3(CC)--C4(CHHO) (r0=1.4303)
+   bond c2 : C2(OOO)--O7(CC) (r0=1.3430)
+   bond e2 : O7(CC)--C5(CFHO) (r0=1.3912)
+   bond f  : C5(CFHO)--F6(C) (r0=1.3711)
+
+[bare_ec    ] atoms=10 cation=None core=False cc=False | counts={'p': 1, 'b': 1}
+   carbonyl=[0, 1, 2, 5]  same={'c2': 'c1', 'e2': 'e1'}
+   t_bonds={}  o_bonds={}
+   bond c1 : C1(OOO)--O2(CC) (r0=1.3290)
+   bond e1 : O2(CC)--C3(CHHO) (r0=1.4370)
+   bond c2 : C1(OOO)--O5(CC) (r0=1.3290)
+   bond e2 : O5(CC)--C4(CHHO) (r0=1.4372)
+
+[bare_fec   ] atoms=10 cation=None core=False cc=False | counts={'p': 1, 'b': 2}
+   carbonyl=[0, 1, 2, 6]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C1(OOO)--O2(CC) (r0=1.3250)
+   bond e1 : O2(CC)--C3(CHHO) (r0=1.4303)
+   bond c2 : C1(OOO)--O6(CC) (r0=1.3430)
+   bond e2 : O6(CC)--C4(CFHO) (r0=1.3912)
+   bond f  : C4(CFHO)--F5(C) (r0=1.3711)
+
+[bare_pc    ] atoms=13 cation=None core=False cc=False | counts={'p': 2, 'b': 2}
+   carbonyl=[0, 1, 2, 6]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C1(OOO)--O2(CC) (r0=1.3304)
+   bond e1 : O2(CC)--C3(CHHO) (r0=1.4356)
+   bond c2 : C1(OOO)--O6(CC) (r0=1.3290)
+   bond e2 : O6(CC)--C4(CCHO) (r0=1.4417)
+
+[bare_emc   ] atoms=15 cation=None core=False cc=False | counts={'p': 2, 'b': 2}
+   carbonyl=[3, 2, 1, 4]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C2(OOO)--O1(CC) (r0=1.3228)
+   bond e1 : O1(CC)--C0(HHHO) (r0=1.4453)
+   bond c2 : C2(OOO)--O4(CC) (r0=1.3205)
+   bond e2 : O4(CC)--C5(CHHO) (r0=1.4499)
+
+[bare_dmc   ] atoms=12 cation=None core=False cc=False | counts={'p': 2, 'b': 2}
+   carbonyl=[3, 2, 1, 4]  same={}
+   t_bonds={}  o_bonds={}
+   bond c1 : C2(OOO)--O1(CC) (r0=1.3225)
+   bond e1 : O1(CC)--C0(HHHO) (r0=1.4450)
+   bond c2 : C2(OOO)--O4(CC) (r0=1.3224)
+   bond e2 : O4(CC)--C5(HHHO) (r0=1.4450)
+
+[bare_vc    ] atoms= 8 cation=None core=False cc=False | counts={'p': 1, 'b': 1}
+   carbonyl=[0, 1, 2, 5]  same={'c2': 'c1', 'e2': 'e1'}
+   t_bonds={}  o_bonds={}
+   bond c1 : C1(OOO)--O2(CC) (r0=1.3411)
+   bond e1 : O2(CC)--C3(CHO) (r0=1.3853)
+   bond c2 : C1(OOO)--O5(CC) (r0=1.3397)
+   bond e2 : O5(CC)--C4(CHO) (r0=1.3853)
+
+===============================================================================================
+3. EXHAUSTIVE 171-STRUCTURE GEOMETRY AUDIT
+===============================================================================================
+
+--- g0_fec (3 starts) ---
+  g0_fec__z1             q=+0 m=1 | ang= 360.0 CO=1.192 | bare                                       | c1=1.32 e1=1.43 c2=1.34 e2=1.39 f=1.37
+  g0_fec__ze1            q=-1 m=2 | ang= 335.3 CO=1.254 | bare                                       | c1=1.44 e1=1.41 c2=1.49 e2=1.35 f=1.42
+  g0_fec__ze2            q=-1 m=2 | ang= 334.8 CO=1.255 | bare                                       | c1=1.45 e1=1.41 c2=1.47 e2=1.35 f=1.41
+
+--- g0_mfdmc (4 starts) ---
+  g0_mfdmc__z1           q=+0 m=1 | ang= 360.0 CO=1.200 | bare                                       | c1=1.34 e1=1.40 c2=1.32 e2=1.45 f=1.38 dih={'e1': 1.5, 'e2': 0.5}
+  g0_mfdmc__z2           q=+0 m=1 | ang= 360.0 CO=1.202 | bare                                       | c1=1.33 e1=1.41 c2=1.32 e2=1.45 f=1.37 dih={'e1': -1.2, 'e2': 0.5}
+  g0_mfdmc__ze1          q=-1 m=2 | ang= 339.2 CO=1.267 | bare                                       | c1=1.44 e1=1.37 c2=1.43 e2=1.42 f=1.42 dih={'e1': -34.3, 'e2': -43.6}
+  g0_mfdmc__ze2          q=-1 m=2 | ang= 336.3 CO=1.269 | bare                                       | c1=1.45 e1=1.36 c2=1.43 e2=1.42 f=1.42 dih={'e1': -39.3, 'e2': 38.0}
+
+--- g0_dfdmc (4 starts) ---
+  g0_dfdmc__z1           q=+0 m=1 | ang= 360.0 CO=1.197 | bare                                       | c1=1.34 e1=1.37 c2=1.32 e2=1.45 f=1.34 dih={'e1': 6.0, 'e2': -1.4}
+  g0_dfdmc__z2           q=+0 m=1 | ang= 360.0 CO=1.199 | bare                                       | c1=1.34 e1=1.38 c2=1.31 e2=1.45 f=1.34 dih={'e1': -174.0, 'e2': -1.3}
+  g0_dfdmc__ze1          q=-1 m=2 | ang= 335.1 CO=1.260 | bare                                       | c1=1.47 e1=1.33 c2=1.43 e2=1.42 f=1.38 dih={'e1': -151.2, 'e2': 30.4}
+  g0_dfdmc__ze2          q=-1 m=2 | ang= 337.5 CO=1.256 | bare                                       | c1=1.52 e1=1.32 c2=1.39 e2=1.44 f=1.39 dih={'e1': 61.1, 'e2': 28.3}
+
+--- g0_tfdmc (4 starts) ---
+  g0_tfdmc__z1           q=+0 m=1 | ang= 360.0 CO=1.194 | bare                                       | c1=1.36 e1=1.36 c2=1.31 e2=1.45 f=1.33 dih={'e1': -0.5, 'e2': 2.0}
+  g0_tfdmc__z2           q=+0 m=1 | ang= 360.0 CO=1.196 | bare                                       | c1=1.35 e1=1.36 c2=1.31 e2=1.45 f=1.33 dih={'e1': -171.8, 'e2': 9.3}
+  g0_tfdmc__ze1          q=-1 m=2 | ang= 341.0 CO=1.397 | bare                                       | c1=1.36 e1=1.36 c2=1.32 e2=1.45 f=1.33 dih={'e1': 40.7, 'e2': -40.1}
+  g0_tfdmc__ze2          q=-1 m=2 | ang= 341.3 CO=1.393 | bare                                       | c1=1.36 e1=1.36 c2=1.32 e2=1.45 f=1.33 dih={'e1': -41.8, 'e2': 44.3}
+
+--- na_ec (10 starts) ---
+  na_ec__p1              q=+1 m=1 | ang= 360.0 CO=1.213 | Na0:O_carb(2.10)                           | c1=1.32 e1=1.44 c2=1.32 e2=1.44
+  na_ec__b1              q=+0 m=2 | ang= 336.1 CO=1.257 | Na0:O_carb(2.16)+O2(2.21)                  | c1=1.41 e1=1.41 c2=1.51 e2=1.41
+  na_ec__b2              q=+0 m=2 | ang= 338.0 CO=1.258 | Na0:O_carb(2.16)+O1(2.21)                  | c1=1.48 e1=1.41 c2=1.42 e2=1.41
+  na_ec__b3              q=+0 m=2 | ang= 336.1 CO=1.257 | Na0:O_carb(2.20)                           | c1=1.41 e1=1.41 c2=1.51 e2=1.41
+  na_ec__t1_c1           q=+0 m=2 | ang= 332.8 CO=1.219 | Na0:O_carb(2.33)+O1(2.09)                  | target c1=2.162 (r0=1.329, dr=+0.833, rat=1.63) BROKEN=[('c1', 2.162, 1.627)]
+  na_ec__t2_c1           q=+0 m=2 | ang= 339.3 CO=1.214 | Na0:O_carb(2.51)+O1(2.08)                  | target c1=2.163 (r0=1.329, dr=+0.834, rat=1.63) BROKEN=[('c1', 2.163, 1.627)]
+  na_ec__o1_c1           q=+0 m=2 | ang= 348.0 CO=1.202 | Na0:O1(2.05)                               | target c1=2.621 (r0=1.329, dr=+1.292, rat=1.97) BROKEN=[('c1', 2.621, 1.972)]
+  na_ec__t1_e1           q=+0 m=2 | ang= 360.0 CO=1.246 | Na0:O_carb(2.26)+O1(2.22)                  | target e1=1.870 (r0=1.437, dr=+0.433, rat=1.30) BROKEN=[('e1', 1.87, 1.301)]
+  na_ec__t2_e1           q=+0 m=2 | ang= 360.0 CO=1.250 | Na0:O_carb(2.21)+O2(2.21)                  | target e1=1.914 (r0=1.437, dr=+0.477, rat=1.33) BROKEN=[('e1', 1.914, 1.332)]
+  na_ec__o1_e1           q=+0 m=2 | ang= 360.0 CO=1.251 | Na0:O_carb(2.24)+O1(2.25)                  | target e1=3.070 (r0=1.437, dr=+1.633, rat=2.14) BROKEN=[('e1', 3.07, 2.136)]
+
+--- na_fec (16 starts) ---
+  na_fec__p1             q=+1 m=1 | ang= 360.0 CO=1.212 | Na0:O_carb(2.10)                           | c1=1.32 e1=1.43 c2=1.33 e2=1.41 f=1.35
+  na_fec__b1             q=+0 m=2 | ang= 333.1 CO=1.245 | Na0:O_carb(2.21)+O1(2.35)+F(2.31)          | c1=1.48 e1=1.40 c2=1.50 e2=1.33 f=1.46
+  na_fec__b2             q=+0 m=2 | ang= 332.3 CO=1.244 | Na0:O_carb(2.21)+O2(2.34)+F(2.38)          | c1=1.43 e1=1.40 c2=1.57 e2=1.34 f=1.44
+  na_fec__b3             q=+0 m=2 | ang= 333.1 CO=1.245 | Na0:O_carb(2.20)                           | c1=1.48 e1=1.40 c2=1.50 e2=1.33 f=1.46
+  na_fec__b4             q=+0 m=2 | ang= 333.1 CO=1.245 | Na0:O2(2.30)+F(2.30)                       | c1=1.48 e1=1.40 c2=1.50 e2=1.33 f=1.46
+  na_fec__t1_c1          q=+0 m=2 | ang= 327.6 CO=1.212 | Na0:O_carb(2.29)+O1(2.22)+F(2.34)          | target c1=1.826 (r0=1.325, dr=+0.501, rat=1.38) BROKEN=[('c1', 1.826, 1.378)]
+  na_fec__t1_e1          q=+0 m=2 | ang= 336.2 CO=1.252 | Na0:O_carb(2.21)+O1(2.34)+F(2.32)          | target e1=1.692 (r0=1.430, dr=+0.262, rat=1.18)
+  na_fec__t2_e1          q=+0 m=2 | ang= 360.0 CO=1.190 | Na0:O1(2.16)+F(2.42)                       | target e1=1.701 (r0=1.430, dr=+0.271, rat=1.19)
+  na_fec__o1_e1          q=+0 m=2 | ang= 358.2 CO=1.159 | Na0:O_carb(2.39)+O2(2.21)+F(1.87)          | target e1=3.953 (r0=1.430, dr=+2.523, rat=2.76) BROKEN=[('e1', 3.953, 2.764), ('c2', 3.148, 2.344), ('f', 2.928, 2.135)]
+  na_fec__t1_c2          q=+0 m=2 | ang= 327.4 CO=1.211 | Na0:O_carb(2.32)+O1(2.40)+F(2.21)          | target c2=1.845 (r0=1.343, dr=+0.502, rat=1.37) BROKEN=[('c2', 1.845, 1.374)]
+  na_fec__t1_e2          q=+0 m=2 | ang= 352.8 CO=1.250 | Na0:O_carb(2.18)+O1(2.38)+F(2.37)          | target e2=1.682 (r0=1.391, dr=+0.291, rat=1.21)
+  na_fec__o1_e2          q=+0 m=2 | ang= 360.0 CO=1.242 | Na0:O_carb(2.21)+O1(2.22)+F(2.37)          | target e2=3.315 (r0=1.391, dr=+1.923, rat=2.38) BROKEN=[('e2', 3.315, 2.383)]
+  na_fec__t1_f           q=+0 m=2 | ang= 327.1 CO=1.197 | Na0:O_carb(2.63)+O2(2.34)+F(2.03)          | target f=1.845 (r0=1.371, dr=+0.474, rat=1.35) BROKEN=[('c2', 2.351, 1.751), ('f', 1.845, 1.346)]
+  na_fec__t2_f           q=+0 m=2 | ang= 325.5 CO=1.192 | Na0:O1(2.60)+O2(2.38)+F(2.01)              | target f=1.845 (r0=1.371, dr=+0.474, rat=1.35) BROKEN=[('c2', 2.483, 1.849), ('f', 1.846, 1.346)]
+  na_fec__t3_f           q=+0 m=2 | ang= 328.5 CO=1.210 | Na0:O_carb(2.31)+O1(2.44)+F(2.04)          | target f=1.759 (r0=1.371, dr=+0.388, rat=1.28) BROKEN=[('c2', 1.821, 1.356)]
+  na_fec__o1_f           q=+0 m=2 | ang= 314.6 CO=1.187 | Na0:O1(2.34)+O2(2.46)+F(1.90)              | target f=2.992 (r0=1.371, dr=+1.621, rat=2.18) BROKEN=[('c2', 2.848, 2.121), ('f', 2.992, 2.182)]
+
+--- na_pc (23 starts) ---
+  na_pc__p1              q=+1 m=1 | ang= 360.0 CO=1.210 | Na0:O_carb(2.14)                           | c1=1.33 e1=1.44 c2=1.31 e2=1.45
+  na_pc__p2              q=+1 m=1 | ang= 360.0 CO=1.210 | Na0:O_carb(2.15)                           | c1=1.33 e1=1.44 c2=1.31 e2=1.45
+  na_pc__b1              q=+0 m=2 | ang= 336.0 CO=1.259 | Na0:O_carb(2.16)+O2(2.21)                  | c1=1.41 e1=1.40 c2=1.51 e2=1.41
+  na_pc__b2              q=+0 m=2 | ang= 336.1 CO=1.257 | Na0:O_carb(2.16)+O2(2.20)                  | c1=1.41 e1=1.40 c2=1.50 e2=1.41
+  na_pc__b3              q=+0 m=2 | ang= 336.5 CO=1.256 | Na0:O_carb(2.16)+O1(2.21)                  | c1=1.50 e1=1.41 c2=1.41 e2=1.41
+  na_pc__b4              q=+0 m=2 | ang= 336.2 CO=1.258 | Na0:O_carb(2.16)+O1(2.20)                  | c1=1.51 e1=1.41 c2=1.41 e2=1.41
+  na_pc__b5              q=+0 m=2 | ang= 336.0 CO=1.259 | Na0:O_carb(2.20)                           | c1=1.41 e1=1.40 c2=1.51 e2=1.41
+  na_pc__t1_c1           q=+0 m=2 | ang= 333.6 CO=1.218 | Na0:O_carb(2.34)+O1(2.10)                  | target c1=2.202 (r0=1.330, dr=+0.872, rat=1.66) BROKEN=[('c1', 2.202, 1.655)]
+  na_pc__t2_c1           q=+0 m=2 | ang= 340.6 CO=1.214 | Na0:O_carb(2.49)+O1(2.07)                  | target c1=2.203 (r0=1.330, dr=+0.872, rat=1.66) BROKEN=[('c1', 2.203, 1.656)]
+  na_pc__t3_c1           q=+0 m=2 | ang= 327.3 CO=1.216 | Na0:O_carb(2.33)+O1(2.09)                  | target c1=2.113 (r0=1.330, dr=+0.783, rat=1.59) BROKEN=[('c1', 2.113, 1.588)]
+  na_pc__o1_c1           q=+0 m=2 | ang= 352.3 CO=1.204 | Na0:O1(2.05)                               | target c1=2.679 (r0=1.330, dr=+1.349, rat=2.01) BROKEN=[('c1', 2.679, 2.014)]
+  na_pc__t1_e1           q=+0 m=2 | ang= 339.1 CO=1.262 | Na0:O_carb(2.15)+O2(2.20)                  | target e1=1.843 (r0=1.436, dr=+0.407, rat=1.28)
+  na_pc__t2_e1           q=+0 m=2 | ang= 359.9 CO=1.250 | Na0:O_carb(2.20)+O2(2.22)                  | target e1=1.863 (r0=1.436, dr=+0.427, rat=1.30)
+  na_pc__t3_e1           q=+0 m=2 | ang= 360.0 CO=1.196 | Na0:O1(2.14)                               | target e1=1.754 (r0=1.436, dr=+0.318, rat=1.22)
+  na_pc__o1_e1           q=+0 m=2 | ang= 360.0 CO=1.252 | Na0:O_carb(2.24)+O1(2.25)                  | target e1=2.849 (r0=1.436, dr=+1.413, rat=1.98) BROKEN=[('e1', 2.849, 1.984)]
+  na_pc__t1_c2           q=+0 m=2 | ang= 331.4 CO=1.217 | Na0:O_carb(2.33)+O2(2.09)                  | target c2=2.160 (r0=1.329, dr=+0.831, rat=1.62) BROKEN=[('c2', 2.16, 1.625)]
+  na_pc__t2_c2           q=+0 m=2 | ang= 338.5 CO=1.211 | Na0:O_carb(2.53)+O2(2.08)                  | target c2=2.160 (r0=1.329, dr=+0.831, rat=1.63) BROKEN=[('c2', 2.16, 1.626)]
+  na_pc__t3_c2           q=+0 m=2 | ang= 332.1 CO=1.215 | Na0:O_carb(2.35)+O2(2.10)                  | target c2=2.258 (r0=1.329, dr=+0.929, rat=1.70) BROKEN=[('c2', 2.258, 1.699)]
+  na_pc__o1_c2           q=+0 m=2 | ang= 348.8 CO=1.203 | Na0:O2(2.05)                               | target c2=2.598 (r0=1.329, dr=+1.269, rat=1.96) BROKEN=[('c2', 2.598, 1.955)]
+  na_pc__t1_e2           q=+0 m=2 | ang= 360.0 CO=1.250 | Na0:O_carb(2.20)+O1(2.22)                  | target e2=1.866 (r0=1.442, dr=+0.425, rat=1.29)
+  na_pc__t2_e2           q=+0 m=2 | ang= 360.0 CO=1.248 | Na0:O_carb(2.21)+O1(2.21)                  | target e2=1.867 (r0=1.442, dr=+0.425, rat=1.29)
+  na_pc__t3_e2           q=+0 m=2 | ang= 360.0 CO=1.195 | Na0:O2(2.14)                               | target e2=1.755 (r0=1.442, dr=+0.313, rat=1.22)
+  na_pc__o1_e2           q=+0 m=2 | ang= 360.0 CO=1.251 | Na0:O_carb(2.24)+O2(2.26)                  | target e2=3.033 (r0=1.442, dr=+1.591, rat=2.10) BROKEN=[('e2', 3.033, 2.104)]
+
+--- na_emc (20 starts) ---
+  na_emc__p1             q=+1 m=1 | ang= 360.0 CO=1.215 | Na0:O_carb(2.31)+O2(2.47)                  | c1=1.30 e1=1.45 c2=1.34 e2=1.46 dih={'e1': 0.0, 'e2': 179.8}
+  na_emc__p2             q=+1 m=1 | ang= 360.0 CO=1.218 | Na0:O_carb(2.28)+O1(2.57)                  | c1=1.34 e1=1.45 c2=1.30 e2=1.46 dih={'e1': 179.5, 'e2': 0.9}
+  na_emc__p3             q=+1 m=1 | ang= 360.0 CO=1.223 | Na0:O_carb(2.19)                           | c1=1.31 e1=1.44 c2=1.32 e2=1.43 dih={'e1': -0.6, 'e2': 0.1}
+  na_emc__p4             q=+1 m=1 | ang= 360.0 CO=1.225 | Na0:O_carb(2.20)                           | c1=1.31 e1=1.44 c2=1.32 e2=1.44 dih={'e1': 0.5, 'e2': -0.2}
+  na_emc__b1             q=+0 m=2 | ang= 339.1 CO=1.269 | Na0:O_carb(2.18)+O2(2.18)                  | c1=1.41 e1=1.42 c2=1.44 e2=1.42 dih={'e1': 37.4, 'e2': -168.0}
+  na_emc__b2             q=+0 m=2 | ang= 338.8 CO=1.270 | Na0:O_carb(2.17)+O1(2.19)                  | c1=1.44 e1=1.42 c2=1.41 e2=1.42 dih={'e1': -167.7, 'e2': 38.1}
+  na_emc__b3             q=+0 m=2 | ang= 338.1 CO=1.269 | Na0:O_carb(2.18)+O2(2.18)                  | c1=1.42 e1=1.42 c2=1.44 e2=1.42 dih={'e1': -45.1, 'e2': 173.6}
+  na_emc__b4             q=+0 m=2 | ang= 339.1 CO=1.269 | Na0:O_carb(2.20)                           | c1=1.41 e1=1.42 c2=1.44 e2=1.42 dih={'e1': 37.4, 'e2': -168.0}
+  na_emc__b5             q=+0 m=2 | ang= 340.4 CO=1.275 | Na0:O_carb(2.20)                           | c1=1.44 e1=1.42 c2=1.41 e2=1.43 dih={'e1': 48.0, 'e2': 29.7}
+  na_emc__b6             q=+0 m=2 | ang= 337.2 CO=1.276 | Na0:O_carb(2.20)                           | c1=1.43 e1=1.42 c2=1.43 e2=1.42 dih={'e1': -38.9, 'e2': 36.6}
+  na_emc__t1_c1          q=+0 m=2 | ang= 325.1 CO=1.225 | Na0:O_carb(2.43)+O1(2.21)+O2(2.34)         | target c1=1.760 (r0=1.323, dr=+0.438, rat=1.33) dih={'e1': 66.4, 'e2': -170.8} BROKEN=[('c1', 1.76, 1.331)]
+  na_emc__t1_e1          q=+0 m=2 | ang= 360.0 CO=1.208 | Na0:O_carb(2.18)                           | target e1=1.758 (r0=1.445, dr=+0.313, rat=1.22) dih={'e1': 177.2, 'e2': 1.0}
+  na_emc__t2_e1          q=+0 m=2 | ang= 359.4 CO=1.254 | Na0:O_carb(2.26)+O1(2.20)                  | target e1=1.776 (r0=1.445, dr=+0.330, rat=1.23) dih={'e1': 88.6, 'e2': 6.9}
+  na_emc__t3_e1          q=+0 m=2 | ang= 360.0 CO=1.204 | Na0:O2(2.22)                               | target e1=1.807 (r0=1.445, dr=+0.362, rat=1.25) dih={'e1': -0.4, 'e2': -169.5}
+  na_emc__o1_e1          q=+0 m=2 | ang= 360.0 CO=1.256 | Na0:O_carb(2.26)+O1(2.24)                  | target e1=3.432 (r0=1.445, dr=+1.987, rat=2.37) dih={'e1': 48.0, 'e2': 2.6} BROKEN=[('e1', 3.432, 2.375)]
+  na_emc__t1_c2          q=+0 m=2 | ang= 334.5 CO=1.244 | Na0:O_carb(2.21)+O2(2.11)                  | target c2=1.783 (r0=1.321, dr=+0.462, rat=1.35) dih={'e1': -19.1, 'e2': -169.2} BROKEN=[('c2', 1.783, 1.35)]
+  na_emc__t1_e2          q=+0 m=2 | ang= 360.0 CO=1.203 | Na0:O2(2.17)                               | target e2=1.762 (r0=1.450, dr=+0.312, rat=1.22) dih={'e1': -1.9, 'e2': -172.2}
+  na_emc__t2_e2          q=+0 m=2 | ang= 359.6 CO=1.260 | Na0:O_carb(2.24)+O2(2.22)                  | target e2=1.776 (r0=1.450, dr=+0.327, rat=1.23) dih={'e1': -2.8, 'e2': -79.6}
+  na_emc__t3_e2          q=+0 m=2 | ang= 360.0 CO=1.205 | Na0:O1(2.23)                               | target e2=1.809 (r0=1.450, dr=+0.359, rat=1.25) dih={'e1': -175.7, 'e2': 0.9}
+  na_emc__o1_e2          q=+0 m=2 | ang= 360.0 CO=1.254 | Na0:O_carb(2.25)+O2(2.24)                  | target e2=3.585 (r0=1.450, dr=+2.135, rat=2.47) dih={'e1': -1.0, 'e2': -40.8} BROKEN=[('e2', 3.585, 2.472)]
+
+--- na_dmc (14 starts) ---
+  na_dmc__p1             q=+1 m=1 | ang= 360.0 CO=1.220 | Na0:O_carb(2.20)                           | c1=1.32 e1=1.45 c2=1.31 e2=1.45 dih={'e1': -180.0, 'e2': -0.0}
+  na_dmc__p2             q=+1 m=1 | ang= 360.0 CO=1.224 | Na0:O_carb(2.16)                           | c1=1.31 e1=1.44 c2=1.31 e2=1.44 dih={'e1': 0.1, 'e2': 0.0}
+  na_dmc__b1             q=+0 m=2 | ang= 338.1 CO=1.271 | Na0:O_carb(2.17)+O1(2.18)                  | c1=1.44 e1=1.42 c2=1.41 e2=1.42 dih={'e1': -166.1, 'e2': 39.0}
+  na_dmc__b2             q=+0 m=2 | ang= 338.1 CO=1.271 | Na0:O_carb(2.20)                           | c1=1.44 e1=1.42 c2=1.41 e2=1.42 dih={'e1': -166.1, 'e2': 39.0}
+  na_dmc__b3             q=+0 m=2 | ang= 336.7 CO=1.277 | Na0:O_carb(2.20)                           | c1=1.43 e1=1.42 c2=1.43 e2=1.42 dih={'e1': -44.1, 'e2': 47.0}
+  na_dmc__b4             q=+0 m=2 | ang= 335.8 CO=1.272 | Na0:O_carb(2.20)                           | c1=1.42 e1=1.42 c2=1.45 e2=1.42 dih={'e1': -156.2, 'e2': 44.7}
+  na_dmc__t1_c1          q=+0 m=2 | ang= 334.2 CO=1.244 | Na0:O_carb(2.21)+O1(2.10)                  | target c1=1.790 (r0=1.323, dr=+0.467, rat=1.35) dih={'e1': -170.9, 'e2': -13.9} BROKEN=[('c1', 1.79, 1.353)]
+  na_dmc__t1_e1          q=+0 m=2 | ang= 360.0 CO=1.206 | Na0:O_carb(2.21)                           | target e1=1.758 (r0=1.445, dr=+0.313, rat=1.22) dih={'e1': -179.5, 'e2': -0.8}
+  na_dmc__t2_e1          q=+0 m=2 | ang= 359.8 CO=1.251 | Na0:O_carb(2.26)+O1(2.22)                  | target e1=1.777 (r0=1.445, dr=+0.332, rat=1.23) dih={'e1': -81.1, 'e2': -4.2}
+  na_dmc__o1_e1          q=+0 m=2 | ang= 360.0 CO=1.255 | Na0:O_carb(2.26)+O1(2.24)                  | target e1=3.445 (r0=1.445, dr=+2.000, rat=2.38) dih={'e1': -46.0, 'e2': -0.8} BROKEN=[('e1', 3.445, 2.384)]
+  na_dmc__t1_c2          q=+0 m=2 | ang= 324.8 CO=1.225 | Na0:O_carb(2.42)+O1(2.35)+O2(2.21)         | target c2=1.762 (r0=1.322, dr=+0.440, rat=1.33) dih={'e1': -169.6, 'e2': 66.7} BROKEN=[('c2', 1.762, 1.333)]
+  na_dmc__t1_e2          q=+0 m=2 | ang= 341.3 CO=1.270 | Na0:O_carb(2.17)+O1(2.18)                  | target e2=1.657 (r0=1.445, dr=+0.212, rat=1.15) dih={'e1': -166.8, 'e2': 38.0}
+  na_dmc__t2_e2          q=+0 m=2 | ang= 354.1 CO=1.250 | Na0:O_carb(2.18)+O1(2.19)                  | target e2=1.662 (r0=1.445, dr=+0.217, rat=1.15) dih={'e1': -179.7, 'e2': -55.4}
+  na_dmc__o1_e2          q=+0 m=2 | ang= 360.0 CO=1.248 | Na0:O_carb(2.19)+O1(2.20)                  | target e2=4.603 (r0=1.445, dr=+3.158, rat=3.19) dih={'e1': 178.4, 'e2': -97.4} BROKEN=[('e2', 4.603, 3.185)]
+
+--- na_vc (9 starts) ---
+  na_vc__p1              q=+1 m=1 | ang= 360.0 CO=1.217 | Na0:O_carb(2.09)                           | c1=1.33 e1=1.39 c2=1.33 e2=1.39
+  na_vc__b1              q=+0 m=2 | ang= 336.2 CO=1.258 | Na0:O_carb(2.15)+O2(2.24)                  | c1=1.44 e1=1.36 c2=1.51 e2=1.38
+  na_vc__b2              q=+0 m=2 | ang= 336.2 CO=1.258 | Na0:O_carb(2.20)                           | c1=1.44 e1=1.36 c2=1.51 e2=1.38
+  na_vc__t1_c1           q=+0 m=2 | ang= 328.5 CO=1.220 | Na0:O_carb(2.20)+O2(2.25)                  | target c1=1.838 (r0=1.341, dr=+0.497, rat=1.37) BROKEN=[('c1', 1.838, 1.371)]
+  na_vc__o1_c1           q=+0 m=2 | ang= 247.7 CO=1.119 | Na0:O1(2.19)+O2(2.19)                      | target c1=3.049 (r0=1.341, dr=+1.708, rat=2.27) BROKEN=[('c1', 3.049, 2.274), ('c2', 3.048, 2.275)]
+  na_vc__t1_e1           q=+0 m=2 | ang= 343.3 CO=1.262 | Na0:O_carb(2.15)+O1(2.27)                  | target e1=1.667 (r0=1.385, dr=+0.281, rat=1.20)
+  na_vc__t2_e1           q=+0 m=2 | ang= 360.0 CO=1.197 | Na0:O_carb(2.48)+O1(2.29)                  | target e1=1.669 (r0=1.385, dr=+0.283, rat=1.20)
+  na_vc__t3_e1           q=+0 m=2 | ang= 338.3 CO=1.261 | Na0:O_carb(2.13)+O2(2.25)                  | target e1=1.648 (r0=1.385, dr=+0.263, rat=1.19)
+  na_vc__o1_e1           q=+0 m=2 | ang= 360.0 CO=1.250 | Na0:O_carb(2.25)+O1(2.26)                  | target e1=2.605 (r0=1.385, dr=+1.220, rat=1.88) BROKEN=[('e1', 2.605, 1.881)]
+
+--- na2_pf6 (7 starts) ---
+  na2_pf6__p1            q=+1 m=1 | no-CO | Na0:F7(2.45)+F5(2.45)+F3(2.45) | Na1:F6(2.45)+F8(2.45)+F4(2.45) | f1=1.61 f2=1.61 f3=1.61 f4=1.61 f5=1.61 f6=1.61
+  na2_pf6__p2            q=+1 m=1 | no-CO | Na0:F5(2.31)+F3(2.31) | Na1:F6(2.31)+F4(2.31) | f1=1.62 f2=1.62 f3=1.62 f4=1.62 f5=1.58 f6=1.58
+  na2_pf6__t1_f6         q=+0 m=2 | no-CO | Na0:F8(2.05)+F5(2.40)+F3(2.40) | Na1:F8(2.05)+F4(2.40)+F6(2.40) | target f6=2.032 (r0=1.607, dr=+0.424, rat=1.26)
+  na2_pf6__t2_f6         q=+0 m=2 | no-CO | Na0:F8(2.09)+F5(2.29)+F3(2.29) | Na1:F8(2.09)+F6(2.29)+F4(2.29) | target f6=2.040 (r0=1.607, dr=+0.432, rat=1.27)
+  na2_pf6__t1_f4         q=+0 m=2 | no-CO | Na0:F3(2.33)+F7(2.34)+F5(2.39) | Na1:F6(2.02)+F8(2.39)+F4(2.39) | target f4=2.001 (r0=1.607, dr=+0.394, rat=1.25)
+  na2_pf6__t2_f4         q=+0 m=2 | no-CO | Na0:F7(2.24)+F3(2.24)+F5(2.30) | Na1:F6(2.02)+F4(2.34)+F8(2.34) | target f4=2.008 (r0=1.607, dr=+0.400, rat=1.25)
+  na2_pf6__o1_f6         q=+0 m=2 | no-CO | Na0:F8(2.00)+F5(2.42)+F3(2.42) | Na1:F8(2.00)+F4(2.42)+F6(2.42) | target f6=3.054 (r0=1.607, dr=+1.447, rat=1.90) BROKEN=[('f6', 3.054, 1.9)]
+
+--- na3_pf6_2 (8 starts) ---
+  na3_pf6_2__p1          q=+1 m=1 | no-CO | Na0:F15(2.41)+F9(2.41)+F7(2.41)+F11(2.41) | Na1:F5(2.41)+F9(2.41)+F13(2.41)+F11(2.41) | Na2:F5(2.41)+F13(2.41)+F15(2.41)+F7(2.41) | f1=1.57 f2=1.65 f3=1.57 f4=1.65 f5=1.57 f6=1.65 f7=1.65 f8=1.57 f9=1.65 f10=1.57 f11=1.65 f12=1.57
+  na3_pf6_2__p2          q=+1 m=1 | no-CO | Na0:F11(2.22)+F7(2.40)+F9(2.40) | Na1:F13(2.22)+F9(2.40)+F5(2.40) | Na2:F15(2.22)+F7(2.40)+F5(2.40) | f1=1.58 f2=1.64 f3=1.58 f4=1.64 f5=1.58 f6=1.64 f7=1.65 f8=1.58 f9=1.65 f10=1.58 f11=1.65 f12=1.58
+  na3_pf6_2__t1_f5       q=+0 m=2 | no-CO | Na0:F7(2.23)+F11(2.23)+F15(2.45) | Na1:F5(2.23)+F11(2.23)+F13(2.45) | Na2:F8(1.96)+F13(2.35)+F15(2.36)+F7(2.64) | target f5=2.163 (r0=1.568, dr=+0.594, rat=1.38) BROKEN=[('f5', 2.163, 1.379)]
+  na3_pf6_2__t2_f5       q=+0 m=2 | no-CO | Na0:F7(2.18)+F5(2.27)+F15(2.40)+F13(2.44) | Na1:F8(2.02)+F5(2.38)+F16(2.43)+F11(2.50) | Na2:F8(2.05)+F7(2.28)+F4(2.39) | target f5=2.171 (r0=1.568, dr=+0.603, rat=1.38) BROKEN=[('f5', 2.171, 1.384)]
+  na3_pf6_2__t1_f6       q=+0 m=2 | no-CO | Na0:F9(2.13)+F11(2.18)+F7(2.33) | Na1:F9(2.13)+F13(2.18)+F5(2.33) | Na2:F15(2.15)+F5(2.30)+F7(2.30) | target f6=1.882 (r0=1.648, dr=+0.234, rat=1.14)
+  na3_pf6_2__t2_f6       q=+0 m=2 | no-CO | Na0:F7(2.10)+F9(2.16)+F11(2.29) | Na1:F5(2.10)+F9(2.16)+F13(2.29) | Na2:F7(2.13)+F5(2.13)+F13(2.48)+F11(2.48) | target f6=1.887 (r0=1.648, dr=+0.238, rat=1.14)
+  na3_pf6_2__o1_f6       q=+0 m=2 | no-CO | Na0:F9(1.97)+F4(2.29)+F11(2.36)+F16(2.61) | Na1:F9(1.97)+F6(2.29)+F13(2.36)+F16(2.61) | Na2:F7(2.30)+F5(2.30)+F15(2.30)+F13(2.52) | target f6=3.606 (r0=1.648, dr=+1.958, rat=2.19) BROKEN=[('f6', 3.606, 2.188)]
+  na3_pf6_2__o1_f5       q=+0 m=2 | no-CO | Na0:F15(2.36)+F5(2.38)+F7(2.39)+F13(2.47) | Na1:F8(1.97)+F16(2.40)+F13(2.41)+F5(2.45) | Na2:F8(1.98)+F7(2.38)+F4(2.55) | target f5=3.139 (r0=1.568, dr=+1.571, rat=2.00) BROKEN=[('f5', 3.139, 2.002)]
+
+--- li_ec (9 starts) ---
+  li_ec__p1              q=+1 m=1 | ang= 360.0 CO=1.215 | Li0:O_carb(1.78)                           | c1=1.31 e1=1.44 c2=1.31 e2=1.44
+  li_ec__b1              q=+0 m=2 | ang= 334.1 CO=1.271 | Li0:O_carb(1.82)+O1(1.89)                  | c1=1.53 e1=1.41 c2=1.40 e2=1.41
+  li_ec__b2              q=+0 m=2 | ang= 336.7 CO=1.280 | Li0:O_carb(1.81)+O1(1.91)                  | c1=1.49 e1=1.41 c2=1.40 e2=1.41
+  li_ec__b3              q=+0 m=2 | ang= 334.1 CO=1.271 | Li0:O_carb(1.85)                           | c1=1.53 e1=1.41 c2=1.40 e2=1.41
+  li_ec__t1_c1           q=+0 m=2 | ang= 327.8 CO=1.223 | Li0:O_carb(2.00)+O1(1.74)                  | target c1=2.047 (r0=1.329, dr=+0.718, rat=1.54) BROKEN=[('c1', 2.047, 1.54)]
+  li_ec__t2_c1           q=+0 m=2 | ang= 332.5 CO=1.224 | Li0:O_carb(2.03)+O1(1.74)                  | target c1=2.047 (r0=1.329, dr=+0.718, rat=1.54) BROKEN=[('c1', 2.047, 1.54)]
+  li_ec__o1_c1           q=+0 m=2 | ang= 349.4 CO=1.200 | Li0:O1(1.70)                               | target c1=2.591 (r0=1.329, dr=+1.262, rat=1.95) BROKEN=[('c1', 2.591, 1.949)]
+  li_ec__t1_e1           q=+0 m=2 | ang= 335.3 CO=1.275 | Li0:O_carb(1.81)+O2(1.88)                  | target e1=1.748 (r0=1.437, dr=+0.311, rat=1.22)
+  li_ec__o1_e1           q=+0 m=2 | ang= 360.0 CO=1.165 | Li0:O_carb(2.09)+O2(1.66)                  | target e1=3.630 (r0=1.437, dr=+2.193, rat=2.53) BROKEN=[('e1', 3.63, 2.526), ('c2', 2.695, 2.028)]
+
+--- li_fec (21 starts) ---
+  li_fec__p1             q=+1 m=1 | ang= 360.0 CO=1.212 | Li0:O_carb(1.79)                           | c1=1.31 e1=1.44 c2=1.32 e2=1.42 f=1.35
+  li_fec__b1             q=+0 m=2 | ang= 331.8 CO=1.257 | Li0:O_carb(1.84)+O2(1.92)                  | c1=1.40 e1=1.40 c2=1.59 e2=1.35 f=1.40
+  li_fec__b2             q=+0 m=2 | ang= 334.3 CO=1.266 | Li0:O_carb(1.83)+O1(1.93)                  | c1=1.50 e1=1.40 c2=1.43 e2=1.36 f=1.40
+  li_fec__b3             q=+0 m=2 | ang= 331.3 CO=1.260 | Li0:O_carb(1.85)+O2(1.88)                  | c1=1.40 e1=1.40 c2=1.57 e2=1.36 f=1.39
+  li_fec__b4             q=+0 m=2 | ang= 333.7 CO=1.268 | Li0:O_carb(1.83)+O1(1.91)                  | c1=1.51 e1=1.40 c2=1.41 e2=1.36 f=1.39
+  li_fec__b5             q=+0 m=2 | ang= 331.8 CO=1.257 | Li0:O_carb(1.85)                           | c1=1.40 e1=1.40 c2=1.59 e2=1.35 f=1.40
+  li_fec__b6             q=+0 m=2 | ang= 331.8 CO=1.257 | Li0:O2(1.95)+F(1.95)                       | c1=1.40 e1=1.40 c2=1.59 e2=1.35 f=1.40
+  li_fec__t1_c1          q=+0 m=2 | ang= 325.1 CO=1.219 | Li0:O_carb(1.87)+O2(2.06)+F(2.00)          | target c1=1.746 (r0=1.325, dr=+0.421, rat=1.32) BROKEN=[('c1', 1.746, 1.318)]
+  li_fec__o1_c1          q=+0 m=2 | ang= 176.1 CO=1.127 | Li0:O_carb(1.92)+O1(1.82)+O2(1.85)         | target c1=3.492 (r0=1.325, dr=+2.167, rat=2.64) BROKEN=[('c1', 3.492, 2.636), ('c2', 3.345, 2.491)]
+  li_fec__t1_e1          q=+0 m=2 | ang= 325.6 CO=1.218 | Li0:O_carb(2.06)+O2(1.76)                  | target e1=1.744 (r0=1.430, dr=+0.313, rat=1.22) BROKEN=[('c2', 2.487, 1.852)]
+  li_fec__o1_e1          q=+0 m=2 | ang= 359.6 CO=1.162 | Li0:O_carb(1.92)+O2(1.83)+F(1.57)          | target e1=6.802 (r0=1.430, dr=+5.372, rat=4.76) BROKEN=[('e1', 6.802, 4.756), ('c2', 4.027, 2.999), ('f', 2.971, 2.167)]
+  li_fec__t1_c2          q=+0 m=2 | ang= 323.2 CO=1.209 | Li0:O_carb(2.10)+O2(1.77)                  | target c2=2.386 (r0=1.343, dr=+1.043, rat=1.78) BROKEN=[('c2', 2.386, 1.777)]
+  li_fec__t2_c2          q=+0 m=2 | ang= 349.6 CO=1.203 | Li0:O_carb(2.47)+O2(1.73)                  | target c2=2.388 (r0=1.343, dr=+1.045, rat=1.78) BROKEN=[('c2', 2.388, 1.778)]
+  li_fec__o1_c2          q=+0 m=2 | ang= 341.5 CO=1.186 | Li0:O2(1.93)+F(1.58)                       | target c2=2.713 (r0=1.343, dr=+1.370, rat=2.02) BROKEN=[('c2', 2.714, 2.021), ('f', 2.923, 2.132)]
+  li_fec__t1_e2          q=+0 m=2 | ang= 360.0 CO=1.269 | Li0:O_carb(1.84)+O2(1.88)                  | target e2=1.903 (r0=1.391, dr=+0.512, rat=1.37) BROKEN=[('e1', 2.214, 1.548), ('e2', 1.903, 1.368)]
+  li_fec__t2_e2          q=+0 m=2 | ang= 360.0 CO=1.250 | Li0:O_carb(1.92)+O2(1.88)                  | target e2=1.913 (r0=1.391, dr=+0.522, rat=1.38) BROKEN=[('e2', 1.913, 1.375)]
+  li_fec__o1_e2          q=+0 m=2 | ang= 360.0 CO=1.254 | Li0:O_carb(1.89)+O2(1.91)                  | target e2=3.019 (r0=1.391, dr=+1.628, rat=2.17) BROKEN=[('e2', 3.019, 2.17)]
+  li_fec__t1_f           q=+0 m=2 | ang= 328.1 CO=1.234 | Li0:O_carb(1.90)+O1(2.08)+F(1.77)          | target f=1.703 (r0=1.371, dr=+0.332, rat=1.24)
+  li_fec__t2_f           q=+0 m=2 | ang= 325.3 CO=1.204 | Li0:O_carb(2.00)+O1(2.09)+F(1.71)          | target f=1.706 (r0=1.371, dr=+0.334, rat=1.24) BROKEN=[('c2', 1.93, 1.437)]
+  li_fec__t3_f           q=+0 m=2 | ang= 323.8 CO=1.202 | Li0:O_carb(2.11)+O2(1.90)+F(1.80)          | target f=1.654 (r0=1.371, dr=+0.283, rat=1.21) BROKEN=[('c2', 2.239, 1.667)]
+  li_fec__o1_f           q=+0 m=2 | ang= 305.8 CO=1.183 | Li0:O1(2.00)+O2(2.02)+F(1.58)              | target f=3.012 (r0=1.371, dr=+1.641, rat=2.20) BROKEN=[('c2', 3.03, 2.256), ('f', 3.012, 2.197)]
+
+--- bare_ec (2 starts) ---
+  bare_ec__p1            q=+0 m=1 | ang= 360.0 CO=1.195 | bare                                       | c1=1.33 e1=1.44 c2=1.33 e2=1.44
+  bare_ec__b1            q=-1 m=2 | ang= 335.7 CO=1.262 | bare                                       | c1=1.44 e1=1.41 c2=1.46 e2=1.42
+
+--- bare_fec (3 starts) ---
+  bare_fec__p1           q=+0 m=1 | ang= 360.0 CO=1.192 | bare                                       | c1=1.32 e1=1.43 c2=1.34 e2=1.39 f=1.37
+  bare_fec__b1           q=-1 m=2 | ang= 335.3 CO=1.254 | bare                                       | c1=1.44 e1=1.41 c2=1.49 e2=1.35 f=1.42
+  bare_fec__b2           q=-1 m=2 | ang= 334.8 CO=1.255 | bare                                       | c1=1.45 e1=1.41 c2=1.47 e2=1.35 f=1.41
+
+--- bare_pc (4 starts) ---
+  bare_pc__p1            q=+0 m=1 | ang= 360.0 CO=1.195 | bare                                       | c1=1.33 e1=1.44 c2=1.33 e2=1.44
+  bare_pc__p2            q=+0 m=1 | ang= 360.0 CO=1.195 | bare                                       | c1=1.33 e1=1.43 c2=1.33 e2=1.44
+  bare_pc__b1            q=-1 m=2 | ang= 336.2 CO=1.262 | bare                                       | c1=1.44 e1=1.41 c2=1.46 e2=1.42
+  bare_pc__b2            q=-1 m=2 | ang= 336.6 CO=1.262 | bare                                       | c1=1.46 e1=1.41 c2=1.44 e2=1.41
+
+--- bare_emc (4 starts) ---
+  bare_emc__p1           q=+0 m=1 | ang= 360.0 CO=1.204 | bare                                       | c1=1.32 e1=1.45 c2=1.32 e2=1.45 dih={'e1': 0.7, 'e2': 1.4}
+  bare_emc__p2           q=+0 m=1 | ang= 360.0 CO=1.203 | bare                                       | c1=1.32 e1=1.45 c2=1.32 e2=1.45 dih={'e1': -0.8, 'e2': 0.8}
+  bare_emc__b1           q=-1 m=2 | ang= 340.4 CO=1.275 | bare                                       | c1=1.44 e1=1.42 c2=1.41 e2=1.43 dih={'e1': 48.0, 'e2': 29.7}
+  bare_emc__b2           q=-1 m=2 | ang= 337.2 CO=1.276 | bare                                       | c1=1.43 e1=1.42 c2=1.43 e2=1.42 dih={'e1': -38.9, 'e2': 36.6}
+
+--- bare_dmc (4 starts) ---
+  bare_dmc__p1           q=+0 m=1 | ang= 360.0 CO=1.204 | bare                                       | c1=1.32 e1=1.45 c2=1.32 e2=1.45 dih={'e1': 0.5, 'e2': -0.1}
+  bare_dmc__p2           q=+0 m=1 | ang= 360.0 CO=1.204 | bare                                       | c1=1.32 e1=1.45 c2=1.32 e2=1.45 dih={'e1': -179.6, 'e2': 0.1}
+  bare_dmc__b1           q=-1 m=2 | ang= 336.7 CO=1.277 | bare                                       | c1=1.43 e1=1.42 c2=1.43 e2=1.42 dih={'e1': -44.1, 'e2': 47.0}
+  bare_dmc__b2           q=-1 m=2 | ang= 335.8 CO=1.272 | bare                                       | c1=1.42 e1=1.42 c2=1.45 e2=1.42 dih={'e1': -156.2, 'e2': 44.7}
+
+--- bare_vc (2 starts) ---
+  bare_vc__p1            q=+0 m=1 | ang= 360.0 CO=1.195 | bare                                       | c1=1.34 e1=1.39 c2=1.34 e2=1.39
+  bare_vc__b1            q=-1 m=2 | ang= 334.8 CO=1.258 | bare                                       | c1=1.48 e1=1.37 c2=1.48 e2=1.37
+
+===============================================================================================
+4. ALL FLAGGED ANOMALIES (22 total)
+===============================================================================================
+  [!] na_fec__o1_e1           : o start (e1) has secondary broken bond(s): [('c2', 3.148, 2.344), ('f', 2.928, 2.135)]
+  [!] na_fec__t1_f            : t start (f) ALSO has other broken bond(s): [('c2', 2.351, 1.751)]
+  [!] na_fec__t2_f            : t start (f) ALSO has other broken bond(s): [('c2', 2.483, 1.849)]
+  [!] na_fec__t3_f            : t start (f) ALSO has other broken bond(s): [('c2', 1.821, 1.356)]
+  [!] na_fec__o1_f            : o start (f) has secondary broken bond(s): [('c2', 2.848, 2.121)]
+  [!] na_emc__t2_e1           : t start bond e1 near +0.35A fallback: r=1.776 (r0=1.445, dr=0.330)
+  [!] na_emc__t3_e1           : t start bond e1 near +0.35A fallback: r=1.807 (r0=1.445, dr=0.362)
+  [!] na_emc__t2_e2           : t start bond e2 near +0.35A fallback: r=1.776 (r0=1.450, dr=0.327)
+  [!] na_emc__t3_e2           : t start bond e2 near +0.35A fallback: r=1.809 (r0=1.450, dr=0.359)
+  [!] na_dmc__t2_e1           : t start bond e1 near +0.35A fallback: r=1.777 (r0=1.445, dr=0.332)
+  [!] na_vc__o1_c1            : o start (c1) has secondary broken bond(s): [('c2', 3.048, 2.275)]
+  [!] li_ec__o1_e1            : o start (e1) has secondary broken bond(s): [('c2', 2.695, 2.028)]
+  [!] li_fec__o1_c1           : o start (c1) has secondary broken bond(s): [('c2', 3.345, 2.491)]
+  [!] li_fec__t1_e1           : t start (e1) ALSO has other broken bond(s): [('c2', 2.487, 1.852)]
+  [!] li_fec__o1_e1           : o start (e1) has secondary broken bond(s): [('c2', 4.027, 2.999), ('f', 2.971, 2.167)]
+  [!] li_fec__o1_c2           : o start (c2) has secondary broken bond(s): [('f', 2.923, 2.132)]
+  [!] li_fec__t1_e2           : t start (e2) ALSO has other broken bond(s): [('e1', 2.214, 1.548)]
+  [!] li_fec__t1_f            : t start bond f near +0.35A fallback: r=1.703 (r0=1.371, dr=0.332)
+  [!] li_fec__t2_f            : t start bond f near +0.35A fallback: r=1.705 (r0=1.371, dr=0.334)
+  [!] li_fec__t2_f            : t start (f) ALSO has other broken bond(s): [('c2', 1.93, 1.437)]
+  [!] li_fec__t3_f            : t start (f) ALSO has other broken bond(s): [('c2', 2.239, 1.667)]
+  [!] li_fec__o1_f            : o start (f) has secondary broken bond(s): [('c2', 3.03, 2.256)]
+
+===============================================================================================
+5. COVERAGE MATRIX: BONDS vs t/o STARTS PER SPECIES
+===============================================================================================
+  g0_fec      | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={} (miss=['c1', 'e1', 'c2', 'e2', 'f']) | o={} (miss=['c1', 'e1', 'c2', 'e2', 'f'])
+  g0_mfdmc    | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={} (miss=['c1', 'e1', 'c2', 'e2', 'f']) | o={} (miss=['c1', 'e1', 'c2', 'e2', 'f'])
+  g0_dfdmc    | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={} (miss=['c1', 'e1', 'c2', 'e2', 'f']) | o={} (miss=['c1', 'e1', 'c2', 'e2', 'f'])
+  g0_tfdmc    | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={} (miss=['c1', 'e1', 'c2', 'e2', 'f']) | o={} (miss=['c1', 'e1', 'c2', 'e2', 'f'])
+  na_ec       | expected_cut=['c1', 'e1'] | t={'c1': 2, 'e1': 2} (miss=[]) | o={'c1': 1, 'e1': 1} (miss=[])
+  na_fec      | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={'c1': 1, 'e1': 2, 'c2': 1, 'e2': 1, 'f': 3} (miss=[]) | o={'e1': 1, 'e2': 1, 'f': 1} (miss=['c1', 'c2'])
+  na_pc       | expected_cut=['c1', 'e1', 'c2', 'e2'] | t={'c1': 3, 'e1': 3, 'c2': 3, 'e2': 3} (miss=[]) | o={'c1': 1, 'e1': 1, 'c2': 1, 'e2': 1} (miss=[])
+  na_emc      | expected_cut=['c1', 'e1', 'c2', 'e2'] | t={'c1': 1, 'e1': 3, 'c2': 1, 'e2': 3} (miss=[]) | o={'e1': 1, 'e2': 1} (miss=['c1', 'c2'])
+  na_dmc      | expected_cut=['c1', 'e1', 'c2', 'e2'] | t={'c1': 1, 'e1': 2, 'c2': 1, 'e2': 2} (miss=[]) | o={'e1': 1, 'e2': 1} (miss=['c1', 'c2'])
+  na_vc       | expected_cut=['c1', 'e1'] | t={'c1': 1, 'e1': 3} (miss=[]) | o={'c1': 1, 'e1': 1} (miss=[])
+  na2_pf6     | expected_cut=['f1', 'f2', 'f3', 'f4', 'f5', 'f6'] | t={'f6': 2, 'f4': 2} (miss=['f1', 'f2', 'f3', 'f5']) | o={'f6': 1} (miss=['f1', 'f2', 'f3', 'f4', 'f5'])
+  na3_pf6_2   | expected_cut=['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10', 'f11', 'f12'] | t={'f5': 2, 'f6': 2} (miss=['f1', 'f2', 'f3', 'f4', 'f7', 'f8', 'f9', 'f10', 'f11', 'f12']) | o={'f6': 1, 'f5': 1} (miss=['f1', 'f2', 'f3', 'f4', 'f7', 'f8', 'f9', 'f10', 'f11', 'f12'])
+  li_ec       | expected_cut=['c1', 'e1'] | t={'c1': 2, 'e1': 1} (miss=[]) | o={'c1': 1, 'e1': 1} (miss=[])
+  li_fec      | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={'c1': 1, 'e1': 1, 'c2': 2, 'e2': 2, 'f': 3} (miss=[]) | o={'c1': 1, 'e1': 1, 'c2': 1, 'e2': 1, 'f': 1} (miss=[])
+  bare_ec     | expected_cut=['c1', 'e1'] | t={} (miss=['c1', 'e1']) | o={} (miss=['c1', 'e1'])
+  bare_fec    | expected_cut=['c1', 'e1', 'c2', 'e2', 'f'] | t={} (miss=['c1', 'e1', 'c2', 'e2', 'f']) | o={} (miss=['c1', 'e1', 'c2', 'e2', 'f'])
+  bare_pc     | expected_cut=['c1', 'e1', 'c2', 'e2'] | t={} (miss=['c1', 'e1', 'c2', 'e2']) | o={} (miss=['c1', 'e1', 'c2', 'e2'])
+  bare_emc    | expected_cut=['c1', 'e1', 'c2', 'e2'] | t={} (miss=['c1', 'e1', 'c2', 'e2']) | o={} (miss=['c1', 'e1', 'c2', 'e2'])
+  bare_dmc    | expected_cut=['c1', 'e1', 'c2', 'e2'] | t={} (miss=['c1', 'e1', 'c2', 'e2']) | o={} (miss=['c1', 'e1', 'c2', 'e2'])
+  bare_vc     | expected_cut=['c1', 'e1'] | t={} (miss=['c1', 'e1']) | o={} (miss=['c1', 'e1'])
+
+Saved full JSON audit to <OUT_DIR>/starts_171_audit.json

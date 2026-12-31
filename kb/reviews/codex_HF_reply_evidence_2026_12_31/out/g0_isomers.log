@@ -1,0 +1,16 @@
+g0_fec__z1 O=C1OC[C@@H](F)O1 [0, 1] [0, 1] True
+g0_fec__ze1 O=C1OC[C@@H](F)O1 [0, 1] [0, 1] True
+g0_fec__ze2 O=C1OC[C@@H](F)O1 [0, 1] [0, 1] True
+g0_mfdmc__z1 FCOC(=O)OC [0, 1] [0, 1] True
+g0_mfdmc__z2 FCOC(=O)OC [0, 1] [0, 1] True
+g0_mfdmc__ze1 FCOC(=O)OC [0, 1] [0, 1] True
+g0_mfdmc__ze2 FCOC(=O)OC [0, 1] [0, 1] True
+g0_dfdmc__z1 FC(F)OC(=O)OC [0, 2] [1, 1] False
+g0_dfdmc__z2 FC(F)OC(=O)OC [0, 2] [1, 1] False
+g0_dfdmc__ze1 FC(F)OC(=O)OC [0, 2] [1, 1] False
+g0_dfdmc__ze2 FC(F)OC(=O)OC [0, 2] [1, 1] False
+g0_tfdmc__z1 FC(F)(F)OC(=O)OC [0, 3] [1, 2] False
+g0_tfdmc__z2 FC(F)(F)OC(=O)OC [0, 3] [1, 2] False
+g0_tfdmc__ze1 FC(F)(F)OC(=O)OC [0, 3] [1, 2] False
+g0_tfdmc__ze2 FC(F)(F)OC(=O)OC [0, 3] [1, 2] False
+G0: 15 sealed inputs compared, 8 mismatches. Numeric targets match S9.

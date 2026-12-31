@@ -1,0 +1,65 @@
+{
+  "baseline_commit": "7f405becf6950106249a529f33aaef05f2c2f258",
+  "repo_head": "86f7399bf01df81c7f2e495786cb5692ec075198",
+  "later_commits_count": 87,
+  "later_commits_touched_hf_targets": [
+    "tools/sib/red_ibb.py",
+    "tools/sib/red_ibb.sbatch",
+    "tools/sib/red_ibb.sh",
+    "tools/sib/red_orca.py",
+    "tools/sib/red_start.sh",
+    "tools/sib/test_red_ibb.py",
+    "tools/sib/test_red_start.py"
+  ],
+  "input_files_total": 173,
+  "sib_decision_ids": [
+    "D-2026-12-30-sib-reduction-order"
+  ],
+  "core_file_hashes": {
+    "db/inputs/sib_reduction_2026_12_30/SET.json": {
+      "size": 35200,
+      "sha256": "99d9b27717c3fe68268cb80f85791949660af421fa040e8c8cad8ed3e27969bf"
+    },
+    "db/inputs/sib_reduction_2026_12_30/SHA256SUMS": {
+      "size": 15418,
+      "sha256": "058ea3458e90c271008eb50d8873e1e76d1a613e117c8b86b78a17ba2d79c1bb"
+    },
+    "db/properties/sib_reduction_order_estimand_2026_12_30.json": {
+      "size": 29488,
+      "sha256": "d6759e3386863492be05c2fa1cbc18a9b9da25cbe54628d3002a55aef72db1ca"
+    },
+    "tools/sib/fake_red.py": {
+      "size": 7509,
+      "sha256": "90300066ae22742e0d9f012679f942367545f599ff23a3f011f0d033a5c35014"
+    },
+    "tools/sib/red_orca.py": {
+      "size": 73786,
+      "sha256": "b47de66d5734a96bfd6aabf5e3da0dfdac8dad0f4efb02464d5fcb1c6967921d"
+    },
+    "tools/sib/red_start.sh": {
+      "size": 10252,
+      "sha256": "e123531b2c9ee3fabe68c5a9103af6a111ee55bc59fe6dca0a77f3d32b5806f5"
+    },
+    "tools/sib/red_starts.py": {
+      "size": 23364,
+      "sha256": "72393cb3bdde59a5b65c46185e9b25323009960c28243d3490c7e18c49f422af"
+    },
+    "tools/sib/test_red_start.py": {
+      "size": 18284,
+      "sha256": "e6de14bf0ed11e6e2292fb70b8067737fad9bd98e569c82eb982a312df1058d8"
+    }
+  },
+  "lit_matches_count": 59,
+  "checks": {
+    "selftest": {
+      "rc": 1,
+      "stdout": "  ⭕ 세트를 짓고 봉인을 대조한다\n  ⭕ 봉인한 시작 구조가 바뀌면 거부한다\n  ⭕ 봉인에 없는 파일이 끼면 거부한다\n  ⭕ 세트의 잘못을 잡는다 (전자 수)\n  ⭕ 세트의 잘못을 잡는다 (규칙)\n  ⭕ 세트의 잘못을 잡는다 (안 맞는다)\n  ⭕ 입력: 범함수 · 유전율 · 이온의 속껍질 함수\n  ⭕ 온전한 기저 (vf) 에는 속껍질 절이 없고, 꺾인 꼴의 +1 은 닫힌 껍질이다\n  ⭕ 전이 상태와 기체 기준 계산의 낱말\n  ⭕ G0 의 낱말 · 입력은 ASCII 뿐\n  ⭕ 스핀 절을 읽는다 (없으면 없다고 한다)\n  ⭕ 상태: 전자를 받기 전 · 카보닐에 앉은 닫힌 꼴\n  ⭕ 상태: 이온에 앉은 것 · 끊긴 것은 시작 이름과 상관없이 갈린다\n  ⭕ 갈라 앉은 전자 · 평평한 카보닐 · 극소가 아닌 것은 쓰지 않는다\n  ⭕ 고비: 떨림에서 가장 많이 늘어나는 결합이 이름이 된다\n  ⭕ 고비: 허수가 둘이거나 작거나 없으면 쓰지 않는다\n  ⭕ 빠르기 1 s⁻¹ 의 장벽 0.757 eV · 10⁻² 는 0.875\n  ⭕ 전자를 받는 단계의 식: 장벽이 0.757 eV 가 되는 자리 · λ 가 작으면 그대로\n  ⭕ 기준 에너지: 상관을 삼중 · 사중에서 넓히고 사중의 하트리–폭을 쓴다 · 하나라도 없으면 내지 않는다\n  ⭕ G0: 문헌의 네 전위 · 0.08 V 를 벗어나면 잡는다 · 끊긴 음이온은 견주지 않는다 · 하나라도 없으면 말하지 않는다\n  ⭕ G3: 잰 것과 맞는 부호와 이동은 넘는다\n  ⭕ G3: 거꾸로이거나 0.15 V 넘게 옮겨 가면 잡는다\n  ⭕ G5: 이온이 산소에 붙어 있으면 넘는다 (끊긴 뒤의 꼴은 안 본다)\n  ⭕ G5: 떨어져 있으면 잡는다 (Na 2.6 · Li 2.3 Å) · 바깥 함수를 뺀 영향이 0.05 V 를 넘으면 잡는다\n  ⭕ G2: 분자마다 같은 오차는 짝에서 지워진다 · 한 범함수만 벗어나면 그것만 빼고 · 둘 다면 멈춘다\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<REPO_ROOT>/tools/sib/red_orca.py\", line 882, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"<REPO_ROOT>/tools/sib/red_orca.py\", line 854, in main\n    return selftest()\n           ^^^^^^^^^^\n  File \"<REPO_ROOT>/tools/sib/red_orca.py\", line 776, in selftest\n    W = os.path.join(T, \"w1\"); rc = go(W, world((-35, -45), (-28, -43), (-60, -62)))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<REPO_ROOT>/tools/sib/red_orca.py\", line 768, in go\n    dump(plan_f, Q); r = Runner(S, W, orca, retry=retry)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<REPO_ROOT>/tools/sib/red_orca.py\", line 360, in __init__\n    self.env, self.mpi = Z.orca_env(orca)\n                         ^^^^^^^^^^^^^^^^\n  File \"<REPO_ROOT>/tools/zn/zn_orca.py\", line 702, in orca_env\n    raise Refuse(f\"MPI 전송층 설정을 못 정했다 (orca_mpi_env.sh): {p.stdout.strip()[:200]}\")\nzn_orca.Refuse: MPI 전송층 설정을 못 정했다 (orca_mpi_env.sh): _: line 1: <REPO_ROOT>/tools/sdcp/orca_mpi_env.sh: No such file or directory\n_: line 1: orca_mpi_env_apply: command not found\n"
+    },
+    "check_inputs": {
+      "rc": 0,
+      "stdout": "세트 sib_reduction_2026_12_30 · 종 20 · 시작 171 · 봉인 058ea3458e90c271\n",
+      "stderr": ""
+    }
+  }
+}

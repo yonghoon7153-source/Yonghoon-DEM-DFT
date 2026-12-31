@@ -1,0 +1,4 @@
+bands {'n': 158800, 'changed': 0, 'examples': []}
+bands_2x {'n': 43600, 'changed': 0, 'examples': []}
+by_formula {'V1_ge_27': 22, 'V1_29': 9, 'V2_as_code_ge_33': 50, 'V2_ge_33': 50, 'V2_36': 31, 'V2_ge_33_with_tol': 50, 'both_as_code': 16, 'tied_pairs': 186, 'different_trial_counts': 0}
+by_structure {'V1_ge_27': 51, 'V1_29': 36, 'V2_as_code_ge_33': 61, 'V2_ge_33': 61, 'V2_36': 45, 'V2_ge_33_with_tol': 61, 'both_as_code': 34, 'tied_pairs': 4, 'different_trial_counts': 0}

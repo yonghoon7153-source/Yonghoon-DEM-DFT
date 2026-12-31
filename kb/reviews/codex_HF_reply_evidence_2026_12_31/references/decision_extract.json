@@ -1,0 +1,17 @@
+{
+  "commit": "7f405becf6950106249a529f33aaef05f2c2f258",
+  "file": "db/governance/decisions.json",
+  "git_blob": "d89809ff31355b6673a97dd26146b695b2dd7a56",
+  "original_sha256": "5a374e046e8fac8f6affd2601f9f1d5fe7f804fa6877109e00adf7cc954ee0ac",
+  "scope": "Only status and card binding fields of the SIB decision. No other decisions copied.",
+  "decisions": [
+    {
+      "id": "D-2026-12-30-sib-reduction-order",
+      "decision_state": "proposed",
+      "card_sha256": "d6759e3386863492be05c2fa1cbc18a9b9da25cbe54628d3002a55aef72db1ca",
+      "ratification": {
+        "state": null
+      }
+    }
+  ]
+}

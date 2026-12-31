@@ -1,0 +1,105 @@
+=== 1. flip_per_O and D/E checks: 29 judged vs 7 seen vs 36 all ===
+  Li0.5NiO2 | 29 judged: flip_per_O min=1.641 (Al2O3), med=1.832, max=1.986 (Sb2O5) | excess=29/29, 0.5x=29/29, 0.25x=29/29
+  Li0.5NiO2 | 7 seen   : flip_per_O min=1.725 (HfO2), med=1.824, max=1.929 (SnO2) | excess=7/7, 0.5x=7/7, 0.25x=7/7
+  Li0.5NiO2 | 36 all   : flip_per_O min=1.641 (Al2O3), med=1.828, max=1.986 (Sb2O5) | excess=36/36, 0.5x=36/36, 0.25x=36/36
+  Li metal  | 29 judged: flip_per_O min=0.725 (Al2O3), med=1.468, max=1.468 (ZnO) | excess=29/29, 0.5x=29/29, 0.25x=29/29
+  Li metal  | 7 seen   : flip_per_O min=1.068 (HfO2), med=1.468, max=1.468 (Na2O) | excess=7/7, 0.5x=7/7, 0.25x=7/7
+  Li metal  | 36 all   : flip_per_O min=0.725 (Al2O3), med=1.468, max=1.468 (ZnO) | excess=36/36, 0.5x=36/36, 0.25x=36/36
+
+=== 2. Check V3 units (meV per NON-Li atom vs per total atom) ===
+  HOST Li24P4S20Cl4: total atoms = 52, non-Li atoms = 28 (ratio total/non-Li = 1.857)
+  estimand L46 says: 전압 V 의 Li 저장고와 평형일 때의 같은 양 (Li 를 뺀 원자당 · 전해질 혼자의 분해도 들어 있다)
+  result L130 key:   산소_하나당_meV_per_atom (2.50 – 4.25 V 여덟 점) = [13.6, 19.3, 29.7]
+  oxides.csv cols:   ['oxygen_share_min_2.50_4.25V_meV_per_atom', 'oxygen_share_max_2.50_4.25V_meV_per_atom']
+
+=== 3. Exhaustive CSV vs reading.json vs result.json consistency ===
+  oxides.csv diffs vs reading.json: 0
+  designs.csv diffs vs reading/ranking.json: 0 (rows=91)
+
+  Check result.json V1/V2/V3/V4/V5 summary stats vs reading.json:
+    V1 양극 쪽: calc=[11.4, 44.0, 62.5] vs result=[11.4, 44.0, 62.5]
+    V1/O 양극 쪽: calc=[10.8, 12.6, 18.7] vs result=[10.8, 12.6, 18.7]
+    V2 양극 쪽: calc=[33.9, 66.3, 103.6] vs result=[33.9, 66.3, 103.6]
+    V1 Li 금속 쪽: calc=[12.6, 51.2, 100.6] vs result=[12.6, 51.2, 100.6]
+    V1/O Li 금속 쪽: calc=[9.1, 17.6, 20.1] vs result=[9.1, 17.6, 20.1]
+    V2 Li 금속 쪽: calc=[108.2, 216.7, 253.9] vs result=[108.2, 216.7, 253.9]
+
+=== 4. Check Li metal oxygen_in products in values.json ===
+  Li metal reaction products: O goes to Li2O in 24/36, other in 12/36:
+    Al2O3  : [('LiAlO2', 1.0)]
+    B2O3   : [('Li3BO3', 1.0)]
+    CaO    : [('CaO', 1.0)]
+    Gd2O3  : [('LiGdO2', 1.0)]
+    HfO2   : [('Li2HfO3', 1.0)]
+    MgO    : [('MgO', 1.0)]
+    Sc2O3  : [('LiScO2', 1.0)]
+    SiO2   : [('Li4SiO4', 1.0)]
+    Sm2O3  : [('Sm2O3', 1.0)]
+    TiO2   : [('Li4TiO4', 1.0)]
+    Y2O3   : [('Y2O3', 1.0)]
+    ZrO2   : [('Li6Zr2O7', 1.0)]
+
+=== 5. Check onset_csv stats & CrO3 / WO3 / Nb2O5 high-valence sulfide artifacts ===
+  CrO3    (q=6):
+    metal_only self (Li18P4S20Cl4Cr1): [['Li2S', 0.01824], ['Li3PS4', 0.68085], ['LiCl', 0.17021], ['LiCrS2', 0.08511], ['LiS4', 0.04559]]
+    oxide      self (Li18P4S17Cl4Cr1O3): [['Li2S', 0.01824], ['Li3PO4', 0.12766], ['Li3PS4', 0.55319], ['LiCl', 0.17021], ['LiCrS2', 0.08511], ['LiS4', 0.04559]]
+  MoO3    (q=6):
+    metal_only self (Li23P3S20Cl4Mo1): [['Li2S', 0.28571], ['Li3PS4', 0.47059], ['LiCl', 0.15686], ['LiS4', 0.02801], ['MoS2', 0.05882]]
+    oxide      self (Li23P3S17Cl4Mo1O3): [['Li2S', 0.28571], ['Li3PO4', 0.11765], ['Li3PS4', 0.35294], ['LiCl', 0.15686], ['LiS4', 0.02801], ['MoS2', 0.05882]]
+  WO3     (q=6):
+    metal_only self (Li18P4S20Cl4W1): [['Li2S', 0.05471], ['Li3PS4', 0.68085], ['LiCl', 0.17021], ['LiS4', 0.0304], ['WS2', 0.06383]]
+    oxide      self (Li18P4S17Cl4O3W1): [['Li2S', 0.05471], ['Li3PO4', 0.12766], ['Li3PS4', 0.55319], ['LiCl', 0.17021], ['LiS4', 0.0304], ['WS2', 0.06383]]
+  V2O5    (q=5):
+    metal_only self (Li24P2S20Cl4V2): [['Li2S', 0.23077], ['Li3PS4', 0.30769], ['Li3VS4', 0.30769], ['LiCl', 0.15385]]
+    oxide      self (Li24P2S15Cl4O5V2): [['Li2S', 0.23077], ['Li3PO4', 0.19231], ['Li3PS4', 0.11538], ['Li3VS4', 0.30769], ['LiCl', 0.15385]]
+  Sb2O5   (q=5):
+    metal_only self (Li24P2S20Cl4Sb2): [['Li2S', 0.23077], ['Li3PS4', 0.30769], ['Li3SbS4', 0.30769], ['LiCl', 0.15385]]
+    oxide      self (Li24P2S15Cl4O5Sb2): [['Li2S', 0.23077], ['Li3PO4', 0.19231], ['Li3PS4', 0.11538], ['Li3SbS4', 0.30769], ['LiCl', 0.15385]]
+  Nb2O5   (q=5):
+    metal_only self (Li24P2S20Cl4Nb2): [['Li2S', 0.4146], ['Li3PS4', 0.24511], ['Li5(NbS2)7', 0.08475], ['LiCl', 0.15385], ['Nb2PS10', 0.10169]]
+    oxide      self (Li24P2S15Cl4Nb2O5): [['Li2S', 0.4146], ['Li3PO4', 0.19231], ['Li3PS4', 0.0528], ['Li5(NbS2)7', 0.08475], ['LiCl', 0.15385], ['Nb2PS10', 0.10169]]
+  Ta2O5   (q=5):
+    metal_only self (Li24P2S20Cl4Ta2): [['Li2(TaS2)3', 0.05288], ['Li2S', 0.38942], ['Li3PS4', 0.30769], ['LiCl', 0.15385], ['TaS3', 0.09615]]
+    oxide      self (Li24P2S15Cl4O5Ta2): [['Li2(TaS2)3', 0.05288], ['Li2S', 0.38942], ['Li3PO4', 0.19231], ['Li3PS4', 0.11538], ['LiCl', 0.15385], ['TaS3', 0.09615]]
+
+=== 6. Check lai2025_haml_li_metal_lpscl_interface_doping_seFO.md summary ===
+  L  1: # Machine-learning-accelerated mechanistic exploration of interface modification in lithium metal anode — Lai et al. (npj Comput. Mater. 2025)
+  L  3: > slug `lai2025_haml_li_metal_lpscl_interface_doping_seFO` · DOI `10.1038/s41524-025-01747-7` · type `AIMD+MLIP (방법론 + 계면반응)` · PDF `82ea256b-ab8568e5(본문 8p) + 0b989fa5(S
+  L  4: > elements: Li, P, S, Cl, Se, F, O, N, C
+  L  5: > methods: DFT, AIMD, MD, MLIP
+  L  7: ---
+  L  9: ## 0. 이 digest 를 읽는 법
+  L 11: 이 논문은 **우리 계 그 자체**다 (Li metal | Li₆PS₅Cl 계면 + O 도핑). 그래서 셋을 분리해서 읽어야 한다:
+  L 13: 1. **HAML 프로토콜** (§4) — 이건 우리가 **가져올 레시피**다. 재현 가능한 부분과 미기재를 갈라놨다.
+  L 14: 2. **도핑 결과** (§5) — 이건 **믿을 만한 부분이 좁다.** 본문 서술과 SI 그림이 여러 군데 어긋난다 (§5.4, §12).
+  L 15: 3. **우리 적용** (§9) — 1저자 지시로 맨 앞에 둘 내용. 비용·UMA 대체 가능성 판정.
+  L 17: **본 그림 / 안 본 그림**은 §6 표 맨 아래에 명시했다. 그림에서만 읽은 값은 전부 `figure-read ≈`.
+  L 19: ---
+  L 21: ## 1. 한 줄 요약
+  L 23: **AIMD ↔ MLP 학습 ↔ MLP-MD 를 MTP 의 외삽등급(γ)으로 스위칭하며 반복하는 하이브리드(HAML)로 Li|Li₆PS₅Cl 계면을 300 K 에서 528 ps–1 ns 까지 밀었고(순수 AIMD 대비 23–46× 절감), Se·F·O 도핑이 계면반응 "속도"를 올려 보호층을 더 빨리 만
+  L 25: ---
+  L 27: ## 2. 메타 / 동기
+  L 29: | 항목 | 내용 |
+  L 30: |---|---|
+  L 31: | 저자 | Genming Lai¹†, Ruiqi Zhang¹†, Chi Fang¹, Juntao Zhao¹, Taowen Chen², **Yunxing Zuo²\***, **Bo Xu³\***, **Jiaxin Zheng¹\*** |
+  L 32: | 소속 | ¹북경대 심천대학원 신소재학원 · ²EACOMP(심천) · ³GAC Aion(광저우, 완성차 배터리) |
+  L 33: | 저널 | npj Computational Materials **11**, 245 (2025) · 접수 2025-04-21 / 수락 07-19 / 온라인 07-28 |
+  L 34: | DOI | 10.1038/s41524-025-01747-7 |
+  L 35: | 조성 | Li metal(100) \| **Li₆PS₅Cl**(100), 그리고 **Li₆PS₄.₇₅Se₀.₂₅Cl · Li₆PS₅Cl₀.₅F₀.₅ · Li₆PS₄.₇₅O₀.₂₅Cl** + 액체계 Li \| LiFSI/DME |
+  L 36: | 연구유형 | **순수 계산** (실험 0). AIMD(VASP/PBE-D3) + MTP MLIP + LAMMPS MD |
+  L 37: | 데이터 공개 | ❌ *"available from the corresponding author upon reasonable request"* — 학습셋·MTP 파라미터·구조 전부 비공개 |
+  L 39: **동기**: 계면 반응을 AIMD 로 보면 시간이 모자라고(수십 ps), MLP+능동학습(AL)으로 하면 ① 분포이동(distribution shift) ② 비효율 샘플링 ③ 방향 편향(direction bias) 때문에 무너진다 (Fig. 1a,b). ⇒ AIMD 를 *가끔* 섞어 MLP 를 "물리적
+  L 41: > **저자 배경 메모**: 교신 Yunxing Zuo 는 Shyue Ping Ong 그룹 출신, MLIP 벤치마크 표준논문(*Performance and cost assessment of MLIPs*, JPCA 2020, 본문 ref 21)의 1저자다. 즉 **MLIP 비용/정확도 감각이 있는 팀**이
+  L 43: ---
+  L 45: ## 3. 핵심 수치 총정리 (본문 + SI 전수)
+  L 47: ### 3.1 비용·시간 (Supplementary Table 1–5, PDF 텍스트에서 전사)
+  L 49: | 계 | HAML 총 시뮬 (ps) | HAML CPU (h) | HAML h/ps | AIMD (ps) | AIMD CPU (h) | AIMD h/ps | **가속비(검산)** |
+  L 50: |---|---|---|---|---|---|---|---|
+  L 51: | Li\|LiFSI,DME (액체) | 420 | 234.369 | 0.558 | 24.4 | 180.519 | 7.398 | **13.3×** |
+  L 52: | **Li\|LPSC** | **528.06** | **70.82** | **0.13** | 16 | 60.80 | 3.80 | **28.4×** |
+  L 53: | Li\|LPSC (1 ns 연장) | 1034.06 | 85.82 | 0.08 | 21 | 79.96 | 3.81 | **45.9×** |
+  L 54: | Li\|LPSC_Se | 550.10 | 85.97 | 0.16 | 16.00 | 76.69 | 4.79 | **30.7×** |
+  L 55: | Li\|LPSC_F | 280.03 | 39.99 | 0.14 | 10.00 | 32.92 | 3.29 | **23.0×** |
+  L 56: | Li\|LPSC_O | 301.33 | 40.54 | 0.13 | 10.00 | 32.94 | 3.29 | **24.5×** |
+  L 58: CPU: Intel **Xeon Platinum 9242** (2.3–3.8 GHz), **96 코어**. 논문 헤드라인 = "액체 10배 이상 / 고체 20배 이상". Fig. 2 의 가속비 꺾은선(figure-read ≈ 13.3 / 29 / 30 / 23.6 / 25.3)과 위 표 계산값이 **소수
+  L 60: ### 3.2 시뮬레이션 규모

@@ -1,0 +1,2394 @@
+{
+ "crossref": {
+  "cr0.json": "https://api.crossref.org/works?query.bibliographic=argyrodite%20oxygen%20doping%20interfacial%20stability%20Li6PS5Cl&filter=from-pub-date:2024-01-01,until-pub-date:2026-12-31,type:journal-article&select=DOI,title,published,abstract&rows=60",
+  "cr1.json": "https://api.crossref.org/works?query.bibliographic=argyrodite%20dual%20doping%20anion%20cation%20co-substitution%20oxide%20cathode%20stability%20reaction%20energy&filter=from-pub-date:2024-01-01,until-pub-date:2026-12-31,type:journal-article&select=DOI,title,published,abstract&rows=60",
+  "cr2.json": "https://api.crossref.org/works?query.bibliographic=Li6PS5Cl%20oxygen%20co-doping%20electrolyte%20DFT%20stability%20doping%20discharge%20decomposition%20metal&filter=from-pub-date:2024-01-01,until-pub-date:2026-12-31,type:journal-article&select=DOI,title,published,abstract&rows=60",
+  "cr3.json": "https://api.crossref.org/works?query.bibliographic=Li6PS5Cl%20high%20throughput%20dopant%20screening%20argyrodite%20reaction%20energies%20phase%20diagram&filter=from-pub-date:2024-01-01,until-pub-date:2026-12-31,type:journal-article&select=DOI,title,published,abstract&rows=60",
+  "cr4.json": "https://api.crossref.org/works?query.bibliographic=argyrodite%20Nb-O%20oxysulfide%20Li6PS5Cl%20alloy%20metal%20anode%20interface%20density%20functional%20calculations&filter=from-pub-date:2024-01-01,until-pub-date:2026-12-31,type:journal-article&select=DOI,title,published,abstract&rows=60",
+  "cr5.json": "https://api.crossref.org/works?query.bibliographic=argyrodite%20doped%20effect%20oxygen%20co-substitution%20cathode%20interface%20energetic%20stability&filter=from-pub-date:2024-01-01,until-pub-date:2026-12-31,type:journal-article&select=DOI,title,published,abstract&rows=60"
+ },
+ "openalex": {
+  "oa0.json": "https://api.openalex.org/works?search=argyrodite%20oxygen%20doping%20interfacial%20stability%20Li6PS5Cl&filter=from_publication_date:2024-01-01,to_publication_date:2026-12-31&select=doi,title,publication_year,abstract_inverted_index,open_access&per_page=50",
+  "oa1.json": "https://api.openalex.org/works?search=argyrodite%20dual%20doping%20anion%20cation%20co-substitution%20oxide%20cathode%20stability%20reaction%20energy&filter=from_publication_date:2024-01-01,to_publication_date:2026-12-31&select=doi,title,publication_year,abstract_inverted_index,open_access&per_page=50",
+  "oa2.json": "https://api.openalex.org/works?search=Li6PS5Cl%20oxygen%20co-doping%20electrolyte%20DFT%20stability%20doping%20discharge%20decomposition%20metal&filter=from_publication_date:2024-01-01,to_publication_date:2026-12-31&select=doi,title,publication_year,abstract_inverted_index,open_access&per_page=50",
+  "oa3.json": "https://api.openalex.org/works?search=Li6PS5Cl%20high%20throughput%20dopant%20screening%20argyrodite%20reaction%20energies%20phase%20diagram&filter=from_publication_date:2024-01-01,to_publication_date:2026-12-31&select=doi,title,publication_year,abstract_inverted_index,open_access&per_page=50"
+ },
+ "queries_with_response": [
+  "cr2",
+  "cr3",
+  "cr4",
+  "oa0",
+  "oa1",
+  "oa2",
+  "oa3"
+ ],
+ "description": "Search result metadata only. Retrieval does not imply full-text access. Not an exhaustive review. No abstracts reproduced here.",
+ "deduplicated": {
+  "10.1149/ma2026-013341mtgabs": {
+   "title": "( Invited ) Understanding the Role of Borohydride Doping in Electrochemical Stability of Argyrodite Li6PS5Cl Solid-State Electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "cr2",
+    "cr3",
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.47176/ijpr.24.1.21803": {
+   "title": "Investigation of the Effect of Yttrium Doping on Oxygen Ion Diffusion in Zirconia using DFT Method for Enhancing SOFC Electrolyte Design",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cclet.2025.111015": {
+   "title": "Effect of oxygen doping sources on enhancing air stability and lithium metal compatibility of Li5.5PS4.5Cl1.5 electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/nano16211346": {
+   "title": "Synergistic La/F Co-Doping for Enhanced Lattice Oxygen Stability and Long-Term Cycling Stability in High-Capacity Li-Rich Layered Cathodes",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.15541/jim20260188": {
+   "title": "Regulation of Structure and Interfacial Stability of Li 3 InCl 6 Electrolyte via Oxygen-Source Doping",
+   "year": 2026,
+   "query_ids": [
+    "cr2",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jcat.2024.115502": {
+   "title": "DFT insights into doping and oxygen vacancy effects on CO and CO2 adsorptions over CuAl2O4 spinel surfaces",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.electacta.2025.146619": {
+   "title": "Lanthanum and oxygen co-doping of lithium argyrodite for enhanced humid air stability and lithium metal compatibility",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.surfin.2025.108382": {
+   "title": "Enhancing CO adsorption on silicon carbide monolayers via 4d transition metal doping: A DFT study for gas sensing applications",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.inoche.2025.114628": {
+   "title": "Ce-doping modulates the electronic structure of Co-based metal-organic frameworks for oxygen evolution reaction",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1007/s11082-026-09156-w": {
+   "title": "Tuning the optoelectronic properties of MASnI3 perovskite via Br and Cl doping and Br/Cl co-doping: a first principles DFT study",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1038/s41598-025-13907-2": {
+   "title": "A DFT study for volatile gas adsorption of surface modifications of carbon based fullerenes through mono doping and co doping",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d6ra01449f": {
+   "title": "Adsorption performances of boron and oxygen co-doping of carbon materials as sensors for ciprofloxacin: a DFT investigation",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.apcata.2023.119544": {
+   "title": "Enhancement of light absorption and oxygen vacancy formation in CeO2 by transition metal doping: A DFT study",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jcis.2025.139362": {
+   "title": "Modulation of Co d-band center by La and Zn co-doping for high efficiency oxygen evolution reaction in alkaline freshwater and seawater electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.ecmx.2025.101381": {
+   "title": "Enhanced methane decomposition over Ni-Co/MCM-41 Catalysts: Effect of Co doping on Activity, Stability, and carbon morphology",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.ijhydene.2025.152749": {
+   "title": "Rational design of high-performance TiO2-B-based electrocatalysts for the oxygen evolution reaction: A DFT study on transition metal doping and electronic structure modulation",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cej.2024.148555": {
+   "title": "Ni/Ce co-doping metal–organic framework catalysts with oxygen vacancy for catalytic transfer hydrodeoxygenation of lignin derivatives vanillin",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1149/ma2025-02532543mtgabs": {
+   "title": "Defect Engineering α-MnO 2 nanowires Enhancing Oxygen Reduction Reaction through Doping with Metal Cations (Fe, Ni, Co and Zn)",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jallcom.2025.185135": {
+   "title": "Main group metal modulation of Co-N-C catalysts: Mg-doping enables superior oxygen reduction reaction performance",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.micrna.2026.208716": {
+   "title": "Influence of transition-metal doping and co-doping on the electronic properties, magnetic ordering, and Curie temperature in FeVSb half-Heusler alloys",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jmgm.2026.109560": {
+   "title": "Synergistic effect of metal-halide co-doping on the electrochemical potential of C6N8 nanocage anodes: A DFT study",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.tramat.2026.100405": {
+   "title": "W/Na co-doping enhances local lattice oxygen stability of Li1.2Mn0.54Ni0.13Co0.13O2 cathode materials",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.fuel.2024.133558": {
+   "title": "The effects of Co doping for Fe metal on boosting hydrogen and oxygen evolution reactions",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1134/s2635167626603062": {
+   "title": "Selective Oxygen Doping of Nanographite through Electrochemical Exfoliation of Graphite in Aqueous Electrolyte Solutions",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/smll.202501005": {
+   "title": "Cation/Anion Co‐Doping Enhances Oxygen Redox Reversibility and Structural Stability in Single‐Crystal Li‐Rich Mn‐Based Cathodes for Wide‐Temperature Performance",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.wasman.2025.02.046": {
+   "title": "Increased stability of CuFe2O4 oxygen carriers in biomass combustion by Mg doping",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.fuel.2026.138639": {
+   "title": "Effective modulation of Ni3S2 by the co-doping strategy of W and Fe enhances the activity and stability for the oxygen evolution reaction",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.matlet.2026.141356": {
+   "title": "Cu-Sn co-doping for enhanced structural stability and high-voltage performance of LiCoO2 cathodes",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.comptc.2024.114967": {
+   "title": "Expression of Concern “Structural modification of graphene material by silicon mono-doping and co-doping with heteroatoms as sensors for methyl tert-butyl ether (MTBE) as a fuel additive: Insight from DFT and MD simulation” [Comput. Theoret. Chem. 1239 (2024) 114669]",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d5ta08166a": {
+   "title": "Computational–experimental assessment of transition-metal doping of Co 3 O 4 for acidic oxygen evolution reaction with balanced activity and stability",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.micrna.2026.208713": {
+   "title": "Enhancing the adsorption of toxic substances on monolayer SnS by metal atom doping: DFT, AIMD and COHP insights",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.57041/s2m6f335": {
+   "title": "Enhancing the Photocatalytic Performance of Anatase TiO2 through Vanadium, Mangenese and Nitrogen Co-doping: A DFT Study",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acs.inorgchem.6c01919": {
+   "title": "Synergistic Ni and Co Doping in Manganese Oxide for Enhanced Oxygen Evolution",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.ijhydene.2026.154521": {
+   "title": "Synergistic nitrogen, boron co-doping in graphene support to optimize FeN4 active site in iron phthalocyanine for oxygen reduction reaction: A DFT study",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.mcat.2024.114798": {
+   "title": "Spin-polarized binuclear transition metal doping on g-C3N4 for photocatalytic CO2 reduction to C2 products: A DFT study",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1038/s42004-025-01609-9": {
+   "title": "Probing the chemical stability between current collectors and argyrodite Li6PS5Cl sulfide electrolyte",
+   "year": 2025,
+   "query_ids": [
+    "cr2",
+    "cr3",
+    "cr4",
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.mseb.2023.117105": {
+   "title": "Li8P2S9 solid electrolyte with high ionic conductivity and air stability by Bi2Se3 co-doping",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/ma18194635": {
+   "title": "Effect of B/N Doping on Enhanced Hydrogen Storage in Transition Metal-Modified Graphene: A First-Principles DFT Study",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1063/5.0280646": {
+   "title": "Engineering the electronic structure of TiO2 by transition-metal doping: A first-principles DFT study",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adma.202408301": {
+   "title": "Enable Rechargeable Carbon Fluoride Batteries with Unprecedented High Rate and Long Life by Oxygen Doping and Electrolyte Formulation",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsomega.3c09101": {
+   "title": "Recent Progress of High Voltage Spinel LiMn1.5Ni0.5O4 Cathode Material for Lithium-Ion Battery: Surface Modification, Doping, Electrolyte, and Oxygen Deficiency",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.mcat.2023.113785": {
+   "title": "Transition metal (Mn, Fe, Co, Ni) and nitrogen co-doping for improving the photocatalytic activity of monolayer MoS2",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.mtcomm.2026.116242": {
+   "title": "Synergistic effect of Co-Ce Co-doping on the electronic structure and gas-sensing properties of rutile TiO2: A DFT+U investigation",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cej.2025.167357": {
+   "title": "Ag-doping weakens metal-oxygen bond strength in CuCo2O4 to boost CO-SCR performance under oxygen-containing conditions: The synergistic role of surface oxygen vacancy and Ag sites",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1007/s13538-026-02165-w": {
+   "title": "A DFT Study on the Influence of Sulfur Vacancy and Oxygen Doping on Bandgap Engineering of 2H WS2 Nanolayers",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/catal15060553": {
+   "title": "Exploring the Role of Non-Metal Doping in g-C3N4 for CO2 Reduction: A DFT Investigation",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.commatsci.2025.113993": {
+   "title": "Effects of scandium doping on the oxygen diffusion barrier in monoclinic ZrO2 solid electrolyte: A density functional theory approach",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.ijhydene.2026.154005": {
+   "title": "Tuning of metal–electrolyte interface structure via electrolyte doping and its role on carbon deposition during internal CH4 reforming in solid oxide fuel cells",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.nxmate.2026.102135": {
+   "title": "Tuning the optoelectronic and photocatalytic properties of SrTiO3 via S/Zr co-doping: A DFT study",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/adts.202400166": {
+   "title": "Enhancing the Glucose Sensing Properties of Silicene Through Transition Metal Doping: a DFT Investigation",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/ma18153633": {
+   "title": "Hierarchical Flaky Spinel Structure with Al and Mn Co-Doping Towards Preferable Oxygen Evolution Performance",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.fuel.2023.130434": {
+   "title": "Promoted low-temperature CO oxidation activity of CeO2 by Cu doping: The important role of oxygen vacancies",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d4nj01786b": {
+   "title": "Boosting the spin polarization and ferromagnetic stability of monolayer C 3 N through strategic mono-doping and co-doping with copper (Cu) and vanadium (V)",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/nano16080474": {
+   "title": "Oxygen Storage Capacity and CO Oxidation Performance of CeO2 Nano-Octahedra with Saturated In3+ Doping",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ceramint.2024.08.265": {
+   "title": "Effects of Sm and Gd co-doping on ionic conductivity of ceria-based electrolyte materials",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acs.jpcc.4c02747": {
+   "title": "Role of Heteroatom Doping in Enhancing the Catalytic Activities and Stability of Atomically Dispersed Metal Catalysts for Oxygen Evolution Reaction",
+   "year": 2024,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cej.2025.163267": {
+   "title": "B-site co-doping strategy incubated BaCoO3-δ-based perovskite ceramic membrane with enhanced permeability and stability for oxygen separation",
+   "year": 2025,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1149/1945-7111/ae7698": {
+   "title": "Charge Redistribution of CeS-FeOOH via Ce/S Co-doping for Boosting Oxygen Evolution in Alkaline Water/Seawater Electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.physleta.2026.131490": {
+   "title": "Silicon/chlorine doping and co-doping suppress nonradiative charge recombination of Cs2SnBr6",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jcis.2025.139355": {
+   "title": "Synergistic Ni/Mn Co-doping in Co3O4: A first-principles-based strategy to optimize metal‐oxygen bonds for high-performance Li-O2 batteries",
+   "year": 2026,
+   "query_ids": [
+    "cr2"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1038/s41467-026-75537-0": {
+   "title": "Moisture-induced surface degradation mechanism of argyrodite Li6PS5Cl under dry-room conditions",
+   "year": 2026,
+   "query_ids": [
+    "cr3",
+    "cr4",
+    "oa0",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41596-025-01320-y": {
+   "title": "High-throughput reaction screening using acoustic ejection mass spectrometry",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acs.langmuir.4c03385": {
+   "title": "High-Throughput Screening Approach for Catalytic Applications through Regulation of Adsorption Energies via Work Function",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jechem.2025.03.019": {
+   "title": "Design strategies for fast-charging multiphase Na-ion layered cathodes: Dopant selection via computational high-throughput screening",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d5dd00459d": {
+   "title": "Bayesian active learning to accelerate high throughput phase diagram exploration",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acscatal.5c01785": {
+   "title": "High-Throughput Screening of Molecule/Polymer Photocatalysts for the Hydrogen Evolution Reaction",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.mtener.2026.102369": {
+   "title": "Enhanced interfacial stability and Li+ transport enabled by polymer interlayers at argyrodite Li6PS5Cl|Li interfaces",
+   "year": 2026,
+   "query_ids": [
+    "cr3",
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d5ta04174k": {
+   "title": "Elucidating Ti dopant effects in hematite photoanodes via high-throughput combinatorial screening",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d4nr02787f": {
+   "title": "High-throughput screening of bifunctional catalysts for oxygen evolution/reduction reaction at the subnanometer regime",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/chem.71122": {
+   "title": "Chiral Analysis for High‐Throughput Reaction Screening: Recent Advances in Accelerating Asymmetric Catalysis Discovery",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.matdes.2025.114125": {
+   "title": "Accelerated design of eutectic high-entropy alloys using high-throughput phase diagram calculations and machine learning",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/0113862073360358250128094601": {
+   "title": "Solving Minimum Spanning Tree Problems Based on DNA Chemical Reaction Networks",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d4dd00347k": {
+   "title": "Calibration-free quantification and automated data analysis for high-throughput reaction screening",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ces.2025.123178": {
+   "title": "High-throughput screening of dual atom catalysts for oxygen reduction reaction based on machine learning",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cej.2025.163406": {
+   "title": "Surface engineering of argyrodite-Li6PS5Cl solid electrolytes with a polyborosiloxane copolymer for all-solid-state batteries",
+   "year": 2025,
+   "query_ids": [
+    "cr3",
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1149/ma2025-02291568mtgabs": {
+   "title": "High-Throughput Material Screening of Dilute Alloy Electrocatalysts for Hydrogen Evolution Reaction",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsami.6c02738": {
+   "title": "Designing Nonheme Single Atom Catalysts for Oxygen Reduction Reaction by High-Throughput Screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/138620732719240704165419": {
+   "title": "Acknowledgement to Reviewers",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/138620732819250818171813": {
+   "title": "Acknowledgement to Reviewers",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/aenm.202500744": {
+   "title": "Artificial Intelligence‐Assisted Ultrafast High‐Throughput Screening of High‐Entropy Hydrogen Evolution Reaction Catalysts",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acscatal.5c06272": {
+   "title": "High-Throughput Screening of Ru-Based MOF-Supported Single-Atom Catalysts for Hydrogen Evolution Reaction Via Machine Learning Interatomic Potential",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/0113862073397811250716154921": {
+   "title": "Advancements in Precision Oncology: Harnessing High-Throughput Screening and Computational Strategies for Targeted Cancer Therapies",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.6023/cjoc202507012": {
+   "title": "High-Throughput Screening of Ullmann Reaction Conditions and Study of Their Regularity",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/molecules30040759": {
+   "title": "Machine Learning-Assisted High-Throughput Screening for Electrocatalytic Hydrogen Evolution Reaction",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.5376/bt.2025.16.0010": {
+   "title": "High-throughput Screening Technology for Novel Bt Toxins",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3791/24035": {
+   "title": "High-Throughput Identification of Bacteria-Repellent Polymers via Microarray Screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d5cp01094b": {
+   "title": "High-throughput screening and DFT characterization of bimetallic alloy catalysts for the nitrogen reduction reaction",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1063/5.0321836": {
+   "title": "Toward on-the-fly prediction of reaction energetics for high-throughput screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.2174/0113862073351071250102100221": {
+   "title": "Predicting Polymerase Chain Reaction Success: Integrating the K-Word Order Model, Physicochemical Properties Modeling of Double Bases, and Support Vector Machine",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/jacsau.3c00710": {
+   "title": "High-Throughput Screening of Sulfur Reduction Reaction Catalysts Utilizing Electronic Fingerprint Similarity",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1093/mam/ozae044.647": {
+   "title": "High-Throughput Screening and Design Guidelines for Single-Phase Refractory High Entropy Alloys from the Nb-Ti-Zr System",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.69645/izty9278": {
+   "title": "High-throughput screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.apsusc.2024.159858": {
+   "title": "High-throughput screening of N-doped curved graphene-loaded transition metal single-atom catalysts for nitrogen reduction reaction",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.17912/micropub.biology.001809": {
+   "title": "GelDrop Array High-Throughput Screening in Nematodes",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/011386207325625261124051619": {
+   "title": "Preview to Volume 30: Chemistry, Screening, Informatics and the Prospect of Analytical Wellness",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.20517/microstructures.2024.100": {
+   "title": "High-throughput screening of superlattice-like Ge-Sb-M (M = Sn, Se) thin films for multi-level phase change photonics materials",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.scriptamat.2023.115726": {
+   "title": "High ionic conductivity lithium superionic halogen-rich argyrodite synthesized by liquid-phase technique",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/0113862073275508231229112157": {
+   "title": "Screening for Biomarkers Related to Pigmentation and Formation in Vitiligo",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3791/30138": {
+   "title": "Cellular Bioluminescence Based Assay: A High Throughput Method for Combinatorial Drug Screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/coatings15040401": {
+   "title": "High-Throughput Phase Screening and Laser-Directed Energy Deposition of Ti-Ni-Nb Gradient Alloys",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cfch.202500017": {
+   "title": "Redesigning a One‐Phase Enzymatic Assay to Streamline High‐Throughput Screening of Phytoene Desaturase Inhibitors",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26443/seismica.v3i1.1130": {
+   "title": "PyOcto: A high-throughput seismic phase associator",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3791/20614": {
+   "title": "Cellular Bioluminescence Based Assay: A High Throughput Method for Combinatorial Drug Screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1149/ma2025-01381899mtgabs": {
+   "title": "The Autonomous Laboratory for Electrochemical Characterization Alec - High-Throughput Workflows for High-Throughput Screening of Electrocatalysts",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3791/20644": {
+   "title": "Cellular Bioluminescence Based Assay: A High Throughput Method for Combinatorial Drug Screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/0113862073362160250217093210": {
+   "title": "Computational Study for Preparation of Benzoimidazo[1,2-a]pyrimidines from Reaction of Benzaldehyde, Indanedione and 1H-benzo[d]imidazol-2- amine",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d4ra08489f": {
+   "title": "Discovery of lanthanide metal oxide catalyst for transesterification reaction by fluorescence-based high-throughput screening method and application to biodiesel production",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jalmes.2026.100264": {
+   "title": "Machine learning-driven prediction of phase transformation regions of TTT diagram for carbon and low alloy steels via high-throughput boosting methods",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.ijhydene.2024.11.217": {
+   "title": "High-throughput screening of a transition metal single-atom electrocatalyst for the CH3NO2 reduction reaction",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1103/yzwx-zqgd": {
+   "title": "High-throughput computational screening for Ni-based topological catalysts: Catalytic performance in hydrogen evolution reaction",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acsmedchemlett.6c00146": {
+   "title": "Development of a High-Throughput Experimentation Workflow for Photochemical Reaction Screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/molecules30163361": {
+   "title": "High-Throughput, High-Quality: Benchmarking GNINA and AutoDock Vina for Precision Virtual Screening Workflow",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.aspetd.2026.100038": {
+   "title": "Phenotypic assays, high-throughput microscopy and high-content analysis in drug screening",
+   "year": 2026,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.2174/1386207326666230511143259": {
+   "title": "A Stable Cell Line Co-expressing hTRPV1 and GCaMP6s: A Novel Cell-based Assay For High-throughput Screening of hTRPV1 Agonists",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.commatsci.2024.113613": {
+   "title": "High-throughput screening of novel silicon allotropes in Fmmm phase with unique electronic physical performances and potential photovoltaic applications",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/mi15080971": {
+   "title": "Droplet Microfluidics for High-Throughput Screening and Directed Evolution of Biomolecules",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.2174/1386207326666230523112454": {
+   "title": "High-throughput Second-generation Sequencing Technology Assisted Diagnosis of Familial Partial Lipodystrophy (Type 2 Kobberling-Dunnigan Syndrome): A Case Report",
+   "year": 2024,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.mtcomm.2025.113255": {
+   "title": "High-throughput DFT screening of transition metal-graphyne single-atom catalysts for oxygen reduction reaction",
+   "year": 2025,
+   "query_ids": [
+    "cr3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jpowsour.2025.236719": {
+   "title": "Ab initio study on lithium anode interface instability and stabilization of superionic Li3InCl6 and Li6PS5Cl solid electrolytes",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cej.2025.160455": {
+   "title": "Tailoring argyrodite electrolyte for enhanced interface compatibility with lithium anode",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.apsusc.2025.165672": {
+   "title": "Dopant segregation and interface strength of the coherent Nb/α-Nb5Si3 interface: A density functional theory study",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.commatsci.2025.113789": {
+   "title": "Hydrogen and water interactions with CrMnFeCoNi alloy from density functional theory calculations",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jcis.2024.02.067": {
+   "title": "Defect-engineering improves the activity of Metal-Organic frameworks for catalyzing hydroboration of Alkynes: A combination of experimental investigation and Density functional theory calculations",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.colcom.2026.100922": {
+   "title": "Elucidating the interaction of amino acids with selenium nanomaterials using density functional theory calculations and liquid chromatography-mass spectrometry",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acsanm.6c01216": {
+   "title": "Janus-Structured 2D Transition-Metal Borides as Anode Materials for Metal-Ion Batteries: A Density Functional Theory Study",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jcis.2025.138266": {
+   "title": "A thin 3D alloy-type anode enabled by sluggish thermodynamics for spring-free Lithium metal batteries",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/cphc.202500917": {
+   "title": "Understanding Electrolyte Decomposition and Interphase Formation at Li Metal Anode in Glyme‐Based Electrolytes via Density Functional Theory Simulations",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.nanoen.2026.111952": {
+   "title": "Phase-transition sustained-release fluorinated additive enables self-replenishing interface for ultrahigh-current-density lithium-metal anode",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.corsci.2024.112522": {
+   "title": "Atomic-scale insight on nanostructures and electrochemical properties of (NiCrCo)82Ti9Al9 high-entropy alloy coatings by density functional theory calculations",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acssuschemeng.4c04674": {
+   "title": "Dendrite-Free and Highly Stable Zn Metal Anode with Superconducting Nb3Sn Alloy Layer",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d6cy00942e": {
+   "title": "Ethylene oligomerization on metal–organic framework DUT-9: microscopic insights from density functional theory calculations",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1007/s11837-025-07662-y": {
+   "title": "Desulfurization Kinetics Study of Gas–Slag–Metal Interface: Density Functional Theory and Molecular Dynamics Simulations",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acsami.5c23621": {
+   "title": "Hexagonal Porous Zincophilic Alloy Interface for Ultrastable Zinc Metal Anode",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.mcat.2026.116360": {
+   "title": "Density functional theory calculations about formation mechanism of metal-free phthalocyanine with long reaction route and various traps",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d5qi00760g": {
+   "title": "Temperature-dependent interfacial reactions between a sulfide argyrodite solid electrolyte and a lithium metal anode",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.21105/joss.07747": {
+   "title": "SPARC-X-API: Versatile Python Interface for Real-space Density Functional Theory Calculations",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/adfm.202520763": {
+   "title": "Scalable Zn‐Alloy Anode for High‐Current‐Density Aqueous Zinc‐Ion Batteries",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/batteries11120456": {
+   "title": "First-Principles Calculation Study on the Interfacial Stability Between Zr and F Co-Doped Li6PS5Cl and Lithium Metal Anode",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acs.jctc.6c00523": {
+   "title": "KSSOLV Toolbox: A MATLAB Graphical User Interface for Plane-Wave Density Functional Theory Calculations",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/adfm.202504427": {
+   "title": "High Fire‐Safety, Thinning Lithium Metal Anode for High‐Energy‐Density Lithium Metal Batteries",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/cryst15060519": {
+   "title": "Interface Effect in Ir-Nb-Zr Alloy",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jcis.2024.10.023": {
+   "title": "In-situ construction of high-performance artificial solid electrolyte interface layer on anode surfaces for anode-free lithium metal batteries",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d5eb00101c": {
+   "title": "Review of interface issues in Li–argyrodite-based solid-state Li–metal batteries",
+   "year": 2025,
+   "query_ids": [
+    "cr4",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/est2.70048": {
+   "title": "Density Functional Investigations on 2D‐Be2C as an Anode for Alkali Metal‐Ion Batteries",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cssc.202400281": {
+   "title": "Interface Modifications of Lithium Metal Anode for Lithium Metal Batteries",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s42004-026-02021-7": {
+   "title": "Elucidating metal (Zr, Hf, Th, U)-hydride covalency using 1H NMR chemical shifts and density functional calculations",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cclet.2024.109489": {
+   "title": "Li-Zn alloy patch for defect-free polymer interface film enables excellent protection effect towards stable Li metal anode",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.physb.2026.419263": {
+   "title": "Density functional theory study of hydrogen storage on Nb-containing Mg-Al alloy",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.52783/am.27": {
+   "title": "Structural and Electronic Properties of Cr Substituted Ti in Oxygen-Deficient Srtio3: Density Functional Theory Calculations",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/adfm.202531039": {
+   "title": "Mechanism and Application of Electrolyte Additives in Regulating Stability of Zinc Anode Interface in Aqueous Zinc Metal Batteries",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41467-024-45613-4": {
+   "title": "Hierarchical Li electrochemistry using alloy-type anode for high-energy-density Li metal batteries",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adfm.202511672": {
+   "title": "Boosting the Energy Density of “Anode‐Free” Lithium Metal Batteries via Electrospun Polymeric Scaffolds",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ijhydene.2025.02.281": {
+   "title": "Hydrogen storage and optoelectronic properties of new Ca2H4 metal hydride using density functional theory calculations",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.nxnano.2026.100450": {
+   "title": "Zn-MOF Derived Zn-N-C as anode material for lithium/sodium ion batteries: Experiments and density functional theory calculations",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.cclet.2025.111952": {
+   "title": "Ga2O3-doped argyrodite sulfide solid electrolyte enhances interface stability of all-solid-state lithium metal batteries",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.52783/ijm.v18.1449": {
+   "title": "Structural and Electronic Properties of Cr Substituted Ti in Oxygen-Deficient Srtio3: Density Functional Theory Calculations",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1149/ma2024-0281214mtgabs": {
+   "title": "Li Metal Surface Modification to Stabilize Lithium-Argyrodite Interface for Sulfide-Based All-Solid-State Lithium Metal Batteries",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/molecules29020336": {
+   "title": "The Synergy between Nuclear Magnetic Resonance and Density Functional Theory Calculations",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.chemphys.2024.112478": {
+   "title": "Metal single-atom interaction with graphitic C3N4 surface based on density functional theory calculations and linear regression analysis",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.3390/catal15040309": {
+   "title": "Integrating Density Functional Theory Calculations and Machine Learning to Identify Conduction Band Minimum as a Descriptor for High-Efficiency Hydrogen Evolution Reaction Catalysts in Transition Metal Dichalcogenides",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.cclet.2024.109500": {
+   "title": "Application of metal-organic frameworks to the anode interface in metal batteries",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1103/ylbc-q3nl": {
+   "title": "Dielectric-dependent range-separated hybrid functional calculations for metal oxides",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jcis.2024.06.241": {
+   "title": "Electronic-ionic bi-functional conduction β-Li3PS4-coated graphene hollow spheres as a highly stable lithium metal anode skeleton",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/smll.202406359": {
+   "title": "Toward High‐Energy‐Density Initial‐Anode‐Free Lithium‐Metal Batteries via Ultra‐Thin Protective Ion‐Transport‐Promoting Interface Modification and Surface Prelithiation",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1007/s00466-026-02882-8": {
+   "title": "Non-periodic density functional perturbation theory calculations with finite elements",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adfm.202509705": {
+   "title": "Fluorinated Aromatic Anode‐electrolyte Interface for Highly Reversible Zinc Anode",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jpowsour.2026.241019": {
+   "title": "Vanadium-based MBene (VB2 and V2B2) monolayers revealed as high-capacity anode materials for bivalent metal-ion batteries: A density functional theory investigation",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.surfin.2025.107263": {
+   "title": "Enhanced hydrogen evolution activity and durability of noble metal monolayer catalysts on TiM3 alloy substrates: a density functional theory study",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d4ta08052a": {
+   "title": "How is CO 2 hydrogenated to ethanol on metal–organic framework HKUST-1? Microscopic insights from density-functional theory calculations",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adfm.202416013": {
+   "title": "Single‐Crystalline LiMg Alloy Anode for Deep Cycling All Solid State Lithium Metal Batteries",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.52783/lhep.2024.640": {
+   "title": "Restriction of Oxygen Vacancy in Oxygen-Deficient Srtio3 Via Substitution Dopants in B Site: Density Functional Theory Calculations.",
+   "year": 2024,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1149/ma2025-016668mtgabs": {
+   "title": "Influence of Charge Current Density on the Lithium Metal Plating at Ti/LiPON Interface of Anode-Less Solid-State Batteries Observed by SEM",
+   "year": 2025,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.mtener.2026.102276": {
+   "title": "Tailoring a high-modulus bulk and a robust lithium metal interface for all-solid-state lithium-metal batteries by dual-anion doping in argyrodite electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "cr4"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.jcis.2026.141815": {
+   "title": "Enhancing ionic conductivity and interfacial stability of argyrodite electrolyte by La/Nd doping toward long-cycle all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/adma.202506095": {
+   "title": "Understanding the Role of Borohydride Doping in Electrochemical Stability of Argyrodite Li 6 PS 5 Cl Solid‐State Electrolyte",
+   "year": 2025,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jcis.2026.141891": {
+   "title": "Colossal-dielectric cathode interface engineering enables interfacial stability in dry-processed Li6PS5Cl solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsami.4c07440": {
+   "title": "Ion Transport at Polymer–Argyrodite Interfaces",
+   "year": 2024,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.33961/jecst.2025.00990": {
+   "title": "Moisture Stability and Interfacial Compatibility of Surface Engineered Argyrodite-Type Solid Electrolytes for All-Solid-State Lithium Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adma.73671": {
+   "title": "Argyrodite Sulfide Electrolytes with Dry Atmospheric Stability for All‐Solid‐State Lithium Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.cej.2024.154426": {
+   "title": "Triple-doped Argyrodite Sulfide Electrolyte with Improved Air Stability and Lithium Compatibility for All-Solid-State Li-Metal Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.4233/uuid:418fa443-c065-4cb8-b4ac-530e8acebfec": {
+   "title": "Lithium Ion Transport in Argyrodite-Based Solid Electrolytes: From Structural Disorder to Interfacial Effects",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ensm.2025.104760": {
+   "title": "Low-pressure cycling of lithium metal anodes with argyrodite solid-state electrolytes enabled by an Sb-based interfacial layer",
+   "year": 2025,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41467-026-74601-z": {
+   "title": "Interplay between oxygen redox and interfacial stability of Li-rich positive electrodes in sulfide-based all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acs.langmuir.5c06765": {
+   "title": "Liquid-Phase Synthesis of Lithium Argyrodite Sulfide Electrolytes Using Tetrahydrofuran and Water",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/smtd.202400571": {
+   "title": "Li–Sb Alloy Formation Strategy to Improve Interfacial Stability of All‐Solid‐State Lithium Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsami.6c13206": {
+   "title": "Nanoscale Surface Modification of Li6PS5Cl Particles To Stabilize Lithium Solid-State Battery Interfaces",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/nano15070512": {
+   "title": "Exploring the Potential of SnHPO3 and Ni3.4Sn4 as Anode Materials in Argyrodite-Based All-Solid-State Lithium-Ion Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsami.5c07651": {
+   "title": "Understanding the Role of Oxygen Substitution in Lithium Conduction and Air/Interfacial Stability of LGPS-Structured Oxy-Sulfide Electrolytes",
+   "year": 2025,
+   "query_ids": [
+    "oa0",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/gels10030199": {
+   "title": "Synthesis and Properties of Polyvinylidene Fluoride-Hexafluoropropylene Copolymer/Li6PS5Cl Gel Composite Electrolyte for Lithium Solid-State Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1007/s40820-025-01667-7": {
+   "title": "Construction of Multifunctional Conductive Carbon-Based Cathode Additives for Boosting Li6PS5Cl-Based All-Solid-State Lithium Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/advs.202519093": {
+   "title": "Improved Air Stability of Li Argyrodites Through PS 4 3− Rotation Suppression by Al and Se Co‐Substitution for All‐Solid‐State Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsmaterialsau.6c00256": {
+   "title": "Symmetry Breaking in Argyrodite-Type Li6PS5X Solid Electrolytes and Its Implications for Thermodynamic Modeling",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cnl2.70141": {
+   "title": "Interfacial Stability and Li + Transport Trade‐Off in Halide‐Based SEI Components for LPSC: A First‐Principles Study",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cssc.202502431": {
+   "title": "Polyelectrolyte Complex Coating for Mitigating Decomposition at Argyrodite and Conductive Carbon Interfaces in Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41467-026-74049-1": {
+   "title": "Li-In-S composite foil with built-in electric fields to stabilize Li/Li6PS5Cl interface for long-life all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cnl2.70220": {
+   "title": "Sb 2 O 3 ‐Modified Li 6 PS 5 Cl Solid Electrolytes for Enhanced Interfacial Stability for All‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/inorganics14050125": {
+   "title": "Recent Progress and Perspectives of Li-Argyrodite Sulfide Electrolytes: From Fundamental Mechanisms to Practical All-Solid-State Lithium Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsaem.3c02858": {
+   "title": "Argyrodite-Li 6 PS 5 Cl/Polymer-based Highly Conductive Composite Electrolyte for All-Solid-State Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/anie.202501411": {
+   "title": "Electronic Localization Enables Long‐Cycling Sulfides‐Based All‐Solid‐State Lithium Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1093/nsr/nwag015": {
+   "title": "Space charge regulation for ultra-stable all-solid-state lithium batteries by engineering of argyrodite electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.est.2024.114027": {
+   "title": "Lithium nitridonickelate as anode coupled with argyrodite electrolyte for all-solid-state lithium-ion batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsomega.6c02071": {
+   "title": "Li3InCl6 as an Active Filler Improves Interfacial Stability of PEO-LiTFSI Composite Solid Polymer Electrolytes for All-Solid-State Lithium Metal Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/anie.9983580": {
+   "title": "Enabling Moisture and Interfacial Stability in Sulfide Solid Electrolytes via a Processable Organic Coating Strategy for High‐Voltage All‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.14943/doctoral.k16386": {
+   "title": "Structural Analysis of Novel Halogen-Rich Argyrodite and Verifying the Applicability as a Solid Electrolyte for All-Solid-State Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1021/acsami.3c14763": {
+   "title": "Boosting the Interfacial Stability of the Li 6 PS 5 Cl Electrolyte with a Li Anode via In Situ Formation of a LiF-Rich SEI Layer and a Ductile Sulfide Composite Solid Electrolyte",
+   "year": 2024,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/advs.77729": {
+   "title": "Defect‐Engineered LiYO 2 Interlayers Enabling Fast Interfacial Li + Transport in All‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cssc.70673": {
+   "title": "Interlayer‐Driven Interfacial Stabilization in Solid Electrolytes for Lithium Batteries: Promises and Challenges",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ensm.2025.104689": {
+   "title": "Low-cost high-air-stability argyrodite electrolyte delivering excellent interface compatibility in all-solid-state lithium metal batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/anie.202519663": {
+   "title": "Interface Stability and Kinetics of Sulfide Electrolytes in all‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/aenm.71729": {
+   "title": "Oxyhalide‐Derived Nb‐O‐Cl Interfacial Frameworks for Mitigating Oxygen‐Related Degradation and Facilitating Li + Transport in High‐Voltage Ni‐Rich Cathodes",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.54254/2755-2721/2026.36884": {
+   "title": "Interfacial Resistance in Solid-State Batteries: Mechanisms and Mitigation",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adsu.202500041": {
+   "title": "Nb, O Co‐Doped Argyrodite Electrolytes with Enhanced Moisture and Lithium Stability for All‐Solid‐State Lithium Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0",
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsaem.5c03428": {
+   "title": "Ultralow 0.076% Silver Doping: An Efficient Strategy for Suppressing Lithium Penetration in Sulfide Solid Electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/batteries11100364": {
+   "title": "MXenes in Solid-State Batteries: Multifunctional Roles from Electrodes to Electrolytes and Interfacial Engineering",
+   "year": 2025,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adma.75070": {
+   "title": "Electronic‐State Continuity Across a Heterointerphase of High‐Capacity Ni‐Rich Cathode for Stable Sulfide‐Based All‐Solid‐State Lithium Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/smll.202501901": {
+   "title": "Mo‐O Dual‐Doped Argyrodite Electrolyte Enables Stable All‐Solid‐State Lithium Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsenergylett.5c03154": {
+   "title": "Thermal Stability Landscape of Solid-State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa0"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41563-023-01792-x": {
+   "title": "Chemo-mechanical failure mechanisms of the silicon anode in solid-state batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa0",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.2139/ssrn.7434688": {
+   "title": "Synergistic Cation-Anion Dual-Doping in Lithium Argyrodite Electrolytes for High-performance All-Solid-state Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/aenm.71857": {
+   "title": "Function‐Decoupled Dual‐Anion Doping via Site‐Preferential Regulation Enables High‐Performance Lithium Argyrodite Electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.34133/energymatadv.0227": {
+   "title": "Dual-Functional Ga/F Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/ente.202401420": {
+   "title": "Doping Strategies for Improving Performance of Li‐Argyrodite Solid‐State Electrolyte",
+   "year": 2024,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s43246-024-00514-3": {
+   "title": "Improved interfacial stability of all-solid-state batteries using cation-anion co-doped glass electrolytes",
+   "year": 2024,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41563-025-02238-2": {
+   "title": "Suppressing argyrodite oxidation by tuning the host structure for high-areal-capacity all-solid-state lithium–sulfur batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/advs.75514": {
+   "title": "Electrochemically Induced Interphase by Complex Hydride Anions in Argyrodite Solid Electrolytes for Stable Lithium Metal All‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/smtd.70963": {
+   "title": "High‐Entropy Design for Improving Ionic Conductivity and Air Stability of Lithium Argyrodites for All‐Solid‐State Lithium‐Sulfur Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.elecom.2026.108294": {
+   "title": "Intrinsic dual-conduction of LMS cathode enabling Long-cycle stability in all-solid-state Lithium-Sulfur batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.nxmate.2024.100233": {
+   "title": "Unravelling the O-doping effect on chemical/electrochemical stability of Li5.5PS4.5Cl1.5 for all-solid-state lithium batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/exp.20240050": {
+   "title": "Elucidating and Optimizing I Occupation in Lithium Argyrodite Solid Electrolytes for Advanced All‐Solid‐State Li Metal Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/batt.70366": {
+   "title": "Interfacial Engineering for Layered Oxide Cathodes in All‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.70675/7cc395e9z3e78z49dezaa49z6ff03bc41bfd": {
+   "title": "Design and Synthesis of Layered Oxides Cathodes for Sodium Ion Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.esen.2026.100157": {
+   "title": "Li-rich Mn-based cathodes for high-energy-density lithium batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adma.202521690": {
+   "title": "Gradient‐Modified Li‐Rich Manganese‐Based Oxides Cathodes with Breakthrough of Kinetic Limitation for High‐Performance All‐Solid‐State Lithium Metal Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1007/s44442-026-00141-2": {
+   "title": "Doping in sulfide solid-state electrolytes for lithium batteries: a review",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/anie.3893843": {
+   "title": "Site‐Selective Anion‐Cation Regulation of Sulfide Electrolyte Enables Low‐Pressure Dendrite‐Suppressed All‐Solid‐State Lithium Metal Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/advs.75980": {
+   "title": "Al─N Co‐Doped LLZO Solid Electrolytes via One‐Step Sintering: Toward High Ionic Conductivity",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.2139/ssrn.7528485": {
+   "title": "Quasi-isotropic fast Li-ion diffusion via disordered Cl/O dual-anion network in a low-cost Zr-based solid electrolyte",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1039/d6cs00442c": {
+   "title": "Sulfur cathode design for high-energy-density metal–sulfur batteries: from liquid to solid electrolyte cells",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsenergylett.5c03401": {
+   "title": "Anode-Free Batteries: The Energy Density Prize and the Stability Paradox",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/aenm.71362": {
+   "title": "Carbonate‐Anion Engineering Enables Humidity‐Resistant Halide Solid Electrolytes with Superionic Conductivity",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41467-026-69472-3": {
+   "title": "Electrochemical initiation and chemical reaction cascades in dual-stage thermal runaway in sulfide-based all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/bte2.20240063": {
+   "title": "Polymer Electrolytes for Compatibility With NCM Cathodes in Solid‐State Lithium Metal Batteries: Challenges and Strategies",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acsomega.5c10706": {
+   "title": "MoO 2 -Doped Li 7 P 3 S 11 for High-Performance All-Solid-State Lithium Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.jallcom.2025.180614": {
+   "title": "Li-ion transport kinetics of Li10GeP2S12 solid electrolyte and its response to isovalent cation substitutions: Density functional theory and machine-learning-assisted molecular dynamics study",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1016/j.mseb.2025.118936": {
+   "title": "Rational cathode design for efficient solid-state diffusion in solid-state batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41578-024-00654-5": {
+   "title": "High-entropy materials for energy and electronic applications",
+   "year": 2024,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.1002/advs.202524187": {
+   "title": "Electro‐Chemo‐Mechanical Coupling in Composite Cathodes of Sulfide‐Based All‐Solid‐State Batteries: Pathways, Degradation, and Design Rules",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26434/chemrxiv.15014842/v1": {
+   "title": "Dopant Chemistry Governs Interfacial Redox Reactions and Interphase Evolution in Sulfide Solid Electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d6sc06816b": {
+   "title": "Interfacial engineering in sulfide-based all-solid-state batteries: from cathode/anode interfaces to electrolyte modification",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1093/nsr/nwag501": {
+   "title": "Unlocking high-sulfur-content cathodes by an all-in-one high-entropy sulfide catalyst for all-solid-state Li–S batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26599/nr.2026.94909124": {
+   "title": "Graphdiyne oxide-mediated synthesis of amorphous high-entropy sulfides for highly stable zinc–air batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/9783527849192.ch09": {
+   "title": "High‐Entropy Materials for Energy Storage Applications",
+   "year": 2025,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/mi15040453": {
+   "title": "Strategies for Enhancing the Stability of Lithium Metal Anodes in Solid-State Electrolytes",
+   "year": 2024,
+   "query_ids": [
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cssc.71170": {
+   "title": "Two‐Step Fluorination Route Enabling Li 2 ZrCl 6 Solid Electrolytes Towards High‐Voltage Li Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d6sc06840e": {
+   "title": "Symmetric dual-interphase design enables stable lithium-metal anodes for high rate ultrahigh-nickel all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa1",
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/batteries12020060": {
+   "title": "When Electrolytes Are Semiconductors: A Feature, Not a Bug for Solid-State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26434/chemrxiv-2025-chtzv": {
+   "title": "Establishing the Compatibility of Anolytes and Catholytes in Dual Electrolyte Solid-State Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.nanoen.2026.112582": {
+   "title": "From order to disorder: A crystalline-amorphous core-shell structure enables superior ionic conductivity and interfacial stability in halide electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adfm.202313308": {
+   "title": "Enhanced Air Stability and Li Metal Compatibility of Li‐Argyrodite Electrolytes Triggered by In2O3 Co‐Doping for All‐Solid‐State Li Metal Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1155/2024/2138847": {
+   "title": "Phonon DOS‐Based Machine Learning Model for Designing High‐Performance Solid Electrolytes in Li‐Ion Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1088/2752-5724/ae5120": {
+   "title": "2026 roadmap on next-generation solid electrolytes for battery applications",
+   "year": 2026,
+   "query_ids": [
+    "oa2",
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26190/unsworks/32427": {
+   "title": "Unlock the Potential of Li7La3Zr2O12 Solid-State Electrolytes for All-Solid-State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1126/sciadv.aea0638": {
+   "title": "Toward AI ecosystems for electrolyte and interface engineering in solid-state batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26599/emd.2025.9370063": {
+   "title": "ZIF-based heterojunction filler enhancing Li-ion transport of composite solid-state electrolytes",
+   "year": 2025,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1007/s44503-026-00022-0": {
+   "title": "Rational design of sulfide solid electrolytes for solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2",
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/batteries12020051": {
+   "title": "Advances in All-Solid-State Batteries Based on Chloride Solid Electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa2",
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acselectrochem.5c00547": {
+   "title": "Comprehensive Lithium Polysulfide Diffusion Insights within Solid-State Electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/gels11120946": {
+   "title": "Enhancing Solid-State Li-Ion Batteries with MOF–Polymer Composite Electrolytes—Effect Mechanisms and Interface Engineering",
+   "year": 2025,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/aenm.71294": {
+   "title": "Aqueous Synthesis of Na 3‐2x Sb 1‐x W x S 4‐x I x Chalcogenide Solid‐State Electrolytes With Ultrahigh Ionic Conductivity",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d3ta04228f": {
+   "title": "A perspective on the building blocks of a solid-state battery: from solid electrolytes to quantum power harvesting and storage",
+   "year": 2024,
+   "query_ids": [
+    "oa2",
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d5cc04921k": {
+   "title": "Data-driven atomistic modeling of crystalline and glassy solid-state electrolytes",
+   "year": 2025,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ensm.2026.105543": {
+   "title": "A crystalline-amorphous heterostructured oxyhalide electrolyte for high-performance all-solid-state lithium batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1007/s40820-026-02251-3": {
+   "title": "Halide-Based Solid Electrolytes for Advanced All-Solid-State Batteries: Design, Interfaces, and Electrochemical Performance",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1021/acs.chemmater.3c02351": {
+   "title": "Oxygen Transport through Amorphous Cathode Coatings in Solid-State Batteries",
+   "year": 2024,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/cssc.71226": {
+   "title": "Construction of Artificial Solid Electrolyte Interphase for Stable Silicon‐Based Anodes",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1038/s41467-026-73012-4": {
+   "title": "Bulk-to-interface fluorination for stable and low-pressure all-solid-state lithium metal batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.14711/thesis-hdl152637": {
+   "title": "Quasi-solid Gel Polymer Electrolytes for Commercial-scale Lithium-ion Batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/batteries10050155": {
+   "title": "Functionalization of Cathode–Electrolyte Interface with Ionic Liquids for High-Performance Quasi-Solid-State Lithium–Sulfur Batteries: A Low-Sulfur Loading Study",
+   "year": 2024,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/adma.75548": {
+   "title": "Mechanically‐Driven Reconstruction of Lithium Metal for Stable All‐Solid‐State Batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/smll.76495": {
+   "title": "Internal Buffering–Interfacial Regulation Synergy Bridges Stability and Kinetics in Microsized Silicon–Carbon Anodes",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1186/s40580-026-00555-z": {
+   "title": "High-throughput discovery of Li3Sc2(PO4)3 as a protective coating for stabilizing mid-Ni NCM interfaces in all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa2"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.26434/chemrxiv.15009059/v1": {
+   "title": "Artificial Intelligence-Assisted Dopant Discovery toward Air-Stable Sulfide Solid-State Electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1002/advs.76667": {
+   "title": "Overcoming Interfacial Hurdles in Solid‐State Aluminum Batteries for Safe and Energy‐Dense Storage",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1016/j.ensm.2026.105000": {
+   "title": "Roadmaps for dendrite suppression in next generation lithium-ion batteries: Toward sustainable energy solutions",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": false
+  },
+  "10.5281/zenodo.19365691": {
+   "title": "New Frontiers in Solid-State Materials Chemistry: Designing Next-Generation Inorganic Compounds",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/batteries10010029": {
+   "title": "Advancements and Challenges in Solid-State Battery Technology: An In-Depth Review of Solid Electrolytes and Anode Innovations",
+   "year": 2024,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.3390/technologies14120819": {
+   "title": "Plasma Technologies for the Fabrication of Solid-State Lithium-Ion Electrolytes: A Review",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d5mh01525a": {
+   "title": "Machine learning pipelines for the design of solid-state electrolytes",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d5eb00244c": {
+   "title": "Band alignment and interfacial electrostatics: unraveling the dynamic space charge layer in all-solid-state batteries",
+   "year": 2026,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  },
+  "10.1039/d4ee04927f": {
+   "title": "Nitride solid-state electrolytes for all-solid-state lithium metal batteries",
+   "year": 2025,
+   "query_ids": [
+    "oa3"
+   ],
+   "abstract_in_metadata": true
+  }
+ }
+}

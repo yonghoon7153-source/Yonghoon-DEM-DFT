@@ -1,0 +1,45 @@
+HB offline checks before packaging. The final SHA256SUMS is also checked on replay.
+Linux, unmodified original reader and all default probes
+rc 0
+platform: Linux 3.12.3
+packages: [('numpy', '2.5.3'), ('scipy', '1.18.1')]
+OK snapshot files: 76
+OK active decisions / section 4 / card & machine
+OK recalc
+OK arrangements
+OK thresholds
+OK geometry
+OK decision_probes
+OK author reread: 잡 22 · 가장 큰 힘 0.0168 eV/Å · W 0.4223 eV · 가장 큰 차 4.7e-07 eV
+OK author replay: arrangement_bound
+OK native unmodified read, byte-identical: dbf4bcff871f185fafc7d4040922d23e78e7de400facc6bc39a314a29d922d4b
+PASS HB pre-run review reproduction only. No metal calculations.
+
+Windows, complete run including the lattice-only scale replay
+platform: Windows 3.13.17
+packages: [('numpy', '2.5.5'), ('scipy', '1.18.1')]
+OK snapshot files: 76
+OK active decisions / section 4 / card & machine
+OK recalc
+OK arrangements
+OK thresholds
+OK geometry
+OK decision_probes
+OK author reread: 잡 22 · 가장 큰 힘 0.0168 eV/Å · W 0.4223 eV · 가장 큰 차 4.7e-07 eV
+OK author replay: arrangement_bound
+OK author replay: arrangement_scale
+Windows native relpath mismatch expected. Portable read and recheck already exercised in decision_probes.
+PASS HB pre-run review reproduction only. No metal calculations.
+
+Windows, standalone --core
+platform: Windows 3.13.17
+packages: [('numpy', '2.5.5'), ('scipy', '1.18.1')]
+OK snapshot files: 76
+OK active decisions / section 4 / card & machine
+OK recalc
+OK arrangements
+OK thresholds
+OK geometry
+OK author reread: 잡 22 · 가장 큰 힘 0.0168 eV/Å · W 0.4223 eV · 가장 큰 차 4.7e-07 eV
+OK author replay: arrangement_bound
+PASS HB pre-run review reproduction only. No metal calculations.

@@ -1,0 +1,11 @@
+    while :; do
+      [ -e "$R/STOP" ] && fin PAUSED "잠깐 멈춤 — 시작 줄로 이어 돈다"
+      s=$(drv next 2>> "$G/err.log") || fin STOPPED "다음 할 일을 못 정했다 — ${s:-$(tail -n 1 "$G/err.log")}"
+      [ "$s" = "$last" ] && same=$((same + 1)) || same=0; last=$s; m=9; [[ $s == DFT* ]] && m=25          # DFT 는 도구가 잡마다 세어 멈춘다 (6 시간 조각 여덟 · 탈 난 것 열) — 여기는 그 바깥의 마지막 울타리
+      [ $same -ge $m ] && fin STOPPED "같은 자리에서 $((same + 1)) 번 되풀이했다 ($s)"
+      case "$s" in STOP*) fin STOPPED "${s#STOP }";; END*) fin END "${s#END }";; UMA*|DFT*) ;; *) fin STOPPED "모르는 답 ($s)";; esac
+      t0=$(date +%s)
+      until gpu_free; do
+        [ -e "$R/STOP" ] && fin PAUSED "잠깐 멈춤 — 시작 줄로 이어 돈다"
+        [ $(( $(date +%s) - t0 )) -ge 21600 ] && fin STOPPED "GPU 가 6 시간 동안 안 비었다 — $GPU_WHY"
+        echo "GPU 가 비기를 기다린다 — $GPU_WHY" > "$G/now.txt"; sleep "${GPU_POLL:-60}"

@@ -1,0 +1,217 @@
+Total litdb/papers/*.md files: 279
+
+Cited slugs in estimand + result (21):
+  adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite  exists=True
+  banik2022_substitutions_oxidative_stability_argyrodite                      exists=True
+  han2026_low_cost_oxysulfide_argyrodite_li2o_li3po4_composite_moisture_ncm811 exists=True
+  hartel2024_transition_metal_substitution_argyrodite_structure_transport     exists=True
+  he2019_dft_for_battery_materials_review                                     exists=False
+  jain2011_formation_enthalpies_mixing_gga_ggau_calibration                   exists=False
+  jang2023_zno_cosubstitution_argyrodite                                      exists=True
+  jiang2022_se_doped_lpscl_high_throughput_dft                                exists=True
+  jung2026_sio2_cosubstitution_mechanical_argyrodite                          exists=True
+  li2024_inf3_argyrodite_ultrathin_film                                       exists=True
+  park2026_oxygen_induced_li_intercage_conduction                             exists=False
+  richards2016_interface_stability_pseudobinary                               exists=True
+  schwietert2021_intrinsic_vs_decomposition_window_sse                        exists=False
+  seol2023_ga_substitution_li6ps5cl_moisture_stability                        exists=True
+  toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent               exists=True
+  wang2025_electronic_localization_yo_argyrodite                              exists=True
+  xiao2020_interface_stability_ssb_review                                     exists=True
+  xu2026_ndo_codoping_argyrodite                                              exists=True
+  yang2025_lao_dualdoping_argyrodite_lacl3                                    exists=True
+  zhu2015_esw_grand_potential_origin                                          exists=False
+  zhu2016_first_principles_interface_stability_assb                           exists=True
+
+=== VERIFYING EXACT LINE CITATIONS ===
+  [estimand.표] toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent.md:65
+    claimed: 식 Li6−aM(a/n)PS5Cl
+    actual L65: | toan2024_ac_conductivity_mechanochemical_li6ps5cl_multivalent | Ba | BaCl2 + Li2S · P2S5 · LiCl | Li5.94Ba0.03PS5Cl | 0.03 ([카드 산술] a/n = 0.06/2 · 5.94 + 2×0.03 = 6.000) | Li 자리 — 식 Li6−aM(a/n)PS5Cl · "aliovalent substitution of Li+ with multivalent cations" (p.1). 저자의 근거: a0 9.8347 Å (−0.0054) · d 감소 · ε 0.00460 (Table 1) · 점유 정련 · NMR 없음 | Li 만 줄어듦 (6 → 5.94) · S 5 · Cl 1 그대로 (염화물이 들여온 Cl 0.06 만큼 LiCl 을 0.94 로 줄여야 식이 맞음 [카드 산술] · 실제로 단 양은 [미확인]) · O · F 없음 | 1 | Pulverisette 7 · 550 rpm 20 h · 지르코니아 45 mL · 5 mm 공 ≈30 g · 공/분말 ≈15 · 한 번에 2.000 g · 건조 Ar (p.2) | 열처리 없음 ("without further heat treatment" · p.2) | Fig. 1b (아래에서 둘째) | 본문: 표시 없음 ("No impurity was detected" · p.2) / 그림: 표시 없음 (● Argyrodite 만) | 해당 없음 | 27.2° 뚜렷한 작은 봉우리 (잡음의 ≈6.5 배 · Li2S 111 자리 27.0° 와 겹침 · 상 이름은 단정하지 않음 · 같은 그림 무치환에서는 못 가름) · 그 밖 (LiCl 34.9 · 50.2° 자리 포함) 없음 · 본 범위 10–60° | "The a0 values of Li5.94M0.06/n^nPS5Cl (M^n = Mg2+, Ca2+, Ba2+, Zn2+, Al3+, Y3+) were close to each other." (p.4) |
+  [estimand.표] jang2023_zno_cosubstitution_argyrodite.md:37
+    claimed: **Li₆₋₂ₓZnₓPS₅₋ₓOₓCl**
+    actual L37: | 조성 | **Li₆₋₂ₓZnₓPS₅₋ₓOₓCl**, x = 0 / 0.025 / 0.05 / 0.075 / 0.1 · 최적 **x = 0.025 = Li₅.₉₅Zn₀.₀₂₅PS₄.₉₇₅O₀.₀₂₅Cl** ("LPSCl-ZnO") |
+  [estimand.표] hartel2024_transition_metal_substitution_argyrodite_structure_transport.md:37
+    claimed: T5 (48h · Li 자리) 만
+    actual L37: | Zn 자리 (정련) | T5 (48h · Li 자리) 만 | T5 (48h · Li 자리) 만 |
+  [estimand.표] seol2023_ga_substitution_li6ps5cl_moisture_stability.md:59
+    claimed: P 자리 (Ga3+ → P5+ · Li +2x)
+    actual L59: | seol2023_ga_substitution_li6ps5cl_moisture_stability | Ga | Li2S · P2S5 · LiCl · Ga2S3 | Li6+2xGaxP1-xS5Cl (x = 0.013) · 개별 식은 안 적음 → Li6.026Ga0.013P0.987S5Cl [카드 산술] | 0.013 | P 자리 (Ga3+ → P5+ · Li +2x) — 화학식과 전구체 바꿈 (P2S5 → Ga2S3) 으로 둔 가정 · 정련 · 격자 상수 · NMR 없음 | S 총수 5 그대로 (Ga2S3 의 S x × 1.5 + Li2S 의 S x − P2S5 의 S x × 2.5 = 0) · Cl 1 그대로 · O · F 없음 · Li2S 투입 2.513 mol/f.u. [카드 산술] | 1 | 헵탄 습식 · 유성 볼밀 (Pulverisette 5) 300 rpm 40 h (30 분 돌리고 10 분 쉼) · ZrO2 볼 3 mm · 100 ml ZrO2 통 · 원료 15 g · 뒤에 진공 건조 12 h (p.2) | 500 °C 10 h · 5 °C/min · Ar (p.2 · 식히는 법 [미확인]) | Fig. 1a (빨간 선) | 표시 없음 (그림: ○ 표지는 이 선에 없음 · 26.8° 점선은 지나감 / 본문: 'as the amount of Ga-substitution increased' 불순물 봉우리가 나오고 'unreacted Li2S' 봉우리가 차츰 커진다고만 적음 (x 를 짚지 않음 · p.3)) | 저자가 이 조성에 표시한 상 없음 | 잡음과 같은 한 계단 (≈2.6 %) 만: 14.2 · 22.0 · 25.8 (어깨) · 26.8 · 28.3 · 33.6 · 34.6 · 48.5 · 50.0 · 51.1° (±0.1°) — 못 가름 (잡음 · 해상도) · 26.8° 는 Li2S (111) 자리와 겹친다 · 36.3 · 40.7 · 55.7° 는 아지로다이트 (400) · (420) · (600) 자리 | 'However, as the amount of Ga-substitution increased, a low-intensity peak caused by impurity phases are evolved, and the intensity of the unreacted Li2S peak increased gradually.' (p.3 · 조성을 짚지 않은 문장) |
+  [MISSING FILE] estimand.표: park2026_oxygen_induced_li_intercage_conduction:39
+  [estimand.표] jang2023_zno_cosubstitution_argyrodite.md:24
+    claimed: **단독치환 대조군 0**(Zn 만 / O 만을 따로 만들지 않았다)
+    actual L24: **단독치환 대조군 0**(Zn 만 / O 만을 따로 만들지 않았다) · SI 캡션 1건은 **다른 논문(요오드계)에서 복사**돼 있다.
+  [estimand.표] jung2026_sio2_cosubstitution_mechanical_argyrodite.md:73
+    claimed: | **Si 단독** Li₆Si₀.₂₅P₀.₇₅S₅Cl |
+    actual L73: | **Si 단독** Li₆Si₀.₂₅P₀.₇₅S₅Cl | **27.79** | ≈ **990** | **+17.5 %** |
+  [estimand.표] richards2016_interface_stability_pseudobinary.md:64
+    claimed: ΔE[cₐ, c_b] = min_{x∈[0,1]}
+    actual L64: ΔE[cₐ, c_b] = min_{x∈[0,1]} { E_pd[x·cₐ + (1−x)·c_b] − x·E[cₐ] − (1−x)·E[c_b] }   (eq 2)
+  [estimand.표] xiao2020_interface_stability_ssb_review.md:106
+    claimed: **>300 meV/atom** (구동력)
+    actual L106: | 황화물 ↔ 산화물 양극 일반 | **>300 meV/atom** (구동력) | 64,65,95,105 |
+  [MISSING FILE] estimand.표: jain2011_formation_enthalpies_mixing_gga_ggau_calibration:132
+  [MISSING FILE] estimand.표: he2019_dft_for_battery_materials_review:123
+  [result.6_문헌] wang2025_electronic_localization_yo_argyrodite.md:103
+    claimed: Y2O3 를 넣은 Li6PS5Cl 이 Li 금속과 만나면 Li2S · Li3P 가 줄고 Li2O 가 보인다 (XPS)
+    actual L103: - **XPS depth(0–150 s Ar⁺)**: Li/LPSC → Li₂S(160.3/161.6 eV)·Li₃P(130.2 eV)가 깊이에 따라 **증가**(연속 분해); Li/LPSC-YO → 소량+깊이 무관, PS₄/YS₄ 피크 유지, **Li₂O 528.5 eV 검출**.
+  [result.6_문헌] wang2025_electronic_localization_yo_argyrodite.md:174
+    claimed: Y 만 · O 만 넣은 대조가 없다
+    actual L174: - **비약 2 — Y 효과와 O 효과 미분리**: Li₂O interphase는 O 도핑의 몫, "국재화"는 Y의 몫인데 **Y-only·O-only 대조 시료가 없다**. 성능 개선의 어느 몫이 어느 축인지 실험적으로 분리 불가.
+  [result.6_문헌] jiang2022_se_doped_lpscl_high_throughput_dft.md:125
+    claimed: 같은 정의의 계산에서 S 를 Se 로 바꾸면 LiCoO2 쪽 반응이 커지고 Li0.5CoO2 쪽은 그대로다
+    actual L125: | Li₆PS₅Cl | **−302.12** | −434.98 | **−99.75** | −196.86 |
+  [result.8_다음] hartel2024_transition_metal_substitution_argyrodite_structure_transport.md:37
+    claimed: | Zn 자리 (정련) | T5 (48h · Li 자리) 만 |
+    actual L37: | Zn 자리 (정련) | T5 (48h · Li 자리) 만 | T5 (48h · Li 자리) 만 |
+  [result.8_다음] adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite.md:204
+    claimed: **약함** — 점유 정련 0 · NMR 0. P 자리 가능성을 시험하지 않았다
+    actual L204: | Al³⁺ · Ga³⁺ 가 Li 자리에 들어간다 | 조성식 · 격자 상수 하나씩 · EDX 비 | **약함** — 점유 정련 0 · NMR 0. P 자리 가능성을 시험하지 않았다 |
+  [result.8_다음] seol2023_ga_substitution_li6ps5cl_moisture_stability.md:34
+    claimed: 화학식과 원료 바꿈이 근거다. 격자 상수 · 정련 · NMR · EDX 가 없고
+    actual L34: | Ga 가 P 자리에 있다는 증거는 | 화학식과 원료 바꿈이 근거다. 격자 상수 · 정련 · NMR · EDX 가 없고, Ga–S 신호 (Raman 330 cm⁻¹) 는 저자가 **불순물이 나온다고 한 x = 0.075 에서만** 배정했다 | §5 |
+  [result.8_다음] li2024_inf3_argyrodite_ultrathin_film.md:486
+    claimed: In **P4b +0.32** / Li48h −0.49 / Li24g −0.79
+    actual L486: | **S4a,b** | ★ **자리 형성에너지**: In **P4b +0.32** / Li48h −0.49 / Li24g −0.79 · F **Cl4a +0.81** / Cl4d +0.64 / PS₄-S −1.56 / InS₄-S −1.24 eV | ✅ **본 그림.** 본문 인쇄값과 완전 일치. **우리 cascade 의 M³⁺@Li_24g 규칙과 정면 충돌**(§8a) |
+  [result.8_다음] yang2025_lao_dualdoping_argyrodite_lacl3.md:72
+    claimed: frac=명목값 0.04 고정
+    actual L72: - ⚠ **Table S1 정독 판정 — "자리 결정"이 아니라 "자리 가정"**: ① **La(4b)는 P1(4b)과 좌표(0,0,0.5)·U_iso(0.0553) 완전 동일, frac=명목값 0.04 고정**; **O(16e)도 S2(16e)와 좌표(0.123621,−0.12362,0.623621)·U_iso(0.0704) 완전 동일, frac 0.06 고정** — 점유·위치·ADP 어느 것도 독립 refine되지 않은, 명목 조성을 P/S 자리에 "칠해 넣은" 모델. lab-XRD에서 La(Z=57) 정도는 보이지만 이 fit 구조로는 La@4b vs La@Li(48h) 판별 불가([Liu23] Mg 자리 논쟁과 동형). ② 템플릿 자체가 **Li₆PS₅Cl형**: Li 48h frac 0.5(=Li 6.0/f.u., 명목 5.58 아님)·cage 4a/4d Cl+S 합 1.0/f.u.(명목 Cl 1.5 미반영; Cl 4a 0.385/4d 0.615)·O frac 0.06을 16e에 두면 활자 그대로는 0.24/f.u.(명목 0.06의 4×, 점유 규약이 다르지 않는 한 내부 불일치). ③ **지표 불일치**: 본문 Rwp 4.14/Rp 2.98/a 9.823359 vs Table S1 Rwp 4.12/**Rp 5.76**/a **9.823930**. → 격자 팽창 trend만 취하고, 자리 배치는 "가정"으로 인용할 것.
+  [result.8_다음] xu2026_ndo_codoping_argyrodite.md:119
+    claimed: 점유율 정련 없이 4b-site 배정은 성립 불가
+    actual L119: - **XRD Rietveld 정련: 본문 없음 · SI 없음.** 격자상수 a, 점유율, R-factor가 논문 전체에 단 하나도 없다. 점유율 정련 없이 4b-site 배정은 성립 불가.
+  [result.onset_문헌] han2026_low_cost_oxysulfide_argyrodite_li2o_li3po4_composite_moisture_ncm811.md:86
+    claimed: 어긋난다. 산화가 시작되는 전압이 2.61 에서 2.65 · 2.81 V 로 올라갔다
+    actual L86: | LSV 환원 / 산화 개시 (V vs Li/Li⁺) | 0.97 / 2.61 | 1.14 / 2.65 | 1.16 / **2.81** | 없음 |
+  [result.onset_문헌] banik2022_substitutions_oxidative_stability_argyrodite.md:67
+    claimed: P 를 Si · Ge 로, Cl 을 I 로 바꿔도 산화 전류가 오르기 시작하는 전압이 비슷하다 (탄소를 섞은 전극 · 그림 2d 를 봤다)
+    actual L67: - **🔑 결론(Fig 2d)**: 세 조성(LPSCl·Si-Li₆PS₅I·Ge-Li₆PS₅I)의 **mole-정규화 산화 전류 onset이 모두 비슷** → "**음이온도 양이온도 실효 산화 안정성을 안 바꾼다.**" LPSCl→치환 Li₆PS₅I로 창이 *급변하지 않음*.
+  [result.onset_문헌] yang2025_lao_dualdoping_argyrodite_lacl3.md:93
+    claimed: La 와 O 를 함께 넣어도 창이 뚜렷이 달라지지 않는다 (탄소 없는 셀이라 감도가 낮다)
+    actual L93: - CV 실측(SI 확인): **비대칭 Li/SE/SS(스테인리스) planar 셀, 0–5 V** — 두 곡선(LPSC vs La₀.₀₄)이 **사실상 겹침**: <~0.5 V 환원전류, ~3.3–3.7 V 부근 미세 산화 봉우리(둘 다, mA 이하). 본문 결론: **"the electrochemical stability window of the electrolyte does not exhibit a significant change after La-O co-doping"**.
+  [result.onset_문헌] wang2025_electronic_localization_yo_argyrodite.md:88
+    claimed: Y 와 O 를 함께 넣어도 산화가 시작되는 자리가 같다
+    actual L88: Li/SE/SE+C 반쪽셀 0–5 V. 산화(>2.48 V, 라벨 S²⁻→S⁰·P⁰→P⁵⁺)와 저전압 재산화(P³⁻→P⁰), 환원(<1.83 V, S⁰→S²⁻·P⁵⁺→P³⁻) 모두 LPSC-YO 전류↓. **onset 위치는 사실상 동일**(전류 크기만 차이) — "산화 안정성 개선"이 아니라 **분해 전류 감소**로 읽어야 함. 2.48 V는 우리 grand-potential 2.256 V(S-limited)+과전압과 정합(축 B①), Son2025 "<2.5 V"와도 일치.
+  [MISSING FILE] result.onset_문헌: park2026_oxygen_induced_li_intercage_conduction:123
+  [result.onset_문헌] jang2023_zno_cosubstitution_argyrodite.md:237
+    claimed: Zn 과 O 를 함께 넣은 전압 주사는 눈금이 커서 시작 전압을 못 읽는다
+    actual L237: | **산화 onset (축 B①)** | ❌ **못 준다.** CV 는 Li\|SE\|SUS **평판**(카본복합 아님)·y축이 ±300 mA·`Fig. S5` 에서 조성마다 스케일이 10× 다름 | comp1/modelc **2.256 V** (grand-potential, S²⁻-limited) | ⛔ **비교 불가.** *"ZnO 가 5 V 까지 창을 넓혔다"* 로 읽으면 안 된다 — **y축 감도가 산화전류를 볼 수 없다**(§10-(5)). [Adeli] 의 "평판 CV 함정" 사례가 하나 더 늘었다 |
+
+=== OTHER RELEVANT PAPERS IN litdb/papers/ (NOT CITED IN ESTIMAND/RESULT) ===
+  adeli2019_halide_substitution_boosting_argyrodite                           | # Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by H
+  agrawal2026_uniaxial_vs_isostatic_pressing_nmc811_lpscl_bilayer_densification | # 같은 압력에서 등방으로 누른 NMC811 / Li₆PS₅Cl 두 층 시트는 일축보다 냉간 (100–350 MPa) 에서 10–11 %, 90 °C (50–60
+  aktekin2024_operando_xps_lpscl_decomposition                                | # Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition R
+  auvergniot2017_lpscl_lco_nmc111_lmo_interface_stability_xps_auger           | # 갓 만든 볼밀 Li₆PS₅Cl 에는 Li₂S 의 XPS 신호 (160.5 eV) 가 있지만 저자는 이것을 합성에서 남은 원료로 본다. LiCoO₂ · NMC1
+  baer2026_li_metal_argyrodite_interface_stability_transport                  | # Atomistic insights into the chemical stability and ionic transport at Li-metal/Li-argyro
+  bai2020_argyrodite_review_progress                                          | # Research progress in Li-argyrodite-based solid-state electrolytes — Bai et al. (J. Mater
+  banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd | # NCA | Li₆PS₅Cl 계면 그림들의 원전 — 충전한 NCA 를 SE 와 갈아 섞으면 Ni₃S₄ · LiCl · Li₃PO₄ 가 보이고, LiNbO₃ (평
+  becker2025_li_microstructure_steel_lpscl_anode_free                         | # Microstructure of Lithium Metal Electrodeposited at the Steel|Li₆PS₅Cl Interface in “Ano
+  boger2023_thermal_conductivity_argyrodite_lgps                              | # 리튬이온 전도성 고체전해질의 열전도도 — argyrodite 4종 + LGPS 를 LFA × 공극률 계열 × 포논 계산으로 — Böger (ACS Appl. 
+  cha2024_dualcompatible_halide_ncm_lpscl_interface                           | # Stabilizing the interface between high-Ni oxide cathode and Li₆PS₅Cl for all-solid-state
+  chaney2024_two_step_sei_growth_argyrodite_li_metal                          | # Two-Step Growth Mechanism of the Solid Electrolyte Interphase in Argyrodyte/Li-Metal Con
+  chen2024_space_charge_layer_ncm_linbo3_lpscl                                | <!-- digest 표준 양식 (paper-level STANDALONE). 깊이 기준 = papers/zuo2022_chlorination_cathode_in
+  chen2025_medium_nanosized_lpscl_catholyte_size_ncm811_long_cycle            | # 볼밀로 줄인 양극 Li₆PS₅Cl 세 크기 (SEM 평균 6.32 · 0.49 · 0.25 µm) 와 탄소 없는 NCM811 양극 — 0.1C 처음 용량은 6
+  cho2025_multicompositional_argyrodite_experimental_active_learning          | # Discovering Multi-Compositional Li-Argyrodite Solid-State Electrolytes via Experimental 
+  choi2022_cl_al_codoping_li6ps5cl_argyrodite                                 | # Cl- and Al-Doped Argyrodite Solid Electrolyte Li₆PS₅Cl for All-Solid-State Lithium Batte
+  choi2025_silver_exsolution_argyrodite_anode_free                            | # Silver exsolution from Li-argyrodite electrolytes for initially anode-free all-solid-sta
+  cox2026_pressure_argyrodite_li6ps5x_halide_mixing_site_disorder_aimd_hse    | <!-- digest 초판 2026-12-18 (litdb-curator · N-182 · 정독 221 · 듀엣 세션 B7).
+  damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0                | # Li₆PS₅Cl 을 PBE0 (CRYSTAL · TZVP) 로 — 입방 F-43m 은 Γ 허수 진동 두 모드 (F1 · F2) 를 가진 **준안정** 구조 (
+  deiseroth2008_li6ps5x_argyrodite_high_li_mobility                           | # Li₆PS₅X: A Class of Crystalline Li-Rich Solids With an Unusually High Li⁺ Mobility — Dei
+  deklerk2016_diffusion_site_disorder_argyrodite                              | # Diffusion Mechanism of Li Argyrodite Solid Electrolytes for Li-Ion Batteries and Predict
+  diaz2024_lpscl_in_situ_tem_afm_li_plating_crack_threshold_force             | # Li₆PS₅Cl 표면 흠에 Li 를 도금하며 TEM 안에서 균열과 힘을 함께 본 논문 — 잰 것은 Li 이 탐침을 미는 힘 (33 · 34 nN) 이고 균열을
+  dixit2022_afm_adhesion_lps_lpscl_pellet_polymer_composite_surfaces          | # Li₆PS₅Cl 과 Li₃PS₄ 펠릿 겉에서 AFM 탐침을 떼는 힘은 중앙값 약 22 · 24 nN 로 이 자료로는 가를 수 없고, 탐침 재질 · 교정 방법 
+  doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density            | # 단결정 NMC83 (LiNbO₃ 코팅 · D50 3.4 µm) + 자체 밀링 Li₆PS₅Cl (1–5 µm) + Super C65 = 70 : 27.5 : 2
+  du2022_lmro_lpscl_reversible_redox_assb                                     | # High-Energy and Long-Cycling All-Solid-State Lithium-Ion Batteries with Li- and Mn-Rich 
+  duan2023_operando_sem_lpscl_cracking_li_filament_al2o3_fiber                | # Li₆PS₅Cl 분리막의 균열은 Li 를 도금할 때 전류가 몰린 표면과 Li 계면 근처에서 생기는 것이 직접 보였고, "보이드에서 시작한다" 는 말은 단락 뒤
+  fadillah2026_fluoropyridine_molecular_coating_lpsclbr_li_metal_nmc811       | # 3-플루오로피리딘 2.5 wt% 로 LPSClBr 가루를 입히면 — Li 쪽 (단락 전류 · 수명 · Li 소모) 과 탄소가 닿는 고전압 쪽이 함께 좋아지고 
+  fadillah2026_li_opa_phosphonic_acid_coating_lpsclbr_humidity_li_metal       | # Molecular Surface Engineering of Sulfide Electrolytes with Enhanced Humidity Tolerance f
+  faka2026_particle_size_consolidation_strain_lpscl                           | # 입경 분포 (D50 4 · 11 · 20 · 40 µm, AMG) 가 Li₆PS₅Cl 압밀 · 격자 변형 · σ_ion 에 미치는 영향 — in situ 가압
+  fang2022_argyrodite_transport_beyond_paddlewheel                            | # Argyrodite-type advanced lithium conductors and transport mechanisms beyond paddle-wheel
+  feng2020_li_deficient_argyrodite_cl_disorder                                | # Enhanced ion conduction by enforcing structural disorder in Li-deficient argyrodites Li₆
+  gao2027_mechanical_strain_li_transport_lpscl_aimd_bif                       | <!-- digest 초판 2026-12-18 (litdb-curator · N-165 · 정독 NN 204 · git 미사용 — 커밋은 메인 세션).
+  hartel2026_reaction_current_distribution_high_loading_ncm83_argyrodite_operando_hexrd | # 전도도가 세 배 높은 SE 를 쓴 두꺼운 양극이 첫 충전 뒤쪽에서 두께 방향으로 더 고르게 반응했고, 이 차례는 δ (회로를 닫는 순간의 반응 분포를 말하는 
+  hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode     | # 수평 고전단 믹서 (칼날 5000 → 25,000 rpm · 팔 100 rpm · 30 min · 30 g) 로 LiNbO₃ 1 wt% 코팅 NCM523 (4
+  hayashi2025_wip_temperature_void_xct_wet_process_ncm111_lpscl_cathode       | # 슬러리 도포 LiNbO₃ 코팅 NCM111 + Li₆PS₅Cl 복합 양극 시트 (74 : 23 : 3 wt% · 바인더 · 아세틸렌 블랙 · Al 박 · 도포
+  hayashi2026_wip_holding_time_ncm111_lpscl_cathode_void_xct_eis              | # 온간 등방 가압 (600 MPa · 150 °C) 의 유지 시간을 1 → 60 초로 늘리면 방전 용량이 약 80 → 125 mAh/g 으로 늘고 임피던스 첫 
+  he2026_cryo4dstem_chloride_migration_moisture_argyrodite                    | # Visualizing surface-reaction-driven chloride migration and cascading failure in sulfide 
+  herbert2024_oxysulfide_glass_se_nanoindentation_length_scale_rate_creep     | # 용융 급랭한 황화물 · 산황화물 유리 (70Li₂S·(30−x)P₂S₅·xP₂O₅ · x 0 · 2 · 5) 를 1 µm 까지 누르고 30 초 멈추면 압입 깊
+  hu2024_amorphous_lif_coating_lco_lpscl_interface                            | # Impact of Amorphous LiF Coating Layers on Cathode-Electrolyte Interfaces in Solid-State 
+  hu2027_stochastic_gamma_random_field_czm_interface_decohesion_nmc811_lpscl_cathode_stress_degradation | # 2D 확률 연속체 (Gamma 무작위장 · KL 전개) + 결합 영역 (CZM) 계면 박리로 NMC811 | Li₆PS₅Cl 복합 양극의 사이클 용량 감소를 
+  hwang2024_sn_substituted_argyrodite_air_stability_li_metal                  | # Synergistic Effect of Sn-Substituted Argyrodite Solid Electrolyte with Enhanced Air Stab
+  hyun_han_argyrodite_moisture_degradation_design_principles                  | # Elucidation of degradation mechanism of a Li-argyrodite solid electrolyte against moistu
+  islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell            | # Microstructure-Resolved Impedance Modeling of Solid-State Batteries — Li/Li₆PS₅Cl/Li 대칭셀
+  jang2025_thioarsenate_argyrodite_mlip_mechanism                             | # Mechanistic insights into superionic thioarsenate argyrodite solid electrolytes via mach
+  jeon2026_concerted_li_motion_argyrodite_assi                                | # Unraveling the concerted motion of Li ions in argyrodite Li₆₊ₓAs₁₋ₓSiₓS₅I solid electrol
+  jun2022_argyrodite_ion_cage_size_descriptor                                 | # Designing a descriptor for the computational screening of argyrodite-based solid-state s
+  kang2023_sn_substituted_li6ps5cl_interfacial_atmospheric_stability          | # Sn-Substituted Argyrodite Li₆PS₅Cl Solid Electrolyte for Improving Interfacial and Atmos
+  kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact              | # 메카노퓨전 (MF) 으로 NCM811 위에 Li₆PS₅Cl 껍질 (80:20 ≈500 nm · 90:10 ≈350 nm) 을 만들면 같은 SE 총량에서 SE 
+  kim2024_mtp_argyrodite_disorder_gb                                          | # Highly reliable and large-scale simulations of promising argyrodite solid-state electrol
+  kim2025_halogen_rich_argyrodite_42_compositions_elastic_modulus_map         | # Cl · Br 비를 바꾼 SE 42 조성의 초음파 탄성계수 — 500 °C 열처리 가루 펠릿 (454 MPa) 의 E 는 14.8–21.6 GPa · Br 이
+  kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl       | # 양극에 섞은 Li₆PS₅Cl 의 입경만 바꾼 건식 NMC811 후막 양극 — 가장 작은 nano (D50 ≈0.4 µm) 가 0.05–1 mA/cm² 모든 전
+  kim2026_iccf_molten_salt_sei_lpscl_sheet                                    | # Ion-Conducting Cavity Filler Enabling In-Situ Formation of SEI in Sulfide-Based Solid El
+  kim2026_li_argyrodite_sei_reactive_md                                       | # Deciphering Li₂S-like SEI Formation Mechanism at Li/Argyrodite Anodic Interfaces via Lar
+  kim2026_moisture_surface_degradation_lpscl_dryroom                          | # Moisture-induced surface degradation mechanism of argyrodite Li₆PS₅Cl under dry-room con
+  kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl              | # An efficient forgetting-aware fine-tuning framework for pretrained universal machine-lea
+  kong2027_phase_field_multi_mechanism_chemomech_damage_nmc811_lpscl_cathode_viscoplastic_interface | # 건식 공정 NMC811 / Li₆PS₅Cl 다공 복합 양극의 다중 기구 화학-기계 손상 — 2D 평면 변형 COMSOL phase-field (AT-2 · l
+  korjus2025_lpscl_densification_multiscale_insitu_xct_eis_qens               | # 순수 Li₆PS₅Cl (NEI) 을 누른 채 (in situ · 76.2 → 510 MPa) 싱크로트론 μ-CT + EIS 로 본 '냉간 소결' — 큰 (2 
+  kraft2017_lattice_polarizability_argyrodite_Li6PS5X                         | # Influence of Lattice Polarizability on the Ionic Conductivity in the Lithium Superionic 
+  lai2025_haml_li_metal_lpscl_interface_doping_seFO                           | # Machine-learning-accelerated mechanistic exploration of interface modification in lithiu
+  larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity          | # 150 °C 열간 가압 압밀 (hot-press compaction) 한 Li₆PS₅Cl 펠릿의 σ_ion 이 작동압 0.12–8 MPa 에서 거의 불변 (≈
+  lee2024_multicomponent_argyrodite_mixed_oxidation_mtp                       | # Design of multicomponent argyrodite based on a mixed oxidation state as promising solid-
+  lee2025_corolling_dryprocess_lpscl_ptfe                                     | # Co-rolling dry-process로 만든 박막 LPSCl SSE — robust 계면 + 저압(2 MPa) 작동 — Lee (Nat. Commun. 2
+  lee2025_heckel_argyrodite_powder_densification_nanoindentation              | # 분말 다이 압축 (DIC 로 펀치 탄성 뺀 가압 중 높이) 의 Heckel 단계 I–III 로 아지로다이트 SE 의 소성 순위 — Li₆PS₅Cl (상용 · 
+  lee2026_lpscl_coating_thickness_ncm811                                      | <!-- digest 표준 양식 (paper-level STANDALONE). 깊이 기준 = papers/zuo2022_chlorination_cathode_in
+  lee2026_mechanical_halogen_argyrodite_drycoating                            | # Beyond Electrochemistry: Tailoring Mechanical Properties of Halogen-Substituted Argyrodi
+  lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm               | # Polymer-Modified Li₆PS₅Cl Solid Electrolyte for Stable High-Voltage Operation of All-Sol
+  li2025_cubr2_dualdoping_argyrodite                                          | # Engineering High-Performance Argyrodite Sulfide Electrolytes via Metal Halide Doping for
+  li2025_lpscl_temperature_effects_thermal_expansion_surface_dpmd             | <!-- digest 초판 2026-12-21 (litdb-curator · N-185 · 정독 224 · 듀엣 세션 A2).
+  liang2025_quasilayered_argyrodite_li_migration                              | # Unraveling Lithium-Ion Migration Mechanisms in Novel Quasi-Layered Argyrodite Solid Elec
+  lin2025_submicron_lpscl_cathode_li_kinetics                                 | # Sub-micrometer Li6PS5Cl regulated cathodic Li kinetics in sulfide based all-solid-state 
+  liu2022_cl_crystallization_interface_argyrodite                             | # Revealing the Impact of Cl Substitution on the Crystallization Behavior and Interfacial 
+  liu2025_undecanethiol_surface_lubrication_densification_lpscl_pellet_porosity | # 1-undecanethiol (티올) 로 코팅한 Li₆PS₅Cl 의 압밀 — 375 MPa 펠릿 기공 10.9 → 1.7 % 라고 보고했지만 그림의 평균은 2
+  liu2026_ccto_colossal_dielectric_interlayer_dry_lpscl                       | # Colossal-dielectric cathode interface engineering enables interfacial stability in dry-p
+  liu2026_li_in_s_composite_foil_built_in_field_li_lpscl                      | # Li-In-S composite foil with built-in electric fields to stabilize Li/Li₆PS₅Cl interface 
+  liyaru_gaf3_codoping_argyrodite                                             | # Dual-Functional Ga/F Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithiu
+  mistry2026_slei_argyrodite_ionic_liquid_quasi_solid_lis                     | # Solid–liquid electrolyte interphases in quasi-solid-state lithium–sulfur batteries with 
+  nadernia2026_dry_mechanochemical_linbo3_coating_hebm_ncm811_lpscl_cathode   | # 고에너지 볼밀 (HEBM · Retsch Emax 1200 rpm) 로 NCM811–Li₆PS₅Cl 복합양극을 건식으로 만들고 LiNbO₃ (LNO) 를 세 
+  ning2021_plating_induced_cracking_spallation_transverse_lpscl_xct           | # Li₆PS₅Cl 소결 펠릿에 Li 를 도금하면 겉면 가까이가 구덩이 꼴로 쪼개지고 거기서 횡단 균열이 반대 전극까지 간 뒤에도 단락이 없다 — 균열 속 회색값
+  ohno2020_interlab_ionic_conductivity_argyrodite                             | # 황화물 SE 이온전도도는 실험실마다 얼마나 다른가 — 같은 배치 argyrodite 5종 × 8개 데이터셋 round robin — Ohno (ACS Ener
+  ou2024_lpscl_bulk_grain_boundary_diffusion_mtp_quality_level_active_learning | # Atomistic modeling of bulk and grain boundary diffusion in solid electrolyte Li₆PS₅Cl us
+  pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode                        | # Synergistic Dual-Phase Li-Ga/LiI Interphase Decouples Ionic and Electronic Transport in 
+  park2025_lidfp_coating_reaction_heterogeneity_digital_twin_ncm622_lpscl     | # Interfacial chemistry-driven reaction dynamics and resultant microstructural evolution i
+  pustorino2025_lpscl_bulk_surface_mechanical_electronic_li_filament          | # Mechanical and Electronic Properties of Bulk and Surface Li₆PS₅Cl Argyrodite: First-Prin
+  qian2026_decanoate_coating_lpscl_moisture_interface                         | # Enabling Moisture and Interfacial Stability in Sulfide Solid Electrolytes via a Processa
+  rao2011_argyrodite_se_studies_bvse                                          | # Studies of lithium argyrodite solid electrolytes for all-solid-state batteries — Rao & A
+  rao2025_iodide_argyrodite                                                   | # Iodide-substituted halide-rich lithium argyrodite solid electrolytes with improved perfo
+  schubert2026_pouch_vs_press_cell_low_stack_pressure_ncm82_lpscl_three_electrode | # 같은 재료라도 셀 꼴이 낮은 압력의 수명을 가른다 — NCM82 · Li₆PS₅Cl · In/InLi 셀을 1 MPa 에서 1C 로 100 회 돌리면 시트 파
+  schubert2026_pressure_dependence_charge_transport_ncm82_lpscl_composite_cathode | # 375 MPa 로 미리 누른 NCM82 + Li₆PS₅Cl 양극 (70 : 30 wt · 탄소 없음) 은 빼지 않고 50 MPa 로 내리면 전자 유효 전도도만
+  schuster2026_cip_wip_lpscl_separator_pore_connectivity_dendrite             | # 상용 Li₆PS₅Cl (d50 5 µm) 분리막을 **등방 가압 (isostatic densification)** — CIP 130–400 MPa (45 분)
+  shanbhag2026_zn_incorporation_li6ps5x_argyrodite                            | # Effect of Zinc Incorporation on the Structure, Conductivity and (Electro)chemical Stabil
+  shi2026_argyrodite_stack_pressure_viscoplastic_deformation                  | # Stack pressure effects and viscoplastic deformation in argyrodite solid-state electrolyt
+  shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite                   | # Function-Decoupled Dual-Anion Doping via Site-Preferential Regulation Enables High-Perfo
+  song2025_porous_argyrodite_modulus_fracture_toughness                       | # 다공(porosity 13 %) Li₆PS₅Cl 펠릿의 **벌크 영률 4.7 ± 1.1 GPa · 파괴인성 K_Ic 0.17 ± 0.03 MPa·m^½** —
+  stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity               | # 후막 (≈110 µm) **무탄소** NMC111–Li₆PS₅Cl 복합양극의 **두께 방향 리튬화 기울기** — operando 에너지분산 X 선 회절 (ED
+  strauss2020_conductive_additive_argyrodite_ssb_cycling                      | # 같은 1 wt% 도전재라도 LiNbO₃ 코팅 NCM622–Li₆PS₅Cl 펠릿에서 Super C65는 무첨가보다 방전용량과 율특성을 높이고, Ketjenbla
+  sundar2025_oxide_coating_screening_lpscl                                    | # Computationally-Guided Development of Sulfide Solid Electrolyte Powder Coatings — Sundar
+  taklu2021_cucl_dualdoping_air_stability_argyrodite                          | # Dual CuCl doped argyrodite superconductor to boost interfacial compatibility and air sta
+  thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography           | # 초고압 (≈3.8 GPa) in situ 치밀화 — 비정질 Li₃PS₄ (LPS) 와 결정 Li₆PS₅Cl (LPSCl): 파리–에든버러 프레스 (UToPEC
+  torii2025_lpscl_mechanical_anisotropy_dft                                   | # First-Principles Investigation of Mechanical Properties and Anisotropy of Argyrodite Li₆
+  tron2023_lpscl_ccd_ambient_pressure                                         | # 상압 (스택압 0.20–0.28 MPa) Li/Li₆PS₅Cl/Li 대칭셀의 임계 전류 밀도 (CCD) — 셀 지그 · 전해질 두께 · Li 원천이라는 '숨은
+  tron2023_rational_cathode_composite_optimization_lpscl                      | # Rational Optimization of Cathode Composites for Sulfide-Based All-Solid-State Batteries 
+  vazquezmercado2026_granular_creep_strain_rate_lpscl_separator_dem_xct       | # 500 MPa 로 다 누른 Li₆PS₅Cl 펠릿을 ≈10 MPa 로 한 번 더 눌렀다 뺄 때 천천히 (5.5 × 10⁻⁵ s⁻¹) 하면 CCD 가 ≈3 배 ·
+  wang2020_br_rich_argyrodite_fast_ion_conduction_origin                      | # Fast Ion Conduction and Its Origin in Li₆₋ₓPS₅₋ₓBr₁₊ₓ — Wang et al. (*Chem. Mater.* **20
+  wang2024_hot_pressed_lpscl_pressure_invariant_conductivity                  | # 열간 가압 (hot pressing) 한 Li₆PS₅Cl 단독 펠릿 — 가압 온도 20–200 °C · 압력 150–450 MPa · 분말 질량 스윕의 겉보기
+  wang2026_interface_stability_kinetics_sulfide_assb                          | # Interface Stability and Kinetics of Sulfide Electrolytes in all-Solid-State Batteries — 
+  warren2026_liquid_phase_thiophosphate_lpscl_synthesis                       | <!-- digest 표준 양식 (paper-level STANDALONE) · 깊이 기준 = papers/zuo2022_chlorination_cathode_i
+  wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite                        | # Unraveling the LiNbO₃ coating layer on battery performances of lithium argyrodite-based 
+  wu2026_ta_argyrodite_selfpassivating                                        | # High-Conductivity Argyrodite Electrolyte with Self-Passivating Stability for Single-Elec
+  xiao2019_cathode_coating_screening                                          | # Computational Screening of Cathode Coatings for Solid-State Batteries — Xiao/Miara/Wang/
+  xu2026_hydroxyl_regulated_cellulose_binder_zn                               | # Hydroxyl chemistry regulation of cellulose biopolymers for aqueous zinc battery binders 
+  xu2026_offstoich_composite_lpsc_highvoltage                                 | # Locally off-stoichiometric composite-phase reconstruction of argyrodite sulfide electrol
+  yadav2021_lpscl_sieved_psd_impedance_tortuosity                             | # 체 분급한 Li₆PS₅Cl (Ampcera 0.5–150 µm → <20 · 20–50 · 50–150 µm) 의 입도 등급이 순수 SE 이온 전도 · 복합양
+  yu2025_cng_host_suppress_argyrodite_oxidation_lis                           | # Suppressing argyrodite oxidation by tuning the host structure for high-areal-capacity al
+  yun2026_thick_cathode_kinetic_bottleneck_hybrid_catholyte_lzc_lpsc16        | # ⭐우리-랩 — Deciphering and Mitigating Kinetic Bottlenecks in Thick Cathodes for All‐Solid‐S
+  zhang2020_al_substitution_li6ps5br_argyrodite                               | # Enhancing ionic conductivity of solid electrolyte by lithium substitution in halogenated
+  zhang2026_contouring_li_lpscl_interface_voiding_discharge                   | # Contouring mitigates voiding at the lithium/ceramic electrolyte interface on discharging
+  zhang2026_odoping_argyrodite_o2_co2_dry_air                                 | # Argyrodite Sulfide Electrolytes with Dry Atmospheric Stability for All-Solid-State Lithi
+  zhang2026_se_particle_size_d50_d90_ratio_lpscl_li_metal_assb                | # 자일렌 모래 분쇄로 만든 Li₆PS₅Cl 여섯 등급을 단결정 고니켈 양극에 넣은 Li 금속 셀 — 가장 작은 등급이 가장 좋은 것은 아니다: D50 이 5.9
+  zhao2021_hecs_descriptors_argyrodite_activation_energy                      | # Machine learning prediction of activation energy in cubic Li-argyrodites with hierarchic
+  zhou2019_solvent_engineered_argyrodite_li6ps5x_conductivity                 | # 용매 공학 (THF + 에탄올) 액상 합성 Li₆PS₅X (X = Cl · Br · I) · Li₆PS₅Cl₁₋ₓBrₓ · Li₆₋ᵧPS₅₋ᵧCl₁₊ᵧ — 냉

@@ -1,0 +1,2923 @@
+{
+ "draws": [
+  {
+   "draw": 0,
+   "max_grid_abs_error_eV": 4.99935e-07,
+   "minimum_lower_bound_eV": [
+    0.01721242467277262,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 1,
+   "max_grid_abs_error_eV": 4.99077e-07,
+   "minimum_lower_bound_eV": [
+    0.009892992559737412,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 2,
+   "max_grid_abs_error_eV": 4.98673e-07,
+   "minimum_lower_bound_eV": [
+    0.014063795697391468,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 3,
+   "max_grid_abs_error_eV": 4.99771e-07,
+   "minimum_lower_bound_eV": [
+    0.011954793357431992,
+    "MnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 4,
+   "max_grid_abs_error_eV": 4.98509e-07,
+   "minimum_lower_bound_eV": [
+    0.010212297409680104,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 5,
+   "max_grid_abs_error_eV": 4.99758e-07,
+   "minimum_lower_bound_eV": [
+    0.010253050747862424,
+    "Ag2O",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 6,
+   "max_grid_abs_error_eV": 4.98839e-07,
+   "minimum_lower_bound_eV": [
+    0.013494795355619038,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 7,
+   "max_grid_abs_error_eV": 4.99954e-07,
+   "minimum_lower_bound_eV": [
+    0.008867443693094335,
+    "CoO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 8,
+   "max_grid_abs_error_eV": 4.95865e-07,
+   "minimum_lower_bound_eV": [
+    0.010621342699386416,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 9,
+   "max_grid_abs_error_eV": 4.98801e-07,
+   "minimum_lower_bound_eV": [
+    0.016661119286182746,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 10,
+   "max_grid_abs_error_eV": 4.99409e-07,
+   "minimum_lower_bound_eV": [
+    0.013820316661584342,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 11,
+   "max_grid_abs_error_eV": 4.99397e-07,
+   "minimum_lower_bound_eV": [
+    0.01312770386948281,
+    "Ag2O",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 12,
+   "max_grid_abs_error_eV": 4.99809e-07,
+   "minimum_lower_bound_eV": [
+    0.009545773836459936,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 13,
+   "max_grid_abs_error_eV": 4.98569e-07,
+   "minimum_lower_bound_eV": [
+    0.011285705829311432,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 14,
+   "max_grid_abs_error_eV": 4.97763e-07,
+   "minimum_lower_bound_eV": [
+    0.010866082198236704,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 15,
+   "max_grid_abs_error_eV": 4.98805e-07,
+   "minimum_lower_bound_eV": [
+    0.014663240072751771,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 16,
+   "max_grid_abs_error_eV": 4.99644e-07,
+   "minimum_lower_bound_eV": [
+    0.011124180953407725,
+    "ZnO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 17,
+   "max_grid_abs_error_eV": 4.9919e-07,
+   "minimum_lower_bound_eV": [
+    0.011607323828278115,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 18,
+   "max_grid_abs_error_eV": 4.97647e-07,
+   "minimum_lower_bound_eV": [
+    0.009682936460495117,
+    "CoO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "V2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 19,
+   "max_grid_abs_error_eV": 4.99992e-07,
+   "minimum_lower_bound_eV": [
+    0.01373094727735813,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 20,
+   "max_grid_abs_error_eV": 4.99751e-07,
+   "minimum_lower_bound_eV": [
+    0.008947465746068528,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 21,
+   "max_grid_abs_error_eV": 4.99849e-07,
+   "minimum_lower_bound_eV": [
+    0.012470785511208504,
+    "ZnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 22,
+   "max_grid_abs_error_eV": 4.99612e-07,
+   "minimum_lower_bound_eV": [
+    0.010529617830848048,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 23,
+   "max_grid_abs_error_eV": 4.99391e-07,
+   "minimum_lower_bound_eV": [
+    0.011302367559089976,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 24,
+   "max_grid_abs_error_eV": 4.9982e-07,
+   "minimum_lower_bound_eV": [
+    0.0136244030981868,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 25,
+   "max_grid_abs_error_eV": 4.98377e-07,
+   "minimum_lower_bound_eV": [
+    0.0093580367905155,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 26,
+   "max_grid_abs_error_eV": 4.98802e-07,
+   "minimum_lower_bound_eV": [
+    0.009229852454922804,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "V2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 27,
+   "max_grid_abs_error_eV": 4.98347e-07,
+   "minimum_lower_bound_eV": [
+    0.01183602790269589,
+    "Ag2O",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 28,
+   "max_grid_abs_error_eV": 4.97514e-07,
+   "minimum_lower_bound_eV": [
+    0.011277101981803317,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 29,
+   "max_grid_abs_error_eV": 4.99125e-07,
+   "minimum_lower_bound_eV": [
+    0.010009010293344334,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 30,
+   "max_grid_abs_error_eV": 4.98414e-07,
+   "minimum_lower_bound_eV": [
+    0.013103949830783668,
+    "CoO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 31,
+   "max_grid_abs_error_eV": 4.98319e-07,
+   "minimum_lower_bound_eV": [
+    0.009684530205637976,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 32,
+   "max_grid_abs_error_eV": 4.97521e-07,
+   "minimum_lower_bound_eV": [
+    0.012778586512703916,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 33,
+   "max_grid_abs_error_eV": 4.98497e-07,
+   "minimum_lower_bound_eV": [
+    0.010345587887025887,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 34,
+   "max_grid_abs_error_eV": 4.98247e-07,
+   "minimum_lower_bound_eV": [
+    0.013286842268874999,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 35,
+   "max_grid_abs_error_eV": 4.98297e-07,
+   "minimum_lower_bound_eV": [
+    0.009790627989086698,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 36,
+   "max_grid_abs_error_eV": 4.99404e-07,
+   "minimum_lower_bound_eV": [
+    0.011297168865259444,
+    "NiO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 37,
+   "max_grid_abs_error_eV": 4.95577e-07,
+   "minimum_lower_bound_eV": [
+    0.010112736666705202,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 38,
+   "max_grid_abs_error_eV": 4.98815e-07,
+   "minimum_lower_bound_eV": [
+    0.009082680163045587,
+    "Ag2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 39,
+   "max_grid_abs_error_eV": 4.98799e-07,
+   "minimum_lower_bound_eV": [
+    0.011864615989926719,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 40,
+   "max_grid_abs_error_eV": 4.99547e-07,
+   "minimum_lower_bound_eV": [
+    0.013878494995871016,
+    "MnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 41,
+   "max_grid_abs_error_eV": 4.98586e-07,
+   "minimum_lower_bound_eV": [
+    0.010991183178118091,
+    "ZnO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 42,
+   "max_grid_abs_error_eV": 4.99059e-07,
+   "minimum_lower_bound_eV": [
+    0.013648007347839108,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 43,
+   "max_grid_abs_error_eV": 4.98168e-07,
+   "minimum_lower_bound_eV": [
+    0.01270443169945934,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 44,
+   "max_grid_abs_error_eV": 4.99438e-07,
+   "minimum_lower_bound_eV": [
+    0.010782578877347682,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 45,
+   "max_grid_abs_error_eV": 4.99265e-07,
+   "minimum_lower_bound_eV": [
+    0.012801460225820849,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 46,
+   "max_grid_abs_error_eV": 4.98525e-07,
+   "minimum_lower_bound_eV": [
+    0.013273171441203768,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 47,
+   "max_grid_abs_error_eV": 4.99408e-07,
+   "minimum_lower_bound_eV": [
+    0.010898137761753635,
+    "SrO",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 48,
+   "max_grid_abs_error_eV": 4.99553e-07,
+   "minimum_lower_bound_eV": [
+    0.011123642729017114,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 49,
+   "max_grid_abs_error_eV": 4.98827e-07,
+   "minimum_lower_bound_eV": [
+    0.009941704054055256,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 50,
+   "max_grid_abs_error_eV": 4.99953e-07,
+   "minimum_lower_bound_eV": [
+    0.012255972780224944,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 51,
+   "max_grid_abs_error_eV": 4.99897e-07,
+   "minimum_lower_bound_eV": [
+    0.008650063993658863,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 52,
+   "max_grid_abs_error_eV": 4.96528e-07,
+   "minimum_lower_bound_eV": [
+    0.013467906233850302,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 53,
+   "max_grid_abs_error_eV": 4.99146e-07,
+   "minimum_lower_bound_eV": [
+    0.012811798603969748,
+    "ZnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 54,
+   "max_grid_abs_error_eV": 4.98368e-07,
+   "minimum_lower_bound_eV": [
+    0.013296600381584422,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 55,
+   "max_grid_abs_error_eV": 4.99003e-07,
+   "minimum_lower_bound_eV": [
+    0.013040256794607075,
+    "CoO",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 56,
+   "max_grid_abs_error_eV": 4.99956e-07,
+   "minimum_lower_bound_eV": [
+    0.01162049674898158,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 57,
+   "max_grid_abs_error_eV": 4.98364e-07,
+   "minimum_lower_bound_eV": [
+    0.012498929434264783,
+    "SrO",
+    2.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 58,
+   "max_grid_abs_error_eV": 4.98968e-07,
+   "minimum_lower_bound_eV": [
+    0.009231338915400955,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 59,
+   "max_grid_abs_error_eV": 4.99242e-07,
+   "minimum_lower_bound_eV": [
+    0.011824856646810877,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 60,
+   "max_grid_abs_error_eV": 4.99764e-07,
+   "minimum_lower_bound_eV": [
+    0.012032805319208473,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 61,
+   "max_grid_abs_error_eV": 4.99769e-07,
+   "minimum_lower_bound_eV": [
+    0.0038374475742142256,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 62,
+   "max_grid_abs_error_eV": 4.98721e-07,
+   "minimum_lower_bound_eV": [
+    0.011513946800674302,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 63,
+   "max_grid_abs_error_eV": 4.99081e-07,
+   "minimum_lower_bound_eV": [
+    0.010065697808392615,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 64,
+   "max_grid_abs_error_eV": 4.99801e-07,
+   "minimum_lower_bound_eV": [
+    0.013250896725745753,
+    "ZnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 65,
+   "max_grid_abs_error_eV": 4.98427e-07,
+   "minimum_lower_bound_eV": [
+    0.012083205724441659,
+    "Ag2O",
+    2.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 66,
+   "max_grid_abs_error_eV": 4.99726e-07,
+   "minimum_lower_bound_eV": [
+    0.011047641253127072,
+    "MnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 67,
+   "max_grid_abs_error_eV": 4.97332e-07,
+   "minimum_lower_bound_eV": [
+    0.00921868222266764,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 68,
+   "max_grid_abs_error_eV": 4.99592e-07,
+   "minimum_lower_bound_eV": [
+    0.011300030405501427,
+    "Ag2O",
+    2.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 69,
+   "max_grid_abs_error_eV": 4.995e-07,
+   "minimum_lower_bound_eV": [
+    0.010521808106313424,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 70,
+   "max_grid_abs_error_eV": 4.97811e-07,
+   "minimum_lower_bound_eV": [
+    0.01139315389559703,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 71,
+   "max_grid_abs_error_eV": 4.99467e-07,
+   "minimum_lower_bound_eV": [
+    0.010387906325399432,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 72,
+   "max_grid_abs_error_eV": 4.99844e-07,
+   "minimum_lower_bound_eV": [
+    0.011725466490761782,
+    "ZnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 73,
+   "max_grid_abs_error_eV": 4.99268e-07,
+   "minimum_lower_bound_eV": [
+    0.01472128213582602,
+    "ZnO",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 74,
+   "max_grid_abs_error_eV": 4.99482e-07,
+   "minimum_lower_bound_eV": [
+    0.01347513027809688,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 75,
+   "max_grid_abs_error_eV": 4.97028e-07,
+   "minimum_lower_bound_eV": [
+    0.009751271726643584,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 76,
+   "max_grid_abs_error_eV": 4.98618e-07,
+   "minimum_lower_bound_eV": [
+    0.009900589841633556,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 77,
+   "max_grid_abs_error_eV": 4.98458e-07,
+   "minimum_lower_bound_eV": [
+    0.010239277266829272,
+    "Ag2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 78,
+   "max_grid_abs_error_eV": 4.99448e-07,
+   "minimum_lower_bound_eV": [
+    0.012269149323497874,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 79,
+   "max_grid_abs_error_eV": 4.99561e-07,
+   "minimum_lower_bound_eV": [
+    0.013751752751344215,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 80,
+   "max_grid_abs_error_eV": 4.97047e-07,
+   "minimum_lower_bound_eV": [
+    0.010361214821208997,
+    "CoO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 81,
+   "max_grid_abs_error_eV": 4.99386e-07,
+   "minimum_lower_bound_eV": [
+    0.010500185518068195,
+    "Ag2O",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 82,
+   "max_grid_abs_error_eV": 4.99972e-07,
+   "minimum_lower_bound_eV": [
+    0.010211969965627343,
+    "Cu2O",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 83,
+   "max_grid_abs_error_eV": 4.98249e-07,
+   "minimum_lower_bound_eV": [
+    0.00981557290327073,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 84,
+   "max_grid_abs_error_eV": 4.99816e-07,
+   "minimum_lower_bound_eV": [
+    0.009459390365760378,
+    "Ag2O",
+    2.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 85,
+   "max_grid_abs_error_eV": 4.99182e-07,
+   "minimum_lower_bound_eV": [
+    0.01054451309052129,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 86,
+   "max_grid_abs_error_eV": 4.99609e-07,
+   "minimum_lower_bound_eV": [
+    0.010483045738702845,
+    "NiO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 87,
+   "max_grid_abs_error_eV": 4.99041e-07,
+   "minimum_lower_bound_eV": [
+    0.009549760809751007,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 88,
+   "max_grid_abs_error_eV": 4.97685e-07,
+   "minimum_lower_bound_eV": [
+    0.011791577203089654,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 89,
+   "max_grid_abs_error_eV": 4.9864e-07,
+   "minimum_lower_bound_eV": [
+    0.010107828490459658,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 90,
+   "max_grid_abs_error_eV": 4.97946e-07,
+   "minimum_lower_bound_eV": [
+    0.010867838544136643,
+    "Ag2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 91,
+   "max_grid_abs_error_eV": 4.99159e-07,
+   "minimum_lower_bound_eV": [
+    0.007359247377897171,
+    "MnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.00"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 92,
+   "max_grid_abs_error_eV": 4.98712e-07,
+   "minimum_lower_bound_eV": [
+    0.012618280422003858,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "ZrO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 93,
+   "max_grid_abs_error_eV": 4.9936e-07,
+   "minimum_lower_bound_eV": [
+    0.012433777607162133,
+    "MgO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 94,
+   "max_grid_abs_error_eV": 4.99073e-07,
+   "minimum_lower_bound_eV": [
+    0.008959526452100963,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 95,
+   "max_grid_abs_error_eV": 4.98869e-07,
+   "minimum_lower_bound_eV": [
+    0.008846313640048287,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 96,
+   "max_grid_abs_error_eV": 4.99679e-07,
+   "minimum_lower_bound_eV": [
+    0.012028472895358577,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 97,
+   "max_grid_abs_error_eV": 4.95796e-07,
+   "minimum_lower_bound_eV": [
+    0.012189805837544254,
+    "Ag2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 98,
+   "max_grid_abs_error_eV": 4.99672e-07,
+   "minimum_lower_bound_eV": [
+    0.009262812926209008,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 99,
+   "max_grid_abs_error_eV": 4.98236e-07,
+   "minimum_lower_bound_eV": [
+    0.011035715915416855,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 100,
+   "max_grid_abs_error_eV": 4.99112e-07,
+   "minimum_lower_bound_eV": [
+    0.012427200744610234,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 101,
+   "max_grid_abs_error_eV": 4.9735e-07,
+   "minimum_lower_bound_eV": [
+    0.015403035269371035,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 102,
+   "max_grid_abs_error_eV": 4.99441e-07,
+   "minimum_lower_bound_eV": [
+    0.015264985529034547,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 103,
+   "max_grid_abs_error_eV": 4.98752e-07,
+   "minimum_lower_bound_eV": [
+    0.008400761655968703,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 104,
+   "max_grid_abs_error_eV": 4.99387e-07,
+   "minimum_lower_bound_eV": [
+    0.012635405484200057,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 105,
+   "max_grid_abs_error_eV": 4.99646e-07,
+   "minimum_lower_bound_eV": [
+    0.011758738344878727,
+    "CoO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 106,
+   "max_grid_abs_error_eV": 4.9849e-07,
+   "minimum_lower_bound_eV": [
+    0.012287307523215718,
+    "CoO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 107,
+   "max_grid_abs_error_eV": 4.9461e-07,
+   "minimum_lower_bound_eV": [
+    0.009245562252049422,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 108,
+   "max_grid_abs_error_eV": 4.9815e-07,
+   "minimum_lower_bound_eV": [
+    0.01309416451449863,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 109,
+   "max_grid_abs_error_eV": 4.98298e-07,
+   "minimum_lower_bound_eV": [
+    0.009601639949512353,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 110,
+   "max_grid_abs_error_eV": 4.99728e-07,
+   "minimum_lower_bound_eV": [
+    0.009956748158418405,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 111,
+   "max_grid_abs_error_eV": 4.99212e-07,
+   "minimum_lower_bound_eV": [
+    0.011849218055429711,
+    "Cu2O",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 112,
+   "max_grid_abs_error_eV": 4.99541e-07,
+   "minimum_lower_bound_eV": [
+    0.013313989243403324,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 113,
+   "max_grid_abs_error_eV": 4.99609e-07,
+   "minimum_lower_bound_eV": [
+    0.011042756245376095,
+    "ZnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 114,
+   "max_grid_abs_error_eV": 4.99535e-07,
+   "minimum_lower_bound_eV": [
+    0.009545379213079408,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 115,
+   "max_grid_abs_error_eV": 4.99604e-07,
+   "minimum_lower_bound_eV": [
+    0.010401717488755624,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 116,
+   "max_grid_abs_error_eV": 4.99052e-07,
+   "minimum_lower_bound_eV": [
+    0.012265615782694805,
+    "SrO",
+    2.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 117,
+   "max_grid_abs_error_eV": 4.9535e-07,
+   "minimum_lower_bound_eV": [
+    0.008955149172533261,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 118,
+   "max_grid_abs_error_eV": 4.95719e-07,
+   "minimum_lower_bound_eV": [
+    0.01147653197878018,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 119,
+   "max_grid_abs_error_eV": 4.98332e-07,
+   "minimum_lower_bound_eV": [
+    0.013291176422526862,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 120,
+   "max_grid_abs_error_eV": 4.99217e-07,
+   "minimum_lower_bound_eV": [
+    0.014970345471111313,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 121,
+   "max_grid_abs_error_eV": 4.9971e-07,
+   "minimum_lower_bound_eV": [
+    0.01142909729202135,
+    "Cu2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 122,
+   "max_grid_abs_error_eV": 4.99898e-07,
+   "minimum_lower_bound_eV": [
+    0.010823528552938111,
+    "MgO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "V2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 123,
+   "max_grid_abs_error_eV": 4.99194e-07,
+   "minimum_lower_bound_eV": [
+    0.012059215213951036,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 124,
+   "max_grid_abs_error_eV": 4.9981e-07,
+   "minimum_lower_bound_eV": [
+    0.009126398583066742,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 125,
+   "max_grid_abs_error_eV": 4.96733e-07,
+   "minimum_lower_bound_eV": [
+    0.012489044728303256,
+    "CoO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 126,
+   "max_grid_abs_error_eV": 4.98562e-07,
+   "minimum_lower_bound_eV": [
+    0.012170375398176891,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 127,
+   "max_grid_abs_error_eV": 4.99089e-07,
+   "minimum_lower_bound_eV": [
+    0.012590033710271564,
+    "ZnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 128,
+   "max_grid_abs_error_eV": 4.99867e-07,
+   "minimum_lower_bound_eV": [
+    0.009758377421044684,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 129,
+   "max_grid_abs_error_eV": 4.98342e-07,
+   "minimum_lower_bound_eV": [
+    0.011607602413735041,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 130,
+   "max_grid_abs_error_eV": 4.99468e-07,
+   "minimum_lower_bound_eV": [
+    0.010105099313995058,
+    "NiO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 131,
+   "max_grid_abs_error_eV": 4.99768e-07,
+   "minimum_lower_bound_eV": [
+    0.010954534855528553,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 132,
+   "max_grid_abs_error_eV": 4.99549e-07,
+   "minimum_lower_bound_eV": [
+    0.012572231648284582,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 133,
+   "max_grid_abs_error_eV": 4.99147e-07,
+   "minimum_lower_bound_eV": [
+    0.012770043037863554,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 134,
+   "max_grid_abs_error_eV": 4.99909e-07,
+   "minimum_lower_bound_eV": [
+    0.011663204124425564,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 135,
+   "max_grid_abs_error_eV": 4.98864e-07,
+   "minimum_lower_bound_eV": [
+    0.012746030127461894,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 136,
+   "max_grid_abs_error_eV": 4.98436e-07,
+   "minimum_lower_bound_eV": [
+    0.006334391985520993,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 137,
+   "max_grid_abs_error_eV": 4.99054e-07,
+   "minimum_lower_bound_eV": [
+    0.014096706013113192,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 138,
+   "max_grid_abs_error_eV": 4.9994e-07,
+   "minimum_lower_bound_eV": [
+    0.012697392005779129,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 139,
+   "max_grid_abs_error_eV": 4.98877e-07,
+   "minimum_lower_bound_eV": [
+    0.010207401632151836,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 140,
+   "max_grid_abs_error_eV": 4.99842e-07,
+   "minimum_lower_bound_eV": [
+    0.010148245593319505,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 141,
+   "max_grid_abs_error_eV": 4.99946e-07,
+   "minimum_lower_bound_eV": [
+    0.007548614891026206,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 142,
+   "max_grid_abs_error_eV": 4.99286e-07,
+   "minimum_lower_bound_eV": [
+    0.012179505631076282,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 143,
+   "max_grid_abs_error_eV": 4.99869e-07,
+   "minimum_lower_bound_eV": [
+    0.01106155656868868,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 144,
+   "max_grid_abs_error_eV": 4.99494e-07,
+   "minimum_lower_bound_eV": [
+    0.012792064152886473,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 145,
+   "max_grid_abs_error_eV": 4.98246e-07,
+   "minimum_lower_bound_eV": [
+    0.014823190164285571,
+    "SrO",
+    2.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 146,
+   "max_grid_abs_error_eV": 4.97417e-07,
+   "minimum_lower_bound_eV": [
+    0.011806017186302586,
+    "MgO",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 147,
+   "max_grid_abs_error_eV": 4.99001e-07,
+   "minimum_lower_bound_eV": [
+    0.010670860621430522,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 148,
+   "max_grid_abs_error_eV": 4.98461e-07,
+   "minimum_lower_bound_eV": [
+    0.009076441744028996,
+    "Ag2O",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 149,
+   "max_grid_abs_error_eV": 4.99587e-07,
+   "minimum_lower_bound_eV": [
+    0.011127773909907268,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 150,
+   "max_grid_abs_error_eV": 4.9978e-07,
+   "minimum_lower_bound_eV": [
+    0.010929143310601908,
+    "Ag2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 151,
+   "max_grid_abs_error_eV": 4.99821e-07,
+   "minimum_lower_bound_eV": [
+    0.01067262766420296,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 152,
+   "max_grid_abs_error_eV": 4.99901e-07,
+   "minimum_lower_bound_eV": [
+    0.013926508574624297,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 153,
+   "max_grid_abs_error_eV": 4.99895e-07,
+   "minimum_lower_bound_eV": [
+    0.011576588347868899,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 154,
+   "max_grid_abs_error_eV": 4.96893e-07,
+   "minimum_lower_bound_eV": [
+    0.009364594409130955,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 155,
+   "max_grid_abs_error_eV": 4.99749e-07,
+   "minimum_lower_bound_eV": [
+    0.012764870582078425,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 156,
+   "max_grid_abs_error_eV": 4.99994e-07,
+   "minimum_lower_bound_eV": [
+    0.009645337019595024,
+    "ZnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 157,
+   "max_grid_abs_error_eV": 4.9848e-07,
+   "minimum_lower_bound_eV": [
+    0.011991272234725958,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 158,
+   "max_grid_abs_error_eV": 4.98642e-07,
+   "minimum_lower_bound_eV": [
+    0.010388469581791071,
+    "NiO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 159,
+   "max_grid_abs_error_eV": 4.98653e-07,
+   "minimum_lower_bound_eV": [
+    0.010832810309292173,
+    "ZnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 160,
+   "max_grid_abs_error_eV": 4.97102e-07,
+   "minimum_lower_bound_eV": [
+    0.012161135955725655,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 161,
+   "max_grid_abs_error_eV": 4.99456e-07,
+   "minimum_lower_bound_eV": [
+    0.012677081429699255,
+    "MnO",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 162,
+   "max_grid_abs_error_eV": 4.99641e-07,
+   "minimum_lower_bound_eV": [
+    0.012431120341070967,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 163,
+   "max_grid_abs_error_eV": 4.99406e-07,
+   "minimum_lower_bound_eV": [
+    0.008787088712573943,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 164,
+   "max_grid_abs_error_eV": 4.99852e-07,
+   "minimum_lower_bound_eV": [
+    0.012387980907999863,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 165,
+   "max_grid_abs_error_eV": 4.99638e-07,
+   "minimum_lower_bound_eV": [
+    0.011376393647702265,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 166,
+   "max_grid_abs_error_eV": 4.9996e-07,
+   "minimum_lower_bound_eV": [
+    0.012983995318174735,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 167,
+   "max_grid_abs_error_eV": 4.99078e-07,
+   "minimum_lower_bound_eV": [
+    0.015530269964228571,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 168,
+   "max_grid_abs_error_eV": 4.99574e-07,
+   "minimum_lower_bound_eV": [
+    0.012230142862438509,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 169,
+   "max_grid_abs_error_eV": 4.98862e-07,
+   "minimum_lower_bound_eV": [
+    0.012371675085267597,
+    "MgO",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 170,
+   "max_grid_abs_error_eV": 4.99525e-07,
+   "minimum_lower_bound_eV": [
+    0.013308799401215099,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 171,
+   "max_grid_abs_error_eV": 4.99865e-07,
+   "minimum_lower_bound_eV": [
+    0.008785345786371579,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 172,
+   "max_grid_abs_error_eV": 4.98326e-07,
+   "minimum_lower_bound_eV": [
+    0.01177585760955957,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "SiO2",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 173,
+   "max_grid_abs_error_eV": 4.99551e-07,
+   "minimum_lower_bound_eV": [
+    0.010674120863461756,
+    "Ag2O",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 174,
+   "max_grid_abs_error_eV": 4.99717e-07,
+   "minimum_lower_bound_eV": [
+    0.009101660227833541,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 175,
+   "max_grid_abs_error_eV": 4.99768e-07,
+   "minimum_lower_bound_eV": [
+    0.011110549530102487,
+    "MgO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "V2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 176,
+   "max_grid_abs_error_eV": 4.97398e-07,
+   "minimum_lower_bound_eV": [
+    0.013218403242645671,
+    "ZnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 177,
+   "max_grid_abs_error_eV": 4.99176e-07,
+   "minimum_lower_bound_eV": [
+    0.013132721281540083,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 178,
+   "max_grid_abs_error_eV": 4.99961e-07,
+   "minimum_lower_bound_eV": [
+    0.0160370894588715,
+    "CoO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 179,
+   "max_grid_abs_error_eV": 4.99948e-07,
+   "minimum_lower_bound_eV": [
+    0.01208252040326574,
+    "MgO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 180,
+   "max_grid_abs_error_eV": 4.99697e-07,
+   "minimum_lower_bound_eV": [
+    0.010332790782744739,
+    "CoO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 181,
+   "max_grid_abs_error_eV": 4.97261e-07,
+   "minimum_lower_bound_eV": [
+    0.013229964890081325,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 182,
+   "max_grid_abs_error_eV": 4.98899e-07,
+   "minimum_lower_bound_eV": [
+    0.010174844916741588,
+    "MnO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 183,
+   "max_grid_abs_error_eV": 4.99828e-07,
+   "minimum_lower_bound_eV": [
+    0.011379580811471168,
+    "Cu2O",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 184,
+   "max_grid_abs_error_eV": 4.98205e-07,
+   "minimum_lower_bound_eV": [
+    0.015449120311282316,
+    "Ag2O",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 185,
+   "max_grid_abs_error_eV": 4.97796e-07,
+   "minimum_lower_bound_eV": [
+    0.012158810027025457,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 186,
+   "max_grid_abs_error_eV": 4.98925e-07,
+   "minimum_lower_bound_eV": [
+    0.012016831420193164,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 187,
+   "max_grid_abs_error_eV": 4.99733e-07,
+   "minimum_lower_bound_eV": [
+    0.012765140241542627,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 188,
+   "max_grid_abs_error_eV": 4.99826e-07,
+   "minimum_lower_bound_eV": [
+    0.011627424949070875,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 189,
+   "max_grid_abs_error_eV": 4.99417e-07,
+   "minimum_lower_bound_eV": [
+    0.012629510690883361,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 190,
+   "max_grid_abs_error_eV": 4.96624e-07,
+   "minimum_lower_bound_eV": [
+    0.01629665918696277,
+    "MnO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 191,
+   "max_grid_abs_error_eV": 4.9773e-07,
+   "minimum_lower_bound_eV": [
+    0.00978203774264308,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 192,
+   "max_grid_abs_error_eV": 4.99542e-07,
+   "minimum_lower_bound_eV": [
+    0.013233794311299452,
+    "SrO",
+    3.5
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 193,
+   "max_grid_abs_error_eV": 4.99826e-07,
+   "minimum_lower_bound_eV": [
+    0.012821080949272368,
+    "Ag2O",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 194,
+   "max_grid_abs_error_eV": 4.99821e-07,
+   "minimum_lower_bound_eV": [
+    0.014479812772111855,
+    "SrO",
+    3.0
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 195,
+   "max_grid_abs_error_eV": 4.99859e-07,
+   "minimum_lower_bound_eV": [
+    0.012787617226587944,
+    "Ag2O",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 196,
+   "max_grid_abs_error_eV": 4.97875e-07,
+   "minimum_lower_bound_eV": [
+    0.01037649646118588,
+    "MnO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 197,
+   "max_grid_abs_error_eV": 4.98963e-07,
+   "minimum_lower_bound_eV": [
+    0.01157552286209873,
+    "SrO",
+    2.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ],
+    [
+     "TiO2",
+     "oxide",
+     "ni@4.25"
+    ],
+    [
+     "V2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  },
+  {
+   "draw": 198,
+   "max_grid_abs_error_eV": 4.9913e-07,
+   "minimum_lower_bound_eV": [
+    0.0129360523653399,
+    "SrO",
+    3.25
+   ],
+   "not_strict_interior_on_grid": [],
+   "uncertified": []
+  },
+  {
+   "draw": 199,
+   "max_grid_abs_error_eV": 4.99716e-07,
+   "minimum_lower_bound_eV": [
+    0.012370282253065357,
+    "Cu2O",
+    3.75
+   ],
+   "not_strict_interior_on_grid": [
+    [
+     "Sb2O5",
+     "metal",
+     "ni@4.25"
+    ]
+   ],
+   "uncertified": []
+  }
+ ],
+ "summary": {
+  "by_grid_pair": {
+   "Sb2O5 ni@4.00": 1,
+   "Sb2O5 ni@4.25": 89,
+   "SiO2 ni@4.25": 7,
+   "TiO2 ni@4.25": 8,
+   "V2O5 ni@4.25": 5,
+   "ZrO2 ni@4.25": 1
+  },
+  "draws": 200,
+  "draws_with_one_or_more_noninterior_for_oxide": {
+   "Sb2O5": 89,
+   "SiO2": 7,
+   "TiO2": 8,
+   "V2O5": 5,
+   "ZrO2": 1
+  },
+  "grid_comparisons": 92800,
+  "n_intervals": 40600,
+  "n_noninterior_either_on_grid": 111,
+  "n_unsupported_intervals": 0,
+  "oxygen_lower_bound_eV_per_nonLi": [
+   [
+    0.0038374475742142256,
+    "SrO",
+    3.25
+   ],
+   61
+  ]
+ }
+}

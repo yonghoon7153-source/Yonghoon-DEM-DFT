@@ -1,0 +1,457 @@
+{
+  "warning": "All energies, modes, spins and receipts are SYNTHETIC. No ORCA or g-xTB; no material predictions.",
+  "probes": {
+    "C0_control": {
+      "sealed": "058ea3458e90c271008eb50d8873e1e76d1a613e117c8b86b78a17ba2d79c1bb",
+      "n_starts": 171,
+      "n_mock_outputs": 578,
+      "failed": [],
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          true,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true,
+      "cli": {
+        "rc": 0,
+        "text": [
+          "종 20 · 다 끝난 것 20",
+          "  짝 na_ec ↔ na_fec: 가르지 못한다",
+          "  속껍질: 넘음 · 이온의 바깥 함수를 뺀 영향 (가장 큰 것 na_ec b)",
+          "  G2: 넘음 · 기준 계산과의 짝 오차 — ωB97X-V 안 · M06-2X 안",
+          "(1 단계의 짝은 차례의 후보다 — 문장은 2 단계의 찬 껍질에서만 쓴다)"
+        ]
+      }
+    },
+    "A1_rejected_m_used": {
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          false,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "뒤가 먼저",
+        "main": -0.18504636979492795,
+        "폭": [
+          -0.30504636979115896,
+          -0.06504636979869693
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true,
+      "cli": {
+        "rc": 0,
+        "text": [
+          "종 20 · 다 끝난 것 20",
+          "  짝 na_ec ↔ na_fec: 뒤가 먼저",
+          "  속껍질: 넘음 · 이온의 바깥 함수를 뺀 영향 (가장 큰 것 na_ec b)",
+          "  G2: 넘음 · 기준 계산과의 짝 오차 — ωB97X-V 안 · M06-2X 밖",
+          "(1 단계의 짝은 차례의 후보다 — 문장은 2 단계의 찬 껍질에서만 쓴다)"
+        ]
+      }
+    },
+    "A2_both_failed": {
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": true,
+        "G2": false,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          false,
+          6
+        ],
+        "m": [
+          false,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "뒤가 먼저",
+        "main": -0.18504636979492795,
+        "폭": [
+          -0.30504636979115896,
+          -0.06504636979869693
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true,
+      "cli": {
+        "rc": 0,
+        "text": [
+          "종 20 · 다 끝난 것 20",
+          "  짝 na_ec ↔ na_fec: 뒤가 먼저",
+          "  속껍질: 넘음 · 이온의 바깥 함수를 뺀 영향 (가장 큰 것 na_ec b)",
+          "  G2: ⛔ 벗어남 · 기준 계산과의 짝 오차 — ωB97X-V 밖 · M06-2X 밖",
+          "(1 단계의 짝은 차례의 후보다 — 문장은 2 단계의 찬 껍질에서만 쓴다)"
+        ]
+      }
+    },
+    "A3_core_false_clear": {
+      "basis_failure": "state",
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          true,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": false
+    },
+    "A4_core_explicit_red_pair_unchanged": {
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": false,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          true,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true
+    },
+    "A5_empty_reference": {
+      "dropped": [
+        "scf",
+        "scf",
+        "scf",
+        "scf"
+      ],
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          0
+        ],
+        "m": [
+          true,
+          0
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true
+    },
+    "A6_G0_red_pair_unchanged": {
+      "left": 0,
+      "gates": {
+        "G0": false,
+        "G5": true,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          true,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true
+    },
+    "B1_H_only_Na_spin_t": {
+      "state": "t:c1",
+      "ok": true,
+      "spin": 1.0,
+      "warning": null
+    },
+    "B2_FEC_t_crosscut": {
+      "state": "t:f",
+      "extra_geometry_flags": [
+        "c2",
+        "f"
+      ],
+      "ok": true
+    },
+    "B3_H_spin_b": {
+      "ok": true,
+      "state": "b",
+      "mol": 1.0
+    },
+    "B4_Na2_outside_contact": {
+      "state": "p",
+      "G5": true,
+      "seen": [
+        "F9 2.41",
+        "F15 2.41",
+        "F11 2.41"
+      ]
+    },
+    "B5_detached_dfdmc": {
+      "ignored_atom_0based": 0,
+      "state": "z",
+      "G0": true,
+      "included_in_G0": true
+    },
+    "B5_detached_tfdmc": {
+      "ignored_atom_0based": 0,
+      "state": "z",
+      "G0": true,
+      "included_in_G0": true
+    },
+    "C1_missing_Epsilon": {
+      "accepted": true,
+      "eps": null,
+      "picked_appended_energy": null
+    },
+    "C2_G0_missing_solvent": {
+      "accepted": true,
+      "eps": null,
+      "picked_appended_energy": null
+    },
+    "C3_no_CC_spin": {
+      "accepted": true,
+      "eps": null,
+      "picked_appended_energy": null
+    },
+    "C4_different_thermo": {
+      "accepted": true,
+      "eps": 30.0,
+      "picked_appended_energy": null
+    },
+    "C5_mixed_run": {
+      "accepted": true,
+      "eps": 30.0,
+      "picked_appended_energy": true
+    },
+    "C6_different_echo": {
+      "accepted": true,
+      "eps": 30.0,
+      "picked_appended_energy": null
+    },
+    "C7_final_xyz_changed_before_SP": {
+      "reread_complete": true,
+      "all_gates_ok": true,
+      "n_dependent": 11
+    },
+    "A7_Li_gate_red": {
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": true,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": false,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          true,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true
+    },
+    "A8_G5_invalid_structure_retained": {
+      "left": 0,
+      "gates": {
+        "G0": true,
+        "G5": false,
+        "속껍질": true,
+        "G2": true,
+        "G3 FEC ↔ EC (Li)": true,
+        "G3 EC (Na ↔ Li)": true
+      },
+      "ref": {
+        "v": [
+          true,
+          6
+        ],
+        "m": [
+          true,
+          6
+        ]
+      },
+      "pair": {
+        "판정": "가르지 못한다",
+        "main": -0.06504636979715017,
+        "폭": [
+          -0.06504636982653911,
+          -0.06504636979560341
+        ],
+        "부호가_같다": true
+      },
+      "basis_includes_na_ec_b": true
+    },
+    "D0_factorial": {
+      "tested": 16,
+      "claimed": 24,
+      "lv": [
+        "m",
+        "v",
+        "v10",
+        "v65"
+      ],
+      "missing": [
+        "M06-2X @10",
+        "M06-2X @65"
+      ]
+    },
+    "D1_mixed_b": {
+      "refined_winner": "na_ec__b2",
+      "no_lambda": true,
+      "lam_source": "na_ec__b1",
+      "winner_keys": [
+        "G_g",
+        "dG",
+        "id",
+        "lam",
+        "m",
+        "v",
+        "꼴"
+      ],
+      "lam_used": true,
+      "all_gates_ok": true
+    },
+    "D2_TS_ref_mismatch": {
+      "winner": "f",
+      "CC_for_this_TS": false,
+      "G2": true
+    },
+    "D3_salt_b_from_o": {
+      "state": "b",
+      "computed_U1": true,
+      "uses_new_step": true,
+      "changed_formula": true
+    },
+    "D4_negative_lambda": {
+      "negative_inner": true,
+      "negative_total": true,
+      "finite_U1": true,
+      "finite_onset": true
+    },
+    "B6_untracked_carbonyl": {
+      "state": "b",
+      "distance": 3.144,
+      "cuts": []
+    },
+    "D5_max_clipping": {
+      "all_negative": true,
+      "picked": "c1",
+      "minimum_before_clipping": "e1"
+    }
+  }
+}

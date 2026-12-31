@@ -1,0 +1,65 @@
+====================================================================================================
+Q9 ADVERSARIAL CODE AUDIT: neutral_recalc.py, own.py, metal_part.py, neutral_report.py
+====================================================================================================
+
+[1] BUG CHECK: neutral_recalc.py:369 — V2_site.explained ANOVA key collision
+  Duplicate keys in [r['metal'] + str(r['k'])]: {'Cr3': 2} -> species: [('Cr2O3', 'Cr3'), ('CrO3', 'Cr3')]
+  half: CODE (Cr3 collision) = {'site': 0.757, 'metal': 0.163} (resid 0.080) | FIXED (species key) = {'site': 0.757, 'metal': 0.168} (resid 0.075) | delta_metal = +0.005
+  li  : CODE (Cr3 collision) = {'site': 0.676, 'metal': 0.23} (resid 0.094) | FIXED (species key) = {'site': 0.676, 'metal': 0.241} (resid 0.083) | delta_metal = +0.011
+
+[2] COVERAGE GAP: neutral_recalc.py:561 — Gate G2 (cmd_pmg) skips site_swap & old rows
+  Total unique formulas in values.json : 225 (x 21 lanes = 4725 values)
+  Checked by cmd_pmg (Gate G2)         : 128 (x 21 lanes = 2688 values; matches pmg_0..3.log 799+658+565+666=2688)
+  SKIPPED by cmd_pmg (unverified in G2): 97 unique formulas (2037 values)!
+    kind=old: 26 unique formulas (e.g. ['Li17P4S16Cl5Al2O3', 'Li17P4S16Cl5B2O3', 'Li17P4S16Cl5Nd2O3', 'Li17P4S16Cl5O3Sm2'])
+    kind=site_swap: 71 unique formulas (e.g. ['Li14P4S15Cl4Nb2O5', 'Li14P4S15Cl4O5Sb2', 'Li14P4S15Cl4O5Ta2', 'Li14P4S15Cl4O5V2'])
+  V2_site swap_metal formulas skipped by Gate G2: 35/36
+
+[3] ROUNDING-BEFORE-COMPARISON AUDIT (neutral_recalc.py:338-344, 362-376, 394)
+  V5 pairs near ±25% boundary (within 0.03 of 0.75 or 1.25): [('Al2O3', 'half', 1.23212, 1.23214, True, True), ('Gd2O3', 'half', 1.22905, 1.22907, True, True), ('La2O3', 'half', 1.23709, 1.23717, True, True), ('MgO', 'li', 0.7212, 0.7214, False, False), ('Nd2O3', 'half', 1.23315, 1.23298, True, True), ('Sc2O3', 'half', 1.2612, 1.26116, False, False), ('Sc2O3', 'li', 0.7592, 0.7592, True, True), ('Sm2O3', 'half', 1.2276, 1.22768, True, True), ('Y2O3', 'half', 1.22409, 1.22405, True, True)]
+  V5 pairs flipped by 2-decimal rounding: []
+  old_vs_new designs within 1.5 meV/atom of 10.0 boundary: [('Al2O3', 'half', 10.21), ('AlBr3', 'half', 9.54), ('B2O3', 'half', 11.28), ('B2O3', 'li', 9.8), ('Ca3N2', 'half', 10.72), ('CrCl3', 'half', 11.41), ('GaCl3', 'half', 11.39), ('LaCl3', 'half', 10.92), ('SiS2', 'half', 11.39)]
+  V3 (29x8) x range across oxide & metal_only: [0.2993, 0.9333], None cells=0
+  Note on own.py:72-79 & 122: own.py.grand() does NOT return x or check endpoint x in {0,1}; passes only because no oxide hits endpoint here.
+
+[4] MP SNAPSHOT DEDUPLICATION & formula_pretty CONSISTENCY (GGA vs r2SCAN)
+  thermo_GGA_GGA+U.jsonl.xz: round(v,7) collisions = 0 (sample: [])
+  thermo_r2SCAN.jsonl.xz: round(v,7) collisions = 0 (sample: [])
+  Same reduced composition with DIFFERENT formula_pretty between GGA & r2SCAN: 0 -> []
+  r2scan_missing false-miss check (name vs comp key): {'Li2Co12P7': {'in_r2_by_name': False, 'in_r2_by_comp': False, 'r2_name_if_present': None}, 'FeNi35S32': {'in_r2_by_name': False, 'in_r2_by_comp': False, 'r2_name_if_present': None}, 'Mg4P6SN12': {'in_r2_by_name': False, 'in_r2_by_comp': False, 'r2_name_if_present': None}, 'Li5(NbS2)7': {'in_r2_by_name': False, 'in_r2_by_comp': False, 'r2_name_if_present': None}, 'Li3Ni2SbO6': {'in_r2_by_name': False, 'in_r2_by_comp': False, 'r2_name_if_present': None}}
+
+[5] CHARGE NEUTRALITY & ROSTER VERIFICATION (all 264 rows / 91 designs)
+  Non-old rows with non-zero charge: 0 (all 238 non-old rows neutral: True)
+  Changed designs: 26 = 19 charge-unbalanced + 7 neutral-but-extra-Cl (['Al2O3', 'B2O3', 'MgO', 'Nd2O3', 'Sm2O3', 'WO3', 'ZnO'])
+  Designs sharing IDENTICAL neutralized formula (chlorides/sulfides collapse to metal-only!): 3 groups:
+    Li22P4S20Cl4Ca1        <- ['CaCl2', 'CaS']
+    Li24P4S20Cl4           <- ['Li2S', 'LiCl']
+    Li22P4S20Cl4Mg1        <- ['MgCl2', 'MgS']
+
+[6] SHAKING HOLD DISTRIBUTION & RNG SEED SENSITIVITY (10 alt seeds + N=1000)
+  V1 1x (24 meV): min half=1.000, min li=1.000 (all 1.000? True)
+  V1 2x (48 meV): lowest 5 half=[(1.0, 'Ag2O'), (1.0, 'Al2O3'), (1.0, 'B2O3'), (1.0, 'CoO'), (1.0, 'Cr2O3')] | lowest 5 li=[(1.0, 'Ag2O'), (1.0, 'Al2O3'), (1.0, 'B2O3'), (1.0, 'CoO'), (1.0, 'Cr2O3')]
+  V2 1x (24 meV): min=1.000 | 2x lowest 5=[(1.0, 'Ag2O'), (1.0, 'Al2O3'), (1.0, 'B2O3'), (1.0, 'BaO'), (1.0, 'CaO')]
+  V3 1x (24 meV, 232 pts): lowest 5=[(1.0, 'Ag2O', '2.50'), (1.0, 'Ag2O', '2.75'), (1.0, 'Ag2O', '3.00'), (1.0, 'Ag2O', '3.25'), (1.0, 'Ag2O', '3.50')]
+  Tightest 2x pair (Ag2O, Li, 48 meV): 10 seeds x N=200 holds = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] | N=1000 hold = 1.0000
+  Note: At true p=0.95 with N=200, binomial SE = 0.0154 (95% CI +-0.030); N=200 is noisy near 0.95, though V1 1x is 1.000 everywhere.
+
+[7] ADVERSARIAL EDGE-CASE TESTS ON neutral_recalc.py
+  holds(0.0, [0.0]*10) = 1.0 (returns 1.0 on exact zeros; only safe because callers check d > 0)
+  holds(1.0, [nan]*10) = 0.0 (safely 0.0)
+  Hull with NaN phase energy: raised ValueError: Invalid input for linprog: c must not contain values inf, nan, or None
+  Hull with -Inf phase energy: raised ValueError: Invalid input for linprog: c must not contain values inf, nan, or None
+  parse('Li0'): ACCEPTED -> {}
+  parse('Li2.3.4S'): raised ValueError: 화학식을 못 읽는다: 'Li2.3.4S'
+  parse('Li2S '): raised ValueError: 화학식을 못 읽는다: 'Li2S '
+  parse('Li(O)0'): ACCEPTED -> {'Li': 1.0}
+  parse('()2'): ACCEPTED -> {}
+  verdict([], [], ('A','B','C')) -> {'verdict': 'C', 'count': '0/0', 'misses': []} (empty N=0 falls through to 'C')
+  tally() hardcodes N=(29, 36) and uses `>= SHARE * N` without `-1e-9` (harmless for N=29,36 since 26.1, 32.4 non-integer)
+  V5 edge case: if any oxygen_alone == 0, ratio becomes nan -> np.min/median/max in line 378 returns NaN (valid JSON fails strict JSON spec!)
+  values.json['bands_2x'] lanes: ['half', 'li'] (V3 open-Li voltages NOT tested at 2x error, matches estimand §2 which only asks V1 & V2)
+
+[8] REPO SELFTEST EXECUTION CHECK
+  neutral_recalc.py --selftest: rc=0 | neutral_recalc 셀프테스트: ✅ PASS
+  neutral_report.py --selftest: rc=1 |   /tmp/tmprihybl1q/x_designs.csv · 3 줄
+  mp_snapshot.py --selftest: rc=0 | mp_snapshot 셀프테스트: ✅ PASS

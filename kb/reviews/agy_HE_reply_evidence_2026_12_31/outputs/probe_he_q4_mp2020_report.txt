@@ -1,0 +1,166 @@
+=========================================================================================================
+Q4 AUDIT: MP2020 ANION/U CORRECTIONS, CORRELATED SHAKING, AND r2SCAN HULL COMPLETENESS ABLATION
+=========================================================================================================
+
+[1] DIRECT FORMATION ENTHALPY COMPARISON: GGA/GGA+U (MP2020) vs r2SCAN ON KEY PHASES
+  Phase       in_GGA in_r2    dHf_GGA     dHf_r2    GGA-r2  MP2020_est/at class
+  ------------------------------------------------------------------------------------------
+  Li2O          True  True    -2.0616    -2.0269   -0.0347        -0.2290  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Li2S          True  True    -1.5038    -1.5258   +0.0220        -0.1603  O:none, S_sul:0.33, S_ox:0.00, TM_ox:False
+  LiCl          True  True    -2.1369    -2.0258   -0.1111        -0.3070  O:none, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Li3P          True  True    -0.6966    -0.8094   +0.1128        +0.0000  O:none, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Li3PO4        True  True    -2.7535    -2.6333   -0.1202        -0.3435  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Li3PS4        True  True    -1.1825    -1.0765   -0.1060        -0.2405  O:none, S_sul:0.50, S_ox:0.00, TM_ox:False
+  Li2SO4        True  True    -2.3114    -2.0809   -0.2305        -0.3926  O:oxide, S_sul:0.00, S_ox:0.14, TM_ox:False
+  P2S5          True  True    -0.5193    -0.2157   -0.3036        -0.3436  O:none, S_sul:0.71, S_ox:0.00, TM_ox:False
+  LiS4          True  True    -0.6129    -0.2454   -0.3675        +0.0000  O:none, S_sul:0.00, S_ox:0.80, TM_ox:False
+  Li6PS5Cl      True False    -1.3211    MISSING       N/A        -0.2322  O:none, S_sul:0.38, S_ox:0.00, TM_ox:False
+  LiNiO2        True  True    -1.4980    -1.5810   +0.0830        -0.3435  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:True
+  Li0.5NiO2     True  True    -1.2164    -1.3658   +0.1494        -0.3926  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:True
+  NiO           True  True    -1.2181    -1.1011   -0.1169        -0.3435  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:True
+  Ni3S2         True  True    -0.5718    -0.4242   -0.1476        -0.1924  O:none, S_sul:0.40, S_ox:0.00, TM_ox:False
+  NiS           True  True    -0.6111    -0.4379   -0.1732        -0.2405  O:none, S_sul:0.50, S_ox:0.00, TM_ox:False
+  NiS2          True  True    -0.5922    -0.4103   -0.1818        -0.3207  O:none, S_sul:0.67, S_ox:0.00, TM_ox:False
+  Li4P2S6       True False    -0.9751    MISSING       N/A        -0.2405  O:none, S_sul:0.50, S_ox:0.00, TM_ox:False
+  Al2O3         True  True    -3.4266    -3.3498   -0.0767        -0.4122  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  LiAl5O8       True  True    -3.3506    -3.2823   -0.0683        -0.3926  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  LiAlO2        True  True    -3.0829    -3.0185   -0.0644        -0.3435  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Al2S3         True  True    -1.3583    -1.2370   -0.1214        -0.2886  O:none, S_sul:0.60, S_ox:0.00, TM_ox:False
+  SiO2          True  True    -3.2672    -3.0379   -0.2293        -0.4580  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Li4SiO4       True  True    -2.6749    -2.5910   -0.0839        -0.3053  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  HfO2          True  True    -4.0198    -3.9070   -0.1128        -0.4580  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  B2O3          True  True    -2.7981    -2.5552   -0.2428        -0.4122  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Li3BO3        True  True    -2.5554    -2.4571   -0.0983        -0.2944  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  MgO           True  True    -3.0534    -2.9933   -0.0601        -0.3435  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  Y2O3          True  True    -3.9709    -3.9030   -0.0680        -0.4122  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+  La2O3         True  True    -3.8741    -3.7329   -0.1412        -0.4122  O:oxide, S_sul:0.00, S_ox:0.00, TM_ox:False
+
+[2] MP2020 CORRECTION REMOVAL & CORRELATED SYSTEMATIC SHIFT STRESS TEST (29 judged oxides)
+  Baseline (MP2020 GGA/GGA+U): 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+  Remove MP2020 oxide (-0.687/O) ONLY     : 29/29 | half=[10.84, 42.48, 64.34] | li=[12.61, 51.23, 100.58] | neg_h=0 neg_l=0
+  Remove MP2020 sulfide (-0.481/S) ONLY   : 29/29 | half=[11.27, 41.38, 57.45] | li=[12.14, 48.32, 91.39] | neg_h=0 neg_l=0
+  Remove BOTH MP2020 oxide & sulfide      : 29/29 | half=[10.69, 42.54, 55.1] | li=[12.14, 48.32, 91.39] | neg_h=0 neg_l=0
+
+  Correlated systematic shift sweeps:
+
+    Sweep: Sulfide S(-2) shift vs oxidized S (eV/S)
+      delta=-0.50: 29/29 | half=[14.51, 44.66, 68.7] | li=[12.61, 51.23, 101.13]
+      delta=-0.30: 29/29 | half=[11.45, 44.93, 64.47] | li=[12.61, 51.23, 101.0]
+      delta=-0.20: 29/29 | half=[11.44, 44.59, 64.34] | li=[12.61, 51.23, 100.94]
+      delta=-0.10: 29/29 | half=[11.44, 44.24, 63.67] | li=[12.61, 51.23, 100.79]
+      delta=+0.00: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=+0.10: 29/29 | half=[11.43, 44.16, 61.19] | li=[12.61, 51.14, 100.37]
+      delta=+0.20: 29/29 | half=[11.43, 44.45, 60.89] | li=[12.61, 50.44, 100.07]
+      delta=+0.30: 29/29 | half=[11.43, 44.38, 60.24] | li=[12.61, 50.44, 98.82]
+      delta=+0.50: 29/29 | half=[11.23, 40.53, 57.14] | li=[12.0, 47.63, 90.59]
+      delta=+0.80: 29/29 | half=[10.25, 33.82, 53.42] | li=[9.74, 36.85, 77.84]
+      delta=+1.00: 29/29 | half=[7.62, 26.35, 53.24] | li=[8.23, 30.35, 69.08]
+
+    Sweep: Oxide O(-2) shift vs elemental O (eV/O)
+      delta=-0.50: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=-0.30: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=-0.20: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=-0.10: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=+0.00: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=+0.10: 29/29 | half=[11.42, 44.02, 62.57] | li=[12.61, 51.23, 100.58]
+      delta=+0.20: 29/29 | half=[11.32, 43.61, 62.71] | li=[12.61, 51.23, 100.58]
+      delta=+0.30: 29/29 | half=[11.22, 43.39, 62.84] | li=[12.61, 51.23, 100.58]
+      delta=+0.50: 29/29 | half=[11.03, 42.89, 64.68] | li=[12.61, 51.23, 100.58]
+
+    Sweep: P-O (phosphate) vs other O shift (eV/O)
+      delta=-0.50: 29/29 | half=[17.15, 52.76, 77.98] | li=[18.63, 59.47, 133.91]
+      delta=-0.30: 29/29 | half=[12.67, 49.48, 71.13] | li=[16.22, 58.52, 120.58]
+      delta=-0.20: 29/29 | half=[12.26, 47.91, 67.9] | li=[15.02, 57.94, 113.91]
+      delta=+0.00: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=+0.20: 29/29 | half=[10.61, 41.13, 56.67] | li=[10.2, 44.25, 88.95]
+      delta=+0.30: 29/29 | half=[10.2, 39.69, 56.56] | li=[8.99, 40.76, 88.95]
+      delta=+0.50: 29/29 | half=[9.37, 36.48, 57.66] | li=[7.91, 34.01, 88.95]
+      delta=+0.80: 29/29 | half=[7.17, 23.34, 54.71] | li=[7.71, 27.64, 88.95]
+      delta=+1.00: 29/29 | half=[6.16, 25.32, 56.86] | li=[5.49, 26.14, 88.95]
+      delta=+1.50: 29/29 | half=[4.58, 24.48, 56.86] | li=[1.95, 26.14, 88.95]
+
+    Sweep: Ni-oxide GGA+U mixing shift (eV/Ni)
+      delta=-0.50: 29/29 | half=[3.97, 25.87, 50.34] | li=[12.61, 51.23, 100.58]
+      delta=-0.30: 29/29 | half=[10.84, 37.88, 52.65] | li=[12.61, 51.23, 100.58]
+      delta=-0.10: 29/29 | half=[11.24, 43.42, 60.5] | li=[12.61, 51.23, 100.58]
+      delta=+0.00: 29/29 | half=[11.43, 44.05, 62.52] | li=[12.61, 51.23, 100.58]
+      delta=+0.10: 29/29 | half=[11.63, 44.95, 65.24] | li=[12.61, 51.23, 100.58]
+      delta=+0.30: 29/29 | half=[12.02, 46.72, 64.74] | li=[12.61, 51.23, 100.58]
+      delta=+0.50: 29/29 | half=[12.41, 47.15, 64.19] | li=[12.61, 51.23, 100.58]
+      delta=+1.00: 29/29 | half=[13.39, 41.96, 68.83] | li=[12.61, 51.23, 100.58]
+
+[3] SHAKING RULE AUDIT: CUTOFF (0.12 vs ALL) & CORRELATED ANION-FAMILY NOISE (200 draws)
+  indep 24 meV/at (cutoff 0.12 - code)      : 29/29 pass >=95% | min_hold half=1.000 (Ag2O), li=1.000 (Ag2O)
+  indep 24 meV/at (NO cutoff - all phases)  : 29/29 pass >=95% | min_hold half=1.000 (Ag2O), li=1.000 (Ag2O)
+  indep 48 meV/at (cutoff 0.12 - code)      : 29/29 pass >=95% | min_hold half=1.000 (Ag2O), li=1.000 (Ag2O)
+  indep 48 meV/at (NO cutoff - all phases)  : 29/29 pass >=95% | min_hold half=1.000 (Ag2O), li=1.000 (Ag2O)
+
+  Correlated anion-family noise (eta_O, eta_Ssul, eta_Sox, eta_PO4 ~ N(0, sigma_fam) eV/anion + 24 meV/at indep):
+    sigma_fam=   50 meV/anion: 29/29 pass >=95% | half min/med=1.000/1.000 (Ag2O) | li min/med=1.000/1.000 (Ag2O)
+    sigma_fam=  100 meV/anion: 29/29 pass >=95% | half min/med=1.000/1.000 (Ag2O) | li min/med=1.000/1.000 (Ag2O)
+    sigma_fam=  150 meV/anion: 29/29 pass >=95% | half min/med=1.000/1.000 (Ag2O) | li min/med=1.000/1.000 (Ag2O)
+    sigma_fam=  250 meV/anion: 29/29 pass >=95% | half min/med=1.000/1.000 (Ag2O) | li min/med=1.000/1.000 (Ag2O)
+    sigma_fam=  400 meV/anion: 29/29 pass >=95% | half min/med=1.000/1.000 (Ag2O) | li min/med=1.000/1.000 (Ag2O)
+
+[4] r2SCAN HULL COMPLETENESS AUDIT & 3-WAY ABLATION (GGA_full vs GGA_on_r2_phases vs r2SCAN)
+  Global phase counts: GGA=8249 unique comps (20812 entries) vs r2SCAN=2762 unique comps (4203 entries) [33.5%]
+    1-element comps: GGA=  46 (stable   46) | r2SCAN=  46 (stable   46) | coverage=100.0%
+    2-element comps: GGA=1767 (stable  723) | r2SCAN= 995 (stable  653) | coverage= 56.3%
+    3-element comps: GGA=3519 (stable  901) | r2SCAN=1441 (stable 1068) | coverage= 40.9%
+    4-element comps: GGA=2546 (stable  296) | r2SCAN= 267 (stable  186) | coverage= 10.5%
+    5-element comps: GGA= 370 (stable   18) | r2SCAN=  13 (stable    8) | coverage=  3.5%
+
+  Per-oxide r2SCAN completeness & 3-way ablation (GGA_full -> GGA_pruned_to_r2 -> r2SCAN):
+  Oxide    St   GGA_n  r2_n  Cov% StabCov% |  GGA_h  Gpr_h   r2_h |  GGA_l  Gpr_l   r2_l | Missing GGA phases (in_other)
+  ----------------------------------------------------------------------------------------------------------------------
+  Ag2O     JUDG   381   143 37.5%    91.6% |  +12.5  +12.5  +11.6 |  +16.9  +16.9  +18.7 | -
+  Al2O3    JUDG   409   143 35.0%    91.9% |  +44.2  +44.2  +38.5 |  +27.2  +27.2  +37.3 | -
+  B2O3     JUDG   402   136 33.8%    88.1% |  +51.1  +51.1  +47.1 |  +51.7  +51.7  +57.7 | -
+  BaO      SEEN   417   145 34.8%    88.8% |  +11.4  +11.4  +12.1 |  +17.7  +17.7  +19.4 | -
+  CaO      SEEN   409   143 35.0%    89.1% |  +12.2  +12.2  +12.1 |  +16.3  +16.3  +19.0 | -
+  CoO      MISS   588   169 28.7%    89.2% |  +12.6  +12.6  +12.4 |  +17.6  +17.7  +19.3 | Li2Co12P7
+  Cr2O3    JUDG   595   156 26.2%    89.4% |  +46.2  +46.2  +33.7 |  +52.9  +52.9  +56.2 | -
+  CrO3     JUDG   595   156 26.2%    89.4% |  +46.4  +46.4  +33.6 |  +53.5  +53.5  +56.8 | -
+  Cu2O     JUDG   510   156 30.6%    90.3% |  +12.6  +12.6  +11.7 |  +17.5  +17.5  +18.7 | -
+  Fe2O3    MISS   735   156 21.2%    89.7% |  +56.1  +48.3  +33.5 |  +53.7  +53.7  +56.2 | FeNi35S32
+  Ga2O3    SEEN   387   149 38.5%    92.2% |  +46.4  +46.4  +34.4 |  +50.9  +50.9  +55.8 | -
+  Gd2O3    JUDG   373   137 36.7%    89.2% |  +44.0  +44.0  +34.6 |  +53.6  +53.6  +60.4 | -
+  GeO2     SEEN   395   145 36.7%    91.7% |  +22.8  +22.8  +27.4 |  +35.8  +35.8  +39.3 | -
+  HfO2     SEEN   376   150 39.9%    92.7% |  +29.4  +29.4  +21.0 |  +26.3  +26.3  +28.4 | -
+  In2O3    JUDG   390   154 39.5%    91.3% |  +46.1  +46.1  +38.7 |  +51.2  +51.2  +55.4 | -
+  La2O3    JUDG   425   158 37.2%    89.6% |  +44.3  +44.3  +34.9 |  +55.1  +55.1  +60.4 | -
+  MgO      JUDG   444   161 36.3%    87.9% |  +12.1  +12.1  +11.4 |  +12.6  +12.6  +14.0 | -
+  MnO      JUDG   704   175 24.9%    84.9% |  +12.5  +12.5  +11.0 |  +17.6  +17.6  +19.3 | -
+  MoO3     JUDG   491   153 31.2%    86.2% |  +37.9  +37.9  +40.3 |  +56.0  +56.0  +59.6 | -
+  Na2O     SEEN   466   163 35.0%    85.6% |  +11.4  +11.4  +12.1 |  +17.5  +17.5  +19.2 | -
+  Nb2O5    MISS   483   169 35.0%    87.5% |  +62.5  +62.5  +69.0 | +100.0 +100.0 +107.6 | Li5(NbS2)7
+  Nd2O3    JUDG   408   157 38.5%    89.6% |  +44.2  +44.2  +34.7 |  +55.1  +55.1  +60.4 | -
+  NiO      JUDG   323   104 32.2%    91.4% |  +12.6  +12.6  +11.9 |  +17.6  +17.6  +19.4 | -
+  Sb2O5    MISS   481   153 31.8%    89.7% |  +57.6  +60.1  +67.9 |  +87.4  +87.4  +95.9 | Li3Ni2SbO6
+  Sc2O3    JUDG   370   146 39.5%    89.6% |  +45.2  +45.2  +33.2 |  +39.8  +39.8  +45.3 | -
+  SiO2     JUDG   434   143 32.9%    91.7% |  +24.1  +24.1  +26.6 |  +31.3  +31.3  +34.1 | -
+  Sm2O3    JUDG   389   144 37.0%    87.7% |  +44.0  +44.0  +34.5 |  +54.3  +54.3  +60.4 | -
+  SnO2     SEEN   492   157 31.9%    88.2% |  +22.7  +22.7  +26.1 |  +35.3  +35.3  +38.5 | -
+  SrO      JUDG   401   147 36.7%    88.6% |  +11.4  +11.4  +12.1 |  +17.7  +17.7  +19.4 | -
+  Ta2O5    JUDG   407   152 37.3%    90.4% |  +62.1  +62.1  +68.5 | +100.6 +100.6 +107.4 | -
+  TiO2     JUDG   554   201 36.3%    89.0% |  +22.4  +22.4  +27.5 |  +34.3  +34.3  +38.3 | -
+  V2O5     JUDG   659   186 28.2%    86.2% |  +60.9  +60.9  +70.6 |  +98.6  +98.6 +107.6 | -
+  WO3      JUDG   455   141 31.0%    89.6% |  +46.7  +46.7  +36.7 |  +51.8  +51.8  +56.8 | -
+  Y2O3     JUDG   390   147 37.7%    88.3% |  +43.9  +43.9  +33.6 |  +50.4  +50.4  +56.4 | -
+  ZnO      JUDG   422   142 33.6%    89.8% |  +12.3  +12.3  +12.1 |  +17.2  +17.2  +18.9 | -
+  ZrO2     JUDG   438   164 37.4%    89.7% |  +21.6  +21.6  +27.5 |  +35.2  +35.2  +37.2 | -
+
+  3-WAY ABLATION SUMMARY (25 judged oxides):
+    GGA_pruned / GGA_full (pure incomplete-hull artifact):
+      half: min/med/max = 1.000 / 1.000 / 1.000 | max |diff| = 0.00 meV/atom
+      li  : min/med/max = 1.000 / 1.000 / 1.000 | max |diff| = 0.00 meV/atom
+    r2SCAN / GGA_pruned (true functional shift on identical phase set):
+      half: min/med/max = 0.724 / 0.923 / 1.271
+      li  : min/med/max = 1.054 / 1.097 / 1.372
+    r2SCAN products differ from GGA products: half=25/25, li=12/25
+    Even for the 4 excluded oxides (CoO, Fe2O3, Nb2O5, Sb2O5), raw r2SCAN signs:
+      CoO: half GGA=+12.6 -> r2=+12.4 | li GGA=+17.6 -> r2=+19.3 | missing=['Li2Co12P7']
+      Fe2O3: half GGA=+56.1 -> r2=+33.5 | li GGA=+53.7 -> r2=+56.2 | missing=['FeNi35S32']
+      Nb2O5: half GGA=+62.5 -> r2=+69.0 | li GGA=+100.0 -> r2=+107.5 | missing=['Li5(NbS2)7']
+      Sb2O5: half GGA=+57.6 -> r2=+67.9 | li GGA=+87.4 -> r2=+95.9 | missing=['Li3Ni2SbO6']
+    7 SEEN oxides in r2SCAN: missing=[]; all 7 raw r2SCAN > 0: True

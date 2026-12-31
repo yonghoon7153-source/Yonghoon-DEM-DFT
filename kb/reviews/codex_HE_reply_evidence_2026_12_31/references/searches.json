@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-31",
+  "scope": "HE, literature search log. Selected queries and opened links. Unsuccessful requests may also be present. Presence is not proof that a paper or its supplement was accessed. See HE_reply.md for page-level details.",
+  "items": [
+    {
+      "search_query": [
+        {
+          "q": "\"Li6PS5Cl\" \"reaction energy\" oxygen substituted argyrodite decomposition DFT grand potential interface energy Ni calculated stability 2025 metal oxygen La Y Zn co-doping 2024 2026"
+        },
+        {
+          "q": "\"Li6PS5Cl\" stability Li cathode oxygen doping \"interfacial reaction\" calculation first principles high-throughput element screening 2025 2026"
+        },
+        {
+          "q": "metal oxygen co-doping argyrodite \"interfacial reaction energy\" high-throughput lithium 2024 2025 2026 electrolyte decomposition"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "2024 2025 2026 computational co-doped oxygen argyrodite lithium metal electronic localization Y-O \"Li6PS5Cl\" DFT single Y doping comparison"
+        },
+        {
+          "q": "2024-2026 argyrodite superionic oxygen argyrodite \"Li6PS5Cl\" Li3PO4 Li2O Han NCM811 2026 onset 2.61 2.81 oxidation"
+        },
+        {
+          "q": "2024-2026 \"Li6PS5Cl\" \"Nd\" oxygen dual substitution Li metal reaction energy Xu La O doping calculation"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"10.1021/acsnano.4c06345\" Hwang oxygen argyrodite PDF 2024"
+        },
+        {
+          "q": "\"10.1021/acsami.1c14573\" oxygen LPSCl calculation Li metal pdf Sun supplementary"
+        },
+        {
+          "q": "\"10.1021/acsnano.4c06345\" site:acs.figshare.com argyrodite oxidation O substitution"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Li6PS5Cl\" \"co-doping\" \"DFT\" oxygen \"interface\" \"reaction energies\" electrolyte halide metal doped sulfide argyrodite Zn oxygen anode compared"
+        },
+        {
+          "q": "\"oxygen\" \"Nb\" Nb–O single doped \"Cl-rich\" lithium stability \"doping\" Nb-O argyrodite no oxygen"
+        },
+        {
+          "q": "argyrodite Sb O co-doping Sb doped only comparison interface stability oxygen calculation electrode \"Reaction\" electrolyte Li"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Li6PS5Cl\" \"oxygen\" co-substitution calcium zinc lanthanum doped oxide density functional reaction thermodynamic 2026 2025 metal “reaction energies”"
+        },
+        {
+          "q": "high throughput argyrodite doping oxygen interfacial stability decomposition energy oxy-sulfide substitutions thermodynamic lithium metal model 2025 2026 LPSCl screening metal metal oxides"
+        },
+        {
+          "q": "\"Li6PS5Cl\" oxide doping decomposition energy lithium metal reactions oxysulfide Ge P site \"Li3PO4\" first-principles stability"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Oxygen Substitution to Enhance Chemo-Mechanical Stability\" reaction energy Hwang Li6PS5Cl calculations site:battery.or.kr OR site:pubs.acs.org OR site:pubmed.ncbi.nlm.nih.gov OR site:figshare.com"
+        },
+        {
+          "q": "\"10.1021/acsnano.4c06345\" \"reaction\" LCO oxygen Hwang PDF NCM cathode \"interfacial\" computation"
+        },
+        {
+          "q": "\"10.1021/acsami.1c14573\"  Li metal stability energy calculations oxygen O-doped Li6PS5Cl DFT interface reaction"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Li6PS5Cl\" oxygen \"substitution\" \"interfacial reaction energy\" LiCoO2 Li metal co substitution ATAT 2024 2025 2026 decomposition energy DFT argyrodite"
+        },
+        {
+          "q": "\"argyrodite\" Nb-O Sb O dual doping O-free counterparts cathode calculations \"oxygen\" thiophosphate co-doping 2026 2025 2024 doping control"
+        },
+        {
+          "q": "\"Li6PS5Cl\" dopant screening \"interfacial stability\" \"oxygen\" energy reaction cathode metal dopant substitution 2024 2025 2026 convex hull interface DFT"
+        },
+        {
+          "q": "\"Li6PS5Cl\" P O substituted argyrodite chemical interface stability lithium and LiNiO2 interfacial reaction Li3PO4  screening 2025 2026 doped composition calculations"
+        }
+      ]
+    },
+    {
+      "literature_search_query": [
+        {
+          "q": "lithium argyrodite co-doping Li6PS5Cl oxygen dopants cathode decomposition convex hull interfacial instability O S substitution"
+        },
+        {
+          "q": "Li6PS5Cl oxygen metal dual substitution cathode Li metal electrochemical stability solid electrolyte reaction energies argyrodite oxide co-doping 2024 2025 2026"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Mo-O Dual-Doped\" Li6PS5Cl DFT Mo-only oxygen interaction interface formation Mo-doped control lithium metal \"10.1002/smll.202501901\""
+        },
+        {
+          "q": "\"10.1002/adsu.202500041\" Nb only first principles Nb, O Co-Doped lithium metal Li6PS5Cl control DFT Li6P"
+        },
+        {
+          "q": "\"10.1002/adfm.202313308\" In2O3 argyrodite indium sulfide In-only doping oxygen DFT reaction interfacial anode"
+        },
+        {
+          "q": "\"10.1016/j.cclet.2025.111952\" Ga2O3 argyrodite Ga-only doping first principles interfacial energy \"LPSC\""
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"argyrodite\" \"Mo-O\" Li6PS5Cl \"Mo\" oxygen incorporation reaction energies Li anode O doping Li6 electrochemical window modelling DFT"
+        },
+        {
+          "q": "argyrodite \"In2O3\" Li6PS5Cl \"In\" simulations single doping oxygen PDF \"Li anode\" \"interaction\" Li metal calculation DOS"
+        },
+        {
+          "q": "argyrodite \"Nb\" \"Nb-O\" doping supplementary PDF-only doped interface formation energy lithium metal anode DFT reaction energy “Nb2O5”"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"argyrodite\" \"ZrO2\" doping oxygen \"Zr\" dual interface Li metal reaction energy DFT O-free co-doped"
+        },
+        {
+          "q": "\"Li6PS5Cl\" \"interfacial reaction energies\" dopants stability oxygen metal electrochemical first principles oxygen substituted 2023 2022 2021 sulfate dopant stability grand potential decomposition sulfur metal"
+        },
+        {
+          "q": "\"Li6PS5Cl\" \"reaction energies\" thermodynamic stability Li doped metal oxygen interface phase equilibria screening dopants DFT lithium Li3PO4"
+        },
+        {
+          "q": "oxide argyrodite Li PS Cl \"O-free\" \"co-doped\" sulfate oxygen doped Y Zn La lithium metal LIB calculations comparison metal independent control dopant"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Function-Decoupled Dual-Anion Doping\" Li6PS5Cl Se/O Li/SSE AIMD LPSOSeCl oxygen alone O Se stability 10.1002/aenm.71857"
+        },
+        {
+          "q": "\"10.1002/advs.76563\" Ehull \"bulk-SEI\" solid oxides argyrodite optB88"
+        },
+        {
+          "q": "\"Mo‐O Dual‐Doped Argyrodite Electrolyte\" Mo O oxygen Su confirmed DFT \"Li\" supplementary Li6PS5Cl molybdenum reaction"
+        },
+        {
+          "q": "\"Compositionally Engineered Low-Cost Sulfide Electrolytes\" Han apparent oxidation stability LPSOC O-LPSOC Li3PO4 2026"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Unravelling the O-doping effect\" Li5.5PS4.5Cl1.5 argyrodite  oxygen effect electrochemical stability DFT lithium 10.1016/j.nxmate.2024.100233"
+        },
+        {
+          "q": "\"Triple-doped Argyrodite Sulfide Electrolyte\" oxygen counter control 10.1016/j.cej.2024.154426 F ions battery O single doped DFT"
+        },
+        {
+          "q": "oxygen doped argyrodite metal oxygen stabilized solid electrolyte \"reaction energy\" \"Li6PS5Cl\" Li6 \"reaction\" entropy co-doping electrochemical interfacial thermodynamic stability dopants O Zr In Nb first-principles convex hull"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"oxygen\" \"metal\" \"contributions\" \"argyrodite\" co-doping Li6PS5Cl first-principles substitution reaction energies Al2O3 TiO2 ZrO2 oxide dual doped dopant without oxygen controls"
+        },
+        {
+          "q": "\"Argyrodite\" \"oxygen-free\" oxygen-poor doping \"co-doping\" In La Nb Zn Y \"control\" oxygen content Li anode interfacial stability argyrodite electrolyte"
+        },
+        {
+          "q": "site:pubs.acs.org \"Li6PS5Cl\" substitution reaction energy incorporation dopants molecular reaction energy interface metal dopants oxygen 2025 2026 O LiPSCl DFT"
+        },
+        {
+          "q": "site:sciencedirect.com anion cation doped oxygen-free electrolyte argyrodite \"co-doped\" \"Li6PS5Cl\" stability lithium metal DFT interaction control doped"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "site:docs.materialsproject.org \"r2SCAN\" corrections mixing scheme uncorrected energies GGA_GGA+U thermo_type"
+        },
+        {
+          "q": "site:docs.materialsproject.org MP2020 anion corrections oxygen sulfide Materials project energy corrections per anion GGA"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"uncorrected\" \"R2SCAN\" thermo_type \"energy\" MP2020 no corrections pure r2scan materials project pymatgen MaterialsProject2020Compatibility r2scan only"
+        },
+        {
+          "q": "site:docs.materialsproject.org  r2scan coverage \"no\" corrections raw energy corrected energy per atom r2scan energies mixing scheme MP2020"
+        },
+        {
+          "q": "site:materialsproject.github.io  MaterialsProject2020Compatibility corrections pure R2SCAN anion contributions GGA+U"
+        },
+        {
+          "q": "Hautier 135 reactions ternary oxides 24 meV atom 2012 dft errors 10.1103/PhysRevB.85.155208 normal distribution"
+        }
+      ]
+    },
+    {
+      "open": [
+        {
+          "ref_id": "https://pubmed.ncbi.nlm.nih.gov/39151093/"
+        },
+        {
+          "ref_id": "https://pubmed.ncbi.nlm.nih.gov/34779200/"
+        },
+        {
+          "ref_id": "https://pubmed.ncbi.nlm.nih.gov/43188845/"
+        },
+        {
+          "ref_id": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13360120/"
+        },
+        {
+          "ref_id": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534954/"
+        }
+      ]
+    },
+    {
+      "open": [
+        {
+          "ref_id": "https://www.sciencedirect.com/science/article/pii/S0013468624015779"
+        },
+        {
+          "ref_id": "https://www.sciencedirect.com/science/article/pii/S1001841725011301"
+        },
+        {
+          "ref_id": "https://www.sciencedirect.com/science/article/pii/S2949822824001308"
+        },
+        {
+          "ref_id": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.71857"
+        },
+        {
+          "ref_id": "https://doi.org/10.1002/smll.202501901"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Li6PS5Cl\" \"oxygen\" \"calculated\" thermodynamic interface solid electrolyte Ag dopant versus oxygen-free co-doping \"interfacial\" site:pubs.acs.org"
+        },
+        {
+          "q": "\"argyrodite\" \"Nb-O\"  interfacial compatibility Li6 \"Nb\" O -doped  oxygen first principles niobium bare electrolyte Li metal interfacial energy first-principles calculation"
+        },
+        {
+          "q": "li6ps5cl lithium argyrodite O-S co doping phosphorus oxygen substitute metal lithium metal reaction thermodynamic phase diagram DFT site:pubmed.ncbi.nlm.nih.gov 2025"
+        }
+      ]
+    },
+    {
+      "open": [
+        {
+          "ref_id": "https://www.mdpi.com/2313-0105/11/12/456"
+        },
+        {
+          "ref_id": "https://doi.org/10.2139/ssrn.7434688"
+        },
+        {
+          "ref_id": "https://onlinelibrary.wiley.com/doi/10.1002/advs.202519093"
+        }
+      ],
+      "search_query": [
+        {
+          "q": "\"Synergistic Cation-Anion Dual-Doping in Lithium Argyrodite Electrolytes\" 7434688 oxygen"
+        },
+        {
+          "q": "\"10.1016/j.mtener.2026.102276\" interface oxygen lithum dopant argyrodite"
+        },
+        {
+          "q": "\"10.3390/batteries11120456\" \"Interfacial\""
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Enhanced air stability and interface compatibility in Nb-O-doped\" niobium argyrodites Nb electrochemical Li stability XPS calculations doping DOI"
+        },
+        {
+          "q": "\"10.1002/adsu.202500041\" Niobium oxygen density functional calculations Nb,O argyrodite DFT Xing first-principles composition"
+        },
+        {
+          "q": "\"oxygen\" \"lithium argyrodite\" \"Mo-O\" doping Mo only control reaction electrochemical stability mechanism pdf Mo-O dual-doped Mo 6+ oxygen alone"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"argyrodite\" \"O-doping\" \"interfacial reaction\" lithium electrodes dopant halide \"reaction energy\" Li6PS5Cl lithium ion battery 2025 2026 GGA lithium metal cathodes \"formation\" metal substitution high-throughput"
+        },
+        {
+          "q": "\"Li6PS5Cl\" \"argyrodite\" \"reaction energies\" solid electrolyte decomposition electrodes doped \"O\" dopant solid solution \"screening\" oxidation 2024 2025 2026"
+        },
+        {
+          "q": "\"Li6PS5Cl\" \"oxygen\" co-doped \"thermodynamic\" lithium-metal interface matched Li6PS5Cl- \"without oxygen\" first-principles Y Zn Nb Al In S substitution dual dopants oxidation energy argyrodite"
+        },
+        {
+          "q": "\"Li6PS5Cl\" \"argyrodite\" co-doped \"Al-O\" Mg-O Ti-O lithium metal first-principles formation interfacial stability reaction P-O"
+        }
+      ]
+    },
+    {
+      "search_query": [
+        {
+          "q": "\"Argyrodite\" \"Nb-only\" Nb-O co doping oxygen solid electrolyte lithium metal oxygen-free dopant first principles screening Cl-rich sulfate"
+        },
+        {
+          "q": "\"Li6PS5Cl\" substitution \"co-doped\" In-only La-only Y-only Zn-only O-only without oxygen reaction energy oxygen doping doped 2025 2026"
+        },
+        {
+          "q": "\"Li6PS5Cl\" \"Mo\" molybdenum \"Mo-O\" versus Mo doped alone MoS2 Argyrodite doping lithium metal O-doped Mo6+ symmetrical interface computations prior 2025 pdf"
+        },
+        {
+          "q": "\"argyrodite\" first-principles co doping oxygen metal high throughput dopants electrode DFT 计算 硫银锗矿 氧 共掺杂 界面 反应能 分解能"
+        }
+      ]
+    }
+  ]
+}

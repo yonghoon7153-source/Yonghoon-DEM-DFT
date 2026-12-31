@@ -1,0 +1,61 @@
+=== Inspecting all 171 start geometries ===
+Missing C-F bonds in SET.json species['bonds']: [('g0_dfdmc', 0, 1, 1.348), ('g0_tfdmc', 0, 1, 1.326), ('g0_tfdmc', 1, 2, 1.326)]
+  G0 anion g0_fec__ze1         : ang=335.29 CO=1.254 broken=[]
+  G0 anion g0_fec__ze2         : ang=334.81 CO=1.255 broken=[]
+  G0 anion g0_mfdmc__ze1       : ang=339.21 CO=1.267 broken=[]
+  G0 anion g0_mfdmc__ze2       : ang=336.29 CO=1.269 broken=[]
+  G0 anion g0_dfdmc__ze1       : ang=335.05 CO=1.260 broken=[]
+  G0 anion g0_dfdmc__ze2       : ang=337.54 CO=1.256 broken=[]
+  G0 anion g0_tfdmc__ze1       : ang=341.04 CO=1.397 broken=[]
+  G0 anion g0_tfdmc__ze2       : ang=341.26 CO=1.393 broken=[]
+  Multi-metal na2_pf6__p1           : metal min dists = [(0, 2.449), (1, 2.449)]
+  Multi-metal na2_pf6__p2           : metal min dists = [(0, 2.314), (1, 2.314)]
+  Multi-metal na2_pf6__t1_f6        : metal min dists = [(0, 2.053), (1, 2.053)]
+  Multi-metal na2_pf6__t2_f6        : metal min dists = [(0, 2.094), (1, 2.094)]
+  Multi-metal na2_pf6__t1_f4        : metal min dists = [(0, 2.335), (1, 2.016)]
+  Multi-metal na2_pf6__t2_f4        : metal min dists = [(0, 2.236), (1, 2.015)]
+  Multi-metal na2_pf6__o1_f6        : metal min dists = [(0, 2.0), (1, 2.0)]
+  Multi-metal na3_pf6_2__p1         : metal min dists = [(0, 2.41), (1, 2.41), (2, 2.41)]
+  Multi-metal na3_pf6_2__p2         : metal min dists = [(0, 2.219), (1, 2.219), (2, 2.219)]
+  Multi-metal na3_pf6_2__t1_f5      : metal min dists = [(0, 2.229), (1, 2.228), (2, 1.957)]
+  Multi-metal na3_pf6_2__t2_f5      : metal min dists = [(0, 2.182), (1, 2.021), (2, 2.051)]
+  Multi-metal na3_pf6_2__t1_f6      : metal min dists = [(0, 2.134), (1, 2.134), (2, 2.15)]
+  Multi-metal na3_pf6_2__t2_f6      : metal min dists = [(0, 2.099), (1, 2.1), (2, 2.132)]
+  Multi-metal na3_pf6_2__o1_f6      : metal min dists = [(0, 1.971), (1, 1.971), (2, 2.302)]
+  Multi-metal na3_pf6_2__o1_f5      : metal min dists = [(0, 2.356), (1, 1.966), (2, 1.979)]
+
+Flat/near-flat 'b' starts (ang >= 345): []
+All na_vc and bare_vc 'b' starts:
+  na_ec__b1       : ang=336.10 CO=1.257 broken=[] metal_nb=['O1 2.16', 'O6 2.21', 'O3 3.58']
+  na_ec__b2       : ang=338.00 CO=1.258 broken=[] metal_nb=['O1 2.16', 'O3 2.21', 'O6 3.58']
+  na_ec__b3       : ang=336.10 CO=1.257 broken=[] metal_nb=['O1 2.20', 'O6 4.30', 'O3 4.31']
+  na_fec__b1      : ang=333.12 CO=1.245 broken=[] metal_nb=['O1 2.21', 'F6 2.31', 'O3 2.35']
+  na_fec__b2      : ang=332.28 CO=1.244 broken=[] metal_nb=['O1 2.21', 'O7 2.34', 'F6 2.38']
+  na_fec__b3      : ang=333.12 CO=1.245 broken=[] metal_nb=['O1 2.20', 'O3 4.26', 'O7 4.31']
+  na_fec__b4      : ang=333.12 CO=1.245 broken=[] metal_nb=['O7 2.30', 'F6 2.30', 'O1 3.60']
+  na_vc__b1       : ang=336.25 CO=1.258 broken=[] metal_nb=['O1 2.15', 'O6 2.24', 'O3 3.68']
+  na_vc__b2       : ang=336.25 CO=1.258 broken=[] metal_nb=['O1 2.20', 'O6 4.30', 'O3 4.32']
+  bare_vc__b1     : ang=334.79 CO=1.258 broken=[] metal_nb=None
+
+Broken/unusual 't' starts: 32
+  ('na_ec__t1_c1', 'c1', 2.162, 1.329, 1.627, ['c1'])
+  ('na_ec__t2_c1', 'c1', 2.163, 1.329, 1.627, ['c1'])
+  ('na_ec__t1_e1', 'e1', 1.87, 1.437, 1.301, ['e1'])
+  ('na_ec__t2_e1', 'e1', 1.914, 1.437, 1.332, ['e1'])
+  ('na_fec__t1_c1', 'c1', 1.826, 1.325, 1.378, ['c1'])
+  ('na_fec__t1_c2', 'c2', 1.845, 1.343, 1.374, ['c2'])
+  ('na_fec__t1_f', 'f', 1.845, 1.371, 1.346, ['c2', 'f'])
+  ('na_fec__t2_f', 'f', 1.846, 1.371, 1.346, ['c2', 'f'])
+  ('na_fec__t3_f', 'f', 1.759, 1.371, 1.283, ['c2'])
+  ('na_pc__t1_c1', 'c1', 2.202, 1.33, 1.655, ['c1'])
+  ('na_pc__t2_c1', 'c1', 2.203, 1.33, 1.656, ['c1'])
+  ('na_pc__t3_c1', 'c1', 2.113, 1.33, 1.588, ['c1'])
+  ('na_pc__t1_c2', 'c2', 2.16, 1.329, 1.625, ['c2'])
+  ('na_pc__t2_c2', 'c2', 2.16, 1.329, 1.626, ['c2'])
+  ('na_pc__t3_c2', 'c2', 2.258, 1.329, 1.699, ['c2'])
+  ('na_emc__t1_c1', 'c1', 1.76, 1.323, 1.331, ['c1'])
+  ('na_emc__t1_c2', 'c2', 1.783, 1.321, 1.35, ['c2'])
+  ('na_dmc__t1_c1', 'c1', 1.79, 1.323, 1.353, ['c1'])
+  ('na_dmc__t1_c2', 'c2', 1.762, 1.322, 1.333, ['c2'])
+  ('na_vc__t1_c1', 'c1', 1.838, 1.341, 1.371, ['c1'])
+Broken 'p' starts: []

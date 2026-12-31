@@ -1,0 +1,409 @@
+{
+  "full_permutation_closure": 9216,
+  "scope": "static-energy labels under ideal operations, not measured multiplicities. Grouped slopes are diagnostics only.",
+  "Li7": {
+    "records_with_repeated_head": 482,
+    "repeated_hop_bests": 96,
+    "records_without_repeated_head": 386,
+    "inadmissible": 0,
+    "distinct_label": 115,
+    "orbits": 86,
+    "copies": 7716,
+    "within_orbit_energy_spread": 0.013773422052992146,
+    "records_nearest_two_within_0.02A": 21,
+    "A": {
+      "723": {
+        "as_sent": -0.08255939699238767,
+        "merged": -0.07674518189687614,
+        "one_per_orbit": -0.018608790646573194,
+        "one_per_merged": -0.014261916100012805,
+        "only_direct_labels": -0.044109448847499115
+      },
+      "823": {
+        "as_sent": -0.09929355306325581,
+        "merged": -0.09169730148019047,
+        "one_per_orbit": -0.025036056776104168,
+        "one_per_merged": -0.019149746771643716,
+        "only_direct_labels": -0.05157988062407398
+      }
+    },
+    "merged_orbits": 51,
+    "vib": {
+      "v0": {
+        "copies": 24,
+        "canonical_label": [
+          0,
+          1,
+          3,
+          7,
+          12,
+          13,
+          14,
+          17,
+          33,
+          34,
+          36,
+          37,
+          50,
+          52,
+          58,
+          61,
+          62,
+          65,
+          70,
+          71,
+          73,
+          76,
+          90,
+          92,
+          93,
+          95,
+          108,
+          110
+        ],
+        "nearest_gap": 0.4465984113079843,
+        "nearest_orbit_in_A": true,
+        "dFv_823": 0.0
+      },
+      "v1": {
+        "copies": 24,
+        "canonical_label": [
+          0,
+          1,
+          3,
+          7,
+          12,
+          13,
+          14,
+          17,
+          33,
+          34,
+          36,
+          37,
+          50,
+          52,
+          58,
+          61,
+          62,
+          65,
+          70,
+          71,
+          73,
+          76,
+          90,
+          92,
+          93,
+          95,
+          109,
+          111
+        ],
+        "nearest_gap": 0.23413937967270892,
+        "nearest_orbit_in_A": true,
+        "dFv_823": -0.08085196422190499
+      },
+      "v2": {
+        "copies": 24,
+        "canonical_label": [
+          0,
+          1,
+          3,
+          7,
+          12,
+          13,
+          14,
+          17,
+          33,
+          34,
+          36,
+          37,
+          50,
+          52,
+          58,
+          61,
+          62,
+          65,
+          70,
+          71,
+          73,
+          76,
+          90,
+          92,
+          93,
+          95,
+          109,
+          111
+        ],
+        "nearest_gap": 0.4687525345988086,
+        "nearest_orbit_in_A": true,
+        "dFv_823": -0.08007366922167947
+      }
+    },
+    "distinct_v_orbits": 2,
+    "illustration_two_relaxed_cells": {
+      "723": {
+        "no_degeneracy": -0.011007254703288389,
+        "with_ideal_degeneracy": -0.06050808048587446
+      },
+      "823": {
+        "no_degeneracy": -0.013790914026309197,
+        "with_ideal_degeneracy": -0.07013832705406624
+      }
+    },
+    "B": {
+      "n": 101,
+      "orbits": 73,
+      "slope": 1.2794488232584948,
+      "correlation": 0.7514518755322898,
+      "resid_sd_cell": 0.1319521537553815,
+      "total": 115,
+      "excluded": 14,
+      "dE_of_lowest_omitted": 0.23913721702049884,
+      "retained_y0_rank_in_pred": 1,
+      "one_per_orbit_mean_x_min_y": {
+        "n": 73,
+        "orbits": 73,
+        "slope": 1.1472751355524105,
+        "correlation": 0.6732431327203288,
+        "resid_sd_cell": 0.1368792845803226
+      },
+      "max_spread_pred_within_one_orbit": 0.1620043843431631,
+      "orbit_resampled_05_95": [
+        0.9441806582870684,
+        1.4738782824149126
+      ],
+      "by_retained_energy_window_from_UMA_min": {
+        "0.1": {
+          "n": 25,
+          "orbits": 5,
+          "slope": 0.2502271404624679,
+          "correlation": 0.4590052239251708,
+          "resid_sd_cell": 0.030154955600649812
+        },
+        "0.2": {
+          "n": 29,
+          "orbits": 9,
+          "slope": 0.5508453976242261,
+          "correlation": 0.7532756765851377,
+          "resid_sd_cell": 0.03908375428097656
+        },
+        "0.3": {
+          "n": 73,
+          "orbits": 46,
+          "slope": 0.7876288076236869,
+          "correlation": 0.7054162498200512,
+          "resid_sd_cell": 0.07467734096577186
+        },
+        "0.5": {
+          "n": 90,
+          "orbits": 63,
+          "slope": 0.8429512133163239,
+          "correlation": 0.6731306899037678,
+          "resid_sd_cell": 0.09017927359089804
+        }
+      }
+    }
+  },
+  "host": {
+    "records_with_repeated_head": 544,
+    "repeated_hop_bests": 96,
+    "records_without_repeated_head": 448,
+    "inadmissible": 0,
+    "distinct_label": 192,
+    "orbits": 113,
+    "copies": 9970,
+    "within_orbit_energy_spread": 0.02585481632866049,
+    "records_nearest_two_within_0.02A": 16,
+    "A": {
+      "723": {
+        "as_sent": -0.12250361887344086,
+        "merged": -0.10707105147777778,
+        "one_per_orbit": -0.053434747957770326,
+        "one_per_merged": -0.03655235894681178,
+        "only_direct_labels": -0.06768353609677139
+      },
+      "823": {
+        "as_sent": -0.14173650218826545,
+        "merged": -0.12417663351262907,
+        "one_per_orbit": -0.06298038254917748,
+        "one_per_merged": -0.043845951543816465,
+        "only_direct_labels": -0.0785285448305961
+      }
+    },
+    "merged_orbits": 47,
+    "A_W": {
+      "as_sent": 0.26814175355583847,
+      "merged": 0.2939537091567757,
+      "one_per_orbit": 0.4163462110836789,
+      "one_per_merged": 0.45461507309440097,
+      "only_direct_labels": 0.3852498865208417,
+      "literal_minus_012": 0.3023069761820339
+    },
+    "missing_state_demo": {
+      "description": "one hypothetical unobserved minimum 0.26 eV per cell lower (unit multiplicity). Not a fitted gap.",
+      "fixed_old_zero": -0.12479550307304625,
+      "moving_zero": -0.059795503073048525
+    },
+    "vib": {
+      "v0": {
+        "copies": 24,
+        "canonical_label": [
+          12,
+          13,
+          14,
+          15,
+          19,
+          33,
+          35,
+          37,
+          51,
+          52,
+          55,
+          56,
+          70,
+          72,
+          74,
+          76,
+          77,
+          89,
+          91,
+          93,
+          109,
+          110,
+          113,
+          114
+        ],
+        "nearest_gap": 0.39073192650120814,
+        "nearest_orbit_in_A": true,
+        "dFv_823": 0.0
+      },
+      "v1": {
+        "copies": 24,
+        "canonical_label": [
+          12,
+          13,
+          14,
+          17,
+          33,
+          34,
+          36,
+          37,
+          50,
+          52,
+          54,
+          56,
+          72,
+          74,
+          75,
+          77,
+          88,
+          89,
+          91,
+          94,
+          109,
+          111,
+          113,
+          115
+        ],
+        "nearest_gap": 0.45339126754258685,
+        "nearest_orbit_in_A": true,
+        "dFv_823": -0.45925698644685653
+      },
+      "v2": {
+        "copies": 96,
+        "canonical_label": [
+          12,
+          13,
+          14,
+          15,
+          19,
+          33,
+          35,
+          37,
+          51,
+          53,
+          54,
+          56,
+          71,
+          73,
+          74,
+          77,
+          88,
+          90,
+          93,
+          94,
+          109,
+          111,
+          113,
+          114
+        ],
+        "nearest_gap": 0.21633045706568266,
+        "nearest_orbit_in_A": true,
+        "dFv_823": -0.13381071899810415
+      }
+    },
+    "distinct_v_orbits": 3,
+    "illustration_two_relaxed_cells": {
+      "723": {
+        "no_degeneracy": -0.021243211866428323,
+        "with_ideal_degeneracy": -0.08902079384714914
+      },
+      "823": {
+        "no_degeneracy": -0.02539760539466894,
+        "with_ideal_degeneracy": -0.10282637450452861
+      }
+    },
+    "B": {
+      "n": 191,
+      "orbits": 112,
+      "slope": 0.8215605820508273,
+      "correlation": 0.6495361337743588,
+      "resid_sd_cell": 0.060608320958539706,
+      "total": 192,
+      "excluded": 1,
+      "dE_of_lowest_omitted": 1.5122351751950873,
+      "retained_y0_rank_in_pred": 118,
+      "one_per_orbit_mean_x_min_y": {
+        "n": 112,
+        "orbits": 112,
+        "slope": 0.6598032983336941,
+        "correlation": 0.5897225626461213,
+        "resid_sd_cell": 0.0632693902888133
+      },
+      "max_spread_pred_within_one_orbit": 0.04023063834756613,
+      "orbit_resampled_05_95": [
+        0.5635379772384382,
+        1.113186359554119
+      ],
+      "by_retained_energy_window_from_UMA_min": {
+        "0.1": {
+          "n": 138,
+          "orbits": 63,
+          "slope": 0.04004169844309936,
+          "correlation": 0.050151384281759886,
+          "resid_sd_cell": 0.02614145665134059
+        },
+        "0.2": {
+          "n": 177,
+          "orbits": 99,
+          "slope": 0.5202675310183323,
+          "correlation": 0.6217631101257616,
+          "resid_sd_cell": 0.03701818682387853
+        },
+        "0.3": {
+          "n": 188,
+          "orbits": 110,
+          "slope": 0.6188218408956238,
+          "correlation": 0.6033598330776205,
+          "resid_sd_cell": 0.048958758102898126
+        },
+        "0.5": {
+          "n": 189,
+          "orbits": 111,
+          "slope": 0.6500252752432579,
+          "correlation": 0.6148378246420916,
+          "resid_sd_cell": 0.05035712491051154
+        }
+      }
+    }
+  }
+}

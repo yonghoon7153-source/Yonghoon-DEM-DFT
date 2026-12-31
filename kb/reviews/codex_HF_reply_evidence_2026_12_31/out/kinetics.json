@@ -1,0 +1,188 @@
+{
+  "scope": "Toy rates, not predicted or measured chemistry. Voltages relative to E1; one electron. No material ranking.",
+  "k_BT_eV": 0.025692579120652998,
+  "nu_per_s": 6212437991620.116,
+  "delta_eV": {
+    "1.0": 0.7568410642136714,
+    "0.01": 0.8751597635812427
+  },
+  "relative_shift_10fold_eV": 0.05915934968378567,
+  "relative_shift_2_to_98_eV": 0.09999090093257061,
+  "small_lambda": {
+    "lambda_eV": 0.5,
+    "implementation": 0.7568410642136714,
+    "unclipped_Marcus_root": 0.7303178973043278,
+    "difference": 0.026523166909343438
+  },
+  "one_channel_examples": {
+    "barrier_above_delta": {
+      "L_eV": 2.0,
+      "B_eV": 0.8,
+      "target_per_s": 1.0,
+      "U1": 0.46063579460865567,
+      "U2": -0.04315893578632868,
+      "S": -0.04315893578632868,
+      "forward_ET_per_s": 50390.11995124196,
+      "reverse_ET_per_s": 9393.087549759235,
+      "break_per_s": 0.18640732665149526,
+      "sum_times_s": 6.364615850925451,
+      "inverse_MFPT_per_s": 0.1571186735260062,
+      "effective_steady_reset_rate": 0.1571186735260062,
+      "U_minus_E1_at_threshold": null
+    },
+    "same_barrier_lower_target": {
+      "L_eV": 2.0,
+      "B_eV": 0.8,
+      "target_per_s": 0.01,
+      "U1": 0.6459928398712536,
+      "U2": 0.07515976358124266,
+      "S": 0.07515976358124266,
+      "forward_ET_per_s": 4947.037303717964,
+      "reverse_ET_per_s": 92216.39986312935,
+      "break_per_s": 0.18640732665149526,
+      "sum_times_s": 105.36479814695409,
+      "inverse_MFPT_per_s": 0.009490835816012127,
+      "effective_steady_reset_rate": 0.00949083581601209,
+      "U_minus_E1_at_threshold": 0.07374305919065399
+    },
+    "equal_scores": {
+      "L_eV": 2.0,
+      "B_eV": 0.2962052696050157,
+      "target_per_s": 1.0,
+      "U1": 0.46063579460865567,
+      "U2": 0.46063579460865567,
+      "S": 0.46063579460865567,
+      "forward_ET_per_s": 1.0000000000000022,
+      "reverse_ET_per_s": 61144391.81028258,
+      "break_per_s": 61144391.810282476,
+      "sum_times_s": 2.000000016354727,
+      "inverse_MFPT_per_s": 0.49999999591131833,
+      "effective_steady_reset_rate": 0.4999999959113183,
+      "U_minus_E1_at_threshold": 0.4380862957648023
+    },
+    "well_separated_steps": {
+      "L_eV": 2.0,
+      "B_eV": 0.05,
+      "target_per_s": 1.0,
+      "U1": 0.46063579460865567,
+      "U2": 0.7068410642136713,
+      "S": 0.46063579460865567,
+      "forward_ET_per_s": 1.0000000000000022,
+      "reverse_ET_per_s": 61144391.81028258,
+      "break_per_s": 887334002379.225,
+      "sum_times_s": 1.0000689079790073,
+      "inverse_MFPT_per_s": 0.9999310967689752,
+      "effective_steady_reset_rate": 0.9999310967689752,
+      "U_minus_E1_at_threshold": 0.4606329168362706
+    }
+  },
+  "all_scenarios_but_impossible": {
+    "X": [
+      0.6,
+      0.8
+    ],
+    "Y": [
+      0.0,
+      0.5
+    ],
+    "units": "[E1 relative to an arbitrary zero, B in eV], inner=1 both",
+    "reported": {
+      "판정": "앞이 먼저",
+      "main": 0.30000000000000004,
+      "폭": [
+        0.30000000000000004,
+        0.30000000000000004
+      ],
+      "부호가_같다": true
+    },
+    "tests": [
+      {
+        "lambda_out": 0.5,
+        "k": 1.0,
+        "card_diff": 0.30000000000000004,
+        "X_meets_rate_anywhere": false,
+        "Y_meets_rate_anywhere": true
+      },
+      {
+        "lambda_out": 0.5,
+        "k": 0.01,
+        "card_diff": 0.30000000000000004,
+        "X_meets_rate_anywhere": true,
+        "Y_meets_rate_anywhere": true
+      },
+      {
+        "lambda_out": 1.0,
+        "k": 1.0,
+        "card_diff": 0.30000000000000004,
+        "X_meets_rate_anywhere": false,
+        "Y_meets_rate_anywhere": true
+      },
+      {
+        "lambda_out": 1.0,
+        "k": 0.01,
+        "card_diff": 0.30000000000000004,
+        "X_meets_rate_anywhere": true,
+        "Y_meets_rate_anywhere": true
+      }
+    ]
+  },
+  "lambda_examples": {
+    "fixed_B_eV": 0.05,
+    "main_k_per_s": 1.0,
+    "common_diagonal_inner_0p2_1p0_equal_E1": [
+      {
+        "lambda_out": 0.5,
+        "DeltaS_X_minus_Y": 0.075867956621267
+      },
+      {
+        "lambda_out": 1.0,
+        "DeltaS_X_minus_Y": 0.24536449611157995
+      }
+    ],
+    "mean": 0.16061622636642348,
+    "independent_corners_inner_both_1_equal_E1": [
+      {
+        "x": 0.5,
+        "y": 0.5,
+        "diff": 0.0
+      },
+      {
+        "x": 0.5,
+        "y": 1.0,
+        "diff": 0.17033731298374866
+      },
+      {
+        "x": 1.0,
+        "y": 0.5,
+        "diff": -0.17033731298374866
+      },
+      {
+        "x": 1.0,
+        "y": 1.0,
+        "diff": 0.0
+      }
+    ],
+    "independent_corners_inner_both_1_E1diff_0p16": [
+      {
+        "x": 0.5,
+        "y": 0.5,
+        "diff": 0.16000000000000003
+      },
+      {
+        "x": 0.5,
+        "y": 1.0,
+        "diff": 0.3303373129837487
+      },
+      {
+        "x": 1.0,
+        "y": 0.5,
+        "diff": -0.010337312983748626
+      },
+      {
+        "x": 1.0,
+        "y": 1.0,
+        "diff": 0.16000000000000003
+      }
+    ]
+  }
+}

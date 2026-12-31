@@ -1,0 +1,279 @@
+Total litdb/papers/*.md files available: 59
+
+All unique slug-like strings in estimand JSON (17):
+  - alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte: PRESENT
+  - debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark: PRESENT
+  - delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc: PRESENT
+  - eilmes2022_explicit_hybrid_solvent_ec_reduction_potential: PRESENT
+  - hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc: PRESENT
+  - jin2017_fec_sei_silicon_nmr_dnp_assignment: PRESENT
+  - kumar2016_ec_vc_fec_reduction_na_ion_sei_dft: PRESENT
+  - kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip: MISSING_FROM_CHECKOUT
+  - liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft: PRESENT
+  - liu2020_na_solvation_carbonate_ether_solvents_dft: PRESENT
+  - okuno2016_fec_reductive_decomposition_lif_glue_dft: PRESENT
+  - peljo2018_homo_lumo_misconception_electrolyte_redox_window: PRESENT
+  - purushotham2016_fec_dfec_pc_reduction_na_smd_dft: PRESENT
+  - rapp2026_hard_carbon_gassing_lithiation_sodiation_oems: MISSING_FROM_CHECKOUT
+  - tasaki2005_carbonate_reduction_li_edc_pdc_dft_md: PRESENT
+  - wu2023_edl_multicomponent_electrolyte_reduction_sei_li: PRESENT
+  - zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark: PRESENT
+
+Found 28 structured citation-like objects:
+
+--- $.근거_논문.표[0].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'kumar2016_ec_vc_fec_reduction_na_ion_sei_dft'
+  줄: 21
+  글: 'the excess electron is completely localized on the sodium ion'
+  [FILE kumar2016_ec_vc_fec_reduction_na_ion_sei_dft.md:21] 2. **떼면 안 되는 한정어 (가) — EC 의 가장 낮은 상태 A 는 EC 가 환원된 꼴이 아니다.** 원문의 정의로 A 는 "the excess electron is completely localized on the sodium ion" (p.2), 곧 EC···Na⁰ 이다. 전자가 카보닐에 앉은 B 와의 차는 1.04 kcal/mol (0.045 eV) 뿐이다. §4-1 · §9 ③.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [21]
+
+--- $.근거_논문.표[0].인용[1] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark'
+  줄: 23
+  글: '4.65 kcal/mol 더 낮다'
+  [FILE debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark.md:23] 4. **떼면 안 되는 한정어 (다) — 본문의 평균은 두 환원 꼴 가운데 하나에서만 잰 것이다.** 본문이 쓴 평면 꼴 3 은 전자가 리튬 쪽에 앉은 꼴로 읽히고, SI 의 비평면 꼴 3\* (카보닐에 홀전자) 이 CCSD(T) 로 **4.65 kcal/mol 더 낮다**. 그 길의 같은 세 단계에서는 HSE06 · PBE0-D3 · ωPBEh 의 MAD 가 줄지만 얼마나 주는지는 기준에 달렸다: CCSD(T) 기준으로는 4.77 → 1.54 · 4.61 → 1.83 · 3.30 → 0.32 로 절반 아래, ph-AFQMC 기준으로는 6.83 → 4.76 · 6.66 → 5.11 · 4.43 → 3.96 이다 [카드 산술 · 표 S-1–S-4 · §9 ①].
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [23]
+
+--- $.근거_논문.표[1].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark'
+  줄: 219
+  글: '| M06-2X-D3 | 1.48 / −0.63 |'
+  [FILE debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark.md:219] | M06-2X-D3 | 1.48 / −0.63 | 2.85 / −3.33 | 0.48 / +0.22 | 3.43 / −4.75 | 3.58 / −5.49 |
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [219]
+
+--- $.근거_논문.표[1].인용[1] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark'
+  줄: 223
+  글: '| ωB97X-V | 1.88 / +3.74 |'
+  [FILE debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark.md:223] | ωB97X-V | 1.88 / +3.74 | 2.21 / +1.04 | 없음 | 3.02 / +0.32 | 3.07 / +1.04 |
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [223]
+
+--- $.근거_논문.표[1].인용[2] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark'
+  줄: 135
+  글: '| M06-2X | 54 | 0.15 |'
+  [FILE zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark.md:135] | M06-2X | 54 | 0.15 | −0.40 | 0.40 | 0.28 | −0.082 | 0.08 | −0.71 | 0.71 |
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [135]
+
+--- $.근거_논문.표[3].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip'
+  줄: 20
+  글: '3.5 (PC) · 3.8 (DMC)'
+  [!] FILE MISSING: litdb/papers/kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip.md
+
+--- $.근거_논문.표[3].인용[1] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte'
+  줄: 31
+  글: 'Na⁺ 는 EC 산소 2.6 + PC 산소 2.7 개를'
+  [FILE alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte.md:31] 7. **물음 2 (Na⁺ 둘레) — 대조점 하나.** 이 역장에서 Na⁺ 는 EC 산소 2.6 + PC 산소 2.7 개를 거느리고 (2.6 Å 안 · figure-read ≈ [판독]) PF₆⁻ 와는 거의 닿지 않는다. 소듐 카보네이트에서 역장을 시험한 자료는 없다 (§4-8).
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [31]
+
+--- $.근거_논문.표[3].인용[2] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'eilmes2022_explicit_hybrid_solvent_ec_reduction_potential'
+  줄: 26
+  글: 'N 4 부터 20 까지 −1.58 ~ −1.60 으로 거의 평평하다'
+  [FILE eilmes2022_explicit_hybrid_solvent_ec_reduction_potential.md:26] 2. **껍질 크기의 답 (이 편을 고른 까닭).** PCM 을 두른 EC 덩어리의 −EA 는 figure-read ≈ N 1 → 5 → 25 에서 −1.07 → −1.35 → −1.58 eV 로 0.51 eV 움직이고 **아직 멈추지 않았다** (20 → 25 에 −0.04) [판독 · §4-2]. 표 2 의 −1.90 은 여기서 0.32 eV 를 더 내려간 외삽값이다. Li⁺ 를 가운데 둔 덩어리의 −EA 는 N 4 부터 20 까지 −1.58 ~ −1.60 으로 거의 평평하다 (E_LUMO 는 같은 구간에 0.13 더 내려간다).
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [26]
+
+--- $.근거_논문.표[4].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'tasaki2005_carbonate_reduction_li_edc_pdc_dft_md'
+  줄: 153
+  글: 'EMC 를 EC 와 같은 유전율로 풀면'
+  [FILE tasaki2005_carbonate_reduction_li_edc_pdc_dft_md.md:153] **고리형 ↔ 사슬형의 차에서 유전율의 몫.** 닫힌 EC 와 EMC 의 차는 기체 ΔE 0.22 · ΔG 0.19 eV → 용매 ΔE 1.16 · ΔG 1.13 eV 다. EMC 를 EC 와 같은 유전율로 풀면 어디쯤인지는, 용매화가 (ε − 1)/(ε + k) 에 비례하고 구조 · 빈 자리의 크기가 그대로라고 두고 어림할 수 있다. ε 30–90 에서 EMC 의 ΔE1 은 −1.2 ~ −1.3 eV (k = 0) 또는 −1.6 ~ −1.7 eV (k = 0.5) 로, 닫힌 EC 의 −1.63 eV 와의 차가 0.4 eV 아래로 준다 [카드 산술 · 어림]. 고리 열림을 빼고 유전율을 맞추면 "2.6 eV 차" 는 남지 않는다.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [153]
+
+--- $.근거_논문.표[5].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'okuno2016_fec_reductive_decomposition_lif_glue_dft'
+  줄: 23
+  글: 'ΔA‡ 는 약 1.8 kcal/mol'
+  [FILE okuno2016_fec_reductive_decomposition_lif_glue_dft.md:23] 2. **떼면 안 되는 한정어 (가) — '거의 장벽 없이' 는 Li⁺ 가 O_F · F 곁에 있을 때의 말이다.** 그때 ΔA‡ 는 약 1.8 kcal/mol 이고 (p.4 [본문] · 그림의 점은 figure-read ≈ 1.4 [판독]), F 곁에서 시작한 궤적 셋은 0.1 ps 안에 LiF 를 만든다. Li⁺ 가 카보닐 산소 O₁ 끝에 있으면 2.3 Å 에서 7.7 까지 오르기만 하고, Li⁺ 가 없으면 2.5 Å 에서 약 2.5 로 평평하다. 뒤의 둘은 **장벽이 아니라 그 거리에서의 값**이다. Li⁺ 가 O₁ 에서 O_F · F 쪽으로 옮겨 가는 값은 셈하지 않았다.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [23]
+
+--- $.근거_논문.표[6].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'peljo2018_homo_lumo_misconception_electrolyte_redox_window'
+  줄: 23
+  글: 'EC −10.51 eV ↔ 7.87 V, DMC −9.64 eV ↔ 7.07 V'
+  [FILE peljo2018_homo_lumo_misconception_electrolyte_redox_window.md:23] 2. **떼면 안 되는 한정어 (가) — 우리가 쓰지 않으려는 것은 LUMO 인데, 전지 용매의 숫자는 모두 HOMO ↔ 산화 전위다.** EC −10.51 eV ↔ 7.87 V, DMC −9.64 eV ↔ 7.07 V (p.3 · 재인용). 환원 쪽 숫자는 물 (LUMO = 액체의 전도띠 바닥 −1.2 ↔ 수소 발생 −4.02 eV · 그림 2), 철 착이온, 유기물 74 개의 LUMO 상관, 그리고 수화된 전이 금속 이온 열 짝의 표준 환원 전위 (표 S1 · HOMO 와만 견줌) 뿐이다. 카보네이트의 LUMO ↔ 환원 전위는 이웃에서 채운다: 목록 23번 (EC 의 LUMO ↔ −EA), 8번 (48 용매), 24번 (반응의 끝마다 다른 환원 전위) · §7-1.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [23]
+
+--- $.근거_논문.표[9].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc'
+  줄: 23
+  글: "EC 는 '∼0.6 ↔ 약 0.7 V' 다"
+  [FILE delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc.md:23] 2. **짝이 서는 다섯의 크기.** 저자의 읽기로 LiPF₆ 와 LiDFOB 는 맞고 LiTDI 는 "slightly lower" (1.1 ↔ 1.6 V) 이며 EC 는 '∼0.6 ↔ 약 0.7 V' 다 (p.9). FEC 는 저자가 EC 보다 높다는 방향만 견주고 (p.9–10) 0.5 V 의 차는 말하지 않는다.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [23]
+
+--- $.근거_논문.표[9].인용[1] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'jin2017_fec_sei_silicon_nmr_dnp_assignment'
+  줄: 21
+  글: 'FEC 1.2 V · EC 0.8 V'
+  [FILE jin2017_fec_sei_silicon_nmr_dnp_assignment.md:21] 2. **물음 1 (무엇이 먼저 환원되고 무엇이 생기나) — 일부.** 첫 방전 dQ/dV 에서 FEC 1.2 V · EC 0.8 V (**Li 상대 · 두 극 셀 · 실리콘**). FEC 가 F 를 잃고 VC 와 바이녹실 종으로 간다는 산물 쪽 증거는 있지만, 도식 2 · 3 의 반응식은 저자가 "possible" 이라 적은 것이고 라디칼 A · B · C 는 이 논문이 보지 않았다 (p.10).
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [21, 46, 255]
+
+--- $.근거_논문.표[9].인용[2] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'rapp2026_hard_carbon_gassing_lithiation_sodiation_oems'
+  줄: 25
+  글: '표준 전위의 차 0.33 V 와 0.1 V 안에서 맞는다'
+  [!] FILE MISSING: litdb/papers/rapp2026_hard_carbon_gassing_lithiation_sodiation_oems.md
+
+--- $.근거_논문.표[10].인용[0] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc'
+  줄: 8
+  글: 'LiF 가 떨어지는 (LiPF₆)₂ 1.61 ↔ 1.7 V'
+  [FILE delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc.md:8] # 리튬 전해질 성분의 계산한 환원 전위 열여덟 줄 ↔ 유리질 탄소 위에서 잰 전위 — LiF 가 떨어지는 (LiPF₆)₂ 1.61 ↔ 1.7 V 와 LiDFOB 1.57 ↔ 1.8 V 는 0.3 V 안이고, FEC 는 0.9 (LiF 없이) 와 2.25 (LiF 가 생김) 사이에 잰 1.4 V 가 놓이며, LiTDI 는 0.5 V 어긋난다. VC · PS · TMSP 는 첨가제 자신의 봉우리가 안 보여 짝이 서지 않고, 계산끼리도 방법 둘이 0.4–0.6 V 갈린다 — Delp et al. (*Electrochim. Acta* **2016** · 209 · 498–510)
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [8]
+
+--- $.근거_논문.표[10].인용[1] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'wu2023_edl_multicomponent_electrolyte_reduction_sei_li'
+  줄: 21
+  글: 'FEC 1.10 > EC 0.86 > EMC 0.70 ≫ PF₆⁻ −0.65 V'
+  [FILE wu2023_edl_multicomponent_electrolyte_reduction_sei_li.md:21] 1. **물음 1 (무엇이 먼저 환원되고 무엇이 생기나) — 틀은 준다, 값은 안 준다 (리튬).** MD 로 표면 앞에 무엇이 몇 개 있나를 세고, DFT 로 그 종마다의 한 전자 환원 전위를 셈해 둘을 곱하는 본보기다 (p.4). 자유 종의 전위는 FEC 1.10 > EC 0.86 > EMC 0.70 ≫ PF₆⁻ −0.65 V (vs Li⁺/Li · 그림 S10) 이고, 모두 **결합이 끊긴 뒤** 의 값이다.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [21]
+
+--- $.근거_논문.표[10].인용[2] ---
+  raw keys: ['slug', '줄', '글']
+  slug: 'hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc'
+  줄: 220
+  글: '첫 전자는 PF₆ 가 아니라 Na 쪽에 앉았다고 읽는 편이 자연스럽다'
+  [FILE hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc.md:220] 전자가 들어와도 P–F 가 늘지 않고, 물이 없는 덩어리에서는 두 Na 가 가까워진다. **첫 전자는 PF₆ 가 아니라 Na 쪽에 앉았다고 읽는 편이 자연스럽다** [카드 해석]. 스핀 밀도나 전하가 원문에 없어 확인할 수 없다. 그렇게 읽으면 Φ0 이 Na/Na⁺ 근처나 아래에 모이는 것과도 맞는다. P–F 가 실제로 늘어난 것은 NaF 가 떨어진 뒤의 상태 4 (1.61–1.85 Å) 다. EC · PC 의 좌표는 이 SI 에 없다.
+  [QUOTE EXACT SUBSTRING MATCH LINES]: [220]
+
+=== ALL ESTIMAND LINES WITH SLUGS OR '줄' ===
+  EST:22: "분자마다 다른 유전율로 푼 값은 견줄 수 없다."
+  EST:41: "전이 상태의 시작은 결합을 늘린 길과 줄인 길이 만나는 자리에서 뽑는다"
+  EST:50: "실험과 맞대는 줄": "[Li(EC)]⁺ · [Li(FEC)]⁺"
+  EST:158: "1 단계": "작은 덩어리 · 시작 구조 171 개 (종 20 · 원자 8 – 17 개) 의 최적화와 진동, 그 위의 한 점. kgy CPU 로 어림 3 – 5 일. 차례는 G0 의 네 분자 → EC → FEC → PC → EMC → DMC → VC → 염 둘 → Li⁺ 의 두 줄 → 맨 분자 → 기준 계산",
+  EST:159: "2 단계": "찬 껍질 · 1 단계에서 고른 결합만 · 어림 4 – 6 일. hit2 나 ibb (Zn 계산이 비는 때). 시작하기 전에 따로 줄을 만든다",
+  EST:161: "견적의_근거": "같은 기계에서 잰 r2SCAN-3c 의 최적화 · 진동과 혼성 한 점의 시간을 원자 수로 줄여 어림했다. 진짜 속도는 EC 가 끝나는 첫날에 안다"
+  EST:190: "1 단계 (EC → FEC → PC → EMC → DMC → VC → 염 둘 → Li⁺ 의 두 줄 → 맨 분자)",
+  EST:215: "시작_줄": "kb/projects/sib_reduction_line_2026_12_30.md"
+  EST:226: "kumar2016_ec_vc_fec_reduction_na_ion_sei_dft",
+  EST:227: "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark",
+  EST:228: "liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft",
+  EST:229: "purushotham2016_fec_dfec_pc_reduction_na_smd_dft"
+  EST:235: "slug": "kumar2016_ec_vc_fec_reduction_na_ion_sei_dft",
+  EST:236: "줄": 21,
+  EST:240: "slug": "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark",
+  EST:241: "줄": 23,
+  EST:251: "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark",
+  EST:252: "zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark"
+  EST:257: "slug": "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark",
+  EST:258: "줄": 219,
+  EST:262: "slug": "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark",
+  EST:263: "줄": 223,
+  EST:267: "slug": "zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark",
+  EST:268: "줄": 135,
+  EST:286: "kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip",
+  EST:287: "alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte",
+  EST:288: "liu2020_na_solvation_carbonate_ether_solvents_dft",
+  EST:289: "kumar2016_ec_vc_fec_reduction_na_ion_sei_dft",
+  EST:290: "eilmes2022_explicit_hybrid_solvent_ec_reduction_potential"
+  EST:296: "slug": "kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip",
+  EST:297: "줄": 20,
+  EST:301: "slug": "alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte",
+  EST:302: "줄": 31,
+  EST:306: "slug": "eilmes2022_explicit_hybrid_solvent_ec_reduction_potential",
+  EST:307: "줄": 26,
+  EST:317: "tasaki2005_carbonate_reduction_li_edc_pdc_dft_md"
+  EST:323: "slug": "tasaki2005_carbonate_reduction_li_edc_pdc_dft_md",
+  EST:324: "줄": 153,
+  EST:334: "okuno2016_fec_reductive_decomposition_lif_glue_dft",
+  EST:335: "purushotham2016_fec_dfec_pc_reduction_na_smd_dft"
+  EST:340: "slug": "okuno2016_fec_reductive_decomposition_lif_glue_dft",
+  EST:341: "줄": 23,
+  EST:351: "peljo2018_homo_lumo_misconception_electrolyte_redox_window"
+  EST:356: "slug": "peljo2018_homo_lumo_misconception_electrolyte_redox_window",
+  EST:357: "줄": 23,
+  EST:367: "zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark"
+  EST:377: "debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark"
+  EST:387: "jin2017_fec_sei_silicon_nmr_dnp_assignment",
+  EST:388: "delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc",
+  EST:389: "rapp2026_hard_carbon_gassing_lithiation_sodiation_oems"
+  EST:394: "slug": "delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc",
+  EST:395: "줄": 23,
+  EST:399: "slug": "jin2017_fec_sei_silicon_nmr_dnp_assignment",
+  EST:400: "줄": 21,
+  EST:404: "slug": "rapp2026_hard_carbon_gassing_lithiation_sodiation_oems",
+  EST:405: "줄": 25,
+  EST:415: "delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc",
+  EST:416: "wu2023_edl_multicomponent_electrolyte_reduction_sei_li",
+  EST:417: "hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc"
+  EST:423: "slug": "delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc",
+  EST:424: "줄": 8,
+  EST:428: "slug": "wu2023_edl_multicomponent_electrolyte_reduction_sei_li",
+  EST:429: "줄": 21,
+  EST:433: "slug": "hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc",
+  EST:434: "줄": 220,
+  EST:440: "어긋나는_논문": "`liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft` — 저자의 전자 하나 차례는 VC > PC > EC 로 우리가 미리 본 답과 다르다. 다만 그 차례는 이미 열린 라디칼 둘이 붙는 값으로 매긴 것이라 전위의 차례가 아니다. `okuno2016_fec_reductive_decomposition_lif_glue_dft` — 저자는 FEC 가 '늘 먼저 환원되지는 않는다' 고 적는다: Li⁺ 는 EC 를 거느리고 FEC 는 맨 분자로 있기 쉽기 때문이다. 그래서 우리는 껍질에 들어가는 자유 에너지를 따로 싣고, 그 몫까지 넣은 뒤에만 '전해질 안에서' 라고 쓴다. `delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc` — 리튬에서는 염 (LiPF₆) 의 물결이 1.7 V 로 FEC (1.4) 보다도 먼저다. 우리가 미리 본 답 (염은 뒤쪽) 과 어긋난다. 같은 논문이 VC 와 EC 의 차례는 방법을 바꾸면 뒤집힌다고도 보인다",
+
+Slugs in sib_decisions.json (4):
+  - debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark: PRESENT
+  - eilmes2022_explicit_hybrid_solvent_ec_reduction_potential: PRESENT
+  - kumar2016_ec_vc_fec_reduction_na_ion_sei_dft: PRESENT
+  - okuno2016_fec_reductive_decomposition_lif_glue_dft: PRESENT
+
+=== ALL 59 LITDB PAPERS (scanning for reduction/Na/PF6/EC/FEC/VC/DMC/EMC) ===
+  alam2025_redox_potential_configuration_ensemble_qmmm_electrolyte (lines=445) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,EMC,스핀
+  berkenkemper2023_compressibility_descriptors_binary_mixtures_deformation (lines=465) | tags=reduction,FEC,EC
+  bouibes2018_fec_concentration_sei_film_red_moon_na (lines=398) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC
+  chaney2024_two_step_sei_growth_argyrodite_li_metal (lines=707) | tags=reduction,환원,FEC,EC
+  debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark (lines=443) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc (lines=439) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  du2022_lmro_lpscl_reversible_redox_assb (lines=707) | tags=reduction,환원,PF₆,EC,DMC,spin
+  eilmes2022_explicit_hybrid_solvent_ec_reduction_potential (lines=419) | tags=reduction,환원,Na⁺,FEC,VC,EC,스핀
+  fitzhugh2021_sei_design_constrained_ensemble (lines=618) | tags=환원,FEC,EC
+  gan2026_defective_carbon_orr_selectivity_review (lines=511) | tags=reduction,환원,FEC,EC,EMC,spin,스핀
+  gao2024_cu_i_codoped_li2s_redox_kinetics (lines=617) | tags=환원,FEC,VC,EC,스핀
+  gao2026_sib_electrolyte_ai_review (lines=446) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC
+  guan2026_feco_vs_in2s3_li2s_electrocrystallization (lines=530) | tags=reduction,환원,FEC,VC,EC,spin,스핀
+  han2024_fec_mitigates_ptfe_decomposition_dry_thick_graphite_anode (lines=375) | tags=reduction,환원,PF6,PF₆,FEC,VC,EC,EMC
+  hankins2024_kmc_sei_growth_na_reaction_network (lines=450) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,스핀
+  hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc (lines=459) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,스핀
+  jin2017_fec_sei_silicon_nmr_dnp_assignment (lines=436) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,DMC,스핀
+  kim2026_catholyte_size_effect_dry_processed_high_loading_nmc811_lpscl (lines=562) | tags=환원,FEC,EC
+  kim2026_iccf_molten_salt_sei_lpscl_sheet (lines=330) | tags=reduction,환원,FEC,EC
+  kim2026_li_argyrodite_sei_reactive_md (lines=890) | tags=환원,FEC,EC
+  kim2026_pc_reduction_defective_hard_carbon_na_dft (lines=354) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,스핀
+  kumar2016_ec_vc_fec_reduction_na_ion_sei_dft (lines=390) | tags=reduction,환원,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  lahtinen2026_nabob_tep_additives_formation_protocol_sib (lines=423) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC
+  lee2022_stack_pressure_crack_healing_binder_sei_graphite_sulfide_anode (lines=604) | tags=reduction,FEC,EC
+  lei2026_se_particle_size_effects_review (lines=289) | tags=환원,FEC,VC,EC
+  li2025_additive_effectiveness_electrostatic_potential_vc_reduction_sib (lines=400) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,DMC,스핀
+  li2026_mci_vs_sei_na3ps4_na_mlip_md (lines=817) | tags=환원,Na⁺,EC,스핀
+  liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft (lines=425) | tags=reduction,환원,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  liu2020_na_solvation_carbonate_ether_solvents_dft (lines=379) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  liu2023_electron_redistribution_redox_resistible_mgf2 (lines=221) | tags=reduction,환원,FEC,EC
+  liu2026_sodium_sei_formation_interface_reactor_sampling_mlip (lines=467) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,DMC,spin,스핀
+  lommen2014_dem_speedup_contact_stiffness_reduction_bulk_behavior (lines=400) | tags=reduction,FEC,EC
+  mogensen2016_sei_solubility_na_vs_li_self_discharge (lines=355) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,DMC
+  okuno2016_fec_reductive_decomposition_lif_glue_dft (lines=429) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,스핀
+  pang2026_gai3_liga_lii_dual_phase_sei_li_lpscl_anode (lines=419) | tags=reduction,환원,FEC,EC
+  peljo2018_homo_lumo_misconception_electrolyte_redox_window (lines=310) | tags=reduction,환원,PF₆,Na⁺,FEC,VC,EC,DMC
+  purushotham2016_fec_dfec_pc_reduction_na_smd_dft (lines=398) | tags=reduction,환원,Na⁺,FEC,VC,EC,EMC,스핀
+  sagagi2026_na_ssb_defect_interface_engineering_review (lines=653) | tags=reduction,환원,Na⁺,FEC,EC
+  schwietert2020_redox_activity_vs_electrochemical_stability (lines=557) | tags=reduction,환원,PF₆,FEC,EC,DMC,spin,스핀
+  tan2019_li6ps5cl_reversible_electrochemical_redox_carbon_composite (lines=396) | tags=환원,EC
+  tasaki2005_carbonate_reduction_li_edc_pdc_dft_md (lines=405) | tags=reduction,환원,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  wang2026_sodium_gradient_electrode_dem_biobjective_optimization (lines=1306) | tags=reduction,PF₆,Na+,Na⁺,FEC,EC
+  wang2027_ncm811_effective_bulk_modulus_mapper_dfs_gnn (lines=441) | tags=reduction,FEC,EC
+  wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode (lines=336) | tags=reduction,환원,PF6,PF₆,FEC,VC,EC,EMC
+  wu2023_edl_multicomponent_electrolyte_reduction_sei_li (lines=430) | tags=reduction,환원,PF6,PF₆,Na⁺,FEC,VC,EC,EMC,스핀
+  zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark (lines=389) | tags=reduction,환원,Na⁺,FEC,VC,EC,DMC,EMC,스핀
+  zhang2022_starch_polyiodide_confinement_zn_i2 (lines=498) | tags=환원,EC,spin,스핀

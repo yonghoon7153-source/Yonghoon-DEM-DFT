@@ -1,0 +1,239 @@
+composition,kind,formula,anion_added,site_counted,oxidation_onset_V_vs_Li,oxidation_onset_without_LiS4_V_vs_Li,phases_just_below,phases_just_above
+HOST,undoped,Li24P4S20Cl4,,,2.1401,2.2557,Li2S + Li3PS4 + LiCl,Li3PS4 + LiCl + LiS4
+Ag2O,designed,Li22P4S19Cl4Ag2O1,O,Li,2.1401,2.2557,Ag2S + Li2S + Li3PO4 + Li3PS4 + LiCl,Ag2S + Li3PO4 + Li3PS4 + LiCl + LiS4
+Ag2O/metal,metal_without_the_anion,Li22P4S20Cl4Ag2,O,Li,2.1401,2.2557,Ag2S + Li2S + Li3PS4 + LiCl,Ag2S + Li3PS4 + LiCl + LiS4
+Ag2O/P-site/metal,metal_on_the_other_site,Li32P2S20Cl4Ag2,,P,2.1401,2.2557,Ag2S + Li2S + Li3PS4 + LiCl,Ag2S + Li3PS4 + LiCl + LiS4
+Ag2O/P-site/oxide,metal_on_the_other_site,Li32P2S19Cl4Ag2O1,O,P,2.1401,2.2557,Ag2S + Li2S + Li3PO4 + Li3PS4 + LiCl,Ag2S + Li3PO4 + Li3PS4 + LiCl + LiS4
+Al2O3,designed,Li18P4S17Cl4Al2O3,O,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAl5O8 + LiAlS2 + LiCl,Li3PS4 + LiAl5O8 + LiAlS2 + LiCl + LiS4
+Al2O3/metal,metal_without_the_anion,Li18P4S20Cl4Al2,O,Li,2.3558,2.3854,Li3PS4 + LiAlS2 + LiCl,LiAlS2 + LiCl + LiS4 + P2S7
+Al2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Al2,,P,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl,Li3PS4 + LiAlS2 + LiCl + LiS4
+Al2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4Al2O3,O,P,2.1401,2.2557,Li2S + Li3PS4 + LiAl5O8 + LiAlS2 + LiCl,Li3PS4 + LiAl5O8 + LiAlS2 + LiCl + LiS4
+Al2S3,designed,Li18P4S20Cl4Al2,,Li,2.3558,2.3854,Li3PS4 + LiAlS2 + LiCl,LiAlS2 + LiCl + LiS4 + P2S7
+AlBr3,designed,Li21P4S20Cl1Al1Br3,Br,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiBr + LiCl,Li3PS4 + LiAlS2 + LiBr + LiCl + LiS4
+AlBr3/metal,metal_without_the_anion,Li21P4S20Cl4Al1,Br,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl,Li3PS4 + LiAlS2 + LiCl + LiS4
+AlCl3,designed,Li21P4S20Cl4Al1,,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl,Li3PS4 + LiAlS2 + LiCl + LiS4
+AlF3,designed,Li21P4S20Cl1Al1F3,F,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl + LiF,Li3PS4 + LiAlS2 + LiCl + LiF + LiS4
+AlF3/metal,metal_without_the_anion,Li21P4S20Cl4Al1,F,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl,Li3PS4 + LiAlS2 + LiCl + LiS4
+AlI3,designed,Li21P4S20Cl1Al1I3,I,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl + LiI,Li3PS4 + LiAlS2 + LiCl + LiI + LiS4
+AlI3/metal,metal_without_the_anion,Li21P4S20Cl4Al1,I,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl,Li3PS4 + LiAlS2 + LiCl + LiS4
+AlN,designed,Li22P4S19Cl4Al1N1,N,Li,2.0912,2.0912,Li2S + Li3PS4 + LiAlS2 + LiCl + LiPN2,Li2S + Li3PS4 + LiAlS2 + LiCl + N2
+AlN/metal,metal_without_the_anion,Li21P4S20Cl4Al1,N,Li,2.1401,2.2557,Li2S + Li3PS4 + LiAlS2 + LiCl,Li3PS4 + LiAlS2 + LiCl + LiS4
+As2S3,designed,Li28P2S20Cl4As2,,P,2.1401,2.2557,Li2S + Li3AsS3 + Li3PS4 + LiCl,Li3AsS3 + Li3PS4 + LiCl + LiS4
+B2O3,designed,Li18P4S17Cl4B2O3,O,Li,2.0337,2.0337,Li2S + Li3B7O12 + Li3BS3 + Li3PS4 + LiCl,Li2B2S5 + Li2S + Li3B7O12 + Li3PS4 + LiCl
+B2O3/metal,metal_without_the_anion,Li18P4S20Cl4B2,O,Li,2.0171,2.0171,Li3BS3 + Li3PS4 + Li5B7S13 + LiCl,Li2B2S5 + Li3PS4 + Li5B7S13 + LiCl
+B2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4B2,,P,2.0337,2.0337,Li2S + Li3BS3 + Li3PS4 + LiCl,Li2B2S5 + Li2S + Li3PS4 + LiCl
+B2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4B2O3,O,P,2.0337,2.0337,Li2S + Li3B7O12 + Li3BS3 + Li3PS4 + LiCl,Li2B2S5 + Li2S + Li3B7O12 + Li3PS4 + LiCl
+BaCl2,designed,Li22P4S20Cl4Ba1,,Li,2.0707,2.0707,Ba3(PS4)2 + Li2S + Li3PS4 + LiCl,BaS3 + Li2S + Li3PS4 + LiCl
+BaO,designed,Li22P4S19Cl4Ba1O1,O,Li,2.0707,2.0707,Ba3(PS4)2 + Li2S + Li3PO4 + Li3PS4 + LiCl,BaS3 + Li2S + Li3PO4 + Li3PS4 + LiCl
+BaO/metal,metal_without_the_anion,Li22P4S20Cl4Ba1,O,Li,2.0707,2.0707,Ba3(PS4)2 + Li2S + Li3PS4 + LiCl,BaS3 + Li2S + Li3PS4 + LiCl
+BaO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Ba1,,P,2.0707,2.0707,Ba3(PS4)2 + Li2S + Li3PS4 + LiCl,BaS3 + Li2S + Li3PS4 + LiCl
+BaO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4Ba1O1,O,P,2.0707,2.0707,Ba3(PS4)2 + Li2S + Li3PO4 + Li3PS4 + LiCl,BaS3 + Li2S + Li3PO4 + Li3PS4 + LiCl
+Ca3N2,designed,Li20P4S18Cl4Ca3N2,N,Li,2.0912,2.0912,CaS + Li2S + Li3PS4 + LiCl + LiPN2,CaS + Li3PS4 + LiCl + LiPN2 + N2
+Ca3N2/metal,metal_without_the_anion,Li18P4S20Cl4Ca3,N,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CaBr2,designed,Li22P4S20Cl2Br2Ca1,Br,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiBr + LiCl,CaS + Li3PS4 + LiBr + LiCl + LiS4
+CaBr2/metal,metal_without_the_anion,Li22P4S20Cl4Ca1,Br,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CaCl2,designed,Li22P4S20Cl4Ca1,,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CaF2,designed,Li22P4S20Cl2Ca1F2,F,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl + LiF,CaS + Li3PS4 + LiCl + LiF + LiS4
+CaF2/metal,metal_without_the_anion,Li22P4S20Cl4Ca1,F,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CaO,designed,Li22P4S19Cl4Ca1O1,O,Li,2.1401,2.2557,CaS + Li2S + Li3PO4 + Li3PS4 + LiCl,CaS + Li3PO4 + Li3PS4 + LiCl + LiS4
+CaO/metal,metal_without_the_anion,Li22P4S20Cl4Ca1,O,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CaO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Ca1,,P,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CaO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4Ca1O1,O,P,2.1401,2.2557,CaS + Li2S + Li3PO4 + Li3PS4 + LiCl,CaS + Li3PO4 + Li3PS4 + LiCl + LiS4
+CaS,designed,Li22P4S20Cl4Ca1,,Li,2.1401,2.2557,CaS + Li2S + Li3PS4 + LiCl,CaS + Li3PS4 + LiCl + LiS4
+CoO,designed,Li22P4S19Cl4Co1O1,O,Li,1.8728,1.8728,Co9S8 + Li2S + Li3PO4 + Li3PS4 + LiCl,Co3S4 + Li2S + Li3PO4 + Li3PS4 + LiCl
+CoO/metal,metal_without_the_anion,Li22P4S20Cl4Co1,O,Li,1.8728,1.8728,Co9S8 + Li2S + Li3PS4 + LiCl,Co3S4 + Li2S + Li3PS4 + LiCl
+CoO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Co1,,P,1.8728,1.8728,Co9S8 + Li2S + Li3PS4 + LiCl,Co3S4 + Li2S + Li3PS4 + LiCl
+CoO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4Co1O1,O,P,1.8728,1.8728,Co9S8 + Li2S + Li3PO4 + Li3PS4 + LiCl,Co3S4 + Li2S + Li3PO4 + Li3PS4 + LiCl
+Cr2O3,designed,Li18P4S17Cl4Cr2O3,O,Li,2.3558,2.3694,Li3PO4 + Li3PS4 + LiCl + LiCrS2,Li3PO4 + LiCl + LiCrS2 + LiS4 + P2S7
+Cr2O3/metal,metal_without_the_anion,Li18P4S20Cl4Cr2,O,Li,2.3558,2.3694,Li3PS4 + LiCl + LiCrS2,LiCl + LiCrS2 + LiS4 + P2S7
+Cr2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Cr2,,P,2.1401,2.2310,Li2S + Li3PS4 + LiCl + LiCrS2,Li3PS4 + LiCl + LiCrS2 + LiS4
+Cr2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4Cr2O3,O,P,2.1401,2.2310,Li2S + Li3PO4 + Li3PS4 + LiCl + LiCrS2,Li3PO4 + Li3PS4 + LiCl + LiCrS2 + LiS4
+CrCl3,designed,Li21P4S20Cl4Cr1,,Li,2.1401,2.2310,Li2S + Li3PS4 + LiCl + LiCrS2,Li3PS4 + LiCl + LiCrS2 + LiS4
+CrO3,designed,Li18P4S17Cl4Cr1O3,O,Li,2.1401,2.3297,Li2S + Li3PO4 + Li3PS4 + LiCl + LiCrS2,Li3PO4 + Li3PS4 + LiCl + LiCrS2 + LiS4
+CrO3/metal,metal_without_the_anion,Li18P4S20Cl4Cr1,O,Li,2.1401,2.3297,Li2S + Li3PS4 + LiCl + LiCrS2,Li3PS4 + LiCl + LiCrS2 + LiS4
+CrO3/P-site/metal,metal_on_the_other_site,Li23P3S20Cl4Cr1,,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiCrS2,Li3PS4 + LiCl + LiCrS2 + LiS4
+CrO3/P-site/oxide,metal_on_the_other_site,Li23P3S17Cl4Cr1O3,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + LiCrS2,Li3PO4 + Li3PS4 + LiCl + LiCrS2 + LiS4
+Cu2O,designed,Li22P4S19Cl4Cu2O1,O,Li,1.8641,1.8641,Li3CuS2 + Li3PO4 + Li3PS4 + LiCl,CuS + Li2S + Li3PO4 + Li3PS4 + LiCl
+Cu2O/metal,metal_without_the_anion,Li22P4S20Cl4Cu2,O,Li,1.8641,1.8641,Li3CuS2 + Li3PS4 + LiCl,CuS + Li2S + Li3PS4 + LiCl
+Cu2O/P-site/metal,metal_on_the_other_site,Li32P2S20Cl4Cu2,,P,1.8641,1.8641,Li2S + Li3CuS2 + Li3PS4 + LiCl,CuS + Li2S + Li3PS4 + LiCl
+Cu2O/P-site/oxide,metal_on_the_other_site,Li32P2S19Cl4Cu2O1,O,P,1.8641,1.8641,Li2S + Li3CuS2 + Li3PO4 + Li3PS4 + LiCl,CuS + Li2S + Li3PO4 + Li3PS4 + LiCl
+Fe2O3,designed,Li18P4S17Cl4Fe2O3,O,Li,1.8075,1.8075,FePS + Li2S + Li3PO4 + Li3PS4 + LiCl,FeS2 + Li3PO4 + Li3PS4 + LiCl
+Fe2O3/metal,metal_without_the_anion,Li18P4S20Cl4Fe2,O,Li,1.8075,1.8075,FePS + Li2S + Li3PS4 + LiCl,FeS2 + Li3PS4 + LiCl
+Fe2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Fe2,,P,1.8075,1.8075,FePS + Li2S + LiCl,FeS2 + Li2S + Li3PS4 + LiCl
+Fe2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4Fe2O3,O,P,1.8075,1.8075,FePS + FeS2 + Li2S + Li3PO4 + LiCl,FeS2 + Li2S + Li3PO4 + Li3PS4 + LiCl
+FeCl3,designed,Li21P4S20Cl4Fe1,,Li,1.8075,1.8075,FePS + Li2S + Li3PS4 + LiCl,FeS2 + Li2S + Li3PS4 + LiCl
+Ga2O3,designed,Li18P4S17Cl4Ga2O3,O,Li,2.3558,2.3854,Li3PO4 + Li3PS4 + LiCl + LiGaS2,Li3PO4 + LiCl + LiGaS2 + LiS4 + P2S7
+Ga2O3/metal,metal_without_the_anion,Li18P4S20Cl4Ga2,O,Li,2.3558,2.3854,Li3PS4 + LiCl + LiGaS2,LiCl + LiGaS2 + LiS4 + P2S7
+Ga2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Ga2,,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiGaS2,Li3PS4 + LiCl + LiGaS2 + LiS4
+Ga2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4Ga2O3,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + LiGaS2,Li3PO4 + Li3PS4 + LiCl + LiGaS2 + LiS4
+Ga2S3,designed,Li18P4S20Cl4Ga2,,Li,2.3558,2.3854,Li3PS4 + LiCl + LiGaS2,LiCl + LiGaS2 + LiS4 + P2S7
+GaCl3,designed,Li21P4S20Cl4Ga1,,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiGaS2,Li3PS4 + LiCl + LiGaS2 + LiS4
+GaN,designed,Li22P4S19Cl4Ga1N1,N,Li,2.0912,2.0912,Li2S + Li3PS4 + LiCl + LiGaS2 + LiPN2,Li2S + Li3PS4 + LiCl + LiGaS2 + N2
+GaN/metal,metal_without_the_anion,Li21P4S20Cl4Ga1,N,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiGaS2,Li3PS4 + LiCl + LiGaS2 + LiS4
+Gd2O3,designed,Li18P4S17Cl4Gd2O3,O,Li,2.1183,2.1183,Li3PO4 + Li3PS4 + LiCl + LiGdS2,GdS2 + Li3PO4 + Li3PS4 + LiCl
+Gd2O3/metal,metal_without_the_anion,Li18P4S20Cl4Gd2,O,Li,2.1183,2.1183,Li3PS4 + LiCl + LiGdS2,GdS2 + Li3PS4 + LiCl
+Gd2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Gd2,,P,2.1183,2.1183,Li2S + Li3PS4 + LiCl + LiGdS2,GdS2 + Li2S + Li3PS4 + LiCl
+Gd2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4Gd2O3,O,P,2.1183,2.1183,Li2S + Li3PO4 + Li3PS4 + LiCl + LiGdS2,GdS2 + Li2S + Li3PO4 + Li3PS4 + LiCl
+GeO2,designed,Li25P3S18Cl4Ge1O2,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + Li4GeS4 + LiCl,Li3PO4 + Li3PS4 + Li4GeS4 + LiCl + LiS4
+GeO2/metal,metal_without_the_anion,Li25P3S20Cl4Ge1,O,P,2.1401,2.2557,Li2S + Li3PS4 + Li4GeS4 + LiCl,Li3PS4 + Li4GeS4 + LiCl + LiS4
+GeO2/Li-site/metal,metal_on_the_other_site,Li20P4S20Cl4Ge1,,Li,2.2955,2.3854,Li3PS4 + Li4GeS4 + LiCl,GeS2 + Li3PS4 + LiCl + LiS4
+GeO2/Li-site/oxide,metal_on_the_other_site,Li20P4S18Cl4Ge1O2,O,Li,2.2955,2.3854,Li3PO4 + Li3PS4 + Li4GeS4 + LiCl,GeS2 + Li3PO4 + Li3PS4 + LiCl + LiS4
+GeS2,designed,Li25P3S20Cl4Ge1,,P,2.1401,2.2557,Li2S + Li3PS4 + Li4GeS4 + LiCl,Li3PS4 + Li4GeS4 + LiCl + LiS4
+HfCl4,designed,Li20P4S20Cl4Hf1,,Li,1.9772,1.9772,HfS2 + Li2S + Li3PS4 + LiCl,HfS3 + Li2S + Li3PS4 + LiCl
+HfO2,designed,Li20P4S18Cl4Hf1O2,O,Li,1.9964,1.9964,HfO2 + Li2S + Li3PS4 + LiCl,HfS3 + Li2S + Li3PO4 + Li3PS4 + LiCl
+HfO2/metal,metal_without_the_anion,Li20P4S20Cl4Hf1,O,Li,1.9772,1.9772,HfS2 + Li2S + Li3PS4 + LiCl,HfS3 + Li2S + Li3PS4 + LiCl
+HfO2/P-site/metal,metal_on_the_other_site,Li25P3S20Cl4Hf1,,P,1.9772,1.9772,HfS2 + Li2S + Li3PS4 + LiCl,HfS3 + Li2S + Li3PS4 + LiCl
+HfO2/P-site/oxide,metal_on_the_other_site,Li25P3S18Cl4Hf1O2,O,P,1.9964,1.9964,HfO2 + Li2S + Li3PS4 + LiCl,HfS3 + Li2S + Li3PO4 + Li3PS4 + LiCl
+In2O3,designed,Li18P4S17Cl4In2O3,O,Li,2.3558,2.3854,Li3PO4 + Li3PS4 + LiCl + LiInS2,Li3PO4 + LiCl + LiInS2 + LiS4 + P2S7
+In2O3/metal,metal_without_the_anion,Li18P4S20Cl4In2,O,Li,2.3558,2.3854,Li3PS4 + LiCl + LiInS2,LiCl + LiInS2 + LiS4 + P2S7
+In2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4In2,,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiInS2,Li3PS4 + LiCl + LiInS2 + LiS4
+In2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4In2O3,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + LiInS2,Li3PO4 + Li3PS4 + LiCl + LiInS2 + LiS4
+La2O3,designed,Li18P4S17Cl4La2O3,O,Li,1.8926,1.8926,La2S3 + Li2S + Li3PO4 + Li3PS4 + LiCl,La10S19 + Li2S + Li3PO4 + Li3PS4 + LiCl
+La2O3/metal,metal_without_the_anion,Li18P4S20Cl4La2,O,Li,1.8926,1.8926,La2S3 + Li2S + Li3PS4 + LiCl,La10S19 + Li2S + Li3PS4 + LiCl
+La2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4La2,,P,1.8926,1.8926,La2S3 + Li2S + Li3PS4 + LiCl,La10S19 + Li2S + Li3PS4 + LiCl
+La2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4La2O3,O,P,1.8926,1.8926,La2S3 + Li2S + Li3PO4 + Li3PS4 + LiCl,La10S19 + Li2S + Li3PO4 + Li3PS4 + LiCl
+LaCl3,designed,Li21P4S20Cl4La1,,Li,1.8926,1.8926,La2S3 + Li2S + Li3PS4 + LiCl,La10S19 + Li2S + Li3PS4 + LiCl
+LaF3,designed,Li21P4S20Cl1F3La1,F,Li,1.8926,1.8926,La2S3 + Li2S + Li3PS4 + LiCl + LiF,La10S19 + Li2S + Li3PS4 + LiCl + LiF
+LaF3/metal,metal_without_the_anion,Li21P4S20Cl4La1,F,Li,1.8926,1.8926,La2S3 + Li2S + Li3PS4 + LiCl,La10S19 + Li2S + Li3PS4 + LiCl
+Li2O,designed,Li24P4S19Cl4O1,O,,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4
+Li2S,designed,Li24P4S20Cl4,,,2.1401,2.2557,Li2S + Li3PS4 + LiCl,Li3PS4 + LiCl + LiS4
+Li3N,designed,Li25P4S19Cl4N1,N,,2.0912,2.0912,Li2S + Li3PS4 + LiCl + LiPN2,Li2S + Li3PS4 + LiCl + N2
+LiBr,designed,Li24P4S20Cl3Br1,Br,,2.1401,2.2557,Li2S + Li3PS4 + LiBr + LiCl,Li3PS4 + LiBr + LiCl + LiS4
+LiCl,designed,Li24P4S20Cl4,,,2.1401,2.2557,Li2S + Li3PS4 + LiCl,Li3PS4 + LiCl + LiS4
+LiF,designed,Li24P4S20Cl3F1,F,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiF,Li3PS4 + LiCl + LiF + LiS4
+LiI,designed,Li24P4S20Cl3I1,I,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiI,Li3PS4 + LiCl + LiI + LiS4
+Mg3N2,designed,Li20P4S18Cl4Mg3N2,N,Li,2.1082,2.1082,Li2S + Li3PS4 + LiCl + Mg4P6SN12 + MgS,Li3PS4 + LiCl + Mg4P6SN12 + MgS + N2
+Mg3N2/metal,metal_without_the_anion,Li18P4S20Cl4Mg3,N,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgBr2,designed,Li22P4S20Cl2Br2Mg1,Br,Li,2.1401,2.1855,Li2S + Li3PS4 + LiBr + LiCl + MgS,Li3PS4 + LiBr + LiCl + LiS4 + MgS
+MgBr2/metal,metal_without_the_anion,Li22P4S20Cl4Mg1,Br,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgCl2,designed,Li22P4S20Cl4Mg1,,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgF2,designed,Li22P4S20Cl2F2Mg1,F,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + LiF + MgS,Li3PS4 + LiCl + LiF + LiS4 + MgS
+MgF2/metal,metal_without_the_anion,Li22P4S20Cl4Mg1,F,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgI2,designed,Li22P4S20Cl2I2Mg1,I,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + LiI + MgS,Li3PS4 + LiCl + LiI + LiS4 + MgS
+MgI2/metal,metal_without_the_anion,Li22P4S20Cl4Mg1,I,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgO,designed,Li22P4S19Cl4Mg1O1,O,Li,2.1401,2.1855,Li2S + Li3PO4 + Li3PS4 + LiCl + MgS,Li3PO4 + Li3PS4 + LiCl + LiS4 + MgS
+MgO/metal,metal_without_the_anion,Li22P4S20Cl4Mg1,O,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Mg1,,P,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MgO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4Mg1O1,O,P,2.1401,2.1855,Li2S + Li3PO4 + Li3PS4 + LiCl + MgS,Li3PO4 + Li3PS4 + LiCl + LiS4 + MgS
+MgS,designed,Li22P4S20Cl4Mg1,,Li,2.1401,2.1855,Li2S + Li3PS4 + LiCl + MgS,Li3PS4 + LiCl + LiS4 + MgS
+MnO,designed,Li22P4S19Cl4Mn1O1,O,Li,1.7941,1.7941,Li2S + Li3PO4 + Li3PS4 + LiCl + MnP,Li(MnS2)2 + Li2S + Li3PO4 + Li3PS4 + LiCl
+MnO/metal,metal_without_the_anion,Li22P4S20Cl4Mn1,O,Li,1.7941,1.7941,Li2S + Li3PS4 + LiCl + MnP,Li(MnS2)2 + Li2S + Li3PS4 + LiCl
+MnO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Mn1,,P,1.7941,1.7941,Li2S + Li3PS4 + LiCl + MnP,Li(MnS2)2 + Li2S + Li3PS4 + LiCl
+MnO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4Mn1O1,O,P,1.7941,1.7941,Li2S + Li3PO4 + Li3PS4 + LiCl + MnP,Li(MnS2)2 + Li2S + Li3PO4 + Li3PS4 + LiCl
+MoO3,designed,Li23P3S17Cl4Mo1O3,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + MoS2,Li3PO4 + Li3PS4 + LiCl + LiS4 + MoS2
+MoO3/metal,metal_without_the_anion,Li23P3S20Cl4Mo1,O,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + MoS2,Li3PS4 + LiCl + LiS4 + MoS2
+MoO3/Li-site/metal,metal_on_the_other_site,Li18P4S20Cl4Mo1,,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + MoS2,Li3PS4 + LiCl + LiS4 + MoS2
+MoO3/Li-site/oxide,metal_on_the_other_site,Li18P4S17Cl4Mo1O3,O,Li,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + MoS2,Li3PO4 + Li3PS4 + LiCl + LiS4 + MoS2
+Na2O,designed,Li22P4S19Cl4Na2O1,O,Li,2.0600,2.0600,Li2S + Li3PO4 + Li3PS4 + LiCl + NaCl,Li3PO4 + Li3PS4 + LiCl + Na2S5 + NaCl
+Na2O/metal,metal_without_the_anion,Li22P4S20Cl4Na2,O,Li,2.0600,2.0600,Li2S + Li3PS4 + LiCl + NaCl,Li3PS4 + LiCl + Na2S5 + NaCl
+Na2O/P-site/metal,metal_on_the_other_site,Li32P2S20Cl4Na2,,P,2.0600,2.0600,Li2S + Li3PS4 + LiCl + NaCl,Li2S + Li3PS4 + LiCl + Na2S5
+Na2O/P-site/oxide,metal_on_the_other_site,Li32P2S19Cl4Na2O1,O,P,2.0600,2.0600,Li2S + Li3PO4 + Li3PS4 + LiCl + NaCl,Li2S + Li3PO4 + Li3PS4 + LiCl + Na2S5
+Na2S,designed,Li22P4S20Cl4Na2,,Li,2.0600,2.0600,Li2S + Li3PS4 + LiCl + NaCl,Li3PS4 + LiCl + Na2S5 + NaCl
+NaI,designed,Li23P4S20Cl3I1Na1,I,Li,2.0923,2.0923,Li2S + Li3PS4 + LiCl + NaI,Li2S + Li3PS4 + LiCl + LiI + Na2S5
+NaI/metal,metal_without_the_anion,Li23P4S20Cl4Na1,I,Li,2.0600,2.0600,Li2S + Li3PS4 + LiCl + NaCl,Li2S + Li3PS4 + LiCl + Na2S5
+Nb2O5,designed,Li24P2S15Cl4Nb2O5,O,P,2.0612,2.0612,Li2S + Li3PO4 + Li3PS4 + Li5(NbS2)7 + LiCl,Li2S + Li3PO4 + Li5(NbS2)7 + LiCl + Nb2PS10
+Nb2O5/metal,metal_without_the_anion,Li24P2S20Cl4Nb2,O,P,2.0612,2.0612,Li2S + Li3PS4 + Li5(NbS2)7 + LiCl,Li2S + Li3PS4 + LiCl + Nb2PS10
+Nb2O5/Li-site/metal,metal_on_the_other_site,Li14P4S20Cl4Nb2,,Li,2.1685,2.1685,Li3PS4 + Li9(NbS2)14 + LiCl,Li3PS4 + LiCl + Nb(PS4)2 + Nb2PS10
+Nb2O5/Li-site/oxide,metal_on_the_other_site,Li14P4S15Cl4Nb2O5,O,Li,2.1685,2.1685,Li3PO4 + Li3PS4 + Li9(NbS2)14 + LiCl,Li3PO4 + Li3PS4 + LiCl + Nb(PS4)2 + Nb2PS10
+NbCl5,designed,Li24P3S20Cl4Nb1,,P,2.0612,2.0612,Li2S + Li3PS4 + Li5(NbS2)7 + LiCl,Li2S + Li3PS4 + LiCl + Nb2PS10
+Nd2O3,designed,Li18P4S17Cl4Nd2O3,O,Li,1.9201,1.9201,Li2S + Li3PO4 + Li3PS4 + LiCl + Nd2S3,Li2S + Li3PO4 + Li3PS4 + LiCl + Nd10S19
+Nd2O3/metal,metal_without_the_anion,Li18P4S20Cl4Nd2,O,Li,1.9201,1.9201,Li2S + Li3PS4 + LiCl + Nd2S3,Li2S + Li3PS4 + LiCl + Nd10S19
+Nd2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Nd2,,P,1.9201,1.9201,Li2S + Li3PS4 + LiCl + Nd2S3,Li2S + Li3PS4 + LiCl + Nd10S19
+Nd2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4Nd2O3,O,P,1.9201,1.9201,Li2S + Li3PO4 + Li3PS4 + LiCl + Nd2S3,Li2S + Li3PO4 + Li3PS4 + LiCl + Nd10S19
+NdCl3,designed,Li21P4S20Cl4Nd1,,Li,1.9201,1.9201,Li2S + Li3PS4 + LiCl + Nd2S3,Li2S + Li3PS4 + LiCl + Nd10S19
+NdF3,designed,Li21P4S20Cl1F3Nd1,F,Li,1.9201,1.9201,Li2S + Li3PS4 + LiCl + LiF + Nd2S3,Li2S + Li3PS4 + LiCl + LiF + Nd10S19
+NdF3/metal,metal_without_the_anion,Li21P4S20Cl4Nd1,F,Li,1.9201,1.9201,Li2S + Li3PS4 + LiCl + Nd2S3,Li2S + Li3PS4 + LiCl + Nd10S19
+NiO,designed,Li22P4S19Cl4Ni1O1,O,Li,1.8377,1.8377,Li2S + Li3PO4 + Li3PS4 + LiCl + Ni12P5,Li2S + Li3PO4 + Li3PS4 + LiCl + Ni3S4
+NiO/metal,metal_without_the_anion,Li22P4S20Cl4Ni1,O,Li,1.8377,1.8377,Li2S + Li3PS4 + LiCl + Ni12P5,Li2S + Li3PS4 + LiCl + Ni3S4
+NiO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Ni1,,P,1.8377,1.8377,Li2S + Li3PS4 + LiCl + Ni12P5,Li2S + Li3PS4 + LiCl + Ni3S4
+NiO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4Ni1O1,O,P,1.8377,1.8377,Li2S + Li3PO4 + Li3PS4 + LiCl + Ni12P5,Li2S + Li3PO4 + Li3PS4 + LiCl + Ni3S4
+Sb2O5,designed,Li24P2S15Cl4O5Sb2,O,P,2.1401,2.1656,Li2S + Li3PO4 + Li3PS4 + Li3SbS4 + LiCl,Li3PO4 + Li3PS4 + Li3SbS4 + LiCl + LiS4
+Sb2O5/metal,metal_without_the_anion,Li24P2S20Cl4Sb2,O,P,2.1401,2.1656,Li2S + Li3PS4 + Li3SbS4 + LiCl,Li3PS4 + Li3SbS4 + LiCl + LiS4
+Sb2O5/Li-site/metal,metal_on_the_other_site,Li14P4S20Cl4Sb2,,Li,2.2652,2.2652,Li3PS4 + LiCl + Sb2S3 + SbS8Cl3,Li3PS4 + LiCl + SbPS4 + SbS8Cl3
+Sb2O5/Li-site/oxide,metal_on_the_other_site,Li14P4S15Cl4O5Sb2,O,Li,2.2652,2.2652,Li3PO4 + Li3PS4 + LiCl + Sb2S3 + SbS8Cl3,Li3PO4 + Li3PS4 + LiCl + SbPS4 + SbS8Cl3
+Sb2S3,designed,Li28P2S20Cl4Sb2,,P,1.9567,1.9567,Li2S + Li3PS4 + Li3SbS3 + LiCl,Li2S + Li3PS4 + Li3SbS4 + LiCl
+Sc2O3,designed,Li18P4S17Cl4O3Sc2,O,Li,2.3558,2.3854,Li3PO4 + Li3PS4 + LiCl + LiScS2,Li3PO4 + LiCl + LiS4 + LiScS2 + P2S7
+Sc2O3/metal,metal_without_the_anion,Li18P4S20Cl4Sc2,O,Li,2.3558,2.3854,Li3PS4 + LiCl + LiScS2,LiCl + LiS4 + LiScS2 + P2S7
+Sc2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Sc2,,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiScS2,Li3PS4 + LiCl + LiS4 + LiScS2
+Sc2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4O3Sc2,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + LiScS2,Li3PO4 + Li3PS4 + LiCl + LiS4 + LiScS2
+ScCl3,designed,Li21P4S20Cl4Sc1,,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiScS2,Li3PS4 + LiCl + LiS4 + LiScS2
+ScF3,designed,Li21P4S20Cl1F3Sc1,F,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiF + LiScS2,Li3PS4 + LiCl + LiF + LiS4 + LiScS2
+ScF3/metal,metal_without_the_anion,Li21P4S20Cl4Sc1,F,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiScS2,Li3PS4 + LiCl + LiS4 + LiScS2
+SiO2,designed,Li25P3S18Cl4O2Si1,O,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + SiO2,Li3PS4 + LiCl + LiS4 + SiO2
+SiO2/metal,metal_without_the_anion,Li25P3S20Cl4Si1,O,P,2.1401,2.2557,Li2S + Li2SiS3 + Li3PS4 + LiCl,Li2SiS3 + Li3PS4 + LiCl + LiS4
+SiO2/Li-site/metal,metal_on_the_other_site,Li20P4S20Cl4Si1,,Li,2.1401,2.2557,Li2S + Li2SiS3 + Li3PS4 + LiCl,Li2SiS3 + Li3PS4 + LiCl + LiS4
+SiO2/Li-site/oxide,metal_on_the_other_site,Li20P4S18Cl4O2Si1,O,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + SiO2,Li3PS4 + LiCl + LiS4 + SiO2
+SiS2,designed,Li25P3S20Cl4Si1,,P,2.1401,2.2557,Li2S + Li2SiS3 + Li3PS4 + LiCl,Li2SiS3 + Li3PS4 + LiCl + LiS4
+Sm2O3,designed,Li18P4S17Cl4O3Sm2,O,Li,1.9891,1.9891,Li3PO4 + Li3PS4 + LiCl + LiSmS2,Li2S + Li3PO4 + Li3PS4 + LiCl + Sm10S19
+Sm2O3/metal,metal_without_the_anion,Li18P4S20Cl4Sm2,O,Li,1.9891,1.9891,Li3PS4 + LiCl + LiSmS2,Li2S + Li3PS4 + LiCl + Sm10S19
+Sm2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Sm2,,P,1.9891,1.9891,Li2S + Li3PS4 + LiCl + LiSmS2,Li2S + Li3PS4 + LiCl + Sm10S19
+Sm2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4O3Sm2,O,P,1.9891,1.9891,Li2S + Li3PO4 + Li3PS4 + LiCl + LiSmS2,Li2S + Li3PO4 + Li3PS4 + LiCl + Sm10S19
+SmCl3,designed,Li21P4S20Cl4Sm1,,Li,1.9891,1.9891,Li2S + Li3PS4 + LiCl + LiSmS2,Li2S + Li3PS4 + LiCl + Sm10S19
+SnO2,designed,Li25P3S18Cl4O2Sn1,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + Li4SnS4 + LiCl,Li3PO4 + Li3PS4 + Li4SnS4 + LiCl + LiS4
+SnO2/metal,metal_without_the_anion,Li25P3S20Cl4Sn1,O,P,2.1401,2.2557,Li2S + Li3PS4 + Li4SnS4 + LiCl,Li3PS4 + Li4SnS4 + LiCl + LiS4
+SnO2/Li-site/metal,metal_on_the_other_site,Li20P4S20Cl4Sn1,,Li,2.2311,2.3353,Li3PS4 + Li4SnS4 + LiCl,Li3PS4 + LiCl + LiS4 + SnS2
+SnO2/Li-site/oxide,metal_on_the_other_site,Li20P4S18Cl4O2Sn1,O,Li,2.2311,2.3353,Li3PO4 + Li3PS4 + Li4SnS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4 + SnS2
+SnS2,designed,Li25P3S20Cl4Sn1,,P,2.1401,2.2557,Li2S + Li3PS4 + Li4SnS4 + LiCl,Li3PS4 + Li4SnS4 + LiCl + LiS4
+SrCl2,designed,Li22P4S20Cl4Sr1,,Li,2.0599,2.0599,Li2S + Li3PS4 + LiCl + SrS,Li2S + Li3PS4 + LiCl + SrS3
+SrO,designed,Li22P4S19Cl4O1Sr1,O,Li,2.0599,2.0599,Li2S + Li3PO4 + Li3PS4 + LiCl + SrS,Li2S + Li3PO4 + Li3PS4 + LiCl + SrS3
+SrO/metal,metal_without_the_anion,Li22P4S20Cl4Sr1,O,Li,2.0599,2.0599,Li2S + Li3PS4 + LiCl + SrS,Li2S + Li3PS4 + LiCl + SrS3
+SrO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Sr1,,P,2.0599,2.0599,Li2S + Li3PS4 + LiCl + SrS,Li2S + Li3PS4 + LiCl + SrS3
+SrO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4O1Sr1,O,P,2.0599,2.0599,Li2S + Li3PO4 + Li3PS4 + LiCl + SrS,Li2S + Li3PO4 + Li3PS4 + LiCl + SrS3
+Ta2O5,designed,Li24P2S15Cl4O5Ta2,O,P,2.0269,2.0269,Li2(TaS2)3 + Li2S + Li3PO4 + Li3PS4 + LiCl,Li2S + Li3PO4 + Li3PS4 + LiCl + TaS3
+Ta2O5/metal,metal_without_the_anion,Li24P2S20Cl4Ta2,O,P,2.0269,2.0269,Li2(TaS2)3 + Li2S + Li3PS4 + LiCl,Li2S + Li3PS4 + LiCl + TaS3
+Ta2O5/Li-site/metal,metal_on_the_other_site,Li14P4S20Cl4Ta2,,Li,2.1195,2.1195,Li2(TaS2)3 + Li3PS4 + LiCl,Li3PS4 + LiCl + TaPS6
+Ta2O5/Li-site/oxide,metal_on_the_other_site,Li14P4S15Cl4O5Ta2,O,Li,2.1195,2.1195,Li2(TaS2)3 + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + TaPS6
+TaCl5,designed,Li24P3S20Cl4Ta1,,P,2.0269,2.0269,Li2(TaS2)3 + Li2S + Li3PS4 + LiCl,Li2S + Li3PS4 + LiCl + TaS3
+TiCl4,designed,Li25P3S20Cl4Ti1,,P,2.0238,2.0238,Li2S + Li3PS4 + Li4TiS4 + LiCl,Li2S + Li3PS4 + LiCl + TiS3
+TiF4,designed,Li25P3S20F4Ti1,F,P,2.0238,2.0238,Li2S + Li3PS4 + Li4TiS4 + LiF,Li2S + Li3PS4 + LiF + TiS3
+TiF4/metal,metal_without_the_anion,Li25P3S20Cl4Ti1,F,P,2.0238,2.0238,Li2S + Li3PS4 + Li4TiS4 + LiCl,Li2S + Li3PS4 + LiCl + TiS3
+TiO2,designed,Li25P3S18Cl4O2Ti1,O,P,2.0238,2.0238,Li2S + Li3PO4 + Li3PS4 + Li4TiS4 + LiCl,Li2S + Li3PO4 + Li3PS4 + LiCl + TiS3
+TiO2/metal,metal_without_the_anion,Li25P3S20Cl4Ti1,O,P,2.0238,2.0238,Li2S + Li3PS4 + Li4TiS4 + LiCl,Li2S + Li3PS4 + LiCl + TiS3
+TiO2/Li-site/metal,metal_on_the_other_site,Li20P4S20Cl4Ti1,,Li,2.0238,2.0238,Li3PS4 + Li4TiS4 + LiCl,Li2S + Li3PS4 + LiCl + TiS3
+TiO2/Li-site/oxide,metal_on_the_other_site,Li20P4S18Cl4O2Ti1,O,Li,2.0238,2.0238,Li3PO4 + Li3PS4 + Li4TiS4 + LiCl,Li2S + Li3PO4 + Li3PS4 + LiCl + TiS3
+V2O5,designed,Li24P2S15Cl4O5V2,O,P,2.0422,2.0422,Li2S + Li3PO4 + Li3PS4 + Li3VS4 + LiCl,Li2S + Li3PO4 + Li3PS4 + LiCl + VS4
+V2O5/metal,metal_without_the_anion,Li24P2S20Cl4V2,O,P,2.0422,2.0422,Li2S + Li3PS4 + Li3VS4 + LiCl,Li2S + Li3PS4 + LiCl + VS4
+V2O5/Li-site/metal,metal_on_the_other_site,Li14P4S20Cl4V2,,Li,2.2487,2.2487,Li3PS4 + LiCl + VS2,Li3PS4 + LiCl + P4S9 + V2PS10
+V2O5/Li-site/oxide,metal_on_the_other_site,Li14P4S15Cl4O5V2,O,Li,2.2487,2.2487,Li3PO4 + Li3PS4 + LiCl + VS2,Li3PO4 + Li3PS4 + LiCl + P4S9 + V2PS10
+WO3,designed,Li18P4S17Cl4O3W1,O,Li,2.1401,2.2401,Li2S + Li3PO4 + Li3PS4 + LiCl + WS2,Li3PO4 + Li3PS4 + LiCl + LiS4 + WS2
+WO3/metal,metal_without_the_anion,Li18P4S20Cl4W1,O,Li,2.1401,2.2401,Li2S + Li3PS4 + LiCl + WS2,Li3PS4 + LiCl + LiS4 + WS2
+WO3/P-site/metal,metal_on_the_other_site,Li23P3S20Cl4W1,,P,2.1401,2.2401,Li2S + Li3PS4 + LiCl + WS2,Li3PS4 + LiCl + LiS4 + WS2
+WO3/P-site/oxide,metal_on_the_other_site,Li23P3S17Cl4O3W1,O,P,2.1401,2.2401,Li2S + Li3PO4 + Li3PS4 + LiCl + WS2,Li3PO4 + Li3PS4 + LiCl + LiS4 + WS2
+Y2O3,designed,Li18P4S17Cl4O3Y2,O,Li,2.2818,2.3797,Li3PO4 + Li3PS4 + LiCl + LiYS2,Li3PS4 + LiCl + LiS4 + LiYS2 + YPO4
+Y2O3/metal,metal_without_the_anion,Li18P4S20Cl4Y2,O,Li,2.3232,2.3854,Li3PS4 + LiCl + LiYS2,Li3PS4 + LiCl + LiS4 + YPS4
+Y2O3/P-site/metal,metal_on_the_other_site,Li28P2S20Cl4Y2,,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiYS2,Li3PS4 + LiCl + LiS4 + LiYS2
+Y2O3/P-site/oxide,metal_on_the_other_site,Li28P2S17Cl4O3Y2,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + LiYS2,Li3PO4 + Li3PS4 + LiCl + LiS4 + LiYS2
+YCl3,designed,Li21P4S20Cl4Y1,,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiYS2,Li3PS4 + LiCl + LiS4 + LiYS2
+YF3,designed,Li21P4S20Cl1F3Y1,F,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiF + LiYS2,Li3PS4 + LiCl + LiF + LiS4 + LiYS2
+YF3/metal,metal_without_the_anion,Li21P4S20Cl4Y1,F,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiYS2,Li3PS4 + LiCl + LiS4 + LiYS2
+ZnO,designed,Li22P4S19Cl4O1Zn1,O,Li,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + ZnS,Li3PO4 + Li3PS4 + LiCl + LiS4 + ZnS
+ZnO/metal,metal_without_the_anion,Li22P4S20Cl4Zn1,O,Li,2.1401,2.2557,Li2S + Li3PS4 + LiCl + ZnS,Li3PS4 + LiCl + LiS4 + ZnS
+ZnO/P-site/metal,metal_on_the_other_site,Li27P3S20Cl4Zn1,,P,2.1401,2.2557,Li2S + Li3PS4 + LiCl + ZnS,Li3PS4 + LiCl + LiS4 + ZnS
+ZnO/P-site/oxide,metal_on_the_other_site,Li27P3S19Cl4O1Zn1,O,P,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl + ZnS,Li3PO4 + Li3PS4 + LiCl + LiS4 + ZnS
+ZrBr4,designed,Li25P3S20Br4Zr1,Br,P,1.8782,1.8782,Li2S + Li3PS4 + LiBr + ZrS2,Li2S + Li3PS4 + LiBr + ZrS3
+ZrBr4/metal,metal_without_the_anion,Li25P3S20Cl4Zr1,Br,P,1.8782,1.8782,Li2S + Li3PS4 + LiCl + ZrS2,Li2S + Li3PS4 + LiCl + ZrS3
+ZrCl4,designed,Li20P4S20Cl4Zr1,,Li,1.8782,1.8782,Li2S + Li3PS4 + LiCl + ZrS2,Li2S + Li3PS4 + LiCl + ZrS3
+ZrF4,designed,Li25P3S20F4Zr1,F,P,1.8782,1.8782,Li2S + Li3PS4 + LiF + ZrS2,Li2S + Li3PS4 + LiF + ZrS3
+ZrF4/metal,metal_without_the_anion,Li25P3S20Cl4Zr1,F,P,1.8782,1.8782,Li2S + Li3PS4 + LiCl + ZrS2,Li2S + Li3PS4 + LiCl + ZrS3
+ZrO2,designed,Li25P3S18Cl4O2Zr1,O,P,1.8782,1.8782,Li2S + Li3PO4 + Li3PS4 + LiCl + ZrS2,Li2S + Li3PO4 + Li3PS4 + LiCl + ZrS3
+ZrO2/metal,metal_without_the_anion,Li25P3S20Cl4Zr1,O,P,1.8782,1.8782,Li2S + Li3PS4 + LiCl + ZrS2,Li2S + Li3PS4 + LiCl + ZrS3
+ZrO2/Li-site/metal,metal_on_the_other_site,Li20P4S20Cl4Zr1,,Li,1.8782,1.8782,Li2S + Li3PS4 + LiCl + ZrS2,Li2S + Li3PS4 + LiCl + ZrS3
+ZrO2/Li-site/oxide,metal_on_the_other_site,Li20P4S18Cl4O2Zr1,O,Li,1.8782,1.8782,Li2S + Li3PO4 + Li3PS4 + LiCl + ZrS2,Li2S + Li3PO4 + Li3PS4 + LiCl + ZrS3
+Br1,anion_without_the_metal,Li24P4S20Cl3Br1,Br,,2.1401,2.2557,Li2S + Li3PS4 + LiBr + LiCl,Li3PS4 + LiBr + LiCl + LiS4
+Br2,anion_without_the_metal,Li24P4S20Cl2Br2,Br,,2.1401,2.2557,Li2S + Li3PS4 + LiBr + LiCl,Li3PS4 + LiBr + LiCl + LiS4
+Br3,anion_without_the_metal,Li24P4S20Cl1Br3,Br,,2.1401,2.2557,Li2S + Li3PS4 + LiBr + LiCl,Li3PS4 + LiBr + LiCl + LiS4
+Br4,anion_without_the_metal,Li24P4S20Br4,Br,,2.1401,2.2557,Li2S + Li3PS4 + LiBr,Li3PS4 + LiBr + LiS4
+F1,anion_without_the_metal,Li24P4S20Cl3F1,F,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiF,Li3PS4 + LiCl + LiF + LiS4
+F2,anion_without_the_metal,Li24P4S20Cl2F2,F,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiF,Li3PS4 + LiCl + LiF + LiS4
+F3,anion_without_the_metal,Li24P4S20Cl1F3,F,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiF,Li3PS4 + LiCl + LiF + LiS4
+F4,anion_without_the_metal,Li24P4S20F4,F,,2.1401,2.2557,Li2S + Li3PS4 + LiF,Li3PS4 + LiF + LiS4
+I1,anion_without_the_metal,Li24P4S20Cl3I1,I,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiI,Li3PS4 + LiCl + LiI + LiS4
+I2,anion_without_the_metal,Li24P4S20Cl2I2,I,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiI,Li3PS4 + LiCl + LiI + LiS4
+I3,anion_without_the_metal,Li24P4S20Cl1I3,I,,2.1401,2.2557,Li2S + Li3PS4 + LiCl + LiI,Li3PS4 + LiCl + LiI + LiS4
+N1,anion_without_the_metal,Li25P4S19Cl4N1,N,,2.0912,2.0912,Li2S + Li3PS4 + LiCl + LiPN2,Li2S + Li3PS4 + LiCl + N2
+N2,anion_without_the_metal,Li26P4S18Cl4N2,N,,2.0912,2.0912,Li2S + Li3PS4 + LiCl + LiPN2,Li2S + Li3PS4 + LiCl + N2
+O1,anion_without_the_metal,Li24P4S19Cl4O1,O,,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4
+O2,anion_without_the_metal,Li24P4S18Cl4O2,O,,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4
+O3,anion_without_the_metal,Li24P4S17Cl4O3,O,,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4
+O4,anion_without_the_metal,Li24P4S16Cl4O4,O,,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4
+O5,anion_without_the_metal,Li24P4S15Cl4O5,O,,2.1401,2.2557,Li2S + Li3PO4 + Li3PS4 + LiCl,Li3PO4 + Li3PS4 + LiCl + LiS4

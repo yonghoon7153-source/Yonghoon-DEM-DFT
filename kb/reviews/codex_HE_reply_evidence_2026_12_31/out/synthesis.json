@@ -1,0 +1,217 @@
+{
+ "3d_counterexample": {
+  "N": 48.0,
+  "O_meV_per_atom_at_noO_0.1_eV_per_atom": -1.490346277705612,
+  "O_meV_per_atom_at_noO_zero": 2.441419896618391,
+  "assumed_crystal_height_difference_eV_per_O": 1.55,
+  "h0_thresholds": {
+   "0.0": 1.64071231,
+   "0.025": 1.60419057,
+   "0.05": 1.56766883,
+   "0.0761": 1.52954014,
+   "0.1": 1.49462536,
+   "0.2": 1.35083495,
+   "0.4": 1.07610173
+  },
+  "k": 3,
+  "status": "Al2O3, half-charged cathode. Hypothetical sensitivity only, not a calculated crystal. Both inputs have the same atom count."
+ },
+ "D_Li_adverse": {
+  "M_contribution_itself_positive": [
+   "Al2O3",
+   "Gd2O3",
+   "MgO",
+   "Nd2O3",
+   "Sc2O3",
+   "Sm2O3",
+   "Y2O3"
+  ],
+  "M_contribution_negative_and_larger_than_O": [
+   "CrO3"
+  ],
+  "n": 21,
+  "n_O_plus_M_not_adverse": 20,
+  "n_policy_contrast_larger_than_O": 21,
+  "n_rest_negative_larger_than_O": 21,
+  "site_counts": {
+   "Li": 21,
+   "P": 0
+  }
+ },
+ "D_positive_but_below_95": {
+  "La2O3": {
+   "half": [
+    18.658000000000065,
+    200
+   ],
+   "li": [
+    2.3400000000000087,
+    129
+   ]
+  }
+ },
+ "G2_shared_prior_swap": [
+  "ZrO2"
+ ],
+ "O_by_policy_all": {
+  "O_on_Li": 36,
+  "O_on_P": 36
+ },
+ "half": {
+  "V2_strict_same_direction_oxide_pairs": 36,
+  "V5_absolute_interaction_over_k": [
+   0.0074565,
+   1.166174,
+   6.7540775
+  ],
+  "V5_effect_modification_negative": 6,
+  "matched_fraction_over_1": 30,
+  "min_flip_height_by_assumed_common_height": {
+   "0.0": [
+    1.64071231,
+    "Al2O3"
+   ],
+   "0.025": [
+    1.60419057,
+    "Al2O3"
+   ],
+   "0.05": [
+    1.56766883,
+    "Al2O3"
+   ],
+   "0.0761": [
+    1.52954014,
+    "Al2O3"
+   ],
+   "0.1": [
+    1.49462536,
+    "Al2O3"
+   ],
+   "0.2": [
+    1.35083495,
+    "Al2O3"
+   ],
+   "0.4": [
+    1.07610173,
+    "Al2O3"
+   ]
+  },
+  "n_distinct_undoped_exchanges": 2,
+  "oxygen_signs_positive_by_site": {
+   "Li": 36,
+   "P": 36
+  },
+  "same_exchange_from_host": [
+   0.6320458,
+   0.8988642,
+   1.0429297
+  ],
+  "site_specific_matched_background": [
+   0.8418406,
+   1.0948409,
+   1.4626287
+  ],
+  "sulfide_difference_P_minus_Li_meV_atom": [
+   -30.4327719,
+   -4.455199,
+   14.1256586
+  ]
+ },
+ "li": {
+  "V2_strict_same_direction_oxide_pairs": 36,
+  "V5_absolute_interaction_over_k": [
+   0.0,
+   0.4065539,
+   8.420372
+  ],
+  "V5_effect_modification_negative": 11,
+  "matched_fraction_over_1": 36,
+  "min_flip_height_by_assumed_common_height": {
+   "0.0": [
+    0.72491573,
+    "Al2O3"
+   ],
+   "0.025": [
+    0.72491573,
+    "Al2O3"
+   ],
+   "0.05": [
+    0.72491573,
+    "Al2O3"
+   ],
+   "0.0761": [
+    0.72491573,
+    "Al2O3"
+   ],
+   "0.1": [
+    0.72491573,
+    "Al2O3"
+   ],
+   "0.2": [
+    0.72491573,
+    "Al2O3"
+   ],
+   "0.4": [
+    0.72491573,
+    "Al2O3"
+   ]
+  },
+  "n_distinct_undoped_exchanges": 2,
+  "oxygen_signs_positive_by_site": {
+   "Li": 36,
+   "P": 36
+  },
+  "same_exchange_from_host": [
+   0.9542191,
+   1.0076887,
+   1.152997
+  ],
+  "site_specific_matched_background": [
+   1.019219,
+   1.0702209,
+   1.4033089
+  ],
+  "sulfide_difference_P_minus_Li_meV_atom": [
+   -84.7361554,
+   -15.84455,
+   -2.2346773
+  ]
+ },
+ "three_term_example_meV_atom": {
+  "Ag2O": {
+   "M_sulfide": -12.013456,
+   "O": 16.943916,
+   "policy_total": -15.12488,
+   "rest": -20.05534
+  },
+  "Al2O3": {
+   "M_sulfide": 4.653406,
+   "O": 27.18434,
+   "policy_total": -33.141556,
+   "rest": -64.979302
+  },
+  "MgO": {
+   "M_sulfide": 5.625747,
+   "O": 12.607459,
+   "policy_total": -1.822134,
+   "rest": -20.05534
+  }
+ },
+ "total_count_by_policy": {
+  "policy_total": {
+   "Li": 15,
+   "both": 15,
+   "cathode": 33
+  },
+  "total_on_Li": {
+   "Li": 5,
+   "both": 5,
+   "cathode": 30
+  },
+  "total_on_P": {
+   "Li": 36,
+   "both": 36,
+   "cathode": 36
+  }
+ }
+}

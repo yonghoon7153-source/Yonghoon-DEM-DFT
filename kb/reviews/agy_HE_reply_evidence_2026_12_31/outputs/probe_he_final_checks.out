@@ -1,0 +1,42 @@
+=== 1. Legacy site assignment by oxidation state q ===
+  q=+1, site=Li ( 3): ['Ag2O', 'Cu2O', 'Na2O']
+  q=+2, site=Li ( 8): ['BaO', 'CaO', 'CoO', 'MgO', 'MnO', 'NiO', 'SrO', 'ZnO']
+  q=+3, site=Li (12): ['Al2O3', 'B2O3', 'Cr2O3', 'Fe2O3', 'Ga2O3', 'Gd2O3', 'In2O3', 'La2O3', 'Nd2O3', 'Sc2O3', 'Sm2O3', 'Y2O3']
+  q=+4, site=Li ( 1): ['HfO2']
+  q=+4, site=P  ( 5): ['GeO2', 'SiO2', 'SnO2', 'TiO2', 'ZrO2']
+  q=+5, site=P  ( 4): ['Nb2O5', 'Sb2O5', 'Ta2O5', 'V2O5']
+  q=+6, site=Li ( 2): ['CrO3', 'WO3']
+  q=+6, site=P  ( 1): ['MoO3']
+
+=== 2. Metal-only self decomposition containing LiS4 / S / persulfides ===
+  CoO     (q=+2, site=Li): metal_only self = ['Co3S4', 'Co9S8', 'Li2S', 'Li3PS4', 'LiCl']
+  CrO3    (q=+6, site=Li): metal_only self = ['Li2S', 'Li3PS4', 'LiCl', 'LiCrS2', 'LiS4']
+  Fe2O3   (q=+3, site=Li): metal_only self = ['FePS', 'FeS2', 'Li2S', 'Li3PS4', 'LiCl']
+  MoO3    (q=+6, site=P ): metal_only self = ['Li2S', 'Li3PS4', 'LiCl', 'LiS4', 'MoS2']
+  Nb2O5   (q=+5, site=P ): metal_only self = ['Li2S', 'Li3PS4', 'Li5(NbS2)7', 'LiCl', 'Nb2PS10']
+  NiO     (q=+2, site=Li): metal_only self = ['Li2S', 'Li3PS4', 'LiCl', 'Ni12P5', 'Ni3S4']
+  Ta2O5   (q=+5, site=P ): metal_only self = ['Li2(TaS2)3', 'Li2S', 'Li3PS4', 'LiCl', 'TaS3']
+  WO3     (q=+6, site=Li): metal_only self = ['Li2S', 'Li3PS4', 'LiCl', 'LiS4', 'WS2']
+
+=== 3. Smallest 5 flip_per_O across all 36 oxides ===
+  Li0.5NiO2:
+    Al2O3   (seen=False, site=Li, k=3): 1.641 eV/O
+    Sc2O3   (seen=False, site=Li, k=3): 1.679 eV/O
+    CrO3    (seen=False, site=Li, k=3): 1.686 eV/O
+    Cr2O3   (seen=False, site=Li, k=3): 1.716 eV/O
+    WO3     (seen=False, site=Li, k=3): 1.724 eV/O
+    HfO2    (seen=True , site=Li, k=2): 1.725 eV/O
+  Li metal:
+    Al2O3   (seen=False, site=Li, k=3): 0.725 eV/O
+    MgO     (seen=False, site=Li, k=1): 1.046 eV/O
+    Sc2O3   (seen=False, site=Li, k=3): 1.062 eV/O
+    HfO2    (seen=True , site=Li, k=2): 1.068 eV/O
+    SiO2    (seen=False, site=P , k=2): 1.236 eV/O
+    TiO2    (seen=False, site=P , k=2): 1.334 eV/O
+
+=== 4. Check Li2O-only (O1..O5) cathode & Li metal shares ===
+  O1 (Li24P4S19Cl4O1): cathode= 11.43 meV ( 1.84%, 11.43/O) | Li= 17.48 meV ( 3.23%, 17.48/O)
+  O2 (Li24P4S18Cl4O2): cathode= 23.36 meV ( 3.77%, 11.68/O) | Li= 34.96 meV ( 6.46%, 17.48/O)
+  O3 (Li24P4S17Cl4O3): cathode= 35.84 meV ( 5.79%, 11.95/O) | Li= 52.45 meV ( 9.69%, 17.48/O)
+  O4 (Li24P4S16Cl4O4): cathode= 48.90 meV ( 7.89%, 12.23/O) | Li= 69.93 meV (12.91%, 17.48/O)
+  O5 (Li24P4S15Cl4O5): cathode= 62.59 meV (10.10%, 12.52/O) | Li= 87.41 meV (16.14%, 17.48/O)

@@ -1,0 +1,127 @@
+{
+  "record_date": "2026-12-31",
+  "downloaded_originals_or_metadata": {
+    "xu": {
+      "link": "https://arxiv.org/pdf/2010.08805",
+      "pages_checked": [
+        12,
+        13,
+        14,
+        34,
+        46,
+        47
+      ],
+      "type": "Author preprint including supporting tables",
+      "sha256": "63fdd0b24a2aed2cc49345238cbf94a55669299bf7c12f2cd169b842a88467ac"
+    },
+    "banik": {
+      "link": "https://par.nsf.gov/servlets/purl/10394080",
+      "pages_checked": [
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "type": "Public author manuscript",
+      "sha256": "09d3a79127f2a6552933e6e0dfc4c2f80017d80b0bc9f85a58ba0abd22a7824e"
+    },
+    "yang": {
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13360120/",
+      "pages_checked": [
+        5,
+        6,
+        7,
+        10
+      ],
+      "type": "Open-access text and original figure",
+      "sha256": "4b8af703352ca716c615a6f95e0a3e02876e4446675dc7f927aaaaae0ef18d7d"
+    },
+    "pso": {
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534954/",
+      "pages_checked": [
+        1,
+        8
+      ],
+      "type": "Original PDF text, selected pages only",
+      "sha256": "d2a6adce381d6d6399253da4b88532d151df8cb8ef1917acc7be4a0bdb4adbff"
+    },
+    "hautier": {
+      "link": "https://ceder.berkeley.edu/publications/Hautier_2012_ternary_oxides.pdf",
+      "pages_checked": [
+        1
+      ],
+      "type": "Original PDF text p. 1",
+      "sha256": "3b2ba09cff3ba2ee84062bd54e0b8b196f9098d8f770bd2e3eaaffea7fe88edd"
+    },
+    "sun": {
+      "link": "https://doi.org/10.1021/acsami.1c14573",
+      "type": "Article abstract / public metadata only. Full SI not verified.",
+      "SI_metadata": "https://acs.figshare.com/articles/journal_contribution/Insights_on_the_Properties_of_the_O_Doped_Argyrodite_Sulfide_Solid_Electrolytes_Li_sub_6_sub_PS_sub_5_i_x_i_sub_ClO_sub_i_x_i_sub_i_x_i_0_1_/17013205"
+    },
+    "hwang": {
+      "link": "https://doi.org/10.1021/acsnano.4c06345",
+      "type": "Article abstract / public metadata only. Full SI not verified.",
+      "SI_metadata": "https://acs.figshare.com/articles/journal_contribution/Oxygen_Substitution_to_Enhance_Chemo-Mechanical_Stability_at_the_Cathode-Sulfide_Electrolyte_Interface_in_All-Solid-State_Batteries/26767600"
+    }
+  },
+  "available_local_original_crops": [
+    {
+      "label": "han-fig_3.png",
+      "sha256": "ad3312400ee30beeefb82c7127fd523a39b6d72fcd0f47a741b6470a7c5adc40"
+    },
+    {
+      "label": "han-fig_S16.png",
+      "sha256": "ba1349286203c4a8979fc58f916ad4109e5c30bf47c814b2f1b924dad579ee3c"
+    },
+    {
+      "label": "han-txt_p1_abstract.png",
+      "sha256": "3274dda0c66f730b8a49cfa08d42fdf2343318ca38f4fff504a258ea4bcdf40d"
+    },
+    {
+      "label": "han-txt_p4_phase_fractions_main_phase_estimate.png",
+      "sha256": "1f7bfa367c7c0426f29ef3b740550e011cf15408c6b4e17ad48254b0c1c62e5f"
+    },
+    {
+      "label": "han-txt_p5_lsv_onsets_apparent.png",
+      "sha256": "7c761d1af03c6fd53aa86d236a06f10fdcb1f86ac68beb22529f68ba4590daa8"
+    },
+    {
+      "label": "han-txt_p5_o_lpsoc_phase_fraction_78p3.png",
+      "sha256": "a680f8cd54d1be9ec329228bec35ec1990deab07a282a7421079fac9dcf75cfa"
+    },
+    {
+      "label": "jang-fig_1.png",
+      "sha256": "7f6c138be0761c3b7fe130be3628e1dc9bd9add8f03312595e1a8085782f8848"
+    },
+    {
+      "label": "jang-fig_S5.png",
+      "sha256": "2689513a9ece800707c6509bf3b2c60fa5baf48f8b97a102cf0daf6468a4450c"
+    },
+    {
+      "label": "wang-fig_5.png",
+      "sha256": "2529cf4d8bd7365ec971cd71037071fc99cbacd04ae0cdad6b8e3b1a926bffcd"
+    },
+    {
+      "label": "wang-fig_S3.png",
+      "sha256": "4230765c67cdde98996a7d976294cd0f7208b118db2890cfa89e0e3056bdc6cd"
+    },
+    {
+      "label": "xu-fig_1.png",
+      "sha256": "f9c1c72b4a7e969355095cd6061d30edb54c713d96d5a684661459264616e2db"
+    },
+    {
+      "label": "xu-fig_3.png",
+      "sha256": "3206c17092102eaab7fd2d3224e64efd0e3d8fe805e623fe0febb7da493c6b02"
+    },
+    {
+      "label": "yang-fig_1.png",
+      "sha256": "262afd07500da1a2075c0bf5c0d8a78cb8877a0e0c8e350c19211e1a8e621f03"
+    },
+    {
+      "label": "yang-fig_3.png",
+      "sha256": "1a3d0f3eb373931102428c9131fe601c942aa07d807e132aecad36e19ddb79c6"
+    }
+  ],
+  "note": "Hashes identify copies inspected or candidates available to the review. See HE_reply.md for precise scope. No article PDF, article images, or third-party review text redistributed."
+}

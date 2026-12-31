@@ -1,0 +1,86 @@
+==============================================================================
+PART 1: INPUT GENERATION, SEALING, PROBE & red_start.sh PINS
+==============================================================================
+[REPRODUCED_SILENT_BUG] ADV-01a: c3/x3/x4 inject stripped def2-TZVPP CORE['Na'] & leave ORCA default FrozenCore=2 (Na 2s2p correlated with core-only valence basis, no T->Q on Na)
+    -> newgto Na in (c3,x3,x4)=True; FrozenCore/NewNCore absent=True; c3 line1='! UHF DLPNO-CCSD(T) RIJCOSX aug-cc-pVTZ AutoAux TightPNO TightSCF'
+[REPRODUCED_SILENT_BUG] ADV-01b: vf (full-basis SP) passes no %moinp and after() deletes .gbw -> fresh SCF guess can collapse to state a (Na0)
+    -> after() deletes .gbw=True, %moinp anywhere in red_orca.py=False
+[REPRODUCED_SILENT_BUG] ADV-01c: probe() docstring claims TS verification, but omits 't'/mode_vector, E_hf, Epsilon numeric value, SMD check; runs probe.z with Na+newgto Na
+    -> probe has t=False, E_hf=False, Epsilon=False, smd=False, probe.z injects newgto Na=True
+  [INFO] red_start.sh PINS in 7f405becf checkout: {'tools/sib/red_orca.py': 'OK', 'tools/zn/zn_orca.py': 'OK', 'tools/zn/zn_funnel.py': 'OK', 'tools/zn/zn_search.py': 'OK', 'tools/zn/zn_starts.py': 'OK', 'tools/zn/zn_collect.py': 'OK', 'tools/sdcp/orca_mpi_env.sh': 'MISSING', 'db/inputs/sib_reduction_2026_12_30/SHA256SUMS': 'OK'}
+
+==============================================================================
+PART 2: SYNTHETIC ORCA OUTPUT PARSING SILENT BUGS (read / parse_out / spin_block / mode_vector)
+==============================================================================
+[REPRODUCED_SILENT_BUG] ADV-02a: Unconverged SCF warning '(Wavefunction not fully converged!)' on rc=0 normal termination silently accepted
+    -> parse_out E_note='(Wavefunction not fully converged!)', read() returned ok=True, E=-500.5
+[REPRODUCED_SILENT_BUG] ADV-02b: Wrong charge/multiplicity in ORCA .out echoed input ('* xyz -2 4' vs '0 2') ignored because p['echo'] is never checked
+    -> echo contains '* xyz -2 4'=True, read() ok=True
+[REPRODUCED_SILENT_BUG] ADV-02c: Non-numeric 'Epsilon ... inf' leaves r['eps']=None and silently bypasses dielectric check on eps=30.0 job
+    -> read() returned ok=True, eps=None
+[REPRODUCED_SILENT_BUG] ADV-02d: re.search reads FIRST 'Epsilon ...' (30.0) instead of LAST (80.4) -> wrong dielectric accepted
+    -> read() returned ok=True, parsed eps=30.0 while last block was 80.4
+[REPRODUCED_SILENT_BUG] ADV-02e: Gas-phase job ('vg') containing CPCM SOLVATION MODEL (eps=30) silently accepted as gas energy
+    -> read('vg') returned ok=True, eps=30.0
+[REPRODUCED_SILENT_BUG] ADV-02f: G0 'z' (SMD(ACETONE)) job with NO CPCM/SMD solvation block at all silently passes (LEV['z'][1] is None)
+    -> parse_out solv=False, smd=False, read() ok=True, state=z
+[REPRODUCED_SILENT_BUG] ADV-02g: Thermochemistry at T=500 K, Quasi RRHO=False, and E_th differing from E by 0.5 Eh silently accepted
+    -> read() ok=True, dG=0.5500 Eh (corrupted by 0.5 Eh E_th-E mismatch!)
+[REPRODUCED_SILENT_BUG] ADV-02h: rec['올린_사본']=True disables out_sha256 check with no fallback hash -> post-upload tampered .out (-10 Eh) silently accepted
+    -> sha mismatch ignored, read() returned ok=True, forged E=-510.0
+[REPRODUCED_SILENT_BUG] ADV-02i: Signed spin sums mask spin polarization: Na=-0.40/C=+1.40 accepted as 'b'; na2_pf6 Na0=+0.60/Na1=-0.55 sums to +0.05 and passes SP!
+    -> na_ec(-0.40/+1.40): ok=True, state=b; na2_pf6(+0.60/-0.55): ok=True, 금속_스핀=0.05
+[REPRODUCED_SILENT_BUG] ADV-02j: DLPNO-CCSD(T) c3 with <S^2>=1.85 (ideal 0.75), T1=0.085, AND missing spin block silently accepted
+    -> read('c3') returned ok=True, E=-500.8, E_hf=-499.0
+[REPRODUCED_SILENT_BUG] ADV-02k: Missing NORMAL MODES in 't' output raises uncaught Refuse in mode_vector(), crashing Runner.go()/read instead of failing job cleanly
+    -> Uncaught Refuse: 허수 모드의 벡터를 다 못 읽었다 (0/33)
+
+==============================================================================
+PART 3: STATE CLASSIFICATION, TS TRAPS, STAGE-2 SPECTATOR EC, VC, G0, PF6-
+==============================================================================
+[REPRODUCED_SILENT_BUG] ADV-03a: STAGE-2 SPECTATOR-EC SPIN TRAP ON TS: spin 100% on spectator EC (mol_spin=0.0, env_spin=1.0) passes BOTH state_of() AND SP read()!
+    -> sh={'금속_스핀': 0.0, '분자_스핀': 0.0, '환경_스핀': 1.0}; t.ok=True state=t:e1; v.ok=True v.분자_스핀=0.0
+[REPRODUCED_SILENT_BUG] ADV-03b: TS state_of() ignores spin completely: State-a TS (Na spin=1.0) accepted by state_of(); mixed a+b TS (Na=0.48, mol=0.52) passes BOTH t AND SP v!
+    -> Na=1.0 TS: ok=True state=t:e1; mixed(0.48/0.52) TS: t.ok=True, v.ok=True
+[REPRODUCED_SILENT_BUG] ADV-03c: G4 TS mode classifier has NO minimum bond-stretch threshold & NO IRC: pure Na+ sliding (-120 cm^-1, 0.001 or 0.000 bond projection) accepted as bond-breaking TS!
+    -> 0.001 stretch -> 't:e1' (warn=None); 0.000 stretch (100% Na motion!) -> 't:c1' (warn='끊으려던 결합 (e1) 이 아니라 c1 이다')
+[REPRODUCED_SILENT_BUG] ADV-03d: Concerted FEC (c2=0.51 + f=0.49) TS collapsed to single bond name 't:c2' — loses concerted C-F character
+    -> state_of returned 't:c2', msg='끊으려던 결합 (f) 이 아니라 c2 이다'
+[REPRODUCED_SILENT_BUG] ADV-03e: VC•- radical with mol_spin=1.0 on C=C and carbonyl angle 352° (>350° flat_deg) falsely rejected as 'x'
+    -> carbonyl ang=353.70°, mol_spin=1.0, state_of='x' (전자가 갈라 앉았다 (금속 0.00 · 분자 1.00 · 다른 분자 0.00 · 각 354°))
+[REPRODUCED_SILENT_BUG] ADV-03f: G0 'z' misses (1) planar diffuse anion (360° accepted as 'z') and (2) unmonitored C1-F0 broken to 2.50 Å in g0_dfdmc (red_starts.py:54 overwrote out['f']!)
+    -> g0_fec planar(ang=360.0°) -> 'z'; g0_dfdmc bonds['f']=[1, 2, 1.344] (missing C1-F0!), broken C1-F0=2.50 Å -> 끊김=[] -> 'z'
+[REPRODUCED_SILENT_BUG] ADV-03g: Unbroken na2_pf6 'o' start (q=0, mult=2) classified as 'b' (sh['각'] is None), causing potentials() to compute U1 for PF6- against estimand §3
+    -> state_of(na2_pf6__o1_f6 unbroken)='b'; potentials U1=-1.016, U2=-0.701, U_on=-1.016
+
+==============================================================================
+PART 4: G5 MULTI-METAL, STAGE-2 SPECTATOR & CONFORMER i=1 BYPASSES
+==============================================================================
+[REPRODUCED_SILENT_BUG] ADV-04a: G5 / shape() only inspects metal[0]: na2_pf6 with Na1 dissociated to 15 Å passes G5 (ok=True)!
+    -> Na0 min dist=F7 2.45, Na1 actual min dist=13.39 Å, G5={'ok': True, '값': [], '말': '넘음 · 금속 이온이 산소나 F 에 붙어 있다'}
+[REPRODUCED_SILENT_BUG] ADV-04b: Stage-2 G5 / shape() scans O/F over ALL atoms including spectator ECs: target X floats 10 Å away while Na touches spectator EC -> G5 ok=True!
+    -> shape() 금속_이웃=O11 2.10 (spectator!), min Na-target O dist=7.78 Å, G5={'ok': True, '값': [], '말': '넘음 · 금속 이온이 산소나 F 에 붙어 있다'}
+[REPRODUCED_SILENT_BUG] ADV-04c: Conformer i=1 reordering desync: dissociated i=1 wins at TZVPPD v/m while G5, v10/v65, 속껍질, G2, and lam_in silently use i=0 (and lam_in mixes b1 with p2!)
+    -> G5=True (missed 5.0/5.5 Å in p2/b2!); v.U2=0.115 vs v10.U2=0.660 (0.54 V artificial jump from conformer swap!); lam_in=1.905 eV mixes b1.lam with p2.v!
+
+==============================================================================
+PART 5: THERMODYNAMICS, CBS, GATE BYPASSES & NaN/Inf SILENT PASSES
+==============================================================================
+[REPRODUCED_SILENT_BUG] ADV-05a: Negative lam_in (-2.72 eV) and negative total lambda (-2.22 eV <= 0) silently accepted by u_electron() returning E1 + delta
+    -> lam_in=-2.721 eV, total lam=-2.221 eV, U1=1.204 V (no error!)
+[REPRODUCED_SILENT_BUG] ADV-05b: cc_energy() never checks c3_hf == x3_hf (0.5 Eh UHF state mismatch silently accepted!) and mixes UHF Total Energy with QRO DLPNO-CCSD(T)
+    -> c3_hf=-500.0 vs x3_hf=-499.5 (0.5 Eh = 13.6 eV mismatch!) -> cc_energy() silently returned -500.600000 Eh
+[REPRODUCED_SILENT_BUG] ADV-05c: 속껍질 gate silently bypassed when vf collapses to Na0: partial collapse reports ok=True omitting 'na_ec b'; total collapse removes '속껍질' gate entirely!
+    -> partial collapse -> 속껍질={'ok': True, '값': {'na_ec t:e1': 0.0}, '말': '넘음 · 이온의 바깥 함수를 뺀 영향 (가장 큰 것 na_ec t:e1)'}; total collapse -> keys=['G5']
+[REPRODUCED_SILENT_BUG] ADV-05d: G2 vacuous-truth pass (0 pairs -> ok=True!) AND G2-disqualified functional 'm' (0.50 V error) is NOT dropped from pair(), vetoing or fabricating verdicts!
+    -> vacuous G2=True pairs={}; m_ok=False yet pair(v=+0.40,m=-0.10)='가르지 못한다' & pair(v=+0.05,m=+0.45)='앞이 먼저' (main=0.25)
+[REPRODUCED_SILENT_BUG] ADV-05e: Gates are completely disconnected from verdicts: ALL 6 gates FAIL (G0, G2, G3x2, G5, 속껍질), yet pair() still emits '뒤가 먼저'!
+    -> gate_oks={'G0': False, 'G5': False, '속껍질': False, 'G2': False, 'G3 FEC ↔ EC (Li)': False, 'G3 EC (Na ↔ Li)': False}, pair='뒤가 먼저' (main=-0.50)
+[REPRODUCED_SILENT_BUG] ADV-05f: NaN & Inf bypass 5 of 6 gates AND pair(): G0, G5, 속껍질, G3(Li), G3(Na↔Li) ALL return ok=True on NaN; +inf emits '앞이 먼저'!
+    -> NaN gate results={'G0': True, 'G5': True, '속껍질': True, 'G3 FEC ↔ EC (Li)': True, 'G3 EC (Na ↔ Li)': True}; pair(+inf, 0.5)='앞이 먼저' (main=inf)
+[REPRODUCED_SILENT_BUG] ADV-05g: Stage 2 ([Na(X)(EC)3]+, [Na(X)(PC)3]+, exchange ΔG, Stage 1+2 sign consistency) is completely unimplemented in red_starts.py & red_orca.py
+    -> red_starts.py has Stage 2/env builder=False; red_orca.py has exchange ΔG/Stage1+2 cross-check=False
+
+==============================================================================
+SUMMARY: 31/31 adversarial silent-bug cases REPRODUCED.
+==============================================================================

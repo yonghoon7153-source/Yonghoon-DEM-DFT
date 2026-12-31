@@ -1,0 +1,46 @@
+[
+  {
+    "doi": "10.1021/acs.chemmater.3c01793.s002",
+    "url": "https://acs.figshare.com/articles/journal_contribution/Crystal_Structures_and_Phase_Stability_of_the_Li_sub_2_sub_S_P_sub_2_sub_S_sub_5_sub_System_from_First_Principles/24420611",
+    "first_author": "Ronald L. Kam",
+    "pdf_bytes": 851771,
+    "sha256": "34639b49ff148a8ee32726f5e2b66816c8e12dfe2ae0ef18fe6e61ab2284d70c",
+    "source_file_id": 42859868,
+    "file": "cm3c01793_si_002.pdf",
+    "original_pdf_read": true,
+    "page_and_item": "10 / Fig. S7"
+  },
+  {
+    "doi": "10.1021/acs.chemmater.4c02281.s001",
+    "url": "https://acs.figshare.com/articles/journal_contribution/Investigating_the_Influence_of_Transition_Metal_Substitution_in_Lithium_Argyrodites_on_Structure_Transport_and_Solid-State_Battery_Performance/27532559",
+    "first_author": "Johannes Hartel",
+    "pdf_bytes": 15391658,
+    "sha256": "d43d782df012dc93deffe304074cd47000dc48b122b6c74c48148f5e97b1b053",
+    "source_file_id": 50161805,
+    "file": "cm4c02281_si_001.pdf",
+    "original_pdf_read": true,
+    "page_and_item": "S6 / Table S6"
+  },
+  {
+    "doi": "10.1021/jacs.1c11571.s001",
+    "url": "https://acs.figshare.com/articles/journal_contribution/Opening_Diffusion_Pathways_through_Site_Disorder_The_Interplay_of_Local_Structure_and_Ion_Dynamics_in_the_Solid_Electrolyte_Li_sub_6_i_x_i_sub_P_sub_1_i_x_i_sub_Ge_sub_i_x_i_sub_S_sub_5_sub_I_as_Probed_by_Neutron_Diffraction_and_NMR/18840244",
+    "first_author": "Katharina Hogrefe",
+    "pdf_bytes": 789468,
+    "sha256": "544832626245ad814ef11e0b48c89fc7f88c3fc9165ff4721d4399ca06965485",
+    "source_file_id": 33640375,
+    "file": "ja1c11571_si_001.pdf",
+    "original_pdf_read": true,
+    "page_and_item": "S2 / Fig. S2b"
+  },
+  {
+    "doi": "10.1021/jacs.8b10282.s001",
+    "url": "https://acs.figshare.com/articles/journal_contribution/Inducing_High_Ionic_Conductivity_in_the_Lithium_Superionic_Argyrodites_Li_sub_6_i_x_i_sub_P_sub_1_i_x_i_sub_Ge_sub_i_x_i_sub_S_sub_5_sub_I_for_All-Solid-State_Batteries/7330916",
+    "first_author": "Marvin A. Kraft",
+    "pdf_bytes": 786359,
+    "sha256": "4251446141981b3541c2393b6b4c0b68464bb545091f078d4f58a394cdf97846",
+    "source_file_id": 13540238,
+    "file": "ja8b10282_si_001.pdf",
+    "original_pdf_read": true,
+    "page_and_item": "S16 / Table S14"
+  }
+]

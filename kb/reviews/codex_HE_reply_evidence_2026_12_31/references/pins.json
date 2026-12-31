@@ -1,0 +1,264 @@
+{
+ "source": "https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT",
+ "branch": "claude/friendly-meitner-lldvar",
+ "reviewed_commit": "eb3690640cbe9e03f5fb667e866f60e24bbbc469",
+ "history_ancestor_order": [
+  {
+   "commit": "aa2eeadf9258b5ca8bcab4198a96b22a28f11dbc",
+   "committer_date": "2026-12-28T13:48:25Z",
+   "identities": {
+    "tools/cascade/neutral_recalc.py": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": "6d1a45f5360525db2f3e6b1923708e469bb68791",
+    "db/raw/cascade_neutral_recalc_2026_12_28/values.json": null
+   }
+  },
+  {
+   "commit": "3f1db7e88b177585875befa7e2fa1236392303e6",
+   "committer_date": "2026-12-28T14:05:35Z",
+   "identities": {
+    "tools/cascade/neutral_recalc.py": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": "9e00ed56b4e5fce667182c1cd963d0f84cc46df0",
+    "db/raw/cascade_neutral_recalc_2026_12_28/values.json": null
+   }
+  },
+  {
+   "commit": "c459a8d5ff1f4efc2bd348c0d3a8e4b0e5e3c195",
+   "committer_date": "2026-12-28T14:52:47Z",
+   "identities": {
+    "tools/cascade/neutral_recalc.py": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": "9e00ed56b4e5fce667182c1cd963d0f84cc46df0",
+    "db/raw/cascade_neutral_recalc_2026_12_28/values.json": "3cdf5de492427c5d627b690a1317f8c2ec89b962"
+   }
+  },
+  {
+   "commit": "eb3690640cbe9e03f5fb667e866f60e24bbbc469",
+   "committer_date": "2026-12-30T09:08:48Z",
+   "identities": {
+    "tools/cascade/neutral_recalc.py": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": "9e00ed56b4e5fce667182c1cd963d0f84cc46df0",
+    "db/raw/cascade_neutral_recalc_2026_12_28/values.json": "3cdf5de492427c5d627b690a1317f8c2ec89b962"
+   }
+  },
+  {
+   "commit": "0141481ae00d28da924a62a9e70a2c1c34668324",
+   "committer_date": "2026-12-31T16:16:44+09:00",
+   "identities": {
+    "tools/cascade/neutral_recalc.py": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": "9e00ed56b4e5fce667182c1cd963d0f84cc46df0",
+    "db/raw/cascade_neutral_recalc_2026_12_28/values.json": "3cdf5de492427c5d627b690a1317f8c2ec89b962"
+   }
+  }
+ ],
+ "decision_file_source_sha256": "8fc6e7e51e34d34c4973e82742f91751f135c1813e113b3cd0141b4032c95179",
+ "decision_id": "D-2026-12-28-cascade-neutral-recalc",
+ "decision_selected": "references/decision.json",
+ "prior_to_seal_changed_top_level_fields": [
+  "status",
+  "status_history"
+ ],
+ "all_9_card_pins_checked": {
+  "tools/cascade/neutral_recalc.py": {
+   "git_blob": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+   "sha256": "720d1d94fe6293a535935381b6f0fdc354bcd1288ca0bba2cedf1ab3820ef2ba",
+   "packaged": true
+  },
+  "tools/cascade/neutral_rerank.py": {
+   "git_blob": "2ac6de6949d527363a5f42409319ac1178428cec",
+   "sha256": "daafffd97443cc82ce1d353a7acb6871ce15a37a277c89a5db79a7774262ce84",
+   "packaged": false
+  },
+  "tools/cascade/mp_snapshot.py": {
+   "git_blob": "eb5983e4d54dc6cb227ca7c5c2f30776f2e6a51c",
+   "sha256": "efe8f0d2bf126f0a3725f22ee59c016525b0317a8937c024d0a36e4ea56b550b",
+   "packaged": true
+  },
+  "tools/cascade/analyze_cathode_reactivity.py": {
+   "git_blob": "cb61571335697d01f8d3f5a9abc109a153eb22d5",
+   "sha256": "ee9e2c96dd541d272e5cacb280cab50ca09f09dc76e91262c7e1e0b166e98bef",
+   "packaged": false
+  },
+  "tools/oxidation/interface_reactivity_v2.py": {
+   "git_blob": "769a99ae491d60272340e5351360071726072980",
+   "sha256": "36b8091b3a9adc09c867a4b527594b5d693bb2e1332d904d6bc758d4d15e0625",
+   "packaged": false
+  },
+  "tools/oxidation/esw_grand_potential.py": {
+   "git_blob": "281a627eb8ae4caf6921b2e1cc181cdd58d2ee5e",
+   "sha256": "343a1f2f337b259be2d0aaed620d52846bc6de1326cde668a30e9c0bf6526b6e",
+   "packaged": false
+  },
+  "tools/oxidation/sei_product_gaps.py": {
+   "git_blob": "c78d5acc6535aca54f87a72345a2ea5191d48b49",
+   "sha256": "f92cc6e94686192cfa3ba0699dd1471c0f5f57aa1a9546fcf53cbfc22144a98a",
+   "packaged": false
+  },
+  "db/properties/cascade_neutral_roster_2026_12_28.json": {
+   "git_blob": "c6e11f74274c06917ae2cf078402da9ee3e2114c",
+   "sha256": "b5db8aee166b51eab7b0a39f6527271ad57231d0ead3abe7ffcf2141bfc589eb",
+   "packaged": true
+  },
+  "db/raw/mp_snapshot_2026_09_28/SHA256SUMS": {
+   "git_blob": "07aceda060326a5adc2900ea1d098d015bbe38f4",
+   "sha256": "efff47c35737f2700f868bff0c33519def08f90b3779eaf643b12985ade47c18",
+   "packaged": true
+  }
+ },
+ "files": {
+  "db/properties/cascade_interface_90.jsonl": {
+   "sha256": "4a8476a65268b93dfb640ca1395993c8531c1822aa7c6453cd7674f3f92f11f0",
+   "git_blob": "dc13ddb704bf833afa326e7595c14f30f1d227f8",
+   "size": 300406
+  },
+  "db/properties/cascade_neutral_recalc_2026_12_28_designs.csv": {
+   "sha256": "a8c64782d253a0eddfde3e296cc9cf75161f6fb034fefefdca9d5b6021f53e16",
+   "git_blob": "347b8260de1124aba188438e9d5209a6aec1a1c6",
+   "size": 4926
+  },
+  "db/properties/cascade_neutral_recalc_2026_12_28_onset.csv": {
+   "sha256": "14b0aed701c91ec0393ee30fb555751ff114decb429c877cc4d4fcbf0a0c16c3",
+   "git_blob": "609665181a2336e62bb241edfa45f2658d0d0f53",
+   "size": 30187
+  },
+  "db/properties/cascade_neutral_recalc_2026_12_28_oxides.csv": {
+   "sha256": "c1ad546e8bb7a4a2556073332f09f1aa8e688299516e31f8b0d1a3ccb681c072",
+   "git_blob": "19ae1aca5b4d5355024530605cc1791baa8ace1f",
+   "size": 6727
+  },
+  "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": {
+   "sha256": "08b3d934d5b86591465c69c3367b2a894b2d076fba27976ebd594f07cb8debaf",
+   "git_blob": "9e00ed56b4e5fce667182c1cd963d0f84cc46df0",
+   "size": 27932
+  },
+  "db/properties/cascade_neutral_recalc_result_2026_12_28.json": {
+   "sha256": "9263a47cca7ee2bd1ccb7e098496b5903f7fcb92f8ec9fe6ad8a67e086f6a8e1",
+   "git_blob": "cb0b762d699cc507d072c350fde85bfa7772852b",
+   "size": 31841
+  },
+  "db/properties/cascade_neutral_roster_2026_12_28.json": {
+   "sha256": "b5db8aee166b51eab7b0a39f6527271ad57231d0ead3abe7ffcf2141bfc589eb",
+   "git_blob": "c6e11f74274c06917ae2cf078402da9ee3e2114c",
+   "size": 73694
+  },
+  "db/raw/cascade_axes_bundle2_2026_11_11/designs_vol.jsonl": {
+   "sha256": "1f025d9738f2d4c4e829a88ba23ef588103aee6ed2a384533be93896041e3b84",
+   "git_blob": "4cbbe7f75ba153efd7d88a3cc22832c80bc47f43",
+   "size": 3987436
+  },
+  "db/raw/cascade_axes_bundle2_2026_11_11/host_vol.jsonl": {
+   "sha256": "11744782a8063e4fabbc0e0778abfbae879a402e77f62ece53c7c504d3233ada",
+   "git_blob": "753d8b292eed4cbaf1b3fd136b49cef4a996c677",
+   "size": 27301
+  },
+  "db/raw/cascade_axis_li_2026_11_04/designs_li.jsonl": {
+   "sha256": "28bacf3cf238934fe296082ff7dac36ec8201500f44412dc1822aaba120b5698",
+   "git_blob": "164e5915eb82283cd97c8378736c86c5dc199c2f",
+   "size": 199704
+  },
+  "db/raw/cascade_axis_ncm_v2_2026_11_04/designs_lno.jsonl": {
+   "sha256": "ea5433ca2d43009ab8ce5f259e9d5dc2753efeff86e3abbd38e4aac67588f6c9",
+   "git_blob": "ef1af0366f5d7f67436dd784ffd6164c690eafba",
+   "size": 89435
+  },
+  "db/raw/cascade_neutral_recalc_2026_12_28/pmg_0.log": {
+   "sha256": "3ffd63381a891aea271eef7649ac7a16b93ff4e989a7581d391d13d0305087b9",
+   "git_blob": "33f9c238a1873d2f49d5239e20c8638b2a63a5ae",
+   "size": 103
+  },
+  "db/raw/cascade_neutral_recalc_2026_12_28/pmg_1.log": {
+   "sha256": "5ca2d4298224f06ade059636de19c855d1df83afcf8fb9f0e5503beedf6c824b",
+   "git_blob": "753e63cc46b3dc41ffae290fdcb590fabc789403",
+   "size": 98
+  },
+  "db/raw/cascade_neutral_recalc_2026_12_28/pmg_2.log": {
+   "sha256": "2a231c8e06e87a051a03982602f257bf530e8f1661d125c05841dc7ce8bf0408",
+   "git_blob": "c8dee067bedc8961e3049f6fd8f3d235e2116faf",
+   "size": 101
+  },
+  "db/raw/cascade_neutral_recalc_2026_12_28/pmg_3.log": {
+   "sha256": "81b00dab2ea2c5d1d2b98cda6ab36c60a6c2c3c57a02f6c812160906ae77efc1",
+   "git_blob": "5b9e4a99365dc6a32dbc561502c9bff13251547c",
+   "size": 102
+  },
+  "db/raw/cascade_neutral_recalc_2026_12_28/reading.json": {
+   "sha256": "a3078182b47161caf77957453849296bbc1bf02ee9708aa97d50fd51e7c9724c",
+   "git_blob": "afbe5a7611fc2dbecec9d57893a605dc866de252",
+   "size": 73680
+  },
+  "db/raw/cascade_neutral_recalc_2026_12_28/values.json": {
+   "sha256": "50f229ac8b9a84cb5fe4a8a4f063209078ddeb08c5a691a32b2066b5dd18f512",
+   "git_blob": "3cdf5de492427c5d627b690a1317f8c2ec89b962",
+   "size": 2922868
+  },
+  "db/raw/mp_snapshot_2026_09_28/gaps.jsonl.xz": {
+   "sha256": "f8debb8862308f1eaf7259e749452d3493d1258831ed6e0f9820d8c6ed4ec91f",
+   "git_blob": "f045e6348192dff64f818bf404ae26d55d3d481d",
+   "size": 404436
+  },
+  "db/raw/mp_snapshot_2026_09_28/manifest.json": {
+   "sha256": "fda32ef71b8d209cf1e55fc98f6c695acf5117f02b3e3c4673c56cabbaa16d01",
+   "git_blob": "428ab03c92b14b7d43694854d183bfcaf681c3bb",
+   "size": 13905
+  },
+  "db/raw/mp_snapshot_2026_09_28/SHA256SUMS": {
+   "sha256": "efff47c35737f2700f868bff0c33519def08f90b3779eaf643b12985ade47c18",
+   "git_blob": "07aceda060326a5adc2900ea1d098d015bbe38f4",
+   "size": 341
+  },
+  "db/raw/mp_snapshot_2026_09_28/thermo_GGA_GGA+U.jsonl.xz": {
+   "sha256": "30946db6ad9832267cb7c0b44eabe23721fd60b092fd1606afc38002b53c6164",
+   "git_blob": "1084ea4330ac323690ef39b80487d6a324733dfe",
+   "size": 664128
+  },
+  "db/raw/mp_snapshot_2026_09_28/thermo_r2SCAN.jsonl.xz": {
+   "sha256": "aaceec18ed0e82d732a91a6d7e66908d62241421140eb4551df67391baac35ac",
+   "git_blob": "a6183dd1384e1485843f9fff2a733a676bd5dad1",
+   "size": 133808
+  },
+  "kb/reviews/claude_HE_repro_2026_12_30/metal_part.out": {
+   "sha256": "a286fd17e601a92395c07ce8591d89e9d263be4ac151aae585af2b1c89bdc414",
+   "git_blob": "bcb67b724579a6f821c527aa27cb64754f14b4e2",
+   "size": 1401
+  },
+  "kb/reviews/claude_HE_repro_2026_12_30/metal_part.py": {
+   "sha256": "beff374602b145a8326af81cc5be223d58dcebfb04b2b7325b5f54d74bbb02fb",
+   "git_blob": "90a5df62f13810321a9325ca8dd7c1a1f9e884d2",
+   "size": 2988
+  },
+  "kb/reviews/claude_HE_repro_2026_12_30/own.out": {
+   "sha256": "6fcd09648051f0f883a40f4e8e8b31beedbd88b97238fbe1254c0599f69dc8da",
+   "git_blob": "e3cf87ac5de37f927d06b7d6353784047a7eb29c",
+   "size": 1706
+  },
+  "kb/reviews/claude_HE_repro_2026_12_30/own.py": {
+   "sha256": "96782f3ade1d4c2175bd88a32787efabac07d472c91a330ca5cb23e2eb4bd290",
+   "git_blob": "c35309180e662260c566252111006aa335850a3f",
+   "size": 10968
+  },
+  "kb/reviews/claude_HE_repro_2026_12_30/README.md": {
+   "sha256": "ffedef8d7683da665ae9a873229d0bf578c0820add78fe3ce63eb2d7fab2e86f",
+   "git_blob": "e0e458c19875c25115ae72d4a3c6a89caf24a469",
+   "size": 3245
+  },
+  "kb/reviews/claude_HE_repro_2026_12_30/SHA256SUMS": {
+   "sha256": "c84f22555f4569182458797f5e68cd11ed3c86dfdc87f91489febbc04ef2d7b1",
+   "git_blob": "50bc8aab09efc0781084d160076c33281cbef5b5",
+   "size": 384
+  },
+  "tools/cascade/mp_snapshot.py": {
+   "sha256": "efe8f0d2bf126f0a3725f22ee59c016525b0317a8937c024d0a36e4ea56b550b",
+   "git_blob": "eb5983e4d54dc6cb227ca7c5c2f30776f2e6a51c",
+   "size": 19749
+  },
+  "tools/cascade/neutral_recalc.py": {
+   "sha256": "720d1d94fe6293a535935381b6f0fdc354bcd1288ca0bba2cedf1ab3820ef2ba",
+   "git_blob": "f1a5da963024b4e2cb0b8f27d2fdb8bdbe97a16b",
+   "size": 58899
+  },
+  "tools/cascade/neutral_report.py": {
+   "sha256": "c294f51d6344395510bf4a54f0a8cfabf9c5643d97a5b6c7c00188186e9b79f5",
+   "git_blob": "fe011e7f7555413d045dc54c8cdddf8e42099dfc",
+   "size": 19952
+  }
+ },
+ "request_sha256": "4be708a40767cb0c17d019645292b413c1ad9ce7b4b1ec5f46984614d416f110"
+}

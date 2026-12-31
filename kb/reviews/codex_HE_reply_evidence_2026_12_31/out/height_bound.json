@@ -1,0 +1,22 @@
+{
+ "Al2O3": {
+  "k": 3,
+  "n_atoms": 48.0,
+  "sufficient_if_X_height_less_than_meV_per_electrolyte_atom": {
+   "half": 102.544519,
+   "li": 45.307233
+  },
+  "test": {
+   "half": {
+    "above_gives_negative_if_noO_is_on_hull": true,
+    "below_gives_positive": true
+   },
+   "li": {
+    "above_gives_negative_if_noO_is_on_hull": true,
+    "below_gives_positive": true
+   }
+  }
+ },
+ "math": "g_X(h_X)-g_M(h_M) >= g_X(h_X)-g_M(0), assuming h_M >= 0, fixed electrode and fixed candidate phases. Sufficient for this model only. Do not treat as a threshold on h_X - h_M.",
+ "n_pairs_checked": 29
+}

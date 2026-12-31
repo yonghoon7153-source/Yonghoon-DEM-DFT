@@ -1,0 +1,1376 @@
+{
+ "description": "Post hoc. Assemblage at the calculated first Li-loss boundary +/-0.2 and +/-0.05 mV. Net amounts in total phase atoms per released Li, grouped by reduced phase name. Li_step_total is the discrete thermodynamic step per four-formula starting composition. The closed hull support range uses constrained chemical potentials (zero-width tolerance 1e-7 V). One optimizer solution. It is not a measured amount, or a proof of a unique microscopic mechanism.",
+ "host": {
+  "Li_after": 17.0,
+  "Li_before": 24.0,
+  "Li_nominal": 24.0,
+  "Li_step_total": 7.0,
+  "first_V": 2.14007366,
+  "net_atoms_per_Li": {
+   "Li2S": -1.7142857,
+   "LiS4": 0.7142857
+  },
+  "no_finite_nominal_plateau": false,
+  "nominal_Li_retention_lower_V": 1.71701711,
+  "nominal_Li_retention_width_V": 0.42305655,
+  "recovered_V": 2.14007366
+ },
+ "pairs": {
+  "Ag2O": {
+   "M": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.91435565,
+    "nominal_Li_retention_width_V": 0.225718004,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.91435565,
+    "nominal_Li_retention_width_V": 0.225718004,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Al2O3": {
+   "M": {
+    "Li_after": 6.5,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 11.5,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "X": {
+    "Li_after": 16.6875,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.3125,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": false,
+   "same_net_vector": false,
+   "same_onset": false
+  },
+  "B2O3": {
+   "M": {
+    "Li_after": 17.55555556,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 0.44444444,
+    "first_V": 2.01712975,
+    "net_atoms_per_Li": {
+     "Li2B2S5": 4.5,
+     "Li3BS3": -3.9375,
+     "Li5B7S13": -1.5625
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.79897168,
+    "nominal_Li_retention_width_V": 0.218158071,
+    "recovered_V": 2.01712975
+   },
+   "X": {
+    "Li_after": 17.75,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 0.25,
+    "first_V": 2.03369869,
+    "net_atoms_per_Li": {
+     "Li2B2S5": 4.5,
+     "Li2S": 1.5,
+     "Li3BS3": -7.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.76997604,
+    "nominal_Li_retention_width_V": 0.263722653,
+    "recovered_V": 2.03369869
+   },
+   "same_Li_step": false,
+   "same_net_vector": false,
+   "same_onset": false
+  },
+  "BaO": {
+   "M": {
+    "Li_after": 18.0,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 4.0,
+    "first_V": 2.07068762,
+    "net_atoms_per_Li": {
+     "Ba3(PS4)2": -1.0833333,
+     "BaS3": 1.0,
+     "Li2S": -2.25,
+     "Li3PS4": 1.3333333
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.93765208,
+    "nominal_Li_retention_width_V": 0.133035544,
+    "recovered_V": 2.07068762
+   },
+   "X": {
+    "Li_after": 18.0,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 4.0,
+    "first_V": 2.07068762,
+    "net_atoms_per_Li": {
+     "Ba3(PS4)2": -1.0833333,
+     "BaS3": 1.0,
+     "Li2S": -2.25,
+     "Li3PS4": 1.3333333
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.93765208,
+    "nominal_Li_retention_width_V": 0.133035544,
+    "recovered_V": 2.07068762
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "CaO": {
+   "M": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "CoO": {
+   "M": {
+    "Li_after": 21.33333333,
+    "Li_before": 22.22222222,
+    "Li_nominal": 22.0,
+    "Li_step_total": 0.88888889,
+    "first_V": 1.87276827,
+    "net_atoms_per_Li": {
+     "Co3S4": 2.625,
+     "Co9S8": -2.125,
+     "Li2S": -1.5
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.87276827,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 1.87276827
+   },
+   "X": {
+    "Li_after": 21.33333333,
+    "Li_before": 22.22222222,
+    "Li_nominal": 22.0,
+    "Li_step_total": 0.88888889,
+    "first_V": 1.87276827,
+    "net_atoms_per_Li": {
+     "Co3S4": 2.625,
+     "Co9S8": -2.125,
+     "Li2S": -1.5
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.87276827,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 1.87276827
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Cr2O3": {
+   "M": {
+    "Li_after": 6.5,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 11.5,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.72860746,
+    "nominal_Li_retention_width_V": 0.627216821,
+    "recovered_V": 2.35582428
+   },
+   "X": {
+    "Li_after": 8.65625,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 9.34375,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.72860746,
+    "nominal_Li_retention_width_V": 0.627216821,
+    "recovered_V": 2.35582428
+   },
+   "same_Li_step": false,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "CrO3": {
+   "M": {
+    "Li_after": 17.5,
+    "Li_before": 21.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 3.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.14007366,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 17.5,
+    "Li_before": 21.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 3.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.14007366,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Cu2O": {
+   "M": {
+    "Li_after": 20.0,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 2.0,
+    "first_V": 1.86409981,
+    "net_atoms_per_Li": {
+     "CuS": 2.0,
+     "Li2S": 3.0,
+     "Li3CuS2": -6.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.75673372,
+    "nominal_Li_retention_width_V": 0.107366087,
+    "recovered_V": 1.86409981
+   },
+   "X": {
+    "Li_after": 20.0,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 2.0,
+    "first_V": 1.86409981,
+    "net_atoms_per_Li": {
+     "CuS": 2.0,
+     "Li2S": 3.0,
+     "Li3CuS2": -6.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.75673372,
+    "nominal_Li_retention_width_V": 0.107366087,
+    "recovered_V": 1.86409981
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Fe2O3": {
+   "M": {
+    "Li_after": 16.0,
+    "Li_before": 30.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 14.0,
+    "first_V": 1.80752846,
+    "net_atoms_per_Li": {
+     "FePS": -0.4285714,
+     "FeS2": 0.4285714,
+     "Li2S": -2.1428571,
+     "Li3PS4": 1.1428571
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.80752846,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 1.80752846
+   },
+   "X": {
+    "Li_after": 16.0,
+    "Li_before": 30.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 14.0,
+    "first_V": 1.80752846,
+    "net_atoms_per_Li": {
+     "FePS": -0.4285714,
+     "FeS2": 0.4285714,
+     "Li2S": -2.1428571,
+     "Li3PS4": 1.1428571
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.80752846,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 1.80752846
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Ga2O3": {
+   "M": {
+    "Li_after": 6.5,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 11.5,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "X": {
+    "Li_after": 8.65625,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 9.34375,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "same_Li_step": false,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Gd2O3": {
+   "M": {
+    "Li_after": 16.0,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 2.0,
+    "first_V": 2.11828704,
+    "net_atoms_per_Li": {
+     "GdS2": 3.0,
+     "LiGdS2": -4.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.401269933,
+    "recovered_V": 2.11828704
+   },
+   "X": {
+    "Li_after": 16.0,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 2.0,
+    "first_V": 2.11828704,
+    "net_atoms_per_Li": {
+     "GdS2": 3.0,
+     "LiGdS2": -4.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.401269933,
+    "recovered_V": 2.11828704
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "GeO2": {
+   "M": {
+    "Li_after": 18.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 18.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "HfO2": {
+   "M": {
+    "Li_after": 18.0,
+    "Li_before": 20.0,
+    "Li_nominal": 20.0,
+    "Li_step_total": 2.0,
+    "first_V": 1.97719157,
+    "net_atoms_per_Li": {
+     "HfS2": -1.5,
+     "HfS3": 2.0,
+     "Li2S": -1.5
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.260174465,
+    "recovered_V": 1.97719157
+   },
+   "X": {
+    "Li_after": 18.0,
+    "Li_before": 20.0,
+    "Li_nominal": 20.0,
+    "Li_step_total": 2.0,
+    "first_V": 1.99641568,
+    "net_atoms_per_Li": {
+     "HfO2": -1.5,
+     "HfS3": 2.0,
+     "Li2S": -1.5,
+     "Li3PO4": 2.0,
+     "Li3PS4": -2.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.279398568,
+    "recovered_V": 1.99641568
+   },
+   "same_Li_step": true,
+   "same_net_vector": false,
+   "same_onset": false
+  },
+  "In2O3": {
+   "M": {
+    "Li_after": 6.5,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 11.5,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "X": {
+    "Li_after": 8.65625,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 9.34375,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "same_Li_step": false,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "La2O3": {
+   "M": {
+    "Li_after": 16.4,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.6,
+    "first_V": 1.89256576,
+    "net_atoms_per_Li": {
+     "La10S19": 3.625,
+     "La2S3": -3.125,
+     "Li2S": -1.5
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.175548651,
+    "recovered_V": 1.89256576
+   },
+   "X": {
+    "Li_after": 16.4,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.6,
+    "first_V": 1.89256576,
+    "net_atoms_per_Li": {
+     "La10S19": 3.625,
+     "La2S3": -3.125,
+     "Li2S": -1.5
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.175548651,
+    "recovered_V": 1.89256576
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "MgO": {
+   "M": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "MnO": {
+   "M": {
+    "Li_after": 20.5,
+    "Li_before": 29.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 8.5,
+    "first_V": 1.79411804,
+    "net_atoms_per_Li": {
+     "Li(MnS2)2": 0.4117647,
+     "Li2S": -2.1176471,
+     "Li3PS4": 0.9411765,
+     "MnP": -0.2352941
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.79411804,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 1.79411804
+   },
+   "X": {
+    "Li_after": 20.5,
+    "Li_before": 29.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 8.5,
+    "first_V": 1.79411804,
+    "net_atoms_per_Li": {
+     "Li(MnS2)2": 0.4117647,
+     "Li2S": -2.1176471,
+     "Li3PS4": 0.9411765,
+     "MnP": -0.2352941
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.79411804,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 1.79411804
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "MoO3": {
+   "M": {
+    "Li_after": 14.5,
+    "Li_before": 25.0,
+    "Li_nominal": 23.0,
+    "Li_step_total": 10.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.14007366,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 14.5,
+    "Li_before": 25.0,
+    "Li_nominal": 23.0,
+    "Li_step_total": 10.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.14007366,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Na2O": {
+   "M": {
+    "Li_after": 15.6,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 6.4,
+    "first_V": 2.05995055,
+    "net_atoms_per_Li": {
+     "Li2S": -1.875,
+     "LiCl": 0.5,
+     "Na2S5": 0.875,
+     "NaCl": -0.5
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.72090385,
+    "nominal_Li_retention_width_V": 0.339046706,
+    "recovered_V": 2.05995055
+   },
+   "X": {
+    "Li_after": 15.6,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 6.4,
+    "first_V": 2.05995055,
+    "net_atoms_per_Li": {
+     "Li2S": -1.875,
+     "LiCl": 0.5,
+     "Na2S5": 0.875,
+     "NaCl": -0.5
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.72090385,
+    "nominal_Li_retention_width_V": 0.339046706,
+    "recovered_V": 2.05995055
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Nb2O5": {
+   "M": {
+    "Li_after": 19.0,
+    "Li_before": 27.42857143,
+    "Li_nominal": 24.0,
+    "Li_step_total": 8.42857143,
+    "first_V": 2.06117015,
+    "net_atoms_per_Li": {
+     "Li2S": -0.7118644,
+     "Li3PS4": -0.9491525,
+     "Li5(NbS2)7": -0.8813559,
+     "Nb2PS10": 1.5423729
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.06117015,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 2.06117015
+   },
+   "X": {
+    "Li_after": 21.10714286,
+    "Li_before": 27.42857143,
+    "Li_nominal": 24.0,
+    "Li_step_total": 6.32142857,
+    "first_V": 2.06117015,
+    "net_atoms_per_Li": {
+     "Li2S": -0.7118644,
+     "Li3PS4": -0.9491525,
+     "Li5(NbS2)7": -0.8813559,
+     "Nb2PS10": 1.5423729
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.06117015,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 2.06117015
+   },
+   "same_Li_step": false,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Nd2O3": {
+   "M": {
+    "Li_after": 16.4,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.6,
+    "first_V": 1.92012276,
+    "net_atoms_per_Li": {
+     "Li2S": -1.5,
+     "Nd10S19": 3.625,
+     "Nd2S3": -3.125
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.203105656,
+    "recovered_V": 1.92012276
+   },
+   "X": {
+    "Li_after": 16.4,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.6,
+    "first_V": 1.92012276,
+    "net_atoms_per_Li": {
+     "Li2S": -1.5,
+     "Nd10S19": 3.625,
+     "Nd2S3": -3.125
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.203105656,
+    "recovered_V": 1.92012276
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "NiO": {
+   "M": {
+    "Li_after": 21.33333333,
+    "Li_before": 26.08333333,
+    "Li_nominal": 22.0,
+    "Li_step_total": 4.75,
+    "first_V": 1.83769054,
+    "net_atoms_per_Li": {
+     "Li2S": -1.8947368,
+     "Li3PS4": 0.7017544,
+     "Ni12P5": -0.2982456,
+     "Ni3S4": 0.4912281
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.83769054,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 1.83769054
+   },
+   "X": {
+    "Li_after": 21.33333333,
+    "Li_before": 26.08333333,
+    "Li_nominal": 22.0,
+    "Li_step_total": 4.75,
+    "first_V": 1.83769054,
+    "net_atoms_per_Li": {
+     "Li2S": -1.8947368,
+     "Li3PS4": 0.7017544,
+     "Ni12P5": -0.2982456,
+     "Ni3S4": 0.4912281
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 1.83769054,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 1.83769054
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Sb2O5": {
+   "M": {
+    "Li_after": 17.0,
+    "Li_before": 24.0,
+    "Li_nominal": 24.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.95672939,
+    "nominal_Li_retention_width_V": 0.183344272,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 17.0,
+    "Li_before": 24.0,
+    "Li_nominal": 24.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.95672939,
+    "nominal_Li_retention_width_V": 0.183344273,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Sc2O3": {
+   "M": {
+    "Li_after": 6.5,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 11.5,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "X": {
+    "Li_after": 8.65625,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 9.34375,
+    "first_V": 2.35582428,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.7826087,
+     "LiS4": 0.2173913,
+     "P2S7": 1.5652174
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.638807168,
+    "recovered_V": 2.35582428
+   },
+   "same_Li_step": false,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "SiO2": {
+   "M": {
+    "Li_after": 16.25,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 8.75,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 14.5,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 10.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": false,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Sm2O3": {
+   "M": {
+    "Li_after": 16.4,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.6,
+    "first_V": 1.98913553,
+    "net_atoms_per_Li": {
+     "Li2S": 0.375,
+     "LiSmS2": -5.0,
+     "Sm10S19": 3.625
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.272118421,
+    "recovered_V": 1.98913553
+   },
+   "X": {
+    "Li_after": 16.4,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 1.6,
+    "first_V": 1.98913553,
+    "net_atoms_per_Li": {
+     "Li2S": 0.375,
+     "LiSmS2": -5.0,
+     "Sm10S19": 3.625
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.272118421,
+    "recovered_V": 1.98913553
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "SnO2": {
+   "M": {
+    "Li_after": 18.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.720437,
+    "nominal_Li_retention_width_V": 0.419636658,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 18.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.720437,
+    "nominal_Li_retention_width_V": 0.419636657,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "SrO": {
+   "M": {
+    "Li_after": 18.0,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 4.0,
+    "first_V": 2.05992476,
+    "net_atoms_per_Li": {
+     "Li2S": -1.5,
+     "SrS": -0.5,
+     "SrS3": 1.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.91657567,
+    "nominal_Li_retention_width_V": 0.143349094,
+    "recovered_V": 2.05992476
+   },
+   "X": {
+    "Li_after": 18.0,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 4.0,
+    "first_V": 2.05992476,
+    "net_atoms_per_Li": {
+     "Li2S": -1.5,
+     "SrS": -0.5,
+     "SrS3": 1.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.91657567,
+    "nominal_Li_retention_width_V": 0.143349094,
+    "recovered_V": 2.05992476
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Ta2O5": {
+   "M": {
+    "Li_after": 22.0,
+    "Li_before": 27.33333333,
+    "Li_nominal": 24.0,
+    "Li_step_total": 5.33333333,
+    "first_V": 2.02688579,
+    "net_atoms_per_Li": {
+     "Li2(TaS2)3": -1.375,
+     "Li2S": -1.125,
+     "TaS3": 1.5
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.02688579,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 2.02688579
+   },
+   "X": {
+    "Li_after": 22.0,
+    "Li_before": 27.33333333,
+    "Li_nominal": 24.0,
+    "Li_step_total": 5.33333333,
+    "first_V": 2.02688579,
+    "net_atoms_per_Li": {
+     "Li2(TaS2)3": -1.375,
+     "Li2S": -1.125,
+     "TaS3": 1.5
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.02688579,
+    "nominal_Li_retention_width_V": 0.0,
+    "recovered_V": 2.02688579
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "TiO2": {
+   "M": {
+    "Li_after": 23.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 2.0,
+    "first_V": 2.02374928,
+    "net_atoms_per_Li": {
+     "Li2S": 1.5,
+     "Li4TiS4": -4.5,
+     "TiS3": 2.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.94162069,
+    "nominal_Li_retention_width_V": 0.082128596,
+    "recovered_V": 2.02374928
+   },
+   "X": {
+    "Li_after": 23.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 2.0,
+    "first_V": 2.02374928,
+    "net_atoms_per_Li": {
+     "Li2S": 1.5,
+     "Li4TiS4": -4.5,
+     "TiS3": 2.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.94162069,
+    "nominal_Li_retention_width_V": 0.082128596,
+    "recovered_V": 2.02374928
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "V2O5": {
+   "M": {
+    "Li_after": 18.0,
+    "Li_before": 24.0,
+    "Li_nominal": 24.0,
+    "Li_step_total": 6.0,
+    "first_V": 2.04215897,
+    "net_atoms_per_Li": {
+     "Li3VS4": -2.6666667,
+     "VS4": 1.6666667
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.79117035,
+    "nominal_Li_retention_width_V": 0.250988616,
+    "recovered_V": 2.04215897
+   },
+   "X": {
+    "Li_after": 18.0,
+    "Li_before": 24.0,
+    "Li_nominal": 24.0,
+    "Li_step_total": 6.0,
+    "first_V": 2.04215897,
+    "net_atoms_per_Li": {
+     "Li3VS4": -2.6666667,
+     "VS4": 1.6666667
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.79117035,
+    "nominal_Li_retention_width_V": 0.250988616,
+    "recovered_V": 2.04215897
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "WO3": {
+   "M": {
+    "Li_after": 16.5,
+    "Li_before": 20.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 3.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.14007366,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 16.5,
+    "Li_before": 20.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 3.5,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": true,
+    "nominal_Li_retention_lower_V": 2.14007366,
+    "nominal_Li_retention_width_V": -0.0,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "Y2O3": {
+   "M": {
+    "Li_after": 11.0,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 7.0,
+    "first_V": 2.32320046,
+    "net_atoms_per_Li": {
+     "Li3PS4": -2.2857143,
+     "LiS4": 0.7142857,
+     "LiYS2": -1.1428571,
+     "YPS4": 1.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.606183353,
+    "recovered_V": 2.32320046
+   },
+   "X": {
+    "Li_after": 15.375,
+    "Li_before": 18.0,
+    "Li_nominal": 18.0,
+    "Li_step_total": 2.625,
+    "first_V": 2.28178164,
+    "net_atoms_per_Li": {
+     "Li3PO4": -2.2857143,
+     "LiS4": 0.7142857,
+     "LiYS2": -1.1428571,
+     "YPO4": 1.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.564764529,
+    "recovered_V": 2.28178164
+   },
+   "same_Li_step": false,
+   "same_net_vector": false,
+   "same_onset": false
+  },
+  "ZnO": {
+   "M": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "X": {
+    "Li_after": 16.75,
+    "Li_before": 22.0,
+    "Li_nominal": 22.0,
+    "Li_step_total": 5.25,
+    "first_V": 2.14007366,
+    "net_atoms_per_Li": {
+     "Li2S": -1.7142857,
+     "LiS4": 0.7142857
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.42305655,
+    "recovered_V": 2.14007366
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  },
+  "ZrO2": {
+   "M": {
+    "Li_after": 23.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 2.0,
+    "first_V": 1.87817593,
+    "net_atoms_per_Li": {
+     "Li2S": -1.5,
+     "ZrS2": -1.5,
+     "ZrS3": 2.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.16115882,
+    "recovered_V": 1.87817593
+   },
+   "X": {
+    "Li_after": 23.0,
+    "Li_before": 25.0,
+    "Li_nominal": 25.0,
+    "Li_step_total": 2.0,
+    "first_V": 1.87817593,
+    "net_atoms_per_Li": {
+     "Li2S": -1.5,
+     "ZrS2": -1.5,
+     "ZrS3": 2.0
+    },
+    "no_finite_nominal_plateau": false,
+    "nominal_Li_retention_lower_V": 1.71701711,
+    "nominal_Li_retention_width_V": 0.16115882,
+    "recovered_V": 1.87817593
+   },
+   "same_Li_step": true,
+   "same_net_vector": true,
+   "same_onset": true
+  }
+ },
+ "summary": {
+  "amount_changes_among_same": [
+   "Cr2O3",
+   "Ga2O3",
+   "In2O3",
+   "Nb2O5",
+   "Sc2O3",
+   "SiO2"
+  ],
+  "both_zero_width": [
+   "CoO",
+   "CrO3",
+   "Fe2O3",
+   "MnO",
+   "MoO3",
+   "Nb2O5",
+   "NiO",
+   "Ta2O5",
+   "WO3"
+  ],
+  "n_different_amount_at_same_boundary": 6,
+  "n_distinct_when_same_at_4_decimals": 19,
+  "n_finite_plateau_pairs": 27,
+  "n_matching_host_among_same": 11,
+  "n_same_boundary": 32,
+  "n_same_vector_of_same": 32,
+  "n_same_when_finite": 23,
+  "only_one_zero_width": [],
+  "vector_mismatches": [
+   "Al2O3",
+   "B2O3",
+   "HfO2",
+   "Y2O3"
+  ]
+ }
+}

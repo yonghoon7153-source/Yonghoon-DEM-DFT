@@ -124,7 +124,7 @@ def test_numbers_beside_the_answers_come_from_the_reading(sec):
         assert f"{name} {rng([r[key]['oxygen'] / r['k'] for r in judged], 1)}" in text, name
         assert f"{name} {rng([r[key]['oxygen'] / r[key]['oxygen_alone'] for r in judged], 2)}" in text, name
         assert f"{READ['V2_site']['explained'][key]['site'] * 100:.0f} % ({name})" in text, name
-    assert f"산소 하나당 {rng([v[0] / r['k'] for r in judged for v in r['volt'].values() if v], 1)} meV/atom" in text
+    assert f"황 하나를 바꿀 때마다 {rng([v[0] / r['k'] for r in judged for v in r['volt'].values() if v], 1)} meV 이고, 이 값만 Li 를 뺀 원자 하나마다로 센 것이다" in text      # 열린계의 분모 (HE 대조표 11 번)
     stay = [r["species"].translate(SUB) for r in READ["pairs"] if "Li3PO4" not in r["oxygen_in"]]
     assert f"36 가지 가운데 {36 - len(stay)} 가지가 Li₃PO₄ 로 가고, {' · '.join(sorted(stay))} 에서는" in text
     none = [r["species"].translate(SUB) for r in judged if r["half"]["oxygen_r2scan"] is None or r["li"]["oxygen_r2scan"] is None]

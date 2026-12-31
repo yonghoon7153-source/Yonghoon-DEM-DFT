@@ -1,0 +1,7145 @@
+{
+  "seal_check": {
+    "want": 172,
+    "actual": 172,
+    "missing": [],
+    "extra": [],
+    "mismatched": [],
+    "sha256sums_sha256": "058ea3458e90c271008eb50d8873e1e76d1a613e117c8b86b78a17ba2d79c1bb"
+  },
+  "species_summary": {
+    "g0_fec": {
+      "natoms": 10,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "z": 3
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C1(OOO)--O2(CC) (r0=1.3250)",
+        "e1": "O2(CC)--C3(CHHO) (r0=1.4303)",
+        "c2": "C1(OOO)--O6(CC) (r0=1.3430)",
+        "e2": "O6(CC)--C4(CFHO) (r0=1.3912)",
+        "f": "C4(CFHO)--F5(C) (r0=1.3711)"
+      }
+    },
+    "g0_mfdmc": {
+      "natoms": 12,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "z": 4
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C3(OOO)--O2(CC) (r0=1.3372)",
+        "e1": "O2(CC)--C1(FHHO) (r0=1.4001)",
+        "c2": "C3(OOO)--O5(CC) (r0=1.3175)",
+        "e2": "O5(CC)--C6(HHHO) (r0=1.4481)",
+        "f": "F0(C)--C1(FHHO) (r0=1.3753)"
+      }
+    },
+    "g0_dfdmc": {
+      "natoms": 12,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "z": 4
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C4(OOO)--O3(CC) (r0=1.3425)",
+        "e1": "O3(CC)--C1(FFHO) (r0=1.3747)",
+        "c2": "C4(OOO)--O6(CC) (r0=1.3165)",
+        "e2": "O6(CC)--C7(HHHO) (r0=1.4462)",
+        "f": "C1(FFHO)--F2(C) (r0=1.3440)"
+      }
+    },
+    "g0_tfdmc": {
+      "natoms": 12,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "z": 4
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C5(OOO)--O4(CC) (r0=1.3560)",
+        "e1": "O4(CC)--C1(FFFO) (r0=1.3617)",
+        "c2": "C5(OOO)--O7(CC) (r0=1.3123)",
+        "e2": "O7(CC)--C8(HHHO) (r0=1.4507)",
+        "f": "C1(FFFO)--F3(C) (r0=1.3263)"
+      }
+    },
+    "na_ec": {
+      "natoms": 11,
+      "cation": "Na",
+      "core": true,
+      "cc": true,
+      "counts": {
+        "p": 1,
+        "b": 3,
+        "t": 4,
+        "o": 2
+      },
+      "same": {
+        "c2": "c1",
+        "e2": "e1"
+      },
+      "t_bonds": {
+        "c1": 2,
+        "e1": 2
+      },
+      "o_bonds": {
+        "c1": 1,
+        "e1": 1
+      },
+      "bonds": {
+        "c1": "C2(OOO)--O3(CC) (r0=1.3290)",
+        "e1": "O3(CC)--C4(CHHO) (r0=1.4370)",
+        "c2": "C2(OOO)--O6(CC) (r0=1.3290)",
+        "e2": "O6(CC)--C5(CHHO) (r0=1.4372)"
+      }
+    },
+    "na_fec": {
+      "natoms": 11,
+      "cation": "Na",
+      "core": true,
+      "cc": true,
+      "counts": {
+        "p": 1,
+        "b": 4,
+        "t": 8,
+        "o": 3
+      },
+      "same": {},
+      "t_bonds": {
+        "c1": 1,
+        "e1": 2,
+        "c2": 1,
+        "e2": 1,
+        "f": 3
+      },
+      "o_bonds": {
+        "e1": 1,
+        "e2": 1,
+        "f": 1
+      },
+      "bonds": {
+        "c1": "C2(OOO)--O3(CC) (r0=1.3250)",
+        "e1": "O3(CC)--C4(CHHO) (r0=1.4303)",
+        "c2": "C2(OOO)--O7(CC) (r0=1.3430)",
+        "e2": "O7(CC)--C5(CFHO) (r0=1.3912)",
+        "f": "C5(CFHO)--F6(C) (r0=1.3711)"
+      }
+    },
+    "na_pc": {
+      "natoms": 14,
+      "cation": "Na",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "b": 5,
+        "t": 12,
+        "o": 4
+      },
+      "same": {},
+      "t_bonds": {
+        "c1": 3,
+        "e1": 3,
+        "c2": 3,
+        "e2": 3
+      },
+      "o_bonds": {
+        "c1": 1,
+        "e1": 1,
+        "c2": 1,
+        "e2": 1
+      },
+      "bonds": {
+        "c1": "C2(OOO)--O3(CC) (r0=1.3304)",
+        "e1": "O3(CC)--C4(CHHO) (r0=1.4356)",
+        "c2": "C2(OOO)--O7(CC) (r0=1.3290)",
+        "e2": "O7(CC)--C5(CCHO) (r0=1.4417)"
+      }
+    },
+    "na_emc": {
+      "natoms": 16,
+      "cation": "Na",
+      "core": true,
+      "cc": true,
+      "counts": {
+        "p": 4,
+        "b": 6,
+        "t": 8,
+        "o": 2
+      },
+      "same": {},
+      "t_bonds": {
+        "c1": 1,
+        "e1": 3,
+        "c2": 1,
+        "e2": 3
+      },
+      "o_bonds": {
+        "e1": 1,
+        "e2": 1
+      },
+      "bonds": {
+        "c1": "C3(OOO)--O2(CC) (r0=1.3228)",
+        "e1": "O2(CC)--C1(HHHO) (r0=1.4453)",
+        "c2": "C3(OOO)--O5(CC) (r0=1.3205)",
+        "e2": "O5(CC)--C6(CHHO) (r0=1.4499)"
+      }
+    },
+    "na_dmc": {
+      "natoms": 13,
+      "cation": "Na",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "b": 4,
+        "t": 6,
+        "o": 2
+      },
+      "same": {},
+      "t_bonds": {
+        "c1": 1,
+        "e1": 2,
+        "c2": 1,
+        "e2": 2
+      },
+      "o_bonds": {
+        "e1": 1,
+        "e2": 1
+      },
+      "bonds": {
+        "c1": "C3(OOO)--O2(CC) (r0=1.3225)",
+        "e1": "O2(CC)--C1(HHHO) (r0=1.4450)",
+        "c2": "C3(OOO)--O5(CC) (r0=1.3224)",
+        "e2": "O5(CC)--C6(HHHO) (r0=1.4450)"
+      }
+    },
+    "na_vc": {
+      "natoms": 9,
+      "cation": "Na",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 1,
+        "b": 2,
+        "t": 4,
+        "o": 2
+      },
+      "same": {
+        "c2": "c1",
+        "e2": "e1"
+      },
+      "t_bonds": {
+        "c1": 1,
+        "e1": 3
+      },
+      "o_bonds": {
+        "c1": 1,
+        "e1": 1
+      },
+      "bonds": {
+        "c1": "C2(OOO)--O3(CC) (r0=1.3411)",
+        "e1": "O3(CC)--C4(CHO) (r0=1.3853)",
+        "c2": "C2(OOO)--O6(CC) (r0=1.3397)",
+        "e2": "O6(CC)--C5(CHO) (r0=1.3853)"
+      }
+    },
+    "na2_pf6": {
+      "natoms": 9,
+      "cation": "Na",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "t": 4,
+        "o": 1
+      },
+      "same": {},
+      "t_bonds": {
+        "f6": 2,
+        "f4": 2
+      },
+      "o_bonds": {
+        "f6": 1
+      },
+      "bonds": {
+        "f1": "P2(FFFFFF)--F3(P) (r0=1.6073)",
+        "f2": "P2(FFFFFF)--F4(P) (r0=1.6073)",
+        "f3": "P2(FFFFFF)--F5(P) (r0=1.6073)",
+        "f4": "P2(FFFFFF)--F6(P) (r0=1.6073)",
+        "f5": "P2(FFFFFF)--F7(P) (r0=1.6073)",
+        "f6": "P2(FFFFFF)--F8(P) (r0=1.6073)"
+      }
+    },
+    "na3_pf6_2": {
+      "natoms": 17,
+      "cation": "Na",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "t": 4,
+        "o": 2
+      },
+      "same": {},
+      "t_bonds": {
+        "f5": 2,
+        "f6": 2
+      },
+      "o_bonds": {
+        "f6": 1,
+        "f5": 1
+      },
+      "bonds": {
+        "f1": "P3(FFFFFF)--F4(P) (r0=1.5683)",
+        "f2": "P3(FFFFFF)--F5(P) (r0=1.6484)",
+        "f3": "P3(FFFFFF)--F6(P) (r0=1.5683)",
+        "f4": "P3(FFFFFF)--F7(P) (r0=1.6484)",
+        "f5": "P3(FFFFFF)--F8(P) (r0=1.5683)",
+        "f6": "P3(FFFFFF)--F9(P) (r0=1.6484)",
+        "f7": "P10(FFFFFF)--F11(P) (r0=1.6484)",
+        "f8": "P10(FFFFFF)--F12(P) (r0=1.5683)",
+        "f9": "P10(FFFFFF)--F13(P) (r0=1.6484)",
+        "f10": "P10(FFFFFF)--F14(P) (r0=1.5683)",
+        "f11": "P10(FFFFFF)--F15(P) (r0=1.6484)",
+        "f12": "P10(FFFFFF)--F16(P) (r0=1.5683)"
+      }
+    },
+    "li_ec": {
+      "natoms": 11,
+      "cation": "Li",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 1,
+        "b": 3,
+        "t": 3,
+        "o": 2
+      },
+      "same": {
+        "c2": "c1",
+        "e2": "e1"
+      },
+      "t_bonds": {
+        "c1": 2,
+        "e1": 1
+      },
+      "o_bonds": {
+        "c1": 1,
+        "e1": 1
+      },
+      "bonds": {
+        "c1": "C2(OOO)--O3(CC) (r0=1.3290)",
+        "e1": "O3(CC)--C4(CHHO) (r0=1.4370)",
+        "c2": "C2(OOO)--O6(CC) (r0=1.3290)",
+        "e2": "O6(CC)--C5(CHHO) (r0=1.4372)"
+      }
+    },
+    "li_fec": {
+      "natoms": 11,
+      "cation": "Li",
+      "core": true,
+      "cc": false,
+      "counts": {
+        "p": 1,
+        "b": 6,
+        "t": 9,
+        "o": 5
+      },
+      "same": {},
+      "t_bonds": {
+        "c1": 1,
+        "e1": 1,
+        "c2": 2,
+        "e2": 2,
+        "f": 3
+      },
+      "o_bonds": {
+        "c1": 1,
+        "e1": 1,
+        "c2": 1,
+        "e2": 1,
+        "f": 1
+      },
+      "bonds": {
+        "c1": "C2(OOO)--O3(CC) (r0=1.3250)",
+        "e1": "O3(CC)--C4(CHHO) (r0=1.4303)",
+        "c2": "C2(OOO)--O7(CC) (r0=1.3430)",
+        "e2": "O7(CC)--C5(CFHO) (r0=1.3912)",
+        "f": "C5(CFHO)--F6(C) (r0=1.3711)"
+      }
+    },
+    "bare_ec": {
+      "natoms": 10,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "p": 1,
+        "b": 1
+      },
+      "same": {
+        "c2": "c1",
+        "e2": "e1"
+      },
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C1(OOO)--O2(CC) (r0=1.3290)",
+        "e1": "O2(CC)--C3(CHHO) (r0=1.4370)",
+        "c2": "C1(OOO)--O5(CC) (r0=1.3290)",
+        "e2": "O5(CC)--C4(CHHO) (r0=1.4372)"
+      }
+    },
+    "bare_fec": {
+      "natoms": 10,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "p": 1,
+        "b": 2
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C1(OOO)--O2(CC) (r0=1.3250)",
+        "e1": "O2(CC)--C3(CHHO) (r0=1.4303)",
+        "c2": "C1(OOO)--O6(CC) (r0=1.3430)",
+        "e2": "O6(CC)--C4(CFHO) (r0=1.3912)",
+        "f": "C4(CFHO)--F5(C) (r0=1.3711)"
+      }
+    },
+    "bare_pc": {
+      "natoms": 13,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "b": 2
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C1(OOO)--O2(CC) (r0=1.3304)",
+        "e1": "O2(CC)--C3(CHHO) (r0=1.4356)",
+        "c2": "C1(OOO)--O6(CC) (r0=1.3290)",
+        "e2": "O6(CC)--C4(CCHO) (r0=1.4417)"
+      }
+    },
+    "bare_emc": {
+      "natoms": 15,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "b": 2
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C2(OOO)--O1(CC) (r0=1.3228)",
+        "e1": "O1(CC)--C0(HHHO) (r0=1.4453)",
+        "c2": "C2(OOO)--O4(CC) (r0=1.3205)",
+        "e2": "O4(CC)--C5(CHHO) (r0=1.4499)"
+      }
+    },
+    "bare_dmc": {
+      "natoms": 12,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "p": 2,
+        "b": 2
+      },
+      "same": {},
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C2(OOO)--O1(CC) (r0=1.3225)",
+        "e1": "O1(CC)--C0(HHHO) (r0=1.4450)",
+        "c2": "C2(OOO)--O4(CC) (r0=1.3224)",
+        "e2": "O4(CC)--C5(HHHO) (r0=1.4450)"
+      }
+    },
+    "bare_vc": {
+      "natoms": 8,
+      "cation": null,
+      "core": false,
+      "cc": false,
+      "counts": {
+        "p": 1,
+        "b": 1
+      },
+      "same": {
+        "c2": "c1",
+        "e2": "e1"
+      },
+      "t_bonds": {},
+      "o_bonds": {},
+      "bonds": {
+        "c1": "C1(OOO)--O2(CC) (r0=1.3411)",
+        "e1": "O2(CC)--C3(CHO) (r0=1.3853)",
+        "c2": "C1(OOO)--O5(CC) (r0=1.3397)",
+        "e2": "O5(CC)--C4(CHO) (r0=1.3853)"
+      }
+    }
+  },
+  "anomalies": [
+    [
+      "na_fec__o1_e1",
+      "o start (e1) has secondary broken bond(s): [('c2', 3.148, 2.344), ('f', 2.928, 2.135)]"
+    ],
+    [
+      "na_fec__t1_f",
+      "t start (f) ALSO has other broken bond(s): [('c2', 2.351, 1.751)]"
+    ],
+    [
+      "na_fec__t2_f",
+      "t start (f) ALSO has other broken bond(s): [('c2', 2.483, 1.849)]"
+    ],
+    [
+      "na_fec__t3_f",
+      "t start (f) ALSO has other broken bond(s): [('c2', 1.821, 1.356)]"
+    ],
+    [
+      "na_fec__o1_f",
+      "o start (f) has secondary broken bond(s): [('c2', 2.848, 2.121)]"
+    ],
+    [
+      "na_emc__t2_e1",
+      "t start bond e1 near +0.35A fallback: r=1.776 (r0=1.445, dr=0.330)"
+    ],
+    [
+      "na_emc__t3_e1",
+      "t start bond e1 near +0.35A fallback: r=1.807 (r0=1.445, dr=0.362)"
+    ],
+    [
+      "na_emc__t2_e2",
+      "t start bond e2 near +0.35A fallback: r=1.776 (r0=1.450, dr=0.327)"
+    ],
+    [
+      "na_emc__t3_e2",
+      "t start bond e2 near +0.35A fallback: r=1.809 (r0=1.450, dr=0.359)"
+    ],
+    [
+      "na_dmc__t2_e1",
+      "t start bond e1 near +0.35A fallback: r=1.777 (r0=1.445, dr=0.332)"
+    ],
+    [
+      "na_vc__o1_c1",
+      "o start (c1) has secondary broken bond(s): [('c2', 3.048, 2.275)]"
+    ],
+    [
+      "li_ec__o1_e1",
+      "o start (e1) has secondary broken bond(s): [('c2', 2.695, 2.028)]"
+    ],
+    [
+      "li_fec__o1_c1",
+      "o start (c1) has secondary broken bond(s): [('c2', 3.345, 2.491)]"
+    ],
+    [
+      "li_fec__t1_e1",
+      "t start (e1) ALSO has other broken bond(s): [('c2', 2.487, 1.852)]"
+    ],
+    [
+      "li_fec__o1_e1",
+      "o start (e1) has secondary broken bond(s): [('c2', 4.027, 2.999), ('f', 2.971, 2.167)]"
+    ],
+    [
+      "li_fec__o1_c2",
+      "o start (c2) has secondary broken bond(s): [('f', 2.923, 2.132)]"
+    ],
+    [
+      "li_fec__t1_e2",
+      "t start (e2) ALSO has other broken bond(s): [('e1', 2.214, 1.548)]"
+    ],
+    [
+      "li_fec__t1_f",
+      "t start bond f near +0.35A fallback: r=1.703 (r0=1.371, dr=0.332)"
+    ],
+    [
+      "li_fec__t2_f",
+      "t start bond f near +0.35A fallback: r=1.705 (r0=1.371, dr=0.334)"
+    ],
+    [
+      "li_fec__t2_f",
+      "t start (f) ALSO has other broken bond(s): [('c2', 1.93, 1.437)]"
+    ],
+    [
+      "li_fec__t3_f",
+      "t start (f) ALSO has other broken bond(s): [('c2', 2.239, 1.667)]"
+    ],
+    [
+      "li_fec__o1_f",
+      "o start (f) has secondary broken bond(s): [('c2', 3.03, 2.256)]"
+    ]
+  ],
+  "per_start": [
+    {
+      "id": "g0_fec__z1",
+      "species": "g0_fec",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C3-H7=1.081",
+      "ang_sum": 359.99,
+      "co_len": 1.1917,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.325,
+        "e1": 1.4303,
+        "c2": 1.343,
+        "e2": 1.3912,
+        "f": 1.3711
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_fec__ze1",
+      "species": "g0_fec",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C3-H7=1.087",
+      "ang_sum": 335.29,
+      "co_len": 1.2537,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4426,
+        "e1": 1.4075,
+        "c2": 1.4935,
+        "e2": 1.3537,
+        "f": 1.4182
+      },
+      "b_rat": {
+        "c1": 1.0887,
+        "e1": 0.9841,
+        "c2": 1.112,
+        "e2": 0.9731,
+        "f": 1.0344
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_fec__ze2",
+      "species": "g0_fec",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C3-H7=1.090",
+      "ang_sum": 334.81,
+      "co_len": 1.255,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4493,
+        "e1": 1.4096,
+        "c2": 1.4745,
+        "e2": 1.3534,
+        "f": 1.4142
+      },
+      "b_rat": {
+        "c1": 1.0938,
+        "e1": 0.9855,
+        "c2": 1.0979,
+        "e2": 0.9728,
+        "f": 1.0315
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_mfdmc__z1",
+      "species": "g0_mfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C6-H10=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.1999,
+      "dihedrals": {
+        "e1": 1.5,
+        "e2": 0.5
+      },
+      "b_len": {
+        "c1": 1.3372,
+        "e1": 1.4001,
+        "c2": 1.3175,
+        "e2": 1.4481,
+        "f": 1.3753
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_mfdmc__z2",
+      "species": "g0_mfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C6-H9=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.2015,
+      "dihedrals": {
+        "e1": -1.2,
+        "e2": 0.5
+      },
+      "b_len": {
+        "c1": 1.3297,
+        "e1": 1.4149,
+        "c2": 1.3207,
+        "e2": 1.4464,
+        "f": 1.3655
+      },
+      "b_rat": {
+        "c1": 0.9944,
+        "e1": 1.0106,
+        "c2": 1.0024,
+        "e2": 0.9988,
+        "f": 0.9929
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_mfdmc__ze1",
+      "species": "g0_mfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C6-H10=1.090",
+      "ang_sum": 339.21,
+      "co_len": 1.2672,
+      "dihedrals": {
+        "e1": -34.3,
+        "e2": -43.6
+      },
+      "b_len": {
+        "c1": 1.4406,
+        "e1": 1.3666,
+        "c2": 1.4305,
+        "e2": 1.4223,
+        "f": 1.418
+      },
+      "b_rat": {
+        "c1": 1.0773,
+        "e1": 0.9761,
+        "c2": 1.0858,
+        "e2": 0.9822,
+        "f": 1.031
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_mfdmc__ze2",
+      "species": "g0_mfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C6-H11=1.090",
+      "ang_sum": 336.29,
+      "co_len": 1.2686,
+      "dihedrals": {
+        "e1": -39.3,
+        "e2": 38.0
+      },
+      "b_len": {
+        "c1": 1.453,
+        "e1": 1.3594,
+        "c2": 1.4266,
+        "e2": 1.4218,
+        "f": 1.4196
+      },
+      "b_rat": {
+        "c1": 1.0866,
+        "e1": 0.9709,
+        "c2": 1.0828,
+        "e2": 0.9818,
+        "f": 1.0322
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_dfdmc__z1",
+      "species": "g0_dfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C7-H11=1.085",
+      "ang_sum": 360.0,
+      "co_len": 1.1969,
+      "dihedrals": {
+        "e1": 6.0,
+        "e2": -1.4
+      },
+      "b_len": {
+        "c1": 1.3425,
+        "e1": 1.3747,
+        "c2": 1.3165,
+        "e2": 1.4462,
+        "f": 1.344
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_dfdmc__z2",
+      "species": "g0_dfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C7-H11=1.084",
+      "ang_sum": 359.99,
+      "co_len": 1.1986,
+      "dihedrals": {
+        "e1": -174.0,
+        "e2": -1.3
+      },
+      "b_len": {
+        "c1": 1.342,
+        "e1": 1.3766,
+        "c2": 1.3138,
+        "e2": 1.4515,
+        "f": 1.3425
+      },
+      "b_rat": {
+        "c1": 0.9996,
+        "e1": 1.0014,
+        "c2": 0.9979,
+        "e2": 1.0037,
+        "f": 0.9988
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_dfdmc__ze1",
+      "species": "g0_dfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C7-H11=1.091",
+      "ang_sum": 335.05,
+      "co_len": 1.2597,
+      "dihedrals": {
+        "e1": -151.2,
+        "e2": 30.4
+      },
+      "b_len": {
+        "c1": 1.4705,
+        "e1": 1.326,
+        "c2": 1.4305,
+        "e2": 1.4229,
+        "f": 1.378
+      },
+      "b_rat": {
+        "c1": 1.0953,
+        "e1": 0.9646,
+        "c2": 1.0866,
+        "e2": 0.9839,
+        "f": 1.0253
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_dfdmc__ze2",
+      "species": "g0_dfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C7-H11=1.090",
+      "ang_sum": 337.54,
+      "co_len": 1.2558,
+      "dihedrals": {
+        "e1": 61.1,
+        "e2": 28.3
+      },
+      "b_len": {
+        "c1": 1.5195,
+        "e1": 1.3176,
+        "c2": 1.3928,
+        "e2": 1.437,
+        "f": 1.3889
+      },
+      "b_rat": {
+        "c1": 1.1319,
+        "e1": 0.9584,
+        "c2": 1.0579,
+        "e2": 0.9936,
+        "f": 1.0334
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_tfdmc__z1",
+      "species": "g0_tfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C8-H10=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.1945,
+      "dihedrals": {
+        "e1": -0.5,
+        "e2": 2.0
+      },
+      "b_len": {
+        "c1": 1.356,
+        "e1": 1.3617,
+        "c2": 1.3123,
+        "e2": 1.4507,
+        "f": 1.3263
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_tfdmc__z2",
+      "species": "g0_tfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C8-H11=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.1956,
+      "dihedrals": {
+        "e1": -171.8,
+        "e2": 9.3
+      },
+      "b_len": {
+        "c1": 1.3549,
+        "e1": 1.3553,
+        "c2": 1.3093,
+        "e2": 1.4528,
+        "f": 1.3265
+      },
+      "b_rat": {
+        "c1": 0.9992,
+        "e1": 0.9953,
+        "c2": 0.9977,
+        "e2": 1.0015,
+        "f": 1.0001
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_tfdmc__ze1",
+      "species": "g0_tfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C8-H10=1.084",
+      "ang_sum": 341.04,
+      "co_len": 1.3966,
+      "dihedrals": {
+        "e1": 40.7,
+        "e2": -40.1
+      },
+      "b_len": {
+        "c1": 1.3613,
+        "e1": 1.3617,
+        "c2": 1.3178,
+        "e2": 1.4507,
+        "f": 1.3263
+      },
+      "b_rat": {
+        "c1": 1.0039,
+        "e1": 1.0,
+        "c2": 1.0042,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "g0_tfdmc__ze2",
+      "species": "g0_tfdmc",
+      "kind": "z",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C8-H10=1.084",
+      "ang_sum": 341.26,
+      "co_len": 1.3929,
+      "dihedrals": {
+        "e1": -41.8,
+        "e2": 44.3
+      },
+      "b_len": {
+        "c1": 1.3613,
+        "e1": 1.3617,
+        "c2": 1.3178,
+        "e2": 1.4507,
+        "f": 1.3263
+      },
+      "b_rat": {
+        "c1": 1.0039,
+        "e1": 1.0,
+        "c2": 1.0042,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "na_ec__p1",
+      "species": "na_ec",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C4-H7=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2132,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3194,
+        "e1": 1.4414,
+        "c2": 1.3195,
+        "e2": 1.4414
+      },
+      "b_rat": {
+        "c1": 0.9928,
+        "e1": 1.0031,
+        "c2": 0.9928,
+        "e2": 1.0029
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.103,
+          "min_C": 3.316,
+          "site": "O_carb(2.10)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__b1",
+      "species": "na_ec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.087",
+      "ang_sum": 336.1,
+      "co_len": 1.2574,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4123,
+        "e1": 1.4052,
+        "c2": 1.5089,
+        "e2": 1.4098
+      },
+      "b_rat": {
+        "c1": 1.0626,
+        "e1": 0.9779,
+        "c2": 1.1354,
+        "e2": 0.981
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.159,
+          "min_C": 2.588,
+          "site": "O_carb(2.16)+O2(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__b2",
+      "species": "na_ec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.089",
+      "ang_sum": 338.0,
+      "co_len": 1.2578,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.477,
+        "e1": 1.4074,
+        "c2": 1.4228,
+        "e2": 1.4071
+      },
+      "b_rat": {
+        "c1": 1.1114,
+        "e1": 0.9794,
+        "c2": 1.0706,
+        "e2": 0.9791
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.159,
+          "min_C": 2.583,
+          "site": "O_carb(2.16)+O1(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__b3",
+      "species": "na_ec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.087",
+      "ang_sum": 336.1,
+      "co_len": 1.2574,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4123,
+        "e1": 1.4052,
+        "c2": 1.5089,
+        "e2": 1.4098
+      },
+      "b_rat": {
+        "c1": 1.0626,
+        "e1": 0.9779,
+        "c2": 1.1354,
+        "e2": 0.981
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.457,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__t1_c1",
+      "species": "na_ec",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H9=1.087",
+      "ang_sum": 332.77,
+      "co_len": 1.2186,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.1619,
+        "e1": 1.3693,
+        "c2": 1.3438,
+        "e2": 1.4325
+      },
+      "b_rat": {
+        "c1": 1.6267,
+        "e1": 0.9529,
+        "c2": 1.0112,
+        "e2": 0.9967
+      },
+      "broken": [
+        [
+          "c1",
+          2.162,
+          1.627
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.093,
+          "min_C": 2.547,
+          "site": "O_carb(2.33)+O1(2.09)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__t2_c1",
+      "species": "na_ec",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H9=1.086",
+      "ang_sum": 339.33,
+      "co_len": 1.2135,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.1625,
+        "e1": 1.3645,
+        "c2": 1.338,
+        "e2": 1.4321
+      },
+      "b_rat": {
+        "c1": 1.6272,
+        "e1": 0.9495,
+        "c2": 1.0068,
+        "e2": 0.9964
+      },
+      "broken": [
+        [
+          "c1",
+          2.163,
+          1.627
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.076,
+          "min_C": 2.41,
+          "site": "O_carb(2.51)+O1(2.08)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__o1_c1",
+      "species": "na_ec",
+      "kind": "o",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H9=1.087",
+      "ang_sum": 348.04,
+      "co_len": 1.2025,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.621,
+        "e1": 1.3574,
+        "c2": 1.3215,
+        "e2": 1.4441
+      },
+      "b_rat": {
+        "c1": 1.9722,
+        "e1": 0.9446,
+        "c2": 0.9944,
+        "e2": 1.0048
+      },
+      "broken": [
+        [
+          "c1",
+          2.621,
+          1.972
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.046,
+          "min_C": 2.386,
+          "site": "O1(2.05)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__t1_e1",
+      "species": "na_ec",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.068",
+      "ang_sum": 359.99,
+      "co_len": 1.2465,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2783,
+        "e1": 1.8699,
+        "c2": 1.3215,
+        "e2": 1.5246
+      },
+      "b_rat": {
+        "c1": 0.9619,
+        "e1": 1.3013,
+        "c2": 0.9943,
+        "e2": 1.0608
+      },
+      "broken": [
+        [
+          "e1",
+          1.87,
+          1.301
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.219,
+          "min_C": 2.544,
+          "site": "O_carb(2.26)+O1(2.22)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__t2_e1",
+      "species": "na_ec",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.066",
+      "ang_sum": 360.0,
+      "co_len": 1.2502,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2265,
+        "e1": 1.9136,
+        "c2": 1.397,
+        "e2": 1.5304
+      },
+      "b_rat": {
+        "c1": 0.9228,
+        "e1": 1.3317,
+        "c2": 1.0512,
+        "e2": 1.0648
+      },
+      "broken": [
+        [
+          "e1",
+          1.914,
+          1.332
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.207,
+          "min_C": 2.646,
+          "site": "O_carb(2.21)+O2(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_ec__o1_e1",
+      "species": "na_ec",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.070",
+      "ang_sum": 360.0,
+      "co_len": 1.2508,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2572,
+        "e1": 3.0701,
+        "c2": 1.35,
+        "e2": 1.4499
+      },
+      "b_rat": {
+        "c1": 0.946,
+        "e1": 2.1365,
+        "c2": 1.0158,
+        "e2": 1.0088
+      },
+      "broken": [
+        [
+          "e1",
+          3.07,
+          2.136
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.236,
+          "min_C": 2.53,
+          "site": "O_carb(2.24)+O1(2.25)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__p1",
+      "species": "na_fec",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C4-H8=1.081",
+      "ang_sum": 360.0,
+      "co_len": 1.2115,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3196,
+        "e1": 1.4347,
+        "c2": 1.3286,
+        "e2": 1.4136,
+        "f": 1.3481
+      },
+      "b_rat": {
+        "c1": 0.9959,
+        "e1": 1.0031,
+        "c2": 0.9892,
+        "e2": 1.0161,
+        "f": 0.9832
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.104,
+          "min_C": 3.309,
+          "site": "O_carb(2.10)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__b1",
+      "species": "na_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 333.12,
+      "co_len": 1.245,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4775,
+        "e1": 1.402,
+        "c2": 1.4959,
+        "e2": 1.3343,
+        "f": 1.4601
+      },
+      "b_rat": {
+        "c1": 1.1151,
+        "e1": 0.9802,
+        "c2": 1.1139,
+        "e2": 0.9591,
+        "f": 1.0649
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.211,
+          "min_C": 2.529,
+          "site": "O_carb(2.21)+O1(2.35)+F(2.31)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__b2",
+      "species": "na_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.086",
+      "ang_sum": 332.28,
+      "co_len": 1.2443,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4263,
+        "e1": 1.3971,
+        "c2": 1.5716,
+        "e2": 1.3399,
+        "f": 1.4449
+      },
+      "b_rat": {
+        "c1": 1.0764,
+        "e1": 0.9768,
+        "c2": 1.1702,
+        "e2": 0.9631,
+        "f": 1.0538
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.206,
+          "min_C": 2.585,
+          "site": "O_carb(2.21)+O2(2.34)+F(2.38)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__b3",
+      "species": "na_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 333.12,
+      "co_len": 1.245,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4775,
+        "e1": 1.402,
+        "c2": 1.4959,
+        "e2": 1.3343,
+        "f": 1.4601
+      },
+      "b_rat": {
+        "c1": 1.1151,
+        "e1": 0.9802,
+        "c2": 1.1139,
+        "e2": 0.9591,
+        "f": 1.0649
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.445,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__b4",
+      "species": "na_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 333.12,
+      "co_len": 1.245,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4775,
+        "e1": 1.402,
+        "c2": 1.4959,
+        "e2": 1.3343,
+        "f": 1.4601
+      },
+      "b_rat": {
+        "c1": 1.1151,
+        "e1": 0.9802,
+        "c2": 1.1139,
+        "e2": 0.9591,
+        "f": 1.0649
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.3,
+          "min_C": 2.571,
+          "site": "O2(2.30)+F(2.30)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t1_c1",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.093",
+      "ang_sum": 327.62,
+      "co_len": 1.2119,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.8258,
+        "e1": 1.3788,
+        "c2": 1.4661,
+        "e2": 1.3461,
+        "f": 1.4474
+      },
+      "b_rat": {
+        "c1": 1.378,
+        "e1": 0.964,
+        "c2": 1.0917,
+        "e2": 0.9676,
+        "f": 1.0557
+      },
+      "broken": [
+        [
+          "c1",
+          1.826,
+          1.378
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.22,
+          "min_C": 2.586,
+          "site": "O_carb(2.29)+O1(2.22)+F(2.34)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t1_e1",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.081",
+      "ang_sum": 336.22,
+      "co_len": 1.2516,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4383,
+        "e1": 1.692,
+        "c2": 1.4994,
+        "e2": 1.3318,
+        "f": 1.4561
+      },
+      "b_rat": {
+        "c1": 1.0855,
+        "e1": 1.183,
+        "c2": 1.1165,
+        "e2": 0.9573,
+        "f": 1.062
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.211,
+          "min_C": 2.508,
+          "site": "O_carb(2.21)+O1(2.34)+F(2.32)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t2_e1",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.075",
+      "ang_sum": 360.0,
+      "co_len": 1.1898,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3234,
+        "e1": 1.7013,
+        "c2": 1.3814,
+        "e2": 1.3859,
+        "f": 1.399
+      },
+      "b_rat": {
+        "c1": 0.9988,
+        "e1": 1.1894,
+        "c2": 1.0286,
+        "e2": 0.9962,
+        "f": 1.0203
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.156,
+          "min_C": 2.809,
+          "site": "O1(2.16)+F(2.42)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__o1_e1",
+      "species": "na_fec",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.075",
+      "ang_sum": 358.23,
+      "co_len": 1.1589,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.1476,
+        "e1": 3.9533,
+        "c2": 3.1479,
+        "e2": 1.2429,
+        "f": 2.9277
+      },
+      "b_rat": {
+        "c1": 0.8661,
+        "e1": 2.7639,
+        "c2": 2.344,
+        "e2": 0.8934,
+        "f": 2.1353
+      },
+      "broken": [
+        [
+          "e1",
+          3.953,
+          2.764
+        ],
+        [
+          "c2",
+          3.148,
+          2.344
+        ],
+        [
+          "f",
+          2.928,
+          2.135
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 1.869,
+          "min_C": 2.808,
+          "site": "O_carb(2.39)+O2(2.21)+F(1.87)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t1_c2",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.086",
+      "ang_sum": 327.41,
+      "co_len": 1.2111,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4349,
+        "e1": 1.409,
+        "c2": 1.8448,
+        "e2": 1.2913,
+        "f": 1.5285
+      },
+      "b_rat": {
+        "c1": 1.083,
+        "e1": 0.9851,
+        "c2": 1.3737,
+        "e2": 0.9282,
+        "f": 1.1148
+      },
+      "broken": [
+        [
+          "c2",
+          1.845,
+          1.374
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.206,
+          "min_C": 2.55,
+          "site": "O_carb(2.32)+O1(2.40)+F(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t1_e2",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.079",
+      "ang_sum": 352.82,
+      "co_len": 1.2502,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4185,
+        "e1": 1.4428,
+        "c2": 1.3076,
+        "e2": 1.682,
+        "f": 1.3887
+      },
+      "b_rat": {
+        "c1": 1.0706,
+        "e1": 1.0088,
+        "c2": 0.9737,
+        "e2": 1.209,
+        "f": 1.0128
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.181,
+          "min_C": 2.485,
+          "site": "O_carb(2.18)+O1(2.38)+F(2.37)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__o1_e2",
+      "species": "na_fec",
+      "kind": "o",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.071",
+      "ang_sum": 359.98,
+      "co_len": 1.2415,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4841,
+        "e1": 1.4157,
+        "c2": 1.2037,
+        "e2": 3.3146,
+        "f": 1.3755
+      },
+      "b_rat": {
+        "c1": 1.12,
+        "e1": 0.9898,
+        "c2": 0.8963,
+        "e2": 2.3826,
+        "f": 1.0032
+      },
+      "broken": [
+        [
+          "e2",
+          3.315,
+          2.383
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.214,
+          "min_C": 2.649,
+          "site": "O_carb(2.21)+O1(2.22)+F(2.37)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t1_f",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.083",
+      "ang_sum": 327.06,
+      "co_len": 1.1971,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3519,
+        "e1": 1.4222,
+        "c2": 2.3512,
+        "e2": 1.2372,
+        "f": 1.8449
+      },
+      "b_rat": {
+        "c1": 1.0203,
+        "e1": 0.9943,
+        "c2": 1.7507,
+        "e2": 0.8893,
+        "f": 1.3455
+      },
+      "broken": [
+        [
+          "c2",
+          2.351,
+          1.751
+        ],
+        [
+          "f",
+          1.845,
+          1.346
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.027,
+          "min_C": 2.708,
+          "site": "O_carb(2.63)+O2(2.34)+F(2.03)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t2_f",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.082",
+      "ang_sum": 325.51,
+      "co_len": 1.1923,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3525,
+        "e1": 1.4287,
+        "c2": 2.4833,
+        "e2": 1.234,
+        "f": 1.8455
+      },
+      "b_rat": {
+        "c1": 1.0207,
+        "e1": 0.9989,
+        "c2": 1.8491,
+        "e2": 0.887,
+        "f": 1.346
+      },
+      "broken": [
+        [
+          "c2",
+          2.483,
+          1.849
+        ],
+        [
+          "f",
+          1.846,
+          1.346
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.008,
+          "min_C": 2.667,
+          "site": "O1(2.60)+O2(2.38)+F(2.01)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__t3_f",
+      "species": "na_fec",
+      "kind": "t",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.086",
+      "ang_sum": 328.53,
+      "co_len": 1.2098,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4312,
+        "e1": 1.4065,
+        "c2": 1.8212,
+        "e2": 1.2533,
+        "f": 1.7592
+      },
+      "b_rat": {
+        "c1": 1.0802,
+        "e1": 0.9834,
+        "c2": 1.3561,
+        "e2": 0.9009,
+        "f": 1.283
+      },
+      "broken": [
+        [
+          "c2",
+          1.821,
+          1.356
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.042,
+          "min_C": 2.601,
+          "site": "O_carb(2.31)+O1(2.44)+F(2.04)"
+        }
+      ]
+    },
+    {
+      "id": "na_fec__o1_f",
+      "species": "na_fec",
+      "kind": "o",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.087",
+      "ang_sum": 314.59,
+      "co_len": 1.1866,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3529,
+        "e1": 1.4311,
+        "c2": 2.8484,
+        "e2": 1.2067,
+        "f": 2.9921
+      },
+      "b_rat": {
+        "c1": 1.0211,
+        "e1": 1.0006,
+        "c2": 2.1209,
+        "e2": 0.8674,
+        "f": 2.1823
+      },
+      "broken": [
+        [
+          "c2",
+          2.848,
+          2.121
+        ],
+        [
+          "f",
+          2.992,
+          2.182
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 1.895,
+          "min_C": 2.91,
+          "site": "O1(2.34)+O2(2.46)+F(1.90)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__p1",
+      "species": "na_pc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C4-H8=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.2104,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3257,
+        "e1": 1.4378,
+        "c2": 1.3135,
+        "e2": 1.4473
+      },
+      "b_rat": {
+        "c1": 0.9965,
+        "e1": 1.0015,
+        "c2": 0.9884,
+        "e2": 1.0039
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.144,
+          "min_C": 3.276,
+          "site": "O_carb(2.14)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__p2",
+      "species": "na_pc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C4-H9=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2105,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3256,
+        "e1": 1.438,
+        "c2": 1.3136,
+        "e2": 1.448
+      },
+      "b_rat": {
+        "c1": 0.9964,
+        "e1": 1.0017,
+        "c2": 0.9884,
+        "e2": 1.0044
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.147,
+          "min_C": 3.275,
+          "site": "O_carb(2.15)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__b1",
+      "species": "na_pc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 335.98,
+      "co_len": 1.2592,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4143,
+        "e1": 1.4029,
+        "c2": 1.5083,
+        "e2": 1.4099
+      },
+      "b_rat": {
+        "c1": 1.063,
+        "e1": 0.9772,
+        "c2": 1.1349,
+        "e2": 0.9779
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.162,
+          "min_C": 2.59,
+          "site": "O_carb(2.16)+O2(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__b2",
+      "species": "na_pc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.087",
+      "ang_sum": 336.05,
+      "co_len": 1.2569,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.413,
+        "e1": 1.4016,
+        "c2": 1.5022,
+        "e2": 1.41
+      },
+      "b_rat": {
+        "c1": 1.0621,
+        "e1": 0.9763,
+        "c2": 1.1303,
+        "e2": 0.978
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.162,
+          "min_C": 2.577,
+          "site": "O_carb(2.16)+O2(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__b3",
+      "species": "na_pc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.086",
+      "ang_sum": 336.53,
+      "co_len": 1.2565,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.5018,
+        "e1": 1.4082,
+        "c2": 1.4095,
+        "e2": 1.4072
+      },
+      "b_rat": {
+        "c1": 1.1289,
+        "e1": 0.9809,
+        "c2": 1.0606,
+        "e2": 0.976
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.159,
+          "min_C": 2.579,
+          "site": "O_carb(2.16)+O1(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__b4",
+      "species": "na_pc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.086",
+      "ang_sum": 336.23,
+      "co_len": 1.2579,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.511,
+        "e1": 1.406,
+        "c2": 1.4085,
+        "e2": 1.4067
+      },
+      "b_rat": {
+        "c1": 1.1357,
+        "e1": 0.9794,
+        "c2": 1.0598,
+        "e2": 0.9757
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.16,
+          "min_C": 2.588,
+          "site": "O_carb(2.16)+O1(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__b5",
+      "species": "na_pc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 335.98,
+      "co_len": 1.2592,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4143,
+        "e1": 1.4029,
+        "c2": 1.5083,
+        "e2": 1.4099
+      },
+      "b_rat": {
+        "c1": 1.063,
+        "e1": 0.9772,
+        "c2": 1.1349,
+        "e2": 0.9779
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.459,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t1_c1",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H13=1.088",
+      "ang_sum": 333.57,
+      "co_len": 1.2177,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.202,
+        "e1": 1.3659,
+        "c2": 1.3397,
+        "e2": 1.4362
+      },
+      "b_rat": {
+        "c1": 1.6551,
+        "e1": 0.9515,
+        "c2": 1.0081,
+        "e2": 0.9962
+      },
+      "broken": [
+        [
+          "c1",
+          2.202,
+          1.655
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.097,
+          "min_C": 2.54,
+          "site": "O_carb(2.34)+O1(2.10)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t2_c1",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.087",
+      "ang_sum": 340.55,
+      "co_len": 1.2145,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.2025,
+        "e1": 1.3613,
+        "c2": 1.3329,
+        "e2": 1.4362
+      },
+      "b_rat": {
+        "c1": 1.6555,
+        "e1": 0.9483,
+        "c2": 1.0029,
+        "e2": 0.9962
+      },
+      "broken": [
+        [
+          "c1",
+          2.203,
+          1.656
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.074,
+          "min_C": 2.415,
+          "site": "O_carb(2.49)+O1(2.07)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t3_c1",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.087",
+      "ang_sum": 327.33,
+      "co_len": 1.2163,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.1131,
+        "e1": 1.3627,
+        "c2": 1.3526,
+        "e2": 1.4275
+      },
+      "b_rat": {
+        "c1": 1.5883,
+        "e1": 0.9492,
+        "c2": 1.0178,
+        "e2": 0.9901
+      },
+      "broken": [
+        [
+          "c1",
+          2.113,
+          1.588
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.09,
+          "min_C": 2.587,
+          "site": "O_carb(2.33)+O1(2.09)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__o1_c1",
+      "species": "na_pc",
+      "kind": "o",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.088",
+      "ang_sum": 352.31,
+      "co_len": 1.2037,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.6795,
+        "e1": 1.3543,
+        "c2": 1.3174,
+        "e2": 1.4495
+      },
+      "b_rat": {
+        "c1": 2.014,
+        "e1": 0.9434,
+        "c2": 0.9913,
+        "e2": 1.0054
+      },
+      "broken": [
+        [
+          "c1",
+          2.679,
+          2.014
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.047,
+          "min_C": 2.383,
+          "site": "O1(2.05)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t1_e1",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.083",
+      "ang_sum": 339.06,
+      "co_len": 1.2624,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.374,
+        "e1": 1.8426,
+        "c2": 1.5385,
+        "e2": 1.4023
+      },
+      "b_rat": {
+        "c1": 1.0328,
+        "e1": 1.2835,
+        "c2": 1.1576,
+        "e2": 0.9727
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.147,
+          "min_C": 2.581,
+          "site": "O_carb(2.15)+O2(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t2_e1",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.066",
+      "ang_sum": 359.95,
+      "co_len": 1.2504,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2292,
+        "e1": 1.8625,
+        "c2": 1.3961,
+        "e2": 1.5246
+      },
+      "b_rat": {
+        "c1": 0.9239,
+        "e1": 1.2974,
+        "c2": 1.0505,
+        "e2": 1.0575
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.204,
+          "min_C": 2.635,
+          "site": "O_carb(2.20)+O2(2.22)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t3_e1",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.080",
+      "ang_sum": 359.99,
+      "co_len": 1.1956,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3231,
+        "e1": 1.7535,
+        "c2": 1.3567,
+        "e2": 1.4296
+      },
+      "b_rat": {
+        "c1": 0.9945,
+        "e1": 1.2214,
+        "c2": 1.0209,
+        "e2": 0.9916
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.144,
+          "min_C": 3.222,
+          "site": "O1(2.14)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__o1_e1",
+      "species": "na_pc",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.070",
+      "ang_sum": 360.0,
+      "co_len": 1.2519,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2574,
+        "e1": 2.8488,
+        "c2": 1.348,
+        "e2": 1.453
+      },
+      "b_rat": {
+        "c1": 0.9451,
+        "e1": 1.9844,
+        "c2": 1.0143,
+        "e2": 1.0078
+      },
+      "broken": [
+        [
+          "e1",
+          2.849,
+          1.984
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.236,
+          "min_C": 2.531,
+          "site": "O_carb(2.24)+O1(2.25)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t1_c2",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.087",
+      "ang_sum": 331.45,
+      "co_len": 1.2166,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3466,
+        "e1": 1.4283,
+        "c2": 2.1596,
+        "e2": 1.3689
+      },
+      "b_rat": {
+        "c1": 1.0122,
+        "e1": 0.9949,
+        "c2": 1.625,
+        "e2": 0.9495
+      },
+      "broken": [
+        [
+          "c2",
+          2.16,
+          1.625
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.095,
+          "min_C": 2.572,
+          "site": "O_carb(2.33)+O2(2.09)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t2_c2",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.087",
+      "ang_sum": 338.53,
+      "co_len": 1.2111,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3417,
+        "e1": 1.4271,
+        "c2": 2.1604,
+        "e2": 1.3654
+      },
+      "b_rat": {
+        "c1": 1.0085,
+        "e1": 0.9941,
+        "c2": 1.6256,
+        "e2": 0.9471
+      },
+      "broken": [
+        [
+          "c2",
+          2.16,
+          1.626
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.078,
+          "min_C": 2.414,
+          "site": "O_carb(2.53)+O2(2.08)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t3_c2",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 332.07,
+      "co_len": 1.2146,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3423,
+        "e1": 1.4341,
+        "c2": 2.2576,
+        "e2": 1.3678
+      },
+      "b_rat": {
+        "c1": 1.009,
+        "e1": 0.999,
+        "c2": 1.6988,
+        "e2": 0.9487
+      },
+      "broken": [
+        [
+          "c2",
+          2.258,
+          1.699
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.099,
+          "min_C": 2.558,
+          "site": "O_carb(2.35)+O2(2.10)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__o1_c2",
+      "species": "na_pc",
+      "kind": "o",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 348.79,
+      "co_len": 1.203,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3236,
+        "e1": 1.4403,
+        "c2": 2.5983,
+        "e2": 1.3583
+      },
+      "b_rat": {
+        "c1": 0.9949,
+        "e1": 1.0032,
+        "c2": 1.9551,
+        "e2": 0.9421
+      },
+      "broken": [
+        [
+          "c2",
+          2.598,
+          1.955
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.047,
+          "min_C": 2.389,
+          "site": "O2(2.05)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t1_e2",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.067",
+      "ang_sum": 360.0,
+      "co_len": 1.2504,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3927,
+        "e1": 1.5404,
+        "c2": 1.2278,
+        "e2": 1.8664
+      },
+      "b_rat": {
+        "c1": 1.0468,
+        "e1": 1.073,
+        "c2": 0.9238,
+        "e2": 1.2946
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.202,
+          "min_C": 2.642,
+          "site": "O_carb(2.20)+O1(2.22)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t2_e2",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.065",
+      "ang_sum": 359.96,
+      "co_len": 1.2478,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4131,
+        "e1": 1.4867,
+        "c2": 1.224,
+        "e2": 1.8669
+      },
+      "b_rat": {
+        "c1": 1.0621,
+        "e1": 1.0356,
+        "c2": 0.921,
+        "e2": 1.2949
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.207,
+          "min_C": 2.646,
+          "site": "O_carb(2.21)+O1(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__t3_e2",
+      "species": "na_pc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.082",
+      "ang_sum": 359.99,
+      "co_len": 1.1946,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3614,
+        "e1": 1.4237,
+        "c2": 1.3218,
+        "e2": 1.7548
+      },
+      "b_rat": {
+        "c1": 1.0233,
+        "e1": 0.9917,
+        "c2": 0.9946,
+        "e2": 1.2172
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.136,
+          "min_C": 3.25,
+          "site": "O2(2.14)"
+        }
+      ]
+    },
+    {
+      "id": "na_pc__o1_e2",
+      "species": "na_pc",
+      "kind": "o",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.071",
+      "ang_sum": 360.0,
+      "co_len": 1.2512,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3546,
+        "e1": 1.4306,
+        "c2": 1.2534,
+        "e2": 3.0331
+      },
+      "b_rat": {
+        "c1": 1.0182,
+        "e1": 0.9965,
+        "c2": 0.9431,
+        "e2": 2.1039
+      },
+      "broken": [
+        [
+          "e2",
+          3.033,
+          2.104
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.24,
+          "min_C": 2.53,
+          "site": "O_carb(2.24)+O2(2.26)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__p1",
+      "species": "na_emc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C1-H8=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2153,
+      "dihedrals": {
+        "e1": 0.0,
+        "e2": 179.8
+      },
+      "b_len": {
+        "c1": 1.3034,
+        "e1": 1.4524,
+        "c2": 1.3362,
+        "e2": 1.4563
+      },
+      "b_rat": {
+        "c1": 0.9854,
+        "e1": 1.0049,
+        "c2": 1.0119,
+        "e2": 1.0044
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.313,
+          "min_C": 2.779,
+          "site": "O_carb(2.31)+O2(2.47)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__p2",
+      "species": "na_emc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C1-H9=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.2176,
+      "dihedrals": {
+        "e1": 179.5,
+        "e2": 0.9
+      },
+      "b_len": {
+        "c1": 1.3381,
+        "e1": 1.4487,
+        "c2": 1.2994,
+        "e2": 1.4631
+      },
+      "b_rat": {
+        "c1": 1.0116,
+        "e1": 1.0024,
+        "c2": 0.984,
+        "e2": 1.0091
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.279,
+          "min_C": 2.816,
+          "site": "O_carb(2.28)+O1(2.57)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__p3",
+      "species": "na_emc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C1-H8=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2234,
+      "dihedrals": {
+        "e1": -0.6,
+        "e2": 0.1
+      },
+      "b_len": {
+        "c1": 1.3056,
+        "e1": 1.4435,
+        "c2": 1.3179,
+        "e2": 1.4348
+      },
+      "b_rat": {
+        "c1": 0.987,
+        "e1": 0.9988,
+        "c2": 0.998,
+        "e2": 0.9896
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.195,
+          "min_C": 3.154,
+          "site": "O_carb(2.19)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__p4",
+      "species": "na_emc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C1-H8=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2249,
+      "dihedrals": {
+        "e1": 0.5,
+        "e2": -0.2
+      },
+      "b_len": {
+        "c1": 1.3061,
+        "e1": 1.4423,
+        "c2": 1.3164,
+        "e2": 1.4362
+      },
+      "b_rat": {
+        "c1": 0.9874,
+        "e1": 0.9979,
+        "c2": 0.9969,
+        "e2": 0.9905
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.198,
+          "min_C": 3.24,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__b1",
+      "species": "na_emc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.086",
+      "ang_sum": 339.11,
+      "co_len": 1.2689,
+      "dihedrals": {
+        "e1": 37.4,
+        "e2": -168.0
+      },
+      "b_len": {
+        "c1": 1.4123,
+        "e1": 1.4161,
+        "c2": 1.4354,
+        "e2": 1.4183
+      },
+      "b_rat": {
+        "c1": 1.0677,
+        "e1": 0.9798,
+        "c2": 1.087,
+        "e2": 0.9782
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.175,
+          "min_C": 2.562,
+          "site": "O_carb(2.18)+O2(2.18)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__b2",
+      "species": "na_emc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.086",
+      "ang_sum": 338.78,
+      "co_len": 1.2698,
+      "dihedrals": {
+        "e1": -167.7,
+        "e2": 38.1
+      },
+      "b_len": {
+        "c1": 1.4368,
+        "e1": 1.4173,
+        "c2": 1.411,
+        "e2": 1.4171
+      },
+      "b_rat": {
+        "c1": 1.0862,
+        "e1": 0.9806,
+        "c2": 1.0685,
+        "e2": 0.9774
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.173,
+          "min_C": 2.552,
+          "site": "O_carb(2.17)+O1(2.19)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__b3",
+      "species": "na_emc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.085",
+      "ang_sum": 338.13,
+      "co_len": 1.2694,
+      "dihedrals": {
+        "e1": -45.1,
+        "e2": 173.6
+      },
+      "b_len": {
+        "c1": 1.418,
+        "e1": 1.4158,
+        "c2": 1.4379,
+        "e2": 1.4204
+      },
+      "b_rat": {
+        "c1": 1.0719,
+        "e1": 0.9796,
+        "c2": 1.0889,
+        "e2": 0.9797
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.175,
+          "min_C": 2.558,
+          "site": "O_carb(2.18)+O2(2.18)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__b4",
+      "species": "na_emc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.086",
+      "ang_sum": 339.11,
+      "co_len": 1.2689,
+      "dihedrals": {
+        "e1": 37.4,
+        "e2": -168.0
+      },
+      "b_len": {
+        "c1": 1.4123,
+        "e1": 1.4161,
+        "c2": 1.4354,
+        "e2": 1.4183
+      },
+      "b_rat": {
+        "c1": 1.0677,
+        "e1": 0.9798,
+        "c2": 1.087,
+        "e2": 0.9782
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.469,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__b5",
+      "species": "na_emc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.086",
+      "ang_sum": 340.37,
+      "co_len": 1.2746,
+      "dihedrals": {
+        "e1": 48.0,
+        "e2": 29.7
+      },
+      "b_len": {
+        "c1": 1.4372,
+        "e1": 1.4207,
+        "c2": 1.4065,
+        "e2": 1.4323
+      },
+      "b_rat": {
+        "c1": 1.0865,
+        "e1": 0.983,
+        "c2": 1.0651,
+        "e2": 0.9879
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.475,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__b6",
+      "species": "na_emc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.085",
+      "ang_sum": 337.17,
+      "co_len": 1.2761,
+      "dihedrals": {
+        "e1": -38.9,
+        "e2": 36.6
+      },
+      "b_len": {
+        "c1": 1.428,
+        "e1": 1.4199,
+        "c2": 1.4319,
+        "e2": 1.4189
+      },
+      "b_rat": {
+        "c1": 1.0795,
+        "e1": 0.9824,
+        "c2": 1.0844,
+        "e2": 0.9786
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.476,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t1_c1",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C7-H13=1.086",
+      "ang_sum": 325.13,
+      "co_len": 1.225,
+      "dihedrals": {
+        "e1": 66.4,
+        "e2": -170.8
+      },
+      "b_len": {
+        "c1": 1.7603,
+        "e1": 1.3997,
+        "c2": 1.4202,
+        "e2": 1.4239
+      },
+      "b_rat": {
+        "c1": 1.3308,
+        "e1": 0.9684,
+        "c2": 1.0755,
+        "e2": 0.9821
+      },
+      "broken": [
+        [
+          "c1",
+          1.76,
+          1.331
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.206,
+          "min_C": 2.407,
+          "site": "O_carb(2.43)+O1(2.21)+O2(2.34)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t1_e1",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.080",
+      "ang_sum": 360.0,
+      "co_len": 1.2077,
+      "dihedrals": {
+        "e1": 177.2,
+        "e2": 1.0
+      },
+      "b_len": {
+        "c1": 1.3117,
+        "e1": 1.7583,
+        "c2": 1.3406,
+        "e2": 1.4444
+      },
+      "b_rat": {
+        "c1": 0.9916,
+        "e1": 1.2166,
+        "c2": 1.0152,
+        "e2": 0.9962
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.176,
+          "min_C": 3.287,
+          "site": "O_carb(2.18)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t2_e1",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.076",
+      "ang_sum": 359.44,
+      "co_len": 1.2541,
+      "dihedrals": {
+        "e1": 88.6,
+        "e2": 6.9
+      },
+      "b_len": {
+        "c1": 1.2752,
+        "e1": 1.7755,
+        "c2": 1.3529,
+        "e2": 1.4282
+      },
+      "b_rat": {
+        "c1": 0.964,
+        "e1": 1.2285,
+        "c2": 1.0245,
+        "e2": 0.9851
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.205,
+          "min_C": 2.523,
+          "site": "O_carb(2.26)+O1(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t3_e1",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H10=1.080",
+      "ang_sum": 360.0,
+      "co_len": 1.2037,
+      "dihedrals": {
+        "e1": -0.4,
+        "e2": -169.5
+      },
+      "b_len": {
+        "c1": 1.319,
+        "e1": 1.8073,
+        "c2": 1.3495,
+        "e2": 1.4432
+      },
+      "b_rat": {
+        "c1": 0.9971,
+        "e1": 1.2504,
+        "c2": 1.0219,
+        "e2": 0.9954
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.22,
+          "min_C": 3.142,
+          "site": "O2(2.22)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__o1_e1",
+      "species": "na_emc",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H10=1.073",
+      "ang_sum": 360.0,
+      "co_len": 1.2563,
+      "dihedrals": {
+        "e1": 48.0,
+        "e2": 2.6
+      },
+      "b_len": {
+        "c1": 1.2502,
+        "e1": 3.4322,
+        "c2": 1.3525,
+        "e2": 1.4259
+      },
+      "b_rat": {
+        "c1": 0.9452,
+        "e1": 2.3747,
+        "c2": 1.0242,
+        "e2": 0.9834
+      },
+      "broken": [
+        [
+          "e1",
+          3.432,
+          2.375
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.239,
+          "min_C": 2.536,
+          "site": "O_carb(2.26)+O1(2.24)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t1_c2",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H8=1.087",
+      "ang_sum": 334.46,
+      "co_len": 1.2445,
+      "dihedrals": {
+        "e1": -19.1,
+        "e2": -169.2
+      },
+      "b_len": {
+        "c1": 1.3593,
+        "e1": 1.43,
+        "c2": 1.7828,
+        "e2": 1.3931
+      },
+      "b_rat": {
+        "c1": 1.0276,
+        "e1": 0.9894,
+        "c2": 1.3501,
+        "e2": 0.9609
+      },
+      "broken": [
+        [
+          "c2",
+          1.783,
+          1.35
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.107,
+          "min_C": 2.659,
+          "site": "O_carb(2.21)+O2(2.11)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t1_e2",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.080",
+      "ang_sum": 360.0,
+      "co_len": 1.2026,
+      "dihedrals": {
+        "e1": -1.9,
+        "e2": -172.2
+      },
+      "b_len": {
+        "c1": 1.3509,
+        "e1": 1.4341,
+        "c2": 1.3164,
+        "e2": 1.7617
+      },
+      "b_rat": {
+        "c1": 1.0213,
+        "e1": 0.9922,
+        "c2": 0.9969,
+        "e2": 1.2151
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.172,
+          "min_C": 3.173,
+          "site": "O2(2.17)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t2_e2",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.072",
+      "ang_sum": 359.58,
+      "co_len": 1.2605,
+      "dihedrals": {
+        "e1": -2.8,
+        "e2": -79.6
+      },
+      "b_len": {
+        "c1": 1.3566,
+        "e1": 1.4233,
+        "c2": 1.2739,
+        "e2": 1.7764
+      },
+      "b_rat": {
+        "c1": 1.0256,
+        "e1": 0.9848,
+        "c2": 0.9647,
+        "e2": 1.2252
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.225,
+          "min_C": 2.529,
+          "site": "O_carb(2.24)+O2(2.22)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__t3_e2",
+      "species": "na_emc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.081",
+      "ang_sum": 360.0,
+      "co_len": 1.2054,
+      "dihedrals": {
+        "e1": -175.7,
+        "e2": 0.9
+      },
+      "b_len": {
+        "c1": 1.3529,
+        "e1": 1.4383,
+        "c2": 1.3105,
+        "e2": 1.8088
+      },
+      "b_rat": {
+        "c1": 1.0227,
+        "e1": 0.9952,
+        "c2": 0.9924,
+        "e2": 1.2475
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.232,
+          "min_C": 3.17,
+          "site": "O1(2.23)"
+        }
+      ]
+    },
+    {
+      "id": "na_emc__o1_e2",
+      "species": "na_emc",
+      "kind": "o",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.076",
+      "ang_sum": 360.0,
+      "co_len": 1.2535,
+      "dihedrals": {
+        "e1": -1.0,
+        "e2": -40.8
+      },
+      "b_len": {
+        "c1": 1.3547,
+        "e1": 1.4226,
+        "c2": 1.2503,
+        "e2": 3.5847
+      },
+      "b_rat": {
+        "c1": 1.0241,
+        "e1": 0.9843,
+        "c2": 0.9469,
+        "e2": 2.4724
+      },
+      "broken": [
+        [
+          "e2",
+          3.585,
+          2.472
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.244,
+          "min_C": 2.5,
+          "site": "O_carb(2.25)+O2(2.24)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__p1",
+      "species": "na_dmc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C6-H12=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2204,
+      "dihedrals": {
+        "e1": -180.0,
+        "e2": -0.0
+      },
+      "b_len": {
+        "c1": 1.3213,
+        "e1": 1.4501,
+        "c2": 1.3074,
+        "e2": 1.4496
+      },
+      "b_rat": {
+        "c1": 0.9991,
+        "e1": 1.0035,
+        "c2": 0.9887,
+        "e2": 1.0032
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.199,
+          "min_C": 3.054,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__p2",
+      "species": "na_dmc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C1-H7=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2243,
+      "dihedrals": {
+        "e1": 0.1,
+        "e2": 0.0
+      },
+      "b_len": {
+        "c1": 1.3102,
+        "e1": 1.4376,
+        "c2": 1.3102,
+        "e2": 1.4376
+      },
+      "b_rat": {
+        "c1": 0.9907,
+        "e1": 0.9949,
+        "c2": 0.9908,
+        "e2": 0.9949
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.161,
+          "min_C": 3.386,
+          "site": "O_carb(2.16)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__b1",
+      "species": "na_dmc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.087",
+      "ang_sum": 338.12,
+      "co_len": 1.2709,
+      "dihedrals": {
+        "e1": -166.1,
+        "e2": 39.0
+      },
+      "b_len": {
+        "c1": 1.4416,
+        "e1": 1.4168,
+        "c2": 1.4135,
+        "e2": 1.4156
+      },
+      "b_rat": {
+        "c1": 1.0901,
+        "e1": 0.9805,
+        "c2": 1.0689,
+        "e2": 0.9797
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.169,
+          "min_C": 2.571,
+          "site": "O_carb(2.17)+O1(2.18)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__b2",
+      "species": "na_dmc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.087",
+      "ang_sum": 338.12,
+      "co_len": 1.2709,
+      "dihedrals": {
+        "e1": -166.1,
+        "e2": 39.0
+      },
+      "b_len": {
+        "c1": 1.4416,
+        "e1": 1.4168,
+        "c2": 1.4135,
+        "e2": 1.4156
+      },
+      "b_rat": {
+        "c1": 1.0901,
+        "e1": 0.9805,
+        "c2": 1.0689,
+        "e2": 0.9797
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.471,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__b3",
+      "species": "na_dmc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H8=1.090",
+      "ang_sum": 336.73,
+      "co_len": 1.2771,
+      "dihedrals": {
+        "e1": -44.1,
+        "e2": 47.0
+      },
+      "b_len": {
+        "c1": 1.4296,
+        "e1": 1.4208,
+        "c2": 1.4285,
+        "e2": 1.4209
+      },
+      "b_rat": {
+        "c1": 1.081,
+        "e1": 0.9832,
+        "c2": 1.0802,
+        "e2": 0.9833
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.477,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__b4",
+      "species": "na_dmc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.091",
+      "ang_sum": 335.84,
+      "co_len": 1.2718,
+      "dihedrals": {
+        "e1": -156.2,
+        "e2": 44.7
+      },
+      "b_len": {
+        "c1": 1.4198,
+        "e1": 1.4244,
+        "c2": 1.4466,
+        "e2": 1.4205
+      },
+      "b_rat": {
+        "c1": 1.0735,
+        "e1": 0.9857,
+        "c2": 1.0939,
+        "e2": 0.9831
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.472,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__t1_c1",
+      "species": "na_dmc",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.087",
+      "ang_sum": 334.2,
+      "co_len": 1.2437,
+      "dihedrals": {
+        "e1": -170.9,
+        "e2": -13.9
+      },
+      "b_len": {
+        "c1": 1.7899,
+        "e1": 1.3953,
+        "c2": 1.36,
+        "e2": 1.4297
+      },
+      "b_rat": {
+        "c1": 1.3534,
+        "e1": 0.9656,
+        "c2": 1.0284,
+        "e2": 0.9894
+      },
+      "broken": [
+        [
+          "c1",
+          1.79,
+          1.353
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.104,
+          "min_C": 2.658,
+          "site": "O_carb(2.21)+O1(2.10)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__t1_e1",
+      "species": "na_dmc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.079",
+      "ang_sum": 360.0,
+      "co_len": 1.2065,
+      "dihedrals": {
+        "e1": -179.5,
+        "e2": -0.8
+      },
+      "b_len": {
+        "c1": 1.3092,
+        "e1": 1.7583,
+        "c2": 1.3443,
+        "e2": 1.4384
+      },
+      "b_rat": {
+        "c1": 0.9899,
+        "e1": 1.2168,
+        "c2": 1.0165,
+        "e2": 0.9955
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.206,
+          "min_C": 3.271,
+          "site": "O_carb(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__t2_e1",
+      "species": "na_dmc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.076",
+      "ang_sum": 359.76,
+      "co_len": 1.2512,
+      "dihedrals": {
+        "e1": -81.1,
+        "e2": -4.2
+      },
+      "b_len": {
+        "c1": 1.2712,
+        "e1": 1.7771,
+        "c2": 1.3527,
+        "e2": 1.4256
+      },
+      "b_rat": {
+        "c1": 0.9612,
+        "e1": 1.2298,
+        "c2": 1.0229,
+        "e2": 0.9866
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.218,
+          "min_C": 2.516,
+          "site": "O_carb(2.26)+O1(2.22)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__o1_e1",
+      "species": "na_dmc",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H7=1.074",
+      "ang_sum": 360.0,
+      "co_len": 1.2549,
+      "dihedrals": {
+        "e1": -46.0,
+        "e2": -0.8
+      },
+      "b_len": {
+        "c1": 1.2497,
+        "e1": 3.4448,
+        "c2": 1.3542,
+        "e2": 1.4225
+      },
+      "b_rat": {
+        "c1": 0.945,
+        "e1": 2.3839,
+        "c2": 1.024,
+        "e2": 0.9845
+      },
+      "broken": [
+        [
+          "e1",
+          3.445,
+          2.384
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.24,
+          "min_C": 2.533,
+          "site": "O_carb(2.26)+O1(2.24)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__t1_c2",
+      "species": "na_dmc",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C1-H9=1.089",
+      "ang_sum": 324.81,
+      "co_len": 1.2249,
+      "dihedrals": {
+        "e1": -169.6,
+        "e2": 66.7
+      },
+      "b_len": {
+        "c1": 1.4213,
+        "e1": 1.4231,
+        "c2": 1.7622,
+        "e2": 1.4015
+      },
+      "b_rat": {
+        "c1": 1.0747,
+        "e1": 0.9849,
+        "c2": 1.3326,
+        "e2": 0.9699
+      },
+      "broken": [
+        [
+          "c2",
+          1.762,
+          1.333
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.207,
+          "min_C": 2.409,
+          "site": "O_carb(2.42)+O1(2.35)+O2(2.21)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__t1_e2",
+      "species": "na_dmc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H10=1.083",
+      "ang_sum": 341.33,
+      "co_len": 1.2697,
+      "dihedrals": {
+        "e1": -166.8,
+        "e2": 38.0
+      },
+      "b_len": {
+        "c1": 1.4339,
+        "e1": 1.4172,
+        "c2": 1.3935,
+        "e2": 1.6567
+      },
+      "b_rat": {
+        "c1": 1.0842,
+        "e1": 0.9808,
+        "c2": 1.0538,
+        "e2": 1.1465
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.173,
+          "min_C": 2.549,
+          "site": "O_carb(2.17)+O1(2.18)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__t2_e2",
+      "species": "na_dmc",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H11=1.080",
+      "ang_sum": 354.09,
+      "co_len": 1.2503,
+      "dihedrals": {
+        "e1": -179.7,
+        "e2": -55.4
+      },
+      "b_len": {
+        "c1": 1.4143,
+        "e1": 1.4217,
+        "c2": 1.3196,
+        "e2": 1.6618
+      },
+      "b_rat": {
+        "c1": 1.0694,
+        "e1": 0.9839,
+        "c2": 0.9979,
+        "e2": 1.15
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.184,
+          "min_C": 2.565,
+          "site": "O_carb(2.18)+O1(2.19)"
+        }
+      ]
+    },
+    {
+      "id": "na_dmc__o1_e2",
+      "species": "na_dmc",
+      "kind": "o",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C6-H12=1.074",
+      "ang_sum": 360.0,
+      "co_len": 1.2484,
+      "dihedrals": {
+        "e1": 178.4,
+        "e2": -97.4
+      },
+      "b_len": {
+        "c1": 1.4638,
+        "e1": 1.4169,
+        "c2": 1.2038,
+        "e2": 4.6026
+      },
+      "b_rat": {
+        "c1": 1.1068,
+        "e1": 0.9805,
+        "c2": 0.9103,
+        "e2": 3.1852
+      },
+      "broken": [
+        [
+          "e2",
+          4.603,
+          3.185
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.19,
+          "min_C": 2.557,
+          "site": "O_carb(2.19)+O1(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__p1",
+      "species": "na_vc",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C5-H8=1.071",
+      "ang_sum": 360.0,
+      "co_len": 1.2169,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.329,
+        "e1": 1.3892,
+        "c2": 1.3289,
+        "e2": 1.3893
+      },
+      "b_rat": {
+        "c1": 0.991,
+        "e1": 1.0028,
+        "c2": 0.9919,
+        "e2": 1.0029
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.093,
+          "min_C": 3.31,
+          "site": "O_carb(2.09)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__b1",
+      "species": "na_vc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.078",
+      "ang_sum": 336.25,
+      "co_len": 1.2583,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4406,
+        "e1": 1.3592,
+        "c2": 1.5099,
+        "e2": 1.3761
+      },
+      "b_rat": {
+        "c1": 1.0742,
+        "e1": 0.9812,
+        "c2": 1.1271,
+        "e2": 0.9933
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.148,
+          "min_C": 2.607,
+          "site": "O_carb(2.15)+O2(2.24)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__b2",
+      "species": "na_vc",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.078",
+      "ang_sum": 336.25,
+      "co_len": 1.2583,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4406,
+        "e1": 1.3592,
+        "c2": 1.5099,
+        "e2": 1.3761
+      },
+      "b_rat": {
+        "c1": 1.0742,
+        "e1": 0.9812,
+        "c2": 1.1271,
+        "e2": 0.9933
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.2,
+          "min_C": 3.458,
+          "site": "O_carb(2.20)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__t1_c1",
+      "species": "na_vc",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H8=1.078",
+      "ang_sum": 328.53,
+      "co_len": 1.2201,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.8382,
+        "e1": 1.3141,
+        "c2": 1.4761,
+        "e2": 1.3888
+      },
+      "b_rat": {
+        "c1": 1.3707,
+        "e1": 0.9486,
+        "c2": 1.1018,
+        "e2": 1.0025
+      },
+      "broken": [
+        [
+          "c1",
+          1.838,
+          1.371
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.195,
+          "min_C": 2.623,
+          "site": "O_carb(2.20)+O2(2.25)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__o1_c1",
+      "species": "na_vc",
+      "kind": "o",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H8=1.097",
+      "ang_sum": 247.71,
+      "co_len": 1.1195,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 3.0494,
+        "e1": 1.2731,
+        "c2": 3.0477,
+        "e2": 1.2733
+      },
+      "b_rat": {
+        "c1": 2.2738,
+        "e1": 0.919,
+        "c2": 2.2749,
+        "e2": 0.9192
+      },
+      "broken": [
+        [
+          "c1",
+          3.049,
+          2.274
+        ],
+        [
+          "c2",
+          3.048,
+          2.275
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.185,
+          "min_C": 2.401,
+          "site": "O1(2.19)+O2(2.19)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__t1_e1",
+      "species": "na_vc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.071",
+      "ang_sum": 343.29,
+      "co_len": 1.2625,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4149,
+        "e1": 1.6667,
+        "c2": 1.441,
+        "e2": 1.341
+      },
+      "b_rat": {
+        "c1": 1.0551,
+        "e1": 1.2032,
+        "c2": 1.0756,
+        "e2": 0.968
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.147,
+          "min_C": 2.566,
+          "site": "O_carb(2.15)+O1(2.27)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__t2_e1",
+      "species": "na_vc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.067",
+      "ang_sum": 360.0,
+      "co_len": 1.197,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3232,
+        "e1": 1.6686,
+        "c2": 1.3734,
+        "e2": 1.3693
+      },
+      "b_rat": {
+        "c1": 0.9866,
+        "e1": 1.2045,
+        "c2": 1.0252,
+        "e2": 0.9885
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.294,
+          "min_C": 2.681,
+          "site": "O_carb(2.48)+O1(2.29)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__t3_e1",
+      "species": "na_vc",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.070",
+      "ang_sum": 338.29,
+      "co_len": 1.2612,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3946,
+        "e1": 1.6482,
+        "c2": 1.5486,
+        "e2": 1.3508
+      },
+      "b_rat": {
+        "c1": 1.0399,
+        "e1": 1.1898,
+        "c2": 1.1559,
+        "e2": 0.9751
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.129,
+          "min_C": 2.621,
+          "site": "O_carb(2.13)+O2(2.25)"
+        }
+      ]
+    },
+    {
+      "id": "na_vc__o1_e1",
+      "species": "na_vc",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.065",
+      "ang_sum": 360.0,
+      "co_len": 1.2495,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2467,
+        "e1": 2.6052,
+        "c2": 1.3687,
+        "e2": 1.3796
+      },
+      "b_rat": {
+        "c1": 0.9296,
+        "e1": 1.8806,
+        "c2": 1.0216,
+        "e2": 0.9959
+      },
+      "broken": [
+        [
+          "e1",
+          2.605,
+          1.881
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.248,
+          "min_C": 2.532,
+          "site": "O_carb(2.25)+O1(2.26)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__p1",
+      "species": "na2_pf6",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "P2-F3=1.607",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6073,
+        "f2": 1.6073,
+        "f3": 1.6073,
+        "f4": 1.6073,
+        "f5": 1.6073,
+        "f6": 1.6073
+      },
+      "b_rat": {
+        "f1": 1.0,
+        "f2": 1.0,
+        "f3": 1.0,
+        "f4": 1.0,
+        "f5": 1.0,
+        "f6": 1.0
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.449,
+          "min_C": null,
+          "site": "F7(2.45)+F5(2.45)+F3(2.45)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.449,
+          "min_C": null,
+          "site": "F6(2.45)+F8(2.45)+F4(2.45)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__p2",
+      "species": "na2_pf6",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "P2-F7=1.585",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6208,
+        "f2": 1.6208,
+        "f3": 1.6208,
+        "f4": 1.6208,
+        "f5": 1.5846,
+        "f6": 1.5846
+      },
+      "b_rat": {
+        "f1": 1.0084,
+        "f2": 1.0084,
+        "f3": 1.0084,
+        "f4": 1.0084,
+        "f5": 0.9859,
+        "f6": 0.9859
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.314,
+          "min_C": null,
+          "site": "F5(2.31)+F3(2.31)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.314,
+          "min_C": null,
+          "site": "F6(2.31)+F4(2.31)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__t1_f6",
+      "species": "na2_pf6",
+      "kind": "t",
+      "bond": "f6",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P2-F7=1.561",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.5972,
+        "f2": 1.5974,
+        "f3": 1.5974,
+        "f4": 1.5972,
+        "f5": 1.5609,
+        "f6": 2.0316
+      },
+      "b_rat": {
+        "f1": 0.9937,
+        "f2": 0.9938,
+        "f3": 0.9938,
+        "f4": 0.9937,
+        "f5": 0.9711,
+        "f6": 1.264
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.053,
+          "min_C": null,
+          "site": "F8(2.05)+F5(2.40)+F3(2.40)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.053,
+          "min_C": null,
+          "site": "F8(2.05)+F4(2.40)+F6(2.40)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__t2_f6",
+      "species": "na2_pf6",
+      "kind": "t",
+      "bond": "f6",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P2-F7=1.599",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.7014,
+        "f2": 1.7014,
+        "f3": 1.7014,
+        "f4": 1.7014,
+        "f5": 1.5988,
+        "f6": 2.0397
+      },
+      "b_rat": {
+        "f1": 1.0586,
+        "f2": 1.0586,
+        "f3": 1.0586,
+        "f4": 1.0586,
+        "f5": 0.9947,
+        "f6": 1.269
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.094,
+          "min_C": null,
+          "site": "F8(2.09)+F5(2.29)+F3(2.29)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.094,
+          "min_C": null,
+          "site": "F8(2.09)+F6(2.29)+F4(2.29)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__t1_f4",
+      "species": "na2_pf6",
+      "kind": "t",
+      "bond": "f4",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P2-F5=1.588",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.5903,
+        "f2": 1.6097,
+        "f3": 1.5882,
+        "f4": 2.0014,
+        "f5": 1.5901,
+        "f6": 1.6099
+      },
+      "b_rat": {
+        "f1": 0.9894,
+        "f2": 1.0015,
+        "f3": 0.9881,
+        "f4": 1.2452,
+        "f5": 0.9893,
+        "f6": 1.0016
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.335,
+          "min_C": null,
+          "site": "F3(2.33)+F7(2.34)+F5(2.39)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.016,
+          "min_C": null,
+          "site": "F6(2.02)+F8(2.39)+F4(2.39)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__t2_f4",
+      "species": "na2_pf6",
+      "kind": "t",
+      "bond": "f4",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P2-F8=1.688",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.7206,
+        "f2": 1.6877,
+        "f3": 1.6914,
+        "f4": 2.0076,
+        "f5": 1.7206,
+        "f6": 1.6877
+      },
+      "b_rat": {
+        "f1": 1.0705,
+        "f2": 1.05,
+        "f3": 1.0523,
+        "f4": 1.2491,
+        "f5": 1.0705,
+        "f6": 1.05
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.236,
+          "min_C": null,
+          "site": "F7(2.24)+F3(2.24)+F5(2.30)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.015,
+          "min_C": null,
+          "site": "F6(2.02)+F4(2.34)+F8(2.34)"
+        }
+      ]
+    },
+    {
+      "id": "na2_pf6__o1_f6",
+      "species": "na2_pf6",
+      "kind": "o",
+      "bond": "f6",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P2-F7=1.571",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6529,
+        "f2": 1.6529,
+        "f3": 1.6529,
+        "f4": 1.6529,
+        "f5": 1.571,
+        "f6": 3.054
+      },
+      "b_rat": {
+        "f1": 1.0284,
+        "f2": 1.0284,
+        "f3": 1.0284,
+        "f4": 1.0284,
+        "f5": 0.9774,
+        "f6": 1.9001
+      },
+      "broken": [
+        [
+          "f6",
+          3.054,
+          1.9
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.0,
+          "min_C": null,
+          "site": "F8(2.00)+F5(2.42)+F3(2.42)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.0,
+          "min_C": null,
+          "site": "F8(2.00)+F4(2.42)+F6(2.42)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__p1",
+      "species": "na3_pf6_2",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "P3-F8=1.568",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.5683,
+        "f2": 1.6484,
+        "f3": 1.5683,
+        "f4": 1.6484,
+        "f5": 1.5683,
+        "f6": 1.6484,
+        "f7": 1.6484,
+        "f8": 1.5683,
+        "f9": 1.6484,
+        "f10": 1.5683,
+        "f11": 1.6484,
+        "f12": 1.5683
+      },
+      "b_rat": {
+        "f1": 1.0,
+        "f2": 1.0,
+        "f3": 1.0,
+        "f4": 1.0,
+        "f5": 1.0,
+        "f6": 1.0,
+        "f7": 1.0,
+        "f8": 1.0,
+        "f9": 1.0,
+        "f10": 1.0,
+        "f11": 1.0,
+        "f12": 1.0
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.41,
+          "min_C": null,
+          "site": "F15(2.41)+F9(2.41)+F7(2.41)+F11(2.41)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.41,
+          "min_C": null,
+          "site": "F5(2.41)+F9(2.41)+F13(2.41)+F11(2.41)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 2.41,
+          "min_C": null,
+          "site": "F5(2.41)+F13(2.41)+F15(2.41)+F7(2.41)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__p2",
+      "species": "na3_pf6_2",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "P10-F14=1.575",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.5785,
+        "f2": 1.6365,
+        "f3": 1.5785,
+        "f4": 1.6365,
+        "f5": 1.5785,
+        "f6": 1.6365,
+        "f7": 1.6488,
+        "f8": 1.5752,
+        "f9": 1.6488,
+        "f10": 1.5752,
+        "f11": 1.6488,
+        "f12": 1.5752
+      },
+      "b_rat": {
+        "f1": 1.0065,
+        "f2": 0.9928,
+        "f3": 1.0065,
+        "f4": 0.9928,
+        "f5": 1.0065,
+        "f6": 0.9928,
+        "f7": 1.0003,
+        "f8": 1.0044,
+        "f9": 1.0003,
+        "f10": 1.0044,
+        "f11": 1.0003,
+        "f12": 1.0044
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.219,
+          "min_C": null,
+          "site": "F11(2.22)+F7(2.40)+F9(2.40)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.219,
+          "min_C": null,
+          "site": "F13(2.22)+F9(2.40)+F5(2.40)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 2.219,
+          "min_C": null,
+          "site": "F15(2.22)+F7(2.40)+F5(2.40)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__t1_f5",
+      "species": "na3_pf6_2",
+      "kind": "t",
+      "bond": "f5",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P3-F6=1.561",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.5611,
+        "f2": 1.614,
+        "f3": 1.561,
+        "f4": 1.6148,
+        "f5": 2.1628,
+        "f6": 1.5699,
+        "f7": 1.6544,
+        "f8": 1.5791,
+        "f9": 1.6377,
+        "f10": 1.5808,
+        "f11": 1.6371,
+        "f12": 1.5811
+      },
+      "b_rat": {
+        "f1": 0.9954,
+        "f2": 0.9791,
+        "f3": 0.9954,
+        "f4": 0.9796,
+        "f5": 1.3791,
+        "f6": 0.9523,
+        "f7": 1.0037,
+        "f8": 1.0069,
+        "f9": 0.9935,
+        "f10": 1.008,
+        "f11": 0.9932,
+        "f12": 1.0081
+      },
+      "broken": [
+        [
+          "f5",
+          2.163,
+          1.379
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.229,
+          "min_C": null,
+          "site": "F7(2.23)+F11(2.23)+F15(2.45)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.228,
+          "min_C": null,
+          "site": "F5(2.23)+F11(2.23)+F13(2.45)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 1.957,
+          "min_C": null,
+          "site": "F8(1.96)+F13(2.35)+F15(2.36)+F7(2.64)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__t2_f5",
+      "species": "na3_pf6_2",
+      "kind": "t",
+      "bond": "f5",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P10-F14=1.576",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6523,
+        "f2": 1.7231,
+        "f3": 1.604,
+        "f4": 1.8274,
+        "f5": 2.1711,
+        "f6": 1.602,
+        "f7": 1.631,
+        "f8": 1.5801,
+        "f9": 1.6328,
+        "f10": 1.5759,
+        "f11": 1.622,
+        "f12": 1.6139
+      },
+      "b_rat": {
+        "f1": 1.0536,
+        "f2": 1.0453,
+        "f3": 1.0228,
+        "f4": 1.1086,
+        "f5": 1.3844,
+        "f6": 0.9719,
+        "f7": 0.9894,
+        "f8": 1.0075,
+        "f9": 0.9905,
+        "f10": 1.0048,
+        "f11": 0.984,
+        "f12": 1.0291
+      },
+      "broken": [
+        [
+          "f5",
+          2.171,
+          1.384
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.182,
+          "min_C": null,
+          "site": "F7(2.18)+F5(2.27)+F15(2.40)+F13(2.44)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.021,
+          "min_C": null,
+          "site": "F8(2.02)+F5(2.38)+F16(2.43)+F11(2.50)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 2.051,
+          "min_C": null,
+          "site": "F8(2.05)+F7(2.28)+F4(2.39)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__t1_f6",
+      "species": "na3_pf6_2",
+      "kind": "t",
+      "bond": "f6",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P3-F8=1.574",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.5785,
+        "f2": 1.6268,
+        "f3": 1.5785,
+        "f4": 1.6268,
+        "f5": 1.5742,
+        "f6": 1.8821,
+        "f7": 1.6371,
+        "f8": 1.5876,
+        "f9": 1.6371,
+        "f10": 1.5876,
+        "f11": 1.6385,
+        "f12": 1.5876
+      },
+      "b_rat": {
+        "f1": 1.0065,
+        "f2": 0.9869,
+        "f3": 1.0065,
+        "f4": 0.9869,
+        "f5": 1.0038,
+        "f6": 1.1417,
+        "f7": 0.9931,
+        "f8": 1.0123,
+        "f9": 0.9931,
+        "f10": 1.0123,
+        "f11": 0.994,
+        "f12": 1.0123
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.134,
+          "min_C": null,
+          "site": "F9(2.13)+F11(2.18)+F7(2.33)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.134,
+          "min_C": null,
+          "site": "F9(2.13)+F13(2.18)+F5(2.33)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 2.15,
+          "min_C": null,
+          "site": "F15(2.15)+F5(2.30)+F7(2.30)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__t2_f6",
+      "species": "na3_pf6_2",
+      "kind": "t",
+      "bond": "f6",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P10-F14=1.581",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6005,
+        "f2": 2.0404,
+        "f3": 1.6004,
+        "f4": 2.0453,
+        "f5": 1.5826,
+        "f6": 1.8867,
+        "f7": 1.6418,
+        "f8": 1.5814,
+        "f9": 1.6419,
+        "f10": 1.5814,
+        "f11": 1.6105,
+        "f12": 1.5999
+      },
+      "b_rat": {
+        "f1": 1.0205,
+        "f2": 1.2378,
+        "f3": 1.0205,
+        "f4": 1.2408,
+        "f5": 1.0091,
+        "f6": 1.1446,
+        "f7": 0.996,
+        "f8": 1.0083,
+        "f9": 0.9961,
+        "f10": 1.0083,
+        "f11": 0.977,
+        "f12": 1.0202
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.099,
+          "min_C": null,
+          "site": "F7(2.10)+F9(2.16)+F11(2.29)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 2.1,
+          "min_C": null,
+          "site": "F5(2.10)+F9(2.16)+F13(2.29)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 2.132,
+          "min_C": null,
+          "site": "F7(2.13)+F5(2.13)+F13(2.48)+F11(2.48)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__o1_f6",
+      "species": "na3_pf6_2",
+      "kind": "o",
+      "bond": "f6",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P3-F8=1.573",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6364,
+        "f2": 1.6714,
+        "f3": 1.6364,
+        "f4": 1.6714,
+        "f5": 1.5725,
+        "f6": 3.6063,
+        "f7": 1.6418,
+        "f8": 1.5767,
+        "f9": 1.6418,
+        "f10": 1.5767,
+        "f11": 1.6261,
+        "f12": 1.5918
+      },
+      "b_rat": {
+        "f1": 1.0434,
+        "f2": 1.014,
+        "f3": 1.0434,
+        "f4": 1.014,
+        "f5": 1.0027,
+        "f6": 2.1877,
+        "f7": 0.996,
+        "f8": 1.0054,
+        "f9": 0.996,
+        "f10": 1.0054,
+        "f11": 0.9865,
+        "f12": 1.015
+      },
+      "broken": [
+        [
+          "f6",
+          3.606,
+          2.188
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 1.971,
+          "min_C": null,
+          "site": "F9(1.97)+F4(2.29)+F11(2.36)+F16(2.61)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 1.971,
+          "min_C": null,
+          "site": "F9(1.97)+F6(2.29)+F13(2.36)+F16(2.61)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 2.302,
+          "min_C": null,
+          "site": "F7(2.30)+F5(2.30)+F15(2.30)+F13(2.52)"
+        }
+      ]
+    },
+    {
+      "id": "na3_pf6_2__o1_f5",
+      "species": "na3_pf6_2",
+      "kind": "o",
+      "bond": "f5",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "P10-F14=1.576",
+      "ang_sum": null,
+      "co_len": null,
+      "dihedrals": {},
+      "b_len": {
+        "f1": 1.6343,
+        "f2": 1.6616,
+        "f3": 1.599,
+        "f4": 1.6903,
+        "f5": 3.139,
+        "f6": 1.6082,
+        "f7": 1.6294,
+        "f8": 1.5766,
+        "f9": 1.6364,
+        "f10": 1.5755,
+        "f11": 1.6276,
+        "f12": 1.6105
+      },
+      "b_rat": {
+        "f1": 1.0421,
+        "f2": 1.008,
+        "f3": 1.0196,
+        "f4": 1.0254,
+        "f5": 2.0015,
+        "f6": 0.9756,
+        "f7": 0.9885,
+        "f8": 1.0053,
+        "f9": 0.9927,
+        "f10": 1.0046,
+        "f11": 0.9874,
+        "f12": 1.0269
+      },
+      "broken": [
+        [
+          "f5",
+          3.139,
+          2.002
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Na",
+          "min_OF": 2.356,
+          "min_C": null,
+          "site": "F15(2.36)+F5(2.38)+F7(2.39)+F13(2.47)"
+        },
+        {
+          "idx": 1,
+          "el": "Na",
+          "min_OF": 1.966,
+          "min_C": null,
+          "site": "F8(1.97)+F16(2.40)+F13(2.41)+F5(2.45)"
+        },
+        {
+          "idx": 2,
+          "el": "Na",
+          "min_OF": 1.979,
+          "min_C": null,
+          "site": "F8(1.98)+F7(2.38)+F4(2.55)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__p1",
+      "species": "li_ec",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C5-H10=1.083",
+      "ang_sum": 360.0,
+      "co_len": 1.2153,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.314,
+        "e1": 1.4425,
+        "c2": 1.314,
+        "e2": 1.4425
+      },
+      "b_rat": {
+        "c1": 0.9887,
+        "e1": 1.0038,
+        "c2": 0.9887,
+        "e2": 1.0037
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.776,
+          "min_C": 2.991,
+          "site": "O_carb(1.78)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__b1",
+      "species": "li_ec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.087",
+      "ang_sum": 334.15,
+      "co_len": 1.2708,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.529,
+        "e1": 1.4102,
+        "c2": 1.397,
+        "e2": 1.4078
+      },
+      "b_rat": {
+        "c1": 1.1505,
+        "e1": 0.9814,
+        "c2": 1.0512,
+        "e2": 0.9795
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.823,
+          "min_C": 2.235,
+          "site": "O_carb(1.82)+O1(1.89)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__b2",
+      "species": "li_ec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.087",
+      "ang_sum": 336.74,
+      "co_len": 1.2797,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4947,
+        "e1": 1.4137,
+        "c2": 1.3976,
+        "e2": 1.4106
+      },
+      "b_rat": {
+        "c1": 1.1247,
+        "e1": 0.9838,
+        "c2": 1.0516,
+        "e2": 0.9815
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.814,
+          "min_C": 2.246,
+          "site": "O_carb(1.81)+O1(1.91)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__b3",
+      "species": "li_ec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.087",
+      "ang_sum": 334.15,
+      "co_len": 1.2708,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.529,
+        "e1": 1.4102,
+        "c2": 1.397,
+        "e2": 1.4078
+      },
+      "b_rat": {
+        "c1": 1.1505,
+        "e1": 0.9814,
+        "c2": 1.0512,
+        "e2": 0.9795
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.85,
+          "min_C": 3.121,
+          "site": "O_carb(1.85)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__t1_c1",
+      "species": "li_ec",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H9=1.087",
+      "ang_sum": 327.8,
+      "co_len": 1.2227,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.0468,
+        "e1": 1.369,
+        "c2": 1.345,
+        "e2": 1.4269
+      },
+      "b_rat": {
+        "c1": 1.5401,
+        "e1": 0.9527,
+        "c2": 1.0121,
+        "e2": 0.9928
+      },
+      "broken": [
+        [
+          "c1",
+          2.047,
+          1.54
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.742,
+          "min_C": 2.209,
+          "site": "O_carb(2.00)+O1(1.74)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__t2_c1",
+      "species": "li_ec",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.086",
+      "ang_sum": 332.47,
+      "co_len": 1.2236,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.0473,
+        "e1": 1.373,
+        "c2": 1.3404,
+        "e2": 1.4312
+      },
+      "b_rat": {
+        "c1": 1.5405,
+        "e1": 0.9555,
+        "c2": 1.0086,
+        "e2": 0.9959
+      },
+      "broken": [
+        [
+          "c1",
+          2.047,
+          1.54
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.744,
+          "min_C": 2.164,
+          "site": "O_carb(2.03)+O1(1.74)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__o1_c1",
+      "species": "li_ec",
+      "kind": "o",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.087",
+      "ang_sum": 349.38,
+      "co_len": 1.1999,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 2.5905,
+        "e1": 1.3613,
+        "c2": 1.3195,
+        "e2": 1.4446
+      },
+      "b_rat": {
+        "c1": 1.9492,
+        "e1": 0.9473,
+        "c2": 0.9928,
+        "e2": 1.0051
+      },
+      "broken": [
+        [
+          "c1",
+          2.591,
+          1.949
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.704,
+          "min_C": 2.121,
+          "site": "O1(1.70)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__t1_e1",
+      "species": "li_ec",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H7=1.082",
+      "ang_sum": 335.34,
+      "co_len": 1.2751,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3706,
+        "e1": 1.7478,
+        "c2": 1.5689,
+        "e2": 1.4009
+      },
+      "b_rat": {
+        "c1": 1.0313,
+        "e1": 1.2163,
+        "c2": 1.1805,
+        "e2": 0.9747
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.808,
+          "min_C": 2.246,
+          "site": "O_carb(1.81)+O2(1.88)"
+        }
+      ]
+    },
+    {
+      "id": "li_ec__o1_e1",
+      "species": "li_ec",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.071",
+      "ang_sum": 360.0,
+      "co_len": 1.1646,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.1437,
+        "e1": 3.6297,
+        "c2": 2.6952,
+        "e2": 1.3687
+      },
+      "b_rat": {
+        "c1": 0.8606,
+        "e1": 2.5259,
+        "c2": 2.028,
+        "e2": 0.9523
+      },
+      "broken": [
+        [
+          "e1",
+          3.63,
+          2.526
+        ],
+        [
+          "c2",
+          2.695,
+          2.028
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.663,
+          "min_C": 2.626,
+          "site": "O_carb(2.09)+O2(1.66)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__p1",
+      "species": "li_fec",
+      "kind": "p",
+      "bond": null,
+      "q": 1,
+      "mult": 1,
+      "min_pair": "C4-H8=1.082",
+      "ang_sum": 360.0,
+      "co_len": 1.2121,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3131,
+        "e1": 1.4368,
+        "c2": 1.3248,
+        "e2": 1.4179,
+        "f": 1.3459
+      },
+      "b_rat": {
+        "c1": 0.991,
+        "e1": 1.0045,
+        "c2": 0.9864,
+        "e2": 1.0192,
+        "f": 0.9816
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.786,
+          "min_C": 2.973,
+          "site": "O_carb(1.79)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__b1",
+      "species": "li_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.085",
+      "ang_sum": 331.76,
+      "co_len": 1.2573,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4014,
+        "e1": 1.4006,
+        "c2": 1.5871,
+        "e2": 1.3548,
+        "f": 1.404
+      },
+      "b_rat": {
+        "c1": 1.0577,
+        "e1": 0.9792,
+        "c2": 1.1817,
+        "e2": 0.9738,
+        "f": 1.024
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.843,
+          "min_C": 2.258,
+          "site": "O_carb(1.84)+O2(1.92)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__b2",
+      "species": "li_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.087",
+      "ang_sum": 334.27,
+      "co_len": 1.2662,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4979,
+        "e1": 1.4049,
+        "c2": 1.4327,
+        "e2": 1.3568,
+        "f": 1.4035
+      },
+      "b_rat": {
+        "c1": 1.1305,
+        "e1": 0.9822,
+        "c2": 1.0668,
+        "e2": 0.9753,
+        "f": 1.0237
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.827,
+          "min_C": 2.253,
+          "site": "O_carb(1.83)+O1(1.93)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__b3",
+      "species": "li_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.085",
+      "ang_sum": 331.32,
+      "co_len": 1.2604,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.395,
+        "e1": 1.4026,
+        "c2": 1.5657,
+        "e2": 1.3585,
+        "f": 1.3885
+      },
+      "b_rat": {
+        "c1": 1.0529,
+        "e1": 0.9806,
+        "c2": 1.1658,
+        "e2": 0.9765,
+        "f": 1.0127
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.846,
+          "min_C": 2.25,
+          "site": "O_carb(1.85)+O2(1.88)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__b4",
+      "species": "li_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.088",
+      "ang_sum": 333.66,
+      "co_len": 1.2675,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.5114,
+        "e1": 1.4041,
+        "c2": 1.4129,
+        "e2": 1.3622,
+        "f": 1.386
+      },
+      "b_rat": {
+        "c1": 1.1406,
+        "e1": 0.9817,
+        "c2": 1.052,
+        "e2": 0.9792,
+        "f": 1.0108
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.828,
+          "min_C": 2.24,
+          "site": "O_carb(1.83)+O1(1.91)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__b5",
+      "species": "li_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.085",
+      "ang_sum": 331.76,
+      "co_len": 1.2573,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4014,
+        "e1": 1.4006,
+        "c2": 1.5871,
+        "e2": 1.3548,
+        "f": 1.404
+      },
+      "b_rat": {
+        "c1": 1.0577,
+        "e1": 0.9792,
+        "c2": 1.1817,
+        "e2": 0.9738,
+        "f": 1.024
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.85,
+          "min_C": 3.107,
+          "site": "O_carb(1.85)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__b6",
+      "species": "li_fec",
+      "kind": "b",
+      "bond": null,
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.085",
+      "ang_sum": 331.76,
+      "co_len": 1.2573,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4014,
+        "e1": 1.4006,
+        "c2": 1.5871,
+        "e2": 1.3548,
+        "f": 1.404
+      },
+      "b_rat": {
+        "c1": 1.0577,
+        "e1": 0.9792,
+        "c2": 1.1817,
+        "e2": 0.9738,
+        "f": 1.024
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.95,
+          "min_C": 2.206,
+          "site": "O2(1.95)+F(1.95)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t1_c1",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.090",
+      "ang_sum": 325.14,
+      "co_len": 1.2192,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.7461,
+        "e1": 1.3739,
+        "c2": 1.5467,
+        "e2": 1.3481,
+        "f": 1.4571
+      },
+      "b_rat": {
+        "c1": 1.3178,
+        "e1": 0.9606,
+        "c2": 1.1516,
+        "e2": 0.969,
+        "f": 1.0627
+      },
+      "broken": [
+        [
+          "c1",
+          1.746,
+          1.318
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.867,
+          "min_C": 2.274,
+          "site": "O_carb(1.87)+O2(2.06)+F(2.00)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__o1_c1",
+      "species": "li_fec",
+      "kind": "o",
+      "bond": "c1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.093",
+      "ang_sum": 176.08,
+      "co_len": 1.1267,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 3.4924,
+        "e1": 1.2941,
+        "c2": 3.3449,
+        "e2": 1.259,
+        "f": 1.396
+      },
+      "b_rat": {
+        "c1": 2.6358,
+        "e1": 0.9048,
+        "c2": 2.4906,
+        "e2": 0.905,
+        "f": 1.0182
+      },
+      "broken": [
+        [
+          "c1",
+          3.492,
+          2.636
+        ],
+        [
+          "c2",
+          3.345,
+          2.491
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.816,
+          "min_C": 2.463,
+          "site": "O_carb(1.92)+O1(1.82)+O2(1.85)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t1_e1",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.079",
+      "ang_sum": 325.58,
+      "co_len": 1.2182,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2988,
+        "e1": 1.7435,
+        "c2": 2.4874,
+        "e2": 1.3048,
+        "f": 1.4269
+      },
+      "b_rat": {
+        "c1": 0.9802,
+        "e1": 1.219,
+        "c2": 1.8522,
+        "e2": 0.9379,
+        "f": 1.0407
+      },
+      "broken": [
+        [
+          "c2",
+          2.487,
+          1.852
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.757,
+          "min_C": 2.266,
+          "site": "O_carb(2.06)+O2(1.76)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__o1_e1",
+      "species": "li_fec",
+      "kind": "o",
+      "bond": "e1",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.074",
+      "ang_sum": 359.59,
+      "co_len": 1.1617,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.1442,
+        "e1": 6.8022,
+        "c2": 4.0273,
+        "e2": 1.2415,
+        "f": 2.9706
+      },
+      "b_rat": {
+        "c1": 0.8635,
+        "e1": 4.7558,
+        "c2": 2.9987,
+        "e2": 0.8924,
+        "f": 2.1666
+      },
+      "broken": [
+        [
+          "e1",
+          6.802,
+          4.756
+        ],
+        [
+          "c2",
+          4.027,
+          2.999
+        ],
+        [
+          "f",
+          2.971,
+          2.167
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.568,
+          "min_C": 2.517,
+          "site": "O_carb(1.92)+O2(1.83)+F(1.57)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t1_c2",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.083",
+      "ang_sum": 323.21,
+      "co_len": 1.2094,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3347,
+        "e1": 1.4317,
+        "c2": 2.3864,
+        "e2": 1.3111,
+        "f": 1.4368
+      },
+      "b_rat": {
+        "c1": 1.0073,
+        "e1": 1.001,
+        "c2": 1.7769,
+        "e2": 0.9424,
+        "f": 1.0479
+      },
+      "broken": [
+        [
+          "c2",
+          2.386,
+          1.777
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.774,
+          "min_C": 2.288,
+          "site": "O_carb(2.10)+O2(1.77)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t2_c2",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.083",
+      "ang_sum": 349.61,
+      "co_len": 1.2033,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3226,
+        "e1": 1.4286,
+        "c2": 2.388,
+        "e2": 1.3109,
+        "f": 1.4192
+      },
+      "b_rat": {
+        "c1": 0.9982,
+        "e1": 0.9988,
+        "c2": 1.7781,
+        "e2": 0.9423,
+        "f": 1.0351
+      },
+      "broken": [
+        [
+          "c2",
+          2.388,
+          1.778
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.729,
+          "min_C": 2.097,
+          "site": "O_carb(2.47)+O2(1.73)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__o1_c2",
+      "species": "li_fec",
+      "kind": "o",
+      "bond": "c2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.086",
+      "ang_sum": 341.53,
+      "co_len": 1.1856,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3336,
+        "e1": 1.4258,
+        "c2": 2.7135,
+        "e2": 1.2088,
+        "f": 2.9233
+      },
+      "b_rat": {
+        "c1": 1.0065,
+        "e1": 0.9969,
+        "c2": 2.0205,
+        "e2": 0.8689,
+        "f": 2.1321
+      },
+      "broken": [
+        [
+          "c2",
+          2.714,
+          2.021
+        ],
+        [
+          "f",
+          2.923,
+          2.132
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.583,
+          "min_C": 2.146,
+          "site": "O2(1.93)+F(1.58)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t1_e2",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.071",
+      "ang_sum": 360.0,
+      "co_len": 1.2691,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.2399,
+        "e1": 2.2141,
+        "c2": 1.3444,
+        "e2": 1.9028,
+        "f": 1.3482
+      },
+      "b_rat": {
+        "c1": 0.9358,
+        "e1": 1.548,
+        "c2": 1.001,
+        "e2": 1.3678,
+        "f": 0.9833
+      },
+      "broken": [
+        [
+          "e1",
+          2.214,
+          1.548
+        ],
+        [
+          "e2",
+          1.903,
+          1.368
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.845,
+          "min_C": 2.223,
+          "site": "O_carb(1.84)+O2(1.88)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t2_e2",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.067",
+      "ang_sum": 359.98,
+      "co_len": 1.25,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3202,
+        "e1": 1.4917,
+        "c2": 1.2779,
+        "e2": 1.913,
+        "f": 1.359
+      },
+      "b_rat": {
+        "c1": 0.9964,
+        "e1": 1.0429,
+        "c2": 0.9515,
+        "e2": 1.3751,
+        "f": 0.9912
+      },
+      "broken": [
+        [
+          "e2",
+          1.913,
+          1.375
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.882,
+          "min_C": 2.162,
+          "site": "O_carb(1.92)+O2(1.88)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__o1_e2",
+      "species": "li_fec",
+      "kind": "o",
+      "bond": "e2",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C5-H10=1.072",
+      "ang_sum": 360.0,
+      "co_len": 1.2543,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3363,
+        "e1": 1.4525,
+        "c2": 1.2632,
+        "e2": 3.0195,
+        "f": 1.3441
+      },
+      "b_rat": {
+        "c1": 1.0085,
+        "e1": 1.0155,
+        "c2": 0.9405,
+        "e2": 2.1704,
+        "f": 0.9803
+      },
+      "broken": [
+        [
+          "e2",
+          3.019,
+          2.17
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.892,
+          "min_C": 2.152,
+          "site": "O_carb(1.89)+O2(1.91)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t1_f",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.085",
+      "ang_sum": 328.05,
+      "co_len": 1.2339,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4824,
+        "e1": 1.403,
+        "c2": 1.5752,
+        "e2": 1.2808,
+        "f": 1.7027
+      },
+      "b_rat": {
+        "c1": 1.1188,
+        "e1": 0.9809,
+        "c2": 1.1729,
+        "e2": 0.9207,
+        "f": 1.2419
+      },
+      "broken": [],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.768,
+          "min_C": 2.225,
+          "site": "O_carb(1.90)+O1(2.08)+F(1.77)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t2_f",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.084",
+      "ang_sum": 325.27,
+      "co_len": 1.2044,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.431,
+        "e1": 1.4133,
+        "c2": 1.9301,
+        "e2": 1.2499,
+        "f": 1.7055
+      },
+      "b_rat": {
+        "c1": 1.08,
+        "e1": 0.9881,
+        "c2": 1.4371,
+        "e2": 0.8984,
+        "f": 1.2439
+      },
+      "broken": [
+        [
+          "c2",
+          1.93,
+          1.437
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.715,
+          "min_C": 2.247,
+          "site": "O_carb(2.00)+O1(2.09)+F(1.71)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__t3_f",
+      "species": "li_fec",
+      "kind": "t",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H8=1.084",
+      "ang_sum": 323.75,
+      "co_len": 1.2023,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3625,
+        "e1": 1.4187,
+        "c2": 2.2392,
+        "e2": 1.2692,
+        "f": 1.654
+      },
+      "b_rat": {
+        "c1": 1.0283,
+        "e1": 0.9919,
+        "c2": 1.6673,
+        "e2": 0.9123,
+        "f": 1.2063
+      },
+      "broken": [
+        [
+          "c2",
+          2.239,
+          1.667
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.801,
+          "min_C": 2.317,
+          "site": "O_carb(2.11)+O2(1.90)+F(1.80)"
+        }
+      ]
+    },
+    {
+      "id": "li_fec__o1_f",
+      "species": "li_fec",
+      "kind": "o",
+      "bond": "f",
+      "q": 0,
+      "mult": 2,
+      "min_pair": "C4-H9=1.087",
+      "ang_sum": 305.8,
+      "co_len": 1.1831,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3595,
+        "e1": 1.433,
+        "c2": 3.0305,
+        "e2": 1.2068,
+        "f": 3.0117
+      },
+      "b_rat": {
+        "c1": 1.026,
+        "e1": 1.0019,
+        "c2": 2.2565,
+        "e2": 0.8675,
+        "f": 2.1966
+      },
+      "broken": [
+        [
+          "c2",
+          3.03,
+          2.256
+        ],
+        [
+          "f",
+          3.012,
+          2.197
+        ]
+      ],
+      "metal": [
+        {
+          "idx": 0,
+          "el": "Li",
+          "min_OF": 1.579,
+          "min_C": 2.531,
+          "site": "O1(2.00)+O2(2.02)+F(1.58)"
+        }
+      ]
+    },
+    {
+      "id": "bare_ec__p1",
+      "species": "bare_ec",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C3-H6=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.1951,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.329,
+        "e1": 1.437,
+        "c2": 1.329,
+        "e2": 1.4372
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_ec__b1",
+      "species": "bare_ec",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C3-H6=1.089",
+      "ang_sum": 335.7,
+      "co_len": 1.2619,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4442,
+        "e1": 1.4135,
+        "c2": 1.4614,
+        "e2": 1.4172
+      },
+      "b_rat": {
+        "c1": 1.0867,
+        "e1": 0.9837,
+        "c2": 1.0996,
+        "e2": 0.9861
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_fec__p1",
+      "species": "bare_fec",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C3-H7=1.081",
+      "ang_sum": 359.99,
+      "co_len": 1.1917,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.325,
+        "e1": 1.4303,
+        "c2": 1.343,
+        "e2": 1.3912,
+        "f": 1.3711
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0,
+        "f": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_fec__b1",
+      "species": "bare_fec",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C3-H7=1.087",
+      "ang_sum": 335.29,
+      "co_len": 1.2537,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4426,
+        "e1": 1.4075,
+        "c2": 1.4935,
+        "e2": 1.3537,
+        "f": 1.4182
+      },
+      "b_rat": {
+        "c1": 1.0887,
+        "e1": 0.9841,
+        "c2": 1.112,
+        "e2": 0.9731,
+        "f": 1.0344
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_fec__b2",
+      "species": "bare_fec",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C3-H7=1.090",
+      "ang_sum": 334.81,
+      "co_len": 1.255,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4493,
+        "e1": 1.4096,
+        "c2": 1.4745,
+        "e2": 1.3534,
+        "f": 1.4142
+      },
+      "b_rat": {
+        "c1": 1.0938,
+        "e1": 0.9855,
+        "c2": 1.0979,
+        "e2": 0.9728,
+        "f": 1.0315
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_pc__p1",
+      "species": "bare_pc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C3-H7=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.1951,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3304,
+        "e1": 1.4356,
+        "c2": 1.329,
+        "e2": 1.4417
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_pc__p2",
+      "species": "bare_pc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C3-H8=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.1953,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3294,
+        "e1": 1.4348,
+        "c2": 1.3281,
+        "e2": 1.4412
+      },
+      "b_rat": {
+        "c1": 0.9993,
+        "e1": 0.9994,
+        "c2": 0.9993,
+        "e2": 0.9997
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_pc__b1",
+      "species": "bare_pc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C5-H12=1.087",
+      "ang_sum": 336.17,
+      "co_len": 1.2625,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4429,
+        "e1": 1.41,
+        "c2": 1.4576,
+        "e2": 1.4155
+      },
+      "b_rat": {
+        "c1": 1.0846,
+        "e1": 0.9821,
+        "c2": 1.0968,
+        "e2": 0.9818
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_pc__b2",
+      "species": "bare_pc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C5-H12=1.087",
+      "ang_sum": 336.56,
+      "co_len": 1.2625,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4571,
+        "e1": 1.4136,
+        "c2": 1.4428,
+        "e2": 1.4125
+      },
+      "b_rat": {
+        "c1": 1.0952,
+        "e1": 0.9847,
+        "c2": 1.0856,
+        "e2": 0.9798
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_emc__p1",
+      "species": "bare_emc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C0-H7=1.085",
+      "ang_sum": 360.0,
+      "co_len": 1.204,
+      "dihedrals": {
+        "e1": 0.7,
+        "e2": 1.4
+      },
+      "b_len": {
+        "c1": 1.3228,
+        "e1": 1.4453,
+        "c2": 1.3205,
+        "e2": 1.4499
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_emc__p2",
+      "species": "bare_emc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C0-H7=1.085",
+      "ang_sum": 360.0,
+      "co_len": 1.2029,
+      "dihedrals": {
+        "e1": -0.8,
+        "e2": 0.8
+      },
+      "b_len": {
+        "c1": 1.3238,
+        "e1": 1.4459,
+        "c2": 1.3228,
+        "e2": 1.4486
+      },
+      "b_rat": {
+        "c1": 1.0007,
+        "e1": 1.0004,
+        "c2": 1.0017,
+        "e2": 0.9991
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_emc__b1",
+      "species": "bare_emc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C6-H12=1.086",
+      "ang_sum": 340.37,
+      "co_len": 1.2746,
+      "dihedrals": {
+        "e1": 48.0,
+        "e2": 29.7
+      },
+      "b_len": {
+        "c1": 1.4372,
+        "e1": 1.4207,
+        "c2": 1.4065,
+        "e2": 1.4323
+      },
+      "b_rat": {
+        "c1": 1.0865,
+        "e1": 0.983,
+        "c2": 1.0651,
+        "e2": 0.9879
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_emc__b2",
+      "species": "bare_emc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C6-H12=1.085",
+      "ang_sum": 337.17,
+      "co_len": 1.2761,
+      "dihedrals": {
+        "e1": -38.9,
+        "e2": 36.6
+      },
+      "b_len": {
+        "c1": 1.428,
+        "e1": 1.4199,
+        "c2": 1.4319,
+        "e2": 1.4189
+      },
+      "b_rat": {
+        "c1": 1.0795,
+        "e1": 0.9824,
+        "c2": 1.0844,
+        "e2": 0.9786
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_dmc__p1",
+      "species": "bare_dmc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C5-H11=1.085",
+      "ang_sum": 360.0,
+      "co_len": 1.2035,
+      "dihedrals": {
+        "e1": 0.5,
+        "e2": -0.1
+      },
+      "b_len": {
+        "c1": 1.3225,
+        "e1": 1.445,
+        "c2": 1.3224,
+        "e2": 1.445
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_dmc__p2",
+      "species": "bare_dmc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C0-H6=1.084",
+      "ang_sum": 360.0,
+      "co_len": 1.2044,
+      "dihedrals": {
+        "e1": -179.6,
+        "e2": 0.1
+      },
+      "b_len": {
+        "c1": 1.3221,
+        "e1": 1.4474,
+        "c2": 1.3214,
+        "e2": 1.4484
+      },
+      "b_rat": {
+        "c1": 0.9997,
+        "e1": 1.0016,
+        "c2": 0.9992,
+        "e2": 1.0023
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_dmc__b1",
+      "species": "bare_dmc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C0-H7=1.090",
+      "ang_sum": 336.73,
+      "co_len": 1.2771,
+      "dihedrals": {
+        "e1": -44.1,
+        "e2": 47.0
+      },
+      "b_len": {
+        "c1": 1.4296,
+        "e1": 1.4208,
+        "c2": 1.4285,
+        "e2": 1.4209
+      },
+      "b_rat": {
+        "c1": 1.081,
+        "e1": 0.9832,
+        "c2": 1.0802,
+        "e2": 0.9833
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_dmc__b2",
+      "species": "bare_dmc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C0-H8=1.091",
+      "ang_sum": 335.84,
+      "co_len": 1.2718,
+      "dihedrals": {
+        "e1": -156.2,
+        "e2": 44.7
+      },
+      "b_len": {
+        "c1": 1.4198,
+        "e1": 1.4244,
+        "c2": 1.4466,
+        "e2": 1.4205
+      },
+      "b_rat": {
+        "c1": 1.0735,
+        "e1": 0.9857,
+        "c2": 1.0939,
+        "e2": 0.9831
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_vc__p1",
+      "species": "bare_vc",
+      "kind": "p",
+      "bond": null,
+      "q": 0,
+      "mult": 1,
+      "min_pair": "C3-H6=1.072",
+      "ang_sum": 360.0,
+      "co_len": 1.1952,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.3411,
+        "e1": 1.3853,
+        "c2": 1.3397,
+        "e2": 1.3853
+      },
+      "b_rat": {
+        "c1": 1.0,
+        "e1": 1.0,
+        "c2": 1.0,
+        "e2": 1.0
+      },
+      "broken": [],
+      "metal": []
+    },
+    {
+      "id": "bare_vc__b1",
+      "species": "bare_vc",
+      "kind": "b",
+      "bond": null,
+      "q": -1,
+      "mult": 2,
+      "min_pair": "C3-H6=1.081",
+      "ang_sum": 334.79,
+      "co_len": 1.2582,
+      "dihedrals": {},
+      "b_len": {
+        "c1": 1.4786,
+        "e1": 1.3709,
+        "c2": 1.4794,
+        "e2": 1.3707
+      },
+      "b_rat": {
+        "c1": 1.1025,
+        "e1": 0.9896,
+        "c2": 1.1043,
+        "e2": 0.9895
+      },
+      "broken": [],
+      "metal": []
+    }
+  ]
+}

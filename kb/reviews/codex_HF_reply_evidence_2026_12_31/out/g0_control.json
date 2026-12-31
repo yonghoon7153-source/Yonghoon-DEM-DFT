@@ -1,0 +1,26 @@
+{
+  "scope": "Synthetic rows and stub machine; reachability AFTER assumed preflight only. No live process. A null go_rc means we intercepted the next request, not a successful exit.",
+  "cases": {
+    "good_G0": {
+      "simulated_z_calls": 15,
+      "independent_G0_result": true,
+      "gates_called_during_go": 0,
+      "go_rc": null,
+      "first_non_G0_requested": "na_ec__p1.g"
+    },
+    "bad_G0": {
+      "simulated_z_calls": 15,
+      "independent_G0_result": false,
+      "gates_called_during_go": 0,
+      "go_rc": null,
+      "first_non_G0_requested": "na_ec__p1.g"
+    },
+    "technical_error": {
+      "simulated_z_calls": 1,
+      "independent_G0_result": null,
+      "gates_called_during_go": 0,
+      "go_rc": 4,
+      "first_non_G0_requested": null
+    }
+  }
+}

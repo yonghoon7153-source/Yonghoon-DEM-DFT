@@ -1,0 +1,180 @@
+{
+  "type": "Selected paper figures and passages checked in the pinned litdb. Images are NOT included.",
+  "commit": "7f405becf6950106249a529f33aaef05f2c2f258",
+  "records": [
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/fig_1.png",
+      "sha256": "ff9d715d9ce0164a03347775ccb374dd416da9d707a8d9abe7328f79a4c12df3"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/fig_S1.png",
+      "sha256": "a6128dff093333af2009770fd7b218810afa750f35859578d76ba90902c6cf3f"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/tab_S1.png",
+      "sha256": "6d4e0d767eb360da937ab027b4acc46f9d0bc9a2cb5d6b3bd6ff921d671fa782"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/tab_S9.png",
+      "sha256": "38a98607a860ecd11669587f6ae03ea26d10761b85b74a07248e2ab3bbacda4f"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/txt_p2_geometry_m062x.png",
+      "sha256": "09dd8a76824a3fb64a25d1d2875bcfcfc8dc45aa9e4c0b850f9fe585e7223a5e"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/txt_p2_wms_solvation_reference.png",
+      "sha256": "dcfcef6c6a0e62625c5c756a60874788d9698cca9f4ad9a2ac2db5663c2e33dd"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/txt_p2_zpve_shared.png",
+      "sha256": "0cd5d3057b45a5ac93495e9c3deec0e422be372ed63c72ce3e027bfaa242ee4c"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/txt_p2_dft_basis_solvation.png",
+      "sha256": "7db8b85721c65616dc8af5e15f90099bd7b29f2addfccb56d2548aedc0745b70"
+    },
+    {
+      "paper": "zhang2022",
+      "doi": "10.1002/qua.26886",
+      "path": "litdb/figures/zhang2022_redox20_li_battery_solvent_redox_potential_functional_benchmark/txt_p3_software_redox20.png",
+      "sha256": "4edcec8299e2992c6d1fe65f2a6b987a5d052cc41cdfcc657996c65284f90432"
+    },
+    {
+      "paper": "kumar2016",
+      "doi": "10.1021/acs.chemmater.6b03403",
+      "path": "litdb/figures/kumar2016_ec_vc_fec_reduction_na_ion_sei_dft/txt_p2_state_A_B_definition.png",
+      "sha256": "9a17f5f13fd17a7e4fa12e567290028fca26ec05dc7d81308ae5bb5fb5946642"
+    },
+    {
+      "paper": "kumar2016",
+      "doi": "10.1021/acs.chemmater.6b03403",
+      "path": "litdb/figures/kumar2016_ec_vc_fec_reduction_na_ion_sei_dft/txt_p5_fec_reduction_states.png",
+      "sha256": "83140c9a8b1e0734f5187b44449237983f7bfc9709dec63c46241e26059b857e"
+    },
+    {
+      "paper": "kumar2016",
+      "doi": "10.1021/acs.chemmater.6b03403",
+      "path": "litdb/figures/kumar2016_ec_vc_fec_reduction_na_ion_sei_dft/txt_p7_bond_preference_by_state.png",
+      "sha256": "eb7816d08f9f2f3b8ab300494d0f661a1263ff2dedcd0b881c1b817652f46984"
+    },
+    {
+      "paper": "kumar2016",
+      "doi": "10.1021/acs.chemmater.6b03403",
+      "path": "litdb/figures/kumar2016_ec_vc_fec_reduction_na_ion_sei_dft/txt_p10_dimer_additive_first.png",
+      "sha256": "39a4ae9407a6e321ae66525d0ad8f9691a3b76943bf67ae763f83b981e3f2c6f"
+    },
+    {
+      "paper": "kumar2016",
+      "doi": "10.1021/acs.chemmater.6b03403",
+      "path": "litdb/figures/kumar2016_ec_vc_fec_reduction_na_ion_sei_dft/txt_p10_radical_attack_and_a_to_b.png",
+      "sha256": "b49470753c2a1eeb3c48f85b747fa878418a747d43cd1e68f4b7b81505015652"
+    },
+    {
+      "paper": "liu2017",
+      "doi": "10.1002/cssc.201601356",
+      "path": "litdb/figures/liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft/txt_p4_vc_electron_affinity_order.png",
+      "sha256": "15c4d37c28db9fb03cbaa7ecf258e2b745ad09b259de0e751f6806bd827bc985"
+    },
+    {
+      "paper": "liu2017",
+      "doi": "10.1002/cssc.201601356",
+      "path": "litdb/figures/liu2017_ec_pc_vc_es_ps_fec_reduction_na_dft/txt_p4_one_electron_priority_definition.png",
+      "sha256": "26e7463c082332724291db0693e8a7cf3c8fb9753ccd3dc4cc1746d4e795f7ca"
+    },
+    {
+      "paper": "debnath2023",
+      "doi": "10.1021/acs.jpca.3c04369",
+      "path": "litdb/figures/debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark/txt_p4_cbs_extrapolation.png",
+      "sha256": "0335c3e11a71d3dc5cdd99c98767c9b2b96087260ce9134c67daaea7fdc0ebaf"
+    },
+    {
+      "paper": "debnath2023",
+      "doi": "10.1021/acs.jpca.3c04369",
+      "path": "litdb/figures/debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark/txt_p5_t1_mad_planar_path.png",
+      "sha256": "d9ad7432e2c33ad9c04f35f1e274d17e222b0da417f562f71ef73579608ccc26"
+    },
+    {
+      "paper": "debnath2023",
+      "doi": "10.1021/acs.jpca.3c04369",
+      "path": "litdb/figures/debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark/txt_p6_barrier_error_sie.png",
+      "sha256": "67c003db4d31a5bbabfb4c08328cb055ae202ea88c3c363a886e1c7bef8cec51"
+    },
+    {
+      "paper": "debnath2023",
+      "doi": "10.1021/acs.jpca.3c04369",
+      "path": "litdb/figures/debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark/txt_p7_dlpno_reference_shift.png",
+      "sha256": "0b9e5a354036e00a6da4077a2fe73e195b88c5052eb60b0b943f707d91e06bf8"
+    },
+    {
+      "paper": "debnath2023",
+      "doi": "10.1021/acs.jpca.3c04369",
+      "path": "litdb/figures/debnath2023_ccsdt_li_ec_decomposition_reaction_energy_functional_benchmark/txt_p7_fec_pc_transfer.png",
+      "sha256": "8f728e9bb9818ef18289bec30ee630dd320128420f8fcd0d301f8a1170e17dee"
+    },
+    {
+      "paper": "okuno2016",
+      "doi": "10.1039/C5CP07583A",
+      "path": "litdb/figures/okuno2016_fec_reductive_decomposition_lif_glue_dft/txt_p3_li_shell.png",
+      "sha256": "d8a8799d14abec32b0f9e67211a06566751bb628d8b295be52e950c37e318425"
+    },
+    {
+      "paper": "okuno2016",
+      "doi": "10.1039/C5CP07583A",
+      "path": "litdb/figures/okuno2016_fec_reductive_decomposition_lif_glue_dft/txt_p3_ea_argument.png",
+      "sha256": "594d7569502fec32e19b8cbd1a78e8525d66ac0b509cc7aeaca92b1674980d8c"
+    },
+    {
+      "paper": "delp2016",
+      "doi": "10.1016/j.electacta.2016.05.100",
+      "path": "litdb/figures/delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc/tab_3.png",
+      "sha256": "4edcf235a6ec5afd34cbcce2d672e2192b19a13b1c3888b2ffcb5709143ea3ce"
+    },
+    {
+      "paper": "delp2016",
+      "doi": "10.1016/j.electacta.2016.05.100",
+      "path": "litdb/figures/delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc/txt_p7_lipf6_litfsi_lif_route.png",
+      "sha256": "a7459aa835d30ac1283464cc62628cb184325dc841ac850fa821fd2682a2c52b"
+    },
+    {
+      "paper": "delp2016",
+      "doi": "10.1016/j.electacta.2016.05.100",
+      "path": "litdb/figures/delp2016_reduction_oxidation_stability_electrolytes_additives_cv_qc/txt_p9_salt_reduction_peaks.png",
+      "sha256": "5c300d22b5ef7607f7c4e9fd7d40bf6bfe4db594dd2461a1fe9bbf0087c44fbe"
+    },
+    {
+      "paper": "rapp2026",
+      "doi": "10.1149/1945-7111/ae5ea9",
+      "path": "litdb/figures/rapp2026_hard_carbon_gassing_lithiation_sodiation_oems/txt_p9_onset_shift_rate_step.png",
+      "sha256": "7b5b82188bdbbe5761f64fd66dec86709e2e6d685ea00ac58ed6112cbd3c39fb"
+    },
+    {
+      "paper": "hankins2026",
+      "doi": "10.1016/j.ensm.2026.105392",
+      "path": "litdb/figures/hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc/eq_1a_1d.png",
+      "sha256": "3831497a405e401dd0e8116d9cde68a6998b6df16244a4ea9d3264cae5e9330f"
+    },
+    {
+      "paper": "hankins2026",
+      "doi": "10.1016/j.ensm.2026.105392",
+      "path": "litdb/figures/hankins2026_edl_autocatalytic_naf_napf6_reduction_kmc/txt_p3_edl_ion_separation.png",
+      "sha256": "c0d49272c488c2dd06695e31641663e942ca1abd72aefb54fb5889db9f19edd3"
+    }
+  ]
+}

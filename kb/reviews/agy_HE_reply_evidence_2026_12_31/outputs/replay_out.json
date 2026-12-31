@@ -1,0 +1,4581 @@
+{
+ "schema": "cascade_neutral_reading/v1",
+ "values_sha256": "50f229ac8b9a84cb5fe4a8a4f063209078ddeb08c5a691a32b2066b5dd18f512",
+ "card": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+ "mp": "mp_snapshot_2026_09_28",
+ "control": {
+  "n": 195,
+  "worst_eV": 5e-06,
+  "where": "LaF3 | Li"
+ },
+ "pairs": [
+  {
+   "species": "Ag2O",
+   "metal": "Ag",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.51,
+    "oxygen_hold": 1.0,
+    "metal": -0.2,
+    "oxygen_alone": 11.43,
+    "design": 12.32,
+    "oxygen_per_O": 12.51,
+    "extra": 1.08,
+    "site_P": 67.25,
+    "site_Li": -0.2,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 11.57
+   },
+   "li": {
+    "oxygen": 16.94,
+    "oxygen_hold": 1.0,
+    "metal": -32.07,
+    "oxygen_alone": 17.48,
+    "design": -15.12,
+    "oxygen_per_O": 16.94,
+    "extra": -0.54,
+    "site_P": 198.26,
+    "site_Li": -32.07,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 18.73
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Ag2S": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Ag2S": 1.0
+   },
+   "volt": {
+    "2.50": [
+     18.35,
+     1.0
+    ],
+    "2.75": [
+     19.11,
+     1.0
+    ],
+    "3.00": [
+     19.03,
+     1.0
+    ],
+    "3.25": [
+     18.21,
+     1.0
+    ],
+    "3.50": [
+     18.82,
+     1.0
+    ],
+    "3.75": [
+     18.79,
+     1.0
+    ],
+    "4.00": [
+     17.84,
+     1.0
+    ],
+    "4.25": [
+     17.45,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Al2O3",
+   "metal": "Al",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 44.16,
+    "oxygen_hold": 1.0,
+    "metal": -52.29,
+    "oxygen_alone": 35.84,
+    "design": -8.13,
+    "oxygen_per_O": 14.72,
+    "extra": 8.32,
+    "site_P": 33.81,
+    "site_Li": -52.29,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 38.51
+   },
+   "li": {
+    "oxygen": 27.18,
+    "oxygen_hold": 1.0,
+    "metal": -60.33,
+    "oxygen_alone": 52.44,
+    "design": -33.14,
+    "oxygen_per_O": 9.06,
+    "extra": -25.26,
+    "site_P": 175.39,
+    "site_Li": -60.33,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 37.31
+   },
+   "oxygen_in": {
+    "LiAl5O8": 1.0
+   },
+   "metal_in": {
+    "LiAl5O8": 0.937,
+    "LiAlS2": 0.063
+   },
+   "metal_in_no_oxygen": {
+    "LiAlS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     56.56,
+     1.0
+    ],
+    "2.75": [
+     59.42,
+     1.0
+    ],
+    "3.00": [
+     60.09,
+     1.0
+    ],
+    "3.25": [
+     55.55,
+     1.0
+    ],
+    "3.50": [
+     61.69,
+     1.0
+    ],
+    "3.75": [
+     56.28,
+     1.0
+    ],
+    "4.00": [
+     58.58,
+     1.0
+    ],
+    "4.25": [
+     58.31,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "B2O3",
+   "metal": "B",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 51.11,
+    "oxygen_hold": 1.0,
+    "metal": -60.83,
+    "oxygen_alone": 35.84,
+    "design": -9.72,
+    "oxygen_per_O": 17.04,
+    "extra": 15.27,
+    "site_P": 28.22,
+    "site_Li": -60.83,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 47.14
+   },
+   "li": {
+    "oxygen": 51.68,
+    "oxygen_hold": 1.0,
+    "metal": -103.45,
+    "oxygen_alone": 52.44,
+    "design": -51.76,
+    "oxygen_per_O": 17.23,
+    "extra": -0.76,
+    "site_P": 123.35,
+    "site_Li": -103.45,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 57.69
+   },
+   "oxygen_in": {
+    "Li3B7O12": 1.0
+   },
+   "metal_in": {
+    "Li3B7O12": 0.875,
+    "Li3BS3": 0.125
+   },
+   "metal_in_no_oxygen": {
+    "Li5B7S13": 0.875,
+    "Li3BS3": 0.125
+   },
+   "volt": {
+    "2.50": [
+     68.59,
+     1.0
+    ],
+    "2.75": [
+     70.75,
+     1.0
+    ],
+    "3.00": [
+     74.58,
+     1.0
+    ],
+    "3.25": [
+     68.46,
+     1.0
+    ],
+    "3.50": [
+     68.26,
+     1.0
+    ],
+    "3.75": [
+     63.48,
+     1.0
+    ],
+    "4.00": [
+     66.86,
+     1.0
+    ],
+    "4.25": [
+     70.24,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "BaO",
+   "metal": "Ba",
+   "site": "Li",
+   "k": 1,
+   "seen": true,
+   "half": {
+    "oxygen": 11.43,
+    "oxygen_hold": 1.0,
+    "metal": -2.99,
+    "oxygen_alone": 11.43,
+    "design": 8.44,
+    "oxygen_per_O": 11.43,
+    "extra": 0.0,
+    "site_P": 30.89,
+    "site_Li": -2.99,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 12.12
+   },
+   "li": {
+    "oxygen": 17.69,
+    "oxygen_hold": 1.0,
+    "metal": -4.94,
+    "oxygen_alone": 17.48,
+    "design": 12.76,
+    "oxygen_per_O": 17.69,
+    "extra": 0.21,
+    "site_P": 111.34,
+    "site_Li": -4.94,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 19.4
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Ba3(PS4)2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Ba3(PS4)2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     17.8,
+     1.0
+    ],
+    "2.75": [
+     17.88,
+     1.0
+    ],
+    "3.00": [
+     18.14,
+     1.0
+    ],
+    "3.25": [
+     18.67,
+     1.0
+    ],
+    "3.50": [
+     18.09,
+     1.0
+    ],
+    "3.75": [
+     17.9,
+     1.0
+    ],
+    "4.00": [
+     18.07,
+     1.0
+    ],
+    "4.25": [
+     18.32,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "CaO",
+   "metal": "Ca",
+   "site": "Li",
+   "k": 1,
+   "seen": true,
+   "half": {
+    "oxygen": 12.25,
+    "oxygen_hold": 1.0,
+    "metal": -2.66,
+    "oxygen_alone": 11.43,
+    "design": 9.58,
+    "oxygen_per_O": 12.25,
+    "extra": 0.82,
+    "site_P": 32.29,
+    "site_Li": -2.66,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 12.06
+   },
+   "li": {
+    "oxygen": 16.31,
+    "oxygen_hold": 1.0,
+    "metal": -6.82,
+    "oxygen_alone": 17.48,
+    "design": 9.5,
+    "oxygen_per_O": 16.31,
+    "extra": -1.17,
+    "site_P": 109.36,
+    "site_Li": -6.82,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 18.98
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "CaS": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "CaS": 1.0
+   },
+   "volt": {
+    "2.50": [
+     17.94,
+     1.0
+    ],
+    "2.75": [
+     18.01,
+     1.0
+    ],
+    "3.00": [
+     18.28,
+     1.0
+    ],
+    "3.25": [
+     17.77,
+     1.0
+    ],
+    "3.50": [
+     17.45,
+     1.0
+    ],
+    "3.75": [
+     17.19,
+     1.0
+    ],
+    "4.00": [
+     19.99,
+     1.0
+    ],
+    "4.25": [
+     18.12,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "CoO",
+   "metal": "Co",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.61,
+    "oxygen_hold": 1.0,
+    "metal": 0.16,
+    "oxygen_alone": 11.43,
+    "design": 12.77,
+    "oxygen_per_O": 12.61,
+    "extra": 1.18,
+    "site_P": 35.73,
+    "site_Li": 0.16,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "li": {
+    "oxygen": 17.6,
+    "oxygen_hold": 1.0,
+    "metal": -34.57,
+    "oxygen_alone": 17.48,
+    "design": -16.97,
+    "oxygen_per_O": 17.6,
+    "extra": 0.12,
+    "site_P": 79.6,
+    "site_Li": -34.57,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Co9S8": 0.75,
+    "Co3S4": 0.25
+   },
+   "metal_in_no_oxygen": {
+    "Co9S8": 0.75,
+    "Co3S4": 0.25
+   },
+   "volt": {
+    "2.50": [
+     18.77,
+     1.0
+    ],
+    "2.75": [
+     19.03,
+     1.0
+    ],
+    "3.00": [
+     19.51,
+     1.0
+    ],
+    "3.25": [
+     18.14,
+     1.0
+    ],
+    "3.50": [
+     18.82,
+     1.0
+    ],
+    "3.75": [
+     18.73,
+     1.0
+    ],
+    "4.00": [
+     20.08,
+     1.0
+    ],
+    "4.25": [
+     18.38,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Cr2O3",
+   "metal": "Cr",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 46.18,
+    "oxygen_hold": 1.0,
+    "metal": -26.24,
+    "oxygen_alone": 35.84,
+    "design": 19.93,
+    "oxygen_per_O": 15.39,
+    "extra": 10.34,
+    "site_P": 48.89,
+    "site_Li": -26.24,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 33.71
+   },
+   "li": {
+    "oxygen": 52.9,
+    "oxygen_hold": 1.0,
+    "metal": -84.6,
+    "oxygen_alone": 52.44,
+    "design": -31.7,
+    "oxygen_per_O": 17.63,
+    "extra": 0.46,
+    "site_P": 147.1,
+    "site_Li": -84.6,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 56.18
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiCrS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiCrS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     59.97,
+     1.0
+    ],
+    "2.75": [
+     61.9,
+     1.0
+    ],
+    "3.00": [
+     64.71,
+     1.0
+    ],
+    "3.25": [
+     59.29,
+     1.0
+    ],
+    "3.50": [
+     51.95,
+     1.0
+    ],
+    "3.75": [
+     54.77,
+     1.0
+    ],
+    "4.00": [
+     56.2,
+     1.0
+    ],
+    "4.25": [
+     57.88,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "CrO3",
+   "metal": "Cr",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 46.38,
+    "oxygen_hold": 1.0,
+    "metal": -34.17,
+    "oxygen_alone": 35.84,
+    "design": 12.21,
+    "oxygen_per_O": 15.46,
+    "extra": 10.54,
+    "site_P": 15.67,
+    "site_Li": -34.17,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 33.58
+   },
+   "li": {
+    "oxygen": 53.51,
+    "oxygen_hold": 1.0,
+    "metal": -119.56,
+    "oxygen_alone": 52.44,
+    "design": -66.06,
+    "oxygen_per_O": 17.84,
+    "extra": 1.07,
+    "site_P": -9.36,
+    "site_Li": -119.56,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 56.84
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiCrS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiCrS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     59.87,
+     1.0
+    ],
+    "2.75": [
+     62.03,
+     1.0
+    ],
+    "3.00": [
+     64.7,
+     1.0
+    ],
+    "3.25": [
+     58.24,
+     1.0
+    ],
+    "3.50": [
+     49.17,
+     1.0
+    ],
+    "3.75": [
+     51.46,
+     1.0
+    ],
+    "4.00": [
+     52.21,
+     1.0
+    ],
+    "4.25": [
+     54.61,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Cu2O",
+   "metal": "Cu",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.56,
+    "oxygen_hold": 1.0,
+    "metal": 1.91,
+    "oxygen_alone": 11.43,
+    "design": 14.47,
+    "oxygen_per_O": 12.56,
+    "extra": 1.13,
+    "site_P": 68.7,
+    "site_Li": 1.91,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 11.71
+   },
+   "li": {
+    "oxygen": 17.48,
+    "oxygen_hold": 1.0,
+    "metal": -29.23,
+    "oxygen_alone": 17.48,
+    "design": -11.75,
+    "oxygen_per_O": 17.48,
+    "extra": 0.0,
+    "site_P": 204.88,
+    "site_Li": -29.23,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 18.73
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li3CuS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li3CuS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     19.26,
+     1.0
+    ],
+    "2.75": [
+     19.52,
+     1.0
+    ],
+    "3.00": [
+     20.01,
+     1.0
+    ],
+    "3.25": [
+     18.75,
+     1.0
+    ],
+    "3.50": [
+     19.41,
+     1.0
+    ],
+    "3.75": [
+     19.2,
+     1.0
+    ],
+    "4.00": [
+     17.91,
+     1.0
+    ],
+    "4.25": [
+     19.11,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Fe2O3",
+   "metal": "Fe",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 56.1,
+    "oxygen_hold": 1.0,
+    "metal": -44.44,
+    "oxygen_alone": 35.84,
+    "design": 11.66,
+    "oxygen_per_O": 18.7,
+    "extra": 20.26,
+    "site_P": 59.15,
+    "site_Li": -44.44,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "li": {
+    "oxygen": 53.72,
+    "oxygen_hold": 1.0,
+    "metal": -106.93,
+    "oxygen_alone": 52.44,
+    "design": -53.2,
+    "oxygen_per_O": 17.91,
+    "extra": 1.28,
+    "site_P": 130.16,
+    "site_Li": -106.93,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "FeS2": 0.857,
+    "FePS": 0.143
+   },
+   "metal_in_no_oxygen": {
+    "FeS2": 0.857,
+    "FePS": 0.143
+   },
+   "volt": {
+    "2.50": [
+     64.37,
+     1.0
+    ],
+    "2.75": [
+     62.79,
+     1.0
+    ],
+    "3.00": [
+     60.17,
+     1.0
+    ],
+    "3.25": [
+     56.58,
+     1.0
+    ],
+    "3.50": [
+     46.02,
+     1.0
+    ],
+    "3.75": [
+     43.02,
+     1.0
+    ],
+    "4.00": [
+     40.86,
+     1.0
+    ],
+    "4.25": [
+     45.96,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Ga2O3",
+   "metal": "Ga",
+   "site": "Li",
+   "k": 3,
+   "seen": true,
+   "half": {
+    "oxygen": 46.37,
+    "oxygen_hold": 1.0,
+    "metal": -22.14,
+    "oxygen_alone": 35.84,
+    "design": 24.23,
+    "oxygen_per_O": 15.46,
+    "extra": 10.53,
+    "site_P": 50.95,
+    "site_Li": -22.14,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 34.38
+   },
+   "li": {
+    "oxygen": 50.89,
+    "oxygen_hold": 1.0,
+    "metal": -79.96,
+    "oxygen_alone": 52.44,
+    "design": -29.07,
+    "oxygen_per_O": 16.96,
+    "extra": -1.55,
+    "site_P": 143.38,
+    "site_Li": -79.96,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 55.8
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiGaS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiGaS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     60.22,
+     1.0
+    ],
+    "2.75": [
+     62.73,
+     1.0
+    ],
+    "3.00": [
+     64.83,
+     1.0
+    ],
+    "3.25": [
+     57.9,
+     1.0
+    ],
+    "3.50": [
+     48.07,
+     1.0
+    ],
+    "3.75": [
+     51.34,
+     1.0
+    ],
+    "4.00": [
+     54.72,
+     1.0
+    ],
+    "4.25": [
+     54.72,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Gd2O3",
+   "metal": "Gd",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 44.05,
+    "oxygen_hold": 1.0,
+    "metal": -28.96,
+    "oxygen_alone": 35.84,
+    "design": 15.08,
+    "oxygen_per_O": 14.68,
+    "extra": 8.21,
+    "site_P": 47.66,
+    "site_Li": -28.96,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 34.56
+   },
+   "li": {
+    "oxygen": 53.63,
+    "oxygen_hold": 1.0,
+    "metal": -54.52,
+    "oxygen_alone": 52.44,
+    "design": -0.89,
+    "oxygen_per_O": 17.88,
+    "extra": 1.19,
+    "site_P": 195.13,
+    "site_Li": -54.52,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 60.39
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiGdS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiGdS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     58.63,
+     1.0
+    ],
+    "2.75": [
+     58.96,
+     1.0
+    ],
+    "3.00": [
+     59.63,
+     1.0
+    ],
+    "3.25": [
+     55.61,
+     1.0
+    ],
+    "3.50": [
+     59.83,
+     1.0
+    ],
+    "3.75": [
+     53.53,
+     1.0
+    ],
+    "4.00": [
+     56.73,
+     1.0
+    ],
+    "4.25": [
+     57.69,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "GeO2",
+   "metal": "Ge",
+   "site": "P",
+   "k": 2,
+   "seen": true,
+   "half": {
+    "oxygen": 22.78,
+    "oxygen_hold": 1.0,
+    "metal": 24.37,
+    "oxygen_alone": 23.36,
+    "design": 47.15,
+    "oxygen_per_O": 11.39,
+    "extra": -0.58,
+    "site_P": 24.37,
+    "site_Li": -22.51,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 27.4
+   },
+   "li": {
+    "oxygen": 35.82,
+    "oxygen_hold": 1.0,
+    "metal": 39.52,
+    "oxygen_alone": 34.96,
+    "design": 75.33,
+    "oxygen_per_O": 17.91,
+    "extra": 0.86,
+    "site_P": 39.52,
+    "site_Li": -69.94,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 39.28
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li4GeS4": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li4GeS4": 1.0
+   },
+   "volt": {
+    "2.50": [
+     39.15,
+     1.0
+    ],
+    "2.75": [
+     38.81,
+     1.0
+    ],
+    "3.00": [
+     38.31,
+     1.0
+    ],
+    "3.25": [
+     42.65,
+     1.0
+    ],
+    "3.50": [
+     39.25,
+     1.0
+    ],
+    "3.75": [
+     36.39,
+     1.0
+    ],
+    "4.00": [
+     35.1,
+     1.0
+    ],
+    "4.25": [
+     37.45,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "HfO2",
+   "metal": "Hf",
+   "site": "Li",
+   "k": 2,
+   "seen": true,
+   "half": {
+    "oxygen": 29.45,
+    "oxygen_hold": 1.0,
+    "metal": -36.43,
+    "oxygen_alone": 23.36,
+    "design": -6.98,
+    "oxygen_per_O": 14.72,
+    "extra": 6.09,
+    "site_P": 13.61,
+    "site_Li": -36.43,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 21.01
+   },
+   "li": {
+    "oxygen": 26.26,
+    "oxygen_hold": 1.0,
+    "metal": -50.85,
+    "oxygen_alone": 34.96,
+    "design": -24.59,
+    "oxygen_per_O": 13.13,
+    "extra": -8.7,
+    "site_P": 64.56,
+    "site_Li": -50.85,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 28.44
+   },
+   "oxygen_in": {
+    "HfO2": 1.0
+   },
+   "metal_in": {
+    "HfO2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "HfS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     36.67,
+     1.0
+    ],
+    "2.75": [
+     37.88,
+     1.0
+    ],
+    "3.00": [
+     38.49,
+     1.0
+    ],
+    "3.25": [
+     35.48,
+     1.0
+    ],
+    "3.50": [
+     38.2,
+     1.0
+    ],
+    "3.75": [
+     38.26,
+     1.0
+    ],
+    "4.00": [
+     39.37,
+     1.0
+    ],
+    "4.25": [
+     38.77,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "In2O3",
+   "metal": "In",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 46.09,
+    "oxygen_hold": 1.0,
+    "metal": -11.49,
+    "oxygen_alone": 35.84,
+    "design": 34.6,
+    "oxygen_per_O": 15.36,
+    "extra": 10.25,
+    "site_P": 57.75,
+    "site_Li": -11.49,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 38.74
+   },
+   "li": {
+    "oxygen": 51.23,
+    "oxygen_hold": 1.0,
+    "metal": -87.01,
+    "oxygen_alone": 52.44,
+    "design": -35.78,
+    "oxygen_per_O": 17.08,
+    "extra": -1.21,
+    "site_P": 136.8,
+    "site_Li": -87.01,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 55.41
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiInS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiInS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     59.82,
+     1.0
+    ],
+    "2.75": [
+     64.0,
+     1.0
+    ],
+    "3.00": [
+     65.82,
+     1.0
+    ],
+    "3.25": [
+     60.57,
+     1.0
+    ],
+    "3.50": [
+     51.51,
+     1.0
+    ],
+    "3.75": [
+     53.33,
+     1.0
+    ],
+    "4.00": [
+     56.15,
+     1.0
+    ],
+    "4.25": [
+     56.43,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "La2O3",
+   "metal": "La",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 44.34,
+    "oxygen_hold": 1.0,
+    "metal": -25.68,
+    "oxygen_alone": 35.84,
+    "design": 18.66,
+    "oxygen_per_O": 14.78,
+    "extra": 8.5,
+    "site_P": 49.71,
+    "site_Li": -25.68,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 34.9
+   },
+   "li": {
+    "oxygen": 55.07,
+    "oxygen_hold": 1.0,
+    "metal": -52.73,
+    "oxygen_alone": 52.44,
+    "design": 2.34,
+    "oxygen_per_O": 18.36,
+    "extra": 2.63,
+    "site_P": 201.14,
+    "site_Li": -52.73,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 60.39
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "La2S3": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "La2S3": 1.0
+   },
+   "volt": {
+    "2.50": [
+     58.3,
+     1.0
+    ],
+    "2.75": [
+     58.63,
+     1.0
+    ],
+    "3.00": [
+     59.3,
+     1.0
+    ],
+    "3.25": [
+     55.19,
+     1.0
+    ],
+    "3.50": [
+     61.08,
+     1.0
+    ],
+    "3.75": [
+     54.71,
+     1.0
+    ],
+    "4.00": [
+     54.35,
+     1.0
+    ],
+    "4.25": [
+     56.48,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "MgO",
+   "metal": "Mg",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.1,
+    "oxygen_hold": 1.0,
+    "metal": -8.82,
+    "oxygen_alone": 11.43,
+    "design": 3.28,
+    "oxygen_per_O": 12.1,
+    "extra": 0.67,
+    "site_P": 28.2,
+    "site_Li": -8.82,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 11.39
+   },
+   "li": {
+    "oxygen": 12.61,
+    "oxygen_hold": 1.0,
+    "metal": -14.43,
+    "oxygen_alone": 17.48,
+    "design": -1.82,
+    "oxygen_per_O": 12.61,
+    "extra": -4.87,
+    "site_P": 101.36,
+    "site_Li": -14.43,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 13.96
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "MgS": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "MgS": 1.0
+   },
+   "volt": {
+    "2.50": [
+     17.84,
+     1.0
+    ],
+    "2.75": [
+     17.92,
+     1.0
+    ],
+    "3.00": [
+     18.16,
+     1.0
+    ],
+    "3.25": [
+     18.03,
+     1.0
+    ],
+    "3.50": [
+     18.06,
+     1.0
+    ],
+    "3.75": [
+     18.15,
+     1.0
+    ],
+    "4.00": [
+     18.96,
+     1.0
+    ],
+    "4.25": [
+     18.09,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "MnO",
+   "metal": "Mn",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.47,
+    "oxygen_hold": 1.0,
+    "metal": -5.54,
+    "oxygen_alone": 11.43,
+    "design": 6.93,
+    "oxygen_per_O": 12.47,
+    "extra": 1.04,
+    "site_P": 31.04,
+    "site_Li": -5.54,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 11.03
+   },
+   "li": {
+    "oxygen": 17.59,
+    "oxygen_hold": 1.0,
+    "metal": -28.62,
+    "oxygen_alone": 17.48,
+    "design": -11.03,
+    "oxygen_per_O": 17.59,
+    "extra": 0.11,
+    "site_P": 85.74,
+    "site_Li": -28.62,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 19.29
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li(MnS2)2": 0.824,
+    "MnP": 0.176
+   },
+   "metal_in_no_oxygen": {
+    "Li(MnS2)2": 0.824,
+    "MnP": 0.176
+   },
+   "volt": {
+    "2.50": [
+     18.13,
+     1.0
+    ],
+    "2.75": [
+     18.21,
+     1.0
+    ],
+    "3.00": [
+     18.43,
+     1.0
+    ],
+    "3.25": [
+     17.11,
+     1.0
+    ],
+    "3.50": [
+     18.33,
+     1.0
+    ],
+    "3.75": [
+     18.19,
+     1.0
+    ],
+    "4.00": [
+     19.36,
+     1.0
+    ],
+    "4.25": [
+     18.52,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "MoO3",
+   "metal": "Mo",
+   "site": "P",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 37.93,
+    "oxygen_hold": 1.0,
+    "metal": 26.9,
+    "oxygen_alone": 35.84,
+    "design": 64.82,
+    "oxygen_per_O": 12.64,
+    "extra": 2.09,
+    "site_P": 26.9,
+    "site_Li": -19.9,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 40.33
+   },
+   "li": {
+    "oxygen": 55.98,
+    "oxygen_hold": 1.0,
+    "metal": -1.29,
+    "oxygen_alone": 52.44,
+    "design": 54.69,
+    "oxygen_per_O": 18.66,
+    "extra": 3.54,
+    "site_P": -1.29,
+    "site_Li": -113.49,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 59.64
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "MoS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "MoS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     66.74,
+     1.0
+    ],
+    "2.75": [
+     66.41,
+     1.0
+    ],
+    "3.00": [
+     66.72,
+     1.0
+    ],
+    "3.25": [
+     61.94,
+     1.0
+    ],
+    "3.50": [
+     65.01,
+     1.0
+    ],
+    "3.75": [
+     63.93,
+     1.0
+    ],
+    "4.00": [
+     60.29,
+     1.0
+    ],
+    "4.25": [
+     54.34,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Na2O",
+   "metal": "Na",
+   "site": "Li",
+   "k": 1,
+   "seen": true,
+   "half": {
+    "oxygen": 11.43,
+    "oxygen_hold": 1.0,
+    "metal": 0.0,
+    "oxygen_alone": 11.43,
+    "design": 11.43,
+    "oxygen_per_O": 11.43,
+    "extra": 0.0,
+    "site_P": 68.61,
+    "site_Li": 0.0,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 12.12
+   },
+   "li": {
+    "oxygen": 17.48,
+    "oxygen_hold": 1.0,
+    "metal": 0.0,
+    "oxygen_alone": 17.48,
+    "design": 17.48,
+    "oxygen_per_O": 17.48,
+    "extra": 0.0,
+    "site_P": 242.25,
+    "site_Li": 0.0,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 19.17
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "NaCl": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "NaCl": 1.0
+   },
+   "volt": {
+    "2.50": [
+     17.83,
+     1.0
+    ],
+    "2.75": [
+     17.94,
+     1.0
+    ],
+    "3.00": [
+     18.23,
+     1.0
+    ],
+    "3.25": [
+     17.44,
+     1.0
+    ],
+    "3.50": [
+     18.16,
+     1.0
+    ],
+    "3.75": [
+     17.04,
+     1.0
+    ],
+    "4.00": [
+     18.12,
+     1.0
+    ],
+    "4.25": [
+     16.72,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Nb2O5",
+   "metal": "Nb",
+   "site": "P",
+   "k": 5,
+   "seen": false,
+   "half": {
+    "oxygen": 62.52,
+    "oxygen_hold": 1.0,
+    "metal": 24.92,
+    "oxygen_alone": 62.59,
+    "design": 87.44,
+    "oxygen_per_O": 12.5,
+    "extra": -0.07,
+    "site_P": 24.92,
+    "site_Li": -45.37,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "li": {
+    "oxygen": 99.95,
+    "oxygen_hold": 1.0,
+    "metal": 58.23,
+    "oxygen_alone": 87.41,
+    "design": 158.18,
+    "oxygen_per_O": 19.99,
+    "extra": 12.54,
+    "site_P": 58.23,
+    "site_Li": -182.21,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li5(NbS2)7": 0.593,
+    "Nb2PS10": 0.407
+   },
+   "metal_in_no_oxygen": {
+    "Li5(NbS2)7": 0.593,
+    "Nb2PS10": 0.407
+   },
+   "volt": {
+    "2.50": [
+     107.38,
+     1.0
+    ],
+    "2.75": [
+     109.52,
+     1.0
+    ],
+    "3.00": [
+     106.0,
+     1.0
+    ],
+    "3.25": [
+     102.39,
+     1.0
+    ],
+    "3.50": [
+     105.04,
+     1.0
+    ],
+    "3.75": [
+     105.75,
+     1.0
+    ],
+    "4.00": [
+     102.4,
+     1.0
+    ],
+    "4.25": [
+     100.13,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Nd2O3",
+   "metal": "Nd",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 44.19,
+    "oxygen_hold": 1.0,
+    "metal": -27.26,
+    "oxygen_alone": 35.84,
+    "design": 16.94,
+    "oxygen_per_O": 14.73,
+    "extra": 8.35,
+    "site_P": 48.77,
+    "site_Li": -27.26,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 34.65
+   },
+   "li": {
+    "oxygen": 55.07,
+    "oxygen_hold": 1.0,
+    "metal": -55.64,
+    "oxygen_alone": 52.44,
+    "design": -0.57,
+    "oxygen_per_O": 18.36,
+    "extra": 2.63,
+    "site_P": 193.88,
+    "site_Li": -55.64,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 60.39
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Nd2S3": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Nd2S3": 1.0
+   },
+   "volt": {
+    "2.50": [
+     58.27,
+     1.0
+    ],
+    "2.75": [
+     58.59,
+     1.0
+    ],
+    "3.00": [
+     59.26,
+     1.0
+    ],
+    "3.25": [
+     55.14,
+     1.0
+    ],
+    "3.50": [
+     61.18,
+     1.0
+    ],
+    "3.75": [
+     54.66,
+     1.0
+    ],
+    "4.00": [
+     54.09,
+     1.0
+    ],
+    "4.25": [
+     56.2,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "NiO",
+   "metal": "Ni",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.59,
+    "oxygen_hold": 1.0,
+    "metal": -0.49,
+    "oxygen_alone": 11.43,
+    "design": 12.11,
+    "oxygen_per_O": 12.59,
+    "extra": 1.16,
+    "site_P": 35.23,
+    "site_Li": -0.49,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 11.91
+   },
+   "li": {
+    "oxygen": 17.64,
+    "oxygen_hold": 1.0,
+    "metal": -35.95,
+    "oxygen_alone": 17.48,
+    "design": -18.31,
+    "oxygen_per_O": 17.64,
+    "extra": 0.16,
+    "site_P": 78.43,
+    "site_Li": -35.95,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 19.35
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Ni3S4": 0.86,
+    "Ni12P5": 0.14
+   },
+   "metal_in_no_oxygen": {
+    "Ni3S4": 0.86,
+    "Ni12P5": 0.14
+   },
+   "volt": {
+    "2.50": [
+     18.88,
+     1.0
+    ],
+    "2.75": [
+     19.14,
+     1.0
+    ],
+    "3.00": [
+     19.62,
+     1.0
+    ],
+    "3.25": [
+     18.23,
+     1.0
+    ],
+    "3.50": [
+     18.87,
+     1.0
+    ],
+    "3.75": [
+     18.78,
+     1.0
+    ],
+    "4.00": [
+     20.14,
+     1.0
+    ],
+    "4.25": [
+     18.45,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Sb2O5",
+   "metal": "Sb",
+   "site": "P",
+   "k": 5,
+   "seen": false,
+   "half": {
+    "oxygen": 57.63,
+    "oxygen_hold": 1.0,
+    "metal": 43.5,
+    "oxygen_alone": 62.59,
+    "design": 101.13,
+    "oxygen_per_O": 11.53,
+    "extra": -4.96,
+    "site_P": 43.5,
+    "site_Li": -28.66,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "li": {
+    "oxygen": 87.41,
+    "oxygen_hold": 1.0,
+    "metal": -14.12,
+    "oxygen_alone": 87.41,
+    "design": 73.29,
+    "oxygen_per_O": 17.48,
+    "extra": 0.0,
+    "site_P": -14.12,
+    "site_Li": -224.22,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": null
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li3SbS4": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li3SbS4": 1.0
+   },
+   "volt": {
+    "2.50": [
+     106.47,
+     1.0
+    ],
+    "2.75": [
+     119.93,
+     1.0
+    ],
+    "3.00": [
+     115.49,
+     1.0
+    ],
+    "3.25": [
+     148.61,
+     1.0
+    ],
+    "3.50": [
+     142.9,
+     1.0
+    ],
+    "3.75": [
+     128.2,
+     1.0
+    ],
+    "4.00": [
+     117.06,
+     1.0
+    ],
+    "4.25": [
+     99.93,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Sc2O3",
+   "metal": "Sc",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 45.2,
+    "oxygen_hold": 1.0,
+    "metal": -39.09,
+    "oxygen_alone": 35.84,
+    "design": 6.11,
+    "oxygen_per_O": 15.07,
+    "extra": 9.36,
+    "site_P": 42.31,
+    "site_Li": -39.09,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 33.22
+   },
+   "li": {
+    "oxygen": 39.82,
+    "oxygen_hold": 1.0,
+    "metal": -55.4,
+    "oxygen_alone": 52.44,
+    "design": -15.59,
+    "oxygen_per_O": 13.27,
+    "extra": -12.62,
+    "site_P": 194.15,
+    "site_Li": -55.4,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 45.32
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiScS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiScS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     57.44,
+     1.0
+    ],
+    "2.75": [
+     59.79,
+     1.0
+    ],
+    "3.00": [
+     60.62,
+     1.0
+    ],
+    "3.25": [
+     55.69,
+     1.0
+    ],
+    "3.50": [
+     60.61,
+     1.0
+    ],
+    "3.75": [
+     56.16,
+     1.0
+    ],
+    "4.00": [
+     57.45,
+     1.0
+    ],
+    "4.25": [
+     57.02,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "SiO2",
+   "metal": "Si",
+   "site": "P",
+   "k": 2,
+   "seen": false,
+   "half": {
+    "oxygen": 24.11,
+    "oxygen_hold": 1.0,
+    "metal": 8.89,
+    "oxygen_alone": 23.36,
+    "design": 33.0,
+    "oxygen_per_O": 12.05,
+    "extra": 0.75,
+    "site_P": 8.89,
+    "site_Li": -43.42,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 26.58
+   },
+   "li": {
+    "oxygen": 31.3,
+    "oxygen_hold": 1.0,
+    "metal": 50.07,
+    "oxygen_alone": 34.96,
+    "design": 81.37,
+    "oxygen_per_O": 15.65,
+    "extra": -3.66,
+    "site_P": 50.07,
+    "site_Li": -60.59,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 34.15
+   },
+   "oxygen_in": {
+    "SiO2": 1.0
+   },
+   "metal_in": {
+    "SiO2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li2SiS3": 1.0
+   },
+   "volt": {
+    "2.50": [
+     39.74,
+     1.0
+    ],
+    "2.75": [
+     39.06,
+     1.0
+    ],
+    "3.00": [
+     38.67,
+     1.0
+    ],
+    "3.25": [
+     44.36,
+     1.0
+    ],
+    "3.50": [
+     39.19,
+     1.0
+    ],
+    "3.75": [
+     42.81,
+     1.0
+    ],
+    "4.00": [
+     44.28,
+     1.0
+    ],
+    "4.25": [
+     37.32,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Sm2O3",
+   "metal": "Sm",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 44.0,
+    "oxygen_hold": 1.0,
+    "metal": -29.5,
+    "oxygen_alone": 35.84,
+    "design": 14.5,
+    "oxygen_per_O": 14.67,
+    "extra": 8.16,
+    "site_P": 47.44,
+    "site_Li": -29.5,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 34.46
+   },
+   "li": {
+    "oxygen": 54.28,
+    "oxygen_hold": 1.0,
+    "metal": -55.9,
+    "oxygen_alone": 52.44,
+    "design": -1.62,
+    "oxygen_per_O": 18.09,
+    "extra": 1.84,
+    "site_P": 193.59,
+    "site_Li": -55.9,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 60.39
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiSmS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiSmS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     58.1,
+     1.0
+    ],
+    "2.75": [
+     58.43,
+     1.0
+    ],
+    "3.00": [
+     59.1,
+     1.0
+    ],
+    "3.25": [
+     55.07,
+     1.0
+    ],
+    "3.50": [
+     61.28,
+     1.0
+    ],
+    "3.75": [
+     54.73,
+     1.0
+    ],
+    "4.00": [
+     54.43,
+     1.0
+    ],
+    "4.25": [
+     56.43,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "SnO2",
+   "metal": "Sn",
+   "site": "P",
+   "k": 2,
+   "seen": true,
+   "half": {
+    "oxygen": 22.69,
+    "oxygen_hold": 1.0,
+    "metal": 27.2,
+    "oxygen_alone": 23.36,
+    "design": 49.89,
+    "oxygen_per_O": 11.34,
+    "extra": -0.67,
+    "site_P": 27.2,
+    "site_Li": -16.75,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 26.09
+   },
+   "li": {
+    "oxygen": 35.29,
+    "oxygen_hold": 1.0,
+    "metal": 37.35,
+    "oxygen_alone": 34.96,
+    "design": 72.64,
+    "oxygen_per_O": 17.64,
+    "extra": 0.33,
+    "site_P": 37.35,
+    "site_Li": -71.42,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 38.53
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li4SnS4": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li4SnS4": 1.0
+   },
+   "volt": {
+    "2.50": [
+     39.31,
+     1.0
+    ],
+    "2.75": [
+     38.63,
+     1.0
+    ],
+    "3.00": [
+     38.19,
+     1.0
+    ],
+    "3.25": [
+     42.52,
+     1.0
+    ],
+    "3.50": [
+     39.22,
+     1.0
+    ],
+    "3.75": [
+     36.27,
+     1.0
+    ],
+    "4.00": [
+     35.8,
+     1.0
+    ],
+    "4.25": [
+     37.21,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "SrO",
+   "metal": "Sr",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 11.43,
+    "oxygen_hold": 1.0,
+    "metal": -2.92,
+    "oxygen_alone": 11.43,
+    "design": 8.51,
+    "oxygen_per_O": 11.43,
+    "extra": 0.0,
+    "site_P": 30.94,
+    "site_Li": -2.92,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 12.06
+   },
+   "li": {
+    "oxygen": 17.69,
+    "oxygen_hold": 1.0,
+    "metal": -6.52,
+    "oxygen_alone": 17.48,
+    "design": 11.17,
+    "oxygen_per_O": 17.69,
+    "extra": 0.21,
+    "site_P": 109.67,
+    "site_Li": -6.52,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 19.4
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "SrS": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "SrS": 1.0
+   },
+   "volt": {
+    "2.50": [
+     17.81,
+     1.0
+    ],
+    "2.75": [
+     17.88,
+     1.0
+    ],
+    "3.00": [
+     18.15,
+     1.0
+    ],
+    "3.25": [
+     18.64,
+     1.0
+    ],
+    "3.50": [
+     17.42,
+     1.0
+    ],
+    "3.75": [
+     17.37,
+     1.0
+    ],
+    "4.00": [
+     19.05,
+     1.0
+    ],
+    "4.25": [
+     17.36,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Ta2O5",
+   "metal": "Ta",
+   "site": "P",
+   "k": 5,
+   "seen": false,
+   "half": {
+    "oxygen": 62.08,
+    "oxygen_hold": 1.0,
+    "metal": 12.24,
+    "oxygen_alone": 62.59,
+    "design": 74.32,
+    "oxygen_per_O": 12.42,
+    "extra": -0.51,
+    "site_P": 12.24,
+    "site_Li": -65.2,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 68.54
+   },
+   "li": {
+    "oxygen": 100.58,
+    "oxygen_hold": 1.0,
+    "metal": 61.97,
+    "oxygen_alone": 87.41,
+    "design": 162.55,
+    "oxygen_per_O": 20.12,
+    "extra": 13.17,
+    "site_P": 61.97,
+    "site_Li": -178.22,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 107.44
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "TaS3": 0.625,
+    "Li2(TaS2)3": 0.375
+   },
+   "metal_in_no_oxygen": {
+    "TaS3": 0.625,
+    "Li2(TaS2)3": 0.375
+   },
+   "volt": {
+    "2.50": [
+     105.28,
+     1.0
+    ],
+    "2.75": [
+     105.32,
+     1.0
+    ],
+    "3.00": [
+     98.92,
+     1.0
+    ],
+    "3.25": [
+     105.38,
+     1.0
+    ],
+    "3.50": [
+     99.02,
+     1.0
+    ],
+    "3.75": [
+     104.7,
+     1.0
+    ],
+    "4.00": [
+     100.65,
+     1.0
+    ],
+    "4.25": [
+     86.56,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "TiO2",
+   "metal": "Ti",
+   "site": "P",
+   "k": 2,
+   "seen": false,
+   "half": {
+    "oxygen": 22.4,
+    "oxygen_hold": 1.0,
+    "metal": 15.31,
+    "oxygen_alone": 23.36,
+    "design": 37.71,
+    "oxygen_per_O": 11.2,
+    "extra": -0.96,
+    "site_P": 15.31,
+    "site_Li": -34.14,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 27.47
+   },
+   "li": {
+    "oxygen": 34.26,
+    "oxygen_hold": 1.0,
+    "metal": 56.77,
+    "oxygen_alone": 34.96,
+    "design": 91.03,
+    "oxygen_per_O": 17.13,
+    "extra": -0.7,
+    "site_P": 56.77,
+    "site_Li": -58.26,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 38.35
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li4TiS4": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li4TiS4": 1.0
+   },
+   "volt": {
+    "2.50": [
+     37.61,
+     1.0
+    ],
+    "2.75": [
+     36.93,
+     1.0
+    ],
+    "3.00": [
+     36.37,
+     1.0
+    ],
+    "3.25": [
+     40.97,
+     1.0
+    ],
+    "3.50": [
+     36.54,
+     1.0
+    ],
+    "3.75": [
+     38.55,
+     1.0
+    ],
+    "4.00": [
+     39.17,
+     1.0
+    ],
+    "4.25": [
+     32.21,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "V2O5",
+   "metal": "V",
+   "site": "P",
+   "k": 5,
+   "seen": false,
+   "half": {
+    "oxygen": 60.87,
+    "oxygen_hold": 1.0,
+    "metal": 41.85,
+    "oxygen_alone": 62.59,
+    "design": 102.71,
+    "oxygen_per_O": 12.17,
+    "extra": -1.72,
+    "site_P": 41.85,
+    "site_Li": -23.93,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 70.61
+   },
+   "li": {
+    "oxygen": 98.56,
+    "oxygen_hold": 1.0,
+    "metal": 52.15,
+    "oxygen_alone": 87.41,
+    "design": 150.7,
+    "oxygen_per_O": 19.71,
+    "extra": 11.15,
+    "site_P": 52.15,
+    "site_Li": -189.82,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 107.64
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "Li3VS4": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "Li3VS4": 1.0
+   },
+   "volt": {
+    "2.50": [
+     106.19,
+     1.0
+    ],
+    "2.75": [
+     118.81,
+     1.0
+    ],
+    "3.00": [
+     116.71,
+     1.0
+    ],
+    "3.25": [
+     109.56,
+     1.0
+    ],
+    "3.50": [
+     118.5,
+     1.0
+    ],
+    "3.75": [
+     115.21,
+     1.0
+    ],
+    "4.00": [
+     109.86,
+     1.0
+    ],
+    "4.25": [
+     119.16,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "WO3",
+   "metal": "W",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 46.71,
+    "oxygen_hold": 1.0,
+    "metal": -22.55,
+    "oxygen_alone": 35.84,
+    "design": 24.16,
+    "oxygen_per_O": 15.57,
+    "extra": 10.87,
+    "site_P": 19.56,
+    "site_Li": -22.55,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 36.69
+   },
+   "li": {
+    "oxygen": 51.83,
+    "oxygen_hold": 1.0,
+    "metal": -109.4,
+    "oxygen_alone": 52.44,
+    "design": -57.58,
+    "oxygen_per_O": 17.28,
+    "extra": -0.61,
+    "site_P": -1.16,
+    "site_Li": -109.4,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 56.84
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "WS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "WS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     64.74,
+     1.0
+    ],
+    "2.75": [
+     67.1,
+     1.0
+    ],
+    "3.00": [
+     69.6,
+     1.0
+    ],
+    "3.25": [
+     61.9,
+     1.0
+    ],
+    "3.50": [
+     71.4,
+     1.0
+    ],
+    "3.75": [
+     72.39,
+     1.0
+    ],
+    "4.00": [
+     72.19,
+     1.0
+    ],
+    "4.25": [
+     70.9,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "Y2O3",
+   "metal": "Y",
+   "site": "Li",
+   "k": 3,
+   "seen": false,
+   "half": {
+    "oxygen": 43.87,
+    "oxygen_hold": 1.0,
+    "metal": -30.9,
+    "oxygen_alone": 35.84,
+    "design": 12.97,
+    "oxygen_per_O": 14.62,
+    "extra": 8.03,
+    "site_P": 46.55,
+    "site_Li": -30.9,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 33.62
+   },
+   "li": {
+    "oxygen": 50.44,
+    "oxygen_hold": 1.0,
+    "metal": -54.32,
+    "oxygen_alone": 52.44,
+    "design": -3.88,
+    "oxygen_per_O": 16.81,
+    "extra": -2.0,
+    "site_P": 195.35,
+    "site_Li": -54.32,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 56.4
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "LiYS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "LiYS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     58.36,
+     1.0
+    ],
+    "2.75": [
+     58.69,
+     1.0
+    ],
+    "3.00": [
+     59.36,
+     1.0
+    ],
+    "3.25": [
+     55.44,
+     1.0
+    ],
+    "3.50": [
+     59.71,
+     1.0
+    ],
+    "3.75": [
+     54.87,
+     1.0
+    ],
+    "4.00": [
+     56.16,
+     1.0
+    ],
+    "4.25": [
+     57.42,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "ZnO",
+   "metal": "Zn",
+   "site": "Li",
+   "k": 1,
+   "seen": false,
+   "half": {
+    "oxygen": 12.3,
+    "oxygen_hold": 1.0,
+    "metal": -0.32,
+    "oxygen_alone": 11.43,
+    "design": 11.98,
+    "oxygen_per_O": 12.3,
+    "extra": 0.87,
+    "site_P": 34.73,
+    "site_Li": -0.32,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 12.06
+   },
+   "li": {
+    "oxygen": 17.21,
+    "oxygen_hold": 1.0,
+    "metal": -22.16,
+    "oxygen_alone": 17.48,
+    "design": -4.95,
+    "oxygen_per_O": 17.21,
+    "extra": -0.27,
+    "site_P": 89.93,
+    "site_Li": -22.16,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 18.9
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "ZnS": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "ZnS": 1.0
+   },
+   "volt": {
+    "2.50": [
+     18.74,
+     1.0
+    ],
+    "2.75": [
+     18.5,
+     1.0
+    ],
+    "3.00": [
+     18.77,
+     1.0
+    ],
+    "3.25": [
+     17.92,
+     1.0
+    ],
+    "3.50": [
+     18.61,
+     1.0
+    ],
+    "3.75": [
+     18.5,
+     1.0
+    ],
+    "4.00": [
+     18.4,
+     1.0
+    ],
+    "4.25": [
+     16.94,
+     1.0
+    ]
+   }
+  },
+  {
+   "species": "ZrO2",
+   "metal": "Zr",
+   "site": "P",
+   "k": 2,
+   "seen": false,
+   "half": {
+    "oxygen": 21.63,
+    "oxygen_hold": 1.0,
+    "metal": 16.97,
+    "oxygen_alone": 23.36,
+    "design": 38.6,
+    "oxygen_per_O": 10.81,
+    "extra": -1.73,
+    "site_P": 16.97,
+    "site_Li": -31.75,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 27.49
+   },
+   "li": {
+    "oxygen": 35.25,
+    "oxygen_hold": 1.0,
+    "metal": 60.06,
+    "oxygen_alone": 34.96,
+    "design": 95.31,
+    "oxygen_per_O": 17.62,
+    "extra": 0.29,
+    "site_P": 60.06,
+    "site_Li": -55.13,
+    "site_hold": 1.0,
+    "oxygen_hold_2x": 1.0,
+    "site_hold_2x": 1.0,
+    "oxygen_r2scan": 37.16
+   },
+   "oxygen_in": {
+    "Li3PO4": 1.0
+   },
+   "metal_in": {
+    "ZrS2": 1.0
+   },
+   "metal_in_no_oxygen": {
+    "ZrS2": 1.0
+   },
+   "volt": {
+    "2.50": [
+     37.32,
+     1.0
+    ],
+    "2.75": [
+     37.0,
+     1.0
+    ],
+    "3.00": [
+     35.62,
+     1.0
+    ],
+    "3.25": [
+     40.12,
+     1.0
+    ],
+    "3.50": [
+     38.47,
+     1.0
+    ],
+    "3.75": [
+     37.51,
+     1.0
+    ],
+    "4.00": [
+     38.03,
+     1.0
+    ],
+    "4.25": [
+     30.94,
+     1.0
+    ]
+   }
+  }
+ ],
+ "V1_oxygen": {
+  "verdict": "거의 모든 금속에서 산소가 두 전극 쪽 반응을 줄인다",
+  "count": "29/29",
+  "misses": [],
+  "count_2x_error": "29/29"
+ },
+ "V2_site": {
+  "verdict": "거의 모든 금속이 P 를 대신할 때가 Li 를 대신할 때보다 두 전극 쪽 반응이 작다",
+  "count": "36/36",
+  "misses": [],
+  "count_2x_error": "36/36",
+  "explained": {
+   "half": {
+    "site": 0.757,
+    "metal": 0.163
+   },
+   "li": {
+    "site": 0.676,
+    "metal": 0.23
+   }
+  }
+ },
+ "V3_voltage": {
+  "verdict": "작동 전압 2.5–4.25 V 에서도 거의 모든 금속에서 산소의 몫은 같은 방향이다",
+  "count": "29/29",
+  "misses": [],
+  "not_judged": []
+ },
+ "V5_additive": {
+  "verdict": "산소의 몫의 크기는 금속에 따라 달라진다",
+  "count": "20/29",
+  "misses": [
+   "Al2O3",
+   "B2O3",
+   "Cr2O3",
+   "CrO3",
+   "Fe2O3",
+   "In2O3",
+   "MgO",
+   "Sc2O3",
+   "WO3"
+  ],
+  "ratio": {
+   "half": [
+    0.92,
+    1.1,
+    1.57
+   ],
+   "li": [
+    0.52,
+    1.01,
+    1.15
+   ]
+  }
+ },
+ "V4_functional": {
+  "verdict": "자료가 있는 산화물의 거의 모두에서 다른 범함수 (r2SCAN) 로도 산소의 몫은 같은 방향이다",
+  "count": "25/25",
+  "misses": [],
+  "coverage": "25/29",
+  "not_judged": [
+   "CoO",
+   "Fe2O3",
+   "Nb2O5",
+   "Sb2O5"
+  ]
+ },
+ "designs": [
+  {
+   "species": "Ag2O",
+   "formula": "Li22P4S19Cl4Ag2O1",
+   "changed": false,
+   "half": 12.32,
+   "li": -15.12,
+   "volt": {
+    "2.50": 58.9,
+    "2.75": 67.77,
+    "3.00": 72.53,
+    "3.25": 77.91,
+    "3.50": 84.39,
+    "3.75": 101.12,
+    "4.00": 119.43,
+    "4.25": 142.77
+   }
+  },
+  {
+   "species": "Al2O3",
+   "formula": "Li18P4S17Cl4Al2O3",
+   "changed": true,
+   "half": -8.13,
+   "li": -33.14,
+   "volt": {
+    "2.50": 77.97,
+    "2.75": 96.52,
+    "3.00": 99.87,
+    "3.25": 109.26,
+    "3.50": 128.07,
+    "3.75": 151.26,
+    "4.00": 188.67,
+    "4.25": 229.99
+   },
+   "half_old": 2.08,
+   "li_old": -41.63
+  },
+  {
+   "species": "Al2S3",
+   "formula": "Li18P4S20Cl4Al2",
+   "changed": true,
+   "half": -52.29,
+   "li": -60.33,
+   "volt": {
+    "2.50": 21.4,
+    "2.75": 37.1,
+    "3.00": 39.78,
+    "3.25": 53.71,
+    "3.50": 66.38,
+    "3.75": 94.98,
+    "4.00": 130.09,
+    "4.25": 171.68
+   },
+   "half_old": -71.88,
+   "li_old": -115.93
+  },
+  {
+   "species": "AlBr3",
+   "formula": "Li21P4S20Cl1Al1Br3",
+   "changed": true,
+   "half": -24.45,
+   "li": -29.43,
+   "volt": {
+    "2.50": 10.96,
+    "2.75": 18.82,
+    "3.00": 19.98,
+    "3.25": 21.68,
+    "3.50": 21.79,
+    "3.75": 31.31,
+    "4.00": 44.72,
+    "4.25": 65.68
+   },
+   "half_old": -14.91,
+   "li_old": 14.1
+  },
+  {
+   "species": "AlCl3",
+   "formula": "Li21P4S20Cl4Al1",
+   "changed": false,
+   "half": -24.45,
+   "li": -29.43,
+   "volt": {
+    "2.50": 10.96,
+    "2.75": 18.82,
+    "3.00": 20.24,
+    "3.25": 30.03,
+    "3.50": 30.16,
+    "3.75": 46.06,
+    "4.00": 60.77,
+    "4.25": 81.73
+   }
+  },
+  {
+   "species": "AlF3",
+   "formula": "Li21P4S20Cl1Al1F3",
+   "changed": false,
+   "half": -24.45,
+   "li": -29.43,
+   "volt": {
+    "2.50": 10.96,
+    "2.75": 17.81,
+    "3.00": 19.07,
+    "3.25": 26.68,
+    "3.50": 31.68,
+    "3.75": 46.15,
+    "4.00": 63.05,
+    "4.25": 85.04
+   }
+  },
+  {
+   "species": "AlI3",
+   "formula": "Li21P4S20Cl1Al1I3",
+   "changed": false,
+   "half": -24.45,
+   "li": -29.43,
+   "volt": {
+    "2.50": 10.96,
+    "2.75": 15.0,
+    "3.00": 8.56,
+    "3.25": 8.22,
+    "3.50": 2.03,
+    "3.75": 11.18,
+    "4.00": 28.48,
+    "4.25": 53.22
+   }
+  },
+  {
+   "species": "AlN",
+   "formula": "Li22P4S19Cl4Al1N1",
+   "changed": true,
+   "half": -11.54,
+   "li": -4.02,
+   "volt": {
+    "2.50": 9.82,
+    "2.75": 12.65,
+    "3.00": 8.75,
+    "3.25": 10.23,
+    "3.50": 5.56,
+    "3.75": 11.33,
+    "4.00": 18.77,
+    "4.25": 33.01
+   },
+   "half_old": -17.95,
+   "li_old": -29.21
+  },
+  {
+   "species": "As2S3",
+   "formula": "Li28P2S20Cl4As2",
+   "changed": false,
+   "half": 44.5,
+   "li": 71.31,
+   "volt": {
+    "2.50": 57.11,
+    "2.75": 28.45,
+    "3.00": -11.4,
+    "3.25": -56.48,
+    "3.50": -88.98,
+    "3.75": -121.77,
+    "4.00": -182.6,
+    "4.25": null
+   }
+  },
+  {
+   "species": "B2O3",
+   "formula": "Li18P4S17Cl4B2O3",
+   "changed": true,
+   "half": -9.72,
+   "li": -51.76,
+   "volt": {
+    "2.50": 75.94,
+    "2.75": 99.15,
+    "3.00": 121.36,
+    "3.25": 128.85,
+    "3.50": 145.65,
+    "3.75": 172.84,
+    "4.00": 212.37,
+    "4.25": 259.45
+   },
+   "half_old": 1.56,
+   "li_old": -61.56
+  },
+  {
+   "species": "BaCl2",
+   "formula": "Li22P4S20Cl4Ba1",
+   "changed": false,
+   "half": -2.99,
+   "li": -4.94,
+   "volt": {
+    "2.50": 13.93,
+    "2.75": 14.8,
+    "3.00": 15.88,
+    "3.25": 20.37,
+    "3.50": 23.04,
+    "3.75": 35.76,
+    "4.00": 49.26,
+    "4.25": 67.88
+   }
+  },
+  {
+   "species": "BaO",
+   "formula": "Li22P4S19Cl4Ba1O1",
+   "changed": false,
+   "half": 8.44,
+   "li": 12.76,
+   "volt": {
+    "2.50": 31.73,
+    "2.75": 32.68,
+    "3.00": 34.03,
+    "3.25": 39.04,
+    "3.50": 41.13,
+    "3.75": 53.66,
+    "4.00": 67.33,
+    "4.25": 86.21
+   }
+  },
+  {
+   "species": "Ca3N2",
+   "formula": "Li20P4S18Cl4Ca3N2",
+   "changed": true,
+   "half": 14.63,
+   "li": 77.88,
+   "volt": {
+    "2.50": 53.32,
+    "2.75": 45.62,
+    "3.00": 38.29,
+    "3.25": 35.19,
+    "3.50": 26.08,
+    "3.75": 41.93,
+    "4.00": 70.57,
+    "4.25": 100.98
+   },
+   "half_old": 3.91,
+   "li_old": 24.94
+  },
+  {
+   "species": "CaBr2",
+   "formula": "Li22P4S20Cl2Br2Ca1",
+   "changed": false,
+   "half": -2.66,
+   "li": -6.82,
+   "volt": {
+    "2.50": 18.22,
+    "2.75": 19.09,
+    "3.00": 20.06,
+    "3.25": 19.72,
+    "3.50": 19.07,
+    "3.75": 27.0,
+    "4.00": 34.34,
+    "4.25": 48.73
+   }
+  },
+  {
+   "species": "CaCl2",
+   "formula": "Li22P4S20Cl4Ca1",
+   "changed": false,
+   "half": -2.66,
+   "li": -6.82,
+   "volt": {
+    "2.50": 18.23,
+    "2.75": 19.1,
+    "3.00": 20.24,
+    "3.25": 25.57,
+    "3.50": 24.36,
+    "3.75": 36.93,
+    "4.00": 45.36,
+    "4.25": 59.74
+   }
+  },
+  {
+   "species": "CaF2",
+   "formula": "Li22P4S20Cl2Ca1F2",
+   "changed": false,
+   "half": -2.66,
+   "li": -6.82,
+   "volt": {
+    "2.50": 16.09,
+    "2.75": 16.96,
+    "3.00": 18.07,
+    "3.25": 22.98,
+    "3.50": 25.35,
+    "3.75": 36.59,
+    "4.00": 47.85,
+    "4.25": 64.05
+   }
+  },
+  {
+   "species": "CaO",
+   "formula": "Li22P4S19Cl4Ca1O1",
+   "changed": false,
+   "half": 9.58,
+   "li": 9.5,
+   "volt": {
+    "2.50": 36.17,
+    "2.75": 37.12,
+    "3.00": 38.52,
+    "3.25": 43.34,
+    "3.50": 41.82,
+    "3.75": 54.12,
+    "4.00": 65.34,
+    "4.25": 77.86
+   }
+  },
+  {
+   "species": "CaS",
+   "formula": "Li22P4S20Cl4Ca1",
+   "changed": false,
+   "half": -2.66,
+   "li": -6.82,
+   "volt": {
+    "2.50": 18.23,
+    "2.75": 19.1,
+    "3.00": 20.24,
+    "3.25": 25.57,
+    "3.50": 24.36,
+    "3.75": 36.93,
+    "4.00": 45.36,
+    "4.25": 59.74
+   }
+  },
+  {
+   "species": "CoO",
+   "formula": "Li22P4S19Cl4Co1O1",
+   "changed": false,
+   "half": 12.77,
+   "li": -16.97,
+   "volt": {
+    "2.50": 44.11,
+    "2.75": 50.87,
+    "3.00": 58.31,
+    "3.25": 66.63,
+    "3.50": 72.13,
+    "3.75": 86.28,
+    "4.00": 101.86,
+    "4.25": 117.44
+   }
+  },
+  {
+   "species": "Cr2O3",
+   "formula": "Li18P4S17Cl4Cr2O3",
+   "changed": false,
+   "half": 19.93,
+   "li": -31.7,
+   "volt": {
+    "2.50": 126.46,
+    "2.75": 147.08,
+    "3.00": 157.55,
+    "3.25": 159.91,
+    "3.50": 175.34,
+    "3.75": 201.79,
+    "4.00": 241.7,
+    "4.25": 285.65
+   }
+  },
+  {
+   "species": "CrCl3",
+   "formula": "Li21P4S20Cl4Cr1",
+   "changed": true,
+   "half": -12.83,
+   "li": -42.07,
+   "volt": {
+    "2.50": 34.03,
+    "2.75": 43.59,
+    "3.00": 46.88,
+    "3.25": 54.11,
+    "3.50": 58.37,
+    "3.75": 75.49,
+    "4.00": 94.73,
+    "4.25": 115.69
+   },
+   "half_old": -1.42,
+   "li_old": 0.34
+  },
+  {
+   "species": "CrO3",
+   "formula": "Li18P4S17Cl4Cr1O3",
+   "changed": false,
+   "half": 12.21,
+   "li": -66.06,
+   "volt": {
+    "2.50": 109.57,
+    "2.75": 132.17,
+    "3.00": 149.75,
+    "3.25": 158.76,
+    "3.50": 172.57,
+    "3.75": 199.35,
+    "4.00": 239.47,
+    "4.25": 284.5
+   }
+  },
+  {
+   "species": "Cu2O",
+   "formula": "Li22P4S19Cl4Cu2O1",
+   "changed": false,
+   "half": 14.47,
+   "li": -11.75,
+   "volt": {
+    "2.50": 59.1,
+    "2.75": 65.79,
+    "3.00": 73.34,
+    "3.25": 76.5,
+    "3.50": 79.12,
+    "3.75": 92.43,
+    "4.00": 109.05,
+    "4.25": 130.35
+   }
+  },
+  {
+   "species": "Fe2O3",
+   "formula": "Li18P4S17Cl4Fe2O3",
+   "changed": false,
+   "half": 11.66,
+   "li": -53.2,
+   "volt": {
+    "2.50": 82.98,
+    "2.75": 107.17,
+    "3.00": 128.02,
+    "3.25": 152.43,
+    "3.50": 176.1,
+    "3.75": 207.02,
+    "4.00": 252.81,
+    "4.25": 306.14
+   }
+  },
+  {
+   "species": "FeCl3",
+   "formula": "Li21P4S20Cl4Fe1",
+   "changed": false,
+   "half": -32.08,
+   "li": -52.82,
+   "volt": {
+    "2.50": -17.37,
+    "2.75": 0.23,
+    "3.00": 18.93,
+    "3.25": 43.04,
+    "3.50": 72.95,
+    "3.75": 94.14,
+    "4.00": 113.44,
+    "4.25": 138.19
+   }
+  },
+  {
+   "species": "Ga2O3",
+   "formula": "Li18P4S17Cl4Ga2O3",
+   "changed": false,
+   "half": 24.23,
+   "li": -29.07,
+   "volt": {
+    "2.50": 135.13,
+    "2.75": 157.44,
+    "3.00": 165.98,
+    "3.25": 170.27,
+    "3.50": 181.15,
+    "3.75": 209.68,
+    "4.00": 252.53,
+    "4.25": 297.92
+   }
+  },
+  {
+   "species": "Ga2S3",
+   "formula": "Li18P4S20Cl4Ga2",
+   "changed": false,
+   "half": -22.14,
+   "li": -79.96,
+   "volt": {
+    "2.50": 74.91,
+    "2.75": 94.7,
+    "3.00": 101.15,
+    "3.25": 112.37,
+    "3.50": 133.07,
+    "3.75": 158.34,
+    "4.00": 197.81,
+    "4.25": 243.2
+   }
+  },
+  {
+   "species": "GaCl3",
+   "formula": "Li21P4S20Cl4Ga1",
+   "changed": true,
+   "half": -11.3,
+   "li": -40.58,
+   "volt": {
+    "2.50": 38.36,
+    "2.75": 48.49,
+    "3.00": 50.7,
+    "3.25": 56.79,
+    "3.50": 64.92,
+    "3.75": 82.33,
+    "4.00": 102.92,
+    "4.25": 129.52
+   },
+   "half_old": 0.09,
+   "li_old": 0.79
+  },
+  {
+   "species": "GaN",
+   "formula": "Li22P4S19Cl4Ga1N1",
+   "changed": true,
+   "half": 0.54,
+   "li": 5.46,
+   "volt": {
+    "2.50": 37.88,
+    "2.75": 43.1,
+    "3.00": 39.93,
+    "3.25": 40.13,
+    "3.50": 40.8,
+    "3.75": 51.78,
+    "4.00": 66.08,
+    "4.25": 83.67
+   },
+   "half_old": -5.19,
+   "li_old": -19.31
+  },
+  {
+   "species": "Gd2O3",
+   "formula": "Li18P4S17Cl4Gd2O3",
+   "changed": false,
+   "half": 15.08,
+   "li": -0.89,
+   "volt": {
+    "2.50": 99.44,
+    "2.75": 101.48,
+    "3.00": 104.87,
+    "3.25": 113.77,
+    "3.50": 132.71,
+    "3.75": 156.41,
+    "4.00": 194.46,
+    "4.25": 237.34
+   }
+  },
+  {
+   "species": "GeO2",
+   "formula": "Li25P3S18Cl4Ge1O2",
+   "changed": false,
+   "half": 47.15,
+   "li": 75.33,
+   "volt": {
+    "2.50": 77.43,
+    "2.75": 66.32,
+    "3.00": 44.63,
+    "3.25": 26.04,
+    "3.50": 7.92,
+    "3.75": -2.15,
+    "4.00": -8.85,
+    "4.25": -28.06
+   }
+  },
+  {
+   "species": "GeS2",
+   "formula": "Li25P3S20Cl4Ge1",
+   "changed": false,
+   "half": 24.37,
+   "li": 39.52,
+   "volt": {
+    "2.50": 38.28,
+    "2.75": 27.51,
+    "3.00": 6.31,
+    "3.25": -16.61,
+    "3.50": -31.33,
+    "3.75": -38.54,
+    "4.00": -43.95,
+    "4.25": -65.51
+   }
+  },
+  {
+   "species": "HfCl4",
+   "formula": "Li20P4S20Cl4Hf1",
+   "changed": false,
+   "half": -36.43,
+   "li": -50.85,
+   "volt": {
+    "2.50": 10.75,
+    "2.75": 22.62,
+    "3.00": 22.43,
+    "3.25": 30.81,
+    "3.50": 36.71,
+    "3.75": 57.86,
+    "4.00": 80.49,
+    "4.25": 107.65
+   }
+  },
+  {
+   "species": "HfO2",
+   "formula": "Li20P4S18Cl4Hf1O2",
+   "changed": false,
+   "half": -6.98,
+   "li": -24.59,
+   "volt": {
+    "2.50": 47.42,
+    "2.75": 60.5,
+    "3.00": 60.92,
+    "3.25": 66.28,
+    "3.50": 74.91,
+    "3.75": 96.12,
+    "4.00": 119.86,
+    "4.25": 146.42
+   }
+  },
+  {
+   "species": "In2O3",
+   "formula": "Li18P4S17Cl4In2O3",
+   "changed": false,
+   "half": 34.6,
+   "li": -35.78,
+   "volt": {
+    "2.50": 144.78,
+    "2.75": 166.86,
+    "3.00": 172.37,
+    "3.25": 175.17,
+    "3.50": 188.46,
+    "3.75": 215.42,
+    "4.00": 256.73,
+    "4.25": 301.81
+   }
+  },
+  {
+   "species": "La2O3",
+   "formula": "Li18P4S17Cl4La2O3",
+   "changed": false,
+   "half": 18.66,
+   "li": 2.34,
+   "volt": {
+    "2.50": 95.68,
+    "2.75": 97.72,
+    "3.00": 101.09,
+    "3.25": 108.82,
+    "3.50": 125.69,
+    "3.75": 147.23,
+    "4.00": 183.63,
+    "4.25": 227.16
+   }
+  },
+  {
+   "species": "LaCl3",
+   "formula": "Li21P4S20Cl4La1",
+   "changed": true,
+   "half": -11.28,
+   "li": -25.72,
+   "volt": {
+    "2.50": 18.96,
+    "2.75": 19.83,
+    "3.00": 21.27,
+    "3.25": 27.89,
+    "3.50": 28.42,
+    "3.75": 47.07,
+    "4.00": 63.28,
+    "4.25": 82.89
+   },
+   "half_old": -0.36,
+   "li_old": 17.94
+  },
+  {
+   "species": "LaF3",
+   "formula": "Li21P4S20Cl1F3La1",
+   "changed": false,
+   "half": -11.28,
+   "li": -25.72,
+   "volt": {
+    "2.50": 18.96,
+    "2.75": 19.83,
+    "3.00": 21.27,
+    "3.25": 26.81,
+    "3.50": 30.6,
+    "3.75": 46.65,
+    "4.00": 65.36,
+    "4.25": 87.35
+   }
+  },
+  {
+   "species": "Li2O",
+   "formula": "Li24P4S19Cl4O1",
+   "changed": false,
+   "half": 11.43,
+   "li": 17.48,
+   "volt": {
+    "2.50": 17.64,
+    "2.75": 17.69,
+    "3.00": 17.92,
+    "3.25": 20.84,
+    "3.50": 17.6,
+    "3.75": 19.3,
+    "4.00": 17.36,
+    "4.25": 18.56
+   }
+  },
+  {
+   "species": "Li2S",
+   "formula": "Li24P4S20Cl4",
+   "changed": false,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 0.0,
+    "2.75": 0.0,
+    "3.00": 0.0,
+    "3.25": 0.0,
+    "3.50": 0.0,
+    "3.75": 0.0,
+    "4.00": 0.0,
+    "4.25": 0.0
+   }
+  },
+  {
+   "species": "Li3N",
+   "formula": "Li25P4S19Cl4N1",
+   "changed": true,
+   "half": 9.73,
+   "li": 47.29,
+   "volt": {
+    "2.50": -1.45,
+    "2.75": -6.74,
+    "3.00": -12.22,
+    "3.25": -21.39,
+    "3.50": -25.06,
+    "3.75": -35.56,
+    "4.00": -43.34,
+    "4.25": -55.9
+   },
+   "half_old": 5.26,
+   "li_old": 22.09
+  },
+  {
+   "species": "LiBr",
+   "formula": "Li24P4S20Cl3Br1",
+   "changed": false,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 0.0,
+    "2.75": 0.0,
+    "3.00": 0.0,
+    "3.25": -2.49,
+    "3.50": -2.75,
+    "3.75": -5.15,
+    "4.00": -5.15,
+    "4.25": -6.25
+   }
+  },
+  {
+   "species": "LiCl",
+   "formula": "Li24P4S20Cl4",
+   "changed": true,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 0.0,
+    "2.75": 0.0,
+    "3.00": 0.0,
+    "3.25": 0.0,
+    "3.50": 0.0,
+    "3.75": 0.0,
+    "4.00": 0.0,
+    "4.25": 0.0
+   },
+   "half_old": 3.41,
+   "li_old": 14.16
+  },
+  {
+   "species": "LiF",
+   "formula": "Li24P4S20Cl3F1",
+   "changed": false,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 0.0,
+    "2.75": 0.0,
+    "3.00": 0.0,
+    "3.25": 0.0,
+    "3.50": -0.03,
+    "3.75": 0.22,
+    "4.00": 0.74,
+    "4.25": 0.22
+   }
+  },
+  {
+   "species": "LiI",
+   "formula": "Li24P4S20Cl3I1",
+   "changed": false,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 0.0,
+    "2.75": -1.03,
+    "3.00": -3.76,
+    "3.25": -7.29,
+    "3.50": -10.77,
+    "3.75": -12.18,
+    "4.00": -9.51,
+    "4.25": -10.81
+   }
+  },
+  {
+   "species": "Mg3N2",
+   "formula": "Li20P4S18Cl4Mg3N2",
+   "changed": true,
+   "half": -4.04,
+   "li": 50.14,
+   "volt": {
+    "2.50": 44.92,
+    "2.75": 37.21,
+    "3.00": 29.82,
+    "3.25": 30.45,
+    "3.50": 22.42,
+    "3.75": 36.38,
+    "4.00": 63.66,
+    "4.25": 94.44
+   },
+   "half_old": -17.33,
+   "li_old": -3.09
+  },
+  {
+   "species": "MgBr2",
+   "formula": "Li22P4S20Cl2Br2Mg1",
+   "changed": true,
+   "half": -8.82,
+   "li": -14.43,
+   "volt": {
+    "2.50": 15.12,
+    "2.75": 15.99,
+    "3.00": 17.01,
+    "3.25": 16.19,
+    "3.50": 15.98,
+    "3.75": 23.22,
+    "4.00": 32.94,
+    "4.25": 47.73
+   },
+   "half_old": -1.99,
+   "li_old": 14.24
+  },
+  {
+   "species": "MgCl2",
+   "formula": "Li22P4S20Cl4Mg1",
+   "changed": false,
+   "half": -8.82,
+   "li": -14.43,
+   "volt": {
+    "2.50": 15.12,
+    "2.75": 15.99,
+    "3.00": 17.09,
+    "3.25": 21.89,
+    "3.50": 21.45,
+    "3.75": 33.71,
+    "4.00": 43.44,
+    "4.25": 58.74
+   }
+  },
+  {
+   "species": "MgF2",
+   "formula": "Li22P4S20Cl2F2Mg1",
+   "changed": false,
+   "half": -8.82,
+   "li": -14.43,
+   "volt": {
+    "2.50": 12.28,
+    "2.75": 13.15,
+    "3.00": 14.21,
+    "3.25": 18.39,
+    "3.50": 21.27,
+    "3.75": 33.45,
+    "4.00": 44.93,
+    "4.25": 61.56
+   }
+  },
+  {
+   "species": "MgI2",
+   "formula": "Li22P4S20Cl2I2Mg1",
+   "changed": false,
+   "half": -8.82,
+   "li": -14.43,
+   "volt": {
+    "2.50": 15.12,
+    "2.75": 13.49,
+    "3.00": 9.26,
+    "3.25": 7.04,
+    "3.50": 1.78,
+    "3.75": 7.9,
+    "4.00": 21.56,
+    "4.25": 39.61
+   }
+  },
+  {
+   "species": "MgO",
+   "formula": "Li22P4S19Cl4Mg1O1",
+   "changed": true,
+   "half": 3.28,
+   "li": -1.82,
+   "volt": {
+    "2.50": 32.96,
+    "2.75": 33.91,
+    "3.00": 35.25,
+    "3.25": 39.92,
+    "3.50": 39.51,
+    "3.75": 51.86,
+    "4.00": 62.4,
+    "4.25": 76.83
+   },
+   "half_old": 4.38,
+   "li_old": -8.45
+  },
+  {
+   "species": "MgS",
+   "formula": "Li22P4S20Cl4Mg1",
+   "changed": false,
+   "half": -8.82,
+   "li": -14.43,
+   "volt": {
+    "2.50": 15.12,
+    "2.75": 15.99,
+    "3.00": 17.09,
+    "3.25": 21.89,
+    "3.50": 21.45,
+    "3.75": 33.71,
+    "4.00": 43.44,
+    "4.25": 58.74
+   }
+  },
+  {
+   "species": "MnO",
+   "formula": "Li22P4S19Cl4Mn1O1",
+   "changed": false,
+   "half": 6.93,
+   "li": -11.03,
+   "volt": {
+    "2.50": 42.58,
+    "2.75": 43.53,
+    "3.00": 45.24,
+    "3.25": 50.2,
+    "3.50": 51.25,
+    "3.75": 64.42,
+    "4.00": 76.6,
+    "4.25": 91.44
+   }
+  },
+  {
+   "species": "MoO3",
+   "formula": "Li23P3S17Cl4Mo1O3",
+   "changed": false,
+   "half": 64.82,
+   "li": 54.69,
+   "volt": {
+    "2.50": 115.79,
+    "2.75": 110.78,
+    "3.00": 107.08,
+    "3.25": 101.62,
+    "3.50": 96.37,
+    "3.75": 96.62,
+    "4.00": 95.79,
+    "4.25": 100.06
+   }
+  },
+  {
+   "species": "Na2O",
+   "formula": "Li22P4S19Cl4Na2O1",
+   "changed": false,
+   "half": 11.43,
+   "li": 17.48,
+   "volt": {
+    "2.50": 41.48,
+    "2.75": 43.3,
+    "3.00": 45.68,
+    "3.25": 51.59,
+    "3.50": 56.21,
+    "3.75": 68.69,
+    "4.00": 87.58,
+    "4.25": 109.5
+   }
+  },
+  {
+   "species": "Na2S",
+   "formula": "Li22P4S20Cl4Na2",
+   "changed": false,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 23.65,
+    "2.75": 25.36,
+    "3.00": 27.45,
+    "3.25": 34.15,
+    "3.50": 38.05,
+    "3.75": 51.65,
+    "4.00": 69.46,
+    "4.25": 92.77
+   }
+  },
+  {
+   "species": "NaI",
+   "formula": "Li23P4S20Cl3I1Na1",
+   "changed": false,
+   "half": 0.0,
+   "li": 0.0,
+   "volt": {
+    "2.50": 12.0,
+    "2.75": 12.87,
+    "3.00": 11.88,
+    "3.25": 12.78,
+    "3.50": 11.72,
+    "3.75": 16.13,
+    "4.00": 27.53,
+    "4.25": 44.19
+   }
+  },
+  {
+   "species": "Nb2O5",
+   "formula": "Li24P2S15Cl4Nb2O5",
+   "changed": false,
+   "half": 87.44,
+   "li": 158.18,
+   "volt": {
+    "2.50": 156.98,
+    "2.75": 143.13,
+    "3.00": 107.42,
+    "3.25": 81.87,
+    "3.50": 68.43,
+    "3.75": 59.59,
+    "4.00": 46.79,
+    "4.25": 33.16
+   }
+  },
+  {
+   "species": "NbCl5",
+   "formula": "Li24P3S20Cl4Nb1",
+   "changed": true,
+   "half": 12.46,
+   "li": 26.87,
+   "volt": {
+    "2.50": 24.65,
+    "2.75": 16.65,
+    "3.00": 0.7,
+    "3.25": -10.2,
+    "3.50": -18.7,
+    "3.75": -22.06,
+    "4.00": -26.06,
+    "4.25": -33.38
+   },
+   "half_old": 41.19,
+   "li_old": 117.11
+  },
+  {
+   "species": "Nd2O3",
+   "formula": "Li18P4S17Cl4Nd2O3",
+   "changed": true,
+   "half": 16.94,
+   "li": -0.57,
+   "volt": {
+    "2.50": 95.27,
+    "2.75": 97.32,
+    "3.00": 100.67,
+    "3.25": 108.23,
+    "3.50": 124.81,
+    "3.75": 146.35,
+    "4.00": 182.75,
+    "4.25": 226.27
+   },
+   "half_old": 21.09,
+   "li_old": -7.43
+  },
+  {
+   "species": "NdCl3",
+   "formula": "Li21P4S20Cl4Nd1",
+   "changed": false,
+   "half": -11.98,
+   "li": -27.14,
+   "volt": {
+    "2.50": 18.77,
+    "2.75": 19.64,
+    "3.00": 21.07,
+    "3.25": 27.34,
+    "3.50": 27.88,
+    "3.75": 46.5,
+    "4.00": 63.1,
+    "4.25": 82.72
+   }
+  },
+  {
+   "species": "NdF3",
+   "formula": "Li21P4S20Cl1F3Nd1",
+   "changed": false,
+   "half": -11.98,
+   "li": -27.14,
+   "volt": {
+    "2.50": 14.8,
+    "2.75": 15.67,
+    "3.00": 16.76,
+    "3.25": 21.42,
+    "3.50": 25.86,
+    "3.75": 41.57,
+    "4.00": 60.76,
+    "4.25": 85.1
+   }
+  },
+  {
+   "species": "NiO",
+   "formula": "Li22P4S19Cl4Ni1O1",
+   "changed": false,
+   "half": 12.11,
+   "li": -18.31,
+   "volt": {
+    "2.50": 47.41,
+    "2.75": 54.18,
+    "3.00": 61.66,
+    "3.25": 69.8,
+    "3.50": 74.1,
+    "3.75": 88.33,
+    "4.00": 104.24,
+    "4.25": 119.81
+   }
+  },
+  {
+   "species": "Sb2O5",
+   "formula": "Li24P2S15Cl4O5Sb2",
+   "changed": false,
+   "half": 101.13,
+   "li": 73.29,
+   "volt": {
+    "2.50": 195.5,
+    "2.75": 191.16,
+    "3.00": 156.32,
+    "3.25": 130.4,
+    "3.50": 73.32,
+    "3.75": 26.47,
+    "4.00": -11.91,
+    "4.25": -55.47
+   }
+  },
+  {
+   "species": "Sb2S3",
+   "formula": "Li28P2S20Cl4Sb2",
+   "changed": true,
+   "half": 49.76,
+   "li": 79.06,
+   "volt": {
+    "2.50": 55.71,
+    "2.75": 21.97,
+    "3.00": -47.32,
+    "3.25": -143.76,
+    "3.50": -224.77,
+    "3.75": -293.76,
+    "4.00": null,
+    "4.25": null
+   },
+   "half_old": 35.18,
+   "li_old": 27.53
+  },
+  {
+   "species": "Sc2O3",
+   "formula": "Li18P4S17Cl4O3Sc2",
+   "changed": false,
+   "half": 6.11,
+   "li": -15.59,
+   "volt": {
+    "2.50": 97.47,
+    "2.75": 110.82,
+    "3.00": 111.83,
+    "3.25": 117.18,
+    "3.50": 132.81,
+    "3.75": 154.92,
+    "4.00": 191.32,
+    "4.25": 232.97
+   }
+  },
+  {
+   "species": "ScCl3",
+   "formula": "Li21P4S20Cl4Sc1",
+   "changed": false,
+   "half": -17.6,
+   "li": -27.02,
+   "volt": {
+    "2.50": 20.48,
+    "2.75": 25.89,
+    "3.00": 25.99,
+    "3.25": 33.3,
+    "3.50": 33.87,
+    "3.75": 49.94,
+    "4.00": 65.24,
+    "4.25": 86.2
+   }
+  },
+  {
+   "species": "ScF3",
+   "formula": "Li21P4S20Cl1F3Sc1",
+   "changed": false,
+   "half": -17.6,
+   "li": -27.02,
+   "volt": {
+    "2.50": 20.48,
+    "2.75": 25.53,
+    "3.00": 25.99,
+    "3.25": 32.45,
+    "3.50": 36.44,
+    "3.75": 50.33,
+    "4.00": 67.44,
+    "4.25": 89.43
+   }
+  },
+  {
+   "species": "SiO2",
+   "formula": "Li25P3S18Cl4O2Si1",
+   "changed": false,
+   "half": 33.0,
+   "li": 81.37,
+   "volt": {
+    "2.50": 37.51,
+    "2.75": 24.81,
+    "3.00": 12.5,
+    "3.25": 4.02,
+    "3.50": -7.78,
+    "3.75": -24.12,
+    "4.00": -40.53,
+    "4.25": -63.93
+   }
+  },
+  {
+   "species": "SiS2",
+   "formula": "Li25P3S20Cl4Si1",
+   "changed": true,
+   "half": 8.89,
+   "li": 50.07,
+   "volt": {
+    "2.50": -2.23,
+    "2.75": -14.25,
+    "3.00": -26.17,
+    "3.25": -40.34,
+    "3.50": -46.98,
+    "3.75": -66.92,
+    "4.00": -84.81,
+    "4.25": -101.25
+   },
+   "half_old": -2.5,
+   "li_old": 10.34
+  },
+  {
+   "species": "Sm2O3",
+   "formula": "Li18P4S17Cl4O3Sm2",
+   "changed": true,
+   "half": 14.5,
+   "li": -1.62,
+   "volt": {
+    "2.50": 93.41,
+    "2.75": 95.46,
+    "3.00": 98.8,
+    "3.25": 107.38,
+    "3.50": 126.1,
+    "3.75": 147.63,
+    "4.00": 184.04,
+    "4.25": 227.58
+   },
+   "half_old": 18.02,
+   "li_old": -9.55
+  },
+  {
+   "species": "SmCl3",
+   "formula": "Li21P4S20Cl4Sm1",
+   "changed": false,
+   "half": -12.96,
+   "li": -27.27,
+   "volt": {
+    "2.50": 17.91,
+    "2.75": 18.79,
+    "3.00": 20.21,
+    "3.25": 27.88,
+    "3.50": 28.42,
+    "3.75": 47.06,
+    "4.00": 63.73,
+    "4.25": 83.49
+   }
+  },
+  {
+   "species": "SnO2",
+   "formula": "Li25P3S18Cl4O2Sn1",
+   "changed": false,
+   "half": 49.89,
+   "li": 72.64,
+   "volt": {
+    "2.50": 76.15,
+    "2.75": 63.46,
+    "3.00": 42.63,
+    "3.25": 23.68,
+    "3.50": 5.67,
+    "3.75": -4.47,
+    "4.00": -11.17,
+    "4.25": -31.32
+   }
+  },
+  {
+   "species": "SnS2",
+   "formula": "Li25P3S20Cl4Sn1",
+   "changed": false,
+   "half": 27.2,
+   "li": 37.35,
+   "volt": {
+    "2.50": 36.84,
+    "2.75": 24.82,
+    "3.00": 4.44,
+    "3.25": -18.83,
+    "3.50": -33.55,
+    "3.75": -40.74,
+    "4.00": -46.97,
+    "4.25": -68.53
+   }
+  },
+  {
+   "species": "SrCl2",
+   "formula": "Li22P4S20Cl4Sr1",
+   "changed": true,
+   "half": -2.92,
+   "li": -6.52,
+   "volt": {
+    "2.50": 14.09,
+    "2.75": 14.96,
+    "3.00": 16.04,
+    "3.25": 20.57,
+    "3.50": 22.93,
+    "3.75": 35.24,
+    "4.00": 46.6,
+    "4.25": 63.87
+   },
+   "half_old": 5.32,
+   "li_old": 24.8
+  },
+  {
+   "species": "SrO",
+   "formula": "Li22P4S19Cl4O1Sr1",
+   "changed": false,
+   "half": 8.51,
+   "li": 11.17,
+   "volt": {
+    "2.50": 31.89,
+    "2.75": 32.84,
+    "3.00": 34.19,
+    "3.25": 39.21,
+    "3.50": 40.35,
+    "3.75": 52.6,
+    "4.00": 65.65,
+    "4.25": 81.23
+   }
+  },
+  {
+   "species": "Ta2O5",
+   "formula": "Li24P2S15Cl4O5Ta2",
+   "changed": false,
+   "half": 74.32,
+   "li": 162.55,
+   "volt": {
+    "2.50": 121.6,
+    "2.75": 104.53,
+    "3.00": 62.58,
+    "3.25": 40.35,
+    "3.50": 21.63,
+    "3.75": 8.57,
+    "4.00": -11.88,
+    "4.25": -35.8
+   }
+  },
+  {
+   "species": "TaCl5",
+   "formula": "Li24P3S20Cl4Ta1",
+   "changed": true,
+   "half": 6.12,
+   "li": 28.6,
+   "volt": {
+    "2.50": 8.11,
+    "2.75": -0.39,
+    "3.00": -17.95,
+    "3.25": -32.34,
+    "3.50": -35.56,
+    "3.75": -45.73,
+    "4.00": -51.77,
+    "4.25": -60.13
+   },
+   "half_old": 32.52,
+   "li_old": 118.15
+  },
+  {
+   "species": "TiCl4",
+   "formula": "Li25P3S20Cl4Ti1",
+   "changed": true,
+   "half": 15.31,
+   "li": 56.77,
+   "volt": {
+    "2.50": 10.88,
+    "2.75": -1.14,
+    "3.00": -19.95,
+    "3.25": -41.41,
+    "3.50": -51.52,
+    "3.75": -71.48,
+    "4.00": -90.16,
+    "4.25": -106.6
+   },
+   "half_old": 33.49,
+   "li_old": 123.95
+  },
+  {
+   "species": "TiF4",
+   "formula": "Li25P3S20F4Ti1",
+   "changed": false,
+   "half": 15.31,
+   "li": 56.77,
+   "volt": {
+    "2.50": 10.88,
+    "2.75": -1.14,
+    "3.00": -19.95,
+    "3.25": -42.15,
+    "3.50": -56.07,
+    "3.75": -67.61,
+    "4.00": -85.94,
+    "4.25": -110.28
+   }
+  },
+  {
+   "species": "TiO2",
+   "formula": "Li25P3S18Cl4O2Ti1",
+   "changed": false,
+   "half": 37.71,
+   "li": 91.03,
+   "volt": {
+    "2.50": 48.49,
+    "2.75": 35.79,
+    "3.00": 16.42,
+    "3.25": -0.44,
+    "3.50": -14.97,
+    "3.75": -32.93,
+    "4.00": -50.98,
+    "4.25": -74.38
+   }
+  },
+  {
+   "species": "V2O5",
+   "formula": "Li24P2S15Cl4O5V2",
+   "changed": false,
+   "half": 102.71,
+   "li": 150.7,
+   "volt": {
+    "2.50": 199.13,
+    "2.75": 196.48,
+    "3.00": 166.0,
+    "3.25": 136.7,
+    "3.50": 126.67,
+    "3.75": 113.64,
+    "4.00": 99.02,
+    "4.25": 87.72
+   }
+  },
+  {
+   "species": "WO3",
+   "formula": "Li18P4S17Cl4O3W1",
+   "changed": true,
+   "half": 24.16,
+   "li": -57.58,
+   "volt": {
+    "2.50": 123.23,
+    "2.75": 146.58,
+    "3.00": 171.31,
+    "3.25": 177.03,
+    "3.50": 184.55,
+    "3.75": 199.69,
+    "4.00": 226.73,
+    "4.25": 259.22
+   },
+   "half_old": 36.59,
+   "li_old": -65.35
+  },
+  {
+   "species": "Y2O3",
+   "formula": "Li18P4S17Cl4O3Y2",
+   "changed": false,
+   "half": 12.97,
+   "li": -3.88,
+   "volt": {
+    "2.50": 96.33,
+    "2.75": 98.37,
+    "3.00": 101.74,
+    "3.25": 110.56,
+    "3.50": 124.01,
+    "3.75": 145.55,
+    "4.00": 181.96,
+    "4.25": 224.25
+   }
+  },
+  {
+   "species": "YCl3",
+   "formula": "Li21P4S20Cl4Y1",
+   "changed": false,
+   "half": -13.58,
+   "li": -26.5,
+   "volt": {
+    "2.50": 19.26,
+    "2.75": 20.13,
+    "3.00": 21.57,
+    "3.25": 30.2,
+    "3.50": 30.36,
+    "3.75": 46.27,
+    "4.00": 61.01,
+    "4.25": 81.97
+   }
+  },
+  {
+   "species": "YF3",
+   "formula": "Li21P4S20Cl1F3Y1",
+   "changed": false,
+   "half": -13.58,
+   "li": -26.5,
+   "volt": {
+    "2.50": 18.89,
+    "2.75": 19.76,
+    "3.00": 20.97,
+    "3.25": 27.35,
+    "3.50": 31.75,
+    "3.75": 46.38,
+    "4.00": 63.29,
+    "4.25": 85.27
+   }
+  },
+  {
+   "species": "ZnO",
+   "formula": "Li22P4S19Cl4O1Zn1",
+   "changed": true,
+   "half": 11.98,
+   "li": -4.95,
+   "volt": {
+    "2.50": 48.01,
+    "2.75": 53.22,
+    "3.00": 54.82,
+    "3.25": 59.41,
+    "3.50": 62.96,
+    "3.75": 76.67,
+    "4.00": 91.83,
+    "4.25": 111.72
+   },
+   "half_old": 14.05,
+   "li_old": -11.43
+  },
+  {
+   "species": "ZrBr4",
+   "formula": "Li25P3S20Br4Zr1",
+   "changed": false,
+   "half": 16.97,
+   "li": 60.06,
+   "volt": {
+    "2.50": 6.44,
+    "2.75": -7.57,
+    "3.00": -31.18,
+    "3.25": -61.18,
+    "3.50": -89.89,
+    "3.75": -111.56,
+    "4.00": -136.36,
+    "4.25": -154.77
+   }
+  },
+  {
+   "species": "ZrCl4",
+   "formula": "Li20P4S20Cl4Zr1",
+   "changed": true,
+   "half": -31.75,
+   "li": -55.13,
+   "volt": {
+    "2.50": 16.95,
+    "2.75": 27.87,
+    "3.00": 29.51,
+    "3.25": 38.51,
+    "3.50": 45.3,
+    "3.75": 66.81,
+    "4.00": 90.78,
+    "4.25": 117.94
+   },
+   "half_old": -14.44,
+   "li_old": 2.33
+  },
+  {
+   "species": "ZrF4",
+   "formula": "Li25P3S20F4Zr1",
+   "changed": false,
+   "half": 16.97,
+   "li": 60.06,
+   "volt": {
+    "2.50": 6.44,
+    "2.75": -7.57,
+    "3.00": -31.18,
+    "3.25": -56.21,
+    "3.50": -71.03,
+    "3.75": -83.3,
+    "4.00": -106.67,
+    "4.25": -131.02
+   }
+  },
+  {
+   "species": "ZrO2",
+   "formula": "Li25P3S18Cl4O2Zr1",
+   "changed": false,
+   "half": 38.6,
+   "li": 95.31,
+   "volt": {
+    "2.50": 43.76,
+    "2.75": 29.42,
+    "3.00": 4.44,
+    "3.25": -16.09,
+    "3.50": -29.26,
+    "3.75": -50.25,
+    "4.00": -72.01,
+    "4.25": -96.35
+   }
+  }
+ ],
+ "old_vs_new": {
+  "changed": 26,
+  "half": 15,
+  "li": 19
+ }
+}

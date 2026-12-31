@@ -1,0 +1,439 @@
+{
+ "V3_below_190": {
+  "Sb2O5 ni@4.25": 111
+ },
+ "V3_both_components_positive": 46289,
+ "V3_grid_pair_draws": 46400,
+ "V3_n_meeting_6point_rule_using_at_least_190_active": 29,
+ "V3_pairs_reaching_95pct_of_200_active_and_positive": 231,
+ "normalization_check": {
+  "half": {
+   "O_diff_div_k": [
+    10.8146097,
+    12.6070524,
+    18.7003752
+   ],
+   "O_first_meV_per_mixed_atom": [
+    11.4252754,
+    35.8388931,
+    62.5855528
+   ],
+   "O_meV_per_mixed_atom": [
+    11.4327319,
+    44.0477246,
+    62.523978
+   ],
+   "formal_3b_background_diffs": {
+    "1 M, charge 2.0": 37.82401,
+    "1 M, charge 4.0": 44.03637,
+    "1 M, charge 6.0": 52.4294,
+    "2 M, charge 1.0": 73.55663,
+    "2 M, charge 3.0": 89.47072,
+    "2 M, charge 5.0": 96.21505
+   },
+   "n_amounts_of_O_only": 4,
+   "n_fraction_of_H_positive": 33,
+   "noO_equals_host_within_1e-8": [
+    "Na2O"
+   ],
+   "site_gap_meV_per_mixed_atom": [
+    33.8639548,
+    67.4511413,
+    103.5963793
+   ],
+   "x_X_minus_x_M": [
+    -0.064646,
+    0.012546,
+    0.040315
+   ]
+  },
+  "li": {
+   "O_diff_div_k": [
+    9.0614466,
+    17.6040691,
+    20.1157943
+   ],
+   "O_first_meV_per_mixed_atom": [
+    17.4818186,
+    52.4454558,
+    87.409093
+   ],
+   "O_meV_per_mixed_atom": [
+    12.6074589,
+    51.2257941,
+    100.5789714
+   ],
+   "formal_3b_background_diffs": {
+    "1 M, charge 2.0": 118.50883,
+    "1 M, charge 4.0": 122.14578,
+    "1 M, charge 6.0": 125.99273,
+    "2 M, charge 1.0": 250.00493,
+    "2 M, charge 3.0": 267.02937,
+    "2 M, charge 5.0": 294.83852
+   },
+   "n_amounts_of_O_only": 4,
+   "n_fraction_of_H_positive": 15,
+   "noO_equals_host_within_1e-8": [
+    "Na2O"
+   ],
+   "site_gap_meV_per_mixed_atom": [
+    108.2442511,
+    226.7895673,
+    253.8697794
+   ],
+   "x_X_minus_x_M": [
+    -0.028889,
+    0.0,
+    0.017112
+   ]
+  }
+ },
+ "onset_policies": {
+  "base": {
+   "all_Li": {
+    "changed_V": {
+     "Al2O3": -0.2157506,
+     "B2O3": 0.0165689,
+     "HfO2": 0.0192241,
+     "Y2O3": -0.0414188
+    },
+    "same": 32
+   },
+   "all_P": {
+    "changed_V": {
+     "HfO2": 0.0192241
+    },
+    "same": 35
+   },
+   "opposite": {
+    "changed_V": {
+     "HfO2": 0.0192241
+    },
+    "same": 35
+   },
+   "oxygen_only_V_minus_host": {
+    "O1": 0.0,
+    "O2": 0.0,
+    "O3": 0.0,
+    "O4": 0.0,
+    "O5": 0.0
+   },
+   "table": {
+    "changed_V": {
+     "Al2O3": -0.2157506,
+     "B2O3": 0.0165689,
+     "HfO2": 0.0192241,
+     "Y2O3": -0.0414188
+    },
+    "same": 32
+   }
+  },
+  "no_LiS4": {
+   "all_Li": {
+    "changed_V": {
+     "Al2O3": -0.1297076,
+     "B2O3": 0.0165689,
+     "HfO2": 0.0192241,
+     "Y2O3": -0.0057131
+    },
+    "same": 32
+   },
+   "all_P": {
+    "changed_V": {
+     "HfO2": 0.0192241
+    },
+    "same": 35
+   },
+   "opposite": {
+    "changed_V": {
+     "HfO2": 0.0192241
+    },
+    "same": 35
+   },
+   "oxygen_only_V_minus_host": {
+    "O1": 0.0,
+    "O2": 0.0,
+    "O3": 0.0,
+    "O4": 0.0,
+    "O5": 0.0
+   },
+   "table": {
+    "changed_V": {
+     "Al2O3": -0.1297076,
+     "B2O3": 0.0165689,
+     "HfO2": 0.0192241,
+     "Y2O3": -0.0057131
+    },
+    "same": 32
+   }
+  }
+ },
+ "references": {
+  "half": {
+   "missing_in_r2_by_name": [],
+   "separate_electrode_GGA_phases": [
+    "Li(NiO2)2"
+   ]
+  },
+  "li": {
+   "missing_in_r2_by_name": [],
+   "separate_electrode_GGA_phases": [
+    "Li"
+   ]
+  }
+ },
+ "species_identification": {
+  "Ag2O": {
+   "k": 1,
+   "metal": "Ag",
+   "n": 2,
+   "q": 1.0,
+   "site": "Li"
+  },
+  "Al2O3": {
+   "k": 3,
+   "metal": "Al",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "B2O3": {
+   "k": 3,
+   "metal": "B",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "BaO": {
+   "k": 1,
+   "metal": "Ba",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "CaO": {
+   "k": 1,
+   "metal": "Ca",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "CoO": {
+   "k": 1,
+   "metal": "Co",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "Cr2O3": {
+   "k": 3,
+   "metal": "Cr",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "CrO3": {
+   "k": 3,
+   "metal": "Cr",
+   "n": 1,
+   "q": 6.0,
+   "site": "Li"
+  },
+  "Cu2O": {
+   "k": 1,
+   "metal": "Cu",
+   "n": 2,
+   "q": 1.0,
+   "site": "Li"
+  },
+  "Fe2O3": {
+   "k": 3,
+   "metal": "Fe",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "Ga2O3": {
+   "k": 3,
+   "metal": "Ga",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "Gd2O3": {
+   "k": 3,
+   "metal": "Gd",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "GeO2": {
+   "k": 2,
+   "metal": "Ge",
+   "n": 1,
+   "q": 4.0,
+   "site": "P"
+  },
+  "HfO2": {
+   "k": 2,
+   "metal": "Hf",
+   "n": 1,
+   "q": 4.0,
+   "site": "Li"
+  },
+  "In2O3": {
+   "k": 3,
+   "metal": "In",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "La2O3": {
+   "k": 3,
+   "metal": "La",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "MgO": {
+   "k": 1,
+   "metal": "Mg",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "MnO": {
+   "k": 1,
+   "metal": "Mn",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "MoO3": {
+   "k": 3,
+   "metal": "Mo",
+   "n": 1,
+   "q": 6.0,
+   "site": "P"
+  },
+  "Na2O": {
+   "k": 1,
+   "metal": "Na",
+   "n": 2,
+   "q": 1.0,
+   "site": "Li"
+  },
+  "Nb2O5": {
+   "k": 5,
+   "metal": "Nb",
+   "n": 2,
+   "q": 5.0,
+   "site": "P"
+  },
+  "Nd2O3": {
+   "k": 3,
+   "metal": "Nd",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "NiO": {
+   "k": 1,
+   "metal": "Ni",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "Sb2O5": {
+   "k": 5,
+   "metal": "Sb",
+   "n": 2,
+   "q": 5.0,
+   "site": "P"
+  },
+  "Sc2O3": {
+   "k": 3,
+   "metal": "Sc",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "SiO2": {
+   "k": 2,
+   "metal": "Si",
+   "n": 1,
+   "q": 4.0,
+   "site": "P"
+  },
+  "Sm2O3": {
+   "k": 3,
+   "metal": "Sm",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "SnO2": {
+   "k": 2,
+   "metal": "Sn",
+   "n": 1,
+   "q": 4.0,
+   "site": "P"
+  },
+  "SrO": {
+   "k": 1,
+   "metal": "Sr",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "Ta2O5": {
+   "k": 5,
+   "metal": "Ta",
+   "n": 2,
+   "q": 5.0,
+   "site": "P"
+  },
+  "TiO2": {
+   "k": 2,
+   "metal": "Ti",
+   "n": 1,
+   "q": 4.0,
+   "site": "P"
+  },
+  "V2O5": {
+   "k": 5,
+   "metal": "V",
+   "n": 2,
+   "q": 5.0,
+   "site": "P"
+  },
+  "WO3": {
+   "k": 3,
+   "metal": "W",
+   "n": 1,
+   "q": 6.0,
+   "site": "Li"
+  },
+  "Y2O3": {
+   "k": 3,
+   "metal": "Y",
+   "n": 2,
+   "q": 3.0,
+   "site": "Li"
+  },
+  "ZnO": {
+   "k": 1,
+   "metal": "Zn",
+   "n": 1,
+   "q": 2.0,
+   "site": "Li"
+  },
+  "ZrO2": {
+   "k": 2,
+   "metal": "Zr",
+   "n": 1,
+   "q": 4.0,
+   "site": "P"
+  }
+ }
+}

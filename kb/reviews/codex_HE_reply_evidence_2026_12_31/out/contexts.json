@@ -1,0 +1,1586 @@
+{
+ "conditions": "Only nominal adopted compositions. Withdrawing all Li3PO4 structures on BOTH sides is a sensitivity experiment. It does not isolate Li3PO4 causally or represent an alternate functional.",
+ "edgecheck": {
+  "any_endpoint_pair_draws": 111,
+  "max_possible_electrode_fraction_at_endpoint": 9.138766923934395e-11,
+  "n_cases": 120,
+  "n_draw_energy_replays": 92800,
+  "n_forced_no_electrode": 120,
+  "noninterior_either_by_pair": {
+   "Sb2O5 ni@4.00": 1,
+   "Sb2O5 ni@4.25": 89,
+   "SiO2 ni@4.25": 7,
+   "TiO2 ni@4.25": 8,
+   "V2O5 ni@4.25": 5,
+   "ZrO2 ni@4.25": 1
+  },
+  "noninterior_per_formula_and_lane": {
+   "Sb2O5 M ni@4.00 electrolyte_alone": 1,
+   "Sb2O5 M ni@4.25 electrolyte_alone": 89,
+   "Sb2O5 X ni@4.25 electrolyte_alone": 8,
+   "SiO2 M ni@4.25 electrolyte_alone": 7,
+   "SiO2 X ni@4.25 electrolyte_alone": 1,
+   "TiO2 X ni@4.25 electrolyte_alone": 8,
+   "V2O5 M ni@4.25 electrolyte_alone": 5,
+   "ZrO2 M ni@4.25 electrolyte_alone": 1
+  },
+  "sample_list": [
+   [
+    0,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    1,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    4,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    5,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    5,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    8,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    10,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    11,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    12,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    14,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    16,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    17,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    18,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    18,
+    "V2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    19,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    19,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    22,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    22,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    26,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    26,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    26,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    26,
+    "V2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    27,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    30,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    31,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    33,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    37,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    38,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    38,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    38,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    41,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    42,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    46,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    48,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    51,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    56,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    59,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    61,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    61,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    66,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    67,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    68,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    68,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    69,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    76,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    78,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    78,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    81,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    81,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    82,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    83,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    85,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    88,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    88,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    91,
+    "Sb2O5",
+    "M",
+    "ni@4.00",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    91,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    91,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    91,
+    "SiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    91,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    91,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    92,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    92,
+    "ZrO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    94,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    96,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    97,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    97,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    98,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    100,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    103,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    107,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    111,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    114,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    116,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    118,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    119,
+    "Sb2O5",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    119,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    119,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    121,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    122,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    122,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    122,
+    "V2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    125,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    126,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    128,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    129,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    130,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    133,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    134,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    137,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    138,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    140,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    142,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    143,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    147,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    148,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    148,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    149,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    151,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    152,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    155,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    157,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    163,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    164,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    165,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    166,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    170,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    172,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    172,
+    "SiO2",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    175,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    175,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    175,
+    "V2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    178,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    182,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    185,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    191,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    193,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    197,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    197,
+    "TiO2",
+    "X",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    197,
+    "V2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ],
+   [
+    199,
+    "Sb2O5",
+    "M",
+    "ni@4.25",
+    "electrolyte_alone",
+    1.0
+   ]
+  ]
+ },
+ "half": {
+  "all": {
+   "M_given_Li": {
+    "minus": 13,
+    "n": 36,
+    "null": 0,
+    "plus": 23,
+    "range": [
+     -0.03053983,
+     0.00262341,
+     0.02147316
+    ]
+   },
+   "M_given_P": {
+    "minus": 24,
+    "n": 36,
+    "null": 0,
+    "plus": 12,
+    "range": [
+     -0.03856621,
+     -0.00689038,
+     0.00566644
+    ]
+   },
+   "O_0.25": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.00281036,
+     0.00884682,
+     0.0146656
+    ]
+   },
+   "O_0.5": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.00565102,
+     0.01846231,
+     0.03070836
+    ]
+   },
+   "O_excess": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.22981449,
+     0.72492953,
+     1.14907245
+    ]
+   },
+   "O_first": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.01142528,
+     0.03583889,
+     0.06258555
+    ]
+   },
+   "O_full": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.01142528,
+     0.04089831,
+     0.06252398
+    ]
+   },
+   "O_without_phosphate": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.00991783,
+     0.0328397,
+     0.05565702
+    ]
+   },
+   "charge_only_P_to_Li": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.03782401,
+     0.07355663,
+     0.09621505
+    ]
+   },
+   "site_0.25": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.00995223,
+     0.01871343,
+     0.03398812
+    ]
+   },
+   "site_0.5": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.01879382,
+     0.03352903,
+     0.06031409
+    ]
+   },
+   "site_excess": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.38917836,
+     0.70308866,
+     0.96169473
+    ]
+   },
+   "site_noO": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.03386395,
+     0.06628893,
+     0.10359638
+    ]
+   }
+  },
+  "all_metal_remainders_meV": [
+   -38.566214,
+   -0.3240871,
+   21.47316
+  ],
+  "new": {
+   "M_given_Li": {
+    "minus": 11,
+    "n": 29,
+    "null": 0,
+    "plus": 18,
+    "range": [
+     -0.03053983,
+     0.00221919,
+     0.02147316
+    ]
+   },
+   "M_given_P": {
+    "minus": 21,
+    "n": 29,
+    "null": 0,
+    "plus": 8,
+    "range": [
+     -0.03856621,
+     -0.00895961,
+     0.00566644
+    ]
+   },
+   "O_0.25": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.00281076,
+     0.00891524,
+     0.0146656
+    ]
+   },
+   "O_0.5": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.00565272,
+     0.01903433,
+     0.03070836
+    ]
+   },
+   "O_excess": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.22981449,
+     0.74689709,
+     1.14907245
+    ]
+   },
+   "O_first": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01142528,
+     0.03583889,
+     0.06258555
+    ]
+   },
+   "O_full": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01143273,
+     0.04404772,
+     0.06252398
+    ]
+   },
+   "O_without_phosphate": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01019008,
+     0.03454137,
+     0.05565702
+    ]
+   },
+   "charge_only_P_to_Li": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.03782401,
+     0.08947072,
+     0.09621505
+    ]
+   },
+   "site_0.25": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.00995223,
+     0.0197967,
+     0.03398812
+    ]
+   },
+   "site_0.5": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01879382,
+     0.03739686,
+     0.06031409
+    ]
+   },
+   "site_excess": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.38917836,
+     0.80157985,
+     0.96169473
+    ]
+   },
+   "site_noO": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.03386395,
+     0.06745114,
+     0.10359638
+    ]
+   }
+  },
+  "where_adverse_without_phosphate": []
+ },
+ "li": {
+  "all": {
+   "M_given_Li": {
+    "minus": 24,
+    "n": 36,
+    "null": 0,
+    "plus": 12,
+    "range": [
+     -0.0980408,
+     -0.01399736,
+     0.02005534
+    ]
+   },
+   "M_given_P": {
+    "minus": 31,
+    "n": 36,
+    "null": 0,
+    "plus": 5,
+    "range": [
+     -0.18277695,
+     -0.02439646,
+     0.01288486
+    ]
+   },
+   "O_0.25": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.00312364,
+     0.00919371,
+     0.02266162
+    ]
+   },
+   "O_0.5": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.00626598,
+     0.01855739,
+     0.04706643
+    ]
+   },
+   "O_excess": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.02654969,
+     0.07648383,
+     0.1411993
+    ]
+   },
+   "O_first": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.01748182,
+     0.05244546,
+     0.08740909
+    ]
+   },
+   "O_full": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.01260746,
+     0.03781611,
+     0.10057897
+    ]
+   },
+   "O_without_phosphate": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.01196492,
+     0.03457766,
+     0.09360222
+    ]
+   },
+   "charge_only_P_to_Li": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.11850883,
+     0.25000493,
+     0.29483852
+    ]
+   },
+   "site_0.25": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.02731238,
+     0.05424435,
+     0.05650975
+    ]
+   },
+   "site_0.5": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.05445635,
+     0.10746193,
+     0.11669895
+    ]
+   },
+   "site_excess": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.27142782,
+     0.50043849,
+     0.70351062
+    ]
+   },
+   "site_noO": {
+    "minus": 0,
+    "n": 36,
+    "null": 0,
+    "plus": 36,
+    "range": [
+     0.10824425,
+     0.21672042,
+     0.25386978
+    ]
+   }
+  },
+  "all_metal_remainders_meV": [
+   -182.7769527,
+   -17.7295263,
+   20.0553402
+  ],
+  "new": {
+   "M_given_Li": {
+    "minus": 20,
+    "n": 29,
+    "null": 0,
+    "plus": 9,
+    "range": [
+     -0.0980408,
+     -0.01451768,
+     0.01353131
+    ]
+   },
+   "M_given_P": {
+    "minus": 27,
+    "n": 29,
+    "null": 0,
+    "plus": 2,
+    "range": [
+     -0.18277695,
+     -0.02507365,
+     0.01121622
+    ]
+   },
+   "O_0.25": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.00312364,
+     0.01292263,
+     0.02266162
+    ]
+   },
+   "O_0.5": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.00626598,
+     0.02591423,
+     0.04706643
+    ]
+   },
+   "O_excess": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.02823986,
+     0.08938151,
+     0.1411993
+    ]
+   },
+   "O_first": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01748182,
+     0.05244546,
+     0.08740909
+    ]
+   },
+   "O_full": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01260746,
+     0.05122579,
+     0.10057897
+    ]
+   },
+   "O_without_phosphate": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.01196492,
+     0.04757517,
+     0.09360222
+    ]
+   },
+   "charge_only_P_to_Li": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.11850883,
+     0.26702937,
+     0.29483852
+    ]
+   },
+   "site_0.25": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.02731238,
+     0.05523887,
+     0.05650975
+    ]
+   },
+   "site_0.5": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.05445635,
+     0.11128662,
+     0.11669895
+    ]
+   },
+   "site_excess": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.2716158,
+     0.54798157,
+     0.70351062
+    ]
+   },
+   "site_noO": {
+    "minus": 0,
+    "n": 29,
+    "null": 0,
+    "plus": 29,
+    "range": [
+     0.10824425,
+     0.22678957,
+     0.25386978
+    ]
+   }
+  },
+  "where_adverse_without_phosphate": []
+ }
+}

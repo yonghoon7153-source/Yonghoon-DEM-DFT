@@ -1,0 +1,89 @@
+================================================================================
+Q1 AUDIT: REPLAY VERIFICATION & 100% INDEPENDENT FROM-SCRATCH LP RECOMPUTATION
+================================================================================
+
+[1] SHA256SUMS & SEALED FINGERPRINT VERIFICATION
+  claude_HE_repro_2026_12_30/README.md: OK (ffedef8d7683...)
+  claude_HE_repro_2026_12_30/metal_part.out: OK (a286fd17e601...)
+  claude_HE_repro_2026_12_30/metal_part.py: OK (beff374602b1...)
+  claude_HE_repro_2026_12_30/own.out: OK (6fcd09648051...)
+  claude_HE_repro_2026_12_30/own.py: OK (96782f3ade1d...)
+  mp_snapshot_2026_09_28/gaps.jsonl.xz: OK (f8debb886230...)
+  mp_snapshot_2026_09_28/manifest.json: OK (fda32ef71b8d...)
+  mp_snapshot_2026_09_28/thermo_GGA_GGA+U.jsonl.xz: OK (30946db6ad98...)
+  mp_snapshot_2026_09_28/thermo_r2SCAN.jsonl.xz: OK (aaceec18ed0e...)
+  Estimand pin tools/cascade/neutral_recalc.py: OK (720d1d94fe62...)
+  Estimand pin tools/cascade/neutral_rerank.py: OK (daafffd97443...)
+  Estimand pin tools/cascade/mp_snapshot.py: OK (efe8f0d2bf12...)
+  Estimand pin tools/cascade/analyze_cathode_reactivity.py: OK (ee9e2c96dd54...)
+  ESTIMAND PIN NOT PRESENT IN SNAPSHOT: tools/oxidation/interface_reactivity_v2.py
+  ESTIMAND PIN NOT PRESENT IN SNAPSHOT: tools/oxidation/esw_grand_potential.py
+  ESTIMAND PIN NOT PRESENT IN SNAPSHOT: tools/oxidation/sei_product_gaps.py
+  Estimand pin db/properties/cascade_neutral_roster_2026_12_28.json: OK (b5db8aee166b...)
+  Estimand pin db/raw/mp_snapshot_2026_09_28/SHA256SUMS: OK (efff47c35737...)
+  Estimand 3b sealed pins: 6/9 present & ALL MATCH; not in snapshot: ['tools/oxidation/interface_reactivity_v2.py', 'tools/oxidation/esw_grand_potential.py', 'tools/oxidation/sei_product_gaps.py']
+  Result 원자료 values.json: OK (50f229ac8b9a...)
+  Result 원자료 reading.json: OK (a3078182b471...)
+  Result 원자료 ranking.json: OK (ccc0d3e4f1c1...)
+
+[2] REPLAY DIFFS (baseline vs repo)
+  baseline/out.json vs reading.json byte-identical: True (len 73680 vs 73680)
+  own.out vs baseline_info replay stdout exact match: True
+  metal_part.out vs baseline_info replay stdout exact match: True
+
+[3] CROSS-CHECK result_2026_12_28.json vs reading.json
+  half: V1 ox min/med/max = 11.4/44.0/62.5 vs result [11.4, 44.0, 62.5]
+  half: V1 per_O min/med/max = 10.8/12.6/18.7 vs result [10.8, 12.6, 18.7]
+  half: V2 site min/med/max = 33.9/66.3/103.6 vs result [33.9, 66.3, 103.6]
+  half: V4 r2/GGA min/med/max = 0.72/0.92/1.27 vs result [0.72, 0.92, 1.27]
+  li: V1 ox min/med/max = 12.6/51.2/100.6 vs result [12.6, 51.2, 100.6]
+  li: V1 per_O min/med/max = 9.1/17.6/20.1 vs result [9.1, 17.6, 20.1]
+  li: V2 site min/med/max = 108.2/216.7/253.9 vs result [108.2, 216.7, 253.9]
+  li: V4 r2/GGA min/med/max = 1.05/1.10/1.37 vs result [1.05, 1.1, 1.37]
+  V3 per_O (29x8=232 pts) min/med/max = 13.6/19.3/29.7 vs result [13.6, 19.3, 29.7]
+
+[4] 100% INDEPENDENT FROM-SCRATCH LP RECOMPUTATION (pure scipy.optimize.linprog)
+  Loaded GGA: 20812 raw -> 8249 unique compositions
+  Loaded r2SCAN: 4203 raw -> 2762 unique compositions
+  Total unique formulas in values.json: 225; oxide-audit subset: 149
+  Max |LP - values.json| closed (5 partners x 149 formulas): 5.00e-07 eV/atom (Li27P3S19Cl4O1Zn1 | half); max |dx|=4.95e-07
+  Max |LP - values.json| open ni@2.50..4.25 (8 V x 149 formulas): 4.99e-07 eV/atom (Li22P4S19Cl4Ni1O1 | ni@3.75)
+  Max |LP - values.json| r2SCAN (2 partners x 67 formulas): 4.90e-07 eV/atom (Li22P4S20Cl4Cu2 | li)
+
+[5] DETAILED FROM-SCRATCH LP TABLE (HOST + 10 DIVERSE OXIDES)
+  HOST Li24P4S20Cl4:
+    self hull E = -4.434071 eV/atom | phases = [('Li3PS4', 0.6154), ('Li2S', 0.2308), ('LiCl', 0.1538)]
+    vs Li0.5NiO2: dE = -619.42 meV/atom (x=0.3171) | prods=[('Li2SO4', 0.512), ('Li3PO4', 0.195), ('Ni', 0.122), ('Ni3S2', 0.122), ('LiCl', 0.049)]
+    vs Li metal : dE = -541.49 meV/atom (x=0.6190) | prods=[('Li2S', 0.714), ('Li3P', 0.19), ('LiCl', 0.095)]
+    vs LiNiO2 open 2.50..4.25 V: 2.50V:-819.1, 2.75V:-878.5, 3.00V:-939.4, 3.25V:-1021.3, 3.50V:-1127.7, 3.75V:-1264.0, 4.00V:-1415.3, 4.25V:-1574.0
+
+  Electrolyte-alone O phase home across 36 oxides: Li3PO4 (100%) = 32/36; exceptions = {'Al2O3': {'LiAl5O8': 1.0}, 'B2O3': {'Li3B7O12': 1.0}, 'HfO2': {'HfO2': 1.0}, 'SiO2': {'SiO2': 1.0}}
+  Oxide   Site k O-home(self)     dE_ox_half x_half  dE_ox_li   x_li  r2_half    r2_li   V_open_min..max
+  ------------------------------------------------------------------------------------------------------
+  Al2O3   Li   3 LiAl5O8              +44.16  0.431    +27.18  0.600   +38.51   +37.30   +55.5.. +61.7
+  Y2O3    Li   3 Li3PO4               +43.87  0.407    +50.44  0.600   +33.62   +56.40   +54.9.. +59.7
+  La2O3   Li   3 Li3PO4               +44.34  0.407    +55.07  0.600   +34.90   +60.39   +54.4.. +61.1
+  ZnO     Li   1 Li3PO4               +12.30  0.342    +17.21  0.598   +12.06   +18.91   +16.9.. +18.8
+  Nb2O5   P    5 Li3PO4               +62.52  0.292    +99.95  0.697      N/A      N/A  +100.1..+109.5
+  WO3     Li   3 Li3PO4               +46.71  0.422    +51.83  0.553   +36.69   +56.84   +61.9.. +72.4
+  CrO3    Li   3 Li3PO4               +46.38  0.431    +53.51  0.560   +33.58   +56.84   +49.2.. +64.7
+  B2O3    Li   3 Li3B7O12             +51.10  0.431    +51.68  0.582   +47.14   +57.69   +63.5.. +74.6
+  HfO2    Li   2 HfO2                 +29.45  0.418    +26.26  0.602   +21.01   +28.44   +35.5.. +39.4
+  Fe2O3   Li   3 Li3PO4               +56.10  0.478    +53.72  0.585      N/A      N/A   +40.9.. +64.4
+
+[6] INDEPENDENT 200-DRAW 24 meV/atom (and 48 meV/atom) SHAKING VERIFICATION
+  200-draw 24 meV/atom max |recomp - values.json['bands']|: 5.00e-07 eV/atom
+  200-draw 48 meV/atom max |recomp - values.json['bands_2x']|: 5.00e-07 eV/atom
+  Recomputed counts: V1=29/29 (2x=29/29, min_hold 1x=1.000, 2x=1.000)
+                     V2=36/36 (2x=36/36, min_hold 1x=1.000, 2x=1.000)
+                     V3=29/29 | V4=25/25 | V5=20/29
+
+[7] ELECTROLYTE-ALONE OXIDATION ONSET VOLTAGE (with & without LiS4)
+  HOST (with LiS4)   : 2.1401 V | below=['Li2S', 'Li3PS4', 'LiCl'] -> above=['Li3PS4', 'LiCl', 'LiS4']
+  HOST (without LiS4): 2.2557 V | below=['Li2S', 'Li3PS4', 'LiCl'] -> above=['Li3PS4', 'LiCl', 'S']
+  36 oxide pairs (with LiS4):    32/36 unchanged; 4 moved: {'Al2O3': (2.1401, 2.3558, -0.216), 'B2O3': (2.0337, 2.0171, 0.017), 'HfO2': (1.9964, 1.9772, 0.019), 'Y2O3': (2.2818, 2.3232, -0.041)}
+  36 oxide pairs (without LiS4): 32/36 unchanged; 4 moved: {'Al2O3': (2.2557, 2.3854, -0.13), 'B2O3': (2.0337, 2.0171, 0.017), 'HfO2': (1.9964, 1.9772, 0.019), 'Y2O3': (2.3796, 2.3854, -0.006)}
+  Match result_2026_12_28 onset moved (with LiS4):    True
+  Match result_2026_12_28 onset moved (without LiS4): True
+
+Elapsed: 215.6 s

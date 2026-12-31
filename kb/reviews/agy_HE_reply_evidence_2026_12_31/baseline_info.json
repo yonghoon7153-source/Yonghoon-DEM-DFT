@@ -1,0 +1,293 @@
+{
+  "baseline_commit": "eb3690640cbe9e03f5fb667e866f60e24bbbc469",
+  "repo_head": "38a7fbd8df499be0b7995eac43cf337b81761bd0",
+  "later_commits_count": 130,
+  "later_commits_touched_he_targets": [
+    "kb/reviews/claude_HE_repro_2026_12_30/README.md",
+    "kb/reviews/claude_HE_repro_2026_12_30/SHA256SUMS"
+  ],
+  "core_file_hashes": {
+    "db/properties/cascade_neutral_recalc_2026_12_28_designs.csv": {
+      "size": 4926,
+      "sha256": "a8c64782d253a0eddfde3e296cc9cf75161f6fb034fefefdca9d5b6021f53e16"
+    },
+    "db/properties/cascade_neutral_recalc_2026_12_28_onset.csv": {
+      "size": 30187,
+      "sha256": "14b0aed701c91ec0393ee30fb555751ff114decb429c877cc4d4fcbf0a0c16c3"
+    },
+    "db/properties/cascade_neutral_recalc_2026_12_28_oxides.csv": {
+      "size": 6727,
+      "sha256": "c1ad546e8bb7a4a2556073332f09f1aa8e688299516e31f8b0d1a3ccb681c072"
+    },
+    "db/properties/cascade_neutral_recalc_2026_12_28_shares.png": {
+      "size": 345208,
+      "sha256": "dd64eb18f12f6f031bc14006e3e19e3d7cf5bf7099ef14605d16019b36585e5d"
+    },
+    "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json": {
+      "size": 27932,
+      "sha256": "08b3d934d5b86591465c69c3367b2a894b2d076fba27976ebd594f07cb8debaf"
+    },
+    "db/properties/cascade_neutral_recalc_result_2026_12_28.json": {
+      "size": 31841,
+      "sha256": "9263a47cca7ee2bd1ccb7e098496b5903f7fcb92f8ec9fe6ad8a67e086f6a8e1"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/pmg_0.log": {
+      "size": 103,
+      "sha256": "3ffd63381a891aea271eef7649ac7a16b93ff4e989a7581d391d13d0305087b9"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/pmg_1.log": {
+      "size": 98,
+      "sha256": "5ca2d4298224f06ade059636de19c855d1df83afcf8fb9f0e5503beedf6c824b"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/pmg_2.log": {
+      "size": 101,
+      "sha256": "2a231c8e06e87a051a03982602f257bf530e8f1661d125c05841dc7ce8bf0408"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/pmg_3.log": {
+      "size": 102,
+      "sha256": "81b00dab2ea2c5d1d2b98cda6ab36c60a6c2c3c57a02f6c812160906ae77efc1"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/ranking.json": {
+      "size": 64310,
+      "sha256": "ccc0d3e4f1c1ee8b72e09a0b02ae868831cb4f5ee6dfb792798f866439145831"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/reading.json": {
+      "size": 73680,
+      "sha256": "a3078182b47161caf77957453849296bbc1bf02ee9708aa97d50fd51e7c9724c"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/designs_vol.jsonl": {
+      "size": 3868681,
+      "sha256": "d069bd867844434ed81db45f824d62805b15e35feaa9fa66d6cbe69972ee4765"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/designs_win.jsonl": {
+      "size": 1229317,
+      "sha256": "ba7e98f221d4307d35db046cb81a4db1437a3702a365b9a242eb3cfb0742e01e"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/host_vol.jsonl": {
+      "size": 27443,
+      "sha256": "37aa80280f6ca70aed8472e16883f16341b71088d8767d80ae2ea3ce63ac63a3"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/host_win.jsonl": {
+      "size": 7967,
+      "sha256": "8a95de18e1f99b67908f67012d9fd6d8c53fabc0328b2a3df1ffd3f03160219d"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/kink_products_vol.jsonl": {
+      "size": 17351,
+      "sha256": "3143fcd91eb909f86ed577758b6f0c9673e39c58e64178cc292ce74d9b743597"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/manifest.json": {
+      "size": 2018,
+      "sha256": "1698724383603b17a4d7b323601c245f9db8ac7034e5f11bbeae1ad06c778142"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/product_gaps_vol.json": {
+      "size": 130522,
+      "sha256": "30bb403dd982ec9139338ea098f7e9810493b55346f42ffc66b5451fbec2f8bd"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/b2/product_gaps_win.json": {
+      "size": 223125,
+      "sha256": "ef9524b000d53212e15161a4dbe29a9c929720cb48e5ead1c49ddb2db80f98d3"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/hyd/designs_hyd.jsonl": {
+      "size": 41660,
+      "sha256": "199ccb088447989dd27fdaaa0bf7b504a4b65c9ff0b1595e73c637cfbd6517e3"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/hyd/host_hyd.jsonl": {
+      "size": 396,
+      "sha256": "019a76298213dbb773f48cf19c8fcf75b39ba3b3cce1e85ac83a30d6e243f983"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/hyd/manifest.json": {
+      "size": 1519,
+      "sha256": "ddbb9214f9617f703347fc87a29470e974c29378c631688a0869bebb85f6d0ba"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/li/designs_li.jsonl": {
+      "size": 198000,
+      "sha256": "5f57e5515101d4f2725b167c8a302af6d50b353e83433b587dda6e88257afe59"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/li/host_li.jsonl": {
+      "size": 1197,
+      "sha256": "1bdd942525ad048103e23eaf9166d0e607ae9dc358986635aa4e1de52f0d171c"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/li/manifest.json": {
+      "size": 1516,
+      "sha256": "1581b4db922d0d84a3b192f853a4449104fe2d6126813d2971ec5bafd09d2889"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/li/product_gaps.json": {
+      "size": 45943,
+      "sha256": "a64754ff7e28a30ae2bc0f569a5b3f20baa47e0e573382bbea61655030c1a7f6"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/ncm/designs_lco.jsonl": {
+      "size": 89453,
+      "sha256": "abe7e04134d7e78c2dd58d27df2cfb67dbc8cff4a0d150c7a6c92db63e360dfd"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/ncm/designs_lno.jsonl": {
+      "size": 89446,
+      "sha256": "634697c3e1166e8ce5fd9c09302409305ec616f156f4f4b320fd9360f7fbd0c5"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/ncm/host.jsonl": {
+      "size": 2855,
+      "sha256": "38d42861110faad5dd01ff45608044811985656967aa13ffab7aa2bb18e57b33"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/ncm/manifest.json": {
+      "size": 1567,
+      "sha256": "62c30a93eac1251480eb8c869e0480b09fb6a4af45cb33fceb06833dd88db460"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/rerank/ncm/product_gaps.json": {
+      "size": 139022,
+      "sha256": "700677693b72e0117266e14f2c213c6bb1be9ebc5aefdb63b15dfb72c30c8bac"
+    },
+    "db/raw/cascade_neutral_recalc_2026_12_28/values.json": {
+      "size": 2922868,
+      "sha256": "50f229ac8b9a84cb5fe4a8a4f063209078ddeb08c5a691a32b2066b5dd18f512"
+    },
+    "tools/cascade/analyze_cathode_reactivity.py": {
+      "size": 346888,
+      "sha256": "ee9e2c96dd541d272e5cacb280cab50ca09f09dc76e91262c7e1e0b166e98bef"
+    },
+    "tools/cascade/audit_label_scatter.py": {
+      "size": 20948,
+      "sha256": "ea947c7980273cf57520c1f1b5e3db27b7d74c02b72827508b33859a5a23e37e"
+    },
+    "tools/cascade/build_cascade_audit_manifest.py": {
+      "size": 54592,
+      "sha256": "9a4cb000f139035873dd79dc3411c0fc868edb3ca3e8660640668cc26419182d"
+    },
+    "tools/cascade/build_cascade_themes.py": {
+      "size": 38986,
+      "sha256": "df069d0031ef6d3ff024fc3560b0017d76b6d61ea6902971d35daeeb7234242e"
+    },
+    "tools/cascade/build_screening_funnel.py": {
+      "size": 99989,
+      "sha256": "323135ffde7000c064b9c6579fb07db0f37a989da2c3b9e174691cdf52dbad71"
+    },
+    "tools/cascade/bundle3c_axis7_mutations.py": {
+      "size": 27904,
+      "sha256": "f2c5c74370089dbb30ef352814721f2deb162ab9d3226612d8119d7ebc29771f"
+    },
+    "tools/cascade/cascade_ids.py": {
+      "size": 6193,
+      "sha256": "81bc81e6b6c1312f77cdb2f7793c1994c781154e8056e31938b806354b26a45c"
+    },
+    "tools/cascade/cathode_reactivity.py": {
+      "size": 17395,
+      "sha256": "4d0d3f571bcdbccadb3c911b5844750371f08310af083e3188108ed1bea8e56b"
+    },
+    "tools/cascade/codoping_ml.py": {
+      "size": 76679,
+      "sha256": "de3764c06e1eaa23b1321038ec191eb6a12a75977aa92f6eeb11afec02c3f049"
+    },
+    "tools/cascade/dissolution_energy.py": {
+      "size": 64271,
+      "sha256": "59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa"
+    },
+    "tools/cascade/dopant_pool_audit.py": {
+      "size": 43926,
+      "sha256": "2566b067f54eeba7f5c2ffad6563f1c624668a741941acb120f7b7c0e2aecca6"
+    },
+    "tools/cascade/element_effects.py": {
+      "size": 47376,
+      "sha256": "0369973016775f06511149da2778d2c6ffb85878a0ff239799dc60f540af6580"
+    },
+    "tools/cascade/mp_snapshot.py": {
+      "size": 19749,
+      "sha256": "efe8f0d2bf126f0a3725f22ee59c016525b0317a8937c024d0a36e4ea56b550b"
+    },
+    "tools/cascade/neutral_recalc.py": {
+      "size": 58899,
+      "sha256": "720d1d94fe6293a535935381b6f0fdc354bcd1288ca0bba2cedf1ab3820ef2ba"
+    },
+    "tools/cascade/neutral_report.py": {
+      "size": 19952,
+      "sha256": "c294f51d6344395510bf4a54f0a8cfabf9c5643d97a5b6c7c00188186e9b79f5"
+    },
+    "tools/cascade/neutral_rerank.py": {
+      "size": 19197,
+      "sha256": "daafffd97443cc82ce1d353a7acb6871ce15a37a277c89a5db79a7774262ce84"
+    },
+    "tools/cascade/product_bvse_bvlain.py": {
+      "size": 117317,
+      "sha256": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8"
+    },
+    "tools/cascade/rebuild_pool_inputs.py": {
+      "size": 27638,
+      "sha256": "039605c4b042850af2ab29c40b8a35ed722122a9fc5564b9ac393ad5e0112951"
+    },
+    "tools/cascade/run_axis_ncm_gabia.sh": {
+      "size": 20486,
+      "sha256": "29ffd34db528d2e0c8ebed2c290471eb788ae1ac8d5deece60f1a08132c4c5fa"
+    },
+    "tools/cascade/s1_contract.py": {
+      "size": 27559,
+      "sha256": "c684c0c29d113315fbefb1d033884a90c82982c33b01166ae7b3d551ffa66931"
+    },
+    "tools/cascade/stability_axes.py": {
+      "size": 10716,
+      "sha256": "bc37b60c707c34f3d5fe640da4d05f657b931106065bc9888fdb0488f00ccc3e"
+    },
+    "tools/cascade/uma_relax_check.py": {
+      "size": 15309,
+      "sha256": "02f75bcdd4711ce328b2389a225c2a30b54525070fc080072654cc2e8ae0c9c8"
+    },
+    "kb/reviews/claude_HE_repro_2026_12_30/README.md": {
+      "size": 3245,
+      "sha256": "ffedef8d7683da665ae9a873229d0bf578c0820add78fe3ce63eb2d7fab2e86f"
+    },
+    "kb/reviews/claude_HE_repro_2026_12_30/SHA256SUMS": {
+      "size": 384,
+      "sha256": "c84f22555f4569182458797f5e68cd11ed3c86dfdc87f91489febbc04ef2d7b1"
+    },
+    "kb/reviews/claude_HE_repro_2026_12_30/metal_part.out": {
+      "size": 1401,
+      "sha256": "a286fd17e601a92395c07ce8591d89e9d263be4ac151aae585af2b1c89bdc414"
+    },
+    "kb/reviews/claude_HE_repro_2026_12_30/metal_part.py": {
+      "size": 2988,
+      "sha256": "beff374602b145a8326af81cc5be223d58dcebfb04b2b7325b5f54d74bbb02fb"
+    },
+    "kb/reviews/claude_HE_repro_2026_12_30/own.out": {
+      "size": 1706,
+      "sha256": "6fcd09648051f0f883a40f4e8e8b31beedbd88b97238fbe1254c0599f69dc8da"
+    },
+    "kb/reviews/claude_HE_repro_2026_12_30/own.py": {
+      "size": 10968,
+      "sha256": "96782f3ade1d4c2175bd88a32787efabac07d472c91a330ca5cb23e2eb4bd290"
+    },
+    "db/governance/decisions.json": {
+      "size": 1513103,
+      "sha256": "8fc6e7e51e34d34c4973e82742f91751f135c1813e113b3cd0141b4032c95179"
+    },
+    "db/properties/cascade_interface_90.jsonl": {
+      "size": 300406,
+      "sha256": "4a8476a65268b93dfb640ca1395993c8531c1822aa7c6453cd7674f3f92f11f0"
+    },
+    "db/properties/cascade_neutral_roster_2026_12_28.json": {
+      "size": 73694,
+      "sha256": "b5db8aee166b51eab7b0a39f6527271ad57231d0ead3abe7ffcf2141bfc589eb"
+    },
+    "db/raw/cascade_axis_li_2026_11_04/designs_li.jsonl": {
+      "size": 199704,
+      "sha256": "28bacf3cf238934fe296082ff7dac36ec8201500f44412dc1822aaba120b5698"
+    },
+    "db/raw/cascade_axis_ncm_v2_2026_11_04/designs_lno.jsonl": {
+      "size": 89435,
+      "sha256": "ea5433ca2d43009ab8ce5f259e9d5dc2753efeff86e3abbd38e4aac67588f6c9"
+    }
+  },
+  "replays": {
+    "neutral_recalc_read": {
+      "rc": 0,
+      "stdout": "V1_oxygen — 거의 모든 금속에서 산소가 두 전극 쪽 반응을 줄인다 29/29\nV2_site — 거의 모든 금속이 P 를 대신할 때가 Li 를 대신할 때보다 두 전극 쪽 반응이 작다 36/36\nV3_voltage — 작동 전압 2.5–4.25 V 에서도 거의 모든 금속에서 산소의 몫은 같은 방향이다 29/29\nV4_functional — 자료가 있는 산화물의 거의 모두에서 다른 범함수 (r2SCAN) 로도 산소의 몫은 같은 방향이다 25/25\nV5_additive — 산소의 몫의 크기는 금속에 따라 달라진다 20/29\n옛 조성과 견줌: {'changed': 26, 'half': 15, 'li': 19} · 대조: {'n': 195, 'worst_eV': 5e-06, 'where': 'LaF3 | Li'}\n",
+      "stderr": ""
+    },
+    "own_py": {
+      "rc": 0,
+      "stdout": "oxides 36 · judged 29 · cells equal to the roster 36\nA  answers counted again:  1 oxygen 29 / 29 · 2 site 36 / 36 · 3 voltage 29 / 29 · 4 r2SCAN 25 / 25 · 5 within 25 % 20 / 29\n\nLi0.5NiO2  (electrolyte's atom fraction at the worst ratio 0.25 - 0.48)\n   oxygen share, min / median / max: 11.4 / 44.0 / 62.5 meV/atom = 2 / 7 / 10 % of the reaction energy of the undoped host\n   site share, min / median / max: 33.9 / 66.3 / 103.6 meV/atom\nC  n P -> 5n Li without a metal, divided by the site share: 0.63 / 0.90 / 1.04\nB  oxygen's sign flips only if the oxygen-containing crystal lies higher by (eV per O): smallest 1.64 (Al2O3), 1.68 (Sc2O3); median 1.83\n   the site sign flips only if the cell with the metal on P lies higher by (eV per metal): smallest 5.4 (V2O5); median 7.6\nD  electrode in excess: oxygen 29 / 29 · site 36 / 36\nE  0.5 of the dopant: oxygen 29 / 29 · site 36 / 36\nE  0.25 of the dopant: oxygen 29 / 29 · site 36 / 36\n\nLi metal  (electrolyte's atom fraction at the worst ratio 0.55 - 0.70)\n   oxygen share, min / median / max: 12.6 / 51.2 / 100.6 meV/atom = 2 / 9 / 19 % of the reaction energy of the undoped host\n   site share, min / median / max: 108.2 / 216.7 / 253.9 meV/atom\nC  n P -> 5n Li without a metal, divided by the site share: 0.95 / 1.01 / 1.15\nB  oxygen's sign flips only if the oxygen-containing crystal lies higher by (eV per O): smallest 0.72 (Al2O3), 1.05 (MgO); median 1.47\n   the site sign flips only if the cell with the metal on P lies higher by (eV per metal): smallest 8.6 (Ta2O5); median 9.0\nD  electrode in excess: oxygen 29 / 29 · site 36 / 36\nE  0.5 of the dopant: oxygen 29 / 29 · site 36 / 36\nE  0.25 of the dopant: oxygen 29 / 29 · site 36 / 36\n",
+      "stderr": ""
+    },
+    "metal_part_py": {
+      "rc": 0,
+      "stdout": "Li0.5NiO2, metal counted on Li: metal's own part, min / median / max -31 / +3 / +21 meV/atom · within 10: 24 of 36 · most negative B -31, Si -26, Al -22, Ta -20, Hf -19, Ti -17 · most positive V +21, In +19, Sb +17, Mo +10\n      whole oxide less reactive than the host: 30 of 36\nLi0.5NiO2, metal counted on P: metal's own part, min / median / max -39 / -7 / +6 meV/atom · within 10: 23 of 36 · most negative Ta -39, B -31, Nb -26, Al -25, Si -18, Sc -17 · most positive Co +6, Ni +5, Mo +5, Zn +5\n      whole oxide less reactive than the host: 36 of 36\nLi metal, metal counted on Li: metal's own part, min / median / max -98 / -14 / +20 meV/atom · within 10: 9 of 36 · most negative Sb -98, V -64, Nb -56, Cr -55, Ta -52, Mo -49 · most positive Na +20, Ba +15, Sr +14, Ca +13\n      whole oxide less reactive than the host: 5 of 36\nLi metal, metal counted on P: metal's own part, min / median / max -183 / -24 / +13 meV/atom · within 10: 8 of 36 · most negative Sb -183, V -117, Nb -110, Ta -107, B -79, Fe -72 · most positive Ba +13, Na +12, Sr +11, Ca +11\n      whole oxide less reactive than the host: 36 of 36\nsites of our table, whole oxide less reactive than the host: Li0.5NiO2 33 of 36 · Li metal 15 of 36 · both 15\n   both: BaO (Li), CaO (Li), GeO2 (P), La2O3 (Li), MoO3 (P), Na2O (Li), Nb2O5 (P), Sb2O5 (P), SiO2 (P), SnO2 (P), SrO (Li), Ta2O5 (P), TiO2 (P), V2O5 (P), ZrO2 (P)\n",
+      "stderr": ""
+    }
+  },
+  "lit_matches_count": 279
+}

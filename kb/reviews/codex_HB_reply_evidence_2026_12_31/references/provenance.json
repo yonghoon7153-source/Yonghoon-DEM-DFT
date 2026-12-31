@@ -1,0 +1,414 @@
+{
+  "pin": "fc73cc0aba756de6e879b4c5315a4ab2e6ec2734",
+  "branch": "claude/friendly-meitner-lldvar",
+  "remote_ancestor_verified_against": "af0ff964fa282d87fe44c8afed9e7244182b0fe9",
+  "review_bytes": {
+    "db/inputs/cascade_metal_site_2026_12_29/SHA256SUMS": {
+      "blob": "5a848c9b9677b804dfc12aabdb65671aaa0c7d16",
+      "sha256": "2352fa479bd29a989185a3096c72bfc2b979ad7ed6ac4012c5596e60d2b6a60c",
+      "bytes": 308
+    },
+    "db/inputs/cascade_metal_site_2026_12_29/cells.json": {
+      "blob": "c83cba87e71b5acbf64536aa97f2d66b30e94c97",
+      "sha256": "2575c35302f38f61c074bea871e04cb4b3954b973f8c22a7d65ae920ec6b9268",
+      "bytes": 14785
+    },
+    "db/inputs/cascade_metal_site_2026_12_29/door.json": {
+      "blob": "b13e7a70dcf7536a4da562999d50a526ec3948ad",
+      "sha256": "e0e0db20e98b43f3f3a4eba73701d9ab7bbd34011a0ed4d51e18e68305f9d445",
+      "bytes": 8336
+    },
+    "db/inputs/cascade_metal_site_2026_12_29/rules.json": {
+      "blob": "e28b1129f0bbd5b28a3311502f4d8f6b09c8847a",
+      "sha256": "95bc9fac26915a8c2ae54d158d2907e3885cbf3dc6f57eb24851c174bac779a1",
+      "bytes": 295
+    },
+    "db/inputs/cascade_metal_site_2026_12_29/starts.json": {
+      "blob": "a691a6c9fa763023765fad41f68bef939160c57d",
+      "sha256": "3e21183b24dce6280ff5401d246d7545ee26a6096625f38e87e5b6b28e2d8e8d",
+      "bytes": 895187
+    },
+    "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json": {
+      "blob": "83fcba1f8ef052c77dfa65509e56d12bbebf238d",
+      "sha256": "55d33af04603b555a2a0582f493d864182c6412e03176daba95a2b1cb88e1ccf",
+      "bytes": 49417
+    },
+    "db/properties/cascade_metal_site_dft_prereg_2026_12_29.json": {
+      "blob": "25fb3e0c15a72c932f676ff887d2dcc01f42fddc",
+      "sha256": "ef9bf6aadc92079105b1c1975cf5f104fcc4d3eb7aa99cf4d0b6b80fbe30085d",
+      "bytes": 31281
+    },
+    "db/properties/cascade_metal_site_gauge_reading_2026_12_30.json": {
+      "blob": "f43bb91cfd62d5f1ef71cd9979953c9c3bb08ac3",
+      "sha256": "dbf4bcff871f185fafc7d4040922d23e78e7de400facc6bc39a314a29d922d4b",
+      "bytes": 3476
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/SHA256SUMS": {
+      "blob": "4b80503ce4a6023a9d2934b81edd4f9aa014ee9a",
+      "sha256": "a2a4d9a845d80d4504cc478e54ef41664c473d99f37bb22f0552e6fe66a8bc6c",
+      "bytes": 4305
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/cost.jsonl.gz": {
+      "blob": "28260d84d3075bf965db0e746064e58090933717",
+      "sha256": "4ed3c485d27022f7f577d6fcb63f099560b6c760300cccc5b8b31fbbf7c82dbe",
+      "bytes": 1473
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft.jsonl.gz": {
+      "blob": "35f5db7453b2ea613d6438b8f4f09300253e55f3",
+      "sha256": "8c6d6efd1110d15b75a8dc2fa0e59263f333db2560bc521f282206c2c8ee06c7",
+      "bytes": 11917
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li2S__p0/x.in.gz": {
+      "blob": "588283e2fa253402a2b3e641ee82d3d938c7e4ed",
+      "sha256": "68172b50be4a055d3ef9bbc232f23c4bc89f3b989c8b99f780f88ccb5c8debd8",
+      "bytes": 457
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li2S__p0/x.out.gz": {
+      "blob": "347b9a2293410601b4600a34cb84d6a1e6c3be9f",
+      "sha256": "73fcd884914cfaace0e0c11228104b5fc8b1928bf21e5bd661cc4e1d9aae2bc9",
+      "bytes": 3615
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__kd/x.in.gz": {
+      "blob": "afaf8ba48bcde3366129b750fd7e10d2ac28b4dd",
+      "sha256": "f739a188ddbcd847a9c8d5b45aab65c6252afdcfc9cfa6ce981c9233ed301347",
+      "bytes": 1364
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__kd/x.out.gz": {
+      "blob": "f7b31fe397441f6f69081a5b7ea3eb90bb922b95",
+      "sha256": "409f18af92125ee930eeb38823786537053f3f4763c219615736909be07ccfb7",
+      "bytes": 12046
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__s0/x.in.gz": {
+      "blob": "29a51a21b092d0965061cbe39873a2dd29a21118",
+      "sha256": "d00212e95ffc21adb0618de24ceafc2c480f545108bd6e46f2c2fa4a9234b214",
+      "bytes": 1357
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__s0/x.out.gz": {
+      "blob": "6e106a7a63fd5dc62eaae011e5815c89f4b5d911",
+      "sha256": "8c431064e2eff200b76cb7fcd464d6cfadd7d12f533ceb2d60385e65a73b686d",
+      "bytes": 7942
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__s1/x.in.gz": {
+      "blob": "781d8530c5df7012d7b746d3fcb4db9b946f778f",
+      "sha256": "efa88715f551b8d99c8ad067cd9b1e52128eeb797eaa63ede7e555d0de793147",
+      "bytes": 1379
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__s1/x.out.gz": {
+      "blob": "fa6f16db3ba4758a1d63dcfec2fb1e4b83ee0199",
+      "sha256": "9670136cc60ec5e270e8da45aba25ec8237e5c7972e34f2f882d264cc6145ad9",
+      "bytes": 7860
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__s2/x.in.gz": {
+      "blob": "00be3bc50999a5280578fd4c06305d45679eb98e",
+      "sha256": "c4a22cae45739138610dcdc4a83b82d9ffb76b00bb340bec0230c893fd40d9b3",
+      "bytes": 1357
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__s2/x.out.gz": {
+      "blob": "d44322a8659ab5114ceac8e8f51733f282d78f75",
+      "sha256": "e3c7294c40b036746ec26d3d8a4dfc3fb5c3800e816fd4d4da11865db158f199",
+      "bytes": 7927
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__x0/x.in.gz": {
+      "blob": "47cd3054269d76a4dd62bc8069acf3bbb68a4420",
+      "sha256": "9a4dcb1162dbbfa81cd196ffae621f8914e2a0bd36a83f3485a6bcad39471518",
+      "bytes": 1396
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__x0/x.out.gz": {
+      "blob": "6306de1f15a5c1c73d6ec9839e2310e389fd653d",
+      "sha256": "93be00c0be25b4bd5f7447a9fc98bcd3875c38e9504eff3a2b13521122c53591",
+      "bytes": 24642
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__x1/x.in.gz": {
+      "blob": "a4fc449512ecb8032cc1989bd9bb3dd1522fd96a",
+      "sha256": "efd13b5a37177bed52721bf847a423bab36424d62e61c588639e07783fa5f554",
+      "bytes": 1396
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/Li7__x1/x.out.gz": {
+      "blob": "5c7974062bde489f77b1b2bf4bf885e08c183b1e",
+      "sha256": "0a8ae24d4af6f52c9ab57258a977839c310e0c737bf0e21cb45a5e5907133fa0",
+      "bytes": 24657
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p0/x.in.gz": {
+      "blob": "410d0b99c1a812e05240816d2d4bbc6f9870d0d8",
+      "sha256": "f357f62a974316e46dcda76bbacb49fd80691aa43804f52b153ec4154b32b113",
+      "bytes": 438
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p0/x.out.gz": {
+      "blob": "7cf67e6152f0add5cee5d26e7c47a5217b02735a",
+      "sha256": "6c84a4f22b8804435673e8a7a4cf73f315d1da70d6a579b5638199c1434b3f02",
+      "bytes": 3549
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p1/x.in.gz": {
+      "blob": "62fc5dc9ebe67ad87eaf278cf76a9550b6470f90",
+      "sha256": "9e39aa4d70767d3e3bbbdff122f382826e8afa0d0d2a3cd537d3286df7b197ac",
+      "bytes": 437
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p1/x.out.gz": {
+      "blob": "d16da5d2baf283d5c8b0585cc45170a685f4365d",
+      "sha256": "23adca3bff0fb015f3b453e12d7e6d065eef971ffe6639e13f8b946d7101c654",
+      "bytes": 3534
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p2/x.in.gz": {
+      "blob": "2ad891c43e9b2d4ba85442ce1c46bb1485ea87f8",
+      "sha256": "ef1573ac69bbd584bfb2b9cb49f3a9b6ea3ad1148ebd055446f05b2bfbd4a4bf",
+      "bytes": 438
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p2/x.out.gz": {
+      "blob": "9a521a78943b89a2144eda8d4f93dbfef9a37c85",
+      "sha256": "d5c75a80245bbe1d262cbb07124d03b414de33e1f9d7d09f632eb60accf39a0c",
+      "bytes": 3565
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p3/x.in.gz": {
+      "blob": "4d191f979e91fff3e2d5adee9f8cc3e445aab96e",
+      "sha256": "3270862022ae63449b4518d5354dbff0b6f8eeb128c296b7e403f6babf8fb6e7",
+      "bytes": 436
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p3/x.out.gz": {
+      "blob": "a05e1eea877028e79f7ded073aa911ca3e63a9e5",
+      "sha256": "aa7c27a757dd2fedf02e9bdb45c27acfe7da09f39e5411ecd35112d15124fb99",
+      "bytes": 3539
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p4/x.in.gz": {
+      "blob": "9baae68567d780223cc12014edc4ed859b74d2e8",
+      "sha256": "929e473f3fe0dbbae23a2b331fd7d3f8702ee9c909c390436d411c3243214e43",
+      "bytes": 437
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p4/x.out.gz": {
+      "blob": "3575b2efbb9bfe3679e9b09c174aa55ddf941d1c",
+      "sha256": "230eef55ceda1037821fb226671657f65e1832f632e25cefe4c8981d5ca45161",
+      "bytes": 3571
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p5/x.in.gz": {
+      "blob": "900c04f2b7b608daadf5e4ede321023109ac0109",
+      "sha256": "3d74652ae1a859db04d17623fe10445b55a0e561a304d36f18dba0654d970631",
+      "bytes": 437
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p5/x.out.gz": {
+      "blob": "f6d9e36c21a67c958b344de66773144e597de418",
+      "sha256": "c9c596f5cb54d3377d274605c4bc7bf2d4e71b3f95677b73fc1a815642eb074c",
+      "bytes": 3573
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p6/x.in.gz": {
+      "blob": "a7eb806c1c677ff1bcd4e32b4d21b4e0a27bf7f1",
+      "sha256": "cdeabd55cd27597ed834e8171698886a6fd34b49925438d308de16fa140efb05",
+      "bytes": 437
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/LiCl__p6/x.out.gz": {
+      "blob": "1252431b0e467078e1102064e5a47d2e31db9047",
+      "sha256": "de88d60f5827f11a46b81fe6e874242584e84ad76deeea3c079f4bafa7bf4b4b",
+      "bytes": 3506
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/beta__x0/x.in.gz": {
+      "blob": "7a5a8aacce0d3913ffff5908a5759424c9abfd5a",
+      "sha256": "357343483d6986b30d97b87b7566a4e6ad76d1bae35d71893b8a83e23366236a",
+      "bytes": 1047
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/beta__x0/x.out.gz": {
+      "blob": "b6c460f035177d0ad2a2fa0ca415491f00ba5542",
+      "sha256": "57250f7931ed8e4fd5e1920fd42351c526cce3d6402c5b7aa3f4dd3eca792664",
+      "bytes": 97564
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/beta__x1/x.in.gz": {
+      "blob": "18b0080e26d65f8bfa3707397255c7cd4a67705e",
+      "sha256": "29fba123e9274994efb43387f6f13d09c85210de57eef1fcf06027e891d911c9",
+      "bytes": 1061
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/beta__x1/x.out.gz": {
+      "blob": "8b55fe2ba7096413151e334f52dc352bd22b1c03",
+      "sha256": "77c89f6368fe4b3eff1cfc37693aa27ba0c223c35521e601b9e3ce4065fda5d6",
+      "bytes": 30582
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__kd/x.in.gz": {
+      "blob": "75d4ab91590e503ead6cbbd55b7ec7a297ccb255",
+      "sha256": "f9572a0288ed67074324a826621a95f2d552c64acab0f601cdbb8af0e0d0ccee",
+      "bytes": 1312
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__kd/x.out.gz": {
+      "blob": "570dd49f7a2bc60e42a68020ab7bf5a433d7164c",
+      "sha256": "182c5a3f451d9e2257e0a562d6efa7b2e6a19166c1d54f622e8f55ea455401ca",
+      "bytes": 12001
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__s0/x.in.gz": {
+      "blob": "e2dd18cbc8154021b6f3811236081f8e0b0aa36e",
+      "sha256": "9cbbf1837fe443f5ced54963f6fd69eff3dca0c39fd2c132ae7a24b5622f2bfc",
+      "bytes": 1311
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__s0/x.out.gz": {
+      "blob": "776d3e8e205535430e0f3fad161f1ab70f279281",
+      "sha256": "bbe2a7e89dc371f1544bf690674ebeaa63843392b25eab89e390c9140fe1006f",
+      "bytes": 7785
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__s1/x.in.gz": {
+      "blob": "2a94115799ed1f71cfbb7d5bf0ded0133d6dcf11",
+      "sha256": "3a1147b2bbd1c80619de8335eaa1b6af499964a1ba1213068d68de6e6d831c2b",
+      "bytes": 1334
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__s1/x.out.gz": {
+      "blob": "6b10ba130e40497864956bc3dbf82f69a8a8fcbf",
+      "sha256": "ba06da5e0e1ba9ebb46020438ee30612d401df3f54fad89ef34d342058565e5e",
+      "bytes": 7585
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__s2/x.in.gz": {
+      "blob": "e9e6860ff01a5e6080031d7eb34a2079cf801ce9",
+      "sha256": "e2698e1e16c6279fb51ed87a0e90ac7b6fa17d0a3a7684afaca341ffcdbf0561",
+      "bytes": 1338
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__s2/x.out.gz": {
+      "blob": "11eca01dd4fa5b01f5939e107ba0a717041cc628",
+      "sha256": "aab06949e94537ba1997b6701da944750e0e5247996e5975fd7764ec9ba5a404",
+      "bytes": 7972
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__x0/x.in.gz": {
+      "blob": "a067475fa7bf79606bcb3c55c3317342035ebc1d",
+      "sha256": "fe5ef84e5fee395ac9ff31196e158d421baeae263daf087cd776e3b72c574d95",
+      "bytes": 1349
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__x0/x.out.gz": {
+      "blob": "31cfeff0b3543730a48f96f9eec40c04ee7a0395",
+      "sha256": "fd0ff34f4553e8e444b9a8053ddb12f6383573990045ca076301603476bab012",
+      "bytes": 23895
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__x1/x.in.gz": {
+      "blob": "f047fff48eb90ddc5291dd2b4e66a20ab3cd9985",
+      "sha256": "0d53fc964015ee54d2672fea980604b5c92958351223ed4a818e5c60dde33292",
+      "bytes": 1375
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/dft/host__x1/x.out.gz": {
+      "blob": "44cd4b6b7f6e7db0cbf93b1a16ee201a0f6049a7",
+      "sha256": "2904b9a54f542d94d4d52258858fa75658056d558fb0cfa778fa89f0ad8c53c4",
+      "bytes": 24382
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/rules.json": {
+      "blob": "e28b1129f0bbd5b28a3311502f4d8f6b09c8847a",
+      "sha256": "95bc9fac26915a8c2ae54d158d2907e3885cbf3dc6f57eb24851c174bac779a1",
+      "bytes": 295
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/run.json": {
+      "blob": "6b102f7d29465301c6ac82fd1f98d0c0520f3eb7",
+      "sha256": "1380ab15b76ca71b7efe640ce81bebcec2182440e8d0daa6f0e65856da4de15c",
+      "bytes": 2644
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/state.json": {
+      "blob": "c31270b0f61b39f32358965b38f778bd44548295",
+      "sha256": "ba1a9efed64920c7b254af6e6d291702e18f6aedc03a79d6bff9a4a2478a3640",
+      "bytes": 199
+    },
+    "db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901/uma.jsonl.gz": {
+      "blob": "aa298b5c2a9e41252549ca65ad17725346165ed3",
+      "sha256": "03cabff229e00dbcf75a692a6d950de9644234670af753a4f4d8c08e91509bdc",
+      "bytes": 826880
+    },
+    "kb/reviews/claude_HA_repro_2026_12_29/ladder_model.npz": {
+      "blob": "a4a29adcc9a59db3118159ad9223bc31b4a3125a",
+      "sha256": "50e9bee314e6eae796b7c3eaaa714540858aa4e49feb2454b8c7ad1ddc1dab44",
+      "bytes": 49635
+    },
+    "kb/reviews/claude_HA_repro_2026_12_29/repro_ladder.py": {
+      "blob": "9053619ef6f31c18e5de8aeee8545cdaf898b01b",
+      "sha256": "b31e1f98a7a9a84b01c2776d16ae1aa33e4db2f1a40ed4e26fccc158a2b2e22b",
+      "bytes": 10233
+    },
+    "kb/reviews/claude_HA_repro_2026_12_29/repro_read.py": {
+      "blob": "5065be4d8af0af5cff5c01b74160242b046c220e",
+      "sha256": "84968eadd23d1cf907bc45fb73225198ba7b5cba620ecdd860b71d12c310b236",
+      "bytes": 13948
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/README.md": {
+      "blob": "b7b584c52f85d06820511bf4a93ca30187215a9c",
+      "sha256": "d645c9b4efc5ad82f47f76fc00ed9dde4f6fcd4127ee8f340dadb6d7b9d93b19",
+      "bytes": 1809
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/SHA256SUMS": {
+      "blob": "718fedbb8743156116f1d4ea21ceaf932a71346d",
+      "sha256": "37166c8dcd1f6dab69070a429d0f29d8b3ffa6cf30b5bce21768a89b11124413",
+      "bytes": 579
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/arrangement_bound.out": {
+      "blob": "9ebbc607609685e309bb16db6115be5c4efd2252",
+      "sha256": "4daf602ac15f84ff88cdf910005f5234df9eac5a348cdfb70b48a759c0fc8e24",
+      "bytes": 976
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/arrangement_bound.py": {
+      "blob": "2eeedca790ab3ebe745ad753787929e1717cb8af",
+      "sha256": "51a52e2f5220edfcfd2ee5918d6d0e711490e5f8df39718283c90d4e52803d28",
+      "bytes": 5555
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/arrangement_scale.out": {
+      "blob": "fbb27ba312728e1e740493eda98eb7fd6ab02960",
+      "sha256": "8d7402f2ec14af2706636e1febcea8c5df786aa3d8ac88bfce8a1b565ab859c0",
+      "bytes": 1048
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/arrangement_scale.py": {
+      "blob": "dbea694925b0aaee42bc4fdcfccd00c695f740e9",
+      "sha256": "42144e44fae22c437ff1a8b536958336a3d3e24fc058e155e0ed0e42398f93ff",
+      "bytes": 3709
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/reread.out": {
+      "blob": "073fec1eabeb9ac73242fa4f3cced2d679e6dcc7",
+      "sha256": "f656c4291a3bf526afd52fe775b59f82cc1cefb9c351ae91e0158a836015a20e",
+      "bytes": 1117
+    },
+    "kb/reviews/claude_HB_repro_2026_12_30/reread.py": {
+      "blob": "c19d7b1edcf920c6535d53748cfb4c6eaf98eead",
+      "sha256": "aa682ffe1aa5449d3db621ac57d0e74c9c14e4b01ec20ad90e808067ab8def94",
+      "bytes": 4886
+    },
+    "tools/doping/li2s_orbits.py": {
+      "blob": "b0b8dc69e400c05c53ff751d6b9a9e3ff1a6e3aa",
+      "sha256": "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095",
+      "bytes": 50375
+    },
+    "tools/doping/li2s_screen.py": {
+      "blob": "3d711b902d92d2e1446d6fd1eec91c7f37d5bc88",
+      "sha256": "5b5ee674f88871329af1ccb72301a32ec18d4419255e2927db2f854e3618fa7b",
+      "bytes": 552292
+    },
+    "tools/doping/li2s_stage0_run.py": {
+      "blob": "7a73e40f354ff029ac12b7fe620f4d01da518a43",
+      "sha256": "ba7c2888509ba01f537c8162156395e44dc41433e87492d0f50170983e2e98bb",
+      "bytes": 388711
+    },
+    "tools/doping/metal_site.py": {
+      "blob": "b82b7be70fb705cd0f75742111523cee291da8db",
+      "sha256": "ce8857d2d4ac6a4cd326907e050f502648c4b5bce954cda71d7f12836860bc02",
+      "bytes": 237282
+    },
+    "tools/sei/build_neb_inputs.py": {
+      "blob": "fb35e7a7177a55af65e29ec849c2b4f4c7c39db0",
+      "sha256": "40306eaea0ed76d733d9fd46c8c9cff920bdc71f79de9d1107385433e1200163",
+      "bytes": 133783
+    },
+    "tools/sei/electronic_class.py": {
+      "blob": "de06193374b6a96d458295f972b72f7a7e29119f",
+      "sha256": "fbf62b7ec9744fed9309d9684901e1ee2e4bb40904cb91c3ec4994fc3cf7a464",
+      "bytes": 4529
+    }
+  },
+  "excerpt_only": {
+    "kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md": {
+      "blob": "e113f185c4e9ee62a0c16b453ef3af6ec2ad4ae6",
+      "lines": "86-165"
+    },
+    "db/governance/decisions.json": {
+      "blob": "f5c96b37ff21302cf05013303743ef9e751c2aa4",
+      "selection": [
+        "D-2026-12-29-cascade-metal-site-dft",
+        "D-2026-12-29-cascade-metal-site-dft-amend1"
+      ]
+    },
+    "tools/doping/metal_site_gabia.sh": {
+      "blob": "e4a266d9f9db590031eb29019e82ca556492d680",
+      "sha256": "c5cc9f259962144e1cbafd8909737412a8e07ac05e4182d525c330caba2c09e1",
+      "bytes": 15144,
+      "lines": "97-107"
+    }
+  },
+  "prompt_sha256": "6b0edf8efd8307ccdcf9f08cd3d2f05280de9ef7668ac9abb4cd9f407e6832d0",
+  "not_needed_for_reading": {
+    "db/structures/comp1_V0_k444.xyz": {
+      "blob": "d9f2a77a5a64f4330becfa80ea034d142b044e58",
+      "sha256": "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332",
+      "bytes": 3136
+    }
+  }
+}

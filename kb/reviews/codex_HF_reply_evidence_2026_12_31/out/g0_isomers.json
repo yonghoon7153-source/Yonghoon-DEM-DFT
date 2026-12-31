@@ -1,0 +1,590 @@
+{
+  "citation": "Zhang et al. https://doi.org/10.1002/qua.26886. Main Fig 1; SI Fig S1 and Table S9.",
+  "method": "3 O neighbors identify the carbonyl carbon. Assign each F to its unique nearest C. No calculation of potentials.",
+  "same_numeric_targets": true,
+  "reviewed_connectivity": {
+    "fec": [
+      0,
+      1
+    ],
+    "mfdmc": [
+      0,
+      1
+    ],
+    "dfdmc": [
+      1,
+      1
+    ],
+    "tfdmc": [
+      1,
+      2
+    ]
+  },
+  "affected": [
+    "g0_dfdmc__z1",
+    "g0_dfdmc__z2",
+    "g0_dfdmc__ze1",
+    "g0_dfdmc__ze2",
+    "g0_tfdmc__z1",
+    "g0_tfdmc__z2",
+    "g0_tfdmc__ze1",
+    "g0_tfdmc__ze2"
+  ],
+  "rows": [
+    {
+      "id": "g0_fec__z1",
+      "charge": 0,
+      "sealed_sha256": "3143d7a3c994bf550816901dfb0b56d179d0d88885fe3474e66d9b2da96e3bd8",
+      "counts": {
+        "O": 3,
+        "C": 3,
+        "F": 1,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.371085,
+          2.367166
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "3": [],
+        "4": [
+          5
+        ]
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "O=C1OC[C@@H](F)O1"
+    },
+    {
+      "id": "g0_fec__ze1",
+      "charge": -1,
+      "sealed_sha256": "c34c91742c1096500fc1890dcb6ed818784ab64d9013a96ae6961e25f2dab89b",
+      "counts": {
+        "O": 3,
+        "C": 3,
+        "F": 1,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.418201,
+          2.375235
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "3": [],
+        "4": [
+          5
+        ]
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "O=C1OC[C@@H](F)O1"
+    },
+    {
+      "id": "g0_fec__ze2",
+      "charge": -1,
+      "sealed_sha256": "850133f78ee90ad2e24550ca6ff06dbef2723796257df0c29acdaf2d30c0bfd1",
+      "counts": {
+        "O": 3,
+        "C": 3,
+        "F": 1,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.414229,
+          2.391323
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "3": [],
+        "4": [
+          5
+        ]
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "O=C1OC[C@@H](F)O1"
+    },
+    {
+      "id": "g0_mfdmc__z1",
+      "charge": 0,
+      "sealed_sha256": "25e65f11085a41b125d950a6adcf9426dec3959b433ebc523a7f4120f675e6db",
+      "counts": {
+        "F": 1,
+        "C": 3,
+        "O": 3,
+        "H": 5
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.375303,
+          2.883414
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0
+        ],
+        "6": []
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "FCOC(=O)OC"
+    },
+    {
+      "id": "g0_mfdmc__z2",
+      "charge": 0,
+      "sealed_sha256": "0645739031daccd4387543c4b7aaa5311e06dc921ffc56f68ec15262887ccaa0",
+      "counts": {
+        "F": 1,
+        "C": 3,
+        "O": 3,
+        "H": 5
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.365511,
+          3.427205
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0
+        ],
+        "6": []
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "FCOC(=O)OC"
+    },
+    {
+      "id": "g0_mfdmc__ze1",
+      "charge": -1,
+      "sealed_sha256": "2bda276d5c179292da8a7ea96eae2fee984f192e184779bd0045c6dbc6b69d9b",
+      "counts": {
+        "F": 1,
+        "C": 3,
+        "O": 3,
+        "H": 5
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.417986,
+          2.932844
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0
+        ],
+        "6": []
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "FCOC(=O)OC"
+    },
+    {
+      "id": "g0_mfdmc__ze2",
+      "charge": -1,
+      "sealed_sha256": "a66b76dc2f9b7ac461a86db140de09288a9682211d1a1ccbea0ede00fef6979c",
+      "counts": {
+        "F": 1,
+        "C": 3,
+        "O": 3,
+        "H": 5
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.419595,
+          3.024263
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0
+        ],
+        "6": []
+      },
+      "observed": [
+        0,
+        1
+      ],
+      "reference": [
+        0,
+        1
+      ],
+      "same": true,
+      "generator_SMILES": "FCOC(=O)OC"
+    },
+    {
+      "id": "g0_dfdmc__z1",
+      "charge": 0,
+      "sealed_sha256": "257803e2e653e3c1112c10a0bd5bdf75588bca2ee5b3f9c3639828dc2acce4fe",
+      "counts": {
+        "F": 2,
+        "C": 3,
+        "O": 3,
+        "H": 4
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.348366,
+          2.881203
+        ],
+        [
+          1.343993,
+          3.394373
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2
+        ],
+        "7": []
+      },
+      "observed": [
+        0,
+        2
+      ],
+      "reference": [
+        1,
+        1
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_dfdmc__z2",
+      "charge": 0,
+      "sealed_sha256": "a49ddbf569352ae32abb72a7fefc39636f5423b10b4fea13f29aa4bf9fa64842",
+      "counts": {
+        "F": 2,
+        "C": 3,
+        "O": 3,
+        "H": 4
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.34927,
+          2.901618
+        ],
+        [
+          1.34245,
+          3.428387
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2
+        ],
+        "7": []
+      },
+      "observed": [
+        0,
+        2
+      ],
+      "reference": [
+        1,
+        1
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_dfdmc__ze1",
+      "charge": -1,
+      "sealed_sha256": "bb79cf6bd00c1d46f9acd48ee40ca69b54688d362d72f15a74cc0be8febd9f61",
+      "counts": {
+        "F": 2,
+        "C": 3,
+        "O": 3,
+        "H": 4
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.385909,
+          3.122591
+        ],
+        [
+          1.378019,
+          3.464696
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2
+        ],
+        "7": []
+      },
+      "observed": [
+        0,
+        2
+      ],
+      "reference": [
+        1,
+        1
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_dfdmc__ze2",
+      "charge": -1,
+      "sealed_sha256": "2189ccbe63ece237bb77d676067fdea9a6c280ea1064c4fcb1a0f34b614f6d7d",
+      "counts": {
+        "F": 2,
+        "C": 3,
+        "O": 3,
+        "H": 4
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.387725,
+          3.377237
+        ],
+        [
+          1.388892,
+          3.386304
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2
+        ],
+        "7": []
+      },
+      "observed": [
+        0,
+        2
+      ],
+      "reference": [
+        1,
+        1
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_tfdmc__z1",
+      "charge": 0,
+      "sealed_sha256": "6cb260fe98b5a9994ecefe51e46e42a6b9fad61768dcefc22e0d72ff8aa694a3",
+      "counts": {
+        "F": 3,
+        "C": 3,
+        "O": 3,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.326104,
+          2.771691
+        ],
+        [
+          1.325562,
+          2.760407
+        ],
+        [
+          1.326278,
+          3.420697
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2,
+          3
+        ],
+        "8": []
+      },
+      "observed": [
+        0,
+        3
+      ],
+      "reference": [
+        1,
+        2
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_tfdmc__z2",
+      "charge": 0,
+      "sealed_sha256": "bb06245df0c9a19dba8b4cabc2fc013761fcabf614087bcf0e4b1af7b1c1436e",
+      "counts": {
+        "F": 3,
+        "C": 3,
+        "O": 3,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.326909,
+          2.78636
+        ],
+        [
+          1.330177,
+          2.840958
+        ],
+        [
+          1.326483,
+          3.433253
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2,
+          3
+        ],
+        "8": []
+      },
+      "observed": [
+        0,
+        3
+      ],
+      "reference": [
+        1,
+        2
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_tfdmc__ze1",
+      "charge": -1,
+      "sealed_sha256": "6ce15cf0fb756ed107cb2c9226ffcdaea8c478c1a88352758eece822714f1cc8",
+      "counts": {
+        "F": 3,
+        "C": 3,
+        "O": 3,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.326104,
+          2.727874
+        ],
+        [
+          1.325562,
+          2.810011
+        ],
+        [
+          1.326278,
+          3.423919
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2,
+          3
+        ],
+        "8": []
+      },
+      "observed": [
+        0,
+        3
+      ],
+      "reference": [
+        1,
+        2
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)(F)OC(=O)OC"
+    },
+    {
+      "id": "g0_tfdmc__ze2",
+      "charge": -1,
+      "sealed_sha256": "3cf85f70dff4afef6ff7f6a965b9bd073568776229586aae6e92f847b4dd29dd",
+      "counts": {
+        "F": 3,
+        "C": 3,
+        "O": 3,
+        "H": 3
+      },
+      "CF_nearest_and_nextC_A": [
+        [
+          1.326104,
+          2.819937
+        ],
+        [
+          1.325562,
+          2.715203
+        ],
+        [
+          1.326278,
+          3.421684
+        ]
+      ],
+      "CF_sites_by_C_0based": {
+        "1": [
+          0,
+          2,
+          3
+        ],
+        "8": []
+      },
+      "observed": [
+        0,
+        3
+      ],
+      "reference": [
+        1,
+        2
+      ],
+      "same": false,
+      "generator_SMILES": "FC(F)(F)OC(=O)OC"
+    }
+  ]
+}

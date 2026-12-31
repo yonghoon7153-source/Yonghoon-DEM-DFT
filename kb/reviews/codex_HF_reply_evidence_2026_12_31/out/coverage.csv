@@ -1,0 +1,21 @@
+species,n,n_atoms,n_ions,kinds,ts,o,sites_without_ts,ts_but_no_o,ref
+g0_fec,3,10,0,z:3,,,,,False
+g0_mfdmc,4,12,0,z:4,,,,,False
+g0_dfdmc,4,12,0,z:4,,,,,False
+g0_tfdmc,4,12,0,z:4,,,,,False
+na_ec,10,11,1,b:3 o:2 p:1 t:4,c1:2 e1:2,c1:1 e1:1,,,True
+na_fec,16,11,1,b:4 o:3 p:1 t:8,c1:1 c2:1 e1:2 e2:1 f:3,e1:1 e2:1 f:1,,c1 c2,True
+na_pc,23,14,1,b:5 o:4 p:2 t:12,c1:3 c2:3 e1:3 e2:3,c1:1 c2:1 e1:1 e2:1,,,False
+na_emc,20,16,1,b:6 o:2 p:4 t:8,c1:1 c2:1 e1:3 e2:3,e1:1 e2:1,,c1 c2,True
+na_dmc,14,13,1,b:4 o:2 p:2 t:6,c1:1 c2:1 e1:2 e2:2,e1:1 e2:1,,c1 c2,False
+na_vc,9,9,1,b:2 o:2 p:1 t:4,c1:1 e1:3,c1:1 e1:1,,,False
+na2_pf6,7,9,2,o:1 p:2 t:4,f4:2 f6:2,f6:1,f1 f2 f3 f5,f4,False
+na3_pf6_2,8,17,3,o:2 p:2 t:4,f5:2 f6:2,f5:1 f6:1,f1 f10 f11 f12 f2 f3 f4 f7 f8 f9,,False
+li_ec,9,11,1,b:3 o:2 p:1 t:3,c1:2 e1:1,c1:1 e1:1,,,False
+li_fec,21,11,1,b:6 o:5 p:1 t:9,c1:1 c2:2 e1:1 e2:2 f:3,c1:1 c2:1 e1:1 e2:1 f:1,,,False
+bare_ec,2,10,0,b:1 p:1,,,,,False
+bare_fec,3,10,0,b:2 p:1,,,,,False
+bare_pc,4,13,0,b:2 p:2,,,,,False
+bare_emc,4,15,0,b:2 p:2,,,,,False
+bare_dmc,4,12,0,b:2 p:2,,,,,False
+bare_vc,2,8,0,b:1 p:1,,,,,False

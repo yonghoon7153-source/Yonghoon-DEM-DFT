@@ -1,0 +1,336 @@
+raw values.json exists: True
+
+================================================================================
+0. BASIC COUNTS & CONSISTENCY CHECKS
+================================================================================
+Total oxides: 36, unique metals: 35, duplicated metals: {'Cr': 2}
+Seen (excluded from V1/V3/V4/V5, n=7): ['BaO', 'CaO', 'Ga2O3', 'GeO2', 'HfO2', 'Na2O', 'SnO2']
+Judged (unseen, n=29): ['Ag2O', 'Al2O3', 'B2O3', 'CoO', 'Cr2O3', 'CrO3', 'Cu2O', 'Fe2O3', 'Gd2O3', 'In2O3', 'La2O3', 'MgO', 'MnO', 'MoO3', 'Nb2O5', 'Nd2O3', 'NiO', 'Sb2O5', 'Sc2O3', 'SiO2', 'Sm2O3', 'SrO', 'Ta2O5', 'TiO2', 'V2O5', 'WO3', 'Y2O3', 'ZnO', 'ZrO2']
+Cross-check reading vs oxides.csv vs own.json mismatches (>0.02 meV): 0 []
+Undoped host reaction energy: Li0.5NiO2 = -619.419 meV/atom, Li metal = -541.494 meV/atom
+
+================================================================================
+1. SENTENCE A AUDIT (29 vs 36, %, k/n scaling, shaking, stoichiometry)
+================================================================================
+  [JUDGED 29 | Li0.5NiO2] O_share meV: min=11.43 (SrO), med=44.05, max=62.52 (Nb2O5)
+      % of host: min=1.85%, med=7.11%, max=10.09%  | rounded: 2/7/10%
+      per O (meV/atom/O): min=10.81, med=12.61, max=18.70 | hold1x min=1.000, hold2x min=1.000
+  [JUDGED 29 | Li metal ] O_share meV: min=12.61 (MgO), med=51.23, max=100.58 (Ta2O5)
+      % of host: min=2.33%, med=9.46%, max=18.57%  | rounded: 2/9/19%
+      per O (meV/atom/O): min=9.06, med=17.60, max=20.12 | hold1x min=1.000, hold2x min=1.000
+  [SEEN 7    | Li0.5NiO2] O_share meV: min=11.43 (BaO), med=22.69, max=46.37 (Ga2O3)
+      % of host: min=1.85%, med=3.66%, max=7.49%  | rounded: 2/4/7%
+      per O (meV/atom/O): min=11.34, med=11.43, max=15.46 | hold1x min=1.000, hold2x min=1.000
+  [SEEN 7    | Li metal ] O_share meV: min=16.31 (CaO), med=26.26, max=50.89 (Ga2O3)
+      % of host: min=3.01%, med=4.85%, max=9.40%  | rounded: 3/5/9%
+      per O (meV/atom/O): min=13.13, med=17.48, max=17.91 | hold1x min=1.000, hold2x min=1.000
+  [ALL 36    | Li0.5NiO2] O_share meV: min=11.43 (BaO), med=40.90, max=62.52 (Nb2O5)
+      % of host: min=1.85%, med=6.60%, max=10.09%  | rounded: 2/7/10%
+      per O (meV/atom/O): min=10.81, med=12.57, max=18.70 | hold1x min=1.000, hold2x min=1.000
+  [ALL 36    | Li metal ] O_share meV: min=12.61 (MgO), med=37.82, max=100.58 (Ta2O5)
+      % of host: min=2.33%, med=6.98%, max=18.57%  | rounded: 2/7/19%
+      per O (meV/atom/O): min=9.06, med=17.59, max=20.12 | hold1x min=1.000, hold2x min=1.000
+
+  --- k (oxygen count out of 20 S) & n (metal count) scaling ---
+  k=1 (1/20 = 5% of S): count=11 (seen=3, judged=8)
+     cathode O_share: 11.43..12.61 (med 12.30), pct host: 1.85..2.04%
+     Li_met  O_share: 12.61..17.69 (med 17.48), pct host: 2.33..3.27%
+     species: [('Ag2O', 'Li', 'n=2,q=1,N=52'), ('BaO', 'Li', 'n=1,q=2,N=51'), ('CaO', 'Li', 'n=1,q=2,N=51'), ('CoO', 'Li', 'n=1,q=2,N=51'), ('Cu2O', 'Li', 'n=2,q=1,N=52'), ('MgO', 'Li', 'n=1,q=2,N=51'), ('MnO', 'Li', 'n=1,q=2,N=51'), ('Na2O', 'Li', 'n=2,q=1,N=52'), ('NiO', 'Li', 'n=1,q=2,N=51'), ('SrO', 'Li', 'n=1,q=2,N=51'), ('ZnO', 'Li', 'n=1,q=2,N=51')]
+  k=2 (2/20 = 10% of S): count=6 (seen=3, judged=3)
+     cathode O_share: 21.63..29.45 (med 22.73), pct host: 3.49..4.75%
+     Li_met  O_share: 26.26..35.82 (med 34.75), pct host: 4.85..6.62%
+     species: [('GeO2', 'P', 'n=1,q=4,N=53'), ('HfO2', 'Li', 'n=1,q=4,N=49'), ('SiO2', 'P', 'n=1,q=4,N=53'), ('SnO2', 'P', 'n=1,q=4,N=53'), ('TiO2', 'P', 'n=1,q=4,N=53'), ('ZrO2', 'P', 'n=1,q=4,N=53')]
+  k=3 (3/20 = 15% of S): count=15 (seen=1, judged=14)
+     cathode O_share: 37.93..56.10 (med 45.20), pct host: 6.12..9.06%
+     Li_met  O_share: 27.18..55.98 (med 52.90), pct host: 5.02..10.34%
+     species: [('Al2O3', 'Li', 'n=2,q=3,N=48'), ('B2O3', 'Li', 'n=2,q=3,N=48'), ('Cr2O3', 'Li', 'n=2,q=3,N=48'), ('CrO3', 'Li', 'n=1,q=6,N=47'), ('Fe2O3', 'Li', 'n=2,q=3,N=48'), ('Ga2O3', 'Li', 'n=2,q=3,N=48'), ('Gd2O3', 'Li', 'n=2,q=3,N=48'), ('In2O3', 'Li', 'n=2,q=3,N=48'), ('La2O3', 'Li', 'n=2,q=3,N=48'), ('MoO3', 'P', 'n=1,q=6,N=51'), ('Nd2O3', 'Li', 'n=2,q=3,N=48'), ('Sc2O3', 'Li', 'n=2,q=3,N=48'), ('Sm2O3', 'Li', 'n=2,q=3,N=48'), ('WO3', 'Li', 'n=1,q=6,N=47'), ('Y2O3', 'Li', 'n=2,q=3,N=48')]
+  k=5 (5/20 = 25% of S): count=4 (seen=0, judged=4)
+     cathode O_share: 57.63..62.52 (med 61.47), pct host: 9.30..10.09%
+     Li_met  O_share: 87.41..100.58 (med 99.25), pct host: 16.14..18.57%
+     species: [('Nb2O5', 'P', 'n=2,q=5,N=52'), ('Sb2O5', 'P', 'n=2,q=5,N=52'), ('Ta2O5', 'P', 'n=2,q=5,N=52'), ('V2O5', 'P', 'n=2,q=5,N=52')]
+  Linear correlation with k (all 36): cathode R^2 = 0.9150, Li metal R^2 = 0.9413
+  Linear correlation with k (29 judged): cathode R^2 = 0.9068, Li metal R^2 = 0.9377
+  oxygen_in (all 36): {'Li3PO4': 32, 'LiAl5O8': 1, 'Li3B7O12': 1, 'HfO2': 1, 'SiO2': 1}
+  oxygen_in (29 judged): {'Li3PO4': 26, 'LiAl5O8': 1, 'Li3B7O12': 1, 'SiO2': 1}
+
+================================================================================
+2. SENTENCE B AUDIT (P-site vs Li-site stoichiometry artifact)
+================================================================================
+
+  [Li0.5NiO2] no_metal_P / V2: min=0.6320, med=0.8989, max=1.0429
+    Smallest ratios (where metal contributes MOST to site diff):
+      SiO2    (n=1,q=4,tbl=P ): bare= 33.06, V2= 52.31, metal_diff=+19.25 meV, bare/V2=0.632 (metal frac=+0.368)
+      HfO2    (n=1,q=4,tbl=Li): bare= 33.06, V2= 50.03, metal_diff=+16.97 meV, bare/V2=0.661 (metal frac=+0.339)
+      Fe2O3   (n=2,q=3,tbl=Li): bare= 68.61, V2=103.60, metal_diff=+34.99 meV, bare/V2=0.662 (metal frac=+0.338)
+      CrO3    (n=1,q=6,tbl=Li): bare= 33.06, V2= 49.84, metal_diff=+16.78 meV, bare/V2=0.663 (metal frac=+0.337)
+      TiO2    (n=1,q=4,tbl=P ): bare= 33.06, V2= 49.45, metal_diff=+16.39 meV, bare/V2=0.669 (metal frac=+0.331)
+      ZrO2    (n=1,q=4,tbl=P ): bare= 33.06, V2= 48.73, metal_diff=+15.66 meV, bare/V2=0.679 (metal frac=+0.321)
+      GeO2    (n=1,q=4,tbl=P ): bare= 33.06, V2= 46.88, metal_diff=+13.82 meV, bare/V2=0.705 (metal frac=+0.295)
+      MoO3    (n=1,q=6,tbl=P ): bare= 33.06, V2= 46.79, metal_diff=+13.73 meV, bare/V2=0.707 (metal frac=+0.293)
+    Largest ratios (where metal OPPOSES the bare shift):
+      In2O3   (n=2,q=3,tbl=Li): bare= 68.61, V2= 69.24, metal_diff= +0.63 meV, bare/V2=0.991 (metal frac=+0.009)
+      Na2O    (n=2,q=1,tbl=Li): bare= 68.61, V2= 68.61, metal_diff= +0.00 meV, bare/V2=1.000 (metal frac=+0.000)
+      Ag2O    (n=2,q=1,tbl=Li): bare= 68.61, V2= 67.45, metal_diff= -1.16 meV, bare/V2=1.017 (metal frac=-0.017)
+      Cu2O    (n=2,q=1,tbl=Li): bare= 68.61, V2= 66.80, metal_diff= -1.81 meV, bare/V2=1.027 (metal frac=-0.027)
+      V2O5    (n=2,q=5,tbl=P ): bare= 68.61, V2= 65.78, metal_diff= -2.82 meV, bare/V2=1.043 (metal frac=-0.043)
+
+  [Li metal] no_metal_P / V2: min=0.9542, med=1.0077, max=1.1530
+    Smallest ratios (where metal contributes MOST to site diff):
+      La2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=253.87, metal_diff=+11.62 meV, bare/V2=0.954 (metal frac=+0.046)
+      Y2O3    (n=2,q=3,tbl=Li): bare=242.25, V2=249.67, metal_diff= +7.42 meV, bare/V2=0.970 (metal frac=+0.030)
+      Gd2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=249.65, metal_diff= +7.40 meV, bare/V2=0.970 (metal frac=+0.030)
+      Sc2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=249.55, metal_diff= +7.30 meV, bare/V2=0.971 (metal frac=+0.029)
+      Nd2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=249.52, metal_diff= +7.28 meV, bare/V2=0.971 (metal frac=+0.029)
+      Sm2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=249.49, metal_diff= +7.25 meV, bare/V2=0.971 (metal frac=+0.029)
+      BaO     (n=1,q=2,tbl=Li): bare=115.07, V2=116.27, metal_diff= +1.21 meV, bare/V2=0.990 (metal frac=+0.010)
+      SrO     (n=1,q=2,tbl=Li): bare=115.07, V2=116.19, metal_diff= +1.13 meV, bare/V2=0.990 (metal frac=+0.010)
+    Largest ratios (where metal OPPOSES the bare shift):
+      WO3     (n=1,q=6,tbl=Li): bare=115.07, V2=108.24, metal_diff= -6.82 meV, bare/V2=1.063 (metal frac=-0.063)
+      B2O3    (n=2,q=3,tbl=Li): bare=242.25, V2=226.79, metal_diff=-15.46 meV, bare/V2=1.068 (metal frac=-0.068)
+      In2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=223.81, metal_diff=-18.44 meV, bare/V2=1.082 (metal frac=-0.082)
+      Ga2O3   (n=2,q=3,tbl=Li): bare=242.25, V2=223.34, metal_diff=-18.91 meV, bare/V2=1.085 (metal frac=-0.085)
+      Sb2O5   (n=2,q=5,tbl=P ): bare=242.25, V2=210.10, metal_diff=-32.15 meV, bare/V2=1.153 (metal frac=-0.153)
+
+  --- Cell atom counts for n=1 vs n=2 ---
+    BaO     (n=1, q=2, k=1, tbl=Li): ox=Li22P4S19Cl4Ba1O1 (N=51), metal_only=Li22P4S20Cl4Ba1 (N=51), swap_metal=Li27P3S20Cl4Ba1 (N=55)
+    GeO2    (n=1, q=4, k=2, tbl=P ): ox=Li25P3S18Cl4Ge1O2 (N=53), metal_only=Li25P3S20Cl4Ge1 (N=53), swap_metal=Li20P4S20Cl4Ge1 (N=49)
+    Al2O3   (n=2, q=3, k=3, tbl=Li): ox=Li18P4S17Cl4Al2O3 (N=48), metal_only=Li18P4S20Cl4Al2 (N=48), swap_metal=Li28P2S20Cl4Al2 (N=56)
+    Nb2O5   (n=2, q=5, k=5, tbl=P ): ox=Li24P2S15Cl4Nb2O5 (N=52), metal_only=Li24P2S20Cl4Nb2 (N=52), swap_metal=Li14P4S20Cl4Nb2 (N=44)
+    CrO3    (n=1, q=6, k=3, tbl=Li): ox=Li18P4S17Cl4Cr1O3 (N=47), metal_only=Li18P4S20Cl4Cr1 (N=47), swap_metal=Li23P3S20Cl4Cr1 (N=51)
+    Cr2O3   (n=2, q=3, k=3, tbl=Li): ox=Li18P4S17Cl4Cr2O3 (N=48), metal_only=Li18P4S20Cl4Cr2 (N=48), swap_metal=Li28P2S20Cl4Cr2 (N=56)
+
+================================================================================
+3. SENTENCE C AUDIT (2.50-4.25 V open-Li + r2SCAN)
+================================================================================
+  [JUDGED 29] points=232, None=0, <=0=0, min_hold=1.000
+      raw meV/non-Li-atom: min=16.94, med=55.92, max=148.61
+      per-O meV/non-Li-atom/O: min=13.62 (Fe2O3@4.00V), med=19.28, max=29.72 (Sb2O5@3.25V)
+  [SEEN 7   ] points=56, None=0, <=0=0, min_hold=1.000
+      raw meV/non-Li-atom: min=16.72, med=36.33, max=64.83
+      per-O meV/non-Li-atom/O: min=16.02 (Ga2O3@3.50V), med=18.24, max=21.61 (Ga2O3@3.00V)
+  [ALL 36   ] points=288, None=0, <=0=0, min_hold=1.000
+      raw meV/non-Li-atom: min=16.72, med=51.48, max=148.61
+      per-O meV/non-Li-atom/O: min=13.62 (Fe2O3@4.00V), med=19.11, max=29.72 (Sb2O5@3.25V)
+
+  --- Check LiCoO2 open voltage (co@2.50..4.25) in raw values.json ---
+  LiCoO2 open-Li (all 36): all-positive oxides=36/36, skipped endpoint pts=13, min=(15.03600000000005, 'MgO', '4.25'), max=(142.30399999999997, 'Sb2O5', '3.00')
+
+  --- r2SCAN missing phases for the 36 oxides ---
+    CoO     (seen=False): oxide missing=['Li2Co12P7'], metal_only missing=['Li2Co12P7']
+    Fe2O3   (seen=False): oxide missing=['FeNi35S32'], metal_only missing=['FeNi35S32']
+    Nb2O5   (seen=False): oxide missing=['Li5(NbS2)7'], metal_only missing=['Li5(NbS2)7']
+    Sb2O5   (seen=False): oxide missing=['Li3Ni2SbO6'], metal_only missing=['Li3Ni2SbO6']
+
+  --- r2SCAN counts (29 judged vs 7 seen vs 36 all) ---
+  [JUDGED 29] have=25/29, positive_both=25/25, missing=['CoO', 'Fe2O3', 'Nb2O5', 'Sb2O5']
+      r2SCAN/GGA ratio: cathode 0.72/0.92/1.27, Li 1.05/1.10/1.37
+  [SEEN 7   ] have=7/7, positive_both=7/7, missing=[]
+      r2SCAN/GGA ratio: cathode 0.71/1.06/1.20, Li 1.08/1.10/1.16
+  [ALL 36   ] have=32/36, positive_both=32/32, missing=['CoO', 'Fe2O3', 'Nb2O5', 'Sb2O5']
+      r2SCAN/GGA ratio: cathode 0.71/0.93/1.27, Li 1.05/1.10/1.37
+
+================================================================================
+4. SENTENCE D / Q5 AUDIT (WHOLE OXIDE '15 of 36' & STOICHIOMETRY ARTIFACT!)
+================================================================================
+Oxide   Site  q  n  k |  C_tot    C_O  C_bare  C_Mown |   L_tot    L_O  L_bare  L_Mown L_O+Mown |  L_onLi In15?
+-----------------------------------------------------------------------------------------------------------------------------
+Ag2O    Li    1  2  1 |  +12.3  +12.5    -7.8    +7.6 |   -15.1  +16.9   -20.1   -12.0     +4.9 |   -15.1    no
+Al2O3   Li    3  2  3 |   -8.1  +44.2   -30.3   -22.0 |   -33.1  +27.2   -65.0    +4.7    +31.8 |   -33.1    no
+B2O3    Li    3  2  3 |   -9.7  +51.1   -30.3   -30.5 |   -51.8  +51.7   -65.0   -38.5    +13.2 |   -51.8    no
+BaO     Li    2  1  1 |   +8.4  +11.4    -7.8    +4.8 |   +12.8  +17.7   -20.1   +15.1    +32.8 |   +12.8   YES
+CaO     Li    2  1  1 |   +9.6  +12.2    -7.8    +5.1 |    +9.5  +16.3   -20.1   +13.2    +29.5 |    +9.5   YES
+CoO     Li    2  1  1 |  +12.8  +12.6    -7.8    +7.9 |   -17.0  +17.6   -20.1   -14.5     +3.1 |   -17.0    no
+Cr2O3   Li    3  2  3 |  +19.9  +46.2   -30.3    +4.0 |   -31.7  +52.9   -65.0   -19.6    +33.3 |   -31.7    no
+CrO3    Li    6  1  3 |  +12.2  +46.4   -30.3    -3.9 |   -66.1  +53.5   -65.0   -54.6     -1.1 |   -66.1    no
+Cu2O    Li    1  2  1 |  +14.5  +12.6    -7.8    +9.7 |   -11.7  +17.5   -20.1    -9.2     +8.3 |   -11.7    no
+Fe2O3   Li    3  2  3 |  +11.7  +56.1   -30.3   -14.2 |   -53.2  +53.7   -65.0   -41.9    +11.8 |   -53.2    no
+Ga2O3   Li    3  2  3 |  +24.2  +46.4   -30.3    +8.1 |   -29.1  +50.9   -65.0   -15.0    +35.9 |   -29.1    no
+Gd2O3   Li    3  2  3 |  +15.1  +44.0   -30.3    +1.3 |    -0.9  +53.6   -65.0   +10.5    +64.1 |    -0.9    no
+HfO2    Li    4  1  2 |   -7.0  +29.4   -17.6   -18.9 |   -24.6  +26.3   -41.7    -9.2    +17.1 |   -24.6    no
+In2O3   Li    3  2  3 |  +34.6  +46.1   -30.3   +18.8 |   -35.8  +51.2   -65.0   -22.0    +29.2 |   -35.8    no
+La2O3   Li    3  2  3 |  +18.7  +44.3   -30.3    +4.6 |    +2.3  +55.1   -65.0   +12.3    +67.3 |    +2.3   YES
+MgO     Li    2  1  1 |   +3.3  +12.1    -7.8    -1.1 |    -1.8  +12.6   -20.1    +5.6    +18.2 |    -1.8    no
+MnO     Li    2  1  1 |   +6.9  +12.5    -7.8    +2.2 |   -11.0  +17.6   -20.1    -8.6     +9.0 |   -11.0    no
+Na2O    Li    1  2  1 |  +11.4  +11.4    -7.8    +7.8 |   +17.5  +17.5   -20.1   +20.1    +37.5 |   +17.5   YES
+Nd2O3   Li    3  2  3 |  +16.9  +44.2   -30.3    +3.0 |    -0.6  +55.1   -65.0    +9.3    +64.4 |    -0.6    no
+NiO     Li    2  1  1 |  +12.1  +12.6    -7.8    +7.3 |   -18.3  +17.6   -20.1   -15.9     +1.7 |   -18.3    no
+Sc2O3   Li    3  2  3 |   +6.1  +45.2   -30.3    -8.8 |   -15.6  +39.8   -65.0    +9.6    +49.4 |   -15.6    no
+Sm2O3   Li    3  2  3 |  +14.5  +44.0   -30.3    +0.8 |    -1.6  +54.3   -65.0    +9.1    +63.4 |    -1.6    no
+SrO     Li    2  1  1 |   +8.5  +11.4    -7.8    +4.8 |   +11.2  +17.7   -20.1   +13.5    +31.2 |   +11.2   YES
+WO3     Li    6  1  3 |  +24.2  +46.7   -30.3    +7.7 |   -57.6  +51.8   -65.0   -44.4     +7.4 |   -57.6    no
+Y2O3    Li    3  2  3 |  +13.0  +43.9   -30.3    -0.6 |    -3.9  +50.4   -65.0   +10.7    +61.1 |    -3.9    no
+ZnO     Li    2  1  1 |  +12.0  +12.3    -7.8    +7.4 |    -5.0  +17.2   -20.1    -2.1    +15.1 |    -5.0    no
+GeO2    P     4  1  2 |  +47.1  +22.8   +26.5    -2.1 |   +75.3  +35.8   +80.5   -41.0     -5.2 |   -35.4   YES
+MoO3    P     6  1  3 |  +64.8  +37.9   +22.1    +4.8 |   +54.7  +56.0   +61.0   -62.3     -6.3 |   -59.8   YES
+Nb2O5   P     5  2  5 |  +87.4  +62.5   +50.8   -25.9 |  +158.2 +100.0  +168.7  -110.4    -10.5 |   -90.4   YES
+Sb2O5   P     5  2  5 | +101.1  +57.6   +50.8    -7.3 |   +73.3  +87.4  +168.7  -182.8    -95.4 |  -144.4   YES
+SiO2    P     4  1  2 |  +33.0  +24.1   +26.5   -17.6 |   +81.4  +31.3   +80.5   -30.4     +0.9 |   -33.5   YES
+SnO2    P     4  1  2 |  +49.9  +22.7   +26.5    +0.7 |   +72.6  +35.3   +80.5   -43.1     -7.9 |   -37.3   YES
+Ta2O5   P     5  2  5 |  +74.3  +62.1   +50.8   -38.6 |  +162.5 +100.6  +168.7  -106.7     -6.1 |   -92.0   YES
+TiO2    P     4  1  2 |  +37.7  +22.4   +26.5   -11.2 |   +91.0  +34.3   +80.5   -23.7    +10.5 |   -26.2   YES
+V2O5    P     5  2  5 | +102.7  +60.9   +50.8    -9.0 |  +150.7  +98.6  +168.7  -116.5    -18.0 |   -99.5   YES
+ZrO2    P     4  1  2 |  +38.6  +21.6   +26.5    -9.5 |   +95.3  +35.2   +80.5   -20.4    +14.8 |   -22.4   YES
+
+Summary of '15 of 36' (total_vs_host > 0 on BOTH sides using table site):
+  Total in 15: 15
+  Li-site in 15 (5): ['BaO', 'CaO', 'La2O3', 'Na2O', 'SrO']
+  P-site  in 15 (10): ['GeO2', 'MoO3', 'Nb2O5', 'Sb2O5', 'SiO2', 'SnO2', 'Ta2O5', 'TiO2', 'V2O5', 'ZrO2']
+  Of the 10 P-site oxides in 15, how many have Li_tot > 0 if counted on Li-site? 0/10
+  Of the 10 P-site oxides in 15, where metal's OWN part ALREADY outweighs oxygen on Li metal (L_O + L_Mown < 0): 7/10:
+    GeO2   : O_share= +35.8, M_own=  -41.0, O+M_own=   -5.2 (NEGATIVE!), bare_P2S5->Li2S=  +80.5, reported_total=  +75.3
+    MoO3   : O_share= +56.0, M_own=  -62.3, O+M_own=   -6.3 (NEGATIVE!), bare_P2S5->Li2S=  +61.0, reported_total=  +54.7
+    Nb2O5  : O_share=+100.0, M_own= -110.4, O+M_own=  -10.5 (NEGATIVE!), bare_P2S5->Li2S= +168.7, reported_total= +158.2
+    Sb2O5  : O_share= +87.4, M_own= -182.8, O+M_own=  -95.4 (NEGATIVE!), bare_P2S5->Li2S= +168.7, reported_total=  +73.3
+    SnO2   : O_share= +35.3, M_own=  -43.1, O+M_own=   -7.9 (NEGATIVE!), bare_P2S5->Li2S=  +80.5, reported_total=  +72.6
+    Ta2O5  : O_share=+100.6, M_own= -106.7, O+M_own=   -6.1 (NEGATIVE!), bare_P2S5->Li2S= +168.7, reported_total= +162.5
+    V2O5   : O_share= +98.6, M_own= -116.5, O+M_own=  -18.0 (NEGATIVE!), bare_P2S5->Li2S= +168.7, reported_total= +150.7
+  Stoichiometry-controlled (O_share + M_own > 0 on BOTH sides at table site): 28/36:
+    Ag2O    (Li): C_O+Mown= +20.1, L_O+Mown=  +4.9
+    Al2O3   (Li): C_O+Mown= +22.2, L_O+Mown= +31.8
+    B2O3    (Li): C_O+Mown= +20.6, L_O+Mown= +13.2
+    BaO     (Li): C_O+Mown= +16.2, L_O+Mown= +32.8
+    CaO     (Li): C_O+Mown= +17.3, L_O+Mown= +29.5
+    CoO     (Li): C_O+Mown= +20.5, L_O+Mown=  +3.1
+    Cr2O3   (Li): C_O+Mown= +50.2, L_O+Mown= +33.3
+    Cu2O    (Li): C_O+Mown= +22.2, L_O+Mown=  +8.3
+    Fe2O3   (Li): C_O+Mown= +41.9, L_O+Mown= +11.8
+    Ga2O3   (Li): C_O+Mown= +54.5, L_O+Mown= +35.9
+    Gd2O3   (Li): C_O+Mown= +45.4, L_O+Mown= +64.1
+    HfO2    (Li): C_O+Mown= +10.6, L_O+Mown= +17.1
+    In2O3   (Li): C_O+Mown= +64.9, L_O+Mown= +29.2
+    La2O3   (Li): C_O+Mown= +48.9, L_O+Mown= +67.3
+    MgO     (Li): C_O+Mown= +11.0, L_O+Mown= +18.2
+    MnO     (Li): C_O+Mown= +14.7, L_O+Mown=  +9.0
+    Na2O    (Li): C_O+Mown= +19.2, L_O+Mown= +37.5
+    Nd2O3   (Li): C_O+Mown= +47.2, L_O+Mown= +64.4
+    NiO     (Li): C_O+Mown= +19.9, L_O+Mown=  +1.7
+    Sc2O3   (Li): C_O+Mown= +36.4, L_O+Mown= +49.4
+    Sm2O3   (Li): C_O+Mown= +44.8, L_O+Mown= +63.4
+    SrO     (Li): C_O+Mown= +16.3, L_O+Mown= +31.2
+    WO3     (Li): C_O+Mown= +54.4, L_O+Mown=  +7.4
+    Y2O3    (Li): C_O+Mown= +43.3, L_O+Mown= +61.1
+    ZnO     (Li): C_O+Mown= +19.7, L_O+Mown= +15.1
+    SiO2    (P ): C_O+Mown=  +6.5, L_O+Mown=  +0.9
+    TiO2    (P ): C_O+Mown= +11.2, L_O+Mown= +10.5
+    ZrO2    (P ): C_O+Mown= +12.1, L_O+Mown= +14.8
+
+  If ALL 36 counted on Li-site: 5/36 lower on both sides: ['BaO', 'CaO', 'La2O3', 'Na2O', 'SrO']
+  If ALL 36 counted on P-site:  36/36 lower on both sides!
+  Stoichiometry-controlled (O + M_own > 0 on BOTH) when ALL counted on Li-site: 34/36:
+    Ag2O   : C_O+Mown= +20.1, L_O+Mown=  +4.9, L_bare(-qn/2 Li2S)= -20.1
+    Al2O3  : C_O+Mown= +22.2, L_O+Mown= +31.8, L_bare(-qn/2 Li2S)= -65.0
+    B2O3   : C_O+Mown= +20.6, L_O+Mown= +13.2, L_bare(-qn/2 Li2S)= -65.0
+    BaO    : C_O+Mown= +16.2, L_O+Mown= +32.8, L_bare(-qn/2 Li2S)= -20.1
+    CaO    : C_O+Mown= +17.3, L_O+Mown= +29.6, L_bare(-qn/2 Li2S)= -20.1
+    CoO    : C_O+Mown= +20.5, L_O+Mown=  +3.1, L_bare(-qn/2 Li2S)= -20.1
+    Cr2O3  : C_O+Mown= +50.2, L_O+Mown= +33.3, L_bare(-qn/2 Li2S)= -65.0
+    Cu2O   : C_O+Mown= +22.2, L_O+Mown=  +8.3, L_bare(-qn/2 Li2S)= -20.1
+    Fe2O3  : C_O+Mown= +41.9, L_O+Mown= +11.8, L_bare(-qn/2 Li2S)= -65.0
+    Ga2O3  : C_O+Mown= +54.5, L_O+Mown= +35.9, L_bare(-qn/2 Li2S)= -65.0
+    Gd2O3  : C_O+Mown= +45.4, L_O+Mown= +64.1, L_bare(-qn/2 Li2S)= -65.0
+    GeO2   : C_O+Mown= +25.1, L_O+Mown=  +6.3, L_bare(-qn/2 Li2S)= -41.7
+    HfO2   : C_O+Mown= +10.6, L_O+Mown= +17.1, L_bare(-qn/2 Li2S)= -41.7
+    In2O3  : C_O+Mown= +64.9, L_O+Mown= +29.2, L_bare(-qn/2 Li2S)= -65.0
+    La2O3  : C_O+Mown= +48.9, L_O+Mown= +67.3, L_bare(-qn/2 Li2S)= -65.0
+    MgO    : C_O+Mown= +11.0, L_O+Mown= +18.2, L_bare(-qn/2 Li2S)= -20.1
+    MnO    : C_O+Mown= +14.7, L_O+Mown=  +9.0, L_bare(-qn/2 Li2S)= -20.1
+    MoO3   : C_O+Mown= +59.6, L_O+Mown=  +5.2, L_bare(-qn/2 Li2S)= -65.0
+    Na2O   : C_O+Mown= +19.2, L_O+Mown= +37.5, L_bare(-qn/2 Li2S)= -20.1
+    Nb2O5  : C_O+Mown= +79.6, L_O+Mown= +35.7, L_bare(-qn/2 Li2S)=-126.2
+    Nd2O3  : C_O+Mown= +47.2, L_O+Mown= +64.4, L_bare(-qn/2 Li2S)= -65.0
+    NiO    : C_O+Mown= +19.9, L_O+Mown=  +1.7, L_bare(-qn/2 Li2S)= -20.1
+    Sc2O3  : C_O+Mown= +36.4, L_O+Mown= +49.4, L_bare(-qn/2 Li2S)= -65.0
+    SiO2   : C_O+Mown=  +4.4, L_O+Mown=  +8.2, L_bare(-qn/2 Li2S)= -41.7
+    Sm2O3  : C_O+Mown= +44.8, L_O+Mown= +63.4, L_bare(-qn/2 Li2S)= -65.0
+    SnO2   : C_O+Mown= +29.8, L_O+Mown=  +4.4, L_bare(-qn/2 Li2S)= -41.7
+    SrO    : C_O+Mown= +16.3, L_O+Mown= +31.2, L_bare(-qn/2 Li2S)= -20.1
+    Ta2O5  : C_O+Mown= +60.1, L_O+Mown= +34.1, L_bare(-qn/2 Li2S)=-126.2
+    TiO2   : C_O+Mown= +12.7, L_O+Mown= +15.4, L_bare(-qn/2 Li2S)= -41.7
+    V2O5   : C_O+Mown=+105.8, L_O+Mown= +26.7, L_bare(-qn/2 Li2S)=-126.2
+    WO3    : C_O+Mown= +54.5, L_O+Mown=  +7.4, L_bare(-qn/2 Li2S)= -65.0
+    Y2O3   : C_O+Mown= +43.3, L_O+Mown= +61.1, L_bare(-qn/2 Li2S)= -65.0
+    ZnO    : C_O+Mown= +19.7, L_O+Mown= +15.1, L_bare(-qn/2 Li2S)= -20.1
+    ZrO2   : C_O+Mown= +15.1, L_O+Mown= +19.2, L_bare(-qn/2 Li2S)= -41.7
+
+================================================================================
+5. SENTENCE E / Q6 AUDIT (OXIDATION ONSET 32/36, 2.14 V)
+================================================================================
+HOST: with LiS4 = 2.1401 V (Li2S + Li3PS4 + LiCl -> Li3PS4 + LiCl + LiS4), without LiS4 = 2.2557 V
+
+  --- 4 shifted oxygen pairs (default site) ---
+  Al2O3   (site=Li, seen=False): with_LiS4: 2.3558 -> 2.1401 (dV=-0.2157 V) | no_LiS4: 2.3854 -> 2.2557 (dV=-0.1297 V)
+      metal_only: Li3PS4 + LiAlS2 + LiCl  ==>  LiAlS2 + LiCl + LiS4 + P2S7
+      oxide:      Li2S + Li3PS4 + LiAl5O8 + LiAlS2 + LiCl  ==>  Li3PS4 + LiAl5O8 + LiAlS2 + LiCl + LiS4
+  B2O3    (site=Li, seen=False): with_LiS4: 2.0171 -> 2.0337 (dV=+0.0166 V) | no_LiS4: 2.0171 -> 2.0337 (dV=+0.0166 V)
+      metal_only: Li3BS3 + Li3PS4 + Li5B7S13 + LiCl  ==>  Li2B2S5 + Li3PS4 + Li5B7S13 + LiCl
+      oxide:      Li2S + Li3B7O12 + Li3BS3 + Li3PS4 + LiCl  ==>  Li2B2S5 + Li2S + Li3B7O12 + Li3PS4 + LiCl
+  HfO2    (site=Li, seen=True): with_LiS4: 1.9772 -> 1.9964 (dV=+0.0192 V) | no_LiS4: 1.9772 -> 1.9964 (dV=+0.0192 V)
+      metal_only: HfS2 + Li2S + Li3PS4 + LiCl  ==>  HfS3 + Li2S + Li3PS4 + LiCl
+      oxide:      HfO2 + Li2S + Li3PS4 + LiCl  ==>  HfS3 + Li2S + Li3PO4 + Li3PS4 + LiCl
+  Y2O3    (site=Li, seen=False): with_LiS4: 2.3232 -> 2.2818 (dV=-0.0414 V) | no_LiS4: 2.3854 -> 2.3797 (dV=-0.0057 V)
+      metal_only: Li3PS4 + LiCl + LiYS2  ==>  Li3PS4 + LiCl + LiS4 + YPS4
+      oxide:      Li3PO4 + Li3PS4 + LiCl + LiYS2  ==>  Li3PS4 + LiCl + LiS4 + LiYS2 + YPO4
+
+  --- Count of unchanged (|dV|<=0.002) among 29 judged vs 7 seen vs 36 all ---
+  [JUDGED 29] unchanged with_LiS4: 26/29, without_LiS4: 26/29
+  [SEEN 7   ] unchanged with_LiS4: 6/7, without_LiS4: 6/7
+  [ALL 36   ] unchanged with_LiS4: 32/36, without_LiS4: 32/36
+
+  --- Metal-only onset shifts vs HOST (all 36 on default site) ---
+  HIGHER (6):
+    Y2O3    (site=Li, n=2, q=3, Li18P4S20Cl4Y2): dV=+0.1831 V, Li2S_present=False | Li3PS4 + LiCl + LiYS2 -> Li3PS4 + LiCl + LiS4 + YPS4
+    Al2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Al2): dV=+0.2157 V, Li2S_present=False | Li3PS4 + LiAlS2 + LiCl -> LiAlS2 + LiCl + LiS4 + P2S7
+    Cr2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Cr2): dV=+0.2157 V, Li2S_present=False | Li3PS4 + LiCl + LiCrS2 -> LiCl + LiCrS2 + LiS4 + P2S7
+    Ga2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Ga2): dV=+0.2157 V, Li2S_present=False | Li3PS4 + LiCl + LiGaS2 -> LiCl + LiGaS2 + LiS4 + P2S7
+    In2O3   (site=Li, n=2, q=3, Li18P4S20Cl4In2): dV=+0.2157 V, Li2S_present=False | Li3PS4 + LiCl + LiInS2 -> LiCl + LiInS2 + LiS4 + P2S7
+    Sc2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Sc2): dV=+0.2157 V, Li2S_present=False | Li3PS4 + LiCl + LiScS2 -> LiCl + LiS4 + LiScS2 + P2S7
+  LOWER (19):
+    MnO     (site=Li, n=1, q=2, Li22P4S20Cl4Mn1): dV=-0.3460 V, Li2S_present=True | Li2S + Li3PS4 + LiCl + MnP -> Li(MnS2)2 + Li2S + Li3PS4 + LiCl
+    Fe2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Fe2): dV=-0.3326 V, Li2S_present=True | FePS + Li2S + Li3PS4 + LiCl -> FeS2 + Li3PS4 + LiCl
+    NiO     (site=Li, n=1, q=2, Li22P4S20Cl4Ni1): dV=-0.3024 V, Li2S_present=True | Li2S + Li3PS4 + LiCl + Ni12P5 -> Li2S + Li3PS4 + LiCl + Ni3S4
+    Cu2O    (site=Li, n=2, q=1, Li22P4S20Cl4Cu2): dV=-0.2760 V, Li2S_present=False | Li3CuS2 + Li3PS4 + LiCl -> CuS + Li2S + Li3PS4 + LiCl
+    CoO     (site=Li, n=1, q=2, Li22P4S20Cl4Co1): dV=-0.2673 V, Li2S_present=True | Co9S8 + Li2S + Li3PS4 + LiCl -> Co3S4 + Li2S + Li3PS4 + LiCl
+    ZrO2    (site=P, n=1, q=4, Li25P3S20Cl4Zr1): dV=-0.2619 V, Li2S_present=True | Li2S + Li3PS4 + LiCl + ZrS2 -> Li2S + Li3PS4 + LiCl + ZrS3
+    La2O3   (site=Li, n=2, q=3, Li18P4S20Cl4La2): dV=-0.2475 V, Li2S_present=True | La2S3 + Li2S + Li3PS4 + LiCl -> La10S19 + Li2S + Li3PS4 + LiCl
+    Nd2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Nd2): dV=-0.2200 V, Li2S_present=True | Li2S + Li3PS4 + LiCl + Nd2S3 -> Li2S + Li3PS4 + LiCl + Nd10S19
+    HfO2    (site=Li, n=1, q=4, Li20P4S20Cl4Hf1): dV=-0.1629 V, Li2S_present=True | HfS2 + Li2S + Li3PS4 + LiCl -> HfS3 + Li2S + Li3PS4 + LiCl
+    Sm2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Sm2): dV=-0.1510 V, Li2S_present=False | Li3PS4 + LiCl + LiSmS2 -> Li2S + Li3PS4 + LiCl + Sm10S19
+    B2O3    (site=Li, n=2, q=3, Li18P4S20Cl4B2): dV=-0.1230 V, Li2S_present=False | Li3BS3 + Li3PS4 + Li5B7S13 + LiCl -> Li2B2S5 + Li3PS4 + Li5B7S13 + LiCl
+    TiO2    (site=P, n=1, q=4, Li25P3S20Cl4Ti1): dV=-0.1163 V, Li2S_present=True | Li2S + Li3PS4 + Li4TiS4 + LiCl -> Li2S + Li3PS4 + LiCl + TiS3
+    Ta2O5   (site=P, n=2, q=5, Li24P2S20Cl4Ta2): dV=-0.1132 V, Li2S_present=True | Li2(TaS2)3 + Li2S + Li3PS4 + LiCl -> Li2S + Li3PS4 + LiCl + TaS3
+    V2O5    (site=P, n=2, q=5, Li24P2S20Cl4V2): dV=-0.0979 V, Li2S_present=True | Li2S + Li3PS4 + Li3VS4 + LiCl -> Li2S + Li3PS4 + LiCl + VS4
+    SrO     (site=Li, n=1, q=2, Li22P4S20Cl4Sr1): dV=-0.0802 V, Li2S_present=True | Li2S + Li3PS4 + LiCl + SrS -> Li2S + Li3PS4 + LiCl + SrS3
+    Na2O    (site=Li, n=2, q=1, Li22P4S20Cl4Na2): dV=-0.0801 V, Li2S_present=True | Li2S + Li3PS4 + LiCl + NaCl -> Li3PS4 + LiCl + Na2S5 + NaCl
+    Nb2O5   (site=P, n=2, q=5, Li24P2S20Cl4Nb2): dV=-0.0789 V, Li2S_present=True | Li2S + Li3PS4 + Li5(NbS2)7 + LiCl -> Li2S + Li3PS4 + LiCl + Nb2PS10
+    BaO     (site=Li, n=1, q=2, Li22P4S20Cl4Ba1): dV=-0.0694 V, Li2S_present=True | Ba3(PS4)2 + Li2S + Li3PS4 + LiCl -> BaS3 + Li2S + Li3PS4 + LiCl
+    Gd2O3   (site=Li, n=2, q=3, Li18P4S20Cl4Gd2): dV=-0.0218 V, Li2S_present=False | Li3PS4 + LiCl + LiGdS2 -> GdS2 + Li3PS4 + LiCl
+  SAME (11): ['Ag2O', 'CaO', 'CrO3', 'GeO2', 'MgO', 'MoO3', 'Sb2O5', 'SiO2', 'SnO2', 'WO3', 'ZnO']
+
+  --- Check Li2S presence & swapped-site onset shifts ---
+  Swapped-site oxygen shifts (>2 mV): [('HfO2', 'P', 1.9772, 1.9964, 0.019199999999999884)]
+  Metal-only onset > 2.1401 V when on P-site:  0/36 []
+  Metal-only onset > 2.1401 V when on Li-site: 11/36 [('Al2O3', 2.3558, False), ('Cr2O3', 2.3558, False), ('Ga2O3', 2.3558, False), ('GeO2', 2.2955, False), ('In2O3', 2.3558, False), ('Nb2O5', 2.1685, False), ('Sb2O5', 2.2652, False), ('Sc2O3', 2.3558, False), ('SnO2', 2.2311, False), ('V2O5', 2.2487, False), ('Y2O3', 2.3232, False)]
+
+================================================================================
+6. CHECK OLD TABLE SITE ASSIGNMENT ORIGIN (cascade_interface_90.jsonl)
+================================================================================
+Old table LNO rows: 91, sample keys: ['species', 'formula', 'cathode', 'cathode_formula', 'chemsys', 'mu_Li_metal_eV', 'by_voltage', 'seconds']
+  GeO2   : formula=Cl4Li25O2P3S18Ge1      extra={'species': 'GeO2', 'formula': 'Cl4Li25O2P3S18Ge1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Ge', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.74166, 'reaction': '0.9206 LiNiO2 + 0.07942 Li25GeP3S18(Cl2O)2 -> 1.31 Li + 0.2383 Li3PO4 + 0.2022 Li2SO4 + 0.07942 Li2GeO3 + 0.3069 Ni3S4 + 0.3177 LiCl'}, '3.00': {'dE_eV_per_atom': -0.8948, 'reaction': '0.9165 LiNiO2 + 0.08349 Li25GeP3S18(Cl2O)2 -> 1.941 Li + 0.08349 GeCl4 + 0.1252 Li4P2O7 + 0.3055 Ni3S4 + 0.2808 Li2SO4'}, '3.50': {'dE_eV_per_atom': -1.11975, 'reaction': '0.8969 LiNiO2 + 0.1031 Li25GeP3S18(Cl2O)2 -> 2.835 Li + 0.1031 LiNi(PO3)3 + 0.7938 NiS2 + 0.268 Li2SO4 + 0.1031 GeCl4'}, '4.00': {'dE_eV_per_atom': -1.42412, 'reaction': '0.8909 LiNiO2 + 0.1091 Li25GeP3S18(Cl2O)2 -> 3.618 Li + 0.5091 SO2 + 0.1636 Ni(PO3)2 + 0.7273 NiS2 + 0.1091 GeCl4'}, '4.30': {'dE_eV_per_atom': -1.63973, 'reaction': '0.7576 LiNiO2 + 0.2424 Li25GeP3S18(Cl2O)2 -> 6.818 Li + 0.5758 NiS2 + 0.1818 NiP4O11 + 0.2424 GeCl4 + 3.212 S'}}, 'seconds': 7.4}
+  SiO2   : formula=Cl4Li25O2P3S18Si1      extra={'species': 'SiO2', 'formula': 'Cl4Li25O2P3S18Si1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Si'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.78158, 'reaction': '0.08029 Li25SiP3S18(Cl2O)2 + 0.9197 LiNiO2 -> 1.445 Li + 0.2409 Li3PO4 + 0.3066 Ni3S4 + 0.219 Li2SO4 + 0.08029 SiO2 + 0.3212 LiCl'}, '3.00': {'dE_eV_per_atom': -0.92692, 'reaction': '0.08163 Li25SiP3S18(Cl2O)2 + 0.9184 LiNiO2 -> 1.653 Li + 0.1224 Li4P2O7 + 0.3061 Ni3S4 + 0.2449 Li2SO4 + 0.08163 SiO2 + 0.3265 LiCl'}, '3.50': {'dE_eV_per_atom': -1.13545, 'reaction': '0.09202 Li25SiP3S18(Cl2O)2 + 0.908 LiNiO2 -> 2.638 Li + 0.03067 LiNi(PO3)3 + 0.184 NiCl2 + 0.09202 SiP2O7 + 0.6933 NiS2 + 0.2699 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.4558, 'reaction': '0.2051 Li25SiP3S18(Cl2O)2 + 0.7949 LiNiO2 -> 5.923 Li + 0.8205 SCl + 0.7436 NiS2 + 0.05128 NiP4O11 + 0.2051 SiP2O7 + 1.385 S'}, '4.30': {'dE_eV_per_atom': -1.67441, 'reaction': '0.2051 Li25SiP3S18(Cl2O)2 + 0.7949 LiNiO2 -> 5.923 Li + 0.8205 SCl + 0.05128 NiP4O11 + 0.7436 NiS2 + 0.2051 SiP2O7 + 1.385 S'}}, 'seconds': 12.5}
+  SnO2   : formula=Cl4Li25O2P3S18Sn1      extra={'species': 'SnO2', 'formula': 'Cl4Li25O2P3S18Sn1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Sn'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.74293, 'reaction': '0.08029 Li25SnP3S18(Cl2O)2 + 0.9197 LiNiO2 -> 1.445 Li + 0.08029 SnO2 + 0.2409 Li3PO4 + 0.3066 Ni3S4 + 0.219 Li2SO4 + 0.3212 LiCl'}, '3.00': {'dE_eV_per_atom': -0.8968, 'reaction': '0.08349 Li25SnP3S18(Cl2O)2 + 0.9165 LiNiO2 -> 1.941 Li + 0.08349 SnCl4 + 0.1252 Li4P2O7 + 0.3055 Ni3S4 + 0.2808 Li2SO4'}, '3.50': {'dE_eV_per_atom': -1.122, 'reaction': '0.1031 Li25SnP3S18(Cl2O)2 + 0.8969 LiNiO2 -> 2.835 Li + 0.1031 LiNi(PO3)3 + 0.1031 SnCl4 + 0.7938 NiS2 + 0.268 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.42644, 'reaction': '0.1091 Li25SnP3S18(Cl2O)2 + 0.8909 LiNiO2 -> 3.618 Li + 0.1636 Ni(PO3)2 + 0.5091 SO2 + 0.1091 SnCl4 + 0.7273 NiS2'}, '4.30': {'dE_eV_per_atom': -1.643, 'reaction': '0.2424 Li25SnP3S18(Cl2O)2 + 0.7576 LiNiO2 -> 6.818 Li + 0.1818 NiP4O11 + 0.5758 NiS2 + 0.2424 SnCl4 + 3.212 S'}}, 'seconds': 10.8}
+  TiO2   : formula=Cl4Li25O2P3S18Ti1      extra={'species': 'TiO2', 'formula': 'Cl4Li25O2P3S18Ti1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Ti'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.7706, 'reaction': '0.9197 LiNiO2 + 0.08029 Li25TiP3S18(Cl2O)2 -> 1.445 Li + 0.3066 Ni3S4 + 0.2409 Li3PO4 + 0.219 Li2SO4 + 0.08029 TiO2 + 0.3212 LiCl'}, '3.00': {'dE_eV_per_atom': -0.923, 'reaction': '0.9172 LiNiO2 + 0.08278 Li25TiP3S18(Cl2O)2 -> 1.832 Li + 0.06209 Li4P2O7 + 0.04139 LiTi2(PO4)3 + 0.3057 Ni3S4 + 0.2672 Li2SO4 + 0.3311 LiCl'}, '3.50': {'dE_eV_per_atom': -1.14264, 'reaction': '0.908 LiNiO2 + 0.09202 Li25TiP3S18(Cl2O)2 -> 2.638 Li + 0.03067 LiNi(PO3)3 + 0.184 NiCl2 + 0.6933 NiS2 + 0.09202 TiP2O7 + 0.2699 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.46625, 'reaction': '0.7949 LiNiO2 + 0.2051 Li25TiP3S18(Cl2O)2 -> 5.923 Li + 0.8205 SCl + 0.05128 NiP4O11 + 0.7436 NiS2 + 0.2051 TiP2O7 + 1.385 S'}, '4.30': {'dE_eV_per_atom': -1.68487, 'reaction': '0.7949 LiNiO2 + 0.2051 Li25TiP3S18(Cl2O)2 -> 5.923 Li + 0.05128 NiP4O11 + 0.2051 TiP2O7 + 0.7436 NiS2 + 0.8205 SCl + 1.385 S'}}, 'seconds': 12.1}
+  ZrO2   : formula=Cl4Li25O2P3S18Zr1      extra={'species': 'ZrO2', 'formula': 'Cl4Li25O2P3S18Zr1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Zr'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.77533, 'reaction': '0.9197 LiNiO2 + 0.08029 Li25ZrP3S18(Cl2O)2 -> 1.445 Li + 0.3066 Ni3S4 + 0.219 Li2SO4 + 0.2409 Li3PO4 + 0.08029 ZrO2 + 0.3212 LiCl'}, '3.00': {'dE_eV_per_atom': -0.93498, 'reaction': '0.9172 LiNiO2 + 0.08278 Li25ZrP3S18(Cl2O)2 -> 1.832 Li + 0.06209 Li4P2O7 + 0.04139 LiZr2(PO4)3 + 0.3057 Ni3S4 + 0.2672 Li2SO4 + 0.3311 LiCl'}, '3.50': {'dE_eV_per_atom': -1.15693, 'reaction': '0.9057 LiNiO2 + 0.09434 Li25ZrP3S18(Cl2O)2 -> 2.642 Li + 0.1887 NiCl2 + 0.09434 ZrP2O7 + 0.717 NiS2 + 0.2642 Li2SO4 + 0.09434 LiPO3'}, '4.00': {'dE_eV_per_atom': -1.48727, 'reaction': '0.7895 LiNiO2 + 0.2105 Li25ZrP3S18(Cl2O)2 -> 6.053 Li + 0.7895 NiS2 + 0.1053 Zr(PO3)4 + 0.1053 ZrP2O7 + 1.368 S + 0.8421 SCl'}, '4.30': {'dE_eV_per_atom': -1.70702, 'reaction': '0.7895 LiNiO2 + 0.2105 Li25ZrP3S18(Cl2O)2 -> 6.053 Li + 0.1053 Zr(PO3)4 + 0.7895 NiS2 + 0.1053 ZrP2O7 + 1.368 S + 0.8421 SCl'}}, 'seconds': 8.8}
+  HfO2   : formula=Cl4Li20O2P4S18Hf1      extra={'species': 'HfO2', 'formula': 'Cl4Li20O2P4S18Hf1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Hf', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.77167, 'reaction': '0.07692 Li20HfP4S18(Cl2O)2 + 0.9231 LiNiO2 -> 0.9231 Li + 0.1538 Li2SO4 + 0.3077 Ni3S4 + 0.3077 Li3PO4 + 0.07692 HfO2 + 0.3077 LiCl'}, '3.00': {'dE_eV_per_atom': -0.8785, 'reaction': '0.08029 Li20HfP4S18(Cl2O)2 + 0.9197 LiNiO2 -> 1.445 Li + 0.08029 Li4P2O7 + 0.3066 Ni3S4 + 0.08029 HfP2O7 + 0.219 Li2SO4 + 0.3212 LiCl'}, '3.50': {'dE_eV_per_atom': -1.05276, 'reaction': '0.08547 Li20HfP4S18(Cl2O)2 + 0.9145 LiNiO2 -> 2.179 Li + 0.08547 Ni(PO3)2 + 0.1709 NiCl2 + 0.6581 NiS2 + 0.08547 HfP2O7 + 0.2222 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.29541, 'reaction': '0.09231 Li20HfP4S18(Cl2O)2 + 0.9077 LiNiO2 -> 2.754 Li + 0.4 SO2 + 0.6308 NiS2 + 0.09231 Ni(PO3)2 + 0.09231 HfP2O7 + 0.1846 NiCl2'}, '4.30': {'dE_eV_per_atom': -1.45453, 'reaction': '0.1224 Li20HfP4S18(Cl2O)2 + 0.8776 LiNiO2 -> 3.327 Li + 0.4898 SCl + 0.1224 Ni(PO3)2 + 0.7551 NiS2 + 0.1224 HfP2O7 + 0.2041 SO2'}}, 'seconds': 8.1}
+  MoO3   : formula=Cl4Li23O3P3S17Mo1      extra={'species': 'MoO3', 'formula': 'Cl4Li23O3P3S17Mo1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Mo', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.7033, 'reaction': '0.09607 Li23MoP3S17Cl4O3 + 0.9039 LiNiO2 -> 1.393 Li + 0.2882 Li3PO4 + 0.3013 Ni3S4 + 0.2358 Li2SO4 + 0.09607 MoS2 + 0.3843 LiCl'}, '3.00': {'dE_eV_per_atom': -0.83234, 'reaction': '0.098 Li23MoP3S17Cl4O3 + 0.902 LiNiO2 -> 1.641 Li + 0.147 Li4P2O7 + 0.3007 Ni3S4 + 0.2673 Li2SO4 + 0.098 MoS2 + 0.392 LiCl'}, '3.50': {'dE_eV_per_atom': -1.0313, 'reaction': '0.1087 Li23MoP3S17Cl4O3 + 0.8913 LiNiO2 -> 2.826 Li + 0.163 Ni(PO3)2 + 0.6739 NiS2 + 0.05435 NiCl2 + 0.1087 MoS2Cl3 + 0.2826 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.31947, 'reaction': '0.1304 Li23MoP3S17Cl4O3 + 0.8696 LiNiO2 -> 3.87 Li + 0.1957 Ni(PO3)2 + 0.1304 SCl + 0.1304 MoS2Cl3 + 0.6739 NiS2 + 0.4783 SO2'}, '4.30': {'dE_eV_per_atom': -1.50489, 'reaction': '0.1304 Li23MoP3S17Cl4O3 + 0.8696 LiNiO2 -> 3.87 Li + 0.1304 SCl + 0.6739 NiS2 + 0.1304 MoS2Cl3 + 0.1957 Ni(PO3)2 + 0.4783 SO2'}}, 'seconds': 10.6}
+  WO3    : formula=Cl5Li17O3P4S16W1       extra={'species': 'WO3', 'formula': 'Cl5Li17O3P4S16W1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'W'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.67513, 'reaction': '0.07452 Li17P4WS16Cl5O3 + 0.9255 LiNiO2 -> 0.4844 Li + 0.1028 Ni9S8 + 0.2981 Li3PO4 + 0.2206 Li2SO4 + 0.07452 WS2 + 0.3726 LiCl'}, '3.00': {'dE_eV_per_atom': -0.73532, 'reaction': '0.06607 Li17P4WS16Cl5O3 + 0.9339 LiNiO2 -> 1.288 Li + 0.2643 LiNiPO4 + 0.1652 NiCl2 + 0.1682 Ni3S4 + 0.2523 Li2SO4 + 0.06607 WS2'}, '3.50': {'dE_eV_per_atom': -0.91042, 'reaction': '0.05493 Li17P4WS16Cl5O3 + 0.9451 LiNiO2 -> 1.879 Li + 0.1398 Ni3S4 + 0.103 Ni2P2O7 + 0.004577 P3(WO6)2 + 0.3198 NiSO4 + 0.04577 WCl6'}, '4.00': {'dE_eV_per_atom': -1.13128, 'reaction': '0.1102 Li17P4WS16Cl5O3 + 0.8898 LiNiO2 -> 2.764 Li + 0.05512 W(S4Cl3)2 + 0.05512 WS9Cl4 + 0.2205 Ni(PO3)2 + 0.1575 Ni3S4 + 0.1969 NiSO4'}, '4.30': {'dE_eV_per_atom': -1.27358, 'reaction': '0.1395 Li17P4WS16Cl5O3 + 0.8605 LiNiO2 -> 3.233 Li + 0.06977 WS9Cl4 + 0.2791 Ni(PO3)2 + 0.4651 NiS2 + 0.06977 W(S4Cl3)2 + 0.1163 NiSO4'}}, 'seconds': 10.6}
+  CrO3   : formula=Cl4Li18O3P4S17Cr1      extra={'species': 'CrO3', 'formula': 'Cl4Li18O3P4S17Cr1', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Cr', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.70952, 'reaction': '0.9184 LiNiO2 + 0.08163 Li18CrP4S17Cl4O3 -> 0.7551 Li + 0.04082 Cr2O3 + 0.3265 Li3PO4 + 0.3061 Ni3S4 + 0.1633 Li2SO4 + 0.3265 LiCl'}, '3.00': {'dE_eV_per_atom': -0.78967, 'reaction': '0.916 LiNiO2 + 0.08397 Li18CrP4S17Cl4O3 -> 1.092 Li + 0.02799 Li9Cr3P8O29 + 0.112 Li3PO4 + 0.3053 Ni3S4 + 0.2061 Li2SO4 + 0.3359 LiCl'}, '3.50': {'dE_eV_per_atom': -0.9551, 'reaction': '0.9438 LiNiO2 + 0.05622 Li18CrP4S17Cl4O3 -> 1.956 Li + 0.02811 Ni(PO3)2 + 0.1124 NiCl2 + 0.3454 NiSO4 + 0.1526 Ni3S4 + 0.05622 Cr(PO3)3'}, '4.00': {'dE_eV_per_atom': -1.1758, 'reaction': '0.9294 LiNiO2 + 0.07059 Li18CrP4S17Cl4O3 -> 2.2 Li + 0.03529 Ni(PO3)2 + 0.4471 NiS2 + 0.1412 NiCl2 + 0.3059 NiSO4 + 0.07059 Cr(PO3)3'}, '4.30': {'dE_eV_per_atom': -1.3123, 'reaction': '0.9294 LiNiO2 + 0.07059 Li18CrP4S17Cl4O3 -> 2.2 Li + 0.03529 Ni(PO3)2 + 0.1412 NiCl2 + 0.4471 NiS2 + 0.3059 NiSO4 + 0.07059 Cr(PO3)3'}}, 'seconds': 14.8}
+  Nb2O5  : formula=Cl4Li24O5P2S15Nb2      extra={'species': 'Nb2O5', 'formula': 'Cl4Li24O5P2S15Nb2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Nb', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.6621, 'reaction': '0.06335 Li24Nb2P2S15Cl4O5 + 0.9367 LiNiO2 -> 1.045 Li + 0.1267 LiNbO3 + 0.3122 Ni3S2 + 0.1267 Li3PO4 + 0.3258 Li2SO4 + 0.2534 LiCl'}, '3.00': {'dE_eV_per_atom': -0.832, 'reaction': '0.1014 Li24Nb2P2S15Cl4O5 + 0.8986 LiNiO2 -> 2.281 Li + 0.2028 NbPO5 + 0.2995 Ni3S4 + 0.3226 Li2SO4 + 0.4055 LiCl'}, '3.50': {'dE_eV_per_atom': -1.05923, 'reaction': '0.1099 Li24Nb2P2S15Cl4O5 + 0.8901 LiNiO2 -> 2.912 Li + 0.2198 NbPO5 + 0.6703 NiS2 + 0.2198 NiCl2 + 0.3077 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.36848, 'reaction': '0.1508 Li24Nb2P2S15Cl4O5 + 0.8492 LiNiO2 -> 4.467 Li + 0.6111 SO2 + 0.02412 Ni(PO3)2 + 0.03618 Nb5P7O30 + 0.8251 NiS2 + 0.1206 NbCl5'}, '4.30': {'dE_eV_per_atom': -1.57821, 'reaction': '0.2857 Li24Nb2P2S15Cl4O5 + 0.7143 LiNiO2 -> 7.571 Li + 1.143 SCl + 0.5714 NbPO5 + 0.7143 NiS2 + 1.714 S'}}, 'seconds': 10.0}
+  Sb2O5  : formula=Cl4Li24O5P2S15Sb2      extra={'species': 'Sb2O5', 'formula': 'Cl4Li24O5P2S15Sb2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Sb'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.62359, 'reaction': '0.934 LiNiO2 + 0.06604 Li24Sb2P2S15Cl4O5 -> 1.123 Li + 0.3113 Ni3S2 + 0.06604 Sb2O3 + 0.1321 Li3PO4 + 0.3679 Li2SO4 + 0.2642 LiCl'}, '3.00': {'dE_eV_per_atom': -0.7831, 'reaction': '0.8957 LiNiO2 + 0.1043 Li24Sb2P2S15Cl4O5 -> 2.242 Li + 0.06951 SbPO4 + 0.139 Li3PO4 + 0.139 SbCl3 + 0.2986 Ni3S4 + 0.3697 Li2SO4'}, '3.50': {'dE_eV_per_atom': -1.05435, 'reaction': '0.7087 LiNiO2 + 0.2913 Li24Sb2P2S15Cl4O5 -> 7.233 Li + 0.1942 Ni(PO3)2 + 0.1942 SbPO4 + 0.5146 NiS2 + 0.3883 SbS8Cl3 + 0.233 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.42717, 'reaction': '0.6842 LiNiO2 + 0.3158 Li24Sb2P2S15Cl4O5 -> 8.263 Li + 0.2105 SbPO4 + 0.4737 NiS2 + 0.2105 Ni(PO3)2 + 0.4211 SO2 + 0.4211 SbS8Cl3'}, '4.30': {'dE_eV_per_atom': -1.67063, 'reaction': '0.4 LiNiO2 + 0.6 Li24Sb2P2S15Cl4O5 -> 14.8 Li + 0.2 NiP4O11 + 0.2 NiS2 + 0.4 SbPO4 + 0.8 SbS8Cl3 + 2.2 S'}}, 'seconds': 11.0}
+  Ta2O5  : formula=Cl4Li24O5P2S15Ta2      extra={'species': 'Ta2O5', 'formula': 'Cl4Li24O5P2S15Ta2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Ta'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.69748, 'reaction': '0.09607 Li24Ta2P2S15Cl4O5 + 0.9039 LiNiO2 -> 1.585 Li + 0.3013 Ni3S4 + 0.1921 Li3PO4 + 0.2358 Li2SO4 + 0.1921 LiTaO3 + 0.3843 LiCl'}, '3.00': {'dE_eV_per_atom': -0.87684, 'reaction': '0.1014 Li24Ta2P2S15Cl4O5 + 0.8986 LiNiO2 -> 2.281 Li + 0.2028 TaPO5 + 0.2995 Ni3S4 + 0.3226 Li2SO4 + 0.4055 LiCl'}, '3.50': {'dE_eV_per_atom': -1.10604, 'reaction': '0.1099 Li24Ta2P2S15Cl4O5 + 0.8901 LiNiO2 -> 2.912 Li + 0.6703 NiS2 + 0.2198 NiCl2 + 0.2198 TaPO5 + 0.3077 Li2SO4'}, '4.00': {'dE_eV_per_atom': -1.42715, 'reaction': '0.1818 Li24Ta2P2S15Cl4O5 + 0.8182 LiNiO2 -> 5.182 Li + 0.3636 TaPO5 + 0.8182 NiS2 + 0.3636 SO2 + 0.7273 SCl'}, '4.30': {'dE_eV_per_atom': -1.64717, 'reaction': '0.2857 Li24Ta2P2S15Cl4O5 + 0.7143 LiNiO2 -> 7.571 Li + 1.143 SCl + 0.7143 NiS2 + 0.5714 TaPO5 + 1.714 S'}}, 'seconds': 8.2}
+  V2O5   : formula=Cl4Li24O5P2S15V2       extra={'species': 'V2O5', 'formula': 'Cl4Li24O5P2S15V2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'V'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.61995, 'reaction': '0.06604 Li24V2P2S15Cl4O5 + 0.934 LiNiO2 -> 1.123 Li + 0.3113 Ni3S2 + 0.1321 Li3PO4 + 0.06604 V2O3 + 0.3679 Li2SO4 + 0.2642 LiCl'}, '3.00': {'dE_eV_per_atom': -0.77343, 'reaction': '0.1043 Li24V2P2S15Cl4O5 + 0.8957 LiNiO2 -> 2.311 Li + 0.06951 Li3V2(PO4)3 + 0.06951 VCl4 + 0.2986 Ni3S4 + 0.3697 Li2SO4 + 0.139 LiCl'}, '3.50': {'dE_eV_per_atom': -1.001, 'reaction': '0.09836 Li24V2P2S15Cl4O5 + 0.9016 LiNiO2 -> 3.262 Li + 0.5246 NiS2 + 0.06557 V(PO3)3 + 0.01639 V2(SO4)3 + 0.377 NiSO4 + 0.09836 VCl4'}, '4.00': {'dE_eV_per_atom': -1.31625, 'reaction': '0.1579 Li24V2P2S15Cl4O5 + 0.8421 LiNiO2 -> 4.632 Li + 0.1579 VCl4 + 0.1053 V(PO3)3 + 0.6053 SO2 + 0.8421 NiS2 + 0.02632 V2(SO4)3'}, '4.30': {'dE_eV_per_atom': -1.52391, 'reaction': '0.3273 Li24V2P2S15Cl4O5 + 0.6727 LiNiO2 -> 8.527 Li + 0.5091 SO2 + 1.309 SCl + 0.2182 V(PO3)3 + 0.6727 NiS2 + 0.4364 VS4'}}, 'seconds': 23.8}
+  Al2O3  : formula=Cl5Li17O3P4S16Al2      extra={'species': 'Al2O3', 'formula': 'Cl5Li17O3P4S16Al2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Al', 'Cl', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.7226, 'reaction': '0.08378 Li17Al2P4S16Cl5O3 + 0.9162 LiNiO2 -> 0.6451 Li + 0.03351 LiAl5O8 + 0.3351 Li3PO4 + 0.3054 Ni3S4 + 0.1188 Li2SO4 + 0.4189 LiCl'}, '3.00': {'dE_eV_per_atom': -0.80688, 'reaction': '0.08696 Li17Al2P4S16Cl5O3 + 0.913 LiNiO2 -> 1.087 Li + 0.1739 AlPO4 + 0.1739 Li3PO4 + 0.3043 Ni3S4 + 0.1739 Li2SO4 + 0.4348 LiCl'}, '3.50': {'dE_eV_per_atom': -0.9676, 'reaction': '0.05578 Li17Al2P4S16Cl5O3 + 0.9442 LiNiO2 -> 1.892 Li + 0.1116 AlPO4 + 0.1394 NiCl2 + 0.05578 Ni(PO3)2 + 0.3187 NiSO4 + 0.1434 Ni3S4'}, '4.00': {'dE_eV_per_atom': -1.18118, 'reaction': '0.075 Li17Al2P4S16Cl5O3 + 0.925 LiNiO2 -> 2.2 Li + 0.4625 NiS2 + 0.075 Al(PO3)3 + 0.075 AlPO4 + 0.1875 NiCl2 + 0.275 NiSO4'}, '4.30': {'dE_eV_per_atom': -1.31253, 'reaction': '0.075 Li17Al2P4S16Cl5O3 + 0.925 LiNiO2 -> 2.2 Li + 0.075 Al(PO3)3 + 0.4625 NiS2 + 0.075 AlPO4 + 0.1875 NiCl2 + 0.275 NiSO4'}}, 'seconds': 9.8}
+  B2O3   : formula=Cl5Li17O3P4S16B2       extra={'species': 'B2O3', 'formula': 'Cl5Li17O3P4S16B2', 'cathode_formula': 'LiNiO2', 'chemsys': ['B', 'Cl', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.72645, 'reaction': '0.9164 LiNiO2 + 0.08356 Li17B2P4S16Cl5O3 -> 0.6148 Li + 0.3055 Ni3S4 + 0.02387 Li3B7O12 + 0.3342 Li3PO4 + 0.115 Li2SO4 + 0.4178 LiCl'}, '3.00': {'dE_eV_per_atom': -0.78672, 'reaction': '0.913 LiNiO2 + 0.08696 Li17B2P4S16Cl5O3 -> 1.087 Li + 0.3043 Ni3S4 + 0.1739 BPO4 + 0.1739 Li3PO4 + 0.1739 Li2SO4 + 0.4348 LiCl'}, '3.50': {'dE_eV_per_atom': -0.95226, 'reaction': '0.9442 LiNiO2 + 0.05578 Li17B2P4S16Cl5O3 -> 1.892 Li + 0.05578 Ni(PO3)2 + 0.3187 NiSO4 + 0.1394 NiCl2 + 0.1116 BPO4 + 0.1434 Ni3S4'}, '4.00': {'dE_eV_per_atom': -1.16225, 'reaction': '0.9442 LiNiO2 + 0.05578 Li17B2P4S16Cl5O3 -> 1.892 Li + 0.05578 Ni(PO3)2 + 0.1116 BPO4 + 0.1434 Ni3S4 + 0.1394 NiCl2 + 0.3187 NiSO4'}, '4.30': {'dE_eV_per_atom': -1.29169, 'reaction': '0.931 LiNiO2 + 0.06897 Li17B2P4S16Cl5O3 -> 2.103 Li + 0.06897 Ni(PO3)2 + 0.4138 NiS2 + 0.1379 BPO4 + 0.1724 NiCl2 + 0.2759 NiSO4'}}, 'seconds': 8.4}
+  Ga2O3  : formula=Cl4Li18O3P4S17Ga2      extra={'species': 'Ga2O3', 'formula': 'Cl4Li18O3P4S17Ga2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Ga', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.68396, 'reaction': '0.9387 LiNiO2 + 0.06135 Li18Ga2P4S17Cl4O3 -> 0.5215 Li + 0.1227 LiGaO2 + 0.1043 Ni9S8 + 0.2454 Li3PO4 + 0.2086 Li2SO4 + 0.2454 LiCl'}, '3.00': {'dE_eV_per_atom': -0.77345, 'reaction': '0.917 LiNiO2 + 0.08302 Li18Ga2P4S17Cl4O3 -> 1.204 Li + 0.08302 LiGaCl4 + 0.2491 Li3PO4 + 0.3057 Ni3S4 + 0.1887 Li2SO4 + 0.08302 GaPO4'}, '3.50': {'dE_eV_per_atom': -0.94652, 'reaction': '0.9451 LiNiO2 + 0.0549 Li18Ga2P4S17Cl4O3 -> 1.933 Li + 0.0549 Ni(PO3)2 + 0.3216 NiSO4 + 0.1098 NiCl2 + 0.1529 Ni3S4 + 0.1098 GaPO4'}, '4.00': {'dE_eV_per_atom': -1.16274, 'reaction': '0.9404 LiNiO2 + 0.05957 Li18Ga2P4S17Cl4O3 -> 2.013 Li + 0.09929 Ni(PO3)2 + 0.3262 NiSO4 + 0.1716 Ni3S4 + 0.07943 GaCl3 + 0.03972 GaPO4'}, '4.30': {'dE_eV_per_atom': -1.29887, 'reaction': '0.9227 LiNiO2 + 0.07725 Li18Ga2P4S17Cl4O3 -> 2.313 Li + 0.1288 Ni(PO3)2 + 0.2747 NiSO4 + 0.5193 NiS2 + 0.103 GaCl3 + 0.0515 GaPO4'}}, 'seconds': 7.9}
+  In2O3  : formula=Cl4Li18O3P4S17In2      extra={'species': 'In2O3', 'formula': 'Cl4Li18O3P4S17In2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'In', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.6743, 'reaction': '0.938 LiNiO2 + 0.06203 Li18In2P4S17Cl4O3 -> 0.6203 Li + 0.1042 Ni9S8 + 0.2481 Li3PO4 + 0.06203 In2O3 + 0.2208 Li2SO4 + 0.2481 LiCl'}, '3.00': {'dE_eV_per_atom': -0.76705, 'reaction': '0.9157 LiNiO2 + 0.08429 Li18In2P4S17Cl4O3 -> 1.391 Li + 0.1124 LiInP2O7 + 0.05619 Li3InCl6 + 0.1124 Li3PO4 + 0.3052 Ni3S4 + 0.212 Li2SO4'}, '3.50': {'dE_eV_per_atom': -0.9392, 'reaction': '0.939 LiNiO2 + 0.06096 Li18In2P4S17Cl4O3 -> 1.996 Li + 0.1785 Ni3S4 + 0.3222 NiSO4 + 0.04064 LiInP2O7 + 0.08128 InCl3 + 0.08128 Ni(PO3)2'}, '4.00': {'dE_eV_per_atom': -1.15853, 'reaction': '0.9378 LiNiO2 + 0.06222 Li18In2P4S17Cl4O3 -> 2.058 Li + 0.06222 Ni(PO3)2 + 0.08296 InCl3 + 0.1822 Ni3S4 + 0.3289 NiSO4 + 0.04148 In(PO3)3'}, '4.30': {'dE_eV_per_atom': -1.29521, 'reaction': '0.9178 LiNiO2 + 0.08219 Li18In2P4S17Cl4O3 -> 2.397 Li + 0.5616 NiS2 + 0.274 NiSO4 + 0.08219 Ni(PO3)2 + 0.1096 InCl3 + 0.05479 In(PO3)3'}}, 'seconds': 8.3}
+  La2O3  : formula=Cl4Li18O3P4S17La2      extra={'species': 'La2O3', 'formula': 'Cl4Li18O3P4S17La2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'La', 'Li', 'Ni', 'O', 'P', 'S'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.72341, 'reaction': '0.917 LiNiO2 + 0.08302 Li18La2P4S17Cl4O3 -> 1.204 Li + 0.166 Li3PO4 + 0.166 LaPO4 + 0.1887 Li2SO4 + 0.3057 Ni3S4 + 0.3321 LiCl'}, '3.00': {'dE_eV_per_atom': -0.83834, 'reaction': '0.916 LiNiO2 + 0.08397 Li18La2P4S17Cl4O3 -> 1.344 Li + 0.08397 Li4P2O7 + 0.1679 LaPO4 + 0.3053 Ni3S4 + 0.2061 Li2SO4 + 0.3359 LiCl'}, '3.50': {'dE_eV_per_atom': -1.00198, 'reaction': '0.9178 LiNiO2 + 0.08219 Li18La2P4S17Cl4O3 -> 2.397 Li + 0.5616 NiS2 + 0.1644 Ni(PO3)2 + 0.1644 NiCl2 + 0.08219 La2(SO4)3 + 0.0274 NiSO4'}, '4.00': {'dE_eV_per_atom': -1.23164, 'reaction': '0.9178 LiNiO2 + 0.08219 Li18La2P4S17Cl4O3 -> 2.397 Li + 0.5616 NiS2 + 0.08219 La2(SO4)3 + 0.1644 Ni(PO3)2 + 0.1644 NiCl2 + 0.0274 NiSO4'}, '4.30': {'dE_eV_per_atom': -1.36995, 'reaction': '0.9155 LiNiO2 + 0.08451 Li18La2P4S17Cl4O3 -> 2.437 Li + 0.5775 NiS2 + 0.169 Ni(PO3)2 + 0.08451 La2(SO4)3 + 0.02817 SO2 + 0.169 NiCl2'}}, 'seconds': 8.2}
+  Y2O3   : formula=Cl4Li18O3P4S17Y2       extra={'species': 'Y2O3', 'formula': 'Cl4Li18O3P4S17Y2', 'cathode_formula': 'LiNiO2', 'chemsys': ['Cl', 'Li', 'Ni', 'O', 'P', 'S', 'Y'], 'mu_Li_metal_eV': -1.9089, 'by_voltage': {'2.50': {'dE_eV_per_atom': -0.72276, 'reaction': '0.08302 Li18Y2P4S17Cl4O3 + 0.917 LiNiO2 -> 1.204 Li + 0.166 Li3PO4 + 0.166 YPO4 + 0.1887 Li2SO4 + 0.3057 Ni3S4 + 0.3321 LiCl'}, '3.00': {'dE_eV_per_atom': -0.83769, 'reaction': '0.08397 Li18Y2P4S17Cl4O3 + 0.916 LiNiO2 -> 1.344 Li + 0.08397 Li4P2O7 + 0.3053 Ni3S4 + 0.1679 YPO4 + 0.2061 Li2SO4 + 0.3359 LiCl'}, '3.50': {'dE_eV_per_atom': -1.00365, 'reaction': '0.08219 Li18Y2P4S17Cl4O3 + 0.9178 LiNiO2 -> 2.397 Li + 0.5616 NiS2 + 0.1644 NiCl2 + 0.1644 Ni(PO3)2 + 0.0274 NiSO4 + 0.08219 Y2(SO4)3'}, '4.00': {'dE_eV_per_atom': -1.23331, 'reaction': '0.08219 Li18Y2P4S17Cl4O3 + 0.9178 LiNiO2 -> 2.397 Li + 0.1644 Ni(PO3)2 + 0.1644 NiCl2 + 0.08219 Y2(SO4)3 + 0.5616 NiS2 + 0.0274 NiSO4'}, '4.30': {'dE_eV_per_atom': -1.37355, 'reaction': '0.1017 Li18Y2P4S17Cl4O3 + 0.8983 LiNiO2 -> 2.729 Li + 0.1356 Y(PO3)3 + 0.0339 Y2(SO4)3 + 0.2034 NiCl2 + 0.6949 NiS2 + 0.2373 SO2'}}, 'seconds': 7.9}

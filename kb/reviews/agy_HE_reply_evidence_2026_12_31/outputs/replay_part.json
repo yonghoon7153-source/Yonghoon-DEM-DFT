@@ -1,0 +1,1514 @@
+[
+ {
+  "species": "Ag2O",
+  "metal": "Ag",
+  "q": 1.0,
+  "n": 2,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -0.197,
+   "without_the_metal": -7.761,
+   "oxide": 12.315
+  },
+  "li": {
+   "metal_only": -32.069,
+   "without_the_metal": -20.055,
+   "oxide": -15.125
+  }
+ },
+ {
+  "species": "Ag2O",
+  "metal": "Ag",
+  "q": 1.0,
+  "n": 2,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 4.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 67.254,
+   "without_the_metal": 65.796,
+   "oxide": 79.267
+  },
+  "li": {
+   "metal_only": 198.262,
+   "without_the_metal": 229.95,
+   "oxide": 216.618
+  }
+ },
+ {
+  "species": "Al2O3",
+  "metal": "Al",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -52.291,
+   "without_the_metal": -30.288,
+   "oxide": -8.133
+  },
+  "li": {
+   "metal_only": -60.326,
+   "without_the_metal": -64.979,
+   "oxide": -33.142
+  }
+ },
+ {
+  "species": "Al2O3",
+  "metal": "Al",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 33.807,
+   "without_the_metal": 59.183,
+   "oxide": 66.778
+  },
+  "li": {
+   "metal_only": 175.388,
+   "without_the_metal": 202.05,
+   "oxide": 214.614
+  }
+ },
+ {
+  "species": "B2O3",
+  "metal": "B",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -60.828,
+   "without_the_metal": -30.288,
+   "oxide": -9.723
+  },
+  "li": {
+   "metal_only": -103.444,
+   "without_the_metal": -64.979,
+   "oxide": -51.762
+  }
+ },
+ {
+  "species": "B2O3",
+  "metal": "B",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 28.224,
+   "without_the_metal": 59.183,
+   "oxide": 63.42
+  },
+  "li": {
+   "metal_only": 123.345,
+   "without_the_metal": 202.05,
+   "oxide": 187.83
+  }
+ },
+ {
+  "species": "BaO",
+  "metal": "Ba",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -2.991,
+   "without_the_metal": -7.761,
+   "oxide": 8.44
+  },
+  "li": {
+   "metal_only": -4.936,
+   "without_the_metal": -20.055,
+   "oxide": 12.757
+  }
+ },
+ {
+  "species": "BaO",
+  "metal": "Ba",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 30.887,
+   "without_the_metal": 30.063,
+   "oxide": 40.337
+  },
+  "li": {
+   "metal_only": 111.338,
+   "without_the_metal": 98.453,
+   "oxide": 129.927
+  }
+ },
+ {
+  "species": "CaO",
+  "metal": "Ca",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -2.662,
+   "without_the_metal": -7.761,
+   "oxide": 9.582
+  },
+  "li": {
+   "metal_only": -6.816,
+   "without_the_metal": -20.055,
+   "oxide": 9.497
+  }
+ },
+ {
+  "species": "CaO",
+  "metal": "Ca",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 32.294,
+   "without_the_metal": 30.063,
+   "oxide": 41.767
+  },
+  "li": {
+   "metal_only": 109.363,
+   "without_the_metal": 98.453,
+   "oxide": 126.502
+  }
+ },
+ {
+  "species": "CoO",
+  "metal": "Co",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": 0.163,
+   "without_the_metal": -7.761,
+   "oxide": 12.77
+  },
+  "li": {
+   "metal_only": -34.573,
+   "without_the_metal": -20.055,
+   "oxide": -16.969
+  }
+ },
+ {
+  "species": "CoO",
+  "metal": "Co",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 35.73,
+   "without_the_metal": 30.063,
+   "oxide": 45.958
+  },
+  "li": {
+   "metal_only": 79.598,
+   "without_the_metal": 98.453,
+   "oxide": 98.089
+  }
+ },
+ {
+  "species": "Cr2O3",
+  "metal": "Cr",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -26.245,
+   "without_the_metal": -30.288,
+   "oxide": 19.934
+  },
+  "li": {
+   "metal_only": -84.6,
+   "without_the_metal": -64.979,
+   "oxide": -31.699
+  }
+ },
+ {
+  "species": "Cr2O3",
+  "metal": "Cr",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 48.891,
+   "without_the_metal": 59.183,
+   "oxide": 83.437
+  },
+  "li": {
+   "metal_only": 147.1,
+   "without_the_metal": 202.05,
+   "oxide": 203.58
+  }
+ },
+ {
+  "species": "CrO3",
+  "metal": "Cr",
+  "q": 6.0,
+  "n": 1,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -34.17,
+   "without_the_metal": -30.288,
+   "oxide": 12.211
+  },
+  "li": {
+   "metal_only": -119.564,
+   "without_the_metal": -64.979,
+   "oxide": -66.058
+  }
+ },
+ {
+  "species": "CrO3",
+  "metal": "Cr",
+  "q": 6.0,
+  "n": 1,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": -0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 15.668,
+   "without_the_metal": 22.142,
+   "oxide": 52.82
+  },
+  "li": {
+   "metal_only": -9.361,
+   "without_the_metal": 61.013,
+   "oxide": 45.707
+  }
+ },
+ {
+  "species": "Cu2O",
+  "metal": "Cu",
+  "q": 1.0,
+  "n": 2,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": 1.905,
+   "without_the_metal": -7.761,
+   "oxide": 14.467
+  },
+  "li": {
+   "metal_only": -29.23,
+   "without_the_metal": -20.055,
+   "oxide": -11.748
+  }
+ },
+ {
+  "species": "Cu2O",
+  "metal": "Cu",
+  "q": 1.0,
+  "n": 2,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 4.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 68.7,
+   "without_the_metal": 65.796,
+   "oxide": 80.768
+  },
+  "li": {
+   "metal_only": 204.876,
+   "without_the_metal": 229.95,
+   "oxide": 223.703
+  }
+ },
+ {
+  "species": "Fe2O3",
+  "metal": "Fe",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -44.444,
+   "without_the_metal": -30.288,
+   "oxide": 11.657
+  },
+  "li": {
+   "metal_only": -106.928,
+   "without_the_metal": -64.979,
+   "oxide": -53.203
+  }
+ },
+ {
+  "species": "Fe2O3",
+  "metal": "Fe",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 59.153,
+   "without_the_metal": 59.183,
+   "oxide": 95.37
+  },
+  "li": {
+   "metal_only": 130.157,
+   "without_the_metal": 202.05,
+   "oxide": 186.637
+  }
+ },
+ {
+  "species": "Ga2O3",
+  "metal": "Ga",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -22.145,
+   "without_the_metal": -30.288,
+   "oxide": 24.226
+  },
+  "li": {
+   "metal_only": -79.955,
+   "without_the_metal": -64.979,
+   "oxide": -29.067
+  }
+ },
+ {
+  "species": "Ga2O3",
+  "metal": "Ga",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 50.946,
+   "without_the_metal": 59.183,
+   "oxide": 85.164
+  },
+  "li": {
+   "metal_only": 143.384,
+   "without_the_metal": 202.05,
+   "oxide": 198.109
+  }
+ },
+ {
+  "species": "Gd2O3",
+  "metal": "Gd",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -28.964,
+   "without_the_metal": -30.288,
+   "oxide": 15.084
+  },
+  "li": {
+   "metal_only": -54.519,
+   "without_the_metal": -64.979,
+   "oxide": -0.89
+  }
+ },
+ {
+  "species": "Gd2O3",
+  "metal": "Gd",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 47.66,
+   "without_the_metal": 59.183,
+   "oxide": 84.483
+  },
+  "li": {
+   "metal_only": 195.129,
+   "without_the_metal": 202.05,
+   "oxide": 254.717
+  }
+ },
+ {
+  "species": "GeO2",
+  "metal": "Ge",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -2.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -22.513,
+   "without_the_metal": -17.551,
+   "oxide": 7.521
+  },
+  "li": {
+   "metal_only": -69.941,
+   "without_the_metal": -41.653,
+   "oxide": -35.389
+  }
+ },
+ {
+  "species": "GeO2",
+  "metal": "Ge",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 24.366,
+   "without_the_metal": 26.485,
+   "oxide": 47.144
+  },
+  "li": {
+   "metal_only": 39.516,
+   "without_the_metal": 80.492,
+   "oxide": 75.332
+  }
+ },
+ {
+  "species": "HfO2",
+  "metal": "Hf",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -2.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -36.429,
+   "without_the_metal": -17.551,
+   "oxide": -6.982
+  },
+  "li": {
+   "metal_only": -50.847,
+   "without_the_metal": -41.653,
+   "oxide": -24.588
+  }
+ },
+ {
+  "species": "HfO2",
+  "metal": "Hf",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 13.604,
+   "without_the_metal": 26.485,
+   "oxide": 36.163
+  },
+  "li": {
+   "metal_only": 64.563,
+   "without_the_metal": 80.492,
+   "oxide": 93.176
+  }
+ },
+ {
+  "species": "In2O3",
+  "metal": "In",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -11.486,
+   "without_the_metal": -30.288,
+   "oxide": 34.603
+  },
+  "li": {
+   "metal_only": -87.01,
+   "without_the_metal": -64.979,
+   "oxide": -35.785
+  }
+ },
+ {
+  "species": "In2O3",
+  "metal": "In",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 57.755,
+   "without_the_metal": 59.183,
+   "oxide": 94.985
+  },
+  "li": {
+   "metal_only": 136.798,
+   "without_the_metal": 202.05,
+   "oxide": 191.199
+  }
+ },
+ {
+  "species": "La2O3",
+  "metal": "La",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -25.679,
+   "without_the_metal": -30.288,
+   "oxide": 18.657
+  },
+  "li": {
+   "metal_only": -52.727,
+   "without_the_metal": -64.979,
+   "oxide": 2.34
+  }
+ },
+ {
+  "species": "La2O3",
+  "metal": "La",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 49.71,
+   "without_the_metal": 59.183,
+   "oxide": 86.934
+  },
+  "li": {
+   "metal_only": 201.142,
+   "without_the_metal": 202.05,
+   "oxide": 258.85
+  }
+ },
+ {
+  "species": "MgO",
+  "metal": "Mg",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -8.823,
+   "without_the_metal": -7.761,
+   "oxide": 3.277
+  },
+  "li": {
+   "metal_only": -14.43,
+   "without_the_metal": -20.055,
+   "oxide": -1.822
+  }
+ },
+ {
+  "species": "MgO",
+  "metal": "Mg",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 28.199,
+   "without_the_metal": 30.063,
+   "oxide": 38.109
+  },
+  "li": {
+   "metal_only": 101.364,
+   "without_the_metal": 98.453,
+   "oxide": 114.61
+  }
+ },
+ {
+  "species": "MnO",
+  "metal": "Mn",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -5.542,
+   "without_the_metal": -7.761,
+   "oxide": 6.928
+  },
+  "li": {
+   "metal_only": -28.617,
+   "without_the_metal": -20.055,
+   "oxide": -11.03
+  }
+ },
+ {
+  "species": "MnO",
+  "metal": "Mn",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 31.038,
+   "without_the_metal": 30.063,
+   "oxide": 40.999
+  },
+  "li": {
+   "metal_only": 85.735,
+   "without_the_metal": 98.453,
+   "oxide": 104.206
+  }
+ },
+ {
+  "species": "MoO3",
+  "metal": "Mo",
+  "q": 6.0,
+  "n": 1,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -19.898,
+   "without_the_metal": -30.288,
+   "oxide": 29.349
+  },
+  "li": {
+   "metal_only": -113.488,
+   "without_the_metal": -64.979,
+   "oxide": -59.764
+  }
+ },
+ {
+  "species": "MoO3",
+  "metal": "Mo",
+  "q": 6.0,
+  "n": 1,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": -0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 26.896,
+   "without_the_metal": 22.142,
+   "oxide": 64.822
+  },
+  "li": {
+   "metal_only": -1.29,
+   "without_the_metal": 61.013,
+   "oxide": 54.687
+  }
+ },
+ {
+  "species": "Na2O",
+  "metal": "Na",
+  "q": 1.0,
+  "n": 2,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": 0.0,
+   "without_the_metal": -7.761,
+   "oxide": 11.425
+  },
+  "li": {
+   "metal_only": 0.0,
+   "without_the_metal": -20.055,
+   "oxide": 17.482
+  }
+ },
+ {
+  "species": "Na2O",
+  "metal": "Na",
+  "q": 1.0,
+  "n": 2,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 4.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 68.606,
+   "without_the_metal": 65.796,
+   "oxide": 80.557
+  },
+  "li": {
+   "metal_only": 242.247,
+   "without_the_metal": 229.95,
+   "oxide": 261.569
+  }
+ },
+ {
+  "species": "Nb2O5",
+  "metal": "Nb",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -5.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -45.366,
+   "without_the_metal": -45.408,
+   "oxide": 34.147
+  },
+  "li": {
+   "metal_only": -182.209,
+   "without_the_metal": -126.176,
+   "oxide": -90.43
+  }
+ },
+ {
+  "species": "Nb2O5",
+  "metal": "Nb",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 24.918,
+   "without_the_metal": 50.807,
+   "oxide": 87.442
+  },
+  "li": {
+   "metal_only": 58.228,
+   "without_the_metal": 168.662,
+   "oxide": 158.181
+  }
+ },
+ {
+  "species": "Nd2O3",
+  "metal": "Nd",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -27.26,
+   "without_the_metal": -30.288,
+   "oxide": 16.935
+  },
+  "li": {
+   "metal_only": -55.64,
+   "without_the_metal": -64.979,
+   "oxide": -0.573
+  }
+ },
+ {
+  "species": "Nd2O3",
+  "metal": "Nd",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 48.769,
+   "without_the_metal": 59.183,
+   "oxide": 85.875
+  },
+  "li": {
+   "metal_only": 193.883,
+   "without_the_metal": 202.05,
+   "oxide": 255.069
+  }
+ },
+ {
+  "species": "NiO",
+  "metal": "Ni",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -0.486,
+   "without_the_metal": -7.761,
+   "oxide": 12.106
+  },
+  "li": {
+   "metal_only": -35.953,
+   "without_the_metal": -20.055,
+   "oxide": -18.308
+  }
+ },
+ {
+  "species": "NiO",
+  "metal": "Ni",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 35.234,
+   "without_the_metal": 30.063,
+   "oxide": 45.454
+  },
+  "li": {
+   "metal_only": 78.429,
+   "without_the_metal": 98.453,
+   "oxide": 96.965
+  }
+ },
+ {
+  "species": "Sb2O5",
+  "metal": "Sb",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -5.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -28.656,
+   "without_the_metal": -45.408,
+   "oxide": 55.568
+  },
+  "li": {
+   "metal_only": -224.217,
+   "without_the_metal": -126.176,
+   "oxide": -144.409
+  }
+ },
+ {
+  "species": "Sb2O5",
+  "metal": "Sb",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 43.5,
+   "without_the_metal": 50.807,
+   "oxide": 101.129
+  },
+  "li": {
+   "metal_only": -14.115,
+   "without_the_metal": 168.662,
+   "oxide": 73.294
+  }
+ },
+ {
+  "species": "Sc2O3",
+  "metal": "Sc",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -39.089,
+   "without_the_metal": -30.288,
+   "oxide": 6.112
+  },
+  "li": {
+   "metal_only": -55.402,
+   "without_the_metal": -64.979,
+   "oxide": -15.586
+  }
+ },
+ {
+  "species": "Sc2O3",
+  "metal": "Sc",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 42.31,
+   "without_the_metal": 59.183,
+   "oxide": 76.441
+  },
+  "li": {
+   "metal_only": 194.148,
+   "without_the_metal": 202.05,
+   "oxide": 238.388
+  }
+ },
+ {
+  "species": "SiO2",
+  "metal": "Si",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -2.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -43.417,
+   "without_the_metal": -17.551,
+   "oxide": -13.133
+  },
+  "li": {
+   "metal_only": -60.585,
+   "without_the_metal": -41.653,
+   "oxide": -33.457
+  }
+ },
+ {
+  "species": "SiO2",
+  "metal": "Si",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 8.893,
+   "without_the_metal": 26.485,
+   "oxide": 33.001
+  },
+  "li": {
+   "metal_only": 50.07,
+   "without_the_metal": 80.492,
+   "oxide": 81.373
+  }
+ },
+ {
+  "species": "Sm2O3",
+  "metal": "Sm",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -29.499,
+   "without_the_metal": -30.288,
+   "oxide": 14.497
+  },
+  "li": {
+   "metal_only": -55.904,
+   "without_the_metal": -64.979,
+   "oxide": -1.624
+  }
+ },
+ {
+  "species": "Sm2O3",
+  "metal": "Sm",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 47.437,
+   "without_the_metal": 59.183,
+   "oxide": 84.377
+  },
+  "li": {
+   "metal_only": 193.589,
+   "without_the_metal": 202.05,
+   "oxide": 253.901
+  }
+ },
+ {
+  "species": "SnO2",
+  "metal": "Sn",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -2.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -16.752,
+   "without_the_metal": -17.551,
+   "oxide": 12.229
+  },
+  "li": {
+   "metal_only": -71.425,
+   "without_the_metal": -41.653,
+   "oxide": -37.275
+  }
+ },
+ {
+  "species": "SnO2",
+  "metal": "Sn",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 27.2,
+   "without_the_metal": 26.485,
+   "oxide": 49.888
+  },
+  "li": {
+   "metal_only": 37.352,
+   "without_the_metal": 80.492,
+   "oxide": 72.638
+  }
+ },
+ {
+  "species": "SrO",
+  "metal": "Sr",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -2.925,
+   "without_the_metal": -7.761,
+   "oxide": 8.508
+  },
+  "li": {
+   "metal_only": -6.524,
+   "without_the_metal": -20.055,
+   "oxide": 11.168
+  }
+ },
+ {
+  "species": "SrO",
+  "metal": "Sr",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 30.939,
+   "without_the_metal": 30.063,
+   "oxide": 40.39
+  },
+  "li": {
+   "metal_only": 109.67,
+   "without_the_metal": 98.453,
+   "oxide": 128.258
+  }
+ },
+ {
+  "species": "Ta2O5",
+  "metal": "Ta",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -5.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -65.201,
+   "without_the_metal": -45.408,
+   "oxide": 14.72
+  },
+  "li": {
+   "metal_only": -178.222,
+   "without_the_metal": -126.176,
+   "oxide": -92.047
+  }
+ },
+ {
+  "species": "Ta2O5",
+  "metal": "Ta",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 12.24,
+   "without_the_metal": 50.807,
+   "oxide": 74.318
+  },
+  "li": {
+   "metal_only": 61.968,
+   "without_the_metal": 168.662,
+   "oxide": 162.547
+  }
+ },
+ {
+  "species": "TiO2",
+  "metal": "Ti",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -2.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -34.141,
+   "without_the_metal": -17.551,
+   "oxide": -4.802
+  },
+  "li": {
+   "metal_only": -58.257,
+   "without_the_metal": -41.653,
+   "oxide": -26.215
+  }
+ },
+ {
+  "species": "TiO2",
+  "metal": "Ti",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 15.312,
+   "without_the_metal": 26.485,
+   "oxide": 37.714
+  },
+  "li": {
+   "metal_only": 56.773,
+   "without_the_metal": 80.492,
+   "oxide": 91.03
+  }
+ },
+ {
+  "species": "V2O5",
+  "metal": "V",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -5.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -23.935,
+   "without_the_metal": -45.408,
+   "oxide": 60.4
+  },
+  "li": {
+   "metal_only": -189.824,
+   "without_the_metal": -126.176,
+   "oxide": -99.487
+  }
+ },
+ {
+  "species": "V2O5",
+  "metal": "V",
+  "q": 5.0,
+  "n": 2,
+  "k": 5,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 41.847,
+   "without_the_metal": 50.807,
+   "oxide": 102.714
+  },
+  "li": {
+   "metal_only": 52.147,
+   "without_the_metal": 168.662,
+   "oxide": 150.702
+  }
+ },
+ {
+  "species": "WO3",
+  "metal": "W",
+  "q": 6.0,
+  "n": 1,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -22.549,
+   "without_the_metal": -30.288,
+   "oxide": 24.163
+  },
+  "li": {
+   "metal_only": -109.404,
+   "without_the_metal": -64.979,
+   "oxide": -57.576
+  }
+ },
+ {
+  "species": "WO3",
+  "metal": "W",
+  "q": 6.0,
+  "n": 1,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": -0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 19.561,
+   "without_the_metal": 22.142,
+   "oxide": 59.749
+  },
+  "li": {
+   "metal_only": -1.16,
+   "without_the_metal": 61.013,
+   "oxide": 53.228
+  }
+ },
+ {
+  "species": "Y2O3",
+  "metal": "Y",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -3.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -30.906,
+   "without_the_metal": -30.288,
+   "oxide": 12.965
+  },
+  "li": {
+   "metal_only": -54.322,
+   "without_the_metal": -64.979,
+   "oxide": -3.883
+  }
+ },
+ {
+  "species": "Y2O3",
+  "metal": "Y",
+  "q": 3.0,
+  "n": 2,
+  "k": 3,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 2.0,
+  "dP2S5": -1.0,
+  "half": {
+   "metal_only": 46.549,
+   "without_the_metal": 59.183,
+   "oxide": 83.303
+  },
+  "li": {
+   "metal_only": 195.348,
+   "without_the_metal": 202.05,
+   "oxide": 251.391
+  }
+ },
+ {
+  "species": "ZnO",
+  "metal": "Zn",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "Li",
+  "site_of_our_table": true,
+  "dLi2S": -1.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -0.324,
+   "without_the_metal": -7.761,
+   "oxide": 11.976
+  },
+  "li": {
+   "metal_only": -22.161,
+   "without_the_metal": -20.055,
+   "oxide": -4.953
+  }
+ },
+ {
+  "species": "ZnO",
+  "metal": "Zn",
+  "q": 2.0,
+  "n": 1,
+  "k": 1,
+  "site": "P",
+  "site_of_our_table": false,
+  "dLi2S": 1.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 34.729,
+   "without_the_metal": 30.063,
+   "oxide": 44.756
+  },
+  "li": {
+   "metal_only": 89.93,
+   "without_the_metal": 98.453,
+   "oxide": 107.985
+  }
+ },
+ {
+  "species": "ZrO2",
+  "metal": "Zr",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "Li",
+  "site_of_our_table": false,
+  "dLi2S": -2.0,
+  "dP2S5": 0.0,
+  "half": {
+   "metal_only": -31.754,
+   "without_the_metal": -17.551,
+   "oxide": -2.425
+  },
+  "li": {
+   "metal_only": -55.13,
+   "without_the_metal": -41.653,
+   "oxide": -22.421
+  }
+ },
+ {
+  "species": "ZrO2",
+  "metal": "Zr",
+  "q": 4.0,
+  "n": 1,
+  "k": 2,
+  "site": "P",
+  "site_of_our_table": true,
+  "dLi2S": 0.5,
+  "dP2S5": -0.5,
+  "half": {
+   "metal_only": 16.971,
+   "without_the_metal": 26.485,
+   "oxide": 38.601
+  },
+  "li": {
+   "metal_only": 60.06,
+   "without_the_metal": 80.492,
+   "oxide": 95.31
+  }
+ }
+]

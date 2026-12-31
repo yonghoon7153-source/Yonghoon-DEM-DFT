@@ -1,0 +1,103 @@
+{
+ "G1_mismatch": {
+  "control": {
+   "n": 195,
+   "where": "BaO | LNO_full",
+   "worst_eV": 0.100002
+  },
+  "counts": [
+   "29/29",
+   "36/36",
+   "29/29",
+   "25/25",
+   "20/29"
+  ],
+  "has_output": true,
+  "returncode": 0
+ },
+ "arrays_one_only": {
+  "control": {
+   "n": 195,
+   "where": "LaF3 | Li",
+   "worst_eV": 5e-06
+  },
+  "counts": [
+   "29/29",
+   "36/36",
+   "29/29",
+   "25/25",
+   "20/29"
+  ],
+  "has_output": true,
+  "returncode": 0
+ },
+ "declared_draws_199": {
+  "has_output": false,
+  "message": "⛔ 값이 이 조성표 · 이 규칙으로 낸 것이 아니다 — 판정하지 않는다",
+  "returncode": 1
+ },
+ "foreign_mp": {
+  "control": {
+   "n": 195,
+   "where": "LaF3 | Li",
+   "worst_eV": 5e-06
+  },
+  "counts": [
+   "29/29",
+   "36/36",
+   "29/29",
+   "25/25",
+   "20/29"
+  ],
+  "has_output": true,
+  "returncode": 0
+ },
+ "no_g2_logs": {
+  "control": {
+   "n": 195,
+   "where": "LaF3 | Li",
+   "worst_eV": 5e-06
+  },
+  "counts": [
+   "29/29",
+   "36/36",
+   "29/29",
+   "25/25",
+   "20/29"
+  ],
+  "has_output": true,
+  "returncode": 0
+ },
+ "one_lane_bad_cross_check": {
+  "control": {
+   "n": 195,
+   "where": "LaF3 | Li",
+   "worst_eV": 5e-06
+  },
+  "counts": [
+   "29/29",
+   "35/36",
+   "29/29",
+   "25/25",
+   "20/29"
+  ],
+  "has_output": true,
+  "returncode": 0
+ },
+ "wrong_tool_sha256": {
+  "control": {
+   "n": 195,
+   "where": "LaF3 | Li",
+   "worst_eV": 5e-06
+  },
+  "counts": [
+   "29/29",
+   "36/36",
+   "29/29",
+   "25/25",
+   "20/29"
+  ],
+  "has_output": true,
+  "returncode": 0
+ }
+}

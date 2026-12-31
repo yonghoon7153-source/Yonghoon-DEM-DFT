@@ -1,0 +1,60 @@
+{
+  "scope": "Synthetic geometry paths only. No g-xTB process.",
+  "reverse_source": {
+    "optimized_open_distance_A": 3.7,
+    "forward_last_distance_A": 2.3,
+    "reverse_starts_A": 2.3
+  },
+  "crossing": {
+    "min_gap_mock_Eh": 0.002,
+    "sign_changes": 0,
+    "returns_t_seed": true,
+    "location_A": 1.8
+  },
+  "stale_after_error": {
+    "mock_returncode": 7,
+    "requested_range_A": [
+      1.3,
+      2.3
+    ],
+    "read_frames": 21,
+    "first_distance_A": 4.2
+  },
+  "FEC_sealed_start_lengths": {
+    "na_fec__t1_f": {
+      "d_c2_A": 2.3511661637865626,
+      "d_f_A": 1.8448814865469656,
+      "limit_c2_A": 1.7459,
+      "limit_f_A": 1.78243,
+      "above_1p3_c2": true,
+      "above_generator_2p6_c2": false,
+      "state_shape_flag": [
+        "c2",
+        "f"
+      ]
+    },
+    "na_fec__t2_f": {
+      "d_c2_A": 2.4833065456313825,
+      "d_f_A": 1.8455434287342232,
+      "limit_c2_A": 1.7459,
+      "limit_f_A": 1.78243,
+      "above_1p3_c2": true,
+      "above_generator_2p6_c2": false,
+      "state_shape_flag": [
+        "c2",
+        "f"
+      ]
+    },
+    "na_fec__t3_f": {
+      "d_c2_A": 1.8211882758037554,
+      "d_f_A": 1.7591792996247413,
+      "limit_c2_A": 1.7459,
+      "limit_f_A": 1.78243,
+      "above_1p3_c2": true,
+      "above_generator_2p6_c2": false,
+      "state_shape_flag": [
+        "c2"
+      ]
+    }
+  }
+}
