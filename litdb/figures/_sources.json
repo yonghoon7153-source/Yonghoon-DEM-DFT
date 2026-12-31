@@ -7799,5 +7799,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "batatia2026_mace_polar_1_electrostatic_foundation_mlip": {
+  "figures": 63,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }

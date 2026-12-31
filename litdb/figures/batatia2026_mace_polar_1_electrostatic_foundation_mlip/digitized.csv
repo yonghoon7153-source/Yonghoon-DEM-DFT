@@ -1,0 +1,612 @@
+state,quantity,unit,value,condition,kind,source,note
+ethylene carbonate (EC),density (experiment),g/cm3,1.321,317 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+ethylene carbonate (EC),density (MACE-OMOL),g/cm3,1.434,317 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.6 % (카드 산술) · 오차 막대 없음
+ethylene carbonate (EC),density (MACE-POLAR-1-M),g/cm3,1.427,317 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.0 % (카드 산술) · 오차 막대 없음
+ethylene carbonate (EC),density (MACE-POLAR-1-L),g/cm3,1.361,317 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +3.0 % (카드 산술) · 오차 막대 없음
+ethylene carbonate (EC),density (UMA-S-1P1),g/cm3,1.429,317 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.2 % (카드 산술) · 오차 막대 없음
+propylene carbonate (PC),density (experiment),g/cm3,1.205,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+propylene carbonate (PC),density (MACE-OMOL),g/cm3,1.324,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.9 % (카드 산술) · 오차 막대 없음
+propylene carbonate (PC),density (MACE-POLAR-1-M),g/cm3,1.295,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.5 % (카드 산술) · 오차 막대 없음
+propylene carbonate (PC),density (MACE-POLAR-1-L),g/cm3,1.240,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +2.9 % (카드 산술) · 오차 막대 없음
+propylene carbonate (PC),density (UMA-S-1P1),g/cm3,1.312,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.9 % (카드 산술) · 오차 막대 없음
+Fluoroethylene carbonate (FEC),density (experiment),g/cm3,1.485,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+Fluoroethylene carbonate (FEC),density (MACE-OMOL),g/cm3,1.616,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.8 % (카드 산술) · 오차 막대 없음
+Fluoroethylene carbonate (FEC),density (MACE-POLAR-1-M),g/cm3,1.612,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.6 % (카드 산술) · 오차 막대 없음
+Fluoroethylene carbonate (FEC),density (MACE-POLAR-1-L),g/cm3,1.468,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 -1.1 % (카드 산술) · 오차 막대 없음
+Fluoroethylene carbonate (FEC),density (UMA-S-1P1),g/cm3,1.600,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.7 % (카드 산술) · 오차 막대 없음
+vinylene carbonate (VC),density (experiment),g/cm3,1.350,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+vinylene carbonate (VC),density (MACE-OMOL),g/cm3,1.522,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.7 % (카드 산술) · 오차 막대 없음
+vinylene carbonate (VC),density (MACE-POLAR-1-M),g/cm3,1.412,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.6 % (카드 산술) · 오차 막대 없음
+vinylene carbonate (VC),density (MACE-POLAR-1-L),g/cm3,1.386,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +2.7 % (카드 산술) · 오차 막대 없음
+vinylene carbonate (VC),density (UMA-S-1P1),g/cm3,1.495,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.7 % (카드 산술) · 오차 막대 없음
+dimethyl carbonate (DMC),density (experiment),g/cm3,1.064,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+dimethyl carbonate (DMC),density (MACE-OMOL),g/cm3,1.211,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.8 % (카드 산술) · 오차 막대 없음
+dimethyl carbonate (DMC),density (MACE-POLAR-1-M),g/cm3,1.194,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.2 % (카드 산술) · 오차 막대 없음
+dimethyl carbonate (DMC),density (MACE-POLAR-1-L),g/cm3,1.180,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.9 % (카드 산술) · 오차 막대 없음
+dimethyl carbonate (DMC),density (UMA-S-1P1),g/cm3,1.183,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.2 % (카드 산술) · 오차 막대 없음
+ethylmethyl carbonate (EMC),density (experiment),g/cm3,1.012,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+ethylmethyl carbonate (EMC),density (MACE-OMOL),g/cm3,1.156,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.2 % (카드 산술) · 오차 막대 없음
+ethylmethyl carbonate (EMC),density (MACE-POLAR-1-M),g/cm3,1.128,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.5 % (카드 산술) · 오차 막대 없음
+ethylmethyl carbonate (EMC),density (MACE-POLAR-1-L),g/cm3,1.110,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.7 % (카드 산술) · 오차 막대 없음
+ethylmethyl carbonate (EMC),density (UMA-S-1P1),g/cm3,1.119,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.6 % (카드 산술) · 오차 막대 없음
+diethyl carbonate (DEC),density (experiment),g/cm3,0.969,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+diethyl carbonate (DEC),density (MACE-OMOL),g/cm3,1.113,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.9 % (카드 산술) · 오차 막대 없음
+diethyl carbonate (DEC),density (MACE-POLAR-1-M),g/cm3,1.082,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.7 % (카드 산술) · 오차 막대 없음
+diethyl carbonate (DEC),density (MACE-POLAR-1-L),g/cm3,1.060,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.4 % (카드 산술) · 오차 막대 없음
+diethyl carbonate (DEC),density (UMA-S-1P1),g/cm3,1.079,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.4 % (카드 산술) · 오차 막대 없음
+"1,2-dichloroethane",density (experiment),g/cm3,1.245,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+"1,2-dichloroethane",density (MACE-OMOL),g/cm3,1.354,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.8 % (카드 산술) · 오차 막대 없음
+"1,2-dichloroethane",density (MACE-POLAR-1-M),g/cm3,1.370,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.0 % (카드 산술) · 오차 막대 없음
+"1,2-dichloroethane",density (MACE-POLAR-1-L),g/cm3,1.333,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.1 % (카드 산술) · 오차 막대 없음
+"1,2-dichloroethane",density (UMA-S-1P1),g/cm3,1.369,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.0 % (카드 산술) · 오차 막대 없음
+"1,2-dimethoxy-ethane",density (experiment),g/cm3,0.864,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+"1,2-dimethoxy-ethane",density (MACE-OMOL),g/cm3,0.983,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.8 % (카드 산술) · 오차 막대 없음
+"1,2-dimethoxy-ethane",density (MACE-POLAR-1-M),g/cm3,0.963,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.5 % (카드 산술) · 오차 막대 없음
+"1,2-dimethoxy-ethane",density (MACE-POLAR-1-L),g/cm3,0.971,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.4 % (카드 산술) · 오차 막대 없음
+"1,2-dimethoxy-ethane",density (UMA-S-1P1),g/cm3,0.956,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.6 % (카드 산술) · 오차 막대 없음
+o-xylene,density (experiment),g/cm3,0.880,278 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+o-xylene,density (MACE-OMOL),g/cm3,1.031,278 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +17.2 % (카드 산술) · 오차 막대 없음
+o-xylene,density (MACE-POLAR-1-M),g/cm3,0.965,278 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.7 % (카드 산술) · 오차 막대 없음
+o-xylene,density (MACE-POLAR-1-L),g/cm3,0.978,278 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.1 % (카드 산술) · 오차 막대 없음
+o-xylene,density (UMA-S-1P1),g/cm3,0.984,278 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.8 % (카드 산술) · 오차 막대 없음
+"1,3-dioxolane",density (experiment),g/cm3,1.060,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+"1,3-dioxolane",density (MACE-OMOL),g/cm3,1.166,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.0 % (카드 산술) · 오차 막대 없음
+"1,3-dioxolane",density (MACE-POLAR-1-M),g/cm3,1.169,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.3 % (카드 산술) · 오차 막대 없음
+"1,3-dioxolane",density (MACE-POLAR-1-L),g/cm3,1.150,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.5 % (카드 산술) · 오차 막대 없음
+"1,3-dioxolane",density (UMA-S-1P1),g/cm3,1.176,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.9 % (카드 산술) · 오차 막대 없음
+"1,4-dioxane",density (experiment),g/cm3,1.034,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+"1,4-dioxane",density (MACE-OMOL),g/cm3,1.168,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.0 % (카드 산술) · 오차 막대 없음
+"1,4-dioxane",density (MACE-POLAR-1-M),g/cm3,1.134,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.7 % (카드 산술) · 오차 막대 없음
+"1,4-dioxane",density (MACE-POLAR-1-L),g/cm3,1.147,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.9 % (카드 산술) · 오차 막대 없음
+"1,4-dioxane",density (UMA-S-1P1),g/cm3,1.160,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.2 % (카드 산술) · 오차 막대 없음
+1-butanol,density (experiment),g/cm3,0.809,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+1-butanol,density (MACE-OMOL),g/cm3,0.916,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.2 % (카드 산술) · 오차 막대 없음
+1-butanol,density (MACE-POLAR-1-M),g/cm3,0.901,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.4 % (카드 산술) · 오차 막대 없음
+1-butanol,density (MACE-POLAR-1-L),g/cm3,0.891,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.1 % (카드 산술) · 오차 막대 없음
+1-butanol,density (UMA-S-1P1),g/cm3,0.894,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+1-octanol,density (experiment),g/cm3,0.826,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+1-octanol,density (MACE-OMOL),g/cm3,0.931,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.7 % (카드 산술) · 오차 막대 없음
+1-octanol,density (MACE-POLAR-1-M),g/cm3,0.917,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.0 % (카드 산술) · 오차 막대 없음
+1-octanol,density (MACE-POLAR-1-L),g/cm3,0.904,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.4 % (카드 산술) · 오차 막대 없음
+1-octanol,density (UMA-S-1P1),g/cm3,0.919,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.3 % (카드 산술) · 오차 막대 없음
+1-propanol,density (experiment),g/cm3,0.800,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+1-propanol,density (MACE-OMOL),g/cm3,0.908,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.5 % (카드 산술) · 오차 막대 없음
+1-propanol,density (MACE-POLAR-1-M),g/cm3,0.890,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.3 % (카드 산술) · 오차 막대 없음
+1-propanol,density (MACE-POLAR-1-L),g/cm3,0.874,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.3 % (카드 산술) · 오차 막대 없음
+1-propanol,density (UMA-S-1P1),g/cm3,0.881,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.1 % (카드 산술) · 오차 막대 없음
+2-butanone,density (experiment),g/cm3,0.800,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+2-butanone,density (MACE-OMOL),g/cm3,0.936,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +17.0 % (카드 산술) · 오차 막대 없음
+2-butanone,density (MACE-POLAR-1-M),g/cm3,0.895,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.9 % (카드 산술) · 오차 막대 없음
+2-butanone,density (MACE-POLAR-1-L),g/cm3,0.849,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.1 % (카드 산술) · 오차 막대 없음
+2-butanone,density (UMA-S-1P1),g/cm3,0.895,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.9 % (카드 산술) · 오차 막대 없음
+t-butyl-alcohol,density (experiment),g/cm3,0.789,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+t-butyl-alcohol,density (MACE-OMOL),g/cm3,0.894,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.3 % (카드 산술) · 오차 막대 없음
+t-butyl-alcohol,density (MACE-POLAR-1-M),g/cm3,0.865,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.6 % (카드 산술) · 오차 막대 없음
+t-butyl-alcohol,density (MACE-POLAR-1-L),g/cm3,0.864,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.5 % (카드 산술) · 오차 막대 없음
+t-butyl-alcohol,density (UMA-S-1P1),g/cm3,0.876,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.0 % (카드 산술) · 오차 막대 없음
+"N,N-dimethylformamide",density (experiment),g/cm3,0.945,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+"N,N-dimethylformamide",density (MACE-OMOL),g/cm3,1.044,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+"N,N-dimethylformamide",density (MACE-POLAR-1-M),g/cm3,1.028,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.8 % (카드 산술) · 오차 막대 없음
+"N,N-dimethylformamide",density (MACE-POLAR-1-L),g/cm3,1.026,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.6 % (카드 산술) · 오차 막대 없음
+"N,N-dimethylformamide",density (UMA-S-1P1),g/cm3,1.031,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.1 % (카드 산술) · 오차 막대 없음
+N-methyl-2-pyrrolidone,density (experiment),g/cm3,1.023,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+N-methyl-2-pyrrolidone,density (MACE-OMOL),g/cm3,1.130,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+N-methyl-2-pyrrolidone,density (MACE-POLAR-1-M),g/cm3,1.115,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.0 % (카드 산술) · 오차 막대 없음
+N-methyl-2-pyrrolidone,density (MACE-POLAR-1-L),g/cm3,1.108,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.3 % (카드 산술) · 오차 막대 없음
+N-methyl-2-pyrrolidone,density (UMA-S-1P1),g/cm3,1.111,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.6 % (카드 산술) · 오차 막대 없음
+acetic acid,density (experiment),g/cm3,1.045,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+acetic acid,density (MACE-OMOL),g/cm3,1.198,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.6 % (카드 산술) · 오차 막대 없음
+acetic acid,density (MACE-POLAR-1-M),g/cm3,1.187,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.6 % (카드 산술) · 오차 막대 없음
+acetic acid,density (MACE-POLAR-1-L),g/cm3,1.056,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +1.1 % (카드 산술) · 오차 막대 없음
+acetic acid,density (UMA-S-1P1),g/cm3,1.170,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.0 % (카드 산술) · 오차 막대 없음
+acetone,density (experiment),g/cm3,0.784,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+acetone,density (MACE-OMOL),g/cm3,0.930,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +18.6 % (카드 산술) · 오차 막대 없음
+acetone,density (MACE-POLAR-1-M),g/cm3,0.872,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.2 % (카드 산술) · 오차 막대 없음
+acetone,density (MACE-POLAR-1-L),g/cm3,0.837,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.8 % (카드 산술) · 오차 막대 없음
+acetone,density (UMA-S-1P1),g/cm3,0.879,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.1 % (카드 산술) · 오차 막대 없음
+acetonitrile,density (experiment),g/cm3,0.786,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+acetonitrile,density (MACE-OMOL),g/cm3,0.623,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 -20.7 % (카드 산술) · 오차 막대 없음
+acetonitrile,density (MACE-POLAR-1-M),g/cm3,0.863,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.8 % (카드 산술) · 오차 막대 없음
+acetonitrile,density (MACE-POLAR-1-L),g/cm3,0.782,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 -0.5 % (카드 산술) · 오차 막대 없음
+acetonitrile,density (UMA-S-1P1),g/cm3,0.873,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.1 % (카드 산술) · 오차 막대 없음
+acetophenone,density (experiment),g/cm3,1.028,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+acetophenone,density (MACE-OMOL),g/cm3,1.166,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.4 % (카드 산술) · 오차 막대 없음
+acetophenone,density (MACE-POLAR-1-M),g/cm3,1.113,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.3 % (카드 산술) · 오차 막대 없음
+acetophenone,density (MACE-POLAR-1-L),g/cm3,1.075,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.6 % (카드 산술) · 오차 막대 없음
+acetophenone,density (UMA-S-1P1),g/cm3,1.117,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.7 % (카드 산술) · 오차 막대 없음
+benzamide,density (experiment),g/cm3,1.079,408 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+benzamide,density (MACE-OMOL),g/cm3,1.192,408 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+benzamide,density (MACE-POLAR-1-M),g/cm3,1.143,408 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.9 % (카드 산술) · 오차 막대 없음
+benzamide,density (MACE-POLAR-1-L),g/cm3,1.106,408 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +2.5 % (카드 산술) · 오차 막대 없음
+benzamide,density (UMA-S-1P1),g/cm3,1.167,408 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.2 % (카드 산술) · 오차 막대 없음
+benzene,density (experiment),g/cm3,0.876,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+benzene,density (MACE-OMOL),g/cm3,0.994,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.5 % (카드 산술) · 오차 막대 없음
+benzene,density (MACE-POLAR-1-M),g/cm3,0.954,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.9 % (카드 산술) · 오차 막대 없음
+benzene,density (MACE-POLAR-1-L),g/cm3,0.968,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+benzene,density (UMA-S-1P1),g/cm3,0.961,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.7 % (카드 산술) · 오차 막대 없음
+benzenethiol,density (experiment),g/cm3,1.077,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+benzenethiol,density (MACE-OMOL),g/cm3,1.204,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.8 % (카드 산술) · 오차 막대 없음
+benzenethiol,density (MACE-POLAR-1-M),g/cm3,1.132,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.1 % (카드 산술) · 오차 막대 없음
+benzenethiol,density (MACE-POLAR-1-L),g/cm3,1.149,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.7 % (카드 산술) · 오차 막대 없음
+benzenethiol,density (UMA-S-1P1),g/cm3,1.161,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.8 % (카드 산술) · 오차 막대 없음
+bromobenzene,density (experiment),g/cm3,1.495,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+bromobenzene,density (MACE-OMOL),g/cm3,1.675,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.0 % (카드 산술) · 오차 막대 없음
+bromobenzene,density (MACE-POLAR-1-M),g/cm3,1.592,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.5 % (카드 산술) · 오차 막대 없음
+bromobenzene,density (MACE-POLAR-1-L),g/cm3,1.579,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.6 % (카드 산술) · 오차 막대 없음
+bromobenzene,density (UMA-S-1P1),g/cm3,1.621,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.4 % (카드 산술) · 오차 막대 없음
+carbon tetrachloride,density (experiment),g/cm3,1.594,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+carbon tetrachloride,density (MACE-OMOL),g/cm3,1.672,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.9 % (카드 산술) · 오차 막대 없음
+carbon tetrachloride,density (MACE-POLAR-1-M),g/cm3,1.611,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +1.1 % (카드 산술) · 오차 막대 없음
+carbon tetrachloride,density (MACE-POLAR-1-L),g/cm3,1.669,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.7 % (카드 산술) · 오차 막대 없음
+carbon tetrachloride,density (UMA-S-1P1),g/cm3,1.746,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.5 % (카드 산술) · 오차 막대 없음
+chlorobenzene,density (experiment),g/cm3,1.106,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+chlorobenzene,density (MACE-OMOL),g/cm3,1.242,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.3 % (카드 산술) · 오차 막대 없음
+chlorobenzene,density (MACE-POLAR-1-M),g/cm3,1.197,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.2 % (카드 산술) · 오차 막대 없음
+chlorobenzene,density (MACE-POLAR-1-L),g/cm3,1.187,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.3 % (카드 산술) · 오차 막대 없음
+chlorobenzene,density (UMA-S-1P1),g/cm3,1.221,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.4 % (카드 산술) · 오차 막대 없음
+chloroform,density (experiment),g/cm3,1.479,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+chloroform,density (MACE-OMOL),g/cm3,1.565,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.8 % (카드 산술) · 오차 막대 없음
+chloroform,density (MACE-POLAR-1-M),g/cm3,1.536,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +3.9 % (카드 산술) · 오차 막대 없음
+chloroform,density (MACE-POLAR-1-L),g/cm3,1.534,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +3.7 % (카드 산술) · 오차 막대 없음
+chloroform,density (UMA-S-1P1),g/cm3,1.595,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.8 % (카드 산술) · 오차 막대 없음
+cyclohexane,density (experiment),g/cm3,0.774,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+cyclohexane,density (MACE-OMOL),g/cm3,0.916,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +18.3 % (카드 산술) · 오차 막대 없음
+cyclohexane,density (MACE-POLAR-1-M),g/cm3,0.883,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.1 % (카드 산술) · 오차 막대 없음
+cyclohexane,density (MACE-POLAR-1-L),g/cm3,0.889,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.9 % (카드 산술) · 오차 막대 없음
+cyclohexane,density (UMA-S-1P1),g/cm3,0.888,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.7 % (카드 산술) · 오차 막대 없음
+dibromomethane,density (experiment),g/cm3,2.497,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+dibromomethane,density (MACE-OMOL),g/cm3,2.668,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.8 % (카드 산술) · 오차 막대 없음
+dibromomethane,density (MACE-POLAR-1-M),g/cm3,2.693,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.8 % (카드 산술) · 오차 막대 없음
+dibromomethane,density (MACE-POLAR-1-L),g/cm3,2.562,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +2.6 % (카드 산술) · 오차 막대 없음
+dibromomethane,density (UMA-S-1P1),g/cm3,2.668,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.8 % (카드 산술) · 오차 막대 없음
+dichloromethane,density (experiment),g/cm3,1.327,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+dichloromethane,density (MACE-OMOL),g/cm3,1.399,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.4 % (카드 산술) · 오차 막대 없음
+dichloromethane,density (MACE-POLAR-1-M),g/cm3,1.438,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.4 % (카드 산술) · 오차 막대 없음
+dichloromethane,density (MACE-POLAR-1-L),g/cm3,1.418,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.9 % (카드 산술) · 오차 막대 없음
+dichloromethane,density (UMA-S-1P1),g/cm3,1.440,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.5 % (카드 산술) · 오차 막대 없음
+diethyl ether,density (experiment),g/cm3,0.714,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+diethyl ether,density (MACE-OMOL),g/cm3,0.841,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +17.8 % (카드 산술) · 오차 막대 없음
+diethyl ether,density (MACE-POLAR-1-M),g/cm3,0.801,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.2 % (카드 산술) · 오차 막대 없음
+diethyl ether,density (MACE-POLAR-1-L),g/cm3,0.815,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.1 % (카드 산술) · 오차 막대 없음
+diethyl ether,density (UMA-S-1P1),g/cm3,0.809,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.3 % (카드 산술) · 오차 막대 없음
+diethylene glycol,density (experiment),g/cm3,1.120,293 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+diethylene glycol,density (MACE-OMOL),g/cm3,1.230,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.8 % (카드 산술) · 오차 막대 없음
+diethylene glycol,density (MACE-POLAR-1-M),g/cm3,1.213,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.3 % (카드 산술) · 오차 막대 없음
+diethylene glycol,density (MACE-POLAR-1-L),g/cm3,1.198,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.0 % (카드 산술) · 오차 막대 없음
+diethylene glycol,density (UMA-S-1P1),g/cm3,1.206,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.7 % (카드 산술) · 오차 막대 없음
+diglyme,density (experiment),g/cm3,0.943,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+diglyme,density (MACE-OMOL),g/cm3,1.062,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.6 % (카드 산술) · 오차 막대 없음
+diglyme,density (MACE-POLAR-1-M),g/cm3,1.046,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.9 % (카드 산술) · 오차 막대 없음
+diglyme,density (MACE-POLAR-1-L),g/cm3,1.052,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.6 % (카드 산술) · 오차 막대 없음
+diglyme,density (UMA-S-1P1),g/cm3,1.049,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.2 % (카드 산술) · 오차 막대 없음
+dimethyl sulfide,density (experiment),g/cm3,0.848,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+dimethyl sulfide,density (MACE-OMOL),g/cm3,0.956,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.7 % (카드 산술) · 오차 막대 없음
+dimethyl sulfide,density (MACE-POLAR-1-M),g/cm3,0.916,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.0 % (카드 산술) · 오차 막대 없음
+dimethyl sulfide,density (MACE-POLAR-1-L),g/cm3,0.927,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.3 % (카드 산술) · 오차 막대 없음
+dimethyl sulfide,density (UMA-S-1P1),g/cm3,0.929,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.6 % (카드 산술) · 오차 막대 없음
+dimethyl sulfoxide,density (experiment),g/cm3,1.101,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+dimethyl sulfoxide,density (MACE-OMOL),g/cm3,1.205,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.4 % (카드 산술) · 오차 막대 없음
+dimethyl sulfoxide,density (MACE-POLAR-1-M),g/cm3,1.172,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.4 % (카드 산술) · 오차 막대 없음
+dimethyl sulfoxide,density (MACE-POLAR-1-L),g/cm3,1.217,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+dimethyl sulfoxide,density (UMA-S-1P1),g/cm3,1.193,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.4 % (카드 산술) · 오차 막대 없음
+ethanol,density (experiment),g/cm3,0.789,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+ethanol,density (MACE-OMOL),g/cm3,0.898,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.8 % (카드 산술) · 오차 막대 없음
+ethanol,density (MACE-POLAR-1-M),g/cm3,0.880,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.5 % (카드 산술) · 오차 막대 없음
+ethanol,density (MACE-POLAR-1-L),g/cm3,0.861,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.1 % (카드 산술) · 오차 막대 없음
+ethanol,density (UMA-S-1P1),g/cm3,0.873,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.6 % (카드 산술) · 오차 막대 없음
+ethyl acetate,density (experiment),g/cm3,0.900,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+ethyl acetate,density (MACE-OMOL),g/cm3,1.071,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +19.0 % (카드 산술) · 오차 막대 없음
+ethyl acetate,density (MACE-POLAR-1-M),g/cm3,1.036,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +15.1 % (카드 산술) · 오차 막대 없음
+ethyl acetate,density (MACE-POLAR-1-L),g/cm3,1.002,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.3 % (카드 산술) · 오차 막대 없음
+ethyl acetate,density (UMA-S-1P1),g/cm3,1.038,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +15.3 % (카드 산술) · 오차 막대 없음
+ethylene glycol,density (experiment),g/cm3,1.113,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+ethylene glycol,density (MACE-OMOL),g/cm3,1.212,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.9 % (카드 산술) · 오차 막대 없음
+ethylene glycol,density (MACE-POLAR-1-M),g/cm3,1.201,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.9 % (카드 산술) · 오차 막대 없음
+ethylene glycol,density (MACE-POLAR-1-L),g/cm3,1.174,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.5 % (카드 산술) · 오차 막대 없음
+ethylene glycol,density (UMA-S-1P1),g/cm3,1.191,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.0 % (카드 산술) · 오차 막대 없음
+fluorobenzene,density (experiment),g/cm3,1.022,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+fluorobenzene,density (MACE-OMOL),g/cm3,1.185,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +15.9 % (카드 산술) · 오차 막대 없음
+fluorobenzene,density (MACE-POLAR-1-M),g/cm3,1.091,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.8 % (카드 산술) · 오차 막대 없음
+fluorobenzene,density (MACE-POLAR-1-L),g/cm3,1.087,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.4 % (카드 산술) · 오차 막대 없음
+fluorobenzene,density (UMA-S-1P1),g/cm3,1.129,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+formaldehyde,density (experiment),g/cm3,0.815,258 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+formaldehyde,density (MACE-OMOL),g/cm3,0.958,258 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +17.5 % (카드 산술) · 오차 막대 없음
+formaldehyde,density (MACE-POLAR-1-M),g/cm3,0.997,258 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +22.3 % (카드 산술) · 오차 막대 없음
+formaldehyde,density (MACE-POLAR-1-L),g/cm3,1.058,258 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +29.8 % (카드 산술) · 오차 막대 없음
+formaldehyde,density (UMA-S-1P1),g/cm3,0.983,258 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +20.6 % (카드 산술) · 오차 막대 없음
+glycerol,density (experiment),g/cm3,1.261,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+glycerol,density (MACE-OMOL),g/cm3,1.346,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.7 % (카드 산술) · 오차 막대 없음
+glycerol,density (MACE-POLAR-1-M),g/cm3,1.328,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.3 % (카드 산술) · 오차 막대 없음
+glycerol,density (MACE-POLAR-1-L),g/cm3,1.317,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.4 % (카드 산술) · 오차 막대 없음
+glycerol,density (UMA-S-1P1),g/cm3,1.325,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.1 % (카드 산술) · 오차 막대 없음
+hexamethylphosphoramide,density (experiment),g/cm3,1.030,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+hexamethylphosphoramide,density (MACE-OMOL),g/cm3,1.152,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.8 % (카드 산술) · 오차 막대 없음
+hexamethylphosphoramide,density (MACE-POLAR-1-M),g/cm3,1.114,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.2 % (카드 산술) · 오차 막대 없음
+hexamethylphosphoramide,density (MACE-POLAR-1-L),g/cm3,1.150,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.7 % (카드 산술) · 오차 막대 없음
+hexamethylphosphoramide,density (UMA-S-1P1),g/cm3,1.116,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.3 % (카드 산술) · 오차 막대 없음
+hexane,density (experiment),g/cm3,0.661,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+hexane,density (MACE-OMOL),g/cm3,0.773,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +16.9 % (카드 산술) · 오차 막대 없음
+hexane,density (MACE-POLAR-1-M),g/cm3,0.742,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.3 % (카드 산술) · 오차 막대 없음
+hexane,density (MACE-POLAR-1-L),g/cm3,0.741,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.1 % (카드 산술) · 오차 막대 없음
+hexane,density (UMA-S-1P1),g/cm3,0.749,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.3 % (카드 산술) · 오차 막대 없음
+methanethiol,density (experiment),g/cm3,0.867,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+methanethiol,density (MACE-OMOL),g/cm3,0.997,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +15.0 % (카드 산술) · 오차 막대 없음
+methanethiol,density (MACE-POLAR-1-M),g/cm3,0.925,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.7 % (카드 산술) · 오차 막대 없음
+methanethiol,density (MACE-POLAR-1-L),g/cm3,0.907,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.6 % (카드 산술) · 오차 막대 없음
+methanethiol,density (UMA-S-1P1),g/cm3,0.961,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.8 % (카드 산술) · 오차 막대 없음
+methanol,density (experiment),g/cm3,0.791,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+methanol,density (MACE-OMOL),g/cm3,0.896,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.3 % (카드 산술) · 오차 막대 없음
+methanol,density (MACE-POLAR-1-M),g/cm3,0.884,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.8 % (카드 산술) · 오차 막대 없음
+methanol,density (MACE-POLAR-1-L),g/cm3,0.874,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+methanol,density (UMA-S-1P1),g/cm3,0.870,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.0 % (카드 산술) · 오차 막대 없음
+anisole,density (experiment),g/cm3,0.994,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+anisole,density (MACE-OMOL),g/cm3,1.120,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.7 % (카드 산술) · 오차 막대 없음
+anisole,density (MACE-POLAR-1-M),g/cm3,1.069,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.5 % (카드 산술) · 오차 막대 없음
+anisole,density (MACE-POLAR-1-L),g/cm3,1.079,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.6 % (카드 산술) · 오차 막대 없음
+anisole,density (UMA-S-1P1),g/cm3,1.080,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.7 % (카드 산술) · 오차 막대 없음
+methyl acetate,density (experiment),g/cm3,0.934,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+methyl acetate,density (MACE-OMOL),g/cm3,1.111,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +19.0 % (카드 산술) · 오차 막대 없음
+methyl acetate,density (MACE-POLAR-1-M),g/cm3,1.080,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +15.6 % (카드 산술) · 오차 막대 없음
+methyl acetate,density (MACE-POLAR-1-L),g/cm3,1.043,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.7 % (카드 산술) · 오차 막대 없음
+methyl acetate,density (UMA-S-1P1),g/cm3,1.073,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.9 % (카드 산술) · 오차 막대 없음
+methyl benzoate,density (experiment),g/cm3,1.084,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+methyl benzoate,density (MACE-OMOL),g/cm3,1.230,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.5 % (카드 산술) · 오차 막대 없음
+methyl benzoate,density (MACE-POLAR-1-M),g/cm3,1.175,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.4 % (카드 산술) · 오차 막대 없음
+methyl benzoate,density (MACE-POLAR-1-L),g/cm3,1.139,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.1 % (카드 산술) · 오차 막대 없음
+methyl benzoate,density (UMA-S-1P1),g/cm3,1.184,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.2 % (카드 산술) · 오차 막대 없음
+methyl t-butyl ether,density (experiment),g/cm3,0.735,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+methyl t-butyl ether,density (MACE-OMOL),g/cm3,0.865,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +17.7 % (카드 산술) · 오차 막대 없음
+methyl t-butyl ether,density (MACE-POLAR-1-M),g/cm3,0.822,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.8 % (카드 산술) · 오차 막대 없음
+methyl t-butyl ether,density (MACE-POLAR-1-L),g/cm3,0.843,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.7 % (카드 산술) · 오차 막대 없음
+methyl t-butyl ether,density (UMA-S-1P1),g/cm3,0.839,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.1 % (카드 산술) · 오차 막대 없음
+morpholine,density (experiment),g/cm3,1.000,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+morpholine,density (MACE-OMOL),g/cm3,1.117,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.7 % (카드 산술) · 오차 막대 없음
+morpholine,density (MACE-POLAR-1-M),g/cm3,1.091,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.1 % (카드 산술) · 오차 막대 없음
+morpholine,density (MACE-POLAR-1-L),g/cm3,1.105,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.5 % (카드 산술) · 오차 막대 없음
+morpholine,density (UMA-S-1P1),g/cm3,1.096,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.6 % (카드 산술) · 오차 막대 없음
+nitromethane,density (experiment),g/cm3,1.137,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+nitromethane,density (MACE-OMOL),g/cm3,1.326,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +16.6 % (카드 산술) · 오차 막대 없음
+nitromethane,density (MACE-POLAR-1-M),g/cm3,1.188,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.5 % (카드 산술) · 오차 막대 없음
+nitromethane,density (MACE-POLAR-1-L),g/cm3,1.148,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +1.0 % (카드 산술) · 오차 막대 없음
+nitromethane,density (UMA-S-1P1),g/cm3,1.218,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.1 % (카드 산술) · 오차 막대 없음
+nitrobenzene,density (experiment),g/cm3,1.204,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+nitrobenzene,density (MACE-OMOL),g/cm3,1.310,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.8 % (카드 산술) · 오차 막대 없음
+nitrobenzene,density (MACE-POLAR-1-M),g/cm3,1.273,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +5.7 % (카드 산술) · 오차 막대 없음
+nitrobenzene,density (MACE-POLAR-1-L),g/cm3,1.255,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.2 % (카드 산술) · 오차 막대 없음
+nitrobenzene,density (UMA-S-1P1),g/cm3,1.286,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.8 % (카드 산술) · 오차 막대 없음
+pyridine,density (experiment),g/cm3,0.982,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+pyridine,density (MACE-OMOL),g/cm3,1.090,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.0 % (카드 산술) · 오차 막대 없음
+pyridine,density (MACE-POLAR-1-M),g/cm3,1.073,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.3 % (카드 산술) · 오차 막대 없음
+pyridine,density (MACE-POLAR-1-L),g/cm3,1.066,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.6 % (카드 산술) · 오차 막대 없음
+pyridine,density (UMA-S-1P1),g/cm3,1.068,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.8 % (카드 산술) · 오차 막대 없음
+quinoline,density (experiment),g/cm3,1.098,293 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+quinoline,density (MACE-OMOL),g/cm3,1.216,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.7 % (카드 산술) · 오차 막대 없음
+quinoline,density (MACE-POLAR-1-M),g/cm3,1.182,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.7 % (카드 산술) · 오차 막대 없음
+quinoline,density (MACE-POLAR-1-L),g/cm3,1.171,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.6 % (카드 산술) · 오차 막대 없음
+quinoline,density (UMA-S-1P1),g/cm3,1.185,293 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.9 % (카드 산술) · 오차 막대 없음
+tetrahydrofuran,density (experiment),g/cm3,0.883,303 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+tetrahydrofuran,density (MACE-OMOL),g/cm3,1.000,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +13.3 % (카드 산술) · 오차 막대 없음
+tetrahydrofuran,density (MACE-POLAR-1-M),g/cm3,0.973,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.2 % (카드 산술) · 오차 막대 없음
+tetrahydrofuran,density (MACE-POLAR-1-L),g/cm3,0.967,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.5 % (카드 산술) · 오차 막대 없음
+tetrahydrofuran,density (UMA-S-1P1),g/cm3,0.993,303 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.5 % (카드 산술) · 오차 막대 없음
+thioanisole,density (experiment),g/cm3,1.058,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+thioanisole,density (MACE-OMOL),g/cm3,1.180,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +11.5 % (카드 산술) · 오차 막대 없음
+thioanisole,density (MACE-POLAR-1-M),g/cm3,1.123,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.1 % (카드 산술) · 오차 막대 없음
+thioanisole,density (MACE-POLAR-1-L),g/cm3,1.134,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +7.2 % (카드 산술) · 오차 막대 없음
+thioanisole,density (UMA-S-1P1),g/cm3,1.144,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.1 % (카드 산술) · 오차 막대 없음
+thiophene,density (experiment),g/cm3,1.065,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+thiophene,density (MACE-OMOL),g/cm3,1.158,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.7 % (카드 산술) · 오차 막대 없음
+thiophene,density (MACE-POLAR-1-M),g/cm3,1.111,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +4.3 % (카드 산술) · 오차 막대 없음
+thiophene,density (MACE-POLAR-1-L),g/cm3,1.085,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +1.9 % (카드 산술) · 오차 막대 없음
+thiophene,density (UMA-S-1P1),g/cm3,1.175,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +10.3 % (카드 산술) · 오차 막대 없음
+toluene,density (experiment),g/cm3,0.867,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+toluene,density (MACE-OMOL),g/cm3,0.999,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +15.2 % (카드 산술) · 오차 막대 없음
+toluene,density (MACE-POLAR-1-M),g/cm3,0.926,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +6.8 % (카드 산술) · 오차 막대 없음
+toluene,density (MACE-POLAR-1-L),g/cm3,0.944,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +8.9 % (카드 산술) · 오차 막대 없음
+toluene,density (UMA-S-1P1),g/cm3,0.947,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +9.2 % (카드 산술) · 오차 막대 없음
+triethylamine,density (experiment),g/cm3,0.728,298 K · 순수 액체,인쇄,표 VII (p.45),실험값은 ref 80 에서 옮긴 것 (재인용)
+triethylamine,density (MACE-OMOL),g/cm3,0.853,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +17.2 % (카드 산술) · 오차 막대 없음
+triethylamine,density (MACE-POLAR-1-M),g/cm3,0.817,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +12.2 % (카드 산술) · 오차 막대 없음
+triethylamine,density (MACE-POLAR-1-L),g/cm3,0.836,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.8 % (카드 산술) · 오차 막대 없음
+triethylamine,density (UMA-S-1P1),g/cm3,0.830,298 K · 1 atm · 원자 약 1000 · NPT 1 ns 의 뒤 500 ps,인쇄,표 VII (p.45),실험과의 차 +14.0 % (카드 산술) · 오차 막대 없음
+62 liquids,density MAE (MACE-OMOL),g/cm3,0.126,표 III 의 평균,인쇄,표 III (p.18),표 VII 로 되셈해 되살아남 (카드 산술)
+62 liquids,density MAE (MACE-POLAR-1-M),g/cm3,0.091,표 III 의 평균,인쇄,표 III (p.18),표 VII 로 되셈해 되살아남 (카드 산술)
+62 liquids,density MAE (MACE-POLAR-1-L),g/cm3,0.077,표 III 의 평균,인쇄,표 III (p.18),표 VII 로 되셈해 되살아남 (카드 산술)
+62 liquids,density MAE (UMA-S-1P1),g/cm3,0.102,표 III 의 평균,인쇄,표 III (p.18),표 VII 로 되셈해 되살아남 (카드 산술)
+7 carbonates (EC PC FEC VC DMC EMC DEC),density MAE (MACE-OMOL),g/cm3,0.139,일곱 용매만,카드 산술,표 VII 에서 셈함,평균 절대 백분율 11.8 %
+7 carbonates (EC PC FEC VC DMC EMC DEC),density MAE (MACE-POLAR-1-M),g/cm3,0.106,일곱 용매만,카드 산술,표 VII 에서 셈함,평균 절대 백분율 9.1 %
+7 carbonates (EC PC FEC VC DMC EMC DEC),density MAE (MACE-POLAR-1-L),g/cm3,0.062,일곱 용매만,카드 산술,표 VII 에서 셈함,평균 절대 백분율 5.7 %
+7 carbonates (EC PC FEC VC DMC EMC DEC),density MAE (UMA-S-1P1),g/cm3,0.116,일곱 용매만,카드 산술,표 VII 에서 셈함,평균 절대 백분율 9.8 %
+water,density (UMA-S-1P1),g/cm3,1.128,270 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-OMOL),g/cm3,1.105,270 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-M),g/cm3,1.116,270 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-L),g/cm3,1.122,270 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (experiment),g/cm3,1.000,270 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (UMA-S-1P1),g/cm3,1.111,290 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-OMOL),g/cm3,1.095,290 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-M),g/cm3,1.102,290 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-L),g/cm3,1.096,290 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (experiment),g/cm3,0.999,290 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (UMA-S-1P1),g/cm3,1.103,300 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-OMOL),g/cm3,1.089,300 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-M),g/cm3,1.097,300 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-L),g/cm3,1.085,300 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (experiment),g/cm3,0.997,300 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (UMA-S-1P1),g/cm3,1.081,330 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-OMOL),g/cm3,1.073,330 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-M),g/cm3,1.076,330 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (MACE-POLAR-1-L),g/cm3,1.055,330 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+water,density (experiment),g/cm3,0.980,330 K · 1 atm · H2O 333,판독,그림 6 (p.17),PDF 벡터 점의 중심을 축 눈금에 맞춤 · ±0.001
+ionisation potentials,WTMAD-2 (wB97M-V),kcal/mol,3.92,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (wB97M-V),kcal/mol,1.81,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (wB97M-V),kcal/mol,1.50,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (wB97M-V),kcal/mol,4.50,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (wB97M-V),kcal/mol,2.30,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (wB97M-V),kcal/mol,0.79,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (g-xTB),kcal/mol,9.71,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (g-xTB),kcal/mol,9.84,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (g-xTB),kcal/mol,2.99,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (g-xTB),kcal/mol,14.56,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (g-xTB),kcal/mol,7.35,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (g-xTB),kcal/mol,2.14,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (UMA-S-1P1),kcal/mol,18.10,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (UMA-S-1P1),kcal/mol,5.92,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (UMA-S-1P1),kcal/mol,5.21,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (UMA-S-1P1),kcal/mol,6.03,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (UMA-S-1P1),kcal/mol,4.13,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (UMA-S-1P1),kcal/mol,3.34,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (UMA-M-1P1),kcal/mol,19.50,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (UMA-M-1P1),kcal/mol,5.41,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (UMA-M-1P1),kcal/mol,2.43,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (UMA-M-1P1),kcal/mol,4.74,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (UMA-M-1P1),kcal/mol,3.36,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (UMA-M-1P1),kcal/mol,1.10,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (MACE-OMOL),kcal/mol,25.58,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (MACE-OMOL),kcal/mol,8.30,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (MACE-OMOL),kcal/mol,11.03,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (MACE-OMOL),kcal/mol,6.58,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (MACE-OMOL),kcal/mol,6.14,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (MACE-OMOL),kcal/mol,4.97,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (ORBMOL),kcal/mol,24.25,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (ORBMOL),kcal/mol,10.36,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (ORBMOL),kcal/mol,6.97,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (ORBMOL),kcal/mol,6.77,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (ORBMOL),kcal/mol,10.01,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (ORBMOL),kcal/mol,0.82,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (MACE-POLAR-1-M),kcal/mol,8.91,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (MACE-POLAR-1-M),kcal/mol,5.11,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (MACE-POLAR-1-M),kcal/mol,2.34,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (MACE-POLAR-1-M),kcal/mol,9.82,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (MACE-POLAR-1-M),kcal/mol,4.17,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (MACE-POLAR-1-M),kcal/mol,0.81,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+ionisation potentials,WTMAD-2 (MACE-POLAR-1-L),kcal/mol,9.25,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+electron affinities,WTMAD-2 (MACE-POLAR-1-L),kcal/mol,6.49,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+proton affinities,WTMAD-2 (MACE-POLAR-1-L),kcal/mol,2.11,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+mindless molecules,WTMAD-2 (MACE-POLAR-1-L),kcal/mol,6.60,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+bond dissociation energies,WTMAD-2 (MACE-POLAR-1-L),kcal/mol,6.11,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+radical stabilization,WTMAD-2 (MACE-POLAR-1-L),kcal/mol,0.63,GSCDB138 부분집합 · 원자 하나와 |ΔE| > 100 kcal/mol 뺌,판독,그림 2a (p.10),막대 벡터 높이 · ±0.05 · 집합마다 무게를 준 값이라 eV 로 바꾸지 않는다
+G21EA,median signed error (wB97M-V),kcal/mol,-0.3,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (g-xTB),kcal/mol,-6.7,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (UMA-S-1P1),kcal/mol,-3.1,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (UMA-M-1P1),kcal/mol,-3.5,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (MACE-OMOL),kcal/mol,-5.8,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (ORBMOL),kcal/mol,-6.8,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (MACE-POLAR-1-M),kcal/mol,-2.4,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+G21EA,median signed error (MACE-POLAR-1-L),kcal/mol,-2.3,전자 친화도 · 기체 작은 분자,판독,그림 17 (p.43),상자의 가운데 선 · ±0.1 · 부호의 약속은 원문에 없음
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,63.2,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,70.0,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,75.5,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,83.7,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,89.6,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,97.3,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,102.1,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,106.9,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (wB97M-V),kcal/mol,111.4,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,63.0,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,69.3,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-S-1P1),kcal/mol,82.4,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,63.1,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,69.5,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (UMA-M-1P1),kcal/mol,88.4,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,63.2,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,70.0,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-OMOL),kcal/mol,84.8,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,63.0,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,69.3,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (ORBMOL),kcal/mol,81.8,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,62.8,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,69.7,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,74.7,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,82.1,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,87.7,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,95.4,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,100.5,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,105.4,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,110.2,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,63.0,Na–Cl 5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,69.9,Na–Cl 5.5 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,74.7,Na–Cl 6 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,81.8,Na–Cl 7 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,87.1,Na–Cl 8 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,94.8,Na–Cl 10 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,99.8,Na–Cl 12 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,104.8,Na–Cl 15 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+NaCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,109.7,Na–Cl 20 Å · 0 = 가장 낮은 점 (2.4 Å),판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (wB97M-V),kcal/mol,95.7,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (wB97M-V),kcal/mol,117.0,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (wB97M-V),kcal/mol,130.6,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (UMA-S-1P1),kcal/mol,100.1,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (UMA-S-1P1),kcal/mol,100.2,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (UMA-S-1P1),kcal/mol,100.2,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,94.5,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,114.9,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,129.0,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,95.1,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,115.0,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+LiCl (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,129.7,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (wB97M-V),kcal/mol,54.0,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (wB97M-V),kcal/mol,77.4,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (wB97M-V),kcal/mol,93.0,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (UMA-S-1P1),kcal/mol,55.3,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (UMA-S-1P1),kcal/mol,55.3,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (UMA-S-1P1),kcal/mol,55.3,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,53.3,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,73.5,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (MACE-POLAR-1-M),kcal/mol,88.6,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,53.7,6 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,73.9,10 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+KBr (gas),interaction energy (MACE-POLAR-1-L),kcal/mol,89.5,20 Å · 0 = 가장 낮은 점,판독,그림 3d (p.12),곡선 벡터 꼭짓점 · ±0.3
+Cl2 + 2 Cl- in water (total -2),charge on 2 Cl- cluster (MACE-POLAR-1),e,1.952,크기 (|e|),인쇄,p.18,M 과 L 가운데 어느 판인지 적혀 있지 않음
+Cl2 + 2 Cl- in water (total -2),charge on Cl2 cluster (MACE-POLAR-1),e,0.048,크기 (|e|),인쇄,p.18,M 과 L 가운데 어느 판인지 적혀 있지 않음
+FeCl2 (0),Fe-O first peak (MACE-OMOL),Å,2.14,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl3 (0),Fe-O first peak (MACE-OMOL),Å,2.02,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (+1),Fe-O first peak (MACE-OMOL),Å,2.06,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (0),Fe-O first peak (UMA-S-1P1),Å,2.14,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl3 (0),Fe-O first peak (UMA-S-1P1),Å,1.98,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (+1),Fe-O first peak (UMA-S-1P1),Å,2.14,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (0),Fe-O first peak (MACE-POLAR-1-M),Å,1.98,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl3 (0),Fe-O first peak (MACE-POLAR-1-M),Å,1.90,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (+1),Fe-O first peak (MACE-POLAR-1-M),Å,1.94,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (0),Fe-O first peak (MACE-POLAR-1-L),Å,1.98,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl3 (0),Fe-O first peak (MACE-POLAR-1-L),Å,1.90,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (+1),Fe-O first peak (MACE-POLAR-1-L),Å,1.90,물 · 12 Å 상자 · 300 K · 20 ps,판독,그림 10 (p.20),첫 봉우리 점선 · 막대 폭 0.04 Å · 실험 띠 Fe2+ 2.0–2.2 / Fe3+ 1.9–2.0 (재인용 ref 22)
+FeCl2 (0),Fe partial charge (MACE-POLAR-1-M),e,1.09,20 ps 평균 (점선),판독,그림 10 (p.20),±0.005 · 학습하지 않은 전하
+FeCl3 (0),Fe partial charge (MACE-POLAR-1-M),e,1.60,20 ps 평균 (점선),판독,그림 10 (p.20),±0.005 · 학습하지 않은 전하
+FeCl2 (+1),Fe partial charge (MACE-POLAR-1-M),e,1.60,20 ps 평균 (점선),판독,그림 10 (p.20),±0.005 · 학습하지 않은 전하
+FeCl2 (0),Fe partial charge (MACE-POLAR-1-L),e,1.24,20 ps 평균 (점선),판독,그림 10 (p.20),±0.005 · 학습하지 않은 전하
+FeCl3 (0),Fe partial charge (MACE-POLAR-1-L),e,1.48,20 ps 평균 (점선),판독,그림 10 (p.20),±0.005 · 학습하지 않은 전하
+FeCl2 (+1),Fe partial charge (MACE-POLAR-1-L),e,1.44,20 ps 평균 (점선),판독,그림 10 (p.20),±0.005 · 학습하지 않은 전하
+hydrated M2+/3+ · 6 H2O,vertical IE MAE (MACE-POLAR-1-M),eV,0.66,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 6 H2O,vertical IE MAE (MACE-POLAR-1-L),eV,0.65,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 6 H2O,vertical IE MAE (MACE-OMOL),eV,0.85,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 6 H2O,vertical IE MAE (UMA-S-1P1),eV,0.92,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 6 H2O,vertical IE MAE (UMA-M-1P1),eV,0.98,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 18 H2O,vertical IE MAE (MACE-POLAR-1-M),eV,0.81,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 18 H2O,vertical IE MAE (MACE-POLAR-1-L),eV,0.71,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 18 H2O,vertical IE MAE (MACE-OMOL),eV,1.31,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 18 H2O,vertical IE MAE (UMA-S-1P1),eV,0.80,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+hydrated M2+/3+ · 18 H2O,vertical IE MAE (UMA-M-1P1),eV,0.83,금속 일곱 · 기준 DLPNO-CCSD(T),인쇄,그림 11 범례 (p.21),고정 구조 (BP86/def2-TZVP)
+Co2+/3+,redox potential (experiment),V vs SHE,1.92,실험 · vs SHE,인쇄,표 IV (p.22),
+Co2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,0.309,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Co2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,0.663,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Co2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,0.383,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Co2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,0.664,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Co2+/3+,redox potential (MACE-OMOL),V vs SHE,10.412,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Co2+/3+,redox potential (UMA-S-1P1),V vs SHE,14.394,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Fe2+/3+,redox potential (experiment),V vs SHE,0.77,실험 · vs SHE,인쇄,표 IV (p.22),
+Fe2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,1.561,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Fe2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,1.38,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Fe2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,1.557,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Fe2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,1.38,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Fe2+/3+,redox potential (MACE-OMOL),V vs SHE,3.313,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Fe2+/3+,redox potential (UMA-S-1P1),V vs SHE,2.223,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Mn2+/3+,redox potential (experiment),V vs SHE,1.5,실험 · vs SHE,인쇄,표 IV (p.22),
+Mn2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,1.734,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Mn2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,1.28,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Mn2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,1.59,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Mn2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,1.28,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Mn2+/3+,redox potential (MACE-OMOL),V vs SHE,2.892,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Mn2+/3+,redox potential (UMA-S-1P1),V vs SHE,-1.664,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (experiment),V vs SHE,-0.37,실험 · vs SHE,인쇄,표 IV (p.22),
+Ti2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,-0.367,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,-0.273,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,-0.35,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,-0.273,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (MACE-OMOL),V vs SHE,-3.248,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (UMA-S-1P1),V vs SHE,-11.807,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+V2+/3+,redox potential (experiment),V vs SHE,-0.255,실험 · vs SHE,인쇄,표 IV (p.22),
+V2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,0.329,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+V2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,0.514,제 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+V2+/3+,redox potential (MACE-POLAR-1-M),V vs SHE,0.385,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+V2+/3+,redox potential (MACE-POLAR-1-L),V vs SHE,0.514,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+V2+/3+,redox potential (MACE-OMOL),V vs SHE,-9.804,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+V2+/3+,redox potential (UMA-S-1P1),V vs SHE,0.419,POLAR-1-L 의 궤적 · 모델마다 상수 하나를 실험에 맞춰 옮긴 값,인쇄,표 IV (p.22),절대 전위가 아니다
+Ti2+/3+,redox potential (MACE-OMOL),V vs SHE,10.498,제 궤적 · 나머지 넷은 Crashed,인쇄,표 IV (p.22),상수를 어떻게 정했는지 없음
+5 couples,redox MAE as printed (MACE-POLAR-1-M),V,0.679,제 궤적,인쇄,표 IV 끝 줄 (p.22),표의 다섯 값으로 되셈하면 다르다
+5 couples,redox MAE recomputed (MACE-POLAR-1-M),V,0.645,제 궤적,카드 산술,표 IV 의 다섯 값,본문의 0.60–0.64 V 에 가깝다
+5 couples,redox MAE as printed (MACE-POLAR-1-L),V,0.588,제 궤적,인쇄,표 IV 끝 줄 (p.22),표의 다섯 값으로 되셈하면 0.591 (0.003 차)
+5 couples,redox MAE recomputed (MACE-POLAR-1-L),V,0.591,제 궤적,카드 산술,표 IV 의 다섯 값,본문의 0.60–0.64 V 에 가깝다
+5 couples,redox MAE as printed (MACE-POLAR-1-M),V,0.673,POLAR-1-L 의 궤적,인쇄,표 IV 끝 줄 (p.22),표의 다섯 값으로 되셈하면 다르다
+5 couples,redox MAE recomputed (MACE-POLAR-1-M),V,0.615,POLAR-1-L 의 궤적,카드 산술,표 IV 의 다섯 값,본문의 0.60–0.64 V 에 가깝다
+5 couples,redox MAE as printed (MACE-POLAR-1-L),V,0.676,POLAR-1-L 의 궤적,인쇄,표 IV 끝 줄 (p.22),표의 다섯 값으로 되셈하면 다르다
+5 couples,redox MAE recomputed (MACE-POLAR-1-L),V,0.590,POLAR-1-L 의 궤적,카드 산술,표 IV 의 다섯 값,본문의 0.60–0.64 V 에 가깝다
+5 couples,redox MAE as printed (MACE-OMOL),V,6.534,POLAR-1-L 의 궤적,인쇄,표 IV 끝 줄 (p.22),표의 다섯 값으로 되셈하면 다르다
+5 couples,redox MAE recomputed (MACE-OMOL),V,4.971,POLAR-1-L 의 궤적,카드 산술,표 IV 의 다섯 값,
+5 couples,redox MAE as printed (UMA-S-1P1),V,6.902,POLAR-1-L 의 궤적,인쇄,표 IV 끝 줄 (p.22),표의 다섯 값으로 되셈하면 다르다
+5 couples,redox MAE recomputed (UMA-S-1P1),V,5.840,POLAR-1-L 의 궤적,카드 산술,표 IV 의 다섯 값,
+Dip146,dipole MAE (wB97M-V),D,0.058,기준 CCSD(T),인쇄,그림 12 범례 (p.23),
+HR46,polarisability MAE (wB97M-V),Å3,0.187,기준 CCSD(T) · 점 128,인쇄,그림 12 범례 (p.23),
+Dip146,dipole MAE (MACE-POLAR-1-M),D,0.197,기준 CCSD(T),인쇄,그림 12 범례 (p.23),
+HR46,polarisability MAE (MACE-POLAR-1-M),Å3,1.76,기준 CCSD(T) · 점 128,인쇄,그림 12 범례 (p.23),
+Dip146,dipole MAE (MACE-POLAR-1-L),D,0.174,기준 CCSD(T),인쇄,그림 12 범례 (p.23),
+HR46,polarisability MAE (MACE-POLAR-1-L),Å3,1.85,기준 CCSD(T) · 점 128,인쇄,그림 12 범례 (p.23),
+HR46,points with zero polarisability (MACE-POLAR-1-M · -L),count,19,점 128 가운데 · 기준값 1.2–7.6 Å3,판독,그림 12 (p.23),벡터 점을 셈함 · 두 모델이 같은 점 · 어느 분자인지 그림에 없음
+water cluster -1,fragment charge (wB97M-V 조각 1),e,-0.501,조각 사이 1.26 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (wB97M-V 조각 1),e,-0.747,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (wB97M-V 조각 1),e,-0.970,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (wB97M-V 조각 1),e,-0.996,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (wB97M-V 조각 1),e,-1.000,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.737,조각 사이 1.26 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.952,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.977,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.978,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.975,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.724,조각 사이 1.26 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.945,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.984,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.988,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster -1,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.983,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (wB97M-V 조각 1),e,0.150,조각 사이 1.55 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (wB97M-V 조각 1),e,0.081,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (wB97M-V 조각 1),e,0.019,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (wB97M-V 조각 1),e,0.004,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (wB97M-V 조각 1),e,0.000,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.001,조각 사이 1.55 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.001,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.001,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.001,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-M 조각 1),e,-0.001,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-L 조각 1),e,0.000,조각 사이 1.55 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.001,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.001,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.002,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster 0,fragment charge (MACE-POLAR-1-L 조각 1),e,-0.001,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하
+water cluster +1,fragment charge (wB97M-V 조각 1),e,0.582,조각 사이 1.02 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (wB97M-V 조각 1),e,0.868,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (wB97M-V 조각 1),e,0.967,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (wB97M-V 조각 1),e,0.992,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (wB97M-V 조각 1),e,1.000,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-M 조각 2),e,0.536,조각 사이 1.02 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-M 조각 2),e,0.971,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-M 조각 2),e,0.990,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-M 조각 2),e,0.993,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-M 조각 2),e,0.991,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-L 조각 2),e,0.582,조각 사이 1.02 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-L 조각 2),e,0.970,조각 사이 2 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-L 조각 2),e,0.993,조각 사이 3 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-L 조각 2),e,0.999,조각 사이 4 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
+water cluster +1,fragment charge (MACE-POLAR-1-L 조각 2),e,0.997,조각 사이 8 Å,판독,그림 14 (p.25),곡선 벡터 · ±0.005 · DFT 는 히르쉬펠트 전하 · 범례의 조각 번호가 DFT 와 모델에서 반대다
