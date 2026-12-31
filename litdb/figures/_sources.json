@@ -7861,5 +7861,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "choi2024_zno_gas_absorbent_catholyte_sulfide_assb": {
+  "figures": 53,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
