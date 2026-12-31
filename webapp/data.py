@@ -2760,7 +2760,8 @@ def cascade_neutral() -> dict:
         f"산소만 넣었을 때와의 비는 양극 쪽 {span(rat['양극 쪽'], 2)} (가운데 {rat['양극 쪽'][1]:.2f}), Li 금속 쪽 {span(rat['Li 금속 쪽'], 2)} (가운데 {rat['Li 금속 쪽'][1]:.2f}) 다. "
         f"±25 % 를 넘은 것은 {names(v5['25_퍼센트를_넘은_산화물'])}."]
     more = (like(rec, "⏩_덧_2026_12_30") or {}).get("화면_한_줄")           # 결과를 본 뒤의 덧 — 둘째 답이 금속의 얘기로 읽히지 않게 그 곁에 붙인다
-    beside[1] += f" {more}" if more else ""
+    said = like(rec, "⏩_결정_2026_12_31") or {}                              # 논문에 쓰는 말의 범위 (사용자 2026-12-31) — 값은 그대로 두고 제목 · 둘째 답의 곁 · 말하지 않는 것만 바꾼다
+    beside[1] += "".join(f" {x}" for x in (more, said.get("화면_둘째_답")) if x)
     asked = ("산소가 두 전극 쪽 반응을 줄이나", "금속의 몫은 자리에서 갈리나", "작동 전압에서도 같은가", "다른 범함수로도 같은가", "산소의 몫은 그냥 더해지나")
     rows = sorted(R["pairs"], key=lambda r: (r["site"] == "P", r["k"], r["half"]["oxygen"]))
     panels = []
@@ -2783,13 +2784,13 @@ def cascade_neutral() -> dict:
         same = False
     onset = {"status": x["지위"], "say": [re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d]*", lambda m: name(m.group()), s) for s in like(x, "말할")], "papers": x["문헌"], "table": x["표"],
              "abstracts": [{"who": p["논문"], "doi": p["DOI"], "what": re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d.]*", lambda m: name(m.group()), p["무엇"])} for p in like(x, "서랍에_없는") or []]} if same else None
-    return {"ok": True, "date": rec.get("date"), "title": rec.get("제목"), "onset": onset, "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
+    return {"ok": True, "date": rec.get("date"), "title": said.get("화면_제목") or rec.get("제목"), "onset": onset, "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
             "answers": [{"ask": a, "say": V[k]["문장"], "count": V[k]["수"], "beside": b} for a, (k, _), b in zip(asked, keys, beside)],
             "n": n_all, "n_seen": sum(bool(r["seen"]) for r in rows), "panels": panels,
             "table": [{"name": name(r["species"]), "site": r["site"], "seen": r["seen"], "half": r["half"], "li": r["li"], "o_in": names(r["oxygen_in"])} for r in rows],
             "changed": od.get("바뀐 조성"), "flip": [name(x) for x in (like(od, "부호까지") or {}).get("Li 금속 쪽", [])],
             "rank": {"new": [name(x) for x in new], "came": diff(new, nov), "went": diff(nov, new), "why": rk.get("축이_하나_빠졌다"), "fix_came": diff(fixed, nov), "fix_went": diff(nov, fixed)},
-            "forbidden": like(rec, "5_") or [], "limits": rec.get("7_한계") or [], "tables": rec.get("표와_그림") or {}}
+            "forbidden": (like(rec, "5_") or []) + (said.get("더_말하지_않는_것") or []), "limits": rec.get("7_한계") or [], "tables": rec.get("표와_그림") or {}}
 
 
 def cascade_bundle2() -> dict:

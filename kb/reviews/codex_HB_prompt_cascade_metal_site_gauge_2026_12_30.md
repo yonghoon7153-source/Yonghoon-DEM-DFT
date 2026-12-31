@@ -7,7 +7,7 @@ letter: HB
 track: cascade
 channel: codex
 kind: prompt
-status: 회신 둘 반입 (agy 12-30 17:00 · Codex 12-31 16:32) · 대조표 claude_HB_reconcile_cascade_metal_site_gauge_2026_12_31.md · 사용자가 세 칸과 개정 2 를 정한다 · 기준 커밋 fc73cc0ab · 도핑한 셀의 계산 0 건 — 본문 sha256 6b0edf8efd8307ccdcf9f08cd3d2f05280de9ef7668ac9abb4cd9f407e6832d0
+status: 회신 둘 반입 (agy 12-30 17:00 · Codex 12-31 16:32) · 대조표 claude_HB_reconcile_cascade_metal_site_gauge_2026_12_31.md · 사용자 결정 12-31 18:30 (세 칸 모두 권고대로 · 개정 2) · 기준 커밋 fc73cc0ab · 도핑한 셀의 계산 0 건 — 본문 sha256 6b0edf8efd8307ccdcf9f08cd3d2f05280de9ef7668ac9abb4cd9f407e6832d0
 confidence: medium
 verificationStatus: unverified
 explored: false

@@ -7,7 +7,7 @@ letter: HE
 track: cascade
 channel: claude
 kind: reconcile
-status: "대조 끝 · 사용자가 3 절의 네 칸을 정하면 4 절의 문장으로 바꾼다 (정하기 전에는 다섯 문장을 쓰지 않는다)"
+status: "사용자 결정 12-31 18:30 — 네 칸 모두 권고대로 (D-2026-12-28-cascade-neutral-recalc-claims) · 4 절의 문장 A – E 가 논문 2 에 쓰는 문장이다"
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -72,6 +72,8 @@ evidenceScope: multi-source-primary
 | ④ | 산소의 몫의 크기를 어떻게 적나 | '산소 하나당' 을 쓰지 마라 | 산소 하나당도 적어라 | **바꾼 황의 비율로 적는다**: 황 스물 가운데 1 – 5 개 (5 – 25 %) 를 바꿨고, 바꾼 황 5 % 마다 약 2 – 4 % 다. 셀 크기에 달리지 않는다 |
 
 ## 4. 고친 문장 (권고대로일 때)
+
+> ⏩ 2026-12-31 18:30 — 사용자 2026-12-31 18:30 KST *'둘 다 권고대로'*. 아래 문장이 논문 2 에 쓰는 문장이다 (`D-2026-12-28-cascade-neutral-recalc-claims`).
 
 공통으로 앞에 적는 말: *Each bulk composition is represented by its equilibrium phase assemblage (Materials Project, 2026-09-28). The reaction driving force is the magnitude of the most negative reaction energy over mixing ratios, per atom of the mixture.*
 

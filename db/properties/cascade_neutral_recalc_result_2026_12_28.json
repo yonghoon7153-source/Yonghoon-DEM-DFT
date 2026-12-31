@@ -439,6 +439,12 @@
    "state": "result",
    "by": "claude",
    "note": "덧붙임: 금속을 빼고 같은 만큼 조성을 바꿔 보니 둘째 답 (자리) 의 차이가 거의 다 나온다 (결과를 본 뒤 · 판정 아님). 다섯 답 · 문턱은 그대로다. 문장을 고칠지는 반박 HE 뒤에 여쭙는다"
+  },
+  {
+   "at": "2026-12-31",
+   "state": "result",
+   "by": "사용자 (1저자)",
+   "note": "사용자 2026-12-31 18:30 KST *'둘 다 권고대로'* — 말의 범위를 정했다. 값은 그대로다"
   }
  ],
  "⏩_덧_2026_12_29_산화가_시작되는_전압": {
@@ -898,5 +904,29 @@
   "뒤에_채운_대조": "다른 계산기 (pymatgen) 와의 대조는 225 조성 가운데 128 만 봤다. 둘째 답이 쓰는 72 가운데 35 가 빠져 있었다. 두 검토자의 계산이 그 35 도 같다고 보았다",
   "이름표가_겹친_것": "Cr2O3 와 CrO3 가 한 이름표를 나눠 써서 '금속이 설명하는 몫' 이 0.163 · 0.230 으로 적혔다. 고치면 0.168 · 0.241 이다. 자리의 몫은 그대로다",
   "전압_쪽의_한_점": "Sb2O5 의 4.25 V 에서는 오차를 흔든 200 번 가운데 111 번만 양쪽에 다 양극이 든다. 그 점을 빼도 29/29 다"
+ },
+ "⏩_결정_2026_12_31_말의_범위": {
+  "지위": "사용자 2026-12-31 18:30 KST *'둘 다 권고대로'* — 논문 2 에 쓰는 말의 범위를 정했다 (`D-2026-12-28-cascade-neutral-recalc-claims`). 값 · 센 수 · 문턱 · 카드의 다섯 답은 바꾸지 않는다",
+  "정한_것": [
+   "둘째 답 (P 자리로 센 쪽이 덜 반응한다 · 36/36) 은 결과로 쓰지 않는다. 논문에는 '조성을 어느 자리로 세느냐가 값을 바꾼다' 는 주의로 방법이나 SI 에 둔다",
+   "산화물 전체의 15/36 은 본문에서 뺀다. SI 표에 세는 법 셋의 수 (다 Li 자리로 5 · 우리 표의 자리 15 · 다 P 자리로 36) 를 나란히 싣고 까닭의 말은 쓰지 않는다",
+   "금속을 넣은 결정의 DFT 는 지금 하지 않는다. 문장을 평형 상의 섞임으로 한정한다. 금속 자리 계산의 Zn · Ge 를 본 뒤에 다시 정한다",
+   "산소의 크기는 바꾼 황의 비율로 적는다: 황의 5 – 25 % 를 바꿨고, 5 % 마다 약 2 – 4 % 다"
+  ],
+  "논문에_쓰는_문장 (영어 · 이대로만)": {
+   "앞에 한 번": "Each bulk composition is represented by its equilibrium phase assemblage (Materials Project, 2026-09-28). The reaction driving force is the magnitude of the most negative reaction energy over mixing ratios, per atom of the mixture.",
+   "A": "In all 29 oxide pairs fixed before the calculation, replacing S with O at fixed Li, P, Cl and added-element content reduced the calculated reaction driving force against both Li₀.₅NiO₂ and Li metal. With 5–25 % of the S replaced, the decreases were 2–10 % and 2–19 % of the undoped values, or about 2–4 % for every 5 % of S replaced. The seven pairs examined earlier showed the same direction.",
+   "B (방법 · SI)": "Assigning the added element to the P site instead of the Li site also changes the Li₂S and P₂S₅ content of the composition. This change alone, without any added element, reproduces most of the difference between the two assignments, so the difference is not a property of the element.",
+   "C": "For all 29 pairs, the oxygen contrast kept its sign at each of eight potentials between 2.50 and 4.25 V vs Li/Li⁺ in the calculation open to Li with LiNiO₂ (per atom other than Li). In separate closed-system calculations, r²SCAN gave the same sign at both electrodes for all 25 pairs with complete data.",
+   "D (SI)": "Counted as whole oxides, 15 of 36 compositions had a smaller driving force than the undoped reference at both electrodes. The count is 5 when all elements are assigned to the Li site and 36 when all are assigned to the P site.",
+   "E (SI)": "In an exploratory equilibrium calculation for the electrolyte alone, the potential at which the equilibrium Li content first falls below the nominal value agreed within 2 mV for 32 of 36 pairs. Nine pairs have no finite potential range at the nominal Li content. This boundary is not a measured oxidation onset."
+  },
+  "더_말하지_않는_것": [
+   "금속 자신이 두 전극 쪽 반응을 줄인다 · 금속이 산소의 몫을 누른다 (2026-12-31 더함. 금속의 몫으로 보이던 것은 대부분 Li2S 와 P2S5 의 균형이다)",
+   "36/36 을 금속마다의 결과로 쓰기 (2026-12-31 더함. 금속을 빼고 같은 만큼 조성을 바꿔도 거의 같은 차이가 나온다)",
+   "산화물 전체의 15/36 을 세는 법 없이 쓰기 (2026-12-31 더함)"
+  ],
+  "화면_제목": "산소는 어느 금속과 넣어도 두 전극 쪽 반응을 줄인다. 조성을 어느 자리로 세느냐는 Li₂S 와 P₂S₅ 의 균형을 바꾼다",
+  "화면_둘째_답": "논문에서는 결과로 쓰지 않고, 조성을 세는 방법의 주의로만 쓴다 (12-31)."
  }
 }

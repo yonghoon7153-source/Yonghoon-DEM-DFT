@@ -3,7 +3,9 @@
  "hop_moves": 30,
  "allow": [
   "tool:ce8857d2",
-  "redo:LiCl/p0"
+  "redo:LiCl/p0",
+  "tool:705d19aa",
+  "gauge"
  ],
  "decision": "D-2026-12-29-cascade-metal-site-dft",
  "card": "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json",

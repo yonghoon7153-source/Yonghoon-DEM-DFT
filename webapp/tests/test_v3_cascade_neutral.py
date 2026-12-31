@@ -93,6 +93,18 @@ def test_the_second_answer_says_it_is_the_composition(sec, client, tmp_path, mon
     assert line not in s and "36/36" in s
 
 
+def test_the_paper_wording_the_user_chose_is_on_the_page(sec, client, tmp_path, monkeypatch):
+    """사용자가 정한 말의 범위 (2026-12-31): 제목은 자리를 결과로 말하지 않고, 둘째 답의 칸 안에 '결과로 쓰지 않는다' 가 붙고, 말하지 않는 것이 늘어난다. 값과 센 수는 그대로다. 그 기록이 없으면 옛 글이 나온다."""
+    said, text = next(v for k, v in REC.items() if k.startswith("⏩_결정_2026_12_31")), _flat(sec)
+    note, more = said["화면_둘째_답"], said["더_말하지_않는_것"]
+    assert said["화면_제목"] in text and REC["제목"] not in text
+    assert text.index("거의 모든 금속이 P 를 대신할 때가") < text.index(note) < text.index("작동 전압에서도 같은가") and text.count(note) == 1
+    assert len(more) == 3 and all(x in text for x in more) and "36/36" in text and "29/29" in text
+    _fake(tmp_path, monkeypatch, rec={k: v for k, v in REC.items() if not k.startswith("⏩_결정_2026_12_31")})
+    s = _flat(_section(client.get("/cascade").get_data(as_text=True)))
+    assert note not in s and REC["제목"] in s and not any(x in s for x in more) and "36/36" in s
+
+
 def test_table_and_figure_carry_the_reading(sec):
     """표의 숫자와 그림의 점 자리가 원자료와 같다 (그림은 화면 폭에 맞춘 좌표를 되돌려 견준다)."""
     rows = {m[0]: re.findall(r"<td>(.*?)</td>", m[1]) for m in re.findall(r'<tr data-nq="([^"]+)">(.*?)</tr>', sec, re.S)}
