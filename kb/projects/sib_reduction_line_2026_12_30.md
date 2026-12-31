@@ -3,7 +3,7 @@ title: "SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분
 date: 2026-12-30
 updated: 2027-01-01
 tags: [sib, sodium-ion, orca, kgy, cpu, reduction, runbook]
-status: 12-31 16:17 KST 시작 (kgy) · 01-01 03:21 에 멈춤 (여섯 종 가운데 넷 끝) → 시작하는 줄을 다시 드렸다 (07:24) · 연 결과 0 건
+status: 12-31 16:17 KST 시작 (kgy) · 01-01 03:21 에 멈췄다가 (진동의 식이 안 풀린 시작 하나) 07:26 에 다시 돈다 (그 시작은 수치 진동으로) · 07:40 에 여섯 종 가운데 넷 끝 · 연 결과 0 건
 kind: runbook
 system: SIB (소듐 이온전지 음극의 SEI)
 confidence: medium
