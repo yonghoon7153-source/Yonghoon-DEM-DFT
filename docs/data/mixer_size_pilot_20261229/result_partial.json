@@ -1088,6 +1088,78 @@
   "rule_written_before": "cv per 9 um more than 0.10 below 0.47 (uncoated, six turns) -> still more even per grain; region cv more than 0.03 below 0.201 -> also by region",
   "answer": "per grain: yes (0.240 against 0.474); by region: no (0.219 against 0.201)"
  },
+ "quarter_in_coating_six_turns_1231": {
+  "runs": "X25_C (2 turns) -> X25L_C (4 more, 77 rpm) -> X25Lstop_C; one packing; 25 % of all electrolyte in equal shells, surface like the electrolyte",
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "clump_loose_pct": [
+   79.4,
+   62.4,
+   60.4,
+   60.3,
+   59.8,
+   60.0
+  ],
+  "contact_loose_pct": [
+   5.3,
+   9.8,
+   11.1,
+   11.2,
+   11.3,
+   11.3
+  ],
+  "am_9um_without_loose_pct": [
+   45.7,
+   14.1,
+   11.3,
+   11.4,
+   11.6,
+   11.8
+  ],
+  "cv_per_am_9um_with_shell_turning": [
+   0.54,
+   0.44,
+   0.4,
+   0.39,
+   0.39,
+   0.4
+  ],
+  "cv_region_20um_with_shell": [
+   0.616,
+   0.276,
+   0.225,
+   0.21,
+   0.214,
+   0.208
+  ],
+  "cv_region_20um_random": [
+   0.232,
+   0.23,
+   0.229,
+   0.228,
+   0.228,
+   0.228
+  ],
+  "after_stop": {
+   "cv_per_am_9um_with_shell": 0.327,
+   "cv_per_am_9um_loose_only": 0.531,
+   "shell_part_of_what_a_9um_holds": 0.38,
+   "tenth_percentile_over_mean_9um": 0.46,
+   "cv_per_am_4um_with_shell": 0.343,
+   "cv_region_20um_with_shell": 0.232,
+   "cv_region_20um_random": 0.217,
+   "contact_loose_pct": 20.0
+  },
+  "rule_written_before": "cv per 9 um more than 0.10 below 0.47 (uncoated, six turns) -> still more even per grain; region cv more than 0.03 below 0.201 -> also by region",
+  "answer": "per grain: yes (0.327 against 0.474); by region: no (0.232 against 0.201)",
+  "expected_before": "per grain 0.28-0.31, region 0.17, clump 60-64 %"
+ },
  "uneven_coating_1230": {
   "script": "uneven.py",
   "what": "shell volume of every AM grain times a gamma variate of mean 1 and the given coefficient of variation; places of the loose electrolyte as they are; 5 frames x 40 draws",
@@ -1096,7 +1168,8 @@
    "50 % · 77 rpm · 6 turns (uncoated 0.474)": 0.66,
    "50 % · 146 rpm · 2 turns (uncoated 0.367)": 0.5,
    "25 % · 77 rpm · 2 turns (uncoated 0.633)": "above 1.2",
-   "25 % · 146 rpm · 2 turns (uncoated 0.367)": 0.76
+   "25 % · 146 rpm · 2 turns (uncoated 0.367)": 0.76,
+   "25 % · 77 rpm · 6 turns (uncoated 0.474)": 0.89
   },
   "break_even_shell_cv_4um": {
    "50 % · 77 rpm · 2 turns": 0.89,
@@ -1104,6 +1177,12 @@
    "50 % · 146 rpm · 2 turns": 0.66,
    "25 % · 77 rpm · 2 turns": "above 1.2",
    "25 % · 146 rpm · 2 turns": 1.1
+  },
+  "break_even_part_of_bare_grains_9um_pct_1231": {
+   "what": "so many of the grains carry no shell at all, the others share it equally (shell cv = sqrt(b / (1 - b)))",
+   "50 % · 77 rpm · 6 turns": 30,
+   "50 % · 146 rpm · 2 turns": 20,
+   "25 % · 77 rpm · 6 turns": 44
   }
  },
  "electrolyte_size_six_turns_1230": {

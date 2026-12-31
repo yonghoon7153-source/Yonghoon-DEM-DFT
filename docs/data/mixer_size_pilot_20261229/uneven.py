@@ -22,3 +22,14 @@ for k,name in ((1,'9 um'),(2,'4 um')):
         if prev and prev[1]<u[0]<=m[0]: cross=prev[0]+(u[0]-prev[1])/(m[0]-prev[1])*(s-prev[0])
         prev=(s,m[0])
     print(f'   → 비코팅과 같아지는 껍질의 변동계수 = {cross if cross is None else round(cross,2)}')
+    # 같은 물음을 사진에서 세기 쉬운 꼴로: 알의 몫 b 는 코팅이 하나도 없고 나머지가 똑같이 나눠 가졌다 (평균은 그대로) → 껍질의 변동계수 = 루트(b / (1 - b))
+    prev=None; at=None
+    for b in (0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.5):
+        o=[]
+        for free,shell in data:
+            for _ in range(40):
+                q=np.ones(len(free)); q[rng.permutation(len(free))[:round(b*len(free))]]=0; o.append(two(free+shell*q/q.mean()))
+        m=np.mean(o,0); print(f'   코팅 안 된 알 {100*b:.0f} % → 지닌 SE 의 변동계수 {m[0]:.3f} · 하위 10 % ÷ 평균 {m[1]:.2f}')
+        if prev and prev[1]<u[0]<=m[0]: at=prev[0]+(u[0]-prev[1])/(m[0]-prev[1])*(b-prev[0])
+        prev=(b,m[0])
+    print(f'   → 비코팅과 같아지는 코팅 안 된 알의 몫 = {at if at is None else round(100*at)} %')
