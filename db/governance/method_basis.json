@@ -1022,6 +1022,56 @@
    "action": "ΔE 와 ΔG 를 섞어 견주지 않는다."
   },
   {
+   "id": "zn.binder_only_coating",
+   "track": "Zn 배터리",
+   "kind": "해석",
+   "what": "바인더만 입힌 막의 결과로 말할 수 있는 것",
+   "ours": "PVDF 를 '아무 일도 안 하는 기준' 으로 두지 않는다. 교환 에너지로 대칭 셀의 수명을 설명하지 않는다",
+   "where": [
+    "db/properties/zn_step3b_binder_order_prereg_2026_12_28.json"
+   ],
+   "range": "PVDF 만 입힌 막: 231 → 2810 h 넘게 (면 · 1 mA/cm²) · 약 150 → 1300 h 넘게 (유리섬유 · 0.5) · 150 h 뒤 흔들려 '도움이 적다' (유리섬유 · 0.2). PAA 만: 157 → 4160 h (유리섬유 · 6) · 200 h 안에 고장 (Zn 위 · 1). 모두 2 M ZnSO₄ 이고 까닭을 잰 논문은 없다",
+   "verdict": "문헌끼리 갈림",
+   "refs": [
+    {
+     "slug": "li2025_pvdf_coated_cosmetic_cotton_separator_zn_anode",
+     "line": 183,
+     "how": "잰 값",
+     "lit": "면 분리막 · 1 mA/cm² · 입힌 쪽은 하한",
+     "quote": "CP · 231 h | PVDF–CP · > 2810 h"
+    },
+    {
+     "slug": "yang2026_pvdf_modified_glass_fiber_separator_zn_anode",
+     "line": 176,
+     "how": "잰 값",
+     "lit": "유리섬유 · 0.5 mA/cm² · 입힌 쪽은 하한",
+     "quote": "GF · ≈150 h (그림은 ≈110 h 에 먼저 무너짐) | 1 % PVDF@GF · > 1300 h"
+    },
+    {
+     "slug": "yang2020_mof_ionic_sieve_membrane_zn_iodide",
+     "line": 21,
+     "how": "잰 값",
+     "lit": "MOF 막의 대조 · 0.2 mA/cm²",
+     "quote": "PVDF 막은 150 h 뒤 흔들린다"
+    },
+    {
+     "slug": "li2025_paa_functionalized_glass_fiber_separator_zn_anode",
+     "line": 22,
+     "how": "잰 값",
+     "lit": "유리섬유에 PAA 0.2 mg/cm² · 6 mA/cm²",
+     "quote": "157 → 4160 h 로 늘었다"
+    },
+    {
+     "slug": "hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode",
+     "line": 93,
+     "how": "잰 값",
+     "lit": "Zn 금속 위 PAA 한 층 · 1 mA/cm²",
+     "quote": "Zn@PAH · Zn@PAA 모두 200 h 안에 고장"
+    }
+   ],
+   "action": "실험 쪽에 PVDF 만 · PAA 만 입힌 막의 대조가 있는지 묻는다. 수명을 계산의 근거로 달지 않는다."
+  },
+  {
    "id": "zn.sulfate_check",
    "track": "Zn 배터리",
    "kind": "방법",

@@ -135,6 +135,9 @@ def selftest():
     ok({n_: x["세트"] for n_, x in I7["종"].items()} == {"i2_cell": "zn_step6a_2026_01_01", "paa3rr_m": "zn_step6b_2026_01_01"} and set(I7["봉인"]) == set(sets2) and p8.returncode != 0 and "다 있지 않다" in p8.stderr + p8.stdout, "구조 남기기: 두 세트를 담은 기록은 세트마다 제 종만 · ⛔음성: 기록에 빠진 종이 있으면 멈춘다" + p7.stderr[-200:])
     ok("세트 둘에 다 있다" in kept("k2", A, {**B_, "종": A["종"]})[1] and "아직 안 끝났다" in kept("k3", A, {**B_, "종": [rec("pvdf", "A1", ["pvdf__A1_fq"])]})[1] and not os.path.exists(os.path.join(tmp, "k3")), "⛔음성: 같은 종이 두 세트에 있거나 덜 끝났으면 아무것도 안 남긴다")
     sums(True); ok("지문과 다르다" in kept("k4", A, B_)[1], "⛔음성: 올린 지문과 다른 구조"); sums(); put(wk[1], "cell_w5__A2_opt", 5); ok("구조가 다르다" in kept("k5", A, B_)[1], "⛔음성: 폴더 둘에 다른 구조가 있으면 고르지 않는다")
+    H = page(five=ALL, gone=("pvdf",))[3]; used, listed = set(re.findall(r'href="#(ref-\d+)"', H)), re.findall(r'<li id="(ref-\d+)"', H)
+    ok(used == set(listed) and len(listed) == len(set(listed)), f"참고 문헌: 부르는 것과 목록이 맞는다 {sorted(used ^ set(listed))}")
+    b_ = [x for x in re.findall(r"<li>(.*?)</li>", H, re.S) if x.startswith("PVDF 가 쓸모없다는 뜻이 아니다")]; ok(len(b_) == 1 and set(re.findall(r"#(ref-\d+)", b_[0])) == {"ref-3", "ref-5", "ref-6"} and "별 도움이 안 됐다는 논문도" in b_[0], "PVDF 만 입힌 막: 도움이 됐다는 두 편과 안 됐다는 한 편을 함께 적는다")
     shutil.rmtree(tmp); print(f"통과 {n[0]} · 실패 {n[1]}"); return 1 if n[1] else 0
 
 
@@ -393,7 +396,8 @@ body = f"""<body>
 <li>토막 하나의 값이다. 분리막에 바인더가 얼마나 있는지, 젖은 막 안에서 어떻게 엉켜 있는지는 들어 있지 않다.</li>
 <li>–COOH 와 –COO⁻ 의 비는 pH 가 정한다. 우리 전해질에서 잰 값이 없어서 둘을 섞은 값은 내지 않았다. 아크릴산 고분자를 입힌 다른 분리막에서는 pH 5.1 에서 –COO⁻ 의 몫이 제타 전위로 63 %, 적정으로 56 % 쯤이었다 (1 M Zn(OTf)₂ 전해질) <a class="ref" href="#ref-1">[1]</a>.</li>
 <li>PAA 의 약점은 들어 있지 않다. 바인더를 정리한 리뷰는 PAA 가 산성이라 아연을 부식시킬 수 있고 물에서 붓기 쉽다고 적는다 <a class="ref" href="#ref-2">[2]</a>. 막의 산성과 붓는 정도는 실험으로 봐야 한다.</li>
-<li>PVDF 가 쓸모없다는 뜻이 아니다. 바인더는 MOF 알갱이를 붙이는 일도 하는데, 그 몫은 여기서 계산하지 않았다.</li>
+<li>PVDF 가 쓸모없다는 뜻이 아니다. 알갱이 없이 PVDF 만 입힌 분리막으로도 Zn 대칭 셀이 훨씬 오래갔다는 논문이 둘 있다. 면 분리막에서는 231 h 가 2810 h 넘게 (1 mA/cm²) <a class="ref" href="#ref-5">[5]</a>, 유리섬유에서는 약 150 h 가 1300 h 넘게 (0.5 mA/cm²) 늘었다 <a class="ref" href="#ref-6">[6]</a>. 별 도움이 안 됐다는 논문도 하나 있다 (0.2 mA/cm² 에서 150 h 뒤 흔들림) <a class="ref" href="#ref-3">[3]</a>. 세 편 모두 까닭을 재지 않았고, 이 표의 값으로 그 수명을 설명할 수도 없다.</li>
+<li>바인더는 MOF 알갱이를 붙이는 일도 하는데, 그 몫은 여기서 계산하지 않았다.</li>
 <li>전지의 수명이나 이온 전도도를 이 값만으로 설명하지 않는다.</li>
 {TWO}</ul>
 
@@ -415,6 +419,7 @@ body = f"""<body>
 <ul>
 <li><strong>PAA</strong> — 산 그대로 쓰는지, Na⁺ 로 중화해서 쓰는지. 분자량은 얼마인지. 전해질의 pH 를 잰 값이 있으면 함께. –COOH 와 –COO⁻ 가운데 어느 쪽 값을 앞에 놓고 읽을지가 이 답에서 갈린다.</li>
 <li><strong>H 셀 원액</strong> — I₂ 와 I⁻ 를 어떤 비로 섞는지. I₂ 가 많으면 I₅⁻ 도 계산에 넣는다.</li>
+<li><strong>바인더만 입힌 막</strong> — PVDF 만, PAA 만 입힌 분리막을 같은 셀에서 잰 값이 있는지. 바인더만으로도 셀이 버티는 시간이 달라질 수 있어서, 이 대조가 있어야 MOF-808 의 몫과 바인더의 몫을 가를 수 있다.</li>
 </ul>
 
 <h2 id="data">함께 보내는 자료</h2>
@@ -432,8 +437,10 @@ body = f"""<body>
 <ol class="refs">
 <li id="ref-1"><a href="https://doi.org/10.1002/aenm.70929"><em>Adv. Energy Mater.</em>, 16, e70929 (2026)</a> — PAA 껍질을 입힌 셀룰로스 분리막의 교환 에너지</li>
 <li id="ref-2"><a href="https://doi.org/10.1080/19475411.2026.2742896"><em>Int. J. Smart Nano Mater.</em>, 17, 2742896 (2026)</a> — 수계 아연 전지에 쓰는 바인더를 정리한 리뷰 (표 3)</li>
-<li id="ref-3"><a href="https://doi.org/10.1002/adma.202004240"><em>Adv. Mater.</em>, 32, 2004240 (2020)</a> — 진한 ZnSO₄ 용액에서 황산 이온이 Zn²⁺ 에 맞닿은 몫을 Raman 으로 잰 것</li>
+<li id="ref-3"><a href="https://doi.org/10.1002/adma.202004240"><em>Adv. Mater.</em>, 32, 2004240 (2020)</a> — 진한 ZnSO₄ 용액에서 황산 이온이 Zn²⁺ 에 맞닿은 몫을 Raman 으로 잰 것. PVDF 만으로 만든 막의 대칭 셀도 있다 (SI 그림 S15)</li>
 <li id="ref-4"><a href="https://doi.org/10.1016/j.abb.2016.04.010"><em>Arch. Biochem. Biophys.</em>, 611, 3 (2016)</a> — 아연과 아세트산 이온의 결합 상수 (표 1)</li>
+<li id="ref-5"><a href="https://doi.org/10.1039/d5nr03114a"><em>Nanoscale</em>, 17, 26157 (2025)</a> — PVDF 만 입힌 면 분리막 (그림 2)</li>
+<li id="ref-6"><a href="https://doi.org/10.1016/j.jallcom.2026.190891"><em>J. Alloys Compd.</em>, 1081, 190891 (2026)</a> — PVDF 만 입힌 유리섬유 분리막 (그림 3)</li>
 </ol>
 
 </main>
