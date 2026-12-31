@@ -1,0 +1,272 @@
+{
+ "s101_c8": {
+  "run": "s101_c8",
+  "cells_per_d_se": 8,
+  "voxel_um": 0.125,
+  "height_um": 10.20183744297759,
+  "wide": {
+   "share": 0.8122048765455107,
+   "am_volume_share": 0.6617009056770489,
+   "solid": 0.8420758928571429,
+   "se_load_over_pressure": 0.6592258440112836,
+   "am_load_over_pressure": 1.4576545516414536,
+   "stiffness_gpa": 42.95076041641825,
+   "layers_apart": 1.2303299434801573e-05,
+   "voxels": [
+    80,
+    80,
+    41
+   ],
+   "steps": 401,
+   "residual": 9.85214058011792e-05,
+   "wall_s": 55.2,
+   "held": true
+  },
+  "fine": {
+   "share": 0.8260957478655688,
+   "am_volume_share": 0.6705936911306755,
+   "solid": 0.81284375,
+   "se_load_over_pressure": 0.6494922826657636,
+   "am_load_over_pressure": 1.5155373017743117,
+   "stiffness_gpa": 31.05254930976734,
+   "layers_apart": 5.100630295040709e-05,
+   "voxels": [
+    160,
+    160,
+    82
+   ],
+   "steps": 641,
+   "residual": 9.977486786416333e-05,
+   "wall_s": 2892.2,
+   "held": true
+  },
+  "bed_share": 0.9230148498821525,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false
+ },
+ "s101_c12": {
+  "run": "s101_c12",
+  "cells_per_d_se": 12,
+  "voxel_um": 0.125,
+  "height_um": 10.176182132846181,
+  "wide": {
+   "share": 0.8163572685172614,
+   "am_volume_share": 0.6675837830161886,
+   "solid": 0.8383333333333334,
+   "se_load_over_pressure": 0.658988111222223,
+   "am_load_over_pressure": 1.4586816653646453,
+   "stiffness_gpa": 44.199388995963915,
+   "layers_apart": 1.9969457589308348e-05,
+   "voxels": [
+    80,
+    80,
+    41
+   ],
+   "steps": 402,
+   "residual": 9.862981088813887e-05,
+   "wall_s": 54.3,
+   "held": true
+  },
+  "fine": {
+   "share": 0.8357879021995273,
+   "am_volume_share": 0.6769135258541275,
+   "solid": 0.8087633384146341,
+   "se_load_over_pressure": 0.6284499940314703,
+   "am_load_over_pressure": 1.526677280289238,
+   "stiffness_gpa": 34.52932702552665,
+   "layers_apart": 3.350229332521604e-05,
+   "voxels": [
+    160,
+    160,
+    81
+   ],
+   "steps": 668,
+   "residual": 9.86028331361486e-05,
+   "wall_s": 1031.8,
+   "held": true
+  },
+  "bed_share": 0.9170017444194226,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false
+ },
+ "s101_c14": {
+  "run": "s101_c14",
+  "cells_per_d_se": 14,
+  "voxel_um": 0.125,
+  "height_um": 10.16402938151707,
+  "wide": {
+   "share": 0.8146279099271166,
+   "am_volume_share": 0.6648840410886371,
+   "solid": 0.843125,
+   "se_load_over_pressure": 0.6560850529043198,
+   "am_load_over_pressure": 1.4531963012193496,
+   "stiffness_gpa": 44.37707491059532,
+   "layers_apart": 1.59880911396737e-05,
+   "voxels": [
+    80,
+    80,
+    41
+   ],
+   "steps": 400,
+   "residual": 9.720560106292662e-05,
+   "wall_s": 55.4,
+   "held": true
+  },
+  "fine": {
+   "share": 0.8345007252346807,
+   "am_volume_share": 0.6740376941925912,
+   "solid": 0.8130154344512195,
+   "se_load_over_pressure": 0.6245053943353902,
+   "am_load_over_pressure": 1.5228250581573546,
+   "stiffness_gpa": 34.73871557466417,
+   "layers_apart": 2.8179446712517375e-05,
+   "voxels": [
+    160,
+    160,
+    81
+   ],
+   "steps": 662,
+   "residual": 9.862107681272491e-05,
+   "wall_s": 902.7,
+   "held": true
+  },
+  "bed_share": 0.918825442338649,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false
+ },
+ "s202_c8": {
+  "run": "s202_c8",
+  "cells_per_d_se": 8,
+  "voxel_um": 0.125,
+  "height_um": 10.130944387594838,
+  "wide": {
+   "share": 0.8196762029640475,
+   "am_volume_share": 0.6798755440577532,
+   "solid": 0.8513244047619047,
+   "se_load_over_pressure": 0.6616638312719227,
+   "am_load_over_pressure": 1.4161723554561698,
+   "stiffness_gpa": 42.46352864265561,
+   "layers_apart": 1.181301080044328e-05,
+   "voxels": [
+    80,
+    80,
+    41
+   ],
+   "steps": 397,
+   "residual": 9.993063425947305e-05,
+   "wall_s": 268.4,
+   "held": true
+  },
+  "fine": {
+   "share": 0.8362313307859607,
+   "am_volume_share": 0.689423609165001,
+   "solid": 0.8227381859756098,
+   "se_load_over_pressure": 0.6409087084879825,
+   "am_load_over_pressure": 1.4742599749896932,
+   "stiffness_gpa": 32.75592027942879,
+   "layers_apart": 1.7892145773634738e-05,
+   "voxels": [
+    160,
+    160,
+    81
+   ],
+   "steps": 667,
+   "residual": 9.970466617806908e-05,
+   "wall_s": 1213.1,
+   "held": true
+  },
+  "bed_share": 0.920635682276274,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false
+ },
+ "s202_c12": {
+  "run": "s202_c12",
+  "cells_per_d_se": 12,
+  "voxel_um": 0.125,
+  "height_um": 10.151459171597885,
+  "wide": {
+   "share": 0.8265270873188917,
+   "am_volume_share": 0.6831098536105302,
+   "solid": 0.8467708333333334,
+   "se_load_over_pressure": 0.646479365131025,
+   "am_load_over_pressure": 1.4288882763799933,
+   "stiffness_gpa": 42.88256582187274,
+   "layers_apart": 1.4622121413454536e-05,
+   "voxels": [
+    80,
+    80,
+    41
+   ],
+   "steps": 398,
+   "residual": 9.802108179388304e-05,
+   "wall_s": 49.8,
+   "held": true
+  },
+  "fine": {
+   "share": 0.8445254556407991,
+   "am_volume_share": 0.6918155369508899,
+   "solid": 0.8190177210365853,
+   "se_load_over_pressure": 0.6159557222589049,
+   "am_load_over_pressure": 1.490470466636284,
+   "stiffness_gpa": 32.94140625831783,
+   "layers_apart": 2.8915750953428798e-05,
+   "voxels": [
+    160,
+    160,
+    81
+   ],
+   "steps": 662,
+   "residual": 9.956332687427629e-05,
+   "wall_s": 1125.0,
+   "held": true
+  },
+  "bed_share": 0.9138459414030062,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false
+ },
+ "s202_c14": {
+  "run": "s202_c14",
+  "cells_per_d_se": 14,
+  "voxel_um": 0.125,
+  "height_um": 10.195965523868173,
+  "wide": {
+   "share": 0.8280173822714277,
+   "am_volume_share": 0.6808782231299464,
+   "solid": 0.845186011904762,
+   "se_load_over_pressure": 0.637636426449245,
+   "am_load_over_pressure": 1.4388483242920762,
+   "stiffness_gpa": 42.43069880446747,
+   "layers_apart": 1.3786469946763802e-05,
+   "voxels": [
+    80,
+    80,
+    41
+   ],
+   "steps": 394,
+   "residual": 9.931176661223766e-05,
+   "wall_s": 51.9,
+   "held": true
+  },
+  "fine": {
+   "share": 0.8431986203392383,
+   "am_volume_share": 0.6902724487919949,
+   "solid": 0.818029296875,
+   "se_load_over_pressure": 0.6188786277824848,
+   "am_load_over_pressure": 1.4932921845812304,
+   "stiffness_gpa": 30.739826316057076,
+   "layers_apart": 3.0271811674476012e-05,
+   "voxels": [
+    160,
+    160,
+    82
+   ],
+   "steps": 647,
+   "residual": 9.872519528702639e-05,
+   "wall_s": 1103.8,
+   "held": true
+  },
+  "bed_share": 0.9188319596081171,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false
+ }
+}
