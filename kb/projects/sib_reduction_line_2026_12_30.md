@@ -3,7 +3,7 @@ title: "SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분
 date: 2026-12-30
 updated: 2026-12-31
 tags: [sib, sodium-ion, orca, kgy, cpu, reduction, runbook]
-status: 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 · 결과 0 건
+status: 카드 승인됨 (12-31 15:51) · 줄을 붙이면 시작한다 · 결과 0 건
 kind: runbook
 system: SIB (소듐 이온전지 음극의 SEI)
 confidence: medium
