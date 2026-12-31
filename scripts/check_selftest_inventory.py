@@ -954,6 +954,16 @@ def _selftest():
         chk('★⑥f 이 리포: 단계 ④ 등록 글을 바꾸면 단계 ④ 시험이 걸린다 (12-27 에 놓친 것) · 전부가 걸리지는 않는다',
             ('scripts/test_suyoung_3d_stage4.py', '--selftest') in _got and len(_got) < len(_all) // 4, f'{len(_got)}/{len(_all)}')
 
+    _keep, _rc = (globals()['run'], globals()['run_fast']), []
+    try:
+        globals()['run_fast'] = lambda *a, **k: 0
+        for _left in (0, 1):
+            globals()['run'] = lambda *a, _left=_left, **k: (_left, None)
+            _rc.append(main(['--related', 'HEAD']))
+    finally:
+        globals()['run'], globals()['run_fast'] = _keep
+    chk('★⑥g 올리기 전의 --related 가 등재를 빠뜨린 자기검사도 잡는다 (2027-01-01 · SELF-293)', _rc == [0, 1], _rc)
+
     print(f'check_selftest_inventory selftest: {ok}/{ok + len(bad)} PASS')
     for b in bad:
         print('  ✗', b)
@@ -980,7 +990,10 @@ def main(argv=None):
     if a.run_fast:
         return run_fast(root)
     if a.related is not None:
-        return run_fast(root, workers=4, since=a.related)
+        rc, (left, _) = run_fast(root, workers=4, since=a.related), run(root, verbose=False)
+        if left:                                                    # 새로 만든 자기검사를 등재하지 않으면 밤 게이트의 마지막에서야 걸린다 (2027-01-01 · SELF-293)
+            print('⛔ 등재를 빠뜨렸거나 낡은 자기검사가 있다 — python3 scripts/check_selftest_inventory.py 로 본다')
+        return rc or left
     if a.draft:
         draft(root, a.timeout)
         return 0
