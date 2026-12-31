@@ -3,7 +3,7 @@ title: "SIB — 카보네이트와 염이 깨지는 차례: 1 단계의 나머�
 date: 2026-12-31
 updated: 2026-12-31
 tags: [sib, sodium-ion, orca, ibb, slurm, cpu, reduction, runbook]
-status: 도는 중 (ibb · 잡 451293 – 451296 · 12-31 16:18 KST 시작 · sib_b 와 sib_c 는 저녁에 멈춰서 고친 도구로 다시 낸다) · 결과 0 건
+status: 도는 중 (ibb · 잡 451293 – 451296 · 12-31 16:18 KST 시작 · sib_b 와 sib_c 는 18:58 에 고친 도구로 다시 냈다 · sib_a 와 sib_d 는 21:35 에 큐에 없어서 같은 줄로 이어 낸다 — 보충 세트의 짝 e · h 가 끝난 뒤에 시작한다) · 결과 0 건
 kind: runbook
 system: SIB (소듐 이온전지 음극의 SEI)
 confidence: medium
@@ -34,7 +34,7 @@ kgy 한 대로 어림 3 – 5 일인 1 단계를 ibb 의 CPU 와 나눠서 1 –
 ## 시작하는 줄 (ibb 로그인 노드)
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/sib_red_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_ibb.sh > $F && echo "3ebf0a8290ad639f3b96b4cb6a6b9d3ee41e476bbe7b15016b94086cd28e4c9b  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 잡은 그대로 있다)"
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/sib_red_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_ibb.sh > $F && echo "2142b52b01cb3b197d16b1c4269e8ef62075a7f28f9cdc70e722c3ee738a6159  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 잡은 그대로 있다)"
 ```
 
 ## 보는 줄
@@ -81,7 +81,7 @@ python3 tools/sib/red_read.py need db/inputs/sib_reduction_2026_12_30=<새 폴�
 
 | 화면에 나오는 글 | 뜻과 할 일 |
 |---|---|
-| `기다리는 중 (Dependency)` | Zn 잡이 끝나기를 기다려요. 할 일이 없어요 |
+| `기다리는 중 (Dependency)` | 앞 잡 (Zn 이나 보충 세트의 짝) 이 끝나기를 기다려요. 할 일이 없어요 |
 | `카드가 아직 승인되지 않았다` | 승인 기록이 저장소에 올라간 뒤에 같은 줄을 다시 붙여요 |
 | `또 내지 않는다` | 벌써 낸 잡이에요. 보는 줄을 붙여요 |
 | `다 끝난 뒤에 한 번에 올린다` | 아직 도는 잡이 있어요. 끝난 것만 먼저 올리려면 `PART=1` 을 붙여요 |

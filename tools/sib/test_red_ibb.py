@@ -122,6 +122,8 @@ def t_zinc(H):
     other = lambda *n: H.flag("others", json.dumps([{"i": str(90 + i), "j": x, "T": "RUNNING", "C": 20, "l": "1:00:00", "dep": []} for i, x in enumerate(n)]))
     other("zn3_c", "zn3_d", "zn3_e", "zn3_f", "gbrlx"); o = H.go(); d = [t2.deps(c) for c in H.sub()]; one, two = "91:93", "90:92"
     chk(d == [[one if K[x][1] == "1" else two] for x in K] and o.count("이 끝난 뒤") == len(K) and "✅ 냈다" in o, "기다림: Zn 의 두 줄 가운데 제 줄의 잡만 기다린다 (남의 잡은 안 기다린다)")
+    H.idle(240); shutil.rmtree(H.R); n = len(H.sub()); H.flag("others", json.dumps([{"i": str(90 + i), "j": "sib_" + x, "T": s, "C": 10, "l": "1:00:00", "dep": []} for i, (x, s) in enumerate((("e", "RUNNING"), ("f", "PENDING"), ("h", "RUNNING")))])); H.go(); q = H.sub()[n:]
+    chk(["".join(t2.deps(c)) if any("dependency" in y for y in c) else "" for c in q] == ["90", "", "", "92"], "기다림: 보충 세트의 짝이 돌고 있으면 그것이 끝난 뒤에 (a ↔ e · d ↔ h) · 기다리는 중인 짝 (f) 은 안 기다린다")
     H.idle(240); shutil.rmtree(H.R); n = len(H.sub()); other("zn3_e", "zn3_g"); H.go(); d = [t2.deps(c) for c in H.sub()[n:]]
     chk(d == [["91" if K[x][1] == "1" else "90:91"] for x in K], "기다림: 어느 줄인지 모르는 Zn 잡이 있으면 넷 다 그것까지 기다린다"); H.idle(240); shutil.rmtree(H.R); H.unflag("others")
     f = H.root + "/zn.sbatch"; open(f, "w").write("#!/bin/bash\n#SBATCH -N 1\n#SBATCH --ntasks=10\n#SBATCH --cpus-per-task=2\n#SBATCH --mem=64G\n#SBATCH -t 7-00:00:00\nsleep 900\n"); z = t0.sh([H.root + "/bin/sbatch", "--parsable", "-J", "zn3_e", f"--output={H.root}/zn.log", "--export=REPO=x", f], env=H.env).strip()
@@ -232,6 +234,8 @@ MUT = {
 
 if MORE:
     MUT.pop("Zn 의 줄"); MUT.update(WAIT)
+else:
+    MUT.update({"보충의 짝": (SH, ")$(mate $x)", ")", "기다림"), "기다리는 짝까지": (SH, ' && $3 == "RUNNING" { printf', " { printf", "기다림")})
 
 
 def run(names, patch=()):

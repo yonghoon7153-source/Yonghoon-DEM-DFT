@@ -2,6 +2,7 @@
 # red_ibb.sh [start|stop|upload] — SIB 환원 차례의 1 단계 가운데 kgy 가 안 맡은 종을 학교 클러스터 (ibb) 의 CPU 에서 돌린다 (분자 계산 ORCA). 로그인 노드에서 부른다.
 #   start (안 적으면 이것)  아래 표의 잡 넷을 낸다 (칸 열씩 = 40 · DEM 몫 20 을 남긴다). 이 계정의 Zn 잡 (zn3_…) 이 큐에 있으면 그 줄이 끝난 뒤에 저절로 시작한다.
 #                           꺼지거나 시간 한도에 걸린 뒤 이어 돌릴 때도 같은 줄이다 (끝난 계산은 다시 안 돈다 · 큐에 있는 잡은 또 안 낸다)
+#                           보충 세트의 짝 (sib_e – sib_h) 이 벌써 돌고 있으면 그것이 끝난 뒤에 시작한다 — 칸 40 을 넘기지 않게
 #   stop                    표의 잡만 거둔다 — 돌던 계산 하나씩만 버려진다
 #   upload                  잡이 다 끝나면 결과를 저장소의 새 폴더 하나로 올린다 (GitHub 아이디 · 토큰을 한 번 묻는다 · 계산 노드의 이름도 가린다). 끝난 것만 먼저 올리려면 PART=1
 #   붙이는 줄 = kb/projects/sib_reduction_ibb_line_2026_12_31.md · 결과 전에 정한 읽는 규칙 = 카드 (CARD). 바꿀 수 있는 것 (환경 변수): RETRY=1 — 기계 탓으로 멈춘 계산을 한 번 더 · TL=5-00:00:00 — 잡의 시간 한도 (기본 7 일).
@@ -38,6 +39,7 @@ lost() { grep 'not found' | sed -E 's/^[[:space:]]+//; s/ =>.*//' | sort -u | he
 queue() { Q=$(squeue -u "$USER" -h -p cpu -o '%j %i %T %C') || stop "squeue 조회 실패 — 큐를 못 본다"; }
 inq() { printf '%s\n' "$Q" | awk -v n="sib_$1" '$1 == n { print $2, $3; exit }'; }      # 큐에 있는 우리 잡 → 번호 상태
 zinc() { printf '%s\n' "$Q" | awk -v k="$1" '$1 ~ /^zn[0-9]/ && $1 !~ (k == 1 ? "^zn3_[ce]$" : "^zn3_[df]$") { printf ":%s", $2 }'; }      # 기다릴 Zn 잡 — 다른 줄에 있는 것 (c · e 는 2 · d · f 는 1) 만 빼고 전부
+mate() { printf '%s\n' "$Q" | awk -v k="sib_$(printf '%s' "$1" | tr abcd efgh)" '$1 == k && $3 == "RUNNING" { printf ":%s", $2 }'; }      # 기다릴 보충 세트의 짝 — a·e, b·f, c·g, d·h 가 칸 열을 함께 쓴다. 기다리는 중인 짝은 세지 않는다 (그 짝이 이쪽을 기다릴 수 있다)
 col() { printf '%s\n' "$T" | awk -F'|' -v x="$1" -v c="$2" '$1 == x { print $c }'; }
 ALL=$(printf '%s\n' "$T" | cut -d'|' -f1)
 what=${1:-start}
@@ -89,10 +91,10 @@ export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 exec "$PYX" "$W/tools/sib/red_ibb.py" status --root "$R" --set "$SET" --width "\${COLUMNS:-150}"
 W2
 for x in $N; do
-  d=$(zinc $(col $x 3))
+  d=$(zinc $(col $x 3))$(mate $x)
   raw=$(sbatch --parsable -J sib_$x --no-requeue ${d:+--dependency=afterany$d} -t "${TL:-7-00:00:00}" "--output=$L/%x_%j.log" --export=REPO="$W",HOME="$HOME",PYX="$PYX",MPI="$P",ORCA="$O",SET="$SET",WORK="$R/$x",SPECIES="$(col $x 2 | tr ' ' :)",CAP="$CAP",RETRY="${RETRY:-0}" "$W/tools/sib/red_ibb.sbatch") || stop "sbatch 가 거절했다 (위 줄)"
   j=${raw%%;*}; printf '%s\n' "$j" | grep -qxE '[0-9]+' || stop "sbatch 응답이 이상하다 ('$raw') · 접수됐는지 모른다 — 다시 붙이지 말고 이 화면을 보내 주세요"
-  { grep -v "^$x " "$R/JOBS"; echo "$x $j"; } > "$R/JOBS.new"; mv "$R/JOBS.new" "$R/JOBS"; echo "   sib_$x = 잡 $j · 종 $(col $x 2)${d:+ · Zn 잡 ${d#:} 이 끝난 뒤}"
+  { grep -v "^$x " "$R/JOBS"; echo "$x $j"; } > "$R/JOBS.new"; mv "$R/JOBS.new" "$R/JOBS"; echo "   sib_$x = 잡 $j · 종 $(col $x 2)${d:+ · 앞 잡 ${d#:} 이 끝난 뒤}"
 done
 sleep 5; for x in $N; do y=$(squeue -h -n sib_$x -u "$USER" -o '%T %r' | head -1); case "$y" in RUNNING*) z="돌기 시작했다";; PENDING*) z="기다리는 중 (${y#PENDING }) — 자리가 나면 저절로 시작한다";; "") z="큐에 없다 (벌써 끝났거나 꺼졌다 — 아래 화면으로 본다)";; *) z=$y;; esac; echo "   sib_$x: $z"
   case "$y" in *TimeLimit*|*WallDuration*) echo "   ⚠ 시간 한도에 걸려 시작하지 않는다 — 이 화면을 보내 주세요 (한도를 줄여 다시 낸다)";; esac; done
