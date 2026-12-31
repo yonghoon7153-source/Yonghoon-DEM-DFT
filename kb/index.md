@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-31 · managed-files: 934
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-31 · managed-files: 935
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 725건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 726건)
 - 2026-12-31 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-31 · `kb/reviews/agy_HE_reply_cascade_neutral_recalc_claims_2026_12_31.md` — agy HE 회신 (⚑보조) — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 다섯 답과 다섯 문장 (eb3690640) — 문장 A · C · E 조건부 · B · D NO-GO (답 2 를 결과에서 거두라) · P0 셋 · P1 여섯 · P2 둘 · Q1–Q9 · 수령 2026-12-31 17:18 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/reviews/agy_HF_reply_sib_reduction_order_card_2026_12_31.md` — agy HF 회신 (⚑보조) — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 · 도구 · 시작 구조 (7f405becf) — 1 단계 · 2 단계 NO-GO · P0 여섯 · P1 넷 · P2 하나 · Q1–Q10 · 수령 2026-12-31 17:25 (사용자가 붙여 넣음 · 증거 Z…
@@ -739,7 +739,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (141)
+## projects/ (142)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -876,6 +876,7 @@
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aac…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-30 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
 - `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-31 · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 읽었다 (…)
+- `kb/projects/zn_step2g_chain4_2026_12_31.md` — Zn 배터리 2 단계 — 반복 단위 넷짜리 PAA (사슬 4) 를 세 기계에 나눠 도는 줄  (2026-12-31 · 세트를 지었다 (12-31) — 줄을 드린다 · 결과 0 건)
 - `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서  (2026-12-31 · ✅ 끝 — 셀룰로스 두 종 (12-30 09:07) 과 I₃⁻ 네 종…)
 - `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-31 · ✅ 끝 — kgy 의 일곱 종 (12-30 · 올라옴 0141481a…)
 - `kb/projects/zn_step3b_binders_2026_12_30.md` — Zn 배터리 3 단계 나머지 — 물 하나를 PVDF · PAA 로 바꾸기 (hit2 · gabia)  (2026-12-30 · 줄 나감 · 결과 0 건)
@@ -997,4 +998,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 1059개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 1062개 (정본 목록: litdb/INDEX.md)
