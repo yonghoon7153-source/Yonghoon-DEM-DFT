@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 47편 · 생성 2026-12-30
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 48편 · 생성 2026-12-31
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -23,10 +23,11 @@
 | `weng2023_formation_sei_growth_model_multi_reaction` | 포메이션 때 EC 와 VC 의 두 반응이 한 막 (SEI) 을 같이 키우는 0차원 모형 (리튬 · 흑연/NMC622 · 45 °C 셀 하나) — 반응식 두 줄과 매개변수 표를 주지만, 환원 전위 0.8 · 1.35 V 는 문헌에서 옮긴 입력이고 속도 상수와 확산도는 견준 것과 같은 셀 하나에 맞춘 값이라 물성으로 옮기지  | continuum | 2026-12-31 | 🖼 54 |
 | `yao2023_sei_nucleation_growth_model_li_ion` | 정전위 전류 봉우리의 모양을 핵 생성 식 넷에 대어 리튬 셀의 SEI 가 어떻게 덮이는지 가른 실험이다 — LiFSI 에서 온 막은 과전위가 클수록 '핵이 한꺼번에 · 옆으로 자람 (2DI)' 에 다가가고 EC 에서 온 막은 2DI 에 가장 가깝다. 다만 눈으로 견준 것이라 몫 · 속도 · 계면 에너지 · 평형 전위의 숫 | mixed | 2026-12-31 | 🖼 42 |
 
-## MLIP · MD (전해질 · 계면) (3편)
+## MLIP · MD (전해질 · 계면) (4편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `avall2020_ligand_exchange_rate_aimd_napf6_pc_solvation` | NaPF₆/PC 의 제일원리 분자동역학 (PBE · 300 K · Na⁺ 4–12 개 · 약 8–9 ps) — Na⁺ 둘레는 분자로 세면 세 농도 모두 다섯이고 (PC 5.2 → 3.4 · PF₆⁻ 0 → 1.6), 용매가 머무는 시간은 정의에 따라 3.3–3.6 · 6–10 · 16–94 ps 로 갈린다. 긴 값은 궤적 | MD | 2026-12-31 | 🖼 53 |
 | `fasching2026_pet_sol_universal_mlip_solvation_r2scan` | 범용 MLIP 에 용액 자료를 더 학습시킨 PET-SOL — 물 속 Na⁺ 의 첫 껍질 거리 (330 K) 는 상온의 새 X선 값과 0.03 Å 안에서 맞고 (옛 회절보다는 0.05–0.15 Å 짧음), 남은 어긋남 (유기 액체의 밀도 · 점도 · 물의 pKw) 을 저자는 기준 범함수 r²SCAN 쪽으로 돌린다. 카보네이 | MLIP | 2026-12-30 | 🖼 58 |
 | `kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip` | OMol25 로 학습한 MLIP (UMA) 로 돌린 소듐 전해질 MD — 밀도는 실험보다 5–12 % 높지만 줄이 잘 서고, X선 S(Q) 는 글라임 여섯에서만 견줬다. Na⁺ 배위수와 이온쌍 비율은 실험과 숫자로 견준 적이 없는 계산값이다 — Kumar, N. et al. (J. Phys. Chem. Lett. 2026 | MLIP | 2026-12-30 | 🖼 53 |
 | `liu2026_sodium_sei_formation_interface_reactor_sampling_mlip` | 소듐 금속 위에서 EC 와 DME 전해질이 깨지는 모습을 100 ns 까지 돌린 반응 퍼텐셜 (qNEP) — EC 는 탄산염과 에틸렌으로 빠르게, DME 는 느리게 깨진다. 다만 전극 전위가 없고 전하는 DFT 와 맞춰 보지 않은 숨은 값이며 스핀을 껐다. DME 쪽의 NaF 는 SI 의 큰 상자에서 처음 약 6 ns 만 | MLIP | 2026-12-30 | 🖼 67 |

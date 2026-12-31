@@ -7768,5 +7768,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "avall2020_ligand_exchange_rate_aimd_napf6_pc_solvation": {
+  "figures": 53,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
