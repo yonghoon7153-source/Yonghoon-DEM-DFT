@@ -8,7 +8,7 @@
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 717건)
 - 2026-12-31 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
-- 2026-12-31 · `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문 · 대조 끝 · 4 절 (개정 10) 은 사용자 비준을 기다린다 · 사슬…
+- 2026-12-31 · `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문 · 대조 끝 · 사용자가 3 절의 다섯 칸을 권고대로 정하고 4 절 (개…
 - 2026-12-31 · `kb/reviews/codex_HD_reply_zn_binder_cluster_rules_2026_12_31.md` — Codex HD 회신 — Zn 바인더 계산을 읽는 규칙 (b97844783) — NO-GO (필수 세트가 빠져도 사슬 3 을 굳힌다 · 첫 물은 C 로 멈춘다) · P0 셋 · P1 일곱 · P2 셋 · Q1–Q10 · 수령 2026-12-31 15:52 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/projects/b2o3_oxygen_check_line_2026_12_30.md` — B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · ✅ 끝 (12-31 11:13 · GPU 18.8 시간 · 올라옴 2…
 - 2026-12-31 · `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — kgy 에서 작은 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용 · 녹이는 에너지) · 도는 중 (kgy · 12-31 16:19 KST 시작) · 결과 0 건
@@ -16,7 +16,8 @@
 - 2026-12-31 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 첫 카드 (환원 차례) 승인됨 (12-31 15:51) · 1 단계는…
 - 2026-12-31 · `kb/projects/sib_reduction_ibb_line_2026_12_31.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계의 나머지 종을 ibb 의 CPU 에서 나눠 도는 줄 · 도는 중 (ibb · 잡 451293 – 451296 · 12-31 …
 - 2026-12-31 · `kb/projects/sib_reduction_line_2026_12_30.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄 · 도는 중 (kgy · 12-31 16:17 KST 시작) · 결과 0 건
-- 2026-12-31 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 값은 판독…
+- 2026-12-31 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
+- 2026-12-31 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 값은 개정…
 - 2026-12-31 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · ✅ 끝 — 셀룰로스 두 종 (12-30 09:07) 과 I₃⁻ 네 종…
 - 2026-12-31 · `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy) · ✅ 끝 — kgy 의 일곱 종 (12-30 · 올라옴 0141481a…
 - 2026-12-31 · `kb/projects/zn_step4_desolvation_2026_12_28.md` — Zn 배터리 4 단계 — Zn²⁺ 에서 물을 하나씩 떼는 에너지 (gabia) · ✅ 끝남 (12-30 06:20 · 37.8 시간 · 올라옴 `7d5…
@@ -26,7 +27,6 @@
 - 2026-12-30 · `kb/reviews/agy_HD_reply_zn_binder_cluster_rules_2026_12_30.md` — agy (⚑보조) HD 회신 — Zn–I₂ 분리막 바인더의 규칙 (b97844783) — NO-GO · P0 아홉 (사슬 길이 규칙 · 못 잰 폭 · 수가 아닌 값 · 떨어짐의 까닭 · 6 단계의 밀어냄 …) · P1 여섯 · P2 셋 · 첫 물 떼기는 C (여기서 멈춤) · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` — HC 처분표 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12…
 - 2026-12-30 · `kb/reviews/codex_HB_prompt_cascade_metal_site_gauge_2026_12_30.md` — HB 프롬프트 — 도펀트 금속의 자리: 도핑 안 한 다섯 결정으로 잰 눈금과 여유 폭 (W · E) 을 확정했다 — 금속으로 가도 되나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 fc73cc0a…
-- 2026-12-30 · `kb/reviews/codex_HC_prompt_li2s_cathode_doping_stage2_2026_12_30.md` — HC 프롬프트 — Li₂S 양극 도핑: UMA 순위를 읽었다 — 위 다섯을 DFT 로 확인하는 2 단계의 규칙이 맞나 · 시작하기 전에 무엇을 고치나 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 62303282…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -318,7 +318,7 @@
 - `kb/reviews/claude_GZ_reconcile_dem03_gb_shift_card_2026_12_24.md` — GZ 처분표 — DEM 요청문 03 · 입계 010 면내 어긋남 카드 (개정 1 · b5fa5d8a6) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-24 · 대조 끝 · ✅ 사용자 답 12-24 = 계산하지 않고 접는다 (D-…)
 - `kb/reviews/claude_HA_reconcile_cascade_metal_site_card_2026_12_29.md` — HA 처분표 — 논문 2 금속 자리 카드와 개정 1 (e02f324d3) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-29 · 대조 끝 · 12-29 저녁에 3 절 ① 의 권고와 개정 1 의 ㄷ …)
 - `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` — HC 처분표 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-30 · 대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12…)
-- `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문  (2026-12-31 · 대조 끝 · 4 절 (개정 10) 은 사용자 비준을 기다린다 · 사슬…)
+- `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문  (2026-12-31 · 대조 끝 · 사용자가 3 절의 다섯 칸을 권고대로 정하고 4 절 (개…)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -856,7 +856,7 @@
 - `kb/projects/wad_lpscl_agc_vgcf_plan_2026_09_23.md` — LPSCl | Ag–C | VGCF 점착일(W_ad) — 계획 v4 (Codex BX 뒤 파이프라인 재편 · v3 = Fable · Codex BV 반영) · 보고량 카드 초안  (2026-09-25 · 계획 v4 — SE|SE 4층 대조 끝(경보 v2 유지 · Codex…)
 - `kb/projects/wad_v5_vasp_r1_request_2026_10_08.md` — V5 VASP 외주 — far_i r1 재시도 승인 + 남은 잡 상시 승인 (VASP 5.x NELM 소진 판정 버그) · 전달 프롬프트  (2026-10-08 · 발송 대기 (사용자 2026-10-08 '전달할 프롬프트 부탁' = …)
 - `kb/projects/zn_alzib_dft_md_contribution_2026_09_03.md` — Zn ALZIB 세미나(2026-09-02) — 우리가 DFT/MD 로 기여할 수 있는 지점  (2026-09-27 · 진행)
-- `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설)  (2026-12-30 · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…)
+- `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설)  (2026-12-31 · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…)
 - `kb/projects/zn_step0_gabia_block_2026_12_23.md` — Zn 배터리 첫 점검 — gabia CPU ORCA 블록 (0 · 1 단계 · watch · 멈췄을 때)  (2026-12-23 · ⏸ 예비 — 12-23 에 hit2 로 옮겼다 (kb/projects…)
 - `kb/projects/zn_step0_hit2_block_2026_12_23.md` — Zn 배터리 첫 점검 — hit2 CPU ORCA 한 줄 (ORCA 옮기기 · 0 · 1 단계 · watch · 멈췄을 때)  (2026-12-23 · ⏩ 12-23 19:08 에 세우고 결과를 올림 (9a52db1e0)…)
 - `kb/projects/zn_step0_kgy_block_2026_12_23.md` — Zn 배터리 ORCA 를 kgy 의 CPU 에서 — 점검 한 줄 · 이어 돌리는 한 줄  (2026-12-23 · 점검 줄은 언제든 붙여도 된다 (검사용 · ≈ 2 분) · 이어 돌리…)
@@ -867,7 +867,7 @@
 - `kb/projects/zn_step2b_own_machines_2026_12_27.md` — Zn 배터리 2 단계 둘째 묶음 — gabia · kgy 에서 돌리는 줄 (ibb 대신)  (2026-12-28 · ⏹ 이 문서의 줄은 이제 붙이지 않는다 (12-28) — gabia …)
 - `kb/projects/zn_step2d_both_selections_2026_12_28.md` — Zn 배터리 2 단계 둘째 묶음 — 두 고르기로 잇는 줄 (gabia · hit2 · kgy)  (2026-12-28 · ▶ gabia 끝 · 올라옴 (12-28 16:37 · ebc3aac…)
 - `kb/projects/zn_step2e_double_starts_2026_12_28.md` — Zn 배터리 2 단계 — 주 숫자의 종 (zn_paa3rr_m) 을 시작 수 두 배로 한 번 더 도는 줄 (hit2)  (2026-12-30 · 걸었다 (사용자 12-28 08:58) — hit2 의 둘째 묶음이 …)
-- `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-31 · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 값은 판독…)
+- `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙)  (2026-12-31 · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 값은 개정…)
 - `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서  (2026-12-31 · ✅ 끝 — 셀룰로스 두 종 (12-30 09:07) 과 I₃⁻ 네 종…)
 - `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy)  (2026-12-31 · ✅ 끝 — kgy 의 일곱 종 (12-30 · 올라옴 0141481a…)
 - `kb/projects/zn_step3b_binders_2026_12_30.md` — Zn 배터리 3 단계 나머지 — 물 하나를 PVDF · PAA 로 바꾸기 (hit2 · gabia)  (2026-12-30 · 줄 나감 · 결과 0 건)
