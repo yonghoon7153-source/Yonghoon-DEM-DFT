@@ -1,0 +1,99 @@
+{
+ "command_end_utc": "2026-12-31T12:24:53.593+00:00",
+ "descendants": [],
+ "elapsed_s": 2.927,
+ "end_utc": "2026-12-31T12:24:53.596+00:00",
+ "files": [
+  {
+   "bytes": 239098,
+   "path": "calls/ALLOW_A.json",
+   "sha256": "c8d0d74f0fd02eac17ee7615fb387fbc440fd7178985c761e410435d767ef8d1"
+  },
+  {
+   "bytes": 12239,
+   "path": "calls/B1_RECORD_A.json",
+   "sha256": "e51cba19fd31d0d6147c601cfc1ebf0267c6475c6b0d300f8493603dc43dbcd2"
+  },
+  {
+   "bytes": 127962,
+   "path": "calls/CALLS_COLLECT_A.json",
+   "sha256": "ba35f8180cb02d5fc02a67862b78aa7e05df6f494451bdc287f306ca28fadb0e"
+  },
+  {
+   "bytes": 58968,
+   "path": "calls/NODEIDS_A.txt",
+   "sha256": "65c901c739a4b4e569b93d8842dd208d43c814008a6428de5c92cce1ab24f9fc"
+  },
+  {
+   "bytes": 165,
+   "path": "stderr.log",
+   "sha256": "1cb12d0383ddf1fdd3b8dea2d40549ff85529023f00ae55a7fda2b8cb69d2253"
+  },
+  {
+   "bytes": 58998,
+   "path": "stdout.log",
+   "sha256": "713cb0649992dca56cb98841367de704e3a9f04bfc42b098c31532a11c50e21b"
+  }
+ ],
+ "gate": {
+  "argv": [
+   "/usr/bin/python3.11",
+   "-I",
+   "-B",
+   "bms-balancing/scripts/reil_c4a_env_gate.py",
+   "--out",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/gates/m2.json"
+  ],
+  "elapsed_s": 1.12,
+  "end_utc": "2026-12-31T12:24:50.665+00:00",
+  "rc": 0,
+  "report": {
+   "bytes": 3846,
+   "path": "gates/m2.json",
+   "sha256": "a526d6e8760d51941eecac6dcf7cffab0c31760d4cb24469e89170cb8d9ddfc9"
+  },
+  "start_utc": "2026-12-31T12:24:49.545+00:00",
+  "stderr": {
+   "bytes": 0,
+   "path": "gates/m2.stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+   "bytes": 330,
+   "path": "gates/m2.stdout.log",
+   "sha256": "dd462441d39ef8cf313f97eb895c5ad1fe36a9aa80796cb9131309ff60941eb5"
+  },
+  "timed_out": false,
+  "verdict": "pass",
+  "why": []
+ },
+ "killed_by": [],
+ "kind": "OPTS2_RECORDED_RUN_END",
+ "launch_utc": "2026-12-31T12:24:50.666+00:00",
+ "launched": true,
+ "made": {},
+ "mpl_after": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "ok": true,
+ "rc": 0,
+ "run": "m2",
+ "staged_after": [],
+ "stderr": {
+  "bytes": 165,
+  "path": "m2/stderr.log",
+  "sha256": "1cb12d0383ddf1fdd3b8dea2d40549ff85529023f00ae55a7fda2b8cb69d2253"
+ },
+ "stdout": {
+  "bytes": 58998,
+  "path": "m2/stdout.log",
+  "sha256": "713cb0649992dca56cb98841367de704e3a9f04bfc42b098c31532a11c50e21b"
+ },
+ "timed_out": false,
+ "total_s": 4.052,
+ "trouble": []
+}
