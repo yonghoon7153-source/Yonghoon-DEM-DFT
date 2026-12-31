@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "-I",
+  "-B",
+  "-c",
+  "import json, sys, time\nt = time.monotonic()\nimport matplotlib, matplotlib.font_manager as fm\nprint(json.dumps({'matplotlib': matplotlib.__version__, 'cachedir': matplotlib.get_cachedir(), 'n_ttf': len(fm.fontManager.ttflist), 'n_afm': len(fm.fontManager.afmlist),\n                  'elapsed_s': round(time.monotonic() - t, 3), 'executable': sys.executable, 'isolated': sys.flags.isolated, 'dont_write_bytecode': sys.dont_write_bytecode}))\n"
+ ],
+ "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+ "env": {
+  "HOME": "/root",
+  "LANG": "C.UTF-8",
+  "MPLCONFIGDIR": "/tmp/claude-0/s/949229781174/scratchpad/reil_opts2_run/mpl",
+  "PATH": "/usr/bin:/bin",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "TMPDIR": "/tmp/claude-0/s/949229781174/scratchpad/reil_opts2_run/tmp_m0"
+ },
+ "expect_rc": 0,
+ "kind": "OPTS2_RECORDED_RUN",
+ "limit_s": 120,
+ "mpl_before": null,
+ "run": "m0",
+ "runner": {
+  "executable": "/usr/bin/python3.11",
+  "version": "3.11.18"
+ },
+ "start_utc": "2026-12-31T07:57:52.621+00:00",
+ "tool_sha256": "0c8ec6f655447d9738943c110838371dcfcf2fdbbd20282d0a152afc1ed0a0c3",
+ "tree": {
+  "changed": [],
+  "head": "5b0949c0970b4fb541c6b3627b43e3d53d1d3332",
+  "staged": []
+ }
+}
