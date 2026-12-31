@@ -23,8 +23,8 @@ def selftest():
         shutil.copy(os.path.join(IN, nm + ".xyz"), os.path.join(KEEP, nm + ".xyz"))
     W5 = {k: {"폭_eV": 0.03 if k[:2] == "zn" else 0.02, "세트": "a + b"} for k in ("zn_paa3rr_m", *IODIDE)}; SEALS = {n: RULES.seal_of(n) for n in RULES.CHAIN_SETS}
 
-    def page(ex3=(0.04, -0.43), i33=(-0.16, 0.05), i32=(-0.14, 0.03), wide=None, wd=None, low=(), same=True, four=False, edit=lambda d: d):
-        ex, i3 = {1: (0.10, -0.50), 2: (0.06, -0.44), 3: ex3, **({4: ex3} if four else {})}, {1: (-0.13, 0.04), 2: i32, 3: i33, 4: i33}
+    def page(ex3=(0.04, -0.43), ex2=(0.06, -0.44), i33=(-0.16, 0.05), i32=(-0.14, 0.03), wide=None, wd=None, low=(), same=True, four=False, edit=lambda d: d):
+        ex, i3 = {1: (0.10, -0.50), 2: ex2, 3: ex3, **({4: ex3} if four else {})}, {1: (-0.13, 0.04), 2: i32, 3: i33, 4: i33}
         tab = {(k, s): {"교환_ΔE": 0.0, "교환_ΔG": ex[k][j], "교환_ΔG_5+1": 0.0, "I3_결합_E": i3[k][j], "폭": {"토막": 0.0, "Zn": 0.02, "I3": 0.01}} for k in ex for j, s in enumerate("hm")}
         for (k, s, w), x in (wd or {}).items():
             tab[k, s]["폭"][w] = x
@@ -36,7 +36,7 @@ def selftest():
         raw = open(o, encoding="utf-8").read() if os.path.exists(o) else ""
         return p.returncode, re.sub(r"\s+", " ", re.sub("<[^>]+>", "", raw[raw.index("<body"):] if raw else "")), p.stdout + p.stderr, raw
     rc, t, e, raw = page()
-    ok(rc == 0 and "다섯 값이 모두 정해 둔 문턱 0.05 eV 안에서 움직였다" in t and "반복 단위 셋으로 정했다" in t and "†" not in t and "*" not in t and "어느 쪽을 써도 이 결론은 같다" in t and "달라질 수 있다" not in t and "밀려" not in t and "밀어" not in t, "사슬 3 으로 굳는 글 · 찾은 답을 바꿔도 같다는 말")
+    ok(rc == 0 and 0 < t.index("핵심.") < t.index("한 것.") < t.index("먼저 알아 둘 말") and "PAA 는 반복 단위 셋짜리 토막으로 계산한다" in t and "문턱 0.05 eV 안에서만 움직였다" in t and "바인더를 고르지 않는다" in t and "날짜는 어림이다" in t and "반복 단위 셋으로 정했다" in t and "†" not in t and "*" not in t and "어느 쪽을 써도 이 결론은 같다" in t and "달라질 수 있다" not in t and "밀려" not in t and "밀어" not in t, "사슬 3 으로 굳는 글 · 찾은 답을 바꿔도 같다는 말")
     r2, t2, e2, _ = page(same=False); ok(r2 == 0 and "어느 쪽을 쓰느냐에 따라 이 결론은 달라질 수 있다" in t2 and "써도 이 결론은 같다" not in t2 and "반복 단위 셋으로 정했다" in t2, "고르기에 민감하면 그렇게 적고 판정은 그대로 둔다")
     for nm, ed, w_ in (("확정이 없는", lambda d: {k: v for k, v in d.items() if k != "확정"}, "확정 기록이 아니다"), ("뒤에 손댄", lambda d: {**d, "말": d["말"] + "."}, "지문이 다르다"), ("못 쓰게 된", lambda d: {**{k: v for k, v in d.items() if k != "확정"}, "무효": {"까닭": "x"}}, "못 쓰게 된")):
         r2, t2, e2, raw2 = page(edit=ed); ok(r2 != 0 and not raw2 and w_ in e2, f"⛔음성: {nm} 판독이면 짓지 않는다")
@@ -46,13 +46,16 @@ def selftest():
     w0 = json.load(open(W)); json.dump({**w0, "먼저_시작": True}, open(W, "w")); t1, t2 = page()[1], page(ex3=(0.0, -0.52))[1]; json.dump(w0, open(W, "w"))
     ok("먼저 시작해 둔 PVDF 와 PAA 의 계산이 끝나면" in t1 and "교환 에너지를 구한다. 두 바인더" not in t1 and "단위 셋의 계산도 길이를 정한 뒤에 읽는다" in t2 and "그 뒤에 계산한다" not in t2 and "먼저 시작해 둔" not in t, "3 단계의 나머지를 먼저 시작했으면 그렇게 적는다")
     rc, t, e, raw = page(ex3=(0.0, -0.52), four=True); ok(rc != 0 and not raw and "3 → 4 의 글은 따로" in e, "⛔음성: 사슬 4 의 값까지 든 판독이면 짓지 않는다 (사슬 3 으로 굳힌 까닭이 2 → 3 이 아니다)")
-    rc, t, e, _ = page(ex3=(0.0, -0.52)); ok(rc == 0 and "문턱을 넘은 것은 2 개다" in t and "반복 단위 넷인 PAA 를 계산한다" in t, "사슬 4 를 더하는 글")
+    rc, t, e, _ = page(ex3=(0.0, -0.52)); ok(rc == 0 and "문턱을 넘은 것은 2 개다" in t and "반복 단위 넷인 PAA 를 계산한다" in t and "반복 단위 셋으로도 아직 짧다" in t and "다섯 값 가운데 둘이 정해 둔 문턱 0.05 eV 를 넘게 움직였다 (–COOH 가 물과 자리를 바꾸는 에너지는 −0.060 eV, –COO⁻ 가 물과 자리를 바꾸는 에너지는 −0.080 eV)" in t and "계산 중" in t, "사슬 4 를 더하는 글 · 핵심에 넘은 값이 있다")
+    ok("계산 전에 정한 규칙을 그대로 따른다" not in t and "모양을 찾을 때의 어긋남보다 작다. 그래도 계산 전에 정한 규칙을 그대로 따른다" in page(ex3=(0.02, -0.505), same=False)[1] and "달라질 수 있지만 계산 전에 정한 규칙을 그대로 따른다" in page(ex3=(0.0, -0.60), same=False)[1], "고르기에 민감한데 넷을 더할 때는 핵심에 그 말을 붙인다")
+    json.dump({**w0, "T2": "1월 9일쯤"}, open(W, "w")); r2, t2, *_ = page(ex3=(0.0, -0.52)); json.dump(w0, open(W, "w")); ok(r2 == 0 and "1월 9일쯤" in t2, "사슬 4 가 나오는 때를 적을 수 있다")
+    ok("하나에서 둘로 늘릴 때는 –COO⁻ 가 물과 자리를 바꾸는 에너지가 +0.06 eV 움직였다" in t and "하나에서 둘로" not in page(ex2=(0.06, -0.47))[1], "하나짜리 토막의 치우침은 문턱을 넘을 때만 적는다")
     rc, t, e, _ = page(); ok(rc == 0 and "처음에 0.07 eV 어긋나서 시작 모양을 두 배로 늘려 다시 했고, 어긋남이 0.03 eV 가 되었다" in t and "I₃⁻ 를 붙인 둘과 셋 길이의 토막은" in t and "차례를 잘못 매겼기" in t and "더 안정한 모양이 남아 있을 수 있다" not in t, "두 배로 늘린 Zn 종과 다시 찾은 I₃⁻ 네 종")
     rc, t, e, _ = page(wide={**W5, "zn_paa3rr_m": {"폭_eV": 0.068, "세트": "a + b"}}); ok(rc == 0 and "시작 모양을 두 배로 늘려 다시 했지만 어긋남은 그대로였다" in t, "두 배로 늘려도 폭이 그대로면 그렇게 적는다")
     rc, t, e, _ = page(wide={k: W5[k] for k in IODIDE[:3]}); ok(rc != 0 and "다시 찾은 종" in e, "⛔음성: 두 배로 늘린 종과 다시 찾은 네 종이 다 모이지 않은 판독이면 짓지 않는다")
     rc, t, e, raw = page(low=("i3_paa3rr_m",)); ok(rc == 0 and "+0.05*" in t and t.count("*") == 2 and "* 더 안정한 모양이 남아 있을 수 있다" in t, "표지가 붙은 I₃⁻ 종은 그 값 옆에만 별표")
     rc, t, e, raw = page(low=("paa2r_h", "zn_paa1_m")); ok(rc == 0 and "+0.06*" in t and "−0.14*" in t and "−0.50*" in t and t.count("*") == 4, "맨 토막의 표지는 두 값에 다 · Zn 종의 표지는 자리 바꾸기 값에")
-    rc, t, e, raw = page(wd={(3, "m", "Zn"): 0.061}, wide={**W5, "zn_paa3rr_m": {"폭_eV": 0.061, "세트": "x"}}); ok(rc == 0 and "−0.43†" in t and t.count("†") == 2 and t.count("그만큼의 폭이 붙는다") == 1 and "† 두 묶음의 답이 0.06 eV 어긋난다" in t and "많아야 0.06 eV 어긋났다" in t, "폭이 문턱을 넘은 값 옆에 칼표")
+    rc, t, e, raw = page(wd={(3, "m", "Zn"): 0.061}, wide={**W5, "zn_paa3rr_m": {"폭_eV": 0.061, "세트": "x"}}); ok(rc == 0 and "−0.43†" in t and t.count("†") == 2 and t.count("그만큼의 폭이 붙는다") == 1 and "† 두 묶음의 답이 0.05 eV 넘게 어긋난다. 많게는 0.06 eV 다" in t and "많아야 0.06 eV 어긋났다" in t, "폭이 문턱을 넘은 값 옆에 칼표")
     rc, t, e, _ = page(wd={(2, "h", "토막"): 0.07}); ok(rc == 0 and "+0.06†" in t and "−0.14†" in t and t.count("†") == 3, "맨 토막의 폭은 두 값에 다 걸린다")
     rc, t, e, _ = page(i33=(-0.16, None)); ok(rc == 0 and "붙지 않는다" in t and t.count("I₃⁻ 는 –COO⁻ 토막에 한 길이에서만 붙어 있었다.") == 1 and "사슬 4" in e, "한쪽만 붙은 것 — 한 번만 말한다")
     rc, t, e, _ = page(i33=(-0.16, None), i32=(-0.14, None)); ok(rc == 0 and "–COO⁻ 토막에 두 길이에서 다 붙어 있지 않았다" in t and "한 길이에서만" not in t and "사슬 3" in e, "두 길이에서 다 안 붙은 것")
@@ -183,23 +186,29 @@ for n in (1, 2, 3):
                 f'<td data-k="I₃⁻ 붙기 –COOH (eV)" class="num">{bind(H)}{mark((H["폭"]["토막"], H["폭"]["I3"]), f"{CHAIN[n]}_h", f"i3_{CHAIN[n]}_h")}</td><td data-k="I₃⁻ 붙기 –COO⁻ (eV)" class="num">{bind(M)}{mark((M["폭"]["토막"], M["폭"]["I3"]), f"{CHAIN[n]}_m", f"i3_{CHAIN[n]}_m")}</td></tr>')
 VALUES = "\n".join(rows)
 
+HAN = {1: "하나", 2: "둘", 3: "셋", 4: "넷", 5: "다섯"}
+D12 = T["사슬 2 –COO⁻"]["교환_ΔG"] - T["사슬 1 –COO⁻"]["교환_ΔG"]      # 하나짜리 토막으로 PAA 를 대신하면 –COO⁻ 가 얼마나 더 잘 붙는 것으로 나오나
+ONE = f'하나에서 둘로 늘릴 때는 –COO⁻ 가 물과 자리를 바꾸는 에너지가 {num(D12)} eV 움직였다. 카복실기가 하나인 토막으로 PAA 를 대신하면 –COO⁻ 가 그만큼 더 잘 붙는 것으로 나온다. 하나짜리로 계산한 선행 연구의 값을 읽을 때 함께 볼 점이다.' if D12 > LIMIT else ""
 if FIX:
-    found = f'둘에서 셋으로 늘릴 때 다섯 값이 모두 정해 둔 문턱 {LIMIT:g} eV 안에서 움직였다. 가장 많이 움직인 것은 {NAME[big]}로 {num(val[big], 3)} eV 다. 앞으로의 계산은 반복 단위 셋으로 한다.'
     read = [f'둘에서 셋으로 늘릴 때의 변화가 다섯 값 모두 {LIMIT:g} eV 안이다. 가장 많이 움직인 것도 {num(val[big], 3)} eV 다. 그래서 토막의 길이는 반복 단위 셋으로 정했다. PVDF 토막도 여기에 등뼈의 길이를 맞춘다.',
             '여기까지 말할 수 있다. 넷은 계산하지 않았으므로 ‘더 늘려도 변하지 않는다’ 고는 적지 않는다.']
     nxt = "먼저 시작해 둔 PVDF 와 PAA 의 계산이 끝나면 교환 에너지를 읽는다. 두 바인더를 처음으로 견주는 값이다." if SOON else "3 단계의 나머지인 PVDF 와 PAA 의 교환 에너지를 구한다. 두 바인더를 처음으로 견주는 계산이다."
     step2 = "반복 단위 셋으로 정했다"
     state2 = ("ready", "끝")
+    core = [f'PAA 는 반복 단위 셋짜리 토막으로 계산한다. 둘에서 셋으로 늘려도 다섯 값이 모두 정해 둔 문턱 {LIMIT:g} eV 안에서만 움직였다. 가장 많이 움직인 것도 {num(val[big], 3)} eV 다.', "이제 PVDF 와 PAA 를 같은 길이로 견준다."]
 else:
-    found = f'둘에서 셋으로 늘릴 때 다섯 값 가운데 {len(over)} 개가 정해 둔 문턱 {LIMIT:g} eV 를 넘게 움직였다. 셋으로는 모자랄 수 있어, 미리 정한 대로 넷을 더 계산한다.'
     lines = " ".join(f'{NAME[k]}{"는" if not wa(NAME[k]) else "은"} {num(D[k], 3)} eV 움직였다.' if not isinstance(D[k], str) else f'I₃⁻ 는 {k.split()[-1]} 토막에 한 길이에서만 붙어 있었다.' for k in over)
     read = [f'문턱을 넘은 것은 {len(over)} 개다. {lines}', '결과를 보고 문턱을 넓히지 않는다. 계산 전에 적어 둔 대로 반복 단위 넷을 더해, 셋에서 넷으로 늘릴 때의 변화로 다시 정한다. PVDF 토막의 길이는 PAA 에 맞추기 때문에 ' + ('먼저 시작해 둔 단위 셋의 계산도 길이를 정한 뒤에 읽는다.' if SOON else '그 뒤에 계산한다.')]
     nxt = "반복 단위 넷인 PAA 를 계산한다. 그 결과로 길이를 정한 뒤 PVDF 와 견준다."
-    step2 = "넷을 더 계산해 길이를 정한다"
-    state2 = ("", "계산 중")
+    step2 = "셋으로는 모자라 넷을 더 계산한다"
+    state2 = ("", STATE.get("T2", "계산 중"))
+    moved = [f'{NAME[k]}{"는" if not wa(NAME[k]) else "은"} {num(D[k], 3)} eV' for k in over if not isinstance(D[k], str)]
+    core = [f'PAA 토막은 반복 단위 셋으로도 아직 짧다. 둘에서 셋으로 늘릴 때 다섯 값 가운데 {HAN[len(over)]}이 정해 둔 문턱 {LIMIT:g} eV 를 넘게 움직였다' + (f' ({", ".join(moved)})' if moved else "") + '.', "그래서 미리 정한 대로 반복 단위 넷을 더 계산한다. 셋에서 넷으로 늘릴 때의 변화로 길이를 정한다." + ("" if d["고르기"]["말"] == "고르기를 바꿔도 같다" else (" 문턱을 넘은 양은 모양을 찾을 때의 어긋남보다 작다. 그래도" if moved and max(abs(D[k]) for k in over if not isinstance(D[k], str)) - LIMIT < top else " 어느 답을 쓰느냐에 따라 달라질 수 있지만") + " 계산 전에 정한 규칙을 그대로 따른다.")]
+core.append("PAA 와 PVDF 를 견준 값은 아직 없다. 아래의 값은 길이를 정하는 데에만 쓰고, 이것으로 바인더를 고르지 않는다.")
+read += [ONE] if ONE else []
 read += [f'I₃⁻ 는 {k.split()[-1]} 토막에 두 길이에서 다 붙어 있지 않았다. 그래서 이 값의 변화는 볼 수 없다.' for k in drift if "둘 다" in D[k]]
 
-NOTES = "".join(f"\n<p>{x}</p>" for x in ([f'† 두 묶음의 답이 {marks["†"]:.2f} eV 어긋난다. 이 값에는 그만큼의 폭이 붙는다.'] if marks["†"] else []) + (["* 더 안정한 모양이 남아 있을 수 있다. 빠른 방법이 매긴 차례와 정밀한 계산의 차례가 잘 맞지 않았다."] if marks["*"] else []))
+NOTES = "".join(f"\n<p>{x}</p>" for x in ([f'† 두 묶음의 답이 {LIMIT:g} eV 넘게 어긋난다. 많게는 {marks["†"]:.2f} eV 다. 이 값에는 그만큼의 폭이 붙는다.'] if marks["†"] else []) + (["* 더 안정한 모양이 남아 있을 수 있다. 빠른 방법이 매긴 차례와 정밀한 계산의 차례가 잘 맞지 않았다."] if marks["*"] else []))
 w = f'{wide["zn_paa3rr_m"]["폭_eV"]:.2f}'
 twice = " 한 곳은 처음에 0.07 eV 어긋나서 시작 모양을 두 배로 늘려 다시 했" + ("지만 어긋남은 그대로였다." if w == "0.07" else f"고, 어긋남이 {w} eV 가 되었다.")
 twice += " I₃⁻ 를 붙인 둘과 셋 길이의 토막은 시작 모양을 고르는 방법을 고쳐 한 번 더 찾았다. 처음에 쓴 빠른 방법이 I₃⁻ 가 붙은 모양의 차례를 잘못 매겼기 때문이다. 두 번 가운데 더 안정한 답을 썼다."
@@ -221,9 +230,11 @@ body = f"""<body>
 <p class="byline"><time datetime="{a.date}">{a.date}</time> · Zn–I₂ 전지 · MOF-808 분리막의 바인더 PVDF 와 PAA 비교</p>
 
 <section class="summary" aria-label="요약">
+<p><strong>핵심.</strong></p>
+<ol>
+{chr(10).join('<li>' + x + '</li>' for x in core)}
+</ol>
 <p><strong>한 것.</strong> PAA 토막을 반복 단위 하나, 둘, 셋으로 늘리면서, Zn²⁺ 에 붙는 세기와 I₃⁻ 가 붙는 세기가 얼마나 달라지는지 보았다.</p>
-<p><strong>나온 것.</strong> {found}</p>
-<p><strong>아직 모르는 것.</strong> PAA 와 PVDF 가운데 어느 쪽이 물과 자리를 바꾸기에 유리한지, I₃⁻ 가 바인더 곁에 머무는 것이 유리한지. 아래의 값은 길이를 정하는 데에만 쓴다.</p>
 <p><strong>다음에 할 것.</strong> {nxt}</p>
 <p><strong>물어볼 것.</strong> {a.day - 1}일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비.</p>
 </section>
@@ -275,7 +286,7 @@ body = f"""<body>
 
 <h2 id="status">지금 어디까지 왔나</h2>
 <table class="steps">
-<thead><tr><th scope="col">단계</th><th scope="col">하는 계산</th><th scope="col">나온 것과 남은 것</th><th scope="col">지금</th></tr></thead>
+<thead><tr><th scope="col">단계</th><th scope="col">하는 계산</th><th scope="col">나온 것과 남은 것</th><th scope="col">나오는 때</th></tr></thead>
 <tbody>
 <tr><th scope="row">0 단계</th><td>물만 두른 Zn²⁺</td><td class="until">기준 넷을 다 넘었다</td><td class="state ready">끝</td></tr>
 <tr><th scope="row">1 단계</th><td>작은 카복실산 이온 둘을 문헌과 실험에 맞대기</td><td class="until">–COO⁻ 가 실험보다 0.38 eV 세게 붙는다</td><td class="state ready">끝</td></tr>
@@ -286,6 +297,7 @@ body = f"""<body>
 <tr><th scope="row">6 단계</th><td>I₂ 와 I₃⁻ 가 토막에 붙는 에너지</td><td class="until">@@S6@@</td><td class="state wait">@@T6@@</td></tr>
 </tbody>
 </table>
+<p>날짜는 어림이다.</p>
 
 <h2 id="open">물어볼 것</h2>
 <ul>

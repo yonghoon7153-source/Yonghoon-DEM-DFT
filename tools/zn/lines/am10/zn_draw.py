@@ -598,7 +598,7 @@ def fig_chain(starts=STARTS, where=CHAINS):
                      ([("was", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
     return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "Change when the PAA chain grows (eV)",
                 "Change of five energies when the PAA chain grows from 2 to 3 units: " + "; ".join(f"{r[0]} {r[1]} {num(y) + ' eV' if y is not None else ''}".strip() for r, y in zip(rows, b))
-                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", "1 to 2 units"), ("our", "2 to 3 units")])
+                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", "1 to 2 units"), ("our", "2 to 3 units")], halo=True)
 
 
 def fig_cell(starts=STARTS):
@@ -1019,7 +1019,7 @@ def selftest():
             store({"표_eV": {f"사슬 {n} {s}": {"교환_ΔG": ex2[n][k], "I3_결합_E": i32[n][k]} for n in ex2 for k, s in enumerate(("–COOH", "–COO⁻"))}, "변화_2→3_eV": dict(zip("가나다라마", m2))})
             q = fig_chain(where=tmp); P = lambda look: {float(b): float(a) for a, b in re.findall(rf'<circle cx="([\d.]+)" cy="([\d.]+)" {look}', q) if float(b) > 20}
             ring, dot = P('r="8" fill="none"'), P(f'r="6" fill="{ACC}"')
-            for x_, y_, an, s_ in re.findall(r'<text x="([\d.]+)" y="([\d.]+)" text-anchor="(start|end)" font-size="12.5"[^>]*>([−+]?\d\.\d{3})</text>', q):
+            for x_, y_, an, s_ in re.findall(r'<text [^>]*?x="([\d.]+)" y="([\d.]+)" text-anchor="(start|end)" font-size="12.5"[^>]*>([−+]?\d\.\d{3})</text>', q):
                 y_, x_ = float(y_) - 4.5, float(x_); u_, v_ = (x_, x_ + 44) if an == "start" else (x_ - 44, x_)
                 hit += u_ >= 128 and v_ <= 396 and not (u_ < ring[y_] + 9 and v_ > ring[y_] - 9) and abs(abs(x_ - dot[y_]) - 11) < 0.11
         ok(hit == 750, f"사슬 그림: 숫자가 앞 값의 고리나 축 끝을 덮지 않는다 ({hit}/750)")

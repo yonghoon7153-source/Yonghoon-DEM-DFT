@@ -1,0 +1,250 @@
+{
+ "schema": "zn_pack/step2",
+ "date": "2026-12-31",
+ "title": "PAA 를 얼마나 길게 잡아야 하나 — 페이지와 함께 보내는 자료",
+ "판독": "db/properties/zn_step2_chain_reading_2026_12_31.json",
+ "자료": [
+  {
+   "이름": "01_PAA1_COOH",
+   "종": "paa1_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/paa1_h.xyz",
+   "전하": 0,
+   "설명": "PAA fragment, one unit, -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "02_PAA1_COO-",
+   "종": "paa1_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/paa1_m.xyz",
+   "전하": -1,
+   "설명": "PAA fragment, one unit, -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "03_PAA2_COOH",
+   "종": "paa2r_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/paa2r_h.xyz",
+   "전하": 0,
+   "설명": "PAA fragment, two units, -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "04_PAA2_COO-",
+   "종": "paa2r_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/paa2r_m.xyz",
+   "전하": -1,
+   "설명": "PAA fragment, two units, -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "05_PAA3_COOH",
+   "종": "paa3rr_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/paa3rr_h.xyz",
+   "전하": 0,
+   "설명": "PAA fragment, three units, -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "06_PAA3_COO-",
+   "종": "paa3rr_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/paa3rr_m.xyz",
+   "전하": -1,
+   "설명": "PAA fragment, three units, -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "07_Zn_5H2O_PAA1_COOH",
+   "종": "zn_paa1_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/zn_paa1_h.xyz",
+   "전하": 2,
+   "설명": "Zn2+ with five water molecules and a PAA fragment, one unit, bound through -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "08_Zn_5H2O_PAA1_COO-",
+   "종": "zn_paa1_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/zn_paa1_m.xyz",
+   "전하": 1,
+   "설명": "Zn2+ with five water molecules and a PAA fragment, one unit, bound through -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "09_Zn_5H2O_PAA2_COOH",
+   "종": "zn_paa2r_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/zn_paa2r_h.xyz",
+   "전하": 2,
+   "설명": "Zn2+ with five water molecules and a PAA fragment, two units, bound through -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "10_Zn_5H2O_PAA2_COO-",
+   "종": "zn_paa2r_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/zn_paa2r_m.xyz",
+   "전하": 1,
+   "설명": "Zn2+ with five water molecules and a PAA fragment, two units, bound through -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "11_Zn_5H2O_PAA3_COOH",
+   "종": "zn_paa3rr_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/zn_paa3rr_h.xyz",
+   "전하": 2,
+   "설명": "Zn2+ with five water molecules and a PAA fragment, three units, bound through -COOH",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "12_Zn_5H2O_PAA3_COO-",
+   "종": "zn_paa3rr_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/zn_paa3rr_m.xyz",
+   "전하": 1,
+   "설명": "Zn2+ with five water molecules and a PAA fragment, three units, bound through -COO-",
+   "방법": "r2SCAN-3c, SMD water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "13_I3-_PAA1_COOH",
+   "종": "i3_paa1_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/i3_paa1_h.xyz",
+   "전하": -1,
+   "설명": "I3- next to a PAA fragment, one unit, -COOH",
+   "방법": "r2SCAN-3c, SMD18 water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "14_I3-_PAA1_COO-",
+   "종": "i3_paa1_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/i3_paa1_m.xyz",
+   "전하": -2,
+   "설명": "I3- next to a PAA fragment, one unit, -COO-",
+   "방법": "r2SCAN-3c, SMD18 water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "15_I3-_PAA2_COOH",
+   "종": "i3_paa2r_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/i3_paa2r_h.xyz",
+   "전하": -1,
+   "설명": "I3- next to a PAA fragment, two units, -COOH",
+   "방법": "r2SCAN-3c, SMD18 water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "16_I3-_PAA2_COO-",
+   "종": "i3_paa2r_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/i3_paa2r_m.xyz",
+   "전하": -2,
+   "설명": "I3- next to a PAA fragment, two units, -COO-",
+   "방법": "r2SCAN-3c, SMD18 water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "17_I3-_PAA3_COOH",
+   "종": "i3_paa3rr_h",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/i3_paa3rr_h.xyz",
+   "전하": -1,
+   "설명": "I3- next to a PAA fragment, three units, -COOH",
+   "방법": "r2SCAN-3c, SMD18 water, ORCA 6.1.1",
+   "상태": "final"
+  },
+  {
+   "이름": "18_I3-_PAA3_COO-",
+   "종": "i3_paa3rr_m",
+   "구조": "db/structures/zn_step2_relaxed_2026_12_31/i3_paa3rr_m.xyz",
+   "전하": -2,
+   "설명": "I3- next to a PAA fragment, three units, -COO-",
+   "방법": "r2SCAN-3c, SMD18 water, ORCA 6.1.1",
+   "상태": "final"
+  }
+ ],
+ "표_eV": {
+  "사슬 1 –COOH": {
+   "교환_ΔE": -0.09999876188259789,
+   "교환_ΔG": 0.1472676173492944,
+   "교환_ΔG_5+1": -0.09622122733869845,
+   "I3_결합_E": -0.16892963637198877,
+   "폭": {
+    "토막": 0.0,
+    "Zn": 0.0,
+    "I3": 0.013263918109439467
+   }
+  },
+  "사슬 1 –COO⁻": {
+   "교환_ΔE": -0.6667446204696775,
+   "교환_ΔG": -0.4489003852993656,
+   "교환_ΔG_5+1": -0.6923892299873584,
+   "I3_결합_E": -0.06856155577181113,
+   "폭": {
+    "토막": 0.0,
+    "Zn": 0.0,
+    "I3": 0.01058141965370986
+   }
+  },
+  "사슬 2 –COOH": {
+   "교환_ΔE": -0.2632881792104141,
+   "교환_ΔG": 0.10244665462076039,
+   "교환_ΔG_5+1": -0.14104219006723245,
+   "I3_결합_E": -0.20897446698957575,
+   "폭": {
+    "토막": 0.0,
+    "Zn": 0.01510640107050426,
+    "I3": 0.0580307301936183
+   }
+  },
+  "사슬 2 –COO⁻": {
+   "교환_ΔE": -0.5527400335637245,
+   "교환_ΔG": -0.2149646419550548,
+   "교환_ΔG_5+1": -0.45845348664304764,
+   "I3_결합_E": -0.14545622086798715,
+   "폭": {
+    "토막": 0.0,
+    "Zn": 0.00332931310327661,
+    "I3": 0.007062171072255319
+   }
+  },
+  "사슬 3 –COOH": {
+   "교환_ΔE": -0.42717365542139346,
+   "교환_ΔG": 0.06014383356375149,
+   "교환_ΔG_5+1": -0.18334501112424134,
+   "I3_결합_E": -0.21146496188033326,
+   "폭": {
+    "토막": 0.016707791156163585,
+    "Zn": 0.030188311892520893,
+    "I3": 0.029848713801195408
+   }
+  },
+  "사슬 3 –COO⁻": {
+   "교환_ΔE": -0.5896244763677773,
+   "교환_ΔG": -0.2817008388437138,
+   "교환_ΔG_5+1": -0.5251896835317066,
+   "I3_결합_E": -0.2233988588110215,
+   "폭": {
+    "토막": 0.02249075496091457,
+    "Zn": 0.06843418738859644,
+    "I3": 0.04685800711484214
+   }
+  }
+ },
+ "변화_2→3_eV": {
+  "교환 ΔG –COOH": -0.042302821057008895,
+  "교환 ΔG –COO⁻": -0.06673619688865898,
+  "그 둘의 차 (–COO⁻ − –COOH)": -0.024433375831650082,
+  "I₃⁻ 결합 –COOH": -0.0024904948907575053,
+  "I₃⁻ 결합 –COO⁻": -0.07794263794303435
+ },
+ "고르기": "고르기에 민감하다",
+ "더_낮은_꼴이_남아_있을_수_있는_종": [
+  "i3_paa2r_h",
+  "i3_paa3rr_m"
+ ]
+}

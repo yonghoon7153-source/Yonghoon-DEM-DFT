@@ -1,0 +1,199 @@
+{
+ "schema": "zn_relaxed/v1",
+ "_설명": "종마다 자유 에너지가 가장 낮은 구조 (이완이 끝난 것). 에너지는 여기 없다 — 판독 JSON 이 정본이다.",
+ "_도구": "tools/zn/zn_chain.py keep",
+ "종": {
+  "i3": {
+   "파일": "i3.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "R1",
+   "잡": "i3__R1_opt",
+   "전하": -1,
+   "용매": "smd18",
+   "출력_sha256": "99757cc7ba36ae13870e8b8868363ddb6204bbac8bc39256e34b90e1b61b99e1",
+   "파일_sha256": "11445de6bcb00f5a20a6a38b6f9069f801e028dbabd8a05b082827b5e37c5268"
+  },
+  "paa1_m": {
+   "파일": "paa1_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A7",
+   "잡": "paa1_m__A7_opt",
+   "전하": -1,
+   "용매": "smd",
+   "출력_sha256": "91edaa9e4610397bdb03b17bb5310ec965f1c68d12f39b55fe1f28794af5f8ab",
+   "파일_sha256": "f1faeb770c3b25d64e6750d56b77a420fc965a2a88456b4d2e29c6a5b3a5e2cd"
+  },
+  "paa1_h": {
+   "파일": "paa1_h.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A1",
+   "잡": "paa1_h__A1_opt",
+   "전하": 0,
+   "용매": "smd",
+   "출력_sha256": "ddda6f36036907eababb508d163afd581fb1665257e7045c0f50cf090013ac94",
+   "파일_sha256": "68603af42fb2b95483a7bec3c0345950c1a1154ae47b08f9aadf79f29f7f2158"
+  },
+  "i3_paa1_m": {
+   "파일": "i3_paa1_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A1",
+   "잡": "i3_paa1_m__A1_opt",
+   "전하": -2,
+   "용매": "smd18",
+   "출력_sha256": "f84fe4286609c465fcba112307f550d9704f0d478d0e435df22beff911548850",
+   "파일_sha256": "75287f2c18662144b56a408bf5879df6efd9af3016bee1e823dc90ca0fe8a141"
+  },
+  "i3_paa1_h": {
+   "파일": "i3_paa1_h.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "B1",
+   "잡": "i3_paa1_h__B1_opt",
+   "전하": -1,
+   "용매": "smd18",
+   "출력_sha256": "3802ad96819a356eee9ef3ae296739b42ced05d86c4cf645e1153d585010cda5",
+   "파일_sha256": "600f0787f4469b3383aebb92d9df0988b981003757e413920917e6092b7c6697"
+  },
+  "zn_paa1_m": {
+   "파일": "zn_paa1_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A6",
+   "잡": "zn_paa1_m__A6_opt",
+   "전하": 1,
+   "용매": "smd",
+   "출력_sha256": "0ef2aa84b0d86417034adfad6c355d8dc7d70248a8082addf9c4ff3b3f31b30a",
+   "파일_sha256": "997cbbd17dda65900a32523784acf6f796c98130311b6a862588631a14509cc5"
+  },
+  "zn_paa1_h": {
+   "파일": "zn_paa1_h.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A1",
+   "잡": "zn_paa1_h__A1_opt",
+   "전하": 2,
+   "용매": "smd",
+   "출력_sha256": "0ca17049dff978d73162e21f97dcd47604090851247ceebae3a5b68c27aba3c7",
+   "파일_sha256": "c0223efbb5fa39869b01550bd1a69c9fb4e3cd841d68d714b1bcffd2e81a4771"
+  },
+  "paa3rr_m": {
+   "파일": "paa3rr_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A1",
+   "잡": "paa3rr_m__A1_opt",
+   "전하": -1,
+   "용매": "smd",
+   "출력_sha256": "77cb9955471e3ed2824e1cdb09be0975dabe1aceb6ec57a9ecde6f5cc750c3d1",
+   "파일_sha256": "87328a052f58fba1b3bac2767ab3bb2ac500d282c5bfb26fd1d893cae00892e4"
+  },
+  "zn_paa3rr_m": {
+   "파일": "zn_paa3rr_m.xyz",
+   "세트": "zn_step2a_2026_12_24",
+   "이름표": "A1",
+   "잡": "zn_paa3rr_m__A1_opt",
+   "전하": 1,
+   "용매": "smd",
+   "출력_sha256": "0a366b1459b53bc374e39368ad7923a1301099e7cde47d40dd5dee67754f7e84",
+   "파일_sha256": "e85be0acd53af40b5ff3b4a7232f67d8ca4e6d4c8d57668a3c192c58bc099214"
+  },
+  "paa2r_m": {
+   "파일": "paa2r_m.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "A1",
+   "잡": "paa2r_m__A1_opt",
+   "전하": -1,
+   "용매": "smd",
+   "출력_sha256": "e3747032e6df3443f9939aec9e6e055a84df644a1a1bc7d5af9c286392469976",
+   "파일_sha256": "c031e3fe50804577144fe8517f90d9ff3a7b28d3139a3b6d892d3cef2009b2fd",
+   "돌린_세트": "zn_step2b_2026_12_24"
+  },
+  "paa2r_h": {
+   "파일": "paa2r_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "A1",
+   "잡": "paa2r_h__A1_opt",
+   "전하": 0,
+   "용매": "smd",
+   "출력_sha256": "bff41bcfbf6e7f881c0f0cd70e3d0136e635df810e13c9cfddbb9da9c063734a",
+   "파일_sha256": "9504abad0535a4e2eba8a3893901f4ca08baf45b08383807d18e3a3f2ce73376",
+   "돌린_세트": "zn_step2b_2026_12_24"
+  },
+  "i3_paa2r_m": {
+   "파일": "i3_paa2r_m.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "A10",
+   "잡": "i3_paa2r_m__A10_opt",
+   "전하": -2,
+   "용매": "smd18",
+   "출력_sha256": "644976e88558db9b48d90c93028734e53d21ec42deca3852e388c4806304b55a",
+   "파일_sha256": "fc72e19de42912d430ed54bf61a2faf73ab53ae49f75692b39a50572463243ce"
+  },
+  "i3_paa2r_h": {
+   "파일": "i3_paa2r_h.xyz",
+   "세트": "zn_step2f_2026_12_29",
+   "이름표": "A5",
+   "잡": "i3_paa2r_h__A5_opt",
+   "전하": -1,
+   "용매": "smd18",
+   "출력_sha256": "fed08101eaf532e356d10b5ed478ccd6b950524f18365812646f2fb9f34abefd",
+   "파일_sha256": "6f777757d8d5b013f7b7da497e7ef6f048722d9711403ade638b7e8f30f7d4f6"
+  },
+  "paa3rr_h": {
+   "파일": "paa3rr_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "B2",
+   "잡": "paa3rr_h__B2_opt",
+   "전하": 0,
+   "용매": "smd",
+   "출력_sha256": "ba9e2f58e2fe5ad0d11df48ab1749866ed5ad8fd083d7bd4c52be817fc0cd37c",
+   "파일_sha256": "683006cf7a5012dbd64992acc201db2c529008b389568ea816797f726ed621ee"
+  },
+  "i3_paa3rr_m": {
+   "파일": "i3_paa3rr_m.xyz",
+   "세트": "zn_step2f_2026_12_29",
+   "이름표": "A21",
+   "잡": "i3_paa3rr_m__A21_opt",
+   "전하": -2,
+   "용매": "smd18",
+   "출력_sha256": "2dc0764235cae96a949a96bdf325c0c3923ea4e5f6fb2eec7c4e57a58fbcd4db",
+   "파일_sha256": "49f0d5c328eb8caef2ce21486ddb508d16d39a067aa5a6dcb53dc2fae4bbbf0a"
+  },
+  "i3_paa3rr_h": {
+   "파일": "i3_paa3rr_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "B16",
+   "잡": "i3_paa3rr_h__B16_opt",
+   "전하": -1,
+   "용매": "smd18",
+   "출력_sha256": "03fd3676e76da2ec88b0c4b48593c59920b0443b8ed016e9e692196184400d40",
+   "파일_sha256": "263766f3a281bc82e9595c8e3c356f9dec712912cb406b0e4517e76d29764b4e"
+  },
+  "zn_paa2r_m": {
+   "파일": "zn_paa2r_m.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "A3",
+   "잡": "zn_paa2r_m__A3_opt",
+   "전하": 1,
+   "용매": "smd",
+   "출력_sha256": "e20ac275be5711cf648db3e7430b14fda4d127d9a04c317998d349ee65d441df",
+   "파일_sha256": "fc26ac3685cf2827e44546442580adab3597c87a8b3f3dfaf5abace43b032da2"
+  },
+  "zn_paa2r_h": {
+   "파일": "zn_paa2r_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "B3",
+   "잡": "zn_paa2r_h__B3_opt",
+   "전하": 2,
+   "용매": "smd",
+   "출력_sha256": "519f9ddeac3f657aa60f60b91e47b6cd5446c27e95959b3aa74859b06f38a29a",
+   "파일_sha256": "52a00ec31e0b059985d377870e83ae0744f1d495bc6e7c7894c84dcac1aedd19"
+  },
+  "zn_paa3rr_h": {
+   "파일": "zn_paa3rr_h.xyz",
+   "세트": "zn_step2d_2026_12_28",
+   "이름표": "B1",
+   "잡": "zn_paa3rr_h__B1_opt",
+   "전하": 2,
+   "용매": "smd",
+   "출력_sha256": "78bed12acf7cb8ca22a19fabe00971916a2da376e48dd20e38e1443ef3b1a736",
+   "파일_sha256": "84f09b9bbf45580939b745e20411efac2fd6a9e1f6f69553c8657a2c6b6b5f2d"
+  }
+ }
+}

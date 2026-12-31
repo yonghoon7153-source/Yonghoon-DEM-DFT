@@ -7987,6 +7987,10 @@ COLLAB_REPORTS = (
     {"slug": "zn-day04", "nav_parent": "/zn", "rel": "docs/collab/zn_day04_2026_12_30.html",
      "title": "Zn 분리막 바인더 계산 4일차 — Zn²⁺ 에서 물을 하나씩 떼는 에너지", "date": "2026-12-30",
      "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "4일차: 물이 여섯에서 하나로 줄 때까지 드는 에너지 (용매 없이 첫 물 1.25 · 마지막 물 4.51 eV) · –COO⁻ 가 첫 물을 더 쉽게 떨어뜨리는지는 물 모형의 설정에 따라 바뀌어 가르지 못했다 · 표와 구조 파일 (CSV · CIF) 내려받기", "earlier": ()},
+    # 5일차 — PAA 토막의 길이 (반복 단위 하나 · 둘 · 셋). 그림 · 표 · 자료 묶음은 db/properties/zn_step2_chain_reading_2026_12_31.json 에서 나온다 (tools/zn/lines/day_page.sh chain · 개정 10 의 도구).
+    {"slug": "zn-day05", "nav_parent": "/zn", "rel": "docs/collab/zn_day05_2026_12_31.html",
+     "title": "Zn 분리막 바인더 계산 5일차 — PAA 를 얼마나 길게 잡아야 하나", "date": "2026-12-31",
+     "track": "Zn 배터리 · MOF-808 · PAA 분리막", "note": "5일차: PAA 토막을 반복 단위 둘에서 셋으로 늘리면 다섯 값 가운데 둘이 미리 정한 문턱 0.05 eV 를 넘게 움직인다 · 그래서 넷을 더 계산한다 · 바인더를 견준 값은 아직 없음 · 표와 구조 파일 (CSV · CIF) 내려받기", "earlier": ()},
     # 1–3일차 종합 (사용자 12-29 '1~3일차 다 합쳐서 최종본을 줘봐용') — 날짜 페이지 셋은 그대로 두고, 겹치는 글을 하나로 모은 한 장이다. 그림과 자료 묶음은 3일차와 같은 도구가 견준다.
     {"slug": "zn-day01-03", "nav_parent": "/zn", "rel": "docs/collab/zn_day01_03_2026_12_29.html",
      "title": "Zn 분리막 바인더 계산 — 1–3일차 종합", "date": "2026-12-29",
