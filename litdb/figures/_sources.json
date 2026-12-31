@@ -7814,5 +7814,13 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "chen2026_suppressing_sei_dissolution_stable_sodium_ion": {
+  "figures": 58,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }

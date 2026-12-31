@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 53편 · 생성 2026-12-31
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 54편 · 생성 2026-12-31
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -43,10 +43,11 @@
 | `monti2020_napf6_natfsi_carbonate_solvation_ion_pairing_raman` | 소듐 전해질 EC:DMC (무게 1:1) 의 Na⁺ 둘레를 라만으로 세면 용매가 0.3 → 1.0 M 에서 3.3–3.5 → 2.8–2.9 개로 줄고, 저자의 띠 나누기와 라만 활성도를 쓰면 EC 와 DMC 가 거의 반반이다. 다만 인쇄된 식만으로는 이 수가 나오지 않고 (용매/염의 비를 곱해야 하는 것으로 읽힌다), 같 | exp+DFT | 2026-12-31 | 🖼 45 |
 | `zheng2022_fec_pc_na_solvation_raman_coordination` | FEC 와 PC 를 섞은 1 M NaPF₆ 에서 라만으로 센 Na⁺ 용매화 — FEC 의 배위수는 3.66 (FEC 만) · 1.94 (부피 1:1) · 1.21 (1:4) · 0.66 (1:9) 이고 고전 MD 도 비슷한 수를 낸다. 껍질의 FEC/PC 비를 벌크의 몰 비로 나누면 인쇄된 수로는 0.76 (1:1) ·  | exp+MD | 2026-12-31 | 🖼 48 |
 
-## SEI 의 녹음 · 이온 이동 (6편)
+## SEI 의 녹음 · 이온 이동 (7편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
+| `chen2026_suppressing_sei_dissolution_stable_sodium_ion` | DFOB⁻ 를 0.01 M 넣은 카보네이트 전해질의 셀은 쉰 뒤 용량을 덜 잃는다 — 그러나 '1.36 배' 는 50 h 쉰 뒤 평균 용량 손실의 비 (2.83 ÷ 2.08 µAh · 셀 셋 · 온도 미기재) 이지 용해도의 비가 아니다. 그림의 점으로는 1.28 배이고 두 오차 막대가 겹치며, 막도 재는 전해질도 서로 다 | exp | 2026-12-31 | 🖼 58 |
 | `fei2024_insoluble_inorganic_sei_preformation_dissolution_na_ion` | '유기물이 많은 SEI 가 3.26 배 잘 녹는다' 의 3.26 은 막을 만든 구리 전극을 순수한 DME 에 50 h 담근 뒤 나온 Na 농도의 비 (0.2 M-SEI ÷ 4 M-SEI · 시료 셋 · 온도 미기재) 이고, 평형 용해도의 비라는 근거는 원문에 없다 — 1 M NaFSI/DME 셀의 용량 손실로 재면 같은  | exp | 2026-12-31 | 🖼 35 |
 | `ma2021_sei_dissolution_mitigation_naf_na2co3_solubility` | NaF 는 PC 에 8.6 · EC:DEC 에 3.1 mg/L, Na₂CO₃ 는 6.6 · 3.6 mg/L 녹는다 (염 없는 용매 · 온도와 오차 미기재 · ICP-OES) — 카드 산술로는 몰로 리튬 염의 19–34 배 (염의 무게로 읽음 · 금속 무게면 8–17) 이고, 두 염이 포화까지 녹아도 같은 논문이 잰 첫 5 | exp | 2026-12-30 | 🖼 42 |
 | `mogensen2016_sei_solubility_na_vs_li_self_discharge` | 100 h 쉬는 동안 소듐 셀은 충전 용량의 75 % 를, 리튬 셀은 20 % 를 잃는다 (첫 쉼 · Super P 탄소) — 용해도를 잰 논문이 아니다. 'SEI 가 녹았다' 를 따로 가리키는 자료는 72 h 와 168 h 쉰 소듐 전극의 C 1s HAXPES 하나이고, 녹은 물질의 이름도 농도도 없다 — Mogense | exp | 2026-12-30 | 🖼 28 |
