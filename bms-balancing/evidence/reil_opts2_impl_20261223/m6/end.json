@@ -1,0 +1,79 @@
+{
+ "command_end_utc": "2026-12-31T22:58:50.697+00:00",
+ "descendants": [],
+ "elapsed_s": 2.424,
+ "end_utc": "2026-12-31T22:58:50.701+00:00",
+ "files": [
+  {
+   "bytes": 0,
+   "path": "stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 9,
+   "path": "stdout.log",
+   "sha256": "128b171f4a6aeffb65097ba8cd4ad95d8b647f53756adaf36b165923d3f98fa3"
+  }
+ ],
+ "gate": {
+  "argv": [
+   "/usr/bin/python3.11",
+   "-I",
+   "-B",
+   "bms-balancing/scripts/reil_c4a_env_gate.py",
+   "--out",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/gates/m6.json"
+  ],
+  "elapsed_s": 2.072,
+  "end_utc": "2026-12-31T22:58:48.271+00:00",
+  "rc": 0,
+  "report": {
+   "bytes": 3846,
+   "path": "gates/m6.json",
+   "sha256": "09caa4cac8559460e49b00d5f3025c72deb4a86923c812ba128c44854fcd7f9a"
+  },
+  "start_utc": "2026-12-31T22:58:46.199+00:00",
+  "stderr": {
+   "bytes": 0,
+   "path": "gates/m6.stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+   "bytes": 330,
+   "path": "gates/m6.stdout.log",
+   "sha256": "4cb3826ed086157d72117ebeb0ea7366a8efb024cf8c44e77a9f07d9b65c0016"
+  },
+  "timed_out": false,
+  "verdict": "pass",
+  "why": []
+ },
+ "killed_by": [],
+ "kind": "OPTS2_RECORDED_RUN_END",
+ "launch_utc": "2026-12-31T22:58:48.273+00:00",
+ "launched": true,
+ "made": {},
+ "mpl_after": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "ok": true,
+ "rc": 0,
+ "run": "m6",
+ "staged_after": [],
+ "stderr": {
+  "bytes": 0,
+  "path": "m6/stderr.log",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "stdout": {
+  "bytes": 9,
+  "path": "m6/stdout.log",
+  "sha256": "128b171f4a6aeffb65097ba8cd4ad95d8b647f53756adaf36b165923d3f98fa3"
+ },
+ "timed_out": false,
+ "total_s": 4.504,
+ "trouble": []
+}
