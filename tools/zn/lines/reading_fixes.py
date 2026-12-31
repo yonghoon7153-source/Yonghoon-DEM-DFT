@@ -7,6 +7,8 @@
   python3 tools/zn/lines/reading_fixes.py --selftest             고친 사본의 자체 시험을 다 돌리고, 원본에서는 빨간불이 나는지도 본다
 
 day_page.sh 는 고침이 아직 원본에 없으면 스스로 그림자를 만들어 거기서 읽는다.
+개정 10 (읽는 규칙 · 사용자 승인 12-31) 의 도구는 lines/am10/ 에 통째로 있다. 그 결정이 비준돼 있을 때만 그림자에 얹고, 원본이 그 도구를 만들 때의 것과 다르면 멈춘다 (lines/am10/BASE.json 의 지문 · 새로 생긴 파일은 앞의 지문이 null).
+BASE.json 에 없는 단계의 도구는 아직 개정 10 의 규칙이 아니다 — day_page.sh 가 그 단계를 읽지 않는다.
 
 무엇을 고치나 (12-30 · 반박 HD 에서 agy 가 짚은 것 가운데 규칙과 상관없는 것 · 그 단계의 값을 읽기 전에 적었다)
   ① 고르는 법 둘 가운데 하나의 훑기 폭을 못 쟀으면 '못 쟀다' 로 둔다 (다른 쪽의 폭으로 넘어가던 것)
@@ -14,8 +16,10 @@ day_page.sh 는 고침이 아직 원본에 없으면 스스로 그림자를 만�
   ③ 답이 없는 착물은 버린 까닭을 보고 가른다. 하나도 빠짐없이 토막이 첫 껍질을 떠난 것만 '떨어진다' 이고, 양성자 이동 · 허수 모드 · 계산 실패가 섞이면 '아직 — 손으로 본다' 다
   ④ 3 단계 앞부분의 표에서 분자 수가 느는 세 줄에 빠져 있던 1 M 몫 (분자 하나에 +0.082 eV) 을 넣는다 (그 세 줄은 zn_rank.py 로 읽기로 이미 적어 뒀다)
 
-⛔ 못 하는 것: 규칙 (문턱 · 훑기 폭을 어떻게 더하나 · 확인을 함께 거나 · 사슬 길이의 판정) 은 하나도 안 바꾼다. 그것은 두 회신을 정리하고 사용자가 정한 뒤의 일이다.
+⛔ 못 하는 것: 위의 네 고침은 규칙 (문턱 · 훑기 폭을 어떻게 더하나 · 확인을 함께 거나 · 사슬 길이의 판정) 을 하나도 안 바꾼다. 규칙은 개정 10 의 도구에만 있다.
 """
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -189,7 +193,7 @@ TESTS = [
         h = copy.deepcopy(old); next(iter(h["고른_것"].values()))["훑기_폭_eV"] = None; chk(no(lambda: merge(h, J, gas)) and all(no(lambda x=x: merge(dict(old, 답=x), J, gas)) for x in (None, dict(old["답"], G=float("nan")), dict(old["답"], E=None))), "⛔음성: 폭을 못 쟀거나 답이 수가 아니면 합치지 않는다")
         w = copy.deepcopy(old); [v.update({"훑기_폭_eV": 0.07}) for v in w["고른_것"].values()];'''),
 ]
-PAGES = ("lines/chain_page.py", "lines/order_page.py", "lines/iodine_page.py", "zn_draw.py", "zn_pack.py")
+AM10 = "D-2026-12-31-zn-binder-cluster-amend10"                            # 읽는 규칙을 고친 결정 — 비준돼 있을 때만 am10/ 의 도구를 얹는다
 FILES = ("zn_strip.py", "zn_strip2x.py", "zn_bind.py", "zn_rank.py", "zn_chain.py", "zn_iodine.py")
 
 
@@ -207,14 +211,35 @@ def read(p):
     return open(p, encoding="utf-8").read()
 
 
-def done(repo=REPO):
-    """원본에 고침이 이미 들어 있나."""
+def inside(repo=REPO):
+    """원본에 네 고침이 들어 있나."""
     return "def width(r):" in read(os.path.join(repo, ZN, "zn_strip.py"))
+
+
+def done(repo=REPO):
+    """원본을 그대로 써도 되나 — 네 고침이 들어 있고, 따로 얹을 개정 10 의 도구도 없다."""
+    return inside(repo) and not os.path.isdir(os.path.join(repo, ZN, "lines/am10"))
+
+
+def newer(repo=REPO):
+    """개정 10 의 도구 → {파일: 글}. 폴더가 없으면 빈 것. 결정이 비준되지 않았거나, 원본이나 그 도구의 지문이 다르면 멈춘다."""
+    d = os.path.join(repo, ZN, "lines/am10")
+    if not os.path.isdir(d):
+        return {}
+    x = next((x for x in json.loads(read(os.path.join(repo, "db/governance/decisions.json")))["decisions"] if x["id"] == AM10), {})
+    if x.get("decision_state") != "active" or (x.get("ratification") or {}).get("state") != "ratified":
+        raise SystemExit(f"⛔ {AM10} 이 비준되지 않았는데 그 도구가 있다 — 멈춘다")
+    sha, out = (lambda t: hashlib.sha256(t.encode()).hexdigest()), {}
+    for f, (old, new) in json.loads(read(os.path.join(d, "BASE.json"))).items():
+        out[f] = read(os.path.join(d, os.path.basename(f))); q = os.path.join(repo, ZN, f)
+        if (sha(read(q)) if os.path.exists(q) else None) != old or sha(out[f]) != new:
+            raise SystemExit(f"⛔ {f}: 원본이나 개정 10 의 도구가 BASE.json 의 지문과 다르다 — 다시 만든다")
+    return out
 
 
 def shadow(dest, repo=REPO, subs=None):
     """고친 도구가 든 그림자를 만든다 → 그 폴더. tools/zn 의 .py 만 사본이고 (고친 것 + 그대로인 것), 나머지는 저장소를 가리키는 링크다 — 판독 · 페이지의 결과는 저장소에 바로 적힌다."""
-    dest = os.path.abspath(dest)
+    dest, over = os.path.abspath(dest), newer(repo) if subs is None else {}
     if os.path.exists(dest):
         raise SystemExit(f"⛔ {dest} 가 이미 있다 — 새 폴더에 만든다")
     os.makedirs(os.path.join(dest, ZN))
@@ -227,15 +252,20 @@ def shadow(dest, repo=REPO, subs=None):
     for f in sorted(os.listdir(os.path.join(repo, ZN))):
         a, b = os.path.join(repo, ZN, f), os.path.join(dest, ZN, f)
         if f.endswith(".py"):
-            t = read(a); open(b, "w", encoding="utf-8").write(fixed(f, t, subs) if f in FILES and not done(repo) else t); shutil.copymode(a, b)
+            t = read(a); open(b, "w", encoding="utf-8").write(fixed(f, t, subs) if f in FILES and not inside(repo) else t); shutil.copymode(a, b)
+        elif f == "lines" and over:
+            shutil.copytree(a, b, ignore=shutil.ignore_patterns("__pycache__", "am10"))
         elif f != "__pycache__":
             os.symlink(a, b)
+    for f, t in over.items():
+        open(os.path.join(dest, ZN, f), "w", encoding="utf-8").write(t)
     return dest
 
 
 def run(root, name, extra=()):
     r = subprocess.run([sys.executable, "-B", os.path.join(root, ZN, name), "--selftest", *extra], capture_output=True, text=True, cwd=root)
-    out = r.stdout + r.stderr; return name, r.returncode, len(re.findall(r"^\s*(?:⭕|✅) ", out, re.M)), re.findall(r"^\s*(?:⛔|❌) .*", out, re.M), out
+    out = r.stdout + r.stderr; n = len(re.findall(r"^\s*(?:⭕|✅|✓) ", out, re.M)) or int((re.findall(r"^(\d+) 통과", out, re.M) or ["0"])[-1])      # 하나씩 안 찍는 도구는 끝줄의 수
+    return name, r.returncode, n, re.findall(r"^\s*(?:⛔|❌) .*", out, re.M), out
 
 
 def selftest():
@@ -250,10 +280,10 @@ def selftest():
     T = tempfile.mkdtemp(prefix="zn_reading_fixes_")
     try:
         W, O = shadow(os.path.join(T, "new")), shadow(os.path.join(T, "tests_only"), subs=[x for x in TESTS if x[0] in ("zn_strip.py", "zn_chain.py")])
-        chk(not done() and done(W) and os.path.realpath(os.path.join(W, "db")) == os.path.realpath(os.path.join(REPO, "db")) and read(os.path.join(W, ZN, "zn_funnel.py")) == read(os.path.join(REPO, ZN, "zn_funnel.py")), "그림자: 원본은 그대로 · 고칠 것만 고친 사본 · 자료는 저장소의 것")
+        chk(not done() and inside(W) and os.path.realpath(os.path.join(W, "db")) == os.path.realpath(os.path.join(REPO, "db")) and read(os.path.join(W, ZN, "zn_orca.py")) == read(os.path.join(REPO, ZN, "zn_orca.py")), "그림자: 원본은 그대로 · 고칠 것만 고친 사본 · 자료는 저장소의 것")
+        mine = sorted({*FILES, *newer()})                                  # 네 고침이 든 것과 개정 10 의 도구 전부
         with ThreadPoolExecutor(3) as ex:
-            got = list(ex.map(lambda a: run(*a), [(W, f) for f in FILES] + [(O, "zn_chain.py")])); page = list(ex.map(lambda f: run(W, f), PAGES))
-        chk(all(rc == 0 for _, rc, *_ in page), "고친 도구를 쓰는 페이지 · 그림 · 자료 묶음의 자체 시험도 다 지난다" + "".join(f" — {n}: {o[-200:]}" for n, rc, _, _, o in page if rc))
+            got = list(ex.map(lambda a: run(*a), [(W, f) for f in mine] + [(O, "zn_chain.py")]))
         for name, rc, n, no, out in got[:-1]:
             chk(rc == 0 and not no and n > 5, f"고친 {name}: 자체 시험 {n} 개가 다 지난다" + ("" if rc == 0 else " — " + (" / ".join(no)[:300] or out[-300:])))
         name, rc, n, no, _ = got[-1]
@@ -268,9 +298,26 @@ def selftest():
         except SystemExit as e:
             hit = "이미 있다" in str(e)
         chk(hit, "⛔음성: 있는 폴더에 겹쳐 만들지 않는다")
+        # 개정 10 의 도구를 얹는 길 — 원장과 도구가 든 가짜 저장소에서
+        G = os.path.join(T, "fake"); os.makedirs(os.path.join(G, "db/governance")); shutil.copytree(os.path.join(REPO, ZN), os.path.join(G, ZN), ignore=shutil.ignore_patterns("__pycache__", "am10")); d = os.path.join(G, ZN, "lines/am10"); os.makedirs(d); H = lambda t: hashlib.sha256(t.encode()).hexdigest(); src = lambda f: read(os.path.join(G, ZN, f))
+        mine = {**{f: src(f) + "\n# 새 규칙\n" for f in ("zn_chain.py", "zn_draw.py", "lines/chain_page.py")}, "zn_new_rule.py": "# 새로 생긴 파일\n"}; [open(os.path.join(d, os.path.basename(f)), "w", encoding="utf-8").write(t) for f, t in mine.items()]
+        put = lambda k, x: open(os.path.join(G, k), "w", encoding="utf-8").write(json.dumps(x)); led = lambda st="active", rt="ratified": put("db/governance/decisions.json", {"decisions": [{"id": AM10, "decision_state": st, "ratification": {"state": rt}}]}); led(); base = lambda **k: put(ZN + "/lines/am10/BASE.json", {**{f: [None if f == "zn_new_rule.py" else H(src(f)), H(t)] for f, t in mine.items()}, **k}); base()
+
+        def halts(word, n=[0]):
+            n[0] += 1
+            try:
+                shadow(os.path.join(T, f"g{n[0]}"), G)
+            except SystemExit as e:
+                return word in str(e)
+            return False
+        g = shadow(os.path.join(T, "g"), G); new = lambda f: read(os.path.join(g, ZN, f)); chk(all(new(f) == t for f, t in mine.items()) and "def width(r):" in new("zn_strip.py") and new("zn_pack.py") == src("zn_pack.py") and not os.path.islink(os.path.join(g, ZN, "lines")) and not os.path.exists(os.path.join(g, ZN, "lines/am10")) and not done(G) and inside(g), "개정 10: 비준돼 있으면 그 도구를 그림자에 얹고, 나머지는 네 고침만 든 사본이다")
+        hold = []; led("proposed"); hold.append(halts("비준되지")); led(rt="pending"); hold.append(halts("비준되지")); put("db/governance/decisions.json", {"decisions": []}); hold.append(halts("비준되지")); led()
+        base(**{"zn_draw.py": ["0" * 64, H(mine["zn_draw.py"])]}); hold.append(halts("지문과 다르다")); base(**{"zn_draw.py": [H(src("zn_draw.py")), "0" * 64]}); hold.append(halts("지문과 다르다")); base(); hold.append(not halts(""))
+        open(os.path.join(G, ZN, "zn_new_rule.py"), "w").write("# 이미 있다"); hold.append(halts("지문과 다르다")); os.remove(os.path.join(G, ZN, "zn_new_rule.py"))
+        chk(all(hold), f"⛔음성: 개정 10 이 제안이거나 · 비준 전이거나 · 원장에 없거나 · 원본이나 새 도구가 지문과 다르면 멈춘다 {hold}")
         r = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), "apply"], capture_output=True, text=True); chk(r.returncode != 0 and "--uploaded" in r.stdout + r.stderr and not done(), "⛔음성: --uploaded 없이는 원본을 안 고친다")
     finally:
-        for d in ("new", "tests_only"):                                     # 링크는 링크로 지운다 (저장소를 따라가지 않는다)
+        for d in [x for x in os.listdir(T) if x != "fake"]:                 # 링크는 링크로 지운다 (저장소를 따라가지 않는다)
             for r_, ds, fs in os.walk(os.path.join(T, d), topdown=False, followlinks=False):
                 for x in fs + ds:
                     p = os.path.join(r_, x); os.remove(p) if os.path.islink(p) or os.path.isfile(p) else os.rmdir(p)
@@ -292,10 +339,10 @@ def main():
             print("⛔ 묶어 둔 줄이 다 올라온 뒤에만 --uploaded 를 붙여 돌린다 (먼저 고치면 그 줄이 이어 돌지도 올리지도 못한다)"); return 2
         if done():
             print("이미 들어 있다"); return 0
-        new = {f: fixed(f, read(os.path.join(REPO, ZN, f))) for f in FILES}
+        new = {**({} if inside() else {f: fixed(f, read(os.path.join(REPO, ZN, f))) for f in FILES}), **newer()}
         for f, t in new.items():
-            p = os.path.join(REPO, ZN, f); open(p + ".new", "w", encoding="utf-8").write(t); shutil.copymode(p, p + ".new"); os.replace(p + ".new", p)
-        print("✅ 원본 " + str(len(new)) + " 개를 고쳤다 — 자체 시험을 다시 돌리고, 이 파일과 day_page.sh 의 그림자 줄을 지운다"); return 0
+            p = os.path.join(REPO, ZN, f); open(p + ".new", "w", encoding="utf-8").write(t); os.path.exists(p) and shutil.copymode(p, p + ".new"); os.replace(p + ".new", p)
+        print("✅ 원본 " + str(len(new)) + " 개를 고쳤다 — 자체 시험을 다시 돌리고, 이 파일 · lines/am10 · day_page.sh 의 그림자 줄을 지운다"); return 0
     print(__doc__); return 2
 
 
