@@ -317,6 +317,63 @@ class Tiny(unittest.TestCase):
         s3.write(folder / f"out/readings/{spec['run']}.json", dict(state=dict(file=f.name, bytes=f.stat().st_size, sha256=s3.sha256(f))))
         return {k: spec[k] for k in ("pack", "cells", "mu", "sy")}
 
+    def read_again(self, top, run, p):
+        """The second reading (suyoung_3d_stage5_reread.py): the same numbers where no point was left behind; nearly the same where some were; and the whole reading of a run whose reading broke down."""
+        import numpy as np
+        again = lambda old, new: subprocess.run([sys.executable, "-B", str(ROOT / "scripts/suyoung_3d_stage5_reread.py"), str(old), str(new)], capture_output=True, text=True, timeout=3000)
+        kept = lambda q: {k: q[k] for k in ("contacts", "area_um2", "coverage", "flow", "inner_pct", "height_um")}
+        def near(a, b, at=""):                                                               # the marks are kept in single precision
+            if isinstance(a, dict):
+                self.assertEqual(sorted(a), sorted(b), at)
+                return [near(a[k], b[k], f"{at}/{k}") for k in a]
+            if isinstance(a, list):
+                self.assertEqual(len(a), len(b), at)
+                return [near(x, y, f"{at}[{i}]") for i, (x, y) in enumerate(zip(a, b))]
+            self.assertAlmostEqual(a, b, delta=1e-6 + 2e-4 * abs(b), msg=at) if isinstance(a, float) else self.assertEqual(a, b, at)
+        files = lambda where: {str(f): (f.stat().st_mtime_ns, f.stat().st_size) for f in where.rglob("*") if f.is_file()}
+        said, before = again(run, top / "again"), files(run)
+        self.assertEqual(said.returncode, 0, said.stdout + said.stderr)
+        self.assertIn("READ 3 of 3", said.stdout)
+        first = {q["run"]: json.loads((run / f"out/readings/{q['run']}.json").read_text()) for q in p["walk"]["runs"]}
+        for name, was in first.items():
+            now = json.loads((top / f"again/out/readings/{name}.json").read_text())
+            near([kept(q) for q in [now["start"], *now["stops"]]], [kept(q) for q in [was["start"], *was["stops"]]], name)
+            self.assertEqual([q["left_behind"] for q in [now["start"], *now["stops"]]], [0] * (len(was["stops"]) + 1))
+        self.assertEqual(files(run), before)                                                 # the folder of the runs was only read
+        self.assertIn("READ 3 of 3", again(run, top / "again").stdout)
+        #  some points left behind, far above the bed
+        lost = top / "lost"
+        shutil.copytree(run, lost)
+        f = lost / "out/marks/se_p1_energy.start.npz"
+        with np.load(f) as v:
+            mx, more = v["mx"].copy(), {k: v[k] for k in v.files if k != "mx"}
+        mx[[7, 60], 2] += 0.3
+        np.savez(f, mx=mx, **more)
+        said = again(lost, top / "again2")
+        now, was = json.loads((top / "again2/out/readings/se_p1_energy.json").read_text())["start"], first["se_p1_energy"]["start"]
+        self.assertEqual((now["left_behind"], now["contacts"]), (2, was["contacts"]))
+        self.assertAlmostEqual(now["area_um2"]["SE-SE"] / was["area_um2"]["SE-SE"], 1.0, delta=0.05)
+        #  a run whose reading broke down after the opening (the ties before it were still read): its states are there
+        broken = top / "broken"
+        shutil.copytree(run, broken, ignore=shutil.ignore_patterns("out"))
+        plan = copy.deepcopy(p)
+        plan["walk"]["runs"] = p["walk"]["runs"][:1]
+        reader = broken / "code/scripts/suyoung_3d_contact_area.py"
+        good = reader.read_text()
+        reader.write_text(good.replace("def read(points_um", "def read(*a, **k):\n    import sys\n    if sys._getframe(1).f_code.co_name == 'contacts_of':\n        raise ValueError('NOT_READ: of the test')\n    return read_(*a, **k)\n\n\ndef read_(points_um"))
+        plan["code"]["files"]["scripts/suyoung_3d_contact_area.py"] = hashlib.sha256(reader.read_bytes()).hexdigest()          # the door looks at every file
+        (broken / "plan.json").write_text(m.b3.plan_text(plan), encoding="utf-8")
+        lane = subprocess.run([sys.executable, "-B", "s3_run.py", "lane", "1"], cwd=broken, capture_output=True, text=True, timeout=3000)
+        rec = json.loads((broken / "out/runs/se_p1_energy.json").read_text())
+        self.assertEqual((rec["status"], (broken / "out/readings/se_p1_energy.json").is_file()), ("CRASHED", False), lane.stdout + lane.stderr)
+        self.assertIn("NOT_READ: of the test", rec["why"])
+        self.assertGreater(len(list((broken / "out/beds").glob("se_p1_energy.*.npz"))), 2)
+        said = again(broken, top / "again3")
+        self.assertIn("READ 1 of 1", said.stdout, said.stdout + said.stderr)
+        now, was = json.loads((top / "again3/out/readings/se_p1_energy.json").read_text()), first["se_p1_energy"]
+        near([kept(q) for q in [now["start"], *now["stops"]]], [kept(q) for q in [was["start"], *was["stops"]]])
+        self.assertEqual([q["stretch_pct"] for q in now["stops"]], [q["stretch_pct"] for q in was["stops"]])
+
     def test_a_lane_from_the_door_to_the_tar_file(self):
         with tempfile.TemporaryDirectory() as d:
             top = Path(d)
@@ -362,6 +419,7 @@ class Tiny(unittest.TestCase):
             told = go("status").stdout
             self.assertIn("순수 전해질 p1 · 0.28 J/m²   안쪽 늘어남 100 MPa", told)
             self.assertIn("더 시작할 런이 없다", told)
+            self.read_again(top, run, p)
             packed = go("pack", str(run / "r.tgz"))
             self.assertEqual(packed.returncode, 0, packed.stdout + packed.stderr)
             with tarfile.open(run / "r.tgz") as tf:
