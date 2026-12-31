@@ -1,0 +1,70 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4_GRID",
+ "physics_result": false,
+ "stage": "4",
+ "arch": "cuda",
+ "threads": null,
+ "versions": ["3.10", "1.26.4", "1.7.3"],
+ "memory_mib": 23000,
+ "disk_gb": 30,
+ "code": {"commit": "809a2b177ea901bb583087d23c479a3e2ea3a396", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f"}},
+ "env": {"TI_FAST_MATH": "0"},
+ "engine": {"contact_rule": "simultaneous", "touch_rule": "local_gap", "wall_touch_rule": "local_gap", "transfer": "double"},
+ "pace": {"beat_s": 60, "poll_s": 60, "lost_s": 900},
+ "state_every_steps": 10000,
+ "target_gpa": 0.3,
+ "damp_hold": 0.05,
+ "lost_share": 0.03,
+ "servo_mean_frames": 20,
+ "lids": {
+  "main": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.5, "servo_kp": 4.0},
+  "half": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.25, "servo_kp": 8.0}
+ },
+ "lid_of": "봉인한 단계 ③ · 둘째 안 · 유지의 되먹임 두 배 (1 % 모자라면 Mach 2 × 10⁻⁴ · 스무 프레임쯤의 평균)",
+ "hold_steps": 100000,
+ "still": {
+  "8": {"steps": 8260, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1},
+  "12": {"steps": 12380, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1},
+  "14": {"steps": 14440, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1}
+ },
+ "read_if": {"recount": 0.001, "inside": 0.01},
+ "map_voxel_um": 0.125,
+ "pairs_within": 1.2,
+ "yield_gpa": {"mu05": 0.426, "mu00": 0.556},
+ "yield_from": "judge_stage3.json sha256 2e40ac863c553028ad2dda318a3d23ea4a10228f22940e296b71d8d029880773",
+ "fit": {"run": "s202_c14", "steps": 400, "again": 2, "most_s": 1800, "slower": 1.46},
+ "box": {"lx_um": 20.0, "ly_um": 20.0, "lz_um": 18.0, "d_am_um": 6.0, "d_se_um": 1.0, "am_wt_frac": 0.8, "n_am_target": 16, "dens_gen": "lab20261014"},
+ "packs": {
+  "s101": {"seed": 101, "n_am": 16, "n_se": 2555, "sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c"},
+  "s202": {"seed": 202, "n_am": 16, "n_se": 2555, "sha256": "99f8d3601eb82bd3646490025cf2d06a758e9712cca34eb153d7509fb842ce68"}
+ },
+ "beds": {
+  "s101@8": {"points": 12802895, "marks": 1286457, "grid": [160, 160, 158], "lid_cells": 149, "colours": [8, 18], "list_fraction": 0.35, "lists_later": 0.35, "pool_gb": 12, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00020196614883799722, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 60000, "steps_half_more": 39000, "steps_hold": 39000, "ms": 98.8},
+  "s101@12": {"points": 43276147, "marks": 2892612, "grid": [240, 240, 232], "lid_cells": 223, "colours": [6, 11], "list_fraction": 0.35, "lists_later": 0.35, "pool_gb": 22, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00013464409922533146, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 90000, "steps_half_more": 59000, "steps_hold": 58000, "ms": 324.6},
+  "s101@14": {"points": 69020179, "marks": 3935459, "grid": [280, 280, 269], "lid_cells": 260, "colours": [3, 7], "list_fraction": 0.15, "lists_later": 0.22, "pool_gb": 22, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00011540922790742699, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 105000, "steps_half_more": 69000, "steps_hold": 68000, "ms": 515.3},
+  "s202@8": {"points": 12802895, "marks": 1286457, "grid": [160, 160, 158], "lid_cells": 149, "colours": [8, 18], "list_fraction": 0.35, "lists_later": 0.35, "pool_gb": 12, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00020196614883799722, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 60000, "steps_half_more": 39000, "steps_hold": 39000, "ms": 98.8},
+  "s202@12": {"points": 43276147, "marks": 2892612, "grid": [240, 240, 232], "lid_cells": 223, "colours": [6, 11], "list_fraction": 0.35, "lists_later": 0.35, "pool_gb": 22, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00013464409922533146, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 90000, "steps_half_more": 59000, "steps_hold": 58000, "ms": 324.6},
+  "s202@14": {"points": 69020179, "marks": 3935459, "grid": [280, 280, 269], "lid_cells": 260, "colours": [3, 7], "list_fraction": 0.15, "lists_later": 0.22, "pool_gb": 22, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00011540922790742699, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 105000, "steps_half_more": 69000, "steps_hold": 68000, "ms": 515.3}
+ },
+ "walk": {
+  "tries": 1,
+  "grids": [8, 12, 14],
+  "lines": {"left_over": 0.05, "scatter": 0.016, "repeats_lost": 2, "old": {"share": 0.05, "solid": 0.01}, "friction": {"share": 0.05, "solid": 0.01}, "speed": {"share": 0.025, "solid": 0.005}, "se_part": 0.1, "few_grains": 5, "mean": 0.05},
+  "runs": [
+   {"run": "s202_c8", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s101_c8", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c12", "pack": "s202", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s101_c12", "pack": "s101", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c8_x", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.0], "lid": "main"},
+   {"run": "s202_c8_y", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.5], "lid": "main"},
+   {"run": "s202_c8_xy", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.5], "lid": "main"},
+   {"run": "s101_c8_xy", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.5], "lid": "main"},
+   {"run": "s202_c8_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.556, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c8_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c8_slow", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "half"},
+   {"run": "s202_c14", "pack": "s202", "cells": 14, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"},
+   {"run": "s202_c12_xy", "pack": "s202", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.5, 0.5], "lid": "main"},
+   {"run": "s101_c14", "pack": "s101", "cells": 14, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}
+  ]
+ }
+}

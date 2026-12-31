@@ -1,0 +1,140 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4_GRID",
+ "physics_result": false,
+ "stage": "4",
+ "made": "2026-12-31T07:41:53Z",
+ "complete": true,
+ "ending": "EIGHT",
+ "plan_sha256": "878fd50b31d1a91b6bf8367a71e3b085baaa18b41ded9e1c308892872e520faa",
+ "runner_sha256": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3",
+ "left_on_the_server": [
+  {
+   "file": "s101_c12.part1.frames.jsonl",
+   "bytes": 6719320
+  },
+  {
+   "file": "s101_c12.part1.state_end_hold.npz",
+   "bytes": 4743480529
+  },
+  {
+   "file": "s101_c14.part1.frames.jsonl",
+   "bytes": 3780915
+  },
+  {
+   "file": "s101_c14.part2.frames.jsonl",
+   "bytes": 1185643
+  },
+  {
+   "file": "s101_c14.part3.frames.jsonl",
+   "bytes": 2748890
+  },
+  {
+   "file": "s101_c14.part3.state_end_hold.npz",
+   "bytes": 7548904589
+  },
+  {
+   "file": "s101_c8.part1.frames.jsonl",
+   "bytes": 4427197
+  },
+  {
+   "file": "s101_c8.part1.state_end_hold.npz",
+   "bytes": 1413765549
+  },
+  {
+   "file": "s101_c8_xy.part1.frames.jsonl",
+   "bytes": 4466545
+  },
+  {
+   "file": "s101_c8_xy.part1.state_end_hold.npz",
+   "bytes": 1413765873
+  },
+  {
+   "file": "s202_c12.part1.frames.jsonl",
+   "bytes": 7209047
+  },
+  {
+   "file": "s202_c12.part1.state_end_hold.npz",
+   "bytes": 4743481145
+  },
+  {
+   "file": "s202_c12_xy.part1.frames.jsonl",
+   "bytes": 7171255
+  },
+  {
+   "file": "s202_c12_xy.part1.state_end_hold.npz",
+   "bytes": 4743480949
+  },
+  {
+   "file": "s202_c14.part1.frames.jsonl",
+   "bytes": 3975450
+  },
+  {
+   "file": "s202_c14.part2.frames.jsonl",
+   "bytes": 4366224
+  },
+  {
+   "file": "s202_c14.part2.state_end_hold.npz",
+   "bytes": 7548898925
+  },
+  {
+   "file": "s202_c8.part1.frames.jsonl",
+   "bytes": 4938908
+  },
+  {
+   "file": "s202_c8.part1.state_end_hold.npz",
+   "bytes": 1413766405
+  },
+  {
+   "file": "s202_c8_am025.part1.frames.jsonl",
+   "bytes": 4714512
+  },
+  {
+   "file": "s202_c8_am025.part2.frames.jsonl",
+   "bytes": 444105
+  },
+  {
+   "file": "s202_c8_am025.part2.state_end_hold.npz",
+   "bytes": 1413773529
+  },
+  {
+   "file": "s202_c8_mu00.part1.frames.jsonl",
+   "bytes": 6185231
+  },
+  {
+   "file": "s202_c8_mu00.part1.state_end_hold.npz",
+   "bytes": 1413767513
+  },
+  {
+   "file": "s202_c8_slow.part1.frames.jsonl",
+   "bytes": 6548639
+  },
+  {
+   "file": "s202_c8_slow.part1.state_end_hold.npz",
+   "bytes": 1413766293
+  },
+  {
+   "file": "s202_c8_x.part1.frames.jsonl",
+   "bytes": 4923820
+  },
+  {
+   "file": "s202_c8_x.part1.state_end_hold.npz",
+   "bytes": 1413766353
+  },
+  {
+   "file": "s202_c8_xy.part1.frames.jsonl",
+   "bytes": 4904339
+  },
+  {
+   "file": "s202_c8_xy.part1.state_end_hold.npz",
+   "bytes": 1413766341
+  },
+  {
+   "file": "s202_c8_y.part1.frames.jsonl",
+   "bytes": 4896309
+  },
+  {
+   "file": "s202_c8_y.part1.state_end_hold.npz",
+   "bytes": 1413766445
+  }
+ ]
+}

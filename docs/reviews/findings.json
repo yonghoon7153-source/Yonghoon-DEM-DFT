@@ -34343,6 +34343,186 @@
    "evidence_tests": [
     "scripts/test_suyoung_3d_contact_area.py"
    ]
+  },
+  {
+   "id": "SH30C-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 판 사이의 300 MPa 를 얇은 층에서 266.93 으로 읽음 (판의 안쪽 면을 만든 두께로 잡고 점을 통째로 셈)",
+   "note": "판의 면을 지금 자리로 · 점은 띠에 겹친 몫만.  단계 ③ · ④ 의 값에는 0.1 % 라 닿지 않음 (README 8).",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "SH30C-P102",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 장면의 마지막 걸음에서 끊었다 이으면 그 장면의 단계 · 옆 속도 · 접촉 통계가 사라짐",
+   "note": "장면을 다 적은 뒤 상태를 남김 (README 9).  알갱이의 상태는 그때도 같았다.",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "SH30C-P103",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 반 걸음보다 작은 전단이 처음부터 돌린 런과 갈라져 나온 런에서 다름",
+   "note": "두 길 모두 0 걸음 (README 10).",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "SH30C-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 갈라질 때 전단 말고 판의 마찰 · 감쇠 · 이득이 바뀌어도 받아 줌",
+   "note": "바꿔도 되는 것을 이름으로 댄다 (`--may-change` · README 11).",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "SH30C-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 침대가 도로 높아져 민 양이 모자라도 끝이 OK 로만 적힘",
+   "note": "영수증에 done (README 12).",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "SH30C-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 일의 장부의 나머지를 읽을 때 정지 손실을 적었는지와 분모를 가르지 않음",
+   "note": "README 의 알려진 한계에 두 경우를 나눠 적음.",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "SH30C-P204",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 미리 누른 평판에서 잰 전단비 (0.99–1.01) 를 두 단계 길에 그대로 쓸 수 없음 (그 길에서는 0.53)",
+   "note": "침대가 받은 전단을 단계마다 적게 함 (README 12).  닫는 조건 = 같은 상태에서 갈라진 ③–④ 한 쌍을 평판으로 재어 등록의 읽는 조건을 정하는 것."
+  },
+  {
+   "id": "SH30C-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/codex_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: README 의 '11.7 µm 까지' 는 올림한 값 (한계 11.666)",
+   "note": "README 고침.",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "MS30A-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/agy_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: B 단계의 끝 상태에서 머묾을 늘리면 뚜껑이 보는 하중의 이동 평균이 빠져 처음부터 길게 돌린 런과 다름 (순간 하중 +43 %) (Antigravity 표지)",
+   "note": "단계의 마지막 장면에도 평균을 남김 (README 13).  단계 ③ · ④ 의 멈춤 규칙은 평균을 따로 들고 있어 닿지 않는다.",
+   "claimed_fixed_sha": "b26e8e19d",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "MS30A-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/agy_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 장면의 마지막 걸음에서 끊기면 그 장면의 단계 · 옆 속도가 빠짐 (= SH30C-P102) (Antigravity 표지)",
+   "note": "SH30C-P102 와 함께 고침.",
+   "claimed_fixed_sha": "c25dbfc42",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "MS30A-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/agy_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 두 칸 판을 받아 주는데 그 판은 전단을 0.65–0.88 만 넘김 (Antigravity 표지)",
+   "note": "판은 세 칸부터 (README 14).",
+   "claimed_fixed_sha": "b26e8e19d",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
+  },
+  {
+   "id": "MS30A-P203",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/agy_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 옛 길 (SideProgram) 의 전단 뒤 유지에서 감쇠 장부가 탄성 에너지의 21 % 만큼 어긋남 (Antigravity 표지)",
+   "note": "⑤ 는 그 길을 쓰지 않는다.  닫는 조건 = 그 길을 다시 쓰게 될 때 고치거나, 그 길을 없애는 것."
+  },
+  {
+   "id": "MS30A-P204",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/agy_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 좁은 활물질 기둥 아래에서 판이 0.13 칸 눌림 (설명글은 0.01 칸) · 얇은 층의 안쪽 압력이 흔들림 (Antigravity 표지)",
+   "note": "흔들림은 SH30C-P101 의 고침으로 풀림 (평판 0.25 % 안).  눌림은 알려진 한계: 80 칸 높이의 침대에서 0.5 % 안.  닫는 조건 = 카드에서 짧게 돌릴 때 판이 눌린 양을 함께 읽는 것."
+  },
+  {
+   "id": "MS30A-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity) (12-30 · MPM3D-SHEAR-1230)",
+   "opened_in": "docs/reviews/agy_review_mpm3d_shear_20261230.md",
+   "title": "전단 도구: 단계 A 에 들어선 직후 이동 평균 40 장면의 지연으로 하중이 더 꺼짐 (Antigravity 표지)",
+   "note": "읽는 조건에 '처음 40 장면 뒤부터' 를 넣는다 (대조표 §2).  닫는 조건 = 카드에서 첫 50 장면의 하중을 보는 것."
   }
  ]
 }

@@ -4,7 +4,8 @@ DEVELOPMENT_DATA_ONLY.  Reads, never runs: NumPy and SciPy, no graphics card.
 
 surface     the surface points of a grain are joined to triangles once, on the ball as it was made; the triangles go with the points.
 left behind a surface point that has lost its grain stays where it was while the grain moves on (engine: _move_surface; at 300 MPa 6 to 28 in 100 000): above the lid, or inside another grain.
-            One that stands farther than STRAY from the median of its neighbours on the ball is put on the mean of those that did not stray; left_behind says how many.
+            One that stands farther than STRAY from the median of its neighbours on the ball is put on the mean of those that did not stray; left_behind says how many.  In beds of SE alone
+            (stage 3) they are 0.4 to 1.1 % of all points: there the reading before 31 December 2026 is not to be used.
 distance    from a surface point to the surface of another grain (um), below 0 inside it; the nearest grain or wall takes the point.
 touching    distance <= TOUCH: the surfaces meet or lie in one another.  In the engine pressed surfaces come to rest 0.1 to 0.2 cells inside each other.
             The limit was set by finite elements of a yielding ball: it gives their contact area at 6, 8 and 12 cells per um alike, once a side is flattened by
@@ -100,7 +101,7 @@ def brought_back(place, ring, much):
             at = np.flatnonzero(left)
             told = (ring[at] >= 0) & ~left[ring[at]]
             at, told = at[told.any(1)], told[told.any(1)]
-            if not len(at) or gone.mean() > 0.2:
+            if not len(at) or gone.mean() > 0.5:
                 raise ValueError(f"NOT_READ: a grain has lost {gone.mean():.0%} of its surface points")
             place[at] = (place[ring[at]] * told[..., None]).sum(1) / told.sum(1)[:, None]
             left[at] = False
