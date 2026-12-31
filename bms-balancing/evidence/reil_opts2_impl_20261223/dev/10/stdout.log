@@ -1,0 +1,10 @@
+direct_refuses rc 0 · 1 passed in 541.41s (0:09:01) · 543 s 
+facts_pinned rc 0 · 1 passed in 361.80s (0:06:01) · 363 s 
+copies rc 0 · 1 passed in 1019.21s (0:16:59) · 1021 s 
+longer_refuses rc 0 · 1 passed in 1087.91s (0:18:07) · 1089 s 
+facts_diverging rc 0 · 1 passed in 1141.49s (0:19:01) · 1143 s 
+full_accepted rc 0 · 5 passed in 95.51s (0:01:35) · 98 s 
+direct_accepts rc 0 · 2 passed in 199.96s (0:03:19) · 201 s 
+longer_accepts rc 0 · 1 passed in 400.73s (0:06:40) · 402 s 
+full_refused rc 1 · 2 failed, 1 passed in 305.07s (0:05:05) · 307 s 
+모두 1328 s

@@ -1,0 +1,27 @@
+FF.                                                                      [100%]C4A_CALLCOUNT {"stage": "RED", "ok": true, "calls": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/dev/10/full_refused_calls/CALLS_RED_A.json"}
+
+=================================== FAILURES ===================================
+_______________ test_f8_the_judge_refuses_full_size_records[a2] ________________
+tests/test_reil_c4a_opts2.py:2737: in test_f8_the_judge_refuses_full_size_records
+    assert (answers["보류"], answers["거부"], wrong) == (held, n - held, [])
+E   assert (6, 44, []) == (5, 45, [])
+E     
+E     At index 0 diff: 6 != 5
+E     Use -v to get more diff
+______________ test_f8_the_judge_refuses_full_size_records[later] ______________
+tests/test_reil_c4a_opts2.py:2737: in test_f8_the_judge_refuses_full_size_records
+    assert (answers["보류"], answers["거부"], wrong) == (held, n - held, [])
+E   assert (7, 43, []) == (8, 42, [])
+E     
+E     At index 0 diff: 7 != 8
+E     Use -v to get more diff
+============================= slowest 12 durations =============================
+167.24s call     tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]
+119.05s call     tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a2]
+17.78s call     tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a1]
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[a2]
+FAILED tests/test_reil_c4a_opts2.py::test_f8_the_judge_refuses_full_size_records[later]
+2 failed, 1 passed in 305.07s (0:05:05)

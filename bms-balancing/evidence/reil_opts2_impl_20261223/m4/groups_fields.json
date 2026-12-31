@@ -1,0 +1,82 @@
+{
+ "longer_fields": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_on_a_longer_table[fields]"
+  ]
+ },
+ "fields_STORE_A": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[STORE_A]"
+  ]
+ },
+ "fields_ROWS_A": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[ROWS_A]"
+  ]
+ },
+ "fields_SUPERVISOR_A": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[SUPERVISOR_A]"
+  ]
+ },
+ "fields_HEADER": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[HEADER]"
+  ]
+ },
+ "fields_IDENTITY": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[IDENTITY]"
+  ]
+ },
+ "fields_COUNTS": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[COUNTS]"
+  ]
+ },
+ "fields_ROW_INTEGRITY_A": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[ROW_INTEGRITY_A]"
+  ]
+ },
+ "fields_WARNINGS": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[WARNINGS]"
+  ]
+ },
+ "fields_RULE_A": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RULE_A]"
+  ]
+ },
+ "fields_RESOURCES": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RESOURCES]"
+  ]
+ },
+ "fields_OPERATION": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[OPERATION]"
+  ]
+ },
+ "fields_END_RECORD": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[END_RECORD]"
+  ]
+ },
+ "fields_RUN_A": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[RUN_A]"
+  ]
+ },
+ "fields_META": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[META]"
+  ]
+ },
+ "fields_PRECHECK": {
+  "counted": [
+   "tests/test_reil_c4a_opts2.py::test_t05_judge_one_field_changes[PRECHECK]"
+  ]
+ }
+}
