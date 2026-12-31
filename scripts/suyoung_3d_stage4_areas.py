@@ -1,10 +1,12 @@
-"""Contact area, coverage and direction of contact of the beds of stage 4, from the states that lie on the server (end of the hold).  DEVELOPMENT_DATA_ONLY: no line of the
-registration is read with it.  What for: how far the area of the contacts depends on the grid (8, 12 and 14 cells of the same beds) before stage 5 compares it between its arms.
+"""Contact area, coverage and direction of contact of the beds of stage 4, and how well ions and electrons get through them, from the states that lie on the server (end of the hold).
+DEVELOPMENT_DATA_ONLY: no line of the registration is read with it.  What for: how far these values depend on the grid (8, 12 and 14 cells of the same beds) before stage 5 compares them
+between its arms.
 
-    python suyoung_3d_stage4_areas.py RUN_FOLDER OUT.json      # one process, no graphics card, nothing in RUN_FOLDER is written; runs already in OUT.json are not read again
+    python suyoung_3d_stage4_areas.py RUN_FOLDER OUT.json      # one process, no graphics card, nothing in RUN_FOLDER is written; what is already in OUT.json is not read again
 
 RUN_FOLDER/plan.json (runs, box, packs), out/beds/<run>.part<n>.state_end_hold.npz (mx, host), out/marks/<pack>_c<cells>_<shift>.npy (the surface points as made: the grains one after
-another, active material first).  Reader: suyoung_3d_contact_area.py beside this file."""
+another, active material first).  First the contacts of all beds (a minute each), then the flow of ions and electrons (long): what is there after each bed stays.
+Readers beside this file: suyoung_3d_contact_area.py, suyoung_3d_transport.py."""
 import json
 import math
 from pathlib import Path
@@ -16,9 +18,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import suyoung_3d_contact_area as A  # noqa: E402
+import suyoung_3d_transport as T  # noqa: E402
 
 LIMITS = (0.0, 0.05, 0.1, 0.25)                                                     # cells
 BANDS_UM = (0.05, 0.1)                                                               # surfaces nearer than this look closed in a picture of that sharpness; not a contact
+VOXEL_UM, BOUNDARIES_UM = 0.0625, (0.0, 1.5)                                          # the same voxels for every grid; a boundary of 0.05 Ohm cm2 at 3 mS/cm (docs/design_basis.md T2c)
 FLOOR_UM = 0.5                                                                       # what lies under the floor (suyoung_3d_am_benchmark.compute_z_floor_base_cells)
 
 
@@ -48,8 +52,8 @@ def states(run):
     return out
 
 
-def one(run, spec, file, plan):
-    """The reading of one state."""
+def opened(run, spec, file, plan):
+    """What the two readers ask for, of one state."""
     box, pack = plan["box"], plan["packs"][spec["pack"]]
     cells, lx = float(spec["cells"]), float(box["lx_um"])
     marks = np.load(run / "out" / "marks" / ("_".join([spec["pack"], f"c{spec['cells']}", *(f"{q:g}" for q in spec["shift"])]) + ".npy"))
@@ -63,19 +67,37 @@ def one(run, spec, file, plan):
     points, lid = (mx - [0.0, 0.0, floor]) * lx, (z_lid - floor) * lx
     if not (-0.5 / cells < points[:, 2].min() < 0.5 / cells and lid - 0.5 / cells < points[:, 2].max() < lid + 0.5 / cells):
         raise SystemExit(f"FLOOR_OR_LID_ELSEWHERE: {points[:, 2].min():.3f} .. {points[:, 2].max():.3f} um, lid {lid:.3f}")
-    t = time.time()
-    g = A.read(points, body, is_am, np.vstack([A.directions(k) for k in np.bincount(body)]), radius, (lx, float(box["ly_um"])), 1.0 / cells, floor_um=0.0, lid_um=lid, also=LIMITS + tuple(q * cells for q in BANDS_UM))
+    return dict(points_um=points, body=body, is_am=is_am, made=np.vstack([A.directions(k) for k in np.bincount(body)]), radius_um=radius, sides_um=(lx, float(box["ly_um"])), cell_um=1.0 / cells, floor_um=0.0, lid_um=lid)
+
+
+def one(run, spec, file, plan):
+    """The contacts of one state."""
+    t, given, cells = time.time(), opened(run, spec, file, plan), float(spec["cells"])
+    g, lid = A.read(**given, also=LIMITS + tuple(q * cells for q in BANDS_UM)), given["lid_um"]
     am, off = [q for q in g["grains"] if q["kind"] == "AM"], lambda n: None if n is None else [n[0][0], n[1][1], n[2][2], n[0][2], n[1][2], n[0][1]]
     return dict(label=A.LABEL, physics_result=False, run=spec["run"], cells=spec["cells"], state=file.name, height_um=lid, touch_cells=g["touch_cells"], deep_points=g["deep_points"], coverage=g["coverage"], coverage_of_grains=[q["coverage"] for q in am],
                 free_am_um2=sum(A.free(q) for q in am), area_um2=g["area_um2"], area_at_um2={f"{q:g}": g["area_at_um2"][f"{q:g}"] for q in LIMITS}, area_nearer_than_um2={f"{q:g} um": g["area_at_um2"][f"{q * cells:g}"] for q in BANDS_UM}, contacts=g["contacts"], surface_um2=g["surface_um2"],
                 normals_xx_yy_zz_xz_yz_xy={k: off(v) for k, v in g["normals"].items()}, centres_xx_yy_zz_xz_yz_xy={k: off(v) for k, v in g["centres"].items()},
-                at_walls_um2={k: sum(q[f"touches_{k}_um2"] for q in g["grains"]) for k in ("floor", "lid")}, points=len(points), seconds=round(time.time() - t, 1))
+                at_walls_um2={k: sum(q[f"touches_{k}_um2"] for q in g["grains"]) for k in ("floor", "lid")}, points=len(given["body"]), seconds=round(time.time() - t, 1))
+
+
+def flow(run, spec, file, plan):
+    """How well ions (SE) and electrons (AM) get through one state."""
+    t, given = time.time(), opened(run, spec, file, plan)
+    q = T.read(**given, voxel=VOXEL_UM / given["cell_um"], boundaries_um=BOUNDARIES_UM, axes="xyz", contacts=A.read(**given))
+    return dict(q, state=file.name, seconds=round(time.time() - t, 1))
 
 
 def main(run, target):
     run, target = Path(run), Path(target)
     plan, done = json.loads((run / "plan.json").read_text()), json.loads(target.read_text()) if target.is_file() else {}
-    for name, (spec, file) in states(run).items():
+
+    def kept():
+        beside = target.with_name(target.name + ".tmp")
+        beside.write_text(json.dumps(done, indent=1))
+        beside.replace(target)
+    there = states(run)
+    for name, (spec, file) in there.items():
         if name in done and done[name]["state"] == file.name and "not_read" not in done[name]:
             continue
         try:
@@ -83,15 +105,26 @@ def main(run, target):
         except (Exception, SystemExit) as why:                                       # the others are read all the same; this one is tried again the next time
             q = dict(run=name, state=file.name, not_read=f"{type(why).__name__}: {why}")
         done[name] = q
-        beside = target.with_name(target.name + ".tmp")
-        beside.write_text(json.dumps(done, indent=1))
-        beside.replace(target)
+        kept()
         if "not_read" in q:
             print(f"{name}: ⛔ 읽지 못함 — {q['not_read']}", flush=True)
             continue
         k = q["area_um2"]
         print(f"{name}: 피복 {100 * q['coverage']:.2f} % · 넓이 AM-SE {k['AM-SE']:.1f} · SE-SE {k['SE-SE']:.1f} · AM-AM {k['AM-AM']:.2f} um2 · {q['seconds']:.0f} s", flush=True)
-    print(f"READ {sum('not_read' not in q for q in done.values())} of {len(done)} · {target}")
+    print(f"READ {sum('not_read' not in q for q in done.values())} of {len(done)} · {target}", flush=True)
+    for name, (spec, file) in there.items():
+        if "not_read" in done[name] or done[name].get("flow", {}).get("state") == file.name:
+            continue
+        try:
+            q = flow(run, spec, file, plan)
+        except (Exception, SystemExit) as why:
+            print(f"{name}: ⛔ 전도도를 읽지 못함 — {type(why).__name__}: {why}", flush=True)
+            continue
+        done[name]["flow"] = q
+        kept()
+        ion, electron = (q["carriers"][k]["answers"][0] if q["carriers"][k]["answers"] else {} for k in ("SE", "AM"))
+        print(f"{name}: 이온 {ion.get('f_z', 0):.4f} 배 (수송 tortuosity {ion.get('tortuosity_z') or 0:.2f}) · 전자 {electron.get('f_z', 0):.4f} 배 · {q['seconds']:.0f} s", flush=True)
+    print(f"FLOW {sum('flow' in q for q in done.values())} of {len(done)} · {target}", flush=True)
 
 
 if __name__ == "__main__":

@@ -400,6 +400,8 @@ class Stage4(unittest.TestCase):
         plan = dict(box=dict(lx_um=lx, ly_um=lx, d_am_um=2 * AM, d_se_um=2 * SE), packs=dict(s1=dict(n_am=1, n_se=2)),
                     walk=dict(runs=[dict(run="s1_c8_x", pack="s1", cells=cells, shift=[0.5, 0]), dict(run="s1_c8", pack="s1", cells=cells, shift=[0, 0])]))
         (run / "plan.json").write_text(json.dumps(plan))
+        was, Q.VOXEL_UM = Q.VOXEL_UM, 0.25                                                    # coarse: whether the flow is read, not how well
+        self.addCleanup(setattr, Q, "VOXEL_UM", was)
         return Q, run, now, plan
 
     def test_the_states_of_stage_4(self):
@@ -419,6 +421,12 @@ class Stage4(unittest.TestCase):
             Q.main(run, run / "areas.json")                                                     # what is there is not read again
             self.assertEqual(before, (run / "areas.json").read_text())
             self.assertEqual(q["deep_points"], 0)
+            self.assertEqual((q["flow"]["state"], q["flow"]["voxels"]), (q["state"], [80, 80, 24]))
+            ion, electron = q["flow"]["carriers"]["SE"], q["flow"]["carriers"]["AM"]
+            self.assertEqual((ion["answers"][0]["f_z"], len(ion["answers"])), (0.0, 2))                     # two SE balls that lead nowhere, one AM ball between floor and lid
+            self.assertGreater(electron["answers"][0]["f_z"], 0.0)
+            self.assertAlmostEqual(electron["part"], 4 / 3 * math.pi * AM ** 3 / (20 * 20 * 6), delta=0.002)
+            self.assertEqual(Q.VOXEL_UM * 4, 1.0)
 
     def test_a_state_that_cannot_be_read_does_not_stop_the_others(self):
         """It is listed with the reason, and tried again the next time."""
@@ -493,7 +501,7 @@ def mutants():
             raise SystemExit(f"the text for the fault '{name}' is not in the reader: {was}")
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "suyoung_3d_contact_area.py").write_text(source.replace(was, now))
-            for beside in (Path(__file__).name, "suyoung_3d_stage4_areas.py"):
+            for beside in (Path(__file__).name, "suyoung_3d_stage4_areas.py", "suyoung_3d_transport.py"):
                 (Path(d) / beside).write_text((HERE / beside).read_text())
             out = subprocess.run([sys.executable, "-B", str(Path(d) / Path(__file__).name)], capture_output=True, text=True, env={**os.environ, "AREA_REPO": str(HERE.parent)})
         red = out.returncode != 0

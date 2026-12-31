@@ -94,11 +94,15 @@ class Skin:
 
     def distance(self, p, reach):
         """From places p to this surface (um), below 0 inside; inf where no point of it lies within reach."""
-        out = np.full(len(p), np.inf)
+        return self.nearest(p, reach)[0]
+
+    def nearest(self, p, reach):
+        """The same, and which way is out where the surface lies nearest."""
+        out, facing = np.full(len(p), np.inf), np.zeros((len(p), 3))
         d, near = self.tree.query(p, k=3, distance_upper_bound=reach)
         at = np.flatnonzero(np.isfinite(d[:, 0]))
         if not len(at):
-            return out
+            return out, facing
         near = np.where(np.isfinite(d[at]), near[at], near[at][:, :1])
         fan = self.mesh.fan[near].reshape(len(at), -1)
         fan = np.where(fan < 0, fan[:, :1], fan)
@@ -112,8 +116,8 @@ class Skin:
         take = np.arange(len(at)), best
         share = np.stack([1.0 - v - w, v, w], -1)[take]
         outwards = (share[..., None] * self.normal[corner[take]]).sum(1)
-        out[at] = signed(size[take], (away[take] * outwards).sum(1) < 0.0)
-        return out
+        out[at], facing[at] = signed(size[take], (away[take] * outwards).sum(1) < 0.0), outwards
+        return out, facing
 
 
 def signed(far, inside):
@@ -255,8 +259,14 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
 
 
 def of_engine(bed, mx, z_lid, **more):
-    """The same reading of a bed of the engine (bed: its Bed) in a state of it: mx, z_lid as the state has them (box units).  Bodies without curvature (the thin plates of the shear
-    tool) are walls: the floor is then the upper face of the lower one, the lid the lower face of the upper one."""
+    """The same reading of a bed of the engine (bed: its Bed) in a state of it: mx, z_lid as the state has them (box units)."""
+    balls, given = balls_of(bed, mx, z_lid)
+    return dict(read(**given, **more), bodies=balls.tolist(), floor_um=given["floor_um"], lid_um=given["lid_um"])
+
+
+def balls_of(bed, mx, z_lid):
+    """(numbers of the bodies that are grains, what read() asks for).  Bodies without curvature (the thin plates of the shear tool) are walls: the floor is then the upper face of the
+    lower one, the lid the lower face of the upper one."""
     um, body, z_floor = bed.lx_um, np.asarray(bed.mbody), bed.z_floor
     if not (np.diff(body) >= 0).all():
         raise ValueError("NOT_READ: the surface points of a grain do not lie together")
@@ -273,9 +283,8 @@ def of_engine(bed, mx, z_lid, **more):
     new[balls] = np.arange(len(balls))
     many = np.bincount(new[body[keep]], minlength=len(balls))
     is_am = np.array([bed.materials[m].name == "AM" for m in np.asarray(bed.body_material)[balls]])
-    out = read(points[keep], new[body[keep]], is_am, np.vstack([directions(k) for k in many]), um / np.asarray(bed.body_curvature)[balls], (bed.lx_um, bed.ly_um), bed.dx * um, floor_um=floor,
-               lid_um=lid, **more)
-    return dict(out, bodies=balls.tolist(), floor_um=floor, lid_um=lid)
+    return balls, dict(points_um=points[keep], body=new[body[keep]], is_am=is_am, made=np.vstack([directions(k) for k in many]), radius_um=um / np.asarray(bed.body_curvature)[balls],
+                       sides_um=(bed.lx_um, bed.ly_um), cell_um=bed.dx * um, floor_um=floor, lid_um=lid)
 
 
 def free(g):
