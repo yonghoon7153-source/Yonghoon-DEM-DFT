@@ -1,0 +1,176 @@
+================================================================================
+PART 1: EXACT RULE / SPEC CONSTANTS AUDIT (Q1)
+================================================================================
+Card rule == R.RULE: True
+d0.machine.rule == R.RULE: True
+SET1 rule == R.RULE: True
+SET2 rule == R.RULE: True
+d1.machine: {"report": ["E1", "B_per_bond", "E_broken"], "onset": "conditional_score", "rate": "1/k = 1/k+ + (1 + k-/k+)/k_c", "salts": "separate", "lam_out_eV": [0.5, 1.0], "combinations": 24, "order_V": 0.15, "t1_species": ["ec", "fec", "emc"], "t1_limit_eV": 0.05, "ts": {"imag_modes": 1, "na_spin_max": 0.5, "molecule_spin_min": 0.8, "stretch_share_min": 0.2}, "ec_na_li": {"stage1": "record_only", "stage2": "stop"}, "supplement": {"dfdmc": "FCOC(=O)OCF", "tfdmc": "FC(F)OC(=O)OCF"}}
+M.RULE2: {"share": 0.2, "also": 0.5, "graph": 1.3, "new": 1.15, "t1_eV": 0.05, "hf_same": 0.0002, "T": 298.15, "push": 0.2, "order": 0.15, "pairs": 6}
+
+Species in SET1 (20) & SET2 (10) — checking 'same', 'bonds', 'core', 'cc':
+  [SET1] g0_fec       cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] g0_mfdmc     cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] g0_dfdmc     cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] g0_tfdmc     cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] na_ec        cat=Na   core=True  cc=True  carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET1] na_fec       cat=Na   core=True  cc=True  carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] na_pc        cat=Na   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET1] na_emc       cat=Na   core=True  cc=True  carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET1] na_dmc       cat=Na   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET1] na_vc        cat=Na   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET1] na2_pf6      cat=Na   core=True  cc=False carb=False bonds=['f1', 'f2', 'f3', 'f4', 'f5', 'f6'] same={}
+  [SET1] na3_pf6_2    cat=Na   core=True  cc=False carb=False bonds=['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10', 'f11', 'f12'] same={}
+  [SET1] li_ec        cat=Li   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET1] li_fec       cat=Li   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] bare_ec      cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET1] bare_fec     cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET1] bare_pc      cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET1] bare_emc     cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET1] bare_dmc     cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET1] bare_vc      cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET2] g0r_dfdmc    cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f', 'f2'] same={}
+  [SET2] g0r_tfdmc    cat=None core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f', 'f2', 'f3'] same={}
+  [SET2] li_ec        cat=Li   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET2] na_vc        cat=Na   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET2] na_fec       cat=Na   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET2] li_fec       cat=Li   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+  [SET2] na3_pf6_2    cat=Na   core=True  cc=False carb=False bonds=['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10', 'f11', 'f12'] same={}
+  [SET2] na_emc       cat=Na   core=True  cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={}
+  [SET2] na_ec_a      cat=Na   core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2'] same={'c2': 'c1', 'e2': 'e1'}
+  [SET2] na_fec_a     cat=Na   core=False cc=False carb=True bonds=['c1', 'e1', 'c2', 'e2', 'f'] same={}
+
+Note on symmetric species 'same': na_ec={'c2': 'c1', 'e2': 'e1'}, na_vc={'c2': 'c1', 'e2': 'e1'}, na_dmc={}
+
+================================================================================
+PART 2: COMBINATION COUNT & MATH AUDIT (Q4)
+================================================================================
+len(M.CASES) = 48
+FUN=('v', 'm') (2) x EPS=('30', '10', '65') (3) x lam_out=[0.5, 1.0] (2) x lam_out=[0.5, 1.0] (2) x k0=[1.0, 0.01] (2) = 48
+E1 keys per pair: 2 FUN x 3 EPS = 6
+B keys per pair:  2 FUN x 3 EPS = 6
+
+Q4(i) lam_in audit with different lowest b conformer in v vs m AND full-basis triggered:
+  Selected b structure: v=x__b1, m=x__b2
+  온전한_기저 (full basis active): True
+  num['λ_안'] = 0.800000 eV (SINGLE scalar; from v 30 core-basis of x__b1 ONLY!)
+  M06-2X's lowest b (x__b2) has lam=1.60 eV, IGNORED; full-basis vf shift (+0.08 eV) IGNORED in λ_안!
+  Notice also: num['끊긴_뒤'] when 온전한_기저=True -> {'v': {'c1': -0.73}, 'm': {'c1': -0.73}} (wait: fake_table put vf/mf on o:c1, let's check WITHOUT vf/mf on o:c1!)
+  When o:c1 lacks vf/mf (as Pool.need() NEVER runs vf/mf for o:) & wide=True: 끊긴_뒤={'v': {}, 'm': {}}, 모자람=[]
+
+Q4(ii) Redundancy of lam_out=0.5 vs 1.0 across barrier B (E1=0.0 V, lam_in=0.9 eV, 1 bond):
+   B (eV) | k0=1.0: U(0.5)     U(1.0)  diff(0.5-1.0) | k0=0.01: U(0.5)     U(1.0)  diff(0.5-1.0)
+     0.00 |        +0.6580    +0.4983       +0.15963 |         +0.8110    +0.6790       +0.13203
+     0.10 |        +0.6370    +0.4982       +0.13873 |         +0.7679    +0.6781       +0.08975
+     0.20 |        +0.5554    +0.4946       +0.06081 |         +0.6747    +0.6554       +0.01939
+     0.30 |        +0.4567    +0.4479       +0.00882 |         +0.5751    +0.5734       +0.00171
+     0.40 |        +0.3568    +0.3560       +0.00087 |         +0.4752    +0.4750       +0.00014
+     0.50 |        +0.2568    +0.2567       +0.00009 |         +0.3752    +0.3751       +0.00001
+     0.55 |        +0.2068    +0.2068       +0.00003 |         +0.3252    +0.3252       +0.00000
+     0.60 |        +0.1568    +0.1568       +0.00001 |         +0.2752    +0.2752       +0.00000
+     0.65 |        +0.1064    +0.1064       +0.00000 |         +0.2252    +0.2252       +0.00000
+     0.70 |        +0.0539    +0.0539       +0.00000 |         +0.1751    +0.1751       +0.00000
+     0.74 |        -0.0020    -0.0020       +0.00000 |         +0.1350    +0.1350       +0.00000
+     0.76 |           None       None            N/A |         +0.1149    +0.1149       +0.00000
+     0.80 |           None       None            N/A |         +0.0737    +0.0737       +0.00000
+     0.85 |           None       None            N/A |         +0.0131    +0.0131       +0.00000
+     0.88 |           None       None            N/A |            None       None            N/A
+
+Q4(iii) Inverted region & onset() peak check:
+  lam=0.02 B=0.75000: rate(lo=-lam)=0.894429, max_rate=1.304760 at g=-0.2180 (onset returns None)
+  lam=0.02 B=0.75680: rate(lo=-lam)=0.686439, max_rate=1.001363 at g=-0.2190 (onset returns None)
+  lam=0.02 B=0.75684: rate(lo=-lam)=0.685371, max_rate=0.999805 at g=-0.2190 (onset returns None)
+  lam=0.02 B=0.75690: rate(lo=-lam)=0.683772, max_rate=0.997473 at g=-0.2190 (onset returns None)
+  lam=0.02 B=0.75750: rate(lo=-lam)=0.667989, max_rate=0.974450 at g=-0.2190 (onset returns None)
+  lam=0.05 B=0.75000: rate(lo=-lam)=1.141972, max_rate=1.305002 at g=-0.2490 (onset returns -0.030501548847359353)
+  lam=0.05 B=0.75680: rate(lo=-lam)=0.876419, max_rate=1.001538 at g=-0.2490 (onset returns None)
+  lam=0.05 B=0.75684: rate(lo=-lam)=0.875056, max_rate=0.999980 at g=-0.2490 (onset returns None)
+  lam=0.05 B=0.75690: rate(lo=-lam)=0.873014, max_rate=0.997647 at g=-0.2490 (onset returns None)
+  lam=0.05 B=0.75750: rate(lo=-lam)=0.852863, max_rate=0.974619 at g=-0.2490 (onset returns None)
+  lam=0.10 B=0.75000: rate(lo=-lam)=1.278990, max_rate=1.305071 at g=-0.2990 (onset returns -0.03050154884736859)
+  lam=0.10 B=0.75680: rate(lo=-lam)=0.981575, max_rate=1.001591 at g=-0.2990 (onset returns None)
+  lam=0.10 B=0.75684: rate(lo=-lam)=0.980048, max_rate=1.000033 at g=-0.2990 (onset returns None)
+  lam=0.10 B=0.75690: rate(lo=-lam)=0.977761, max_rate=0.997700 at g=-0.2990 (onset returns None)
+  lam=0.10 B=0.75750: rate(lo=-lam)=0.955192, max_rate=0.974671 at g=-0.2990 (onset returns None)
+  lam=0.20 B=0.75684: rate(lo=-lam)=0.999625, max_rate=1.000041 at g=-0.3990 (onset returns None)
+
+Q4(iii) Check M (mean > 0.15 V) in pair():
+  Test equal-lam mean > 0.15 while asym (1.0, 0.5) mean ~ 0.03 V:
+  na_ec ↔ na_fec 점수: {"판정": "뒤가 높다", "차": {"0.5": -0.19000000000000006, "1.0": -0.19000000000000017}, "범위": [-0.34562168143266236, -0.03437831856733786]}
+
+  Test k0=1.0 vs k0=0.01 mean (same E1=0.10, B_fec=0.20 vs B_ec=0.65):
+    k0=1.0  (lam_out=0.5): diff = +0.4487 V
+    k0=0.01 (lam_out=0.5): diff = +0.4494 V
+    na_ec ↔ na_fec 점수: {"판정": "뒤가 높다", "차": {"0.5": -0.4486986540634308, "1.0": -0.3878945885460899}, "범위": [-0.44937031412493483, -0.3878908227837957]}
+
+================================================================================
+PART 3: Q8 & Q9 — ALL-ON-HOLD RISK & ASYMMETRIC PENALTY QUANTIFICATION
+================================================================================
+Asymmetric (λ_X=1.0, λ_Y=0.5) penalty = U(E1, λ_in+0.5, B) - U(E1, λ_in+1.0, B) [V]:
+  lam_in | B=0.05 B=0.20 B=0.35 B=0.50 B=0.60 B=0.70
+    0.50 | +0.0701 +0.0033 +0.0001 +0.0000 +0.0000 +0.0000
+    0.70 | +0.1180 +0.0165 +0.0004 +0.0000 +0.0000 +0.0000
+    0.90 | +0.1556 +0.0608 +0.0028 +0.0001 +0.0000 +0.0000
+    1.10 | +0.1789 +0.1281 +0.0167 +0.0006 +0.0001 +0.0000
+    1.30 | +0.1956 +0.1836 +0.0699 +0.0042 +0.0005 +0.0001
+    1.50 | +0.2096 +0.2086 +0.1489 +0.0262 +0.0035 +0.0005
+
+Same asymmetric penalty at k0 = 0.01 s⁻¹ [V]:
+  lam_in | B=0.05 B=0.20 B=0.35 B=0.50 B=0.60 B=0.70 B=0.80
+    0.50 | +0.0366 +0.0008 +0.0000 +0.0000 +0.0000 +0.0000 +0.0000
+    0.70 | +0.0769 +0.0041 +0.0001 +0.0000 +0.0000 +0.0000 +0.0000
+    0.90 | +0.1202 +0.0194 +0.0005 +0.0000 +0.0000 +0.0000 +0.0000
+    1.10 | +0.1520 +0.0650 +0.0030 +0.0001 +0.0000 +0.0000 +0.0000
+    1.30 | +0.1723 +0.1286 +0.0172 +0.0006 +0.0001 +0.0000 +0.0000
+    1.50 | +0.1876 +0.1780 +0.0686 +0.0038 +0.0004 +0.0001 +0.0000
+
+Realistic 6-carbonate Stage-1 simulation (15 Na pairs) — checking E1, B, and Score verdicts:
+
+  Scenario: Baseline (reachable barriers)
+    전자를_받는_전위 : {'가르지 못한다': 3, '결정': 12}  winners(12)=['na_fec ↔ na_ec:앞이 높다', 'na_fec ↔ na_pc:앞이 높다', 'na_fec ↔ na_emc:앞이 높다', 'na_fec ↔ na_dmc:앞이 높다']...
+    끊기는_장벽    : {'결정': 9, '가르지 못한다': 6}  winners(9)=['na_fec ↔ na_vc:앞이 낮다', 'na_fec ↔ na_ec:앞이 낮다', 'na_fec ↔ na_pc:앞이 낮다', 'na_fec ↔ na_emc:앞이 낮다']...
+    점수        : {'결정': 12, '가르지 못한다': 3}  winners(12)=['na_fec ↔ na_vc:앞이 높다', 'na_fec ↔ na_ec:앞이 높다', 'na_fec ↔ na_pc:앞이 높다', 'na_fec ↔ na_emc:앞이 높다']...
+    [Detail FEC↔EC] E1={'판정': '앞이 높다', '차': 0.29000000000000004, '범위': [0.29000000000000004, 0.29000000000000004]} | B={'판정': '앞이 낮다', '차': -0.3, '범위': [-0.3, -0.3]} | Score={'판정': '앞이 높다', '차': {0.5: 0.5817648723268731, 1.0: 0.46364300558462973}, '범위': [0.46248865632254893, 0.5876889075023957]}
+
+  Scenario: High acyclic/VC barrier (DMC/EMC/VC ~ 0.78 eV -> 'not reached' at 1 s^-1)
+    전자를_받는_전위 : {'가르지 못한다': 3, '결정': 12}  winners(12)=['na_fec ↔ na_ec:앞이 높다', 'na_fec ↔ na_pc:앞이 높다', 'na_fec ↔ na_emc:앞이 높다', 'na_fec ↔ na_dmc:앞이 높다']...
+    끊기는_장벽    : {'결정': 11, '가르지 못한다': 4}  winners(11)=['na_fec ↔ na_vc:앞이 낮다', 'na_fec ↔ na_ec:앞이 낮다', 'na_fec ↔ na_pc:앞이 낮다', 'na_fec ↔ na_emc:앞이 낮다']...
+    점수        : {'보류': 12, '결정': 2, '가르지 못한다': 1}  winners(2)=['na_fec ↔ na_ec:앞이 높다', 'na_fec ↔ na_pc:앞이 높다']
+    [Detail FEC↔EC] E1={'판정': '앞이 높다', '차': 0.29000000000000004, '범위': [0.29000000000000004, 0.29000000000000004]} | B={'판정': '앞이 낮다', '차': -0.3, '범위': [-0.3, -0.3]} | Score={'판정': '앞이 높다', '차': {0.5: 0.5817648723268731, 1.0: 0.46364300558462973}, '범위': [0.46248865632254893, 0.5876889075023957]}
+
+  Scenario: Realistic DFT spread (m vs v differ by ±0.08 V, eps 10/65 shift ±0.05 V)
+    전자를_받는_전위 : {'가르지 못한다': 3, '결정': 12}  winners(12)=['na_fec ↔ na_ec:앞이 높다', 'na_fec ↔ na_pc:앞이 높다', 'na_fec ↔ na_emc:앞이 높다', 'na_fec ↔ na_dmc:앞이 높다']...
+    끊기는_장벽    : {'결정': 9, '가르지 못한다': 6}  winners(9)=['na_fec ↔ na_vc:앞이 낮다', 'na_fec ↔ na_ec:앞이 낮다', 'na_fec ↔ na_pc:앞이 낮다', 'na_fec ↔ na_emc:앞이 낮다']...
+    점수        : {'결정': 12, '가르지 못한다': 3}  winners(12)=['na_fec ↔ na_vc:앞이 높다', 'na_fec ↔ na_ec:앞이 높다', 'na_fec ↔ na_pc:앞이 높다', 'na_fec ↔ na_emc:앞이 높다']...
+    [Detail FEC↔EC] E1={'판정': '앞이 높다', '차': 0.255, '범위': [0.17999999999999994, 0.30999999999999983]} | B={'판정': '앞이 낮다', '차': -0.3000000000000001, '범위': [-0.3000000000000002, -0.2999999999999998]} | Score={'판정': '앞이 높다', '차': {0.5: 0.5467648723268732, 1.0: 0.42864300558462987}, '범위': [0.35248865632254917, 0.6076889075023955]}
+
+Exact barrier threshold B_max for 'not reached' (onset() is None):
+  1 equal bonds: k0=1.0 s^-1 -> B_max = 0.7568 eV (17.45 kcal/mol) | k0=0.01 -> 0.8752 eV (20.18 kcal/mol)
+  2 equal bonds: k0=1.0 s^-1 -> B_max = 0.7746 eV (17.86 kcal/mol) | k0=0.01 -> 0.8930 eV (20.59 kcal/mol)
+  4 equal bonds: k0=1.0 s^-1 -> B_max = 0.7925 eV (18.27 kcal/mol) | k0=0.01 -> 0.9108 eV (21.00 kcal/mol)
+  5 equal bonds: k0=1.0 s^-1 -> B_max = 0.7982 eV (18.41 kcal/mol) | k0=0.01 -> 0.9165 eV (21.14 kcal/mol)
+
+Debnath 2023 card quote: wB97X-V MAE/max = 1.88 / +3.74 kcal/mol = 0.082 / +0.162 eV!
+M06-2X-D3 card quote:    M06-2X-D3 MAE/err = 1.48 / -0.63 kcal/mol = 0.064 / -0.027 eV!
+G2 threshold = 0.10 eV (2.31 kcal/mol) across ALL 6 pairs (3 mols x {b, t}) for BOTH functionals simultaneously.
+If EITHER wB97X-V OR M06-2X misses ANY ONE of the 6 gas-phase pairs by > 0.10 eV -> ALL 15 Na pairs + Li pair go to HOLD!
+
+Minimum raw ΔE1 needed for Score verdict (same lam_in, both B=0.15 eV, identical across f & eps):
+  lam_in=0.7 eV: penalty(k0=1)=0.0442 V, penalty(k0=0.01)=0.0146 V -> min raw ΔE1 > 0.1500 V (even with ZERO functional/eps noise!)
+  lam_in=0.9 eV: penalty(k0=1)=0.1035 V, penalty(k0=0.01)=0.0499 V -> min raw ΔE1 > 0.1500 V (even with ZERO functional/eps noise!)
+  lam_in=1.0 eV: penalty(k0=1)=0.1344 V, penalty(k0=0.01)=0.0773 V -> min raw ΔE1 > 0.1500 V (even with ZERO functional/eps noise!)
+  lam_in=1.1 eV: penalty(k0=1)=0.1611 V, penalty(k0=0.01)=0.1069 V -> min raw ΔE1 > 0.1611 V (even with ZERO functional/eps noise!)
+  lam_in=1.3 eV: penalty(k0=1)=0.1934 V, penalty(k0=0.01)=0.1584 V -> min raw ΔE1 > 0.1934 V (even with ZERO functional/eps noise!)
+
+================================================================================
+PART 4: Q9 MONTE CARLO — PROBABILITY OF ALL-ON-HOLD ACROSS REALISTIC UNCERTAINTIES
+================================================================================
+  [Optimistic (low DFT/thermo error)]
+    P(G0 pass)=0.904 | P(G2_v pass)=0.594 | P(G2_m pass)=0.664 | P(G2 BOTH pass)=0.393 (vs >=1 pass=0.866)
+    ==> P(ALL 15 Na pairs HELD by G0 or G2 alone) = 0.647  (survival P = 0.353)
+  [Moderate (card / Debnath 2023 priors)]
+    P(G0 pass)=0.666 | P(G2_v pass)=0.285 | P(G2_m pass)=0.394 | P(G2 BOTH pass)=0.113 (vs >=1 pass=0.567)
+    ==> P(ALL 15 Na pairs HELD by G0 or G2 alone) = 0.924  (survival P = 0.076)
+  [Conservative (cyclic-vs-acyclic G2)]
+    P(G0 pass)=0.437 | P(G2_v pass)=0.155 | P(G2_m pass)=0.227 | P(G2 BOTH pass)=0.034 (vs >=1 pass=0.349)
+    ==> P(ALL 15 Na pairs HELD by G0 or G2 alone) = 0.985  (survival P = 0.015)

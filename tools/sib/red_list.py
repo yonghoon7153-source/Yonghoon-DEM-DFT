@@ -22,11 +22,12 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import red_job as J  # noqa: E402
 import red_orca as R  # noqa: E402
 
 Z, Refuse, load, dump, say = R.Z, R.Refuse, R.load, R.dump, R.say
 AMEND = "D-2026-12-30-sib-reduction-order-amend1"
-SOFT = {"scf", "noopt"}                                        # 그 계산만 못 낸 것 — 나머지는 잇는다 (판독이 '확인하지 못함' 으로 읽는다)
+SOFT = {"scf", "noopt"}                                        # 그 계산만 못 낸 것 — 나머지는 잇는다 (판독이 '모른다' 로 읽는다)
 COST = {"c3": 60, "c3t": 140, "x3": 6, "x4": 25, "fp": 25, "fm": 25}      # 어림한 비용의 비 (한 점 = 1 · 몫을 고르게 나누는 데만 쓴다)
 WORD = {"v": "ωB97X-V", "m": "M06-2X", "v10": "ωB97X-V · ε 10", "v65": "ωB97X-V · ε 65", "m10": "M06-2X · ε 10", "m65": "M06-2X · ε 65", "vf": "온전한 기저", "mf": "온전한 기저 · M06-2X", "vr": "온전한 기저 (궤도 이어받음)", "mr": "온전한 기저 · M06-2X (궤도 이어받음)",
         "lam": "꺾인 꼴의 +1", "vg": "기체 ωB97X-V", "mg": "기체 M06-2X", "x3": "MP2 삼중", "x4": "MP2 사중", "c3": "CCSD(T)", "c3t": "CCSD(T1)", "fp": "고비에서 앞으로", "fm": "고비에서 뒤로"}
@@ -89,33 +90,49 @@ class ListRunner(R.Runner):
         os.makedirs(work, exist_ok=True); self.lock()
 
     def look_at(self, name, lev, want, rec):
-        """끝난 잡 하나 — 계산이 됐나 (판, 입력, 끝맺음, 유전율, 에너지)."""
-        d = os.path.join(self.work, name); t = open(os.path.join(d, name + ".out"), encoding="utf-8", errors="replace").read(); p = Z.parse_out(t); r = {"ok": False, "why": [], "code": None, "state": None}
-        if Z.strip_added(open(os.path.join(d, name + ".inp"), encoding="ascii").read()) != want:
-            r.update(why=["실행한 입력이 봉인한 것과 다르다"], code="tampered"); return r
-        if p["version"] != Z.VERSION:
-            r.update(why=[f"ORCA 판이 {p['version']} (봉인 {Z.VERSION})"], code="version"); return r
-        if not p["normal"] or rec.get("rc", 0) != 0:
-            c, ko = Z.why_failed(t, p, rec.get("rc")); m = R.ABORT.search(t)
-            if m and c in ("unknown", "hessian"):
-                c, ko = "abort", f"ORCA 가 계산하다 스스로 꺼졌다 ({m[1].strip()[:40]})"
-            r.update(why=[ko], code=c); return r
-        e = re.search(r"^%cpcm epsilon ([\d.]+)", want, re.M); g = re.search(r"Epsilon\s+\.\.\.\s+([\d.]+)", t)
-        if e and (not p["solv"] or not g or abs(float(g[1]) - float(e[1])) > 0.05):
-            r.update(why=["용매나 유전율이 안 먹었다"], code="solvent"); return r
-        if p["E_last"] is None:
-            r.update(why=["에너지 줄이 없다"], code="scf"); return r
+        """끝난 잡 하나 — 판독기와 같은 자 (red_job.py) 로 증거와 계산이 됐는지를 본다. 상태는 안 본다."""
+        d = os.path.join(self.work, name); raw = open(os.path.join(d, name + ".out"), encoding="utf-8", errors="replace").read(); exe = open(os.path.join(d, name + ".inp"), encoding="ascii").read(); r = {"ok": False, "why": [], "code": None, "state": None}
+        L = want.split("\n"); k = next(i for i, ln in enumerate(L) if ln.startswith("* xyz")); q, m = map(int, L[k].split()[2:4]); a = [(f[0], [float(v) for v in f[1:4]]) for f in (ln.split() for ln in L[k + 1:L.index("*", k + 1)])]
+        s = {"atoms": [e for e, _ in a]}; x = {"kind": "sp", "mult": m}; t, why = J.one_run(raw); p = Z.parse_out(t); why += J.evidence(t, p, exe, want, lev, s, x, None if lev in J.PUSH else a)
+        if J.FULL.get(lev) and not name.endswith("_a") and p["normal"] and "INITIAL GUESS: MOREAD" not in t:
+            why.append("궤도를 이어받은 자취가 출력에 없다")
+        if not why and p["normal"] and m > 1 and lev != "lam" and len(J.spins(t, lev) or []) != len(a):
+            why.append("스핀 절을 못 읽었다")
+        if why:
+            r.update(why=why, code="evidence"); return r
+        w = J.technical(t, p, rec, lev)
+        if w:
+            r.update(why=[w[1]], code=w[0]); return r
         r["ok"] = True; return r
 
-    def do(self, name, lev, text, natoms, budget, big=False, keep=False):
-        """잡 하나를 돌리고 적는다. keep = 궤도 파일을 남긴다 (이어받을 계산이 끝날 때까지)."""
+    def do(self, name, lev, text, natoms, budget, big=False, keep=False, donor=None):
+        """잡 하나를 돌리고 적는다. keep = 궤도 파일을 남긴다 (이어받을 계산이 끝날 때까지) · donor = 그 궤도를 낸 앞 계산. 두 영수증에 궤도 파일의 지문을 남겨 판독기가 이어진 것을 확인한다."""
+        h = lambda n: R.sha(os.path.join(self.work, n, n + ".gbw")) if os.path.exists(os.path.join(self.work, n, n + ".gbw")) else None; given = h(donor) if donor else None
         rec = self.one(name, text, natoms, budget, big); r = self.look_at(name, lev, text, rec); g = os.path.join(self.work, name, name + ".gbw")
+        rec.update({"앞": donor, "앞_gbw_sha256": given} if donor else {}); rec.update({"gbw_sha256": h(name)} if keep else {})
         if keep and os.path.exists(g):
             os.rename(g, g + ".keep")
         self.after(name, rec, r)
         if keep and os.path.exists(g + ".keep"):
             os.rename(g + ".keep", g)
         return r, rec
+
+    def after(self, name, rec, r):
+        """영수증을 적고 화면에 알린다 — 실패한 출력의 꼬리에 에너지가 있을 수 있어 소수점 셋째 자리가 넘는 수는 가린다 (결과를 열기 전이다)."""
+        class Mask:
+            def __init__(self, o):
+                self.o = o
+
+            def write(self, w):
+                return self.o.write(re.sub(r"-?\d+\.\d{3,}", "…", w))
+
+            def flush(self):
+                self.o.flush()
+        o = sys.stdout; sys.stdout = Mask(o)
+        try:
+            super().after(name, rec, r)
+        finally:
+            sys.stdout = o
 
     def clean(self, name):
         g = os.path.join(self.work, name, name + ".gbw")
@@ -127,17 +144,16 @@ class ListRunner(R.Runner):
 
     def probe(self, budget, levs):
         """작은 라디칼 (금속 이온 + CO₂) 로 이 몫의 수준마다 하나 — 낱말을 ORCA 가 받는지 · 궤도를 이어받는 길이 되는지. → 멈출 까닭 또는 None."""
-        import red_read as M
         a = [("Na", [0.0, 0.0, 0.0]), ("O", [2.05, 1.12, 0.0]), ("C", [2.50, 0.0, 0.0]), ("O", [2.05, -1.12, 0.0])]
         for lv in levs:
-            n = f"probe.{lv}"; f = M.FULL.get(lv); q, m = (1, 1) if lv == "lam" else (0, 2); T = [(n, R.input_text(n, lv, q, m, a, lv not in M.FULL))]
+            n = f"probe.{lv}"; f = J.FULL.get(lv); q, m = (1, 1) if lv == "lam" else (0, 2); T = [(n, R.input_text(n, lv, q, m, a, lv not in J.FULL))]
             if f:
                 T = [(n + "_a", R.input_text(n + "_a", f, q, m, a)), (n, T[0][1].replace("%scf MaxIter 300 end", f'%moinp "../{n}_a/{n}_a.gbw"\n%scf MaxIter 300 end'))]
             for i, (k, t) in enumerate(T):
                 if Z.job_state(self.work, k)[0] == "done":
                     continue
-                r, _ = self.do(k, lv, t, 4, budget, big=lv[0] in "cx", keep=bool(f) and i == 0)
-                if not r["ok"] and not (lv in M.PUSH and r["code"] == "noopt"):
+                r, _ = self.do(k, lv, t, 4, budget, big=lv[0] in "cx", keep=bool(f) and i == 0, donor=n + "_a" if f and i else None)
+                if not r["ok"] and not (lv in J.PUSH and r["code"] == "noopt"):
                     return f"프로브 {k}: {r['why'][0]}"
             if f:
                 self.clean(n + "_a")
@@ -173,8 +189,8 @@ class ListRunner(R.Runner):
                     return self.stop(5, f"시간 상한 {cap_h:g} h 에 닿았다 (쓴 시간 {spent:.1f} h)")
                 if Z.disk_free_gb(self.work) < 5:
                     return self.stop(4, "디스크 여유가 5 GB 가 안 된다")
-                r, rec = self.do(k, j["lev"], self.sealed(k), j["natoms"], budget, j["big"], keep=first); spent += (rec.get("wall_s") or 0) / 3600
-                if r["ok"] or (j["lev"] in ("fp", "fm") and r["code"] == "noopt"):
+                r, rec = self.do(k, j["lev"], self.sealed(k), j["natoms"], budget, j["big"], keep=first, donor=None if first else j.get("first")); spent += (rec.get("wall_s") or 0) / 3600
+                if r["ok"]:
                     row_ = 0; continue
                 if r["code"] not in SOFT | R.TECH:
                     return self.stop(4, f"{k}: {' · '.join(r['why'])}")

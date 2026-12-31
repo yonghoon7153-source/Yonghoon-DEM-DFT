@@ -1,0 +1,82 @@
+================================================================================
+PART 1: ACTUAL RING GEOMETRY & ITEM 8 GRAPH/NEW-BOND AUDIT
+================================================================================
+  [SET1] g0_fec     (g0_fec__z1      ): total_bonds=10 in_table= 5 outside= 5 C=O=[1.1917] C-C=[1.5095] closest_nonbond=C1-C4(2.21A vs thr 1.75A, ratio=1.27)
+  [SET1] na_ec      (na_ec__p1       ): total_bonds=10 in_table= 4 outside= 6 C=O=[1.2132] C-C=[1.5166] closest_nonbond=C2-C5(2.24A vs thr 1.75A, ratio=1.28)
+  [SET1] na_fec     (na_fec__p1      ): total_bonds=10 in_table= 5 outside= 5 C=O=[1.2115] C-C=[1.5099] closest_nonbond=C2-C5(2.21A vs thr 1.75A, ratio=1.27)
+  [SET1] na_pc      (na_pc__p1       ): total_bonds=13 in_table= 4 outside= 9 C=O=[1.2104] C-C=[1.522, 1.4995] closest_nonbond=C2-C4(2.24A vs thr 1.75A, ratio=1.28)
+  [SET1] na_emc     (na_emc__p1      ): total_bonds=14 in_table= 4 outside=10 C=O=[1.2153] C-C=[1.497] closest_nonbond=C1-C3(2.33A vs thr 1.75A, ratio=1.33)
+  [SET1] na_dmc     (na_dmc__p1      ): total_bonds=11 in_table= 4 outside= 7 C=O=[1.2204] C-C=[] closest_nonbond=C3-C6(2.33A vs thr 1.75A, ratio=1.34)
+  [SET1] na_vc      (na_vc__p1       ): total_bonds= 8 in_table= 4 outside= 4 C=O=[1.2169] C-C=[1.32] closest_nonbond=C2-C4(2.16A vs thr 1.75A, ratio=1.24)
+  [SET1] na2_pf6    (na2_pf6__p1     ): total_bonds= 6 in_table= 6 outside= 0 C=O=[] C-C=[] closest_nonbond=F3-F5(2.26A vs thr 1.31A, ratio=1.73)
+  [SET1] na3_pf6_2  (na3_pf6_2__p1   ): total_bonds=12 in_table=12 outside= 0 C=O=[] C-C=[] closest_nonbond=F7-F8(2.27A vs thr 1.31A, ratio=1.73)
+  [SET2] g0r_dfdmc  (g0r_dfdmc__z1   ): total_bonds=11 in_table= 6 outside= 5 C=O=[1.1959] C-C=[] closest_nonbond=C1-C3(2.31A vs thr 1.75A, ratio=1.32)
+  [SET2] g0r_tfdmc  (g0r_tfdmc__z1   ): total_bonds=11 in_table= 7 outside= 4 C=O=[1.1948] C-C=[] closest_nonbond=C1-C4(2.28A vs thr 1.75A, ratio=1.31)
+  [SET2] na_vc      (na_vc__nt1_c2   ): total_bonds= 7 in_table= 4 outside= 4 C=O=[1.2274] C-C=[1.3264] closest_nonbond=C2-O6(1.86A vs thr 1.63A, ratio=1.14)
+  [SET2] na_fec     (na_fec__nt1_f   ): total_bonds= 9 in_table= 5 outside= 5 C=O=[1.2365] C-C=[1.4902] closest_nonbond=C5-F6(1.91A vs thr 1.53A, ratio=1.25)
+  [SET2] na3_pf6_2  (na3_pf6_2__nt1_f9): total_bonds=11 in_table=12 outside= 0 C=O=[] C-C=[] closest_nonbond=P10-F13(2.09A vs thr 1.89A, ratio=1.11)
+  [SET2] na_emc     (na_emc__np1     ): total_bonds=14 in_table= 4 outside=10 C=O=[1.2161] C-C=[1.4986] closest_nonbond=C1-C3(2.33A vs thr 1.75A, ratio=1.33)
+
+Item 8 metal-contact test (Na-F forming 1.85 Å NaF ion pair in na_fec t:f):
+  Na-F distance = 1.85 Å -> fit() bad=[], note={'몫': {'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.085, 'f': 0.928}}
+  na_ec b with C=O stretched 1.11x (1.347 Å): fit() bad=[]
+  na_ec b with C=O stretched 1.29x (1.565 Å): fit() bad=[]
+  na_ec b with C=O stretched 1.31x (1.589 Å): fit() bad=['표에 없는 결합이 바뀌었다 (O1–C2)']
+  na_vc C=C ref length = 1.3200 Å -> 1.30x reject threshold = 1.7160 Å
+
+================================================================================
+PART 2: COUPLED 5-MEMBERED RING TS DISPLACEMENT MODES & SHARE (ITEM 4)
+================================================================================
+
+  [na_ec] Coupled c1+e1 ring opening + C=O re-planarization + H7/H8 CH2 umbrella:
+    top=c1, W={'c1': 0.332, 'e1': 0.239, 'c2': 0.009, 'e2': 0.029}
+    fit() bad=[], note={'몫': {'c1': 0.332, 'e1': 0.239, 'c2': 0.009, 'e2': 0.029}, '함께': ['e1']}
+    largest-moving atom = H7 (|v|=0.583) -> push=0.20 Å gives Δr(c1) = +0.164 / -0.158 Å
+
+  [na_ec] e1 (O3-C4) ring opening with strong CH2 sp3->sp2 H7/H8 flattening:
+    top=e1, W={'c1': 0.014, 'e1': 0.299, 'c2': 0.051, 'e2': 0.005}
+    fit() bad=[], note={'몫': {'c1': 0.014, 'e1': 0.299, 'c2': 0.051, 'e2': 0.005}}
+    largest-moving atom = H7 (|v|=0.640) -> push=0.20 Å gives Δr(e1) = +0.132 / -0.132 Å
+
+  [na_fec] Concerted c2 + f cleavage (target c2 share ~0.55, f share ~0.45):
+    top=c2, W={'c1': 0.044, 'e1': 0.0, 'c2': 0.769, 'e2': 0.176, 'f': 0.627}
+    fit() bad=[], note={'몫': {'c1': 0.044, 'e1': 0.0, 'c2': 0.769, 'e2': 0.176, 'f': 0.627}, '함께': ['f']}
+    largest-moving atom = C2 (|v|=0.549) -> push=0.20 Å gives Δr(c2) = +0.396 / -0.396 Å
+
+  [na_vc] Concerted CO extrusion (c1 + c2 breaking symmetrically):
+    top=c1, W={'c1': 0.44, 'e1': 0.083, 'c2': 0.331, 'e2': 0.103}
+    fit() bad=[], note={'몫': {'c1': 0.44, 'e1': 0.083, 'c2': 0.331, 'e2': 0.103}, '함께': ['c2']}
+    largest-moving atom = O1 (|v|=0.439) -> push=0.20 Å gives Δr(c1) = +0.299 / -0.263 Å
+
+  [na_emc] PURE rigid O5-C6 cleavage (ethyl=7 atoms, rest=9 atoms, ZERO H-wag):
+    top=e2, W={'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.328}
+    fit() bad=[], note={'몫': {'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.328}}
+    largest-moving atom = C6 (|v|=0.358) -> push=0.20 Å gives Δr(e2) = +0.259 / -0.259 Å
+
+  [na_emc] O5-C6 cleavage + realistic α-CH2 pyramidal->planar H inversion (drops share < 0.20!):
+    top=e2, W={'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.204}
+    fit() bad=[], note={'몫': {'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.204}}
+    largest-moving atom = H11 (|v|=0.598) -> push=0.20 Å gives Δr(e2) = +0.096 / -0.096 Å
+
+  [na_emc] O5-C6 cleavage + 3.0x α-CH2 H inversion (FALSELY REJECTED by share < 0.20!):
+    top=e2, W={'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.181}
+    fit() bad=['떨림이 결합을 늘리지 않는다 (가장 큰 몫 0.18 · e2)'], note={'몫': {'c1': 0.0, 'e1': 0.0, 'c2': 0.0, 'e2': 0.181}}
+    largest-moving atom = H11 (|v|=0.623) -> push=0.20 Å gives Δr(e2) = +0.082 / -0.082 Å
+
+================================================================================
+PART 3: DIRECT red_read.py PUSH (ITEM 5) END-TO-END TESTS (Q5 a, b, c)
+================================================================================
+
+  Q5(a) Concerted c2+f broken on fp (o:c2+f), clean b on fm:
+    TS state=t:c2 | fp=(ok=True, 끝=o:c2+f) | fm=(ok=True, 끝=b) -> linked() = True
+
+  Q5(b) fp breaks outside C4-C5 & detaches Na; fm hits REALISTIC noopt (FLAT 360° carbonyl, 1.40x C=O, detached Na, corrupted CPCM!):
+    TS state=t:c2 | fp=(ok=True, 끝=o:c2+f) | fm=(ok=True, 끝=b) -> linked() = True
+    (Compare fit() on fp geom: (['금속 이온 Na0 이 산소나 F 에서 떨어져 있다 (5.40 Å)'], {'다른_결합': ['C4–C5']}))
+    (Compare fit() on fm geom: (['금속 이온 Na0 이 산소나 F 에서 떨어져 있다 (7.61 Å)', '표에 없는 결합이 바뀌었다 (O1–C2)'], {}); carbonyl angle=360.0°)
+
+  Q5(b) fp breaks c2+f BUT electron transferred to Na (Na spin=1.0, mol spin=0.0!):
+    TS state=t:c2 | fp=(ok=True, 끝=o:c2+f) | fm=(ok=True, 끝=b) -> linked() = True
+
+  Q5(c) Salt na2_pf6 has no bound b -> fm relaxes to unbroken geometry with e- on Na (a-state):
+    TS state=t:f6 | fp=(ok=True, 끝=o:f6) | fm=(ok=True, 끝=x) -> linked() = False

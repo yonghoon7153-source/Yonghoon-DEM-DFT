@@ -1,0 +1,6 @@
+{"active_b": {"m": "li_fec__b1", "v": "li_fec__b2"}, "assigned": [0.8, 0.8], "available": [0.8, 1.6], "case": "I01_G3_lambda", "gates": [true, true, true, true], "na": {"끊기는_장벽": {"가르지 못한다": 15}, "전자를_받는_전위": {"뒤가 높다": 15}, "점수": {"뒤가 높다": 15}}, "reader_sign": {"m": true, "v": true}, "same_probe_on_selected_geometry": {"m": false, "v": true}}
+{"case": "I02_M_only", "full_selected": false, "if_constant_full_shift_included": "가르지 못한다", "reader": "앞이 높다", "signs_change_at_eps30": true}
+{"case": "I03_fix_rate_before_opening", "mixed_means": {"0.01": 0.16201963789723506, "1.0": 0.1314644103773931}, "reported": "앞이 높다"}
+{"case": "I04_E1_no_TS", "complete_E1": true, "miss": ["고비를 하나도 못 찾았다"], "pair": ["보류", "보류", "보류"]}
+{"case": "I05_absent_o_group", "empty": {"m": {}, "v": {}}, "miss": [], "pair": ["뒤가 높다", "뒤가 낮다", "뒤가 높다"]}
+{"case": "I06_full_o_no_points", "empty": {"m": {}, "v": {}}, "miss": [], "pair": ["뒤가 높다", "뒤가 낮다", "뒤가 높다"]}

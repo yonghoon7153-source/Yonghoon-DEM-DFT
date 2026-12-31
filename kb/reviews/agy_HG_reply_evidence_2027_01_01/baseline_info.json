@@ -1,0 +1,112 @@
+{
+  "baseline_commit": "ab581c92c4cbfdcee0af699906777f5953cd2679",
+  "repo_head": "ab581c92c4cbfdcee0af699906777f5953cd2679",
+  "later_commits_count": 0,
+  "later_commits_touched_hg_targets": [],
+  "sib_decision_ids": [
+    "D-2026-12-30-sib-reduction-order",
+    "D-2026-12-30-sib-reduction-order-amend1"
+  ],
+  "core_file_hashes": {
+    "db/inputs/sib_reduction_2026_12_30/SET.json": {
+      "size": 35200,
+      "sha256": "99d9b27717c3fe68268cb80f85791949660af421fa040e8c8cad8ed3e27969bf"
+    },
+    "db/inputs/sib_reduction_2026_12_30/SHA256SUMS": {
+      "size": 15418,
+      "sha256": "058ea3458e90c271008eb50d8873e1e76d1a613e117c8b86b78a17ba2d79c1bb"
+    },
+    "db/inputs/sib_reduction_more_2026_12_31/SET.json": {
+      "size": 13082,
+      "sha256": "5e249c58f816feac06d17dd83a4b9ed9b1e708d0c999d8ecef4edb100eb1ca3f"
+    },
+    "db/inputs/sib_reduction_more_2026_12_31/SHA256SUMS": {
+      "size": 3097,
+      "sha256": "b9de4c82f375f559cdb24cf9f5ad7559e13dfbbb102875b6f19cb28c51cf9981"
+    },
+    "db/properties/sib_reduction_order_estimand_2026_12_30.json": {
+      "size": 29488,
+      "sha256": "d6759e3386863492be05c2fa1cbc18a9b9da25cbe54628d3002a55aef72db1ca"
+    },
+    "tools/sib/fake_red.py": {
+      "size": 9611,
+      "sha256": "6172008d830fec388a6956f5c23aaae0c38309fd6a5a400ec60d7191a9dcbe06"
+    },
+    "tools/sib/list_line.py": {
+      "size": 15369,
+      "sha256": "afaa161ff4b6af946257852d04c06822a117c90267516a1eadeb018f516e6e1a"
+    },
+    "tools/sib/red_ibb.py": {
+      "size": 10039,
+      "sha256": "40d3d29f670bb80e049955b0a32689242e1b0a7997ebfadc08279e9ad3fcba34"
+    },
+    "tools/sib/red_ibb.sbatch": {
+      "size": 1994,
+      "sha256": "c198fb52a444a31ca0243818a5ba80ed2c3f8e595225e2922336ae60ad921cf9"
+    },
+    "tools/sib/red_ibb.sh": {
+      "size": 11200,
+      "sha256": "2142b52b01cb3b197d16b1c4269e8ef62075a7f28f9cdc70e722c3ee738a6159"
+    },
+    "tools/sib/red_list.py": {
+      "size": 18997,
+      "sha256": "7860c7ddea518ca593b94db47d2e920f68f23aecef3f79171bc8f78268aa8122"
+    },
+    "tools/sib/red_list_ibb.sbatch": {
+      "size": 1991,
+      "sha256": "6faf96da707cdba018ef9fcfde233d5d13e4bcdcfe66166e2f63d2b06a1e2449"
+    },
+    "tools/sib/red_list_ibb.tmpl.sh": {
+      "size": 10891,
+      "sha256": "d80fa645b81f9b579a4239a3b514c8f721f08ee180f80b3717efaed883e7f70f"
+    },
+    "tools/sib/red_more_ibb.sh": {
+      "size": 11327,
+      "sha256": "750ad2bb7c1301db9f24f614ae26aa2b689ba542a712f4a71a78f7f6f00bfb9d"
+    },
+    "tools/sib/red_orca.py": {
+      "size": 86336,
+      "sha256": "2a4062dcd868e8437ac321879d24219109b4c64d553588a53ad14eb85a0a7082"
+    },
+    "tools/sib/red_read.py": {
+      "size": 68474,
+      "sha256": "55fc18582c2bb3f5af63d991484c2ddf81c06209d1fe32201d5b835faa297a14"
+    },
+    "tools/sib/red_start.sh": {
+      "size": 10594,
+      "sha256": "a11d95d1576baeaf8f3a6a91b8b4d292d8ea399a9ab0878f45d0dc0292ee6347"
+    },
+    "tools/sib/red_starts.py": {
+      "size": 23364,
+      "sha256": "72393cb3bdde59a5b65c46185e9b25323009960c28243d3490c7e18c49f422af"
+    },
+    "tools/sib/red_starts_more.py": {
+      "size": 17872,
+      "sha256": "adfeadd2c4c76d594aede34fef17236d2f4c9a538a2c4bbd5e95ab98d396f616"
+    },
+    "tools/sib/test_red_ibb.py": {
+      "size": 44194,
+      "sha256": "50f077351ac8b94147cef430381ab3c09dec90400cd42a6dd8c65b6aeb227bd8"
+    },
+    "tools/sib/test_red_read.py": {
+      "size": 29224,
+      "sha256": "2aa9b2f358995510a70d4be62726e5c5d3f71dbfb8b7ed19356d341d524c8b1e"
+    },
+    "tools/sib/test_red_start.py": {
+      "size": 19707,
+      "sha256": "871ec2a2a3efbab5362c9a34f86b1d55dea00c3801f12aa14e5c20d7d75797c6"
+    }
+  },
+  "tests": {
+    "red_read_selftest": {
+      "rc": 0,
+      "stdout_lines": 49,
+      "stderr_len": 0
+    },
+    "test_red_read": {
+      "rc": 0,
+      "stdout_lines": 50,
+      "stderr_len": 0
+    }
+  }
+}

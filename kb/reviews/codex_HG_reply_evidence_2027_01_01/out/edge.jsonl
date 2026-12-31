@@ -1,0 +1,13 @@
+{"c1_pure_share": 0.9999999999999998, "case": "G01_real_EC_virtual_displacements", "elected": "t:c1", "fit_errors": [], "max_abs_vs_central_difference": 1.2299272711402409e-11, "reason": "끊으려던 결합 (e1) 이 아니라 c1 이다", "reported": {"몫": {"c1": 0.695, "c2": 0.167, "e1": 0.602, "e2": 0.0}, "함께": ["e1"]}, "requested": "e1"}
+{"at_minus_100": "t:c1", "below_noise": "t:c1", "case": "G02_imaginary_convention", "extra": "x", "minus_99": "x"}
+{"case": "G03_two_equal_largest_stretches_unsymmetrized", "first": "t:c1", "reversed": "t:c2"}
+{"after_last_Na_moved": ["금속 이온 Na2 이 산소나 F 에서 떨어져 있다 (101.08 Å)"], "case": "G04_multi_Na", "intact": []}
+{"b_displayed": true, "case": "G05_unverified_salt_and_b", "note": "염인데 닫힌 꼴로 읽힌 구조가 있다 — 셈에 넣지 않는다", "t_displayed_when_unlinked": true}
+{"base": 0.57, "case": "G06_0p15_full_arithmetic", "decision": {"범위": [0.15000000000000036, 0.15000000000000036], "차": 0.15000000000000036, "판정": "앞이 높다"}, "other": 0.72}
+{"case": "G07_near_critical_rate", "earlier": 1.000000000842791, "kc": 1.000000000999999, "lambda_total": 0.5, "left_limit": 0.9999999974659679, "returned": null, "target": 1.0}
+{"case": "G08_extreme_barrier_only", "result": "ZeroDivisionError"}
+{"case": "G09_rerank_within_b", "full_min": "b_second", "full_selected": true, "miss": [], "reported_id": "x__b1"}
+{"case": "G10_T1_below", "counts": [6, 6], "method": "(T0)"}
+{"case": "G10_T1_above", "counts": [6, 6], "method": "(T1)"}
+{"case": "G11_QZ_shift_common", "note": "Different basis. No same-basis HF check exists for x4.", "per_method": [true, true]}
+{"case": "G12_nonpositive_total_lambda", "label": "보류", "why": ["점수를 못 내는 조합이 있다 (λ 가 양수가 아니다)"]}

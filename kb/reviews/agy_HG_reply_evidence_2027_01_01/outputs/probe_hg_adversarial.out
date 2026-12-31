@@ -1,0 +1,155 @@
+================================================================================
+HG-2 ADVERSARIAL RED-TEAM PROBE SUITE
+================================================================================
+
+[P1] (P0) 💥 EXPLOITED — Missing bond on loser silently reverses pair()['점수'] order while barrier holds
+    na_fec missing=['c1', 'c2', 'e2']; barrier=보류; score=앞이 높다 (diff={0.5: 0.244636804955423, 1.0: 0.24386337548988143}, range=[0.23347546561882315, 0.24463923968917947]); with found c1=0.30 true score=뒤가 높다 (diff={0.5: -0.19625953487453457, 1.0: -0.1764305445121065})
+
+[P2] (P0) 💥 EXPLOITED — Missing bond on li_ec flips G3 Li+ control from FAIL to PASS and unlocks all Na+ pair orders
+    true G3={'ok': False, '값': [-0.3285140697529251, -0.3285140697529251], '말': 'Li⁺ 에서 FEC 가 EC 보다 먼저가 아니다 (잰 것과 어긋난다)', 'EC 의 Na ↔ Li (적기만 한다)': [-0.06633071084677566, -0.06633071084677566]}; missing-bond G3={'ok': True, '값': [0.11237335103367153, 0.11237335103367153], '말': 'Li⁺ 에서 FEC 가 EC 보다 먼저다 (잰 것과 같은 부호)', 'EC 의 Na ↔ Li (적기만 한다)': [0.37455670993982104, 0.37455670993982104]}; li_ec missing=['c1', 'c2', 'e2']; unlocked na_ec<->na_fec E1=뒤가 높다
+
+[P3] (P0) 💥 EXPLOITED — Negative barriers (-0.25 vs -0.05 eV, both barrierless=0) emit false '앞이 낮다' order in pair()['끊기는_장벽']
+    B_ec=-0.25, B_pc=-0.05 -> barrier verdict={'판정': '앞이 낮다', '차': -0.2, '범위': [-0.2, -0.2]}; score verdict=가르지 못한다 (clamped to 0 in onset(), unclamped in pair())
+
+[P4] (P1) 💥 EXPLOITED — Barrier >= 19.2 eV underflows exp(-B/kT)==0 -> kc==0 -> ZeroDivisionError crashes onset() and verdicts()
+    onset(-0.3, 1.0, [20.0], 1.0) -> ZeroDivisionError('float division by zero'); verdicts() -> ZeroDivisionError('float division by zero')
+
+[P5] (P1) 💥 EXPLOITED — onset() checks only lo = E1 - lam, falsely returning None ('닿지 않는다') when total rate peaks below E1 - lam
+    lam=0.05, B=0.7544, kc=1.0997 s^-1: rate(E1-lam)=0.9622 < 1.0 -> onset()=None, yet rate(E1-0.15)=1.0965 > 1.0 (reachable!)
+
+[P6] (P1) 💥 EXPLOITED — Unphysical negative λ_in (-0.35 eV) passes numbers() with no error/warning and flips an equal-E1/equal-B pair into emitting '앞이 높다'
+    na_ec λ_안=-0.350 eV, 모자람=[], equal-E1/equal-B pair na_ec<->na_pc score={'판정': '앞이 높다', '차': {0.5: 0.5102194860749114, 1.0: 0.9748115632105553}, '범위': [0.33396866744429066, 0.9748115632105553]}
+
+[P7] (P1) 💥 EXPLOITED — Floating-point Hartree->eV round-trip drifts exact 0.15 V (emitting forbidden order!) and exact 0.10/0.08/0.05 across strict inequalities
+    exact ΔE1=0.15 drift->order: (-0.4, -0.55, {'판정': '앞이 높다', '차': 0.15000000000000013, '범위': [0.15000000000000013, 0.15000000000000013]}); exact wide=0.05 drift->full-basis: None; exact g0_err=0.08 drift->FAIL: ('mfdmc', 0.08, 0.0800000000000001); exact ref_err=0.10 -> G2 v ok=False (val=-0.10000000000000019)
+
+[P8] (P1) 💥 EXPLOITED — NaN silently passes G0 basics(), onset()/G3 lithium() (B=NaN returns finite E1-λ!), and fit() metal/spin/mode gates; +Inf emits verdict with non-JSON Infinity
+    basics(NaN)=True (넷 다 문헌과 맞는다); onset(B=[NaN])=-0.8; lithium(m B=NaN)=True (d=[0.3999999999999999, 0.3431803384045171]); judge(+Inf)={'판정': '앞이 높다', '차': inf, '범위': [inf, inf]}; fit(NaN Na-coord/Na-spin/mode-vec) bad=[]
+
+[P10e] (P2) 💥 EXPLOITED — numbers() checks P[f][t].get('끝') is None, silently accepting 끝=False when called via numbers()/verdicts()
+    All TS rows have 끝=False -> numbers()['모자람']=[]
+
+[P12b] (P1) 💥 EXPLOITED — When core shift > 0.05 eV triggers 온전한_기저=True, out['끊긴_뒤'] silently becomes empty {} because o:* never gets vf/mf
+    온전한_기저=True, 모자람=[], 끊긴_뒤={'v': {}, 'm': {}}
+
+[P12c] (P1) 💥 EXPLOITED — Core-basis 0.05 eV check is only evaluated for ωB97X-V; 0.30 eV M06-2X core error is silently ignored
+    ωB97X-V shift=0.02 eV, M06-2X shift=0.30 eV -> 온전한_기저=False, M06-2X E1=-0.300 V (unshifted!)
+
+[P14] (P2) 💥 EXPLOITED — salts() warns 'b ... 셈에 넣지 않는다' while actually computing and outputting 'b' in both functional dicts
+    salts output={'ωB97X-V': {'b': -0.5, 't:f1': -0.9, 'o:c1': -0.73}, 'M06-2X': {'b': -0.5, 't:f1': -0.9, 'o:c1': -0.73}, '살펴볼_것': '염인데 닫힌 꼴로 읽힌 구조가 있다 — 셈에 넣지 않는다'}
+
+[P17] (P0) 💥 EXPLOITED — Signed sum(spin) allows Na=-0.55/mol=+1.55 and na2_pf6 Na0=+0.65/Na1=-0.60 (sum=+0.05) to pass as clean 'b'/'t'
+    na_ec (Na=-0.55, C=+1.55): state_of=b, fit_t_bad=[]; na2_pf6 (Na0=+0.65, Na1=-0.60, P=+0.95): metal_spin=0.05, mol_spin=0.95, state_of=b
+
+[P18b] (P0) 💥 EXPLOITED — cc() checks |x3_hf - c3_hf| and |c3_hf - c3t_hf| <= 2e-4 Eh, but NEVER checks x4_hf (wrong QZ state passes silently)
+    Shifted x4_hf by +0.50 Eh (+13.6 eV) -> cc() err=None, ΔE_cc=+13.606 eV
+
+[P27] (P1) 💥 EXPLOITED — TS where other table bonds (e1, e2) are ALREADY broken (>3.0 Å) passes state_of() and fit() as valid first-cleavage t:c1
+    sh['끊김']=['e1', 'e2'], state_of=t:c1, fit bad=[], fit note={'몫': {'c1': 1.0, 'e1': 0.195, 'c2': 0.146, 'e2': 0.0}, '함께': ['e1', 'e2']}
+
+[P11] (P0) 💥 EXPLOITED — Passing sealed sets as (more, base) instead of (base, more) silently drops cc=True on na_fec & na_emc (missing REF jobs in need/build & breaking G2)
+    Real repo SET.json cc species: forward=['na_ec', 'na_emc', 'na_fec'], reversed=['na_ec']; reversed G2 v=None (pairs=0)
+
+[P9] (P0) 💥 EXPLOITED — top()/tops() silently skip TS bond whose 2nd conformer failed v (scf): need() refs wrong TS t1_e1, G2 PASSES on wrong TS, and other pairs emit orders!
+    na_ec need() scheduled REF on t1_e1: ['c3', 'c3t', 'fm', 'fp', 'mg', 'vg', 'x3', 'x4']; after running list: na_ec 모자람=['한 점이 모자라다'], G2 v ok=True, na_fec<->na_emc E1 verdict=앞이 높다
+
+[P10a] (P0) 💥 EXPLOITED — Push fp relaxing to Na⁰ (Na_spin=1.0, mol_spin=0.0) has its code='state' wiped by Pool.end() and passes as valid 'o:c1' (linked=True)
+    fp with Na_spin=1.0/mol_spin=0.0 -> ok=True, 끝=o:c1, linked=True
+
+[P10b] (P0) 💥 EXPLOITED — Push accepts detached Na+ (10-15 Å), exploded ring (o:c1+c2+e1+e2), broken C=O, and flat carbonyl (360°) as valid linked=True
+    fp 끝=o:c1+c2+e1+e2, fm 끝=b, linked=True
+
+[P10c] (P0) 💥 EXPLOITED — Pool.strict() returns early at line 206 for push (fp/fm), skipping echo, single-run, CPCM, and Epsilon checks (esp. on noopt)
+    fp with noopt + PBE0 echoed + no CPCM + Eps=80.4 + 2x INPUT FILE -> ok=True, 끝=o:c1, linked=True
+
+[P10d] (P1) 💥 EXPLOITED — Push fp/fm hitting maxiter (noopt) just 0.027 Å apart on the 1.30x edge (1.31x vs 1.29x, never reaching b or o) passes as linked=True
+    fp (1.31*r0=1.742 Å, noopt) 끝=o:c1; fm (1.29*r0=1.716 Å, noopt) 끝=b; linked=True
+
+[P12a] (P0) 💥 EXPLOITED — When 온전한_기저=True flips lowest TS from c1 to e1, need() returns [] (uses core-only v/m) while read permanently holds on unpushed e1
+    need() after running all requested mf jobs=[], yet analyse()['종']['na_ec']['모자람']=['가장 낮은 고비가 두 꼴을 잇는지 안 봤다 (ωB97X-V · e1)', '가장 낮은 고비가 두 꼴을 잇는지 안 봤다 (M06-2X · e1)']
+
+[P13] (P1) 💥 EXPLOITED — Conformer b1 has v=ok, m=state while b2 has v=ok, m=ok (from Stage 1): need() puts v10/v65/vf/lam on b1, tabulate() drops b1 -> permanent deadlock (need=[] yet read holds)
+    After exhausting need() passes: need(na_ec)=[], yet na_ec 모자람=['바깥 함수의 몫을 못 쟀다 (b)', '한 점이 모자라다 (ωB97X-V ε 10 b · ωB97X-V ε 65 b)', 'λ_안 이 없다']
+
+[P15] (P0) 💥 EXPLOITED — Run.read() only checks mol_spin >= 0.8 when k == 'b', NEVER for TS k == 't:*': Na=0.49/mol=0.51 passes ALL 13 TS SP levels silently!
+    Passed 13/13 TS SP levels (['v', 'm', 'v10', 'v65', 'm10', 'm65', 'vf', 'vg', 'mg', 'x3', 'x4', 'c3', 'c3t']); na_ec 모자람=[], 막는_까닭=[]
+
+[P16] (P0) 💥 EXPLOITED — Severe spin contamination (<S²>=1.65 vs ideal 0.75) and multireference T1=0.095 pass ALL DFT/MP2/CCSD(T)/(T1) checks silently
+    Injected <S²>=1.65 into 8 jobs + T1=0.095 into c3/c3t -> 막는_까닭=[], G2 v=True, verdict=뒤가 높다
+
+[P18a] (P0) 💥 EXPLOITED — Gas-phase c3/c3t/x3/x4 without spin block all converging to wrong Na⁰ state (-2.72 eV shift, ΔHF=0) pass Run.read(), cc(), and G2 silently!
+    Stripped Löwdin spin + shifted HF&E by -0.10 Eh (-2.721 eV) on all 3 cc b states -> G2 v ok=True, na_ec b raw err=+2.721 eV (yet pairwise G2=0.000 eV!)
+
+[P18c] (P0) 💥 EXPLOITED — vr/mr uses plain MOREAD (no MOM), silently accepting excited doublet b* (+0.30 eV); took() ignores donor vr_a's out_sha256, ORCA version, echo, and spin!
+    MOM in vr.inp=False; corrupted vr_a (v6.0.0 + PBE0 echo + Na⁰ spin + unhashed edit) + excited b* (+0.30 eV) -> vr ok=True, bad={}, na_ec core shift=0.3000000000075923, 온전한_기저=True
+
+[P18d] (P1) 💥 EXPLOITED — Closed-shell lam (+1, mult=1 at bent b geom) and p have no RKS->UKS stability or excited-singlet check; excited/wrong singlet passes rc=0 and shifts λ_in (+1.09 eV)
+    STAB in lam.inp=False; excited singlet lam (+0.04 Eh) -> bad={}, λ_안=1.988 eV (Δ=+1.088 eV)
+
+[P19] (P0) 💥 EXPLOITED — Unconverged-SCF marker '(Wavefunction not fully converged!)' on FINAL SINGLE POINT ENERGY is ignored by red_orca/red_read (unlike zn_orca)
+    Added '(Wavefunction not fully converged!)' to 5 jobs (g, t, v, m, c3) -> bad={}, 막는_까닭=[], na_ec 모자람=[]
+
+[P20] (P0) 💥 EXPLOITED — Thermochemistry 'Electronic energy' (E_th) is never compared to FINAL SINGLE POINT ENERGY (E): -0.05 Eh mismatch shifts dG & E1 by +1.361 V silently
+    bad={}; na_ec E1 shifted from -0.3000 V to +1.0606 V (Δ=+1.3606 V)
+
+[P21] (P0) 💥 EXPLOITED — Epsilon uses re.search (1st match, ignoring trailing 80.4); gas-phase vg/c3 accept CPCM; G0 SMD(ACETONE) accepts CPCM water (80.4) with no SMD-CDS
+    All 3 solvent corruptions active simultaneously -> bad={}, 막는_까닭=[], G0 ok=True
+
+[P22] (P0) 💥 EXPLOITED — Blocks appended after '****ORCA TERMINATED NORMALLY****' (without INPUT FILE or FINAL SINGLE POINT ENERGY) bypass single-run check and hijack G, dG, E_hf, spin
+    Appended spoofed THERMOCHEMISTRY (-0.10 Eh) to b1.g and Total Energy to b1.x4 -> bad={}, na_ec E1 hijacked -0.3000 -> +2.4211 V (Δ=+2.7211 V)
+
+[P23] (P0) 💥 EXPLOITED — geom_ok() and geom() only compare (x,y,z) distances, NEVER element symbols: swapping Na<->O in _final.xyz passes geom_ok() and corrupts downstream SP inputs!
+    b1.g with Na<->O swapped in _final.xyz -> row ok=True, bad={}; generated b1.v.inp first 2 atoms: ['O     -2.32476700    -2.27662900     0.93303000', 'Na    -1.17100000    -1.14400000     2.42500000']
+
+[P24] (P1) 💥 EXPLOITED — Closed-shell NumFreq (gn/zn, mult=1) missing STATIONARY POINT banner silently falls back to displaced-geometry E_last (+7 Eh) and corrupts dG by -190.5 eV!
+    p1.gn ok=True, E shift=+7.000 Eh, dG shift=-190.48 eV
+
+[P25] (P1) 💥 EXPLOITED — Deleting 'out_sha256' from receipt.json disables output tamper detection (if rec.get('out_sha256') silently skips check)
+    Edited b1.v energy by -0.001 Eh and popped out_sha256 -> bad={}, E1 shifted by +0.0272 V
+
+[P26] (P1) 💥 EXPLOITED — Pool accepts conflicting duplicate jobs across --extra folders without refusal, silently returning whichever folder came first
+    order [V1,V2,V_dup] m10 E1=-0.3000 V vs [V_dup,V1,V2] m10 E1=+1.0606 V (Δ=+1.3606 V, no Refuse!)
+
+[P28] (P2) 💥 EXPLOITED — Truncated NORMAL MODES in TS raises uncaught Refuse inside Run.read(); missing _final.xyz raises uncaught FileNotFoundError inside geom_ok()
+    truncated NORMAL MODES -> Refuse: 허수 모드의 벡터를 다 못 읽었다 (0/33); missing _final.xyz -> FileNotFoundError: [Errno 2] No such file or directory: '<WORK_DIR>/hg_probe2_jjmxr5zi/w1/na_ec__b1.g/na_ec__b1.g_final.xyz'
+
+[P29] (P2) 💥 EXPLOITED — red_list.py writes state='failed' for accepted push noopt; status() and resumed END.txt contradict initial END.txt by reporting it as '못 낸 것 1'
+    run1 END.txt='01-01 00:56:25 잡 1 개 끝 · 쓴 시간 0.0 h'; status() has '못 낸 것 1'=True; resume END.txt='01-01 00:56:25 잡 1 개 끝 · 쓴 시간 0.0 h · 못 낸 것 1: li_ec__t2_c1.fp'
+
+[B1] (CONTROL) 🛡️ BLOCKED — Salt species (na2_pf6) excluded from pairs
+    pairs=['na_ec ↔ na_fec', 'na_ec ↔ na_emc', 'na_ec ↔ na_pc', 'na_fec ↔ na_emc', 'na_fec ↔ na_pc', 'na_emc ↔ na_pc', 'li_ec ↔ li_fec']
+
+[B2] (CONTROL) 🛡️ BLOCKED — G0 failure (+0.09 V) blocks all pair orders
+    막는_까닭=['기준 분자: 문헌과 어긋난다 (fec)']
+
+[B3] (CONTROL) 🛡️ BLOCKED — 1 of 2 functionals failing G2 blocks all pair orders
+    v ok=True, m ok=False, all hold=True
+
+[B4] (CONTROL) 🛡️ BLOCKED — G2 HF mismatch (2.1e-4 > 2e-4 Eh) on 1 of 6 ref states blocks all orders
+    v ok=None, why=['na_emc b: 기준 계산들이 서로 다른 전자 상태다']
+
+[B5] (CONTROL) 🛡️ BLOCKED — G3 Li+ control reversal blocks all Na+ pair orders
+    G3=False, all Na+ pairs hold=True
+
+[B6] (CONTROL) 🛡️ BLOCKED — Missing vf holds species pairs
+    na_ec 모자람=['바깥 함수의 몫을 못 쟀다 (b)']
+
+[B7] (CONTROL) 🛡️ BLOCKED — 2nd conformer missing m holds numbers() without falling back to 1st
+    모자람=['한 점이 모자라다']
+
+[B8] (CONTROL) 🛡️ BLOCKED — Echoed-input mutation of %cpcm refrac or %basis newgto on SP is caught
+    v bad=출력이 되울린 입력이 실행한 입력과 다르다; m bad=출력이 되울린 입력이 실행한 입력과 다르다
+
+[B9] (CONTROL) 🛡️ BLOCKED — 0.005 Å drift in _final.xyz is caught by geom_ok()
+    bad=저장된 좌표가 출력의 마지막 구조와 다르다
+
+[B10] (CONTROL) 🛡️ BLOCKED — Distinct v/m lowest TSs both get pushed; failed push drops TS globally from v, m, B, and score
+    need() pushed m-lowest t1_e1=True; failed t2_c1 dropped from tabulate()=True
+
+[B11] (CONTROL) 🛡️ BLOCKED — Tampering inputs/*.inp in sealed list manifest is caught by red_list.check()
+    Refuse=봉인된 파일이 바뀌었다: ['inputs/li_ec__b1.m10.inp']
+
+================================================================================
+SUMMARY: EXPLOITED=38 (P0=20, P1=14, P2=4) | BLOCKED=11 | UNEXPECTED=0
+================================================================================
+Wrote <WORK_DIR>/probe_results.json

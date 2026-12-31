@@ -1,0 +1,68 @@
+{
+  "baseline": "ab581c92c4cbfdcee0af699906777f5953cd2679",
+  "branch": "claude/friendly-meitner-lldvar",
+  "decisions": [
+    {
+      "card": "db/properties/sib_reduction_order_estimand_2026_12_30.json",
+      "card_sha256": "d6759e3386863492be05c2fa1cbc18a9b9da25cbe54628d3002a55aef72db1ca",
+      "decision_state": "active",
+      "id": "D-2026-12-30-sib-reduction-order",
+      "kind": "estimand",
+      "ratified": "ratified"
+    },
+    {
+      "card": "db/properties/sib_reduction_order_estimand_2026_12_30.json",
+      "card_sha256": "d6759e3386863492be05c2fa1cbc18a9b9da25cbe54628d3002a55aef72db1ca",
+      "decision_state": "active",
+      "enforcement": "1 단계의 결과는 이 개정을 넣은 새 판독 도구 (tools/sib/red_read.py) 로만 읽는다. tools/sib/red_orca.py 의 read 는 판정에 쓰지 않는다. 보충 세트는 결과를 열기 전에 봉인하고, 크기를 사용자에게 먼저 알린다.",
+      "id": "D-2026-12-30-sib-reduction-order-amend1",
+      "kind": "estimand_amendment",
+      "machine": {
+        "combinations": 24,
+        "ec_na_li": {
+          "stage1": "record_only",
+          "stage2": "stop"
+        },
+        "lam_out_eV": [
+          0.5,
+          1.0
+        ],
+        "onset": "conditional_score",
+        "order_V": 0.15,
+        "rate": "1/k = 1/k+ + (1 + k-/k+)/k_c",
+        "report": [
+          "E1",
+          "B_per_bond",
+          "E_broken"
+        ],
+        "salts": "separate",
+        "supplement": {
+          "dfdmc": "FCOC(=O)OCF",
+          "tfdmc": "FC(F)OC(=O)OCF"
+        },
+        "t1_limit_eV": 0.05,
+        "t1_species": [
+          "ec",
+          "fec",
+          "emc"
+        ],
+        "ts": {
+          "imag_modes": 1,
+          "molecule_spin_min": 0.8,
+          "na_spin_max": 0.5,
+          "stretch_share_min": 0.2
+        }
+      },
+      "ratified": "ratified",
+      "rules_text": "**ㄱ. 싣는 양.** 분자마다 셋을 따로 싣는다: 전자를 받는 전위 E₁ · 첫 결합이 끊기는 장벽 B (결합마다) · 끊긴 꼴의 에너지. 시작 전위는 *'조건부 점수'* 로만 싣는다: 받기 · 돌려주기 · 끊기기의 세 빠르기를 함께 넣어 (1/k = 1/k⁺ + (1 + k⁻/k⁺)/k_끊김) k 가 정한 빠르기에 닿는 가장 높은 전위다. 끊기는 빠르기가 거기에 못 미치면 *'닿지 않는다'* 고 적고 순서에서 뺀다. λ_밖 은 두 분자에 따로 0.5 · 1.0 eV 를 주어 네 경우를 다 본다. 염 둘은 저마다 따로 싣고 카보네이트와 앞뒤를 말하지 않는다.\n\n**ㄴ. 게이트가 먼저다.** 차례 = 있어야 할 목록 → 상태와 고비의 자격 → 방법마다의 대조 → 쓸 수 있는 조합 → 짝. 하나라도 '확인하지 못함' 이면 그 짝은 보류다. 탈락한 범함수는 뺀다. 하나만 남으면 순서를 말하지 않고 값만 싣는다. 기준 계산과의 대조는 세 분자 × 두 상태의 짝 여섯이 다 있어야 한다. 온전한 기저에서 전자가 옮겨 앉으면 앞의 궤도를 이어받아 다시 낸다. EC 의 Na ↔ Li 대조는 1 단계에서는 적기만 하고 2 단계에서 멈춤으로 쓴다.\n\n**ㄷ. 고비와 구조.** 고비 = 허수 진동 하나 · 전자가 분자에 있다 (Na 의 스핀 0.5 미만 · 분자 0.8 이상) · 그 결합이 가장 많이 늘어나고 그 몫이 0.2 이상 · 가장 낮은 고비는 양쪽으로 밀어 풀어 닫힌 꼴과 끊긴 꼴로 가는지 본다. 둘이 함께 늘어나면 두 결합을 다 적는다. 이온이 붙어 있나는 모든 금속과 고른 구조 전부에서 본다. λ · 유전율 · 기저 · 기준 계산은 정밀한 한 점에서 가장 낮은 그 구조의 것만 쓰고, 없으면 더 낸다. 조합은 스물넷을 다 채운다.\n\n**ㄹ. 보충 세트 (작은 계산).** 기준 분자 둘을 맞는 구조로 (시작 여덟) · Na–FEC 와 Li–FEC 의 고리가 닫힌 C–F 고비 · EC 와 VC 의 반대쪽 결합 고비 · 염의 둘째 P · EMC 와 DMC 의 다른 꼴 · EC 와 FEC 에서 전자가 Na 에 앉은 꼴 (온전한 기저로 하나씩 — Kumar 2016 의 반론을 보려고) · 모자란 한 점. 1 단계가 끝난 기계에서 이어 돌린다. 세트는 결과를 열기 전에 봉인한다.\n\n**ㅁ. 말.** 1 단계에서 쓰는 말은 *'Na⁺ 하나에 붙은 분자끼리 견주면 X 가 Y 보다 전자를 받는 전위가 높다 · 끊기는 장벽이 낮다'* 까지다. *'먼저 깨진다'* 는 2 단계에서, 두 분자가 다 닿고 · 스물넷 조합과 λ 의 네 경우에서 부호가 같고 · λ_밖 마다 평균이 0.15 V 를 넘을 때만 쓴다. *'전해질 안에서'* · 잰 시작 전압과의 직접 비교 · 염과 카보네이트의 앞뒤는 쓰지 않는다. 카드의 '오차가 크면 문턱을 올린다' 와 '예상과 다르면 다시 본다' 는 지운다.\n\n**비용**: 보충 세트는 CPU 만 쓴다. 크기는 세트를 지은 뒤에 어림해서 알린다. 상한 (1 단계 8 일) 안에서 한다.",
+      "statement": "전문은 rules_text 다 (대조표 4 절과 같은 글). 다섯 칸은 이렇게 정했다. ① 도는 1 단계는 끝까지 돌리고, 규칙과 판독 도구를 고치기 전에는 결과를 열지 않는다. ② 전자를 받는 전위 E₁ 과 첫 결합이 끊기는 장벽 B 를 따로 싣는다. 시작 전위는 세 빠르기를 함께 푼 조건부 점수로만 싣고, 끊기는 빠르기가 모자라면 '닿지 않는다' 고 적는다. ③ 염 (PF₆⁻) 은 따로 싣고 카보네이트와 앞뒤를 말하지 않는다. ④ 기준 계산은 지금 것을 두고 세 분자 (EC · FEC · EMC) 에서 (T1) 을 한 번씩 더 낸다. 차이가 0.05 eV 를 넘으면 (T1) 을 쓴다. ⑤ 1 단계와 2 단계의 방향이 다르면 순서를 말하지 않고 '주변 분자에 따라 달라진다' 로 적는다."
+    }
+  ],
+  "ledger_path": "db/governance/decisions.json",
+  "ledger_pin": {
+    "bytes": 1564838,
+    "sha256": "532f37079e3523907afc32c6d73227b507e3a7d5e8b926fc816c7326a5917ee3",
+    "source_blob": "37e7fa4147fceeff6113bfbebea2ba603ad4647c"
+  },
+  "type": "selected fields, not the complete ledger"
+}

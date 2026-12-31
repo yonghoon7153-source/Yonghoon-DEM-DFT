@@ -1,0 +1,105 @@
+================================================================================
+1. `red_read.py need --build` STDOUT / STDERR:
+================================================================================
+rc=0
+--- STDOUT ---
+모자란 잡 85: CCSD(T) 3 · CCSD(T1) 10 · 고비에서 뒤로 6 · 고비에서 앞으로 6 · M06-2X ε 10 21 · M06-2X ε 65 21 · M06-2X 온전한 기저 4 · 기체 M06-2X 3 · ωB97X-V 1 · 기체 ωB97X-V 3 · 온전한 기저 (궤도 이어받음) 1 · MP2 삼중 3 · MP2 사중 3
+  못 읽은 잡 na_ec__o1_e1.v: 출력이 영수증을 쓴 뒤 바뀌었다
+적었다: <WORK_DIR>/world/db_inputs_list · 봉인 7f6864825d808671
+
+================================================================================
+2. `LIST.json` CONTENTS (85 jobs) — LEAKAGE CHANNEL BREAKDOWN:
+================================================================================
+  li_ec     : [('li_ec__p1.m10', 'm10'), ('li_ec__p1.m65', 'm65'), ('li_ec__t1_e1.m10', 'm10'), ('li_ec__t1_e1.m65', 'm65'), ('li_ec__t2_c1.fm', 'fm'), ('li_ec__t2_c1.fp', 'fp'), ('li_ec__t2_c1.m10', 'm10'), ('li_ec__t2_c1.m65', 'm65')]
+  li_fec    : [('li_fec__b1.m10', 'm10'), ('li_fec__b1.m65', 'm65'), ('li_fec__p1.m10', 'm10'), ('li_fec__p1.m65', 'm65'), ('li_fec__t1_e1.m10', 'm10'), ('li_fec__t1_e1.m65', 'm65'), ('li_fec__t2_c1.fm', 'fm'), ('li_fec__t2_c1.fp', 'fp'), ('li_fec__t2_c1.m10', 'm10'), ('li_fec__t2_c1.m65', 'm65')]
+  na_ec     : [('na_ec__b1.m10', 'm10'), ('na_ec__b1.m65', 'm65'), ('na_ec__o1_e1.v', 'v'), ('na_ec__p1.m10', 'm10'), ('na_ec__p1.m65', 'm65'), ('na_ec__t1_e1.fm', 'fm'), ('na_ec__t1_e1.fp', 'fp'), ('na_ec__t1_e1.m10', 'm10'), ('na_ec__t1_e1.m65', 'm65'), ('na_ec__t2_c1.fm', 'fm'), ('na_ec__t2_c1.fp', 'fp'), ('na_ec__t2_c1.m10', 'm10'), ('na_ec__t2_c1.m65', 'm65'), ('na_ec__b1.c3t', 'c3t'), ('na_ec__p1.c3t', 'c3t'), ('na_ec__t1_e1.c3', 'c3'), ('na_ec__t1_e1.c3t', 'c3t'), ('na_ec__t1_e1.mg', 'mg'), ('na_ec__t1_e1.vg', 'vg'), ('na_ec__t1_e1.x3', 'x3'), ('na_ec__t1_e1.x4', 'x4'), ('na_ec__t2_c1.c3t', 'c3t')]
+  na_ec_a   : [('na_ec_a__a1.m10', 'm10'), ('na_ec_a__a1.m65', 'm65')]
+  na_emc    : [('na_emc__nb1.m10', 'm10'), ('na_emc__nb1.m65', 'm65'), ('na_emc__nb1.mf', 'mf'), ('na_emc__p1.m10', 'm10'), ('na_emc__p1.m65', 'm65'), ('na_emc__p1.mf', 'mf'), ('na_emc__t1_e1.m10', 'm10'), ('na_emc__t1_e1.m65', 'm65'), ('na_emc__t1_e1.mf', 'mf'), ('na_emc__t2_c1.fm', 'fm'), ('na_emc__t2_c1.fp', 'fp'), ('na_emc__t2_c1.m10', 'm10'), ('na_emc__t2_c1.m65', 'm65'), ('na_emc__t2_c1.mf', 'mf'), ('na_emc__nb1.c3', 'c3'), ('na_emc__nb1.c3t', 'c3t'), ('na_emc__nb1.mg', 'mg'), ('na_emc__nb1.vg', 'vg'), ('na_emc__nb1.x3', 'x3'), ('na_emc__nb1.x4', 'x4'), ('na_emc__p1.c3t', 'c3t'), ('na_emc__t2_c1.c3t', 'c3t')]
+  na_fec    : [('na_fec__b1.m10', 'm10'), ('na_fec__b1.m65', 'm65'), ('na_fec__b1.vr', 'vr'), ('na_fec__nt1_c1.fm', 'fm'), ('na_fec__nt1_c1.fp', 'fp'), ('na_fec__nt1_c1.m10', 'm10'), ('na_fec__nt1_c1.m65', 'm65'), ('na_fec__p1.m10', 'm10'), ('na_fec__p1.m65', 'm65'), ('na_fec__t1_e1.m10', 'm10'), ('na_fec__t1_e1.m65', 'm65'), ('na_fec__b1.c3t', 'c3t'), ('na_fec__nt1_c1.c3', 'c3'), ('na_fec__nt1_c1.c3t', 'c3t'), ('na_fec__nt1_c1.mg', 'mg'), ('na_fec__nt1_c1.vg', 'vg'), ('na_fec__nt1_c1.x3', 'x3'), ('na_fec__nt1_c1.x4', 'x4'), ('na_fec__p1.c3t', 'c3t')]
+  na_fec_a  : [('na_fec_a__a1.m10', 'm10'), ('na_fec_a__a1.m65', 'm65')]
+
+--- PROVED LEAKAGE CHANNELS IN `LIST.json` + `need` stdout ---
+  [CH-1] na_ec fp jobs:  ['na_ec__t1_e1.fp', 'na_ec__t2_c1.fp']  -> LEAKS that v and m DISAGREE on lowest TS bond (2 bonds pushed: c1 & e1)!
+  [CH-2] na_ec c3t jobs: ['na_ec__b1.c3t', 'na_ec__p1.c3t', 'na_ec__t1_e1.c3t', 'na_ec__t2_c1.c3t']  -> LEAKS BOTH lowest TS bonds (t2_c1 AND t1_e1)!
+  [CH-3] na_fec fp jobs: ['na_fec__nt1_c1.fp'] -> LEAKS that supplement start `nt1_c1` BEAT Stage-1 `t2_c1` (and beat `e1`)!
+  [CH-4] na_emc m10:     ['na_emc__nb1.m10', 'na_emc__p1.m10', 'na_emc__t1_e1.m10', 'na_emc__t2_c1.m10']  -> LEAKS that supplement start `nb1` BEAT Stage-1 `b1`!
+  [CH-5] na_fec vr jobs: ['na_fec__b1.vr']   -> LEAKS that `na_fec__b1.vf` suffered electron transfer to Na (`code=state`)!
+  [CH-6] na_emc mf jobs: ['na_emc__nb1.mf', 'na_emc__p1.mf', 'na_emc__t1_e1.mf', 'na_emc__t2_c1.mf']   -> LEAKS that `na_emc` exceeded `|core_err| > 0.05 eV` (while ec/fec did NOT)!
+  [CH-7] li_ec jobs:     ['li_ec__p1.m10', 'li_ec__p1.m65', 'li_ec__t1_e1.m10', 'li_ec__t1_e1.m65', 'li_ec__t2_c1.fm', 'li_ec__t2_c1.fp', 'li_ec__t2_c1.m10', 'li_ec__t2_c1.m65'] -> LEAKS that `li_ec` has NO closed `b` state (zero b.* or lam jobs)!
+  [CH-8] inputs/li_ec__p1.m10.inp exposes full DFT-optimized final 3D coordinates (37 lines), enabling visual/bond-length inspection of optimized structures before opening!
+
+--- ROUND 2 `need --build` AFTER `na_fec__nt1_c1` FAILS PUSH ---
+  STDOUT: 모자란 잡 5: CCSD(T1) 1 · 고비에서 뒤로 1 · 고비에서 앞으로 1 · M06-2X ε 10 1 · M06-2X ε 65 1
+적었다: <WORK_DIR>/world/db_inputs_list2 · 봉인 f44aa511dcb30a60
+  Round 2 jobs: [('na_fec__t2_c1.fm', 'fm'), ('na_fec__t2_c1.fp', 'fp'), ('na_fec__t2_c1.m10', 'm10'), ('na_fec__t2_c1.m65', 'm65'), ('na_fec__t2_c1.c3t', 'c3t')]
+  [CH-9] LEAKS that rank-1 TS `na_fec__nt1_c1` FAILED push and escalated to rank-2 `na_fec__t2_c1`!
+
+================================================================================
+3. `red_list.py status` OUTPUT (checking leakage):
+================================================================================
+══ SIB 환원 차례 · 목록의 계산 · ORCA (CPU) · 폴더 v1 · 01-01 00:56:00 ══
+러너     끝 · 시작 01-01 00:55:58 · 계산 시간 합 0.0 h
+잡       85/85 끝
+  [끝] M06-2X · ε 10            21/21
+  [끝] M06-2X · ε 65            21/21
+  [끝] 고비에서 뒤로                  6/6
+  [끝] 고비에서 앞으로                 6/6
+  [끝] ωB97X-V                  1/1
+  [끝] 온전한 기저 · M06-2X          4/4
+  [끝] 온전한 기저 (궤도 이어받음)         1/1
+  [끝] CCSD(T1)                 10/10
+  [끝] CCSD(T)                  3/3
+  [끝] 기체 M06-2X                3/3
+  [끝] 기체 ωB97X-V               3/3
+  [끝] MP2 삼중                   3/3
+  [끝] MP2 사중                   3/3
+기계     부하 1.0 / 물리 코어 10 · 남은 메모리 58.6 GB
+끝       01-01 00:56:00 잡 85 개 끝 · 쓴 시간 0.0 h
+판정     여기서는 안 한다 — 결과를 올린 뒤 읽는다
+
+================================================================================
+4. `red_read.py read` STDOUT (checking wording & number leakage):
+================================================================================
+rc=0
+종 11 · 모자란 잡이 있는 종 0
+대조 · 기준 분자: 넷 다 문헌과 맞는다
+대조 · 기준 계산 · ωB97X-V: 넘는다
+대조 · 기준 계산 · M06-2X: 넘는다
+대조 · Li⁺ 의 FEC ↔ EC: Li⁺ 의 두 분자를 확인하지 못했다
+na_ec: 다 있다
+na_fec: 다 있다
+na_emc: 다 있다
+li_ec: 모자람 — 정한 탐색에서 닫힌 꼴을 찾지 못했다
+li_fec: 다 있다
+EC ↔ FEC (Na⁺) · 전자를 받는 전위: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+EC ↔ FEC (Na⁺) · 끊기는 장벽: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+EC ↔ FEC (Na⁺) · 점수: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+EC ↔ EMC (Na⁺) · 전자를 받는 전위: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+EC ↔ EMC (Na⁺) · 끊기는 장벽: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+EC ↔ EMC (Na⁺) · 점수: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+FEC ↔ EMC (Na⁺) · 전자를 받는 전위: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+FEC ↔ EMC (Na⁺) · 끊기는 장벽: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+FEC ↔ EMC (Na⁺) · 점수: 보류 — Li⁺ 의 대조: Li⁺ 의 두 분자를 확인하지 못했다
+EC ↔ FEC (Li⁺) · 전자를 받는 전위: 보류 — li_ec: 정한 탐색에서 닫힌 꼴을 찾지 못했다
+EC ↔ FEC (Li⁺) · 끊기는 장벽: 보류 — li_ec: 정한 탐색에서 닫힌 꼴을 찾지 못했다
+EC ↔ FEC (Li⁺) · 점수: 보류 — li_ec: 정한 탐색에서 닫힌 꼴을 찾지 못했다
+적었다: <WORK_DIR>/world/read_out.json
+
+  Floating-point numbers in `read` stdout: []
+  Potentially sensitive tokens in `read` stdout: []
+
+================================================================================
+5. DOES `need` LEAK G0 / G2 / (T1) SHIFT / Li+ INVERSION?
+================================================================================
+  Job lists identical despite G0/G2/(T1)/Li+ failures?: True
+  Stdout identical (ignoring path/seal)?: True
+  (Note: `need` ALWAYS requests `c3t` on all 3 CC species unconditionally, NEVER evaluates G0/G2/G3, so G0/G2/G3/(T1) pass/fail are NOT leaked by `need`!)
+  (HOWEVER: if a `g0_*` structure fails `ends()` isomer check in `strict()`, it becomes `code='unfit'` in `SOFT|unfit` -> `row()` returns ok=False, NOT in `pool.bad`, so `need` does NOT leak G0 isomer failure either!)
+
+================================================================================
+6. `list_line.py hours` STDOUT:
+================================================================================
+rc=0
+어림 (시간 · 랭크 다섯): sib_i 0.0 · sib_j 0.0 · sib_k 0.0 · sib_l 0.0
+--hours "1 1 1 1"
+

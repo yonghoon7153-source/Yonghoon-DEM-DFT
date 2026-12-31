@@ -57,14 +57,16 @@ def main():
     if mode == "hang":
         time.sleep(900)
     if solv and mode != "nosolv":
-        w(f"--------------------\nCPCM SOLVATION MODEL\n--------------------\nCPCM parameters:\n  Epsilon                                         ... {(eps or 20.49) if mode != 'eps' else 80.4:12.4f}\n  Epsilon function type                           ...         CPCM")
+        w(f"--------------------\nCPCM SOLVATION MODEL\n--------------------\nCPCM parameters:\n  Epsilon                                         ... {(eps or 20.49) if mode != 'eps' else 80.4:12.4f}\n  Epsilon function type                           ...         CPCM" + (f"\nSolvent:                                          ... {next(b for b in bang if b.startswith('SMD('))[4:-1]}\nSMD-CDS solvent descriptors:\n  Soln                                            ...       1.3588" if any(b.startswith("SMD(") for b in bang) else ""))
     w("--------------\nSCF ITERATIONS\n--------------")
     if mode == "scf":
         w("       *           SCF NOT CONVERGED AFTER 300 CYCLES      *\nORCA finished by error termination in LEANSCF"); return 55
     mo = re.search(r'^%moinp "([^"]+)"', text, re.M)
     if ("MOREAD" in bang) != bool(mo) or (mo and not os.path.exists(mo[1])):      # 이어받을 궤도 파일이 없으면 ORCA 도 멈춘다
         w("INPUT ERROR\nCannot open the orbital file"); return 25
-    open(name + ".gbw", "w").write("x")
+    if mo:
+        w(f"---------------------\nINITIAL GUESS: MOREAD\n---------------------\nGuess MOs are being read from file: {mo[1]}\nInput Geometry matches current geometry (good)")
+    open(name + ".gbw", "w").write(f"{name} {e:.6f}")
     if mode == "mpi":
         w("[node][btl_tcp.c:559] recv(23) failed: Connection reset by peer (104)"); return 1
     opt = any("OPT" in b for b in bang)
@@ -72,13 +74,17 @@ def main():
         w("UNRECOGNIZED OR DUPLICATED KEYWORD(S) IN SIMPLE INPUT LINE"); return 25      # 수치 진동의 이름과 낱말은 짝이다
     if mode == "abort" or (mode == "cpscf" and "OPTTS" in bang and not num):
         w(f"[file orca_tools/qcmsg.cpp, line 394]:\n  .... aborting the run\n\nORCA finished by error termination in {'GSTEP' if mode == 'abort' else 'SCF RESPONSE'}"); return 1
-    if opt and mode == "noopt":
+    if opt and mode == "noopt" and ("FREQ" in bang or num):   # 뒤에 진동이 남아 있으면 거기서 꺼지고, 이완뿐이면 경고만 적고 끝까지 간다
         w("       The optimization did not converge but reached the maximum\nORCA finished by error termination in GSTEP"); return 1
-    if opt:
+    if opt and mode == "noopt":
+        w("       The optimization did not converge but reached the maximum\n       number of optimization cycles. Please check your results very carefully.")
+    elif opt:
         w("         *                GEOMETRY OPTIMIZATION CYCLE   1            *\n                    ***        THE OPTIMIZATION HAS CONVERGED     ***\n               *** FINAL ENERGY EVALUATION AT THE STATIONARY POINT ***")
     w("---------------------------------\nCARTESIAN COORDINATES (ANGSTROEM)\n---------------------------------\n" + "\n".join(f"  {a:<2s} {p[0]:12.6f} {p[1]:12.6f} {p[2]:12.6f}" for a, p in atoms) + "\n")
-    hf = e - LEVEL.get(lev, 0.0) + c.get("하트리폭", 0.0) + 0.5 + (0.03 if lev == "x4" else 0.0)      # 상관 계산의 하트리–폭은 수준이 달라도 같은 상태면 같다 ("하트리폭" = 다른 상태로 간 척)
+    hf = e - LEVEL.get(lev, 0.0) + c.get("하트리폭", 0.0) + 0.5 - (0.03 if lev == "x4" else 0.0)      # 상관 계산의 하트리–폭은 수준이 달라도 같은 상태면 같다 ("하트리폭" = 다른 상태로 간 척)
     w(f"Total Energy       :  {hf if lev[0] in 'cx' else e:24.14f} Eh            -1000.00000 eV")
+    if m > 1:
+        w(f"----------------------\nUHF SPIN CONTAMINATION\n----------------------\nExpectation value of <S**2>     :     {c.get('S2', 0.753):.6f}\nIdeal value S*(S+1) for S=0.5   :     0.750000")
     if m > 1 and mode != "nospin":
         sp = c.get("스핀") or [0.0] * (len(atoms) - 1) + [1.0]
         w("------------------------------------------\nLOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS\n------------------------------------------\n" + "\n".join(f"{i:4d} {a:<2s}:   {0.1:9.6f}   {s:9.6f}" for i, ((a, _), s) in enumerate(zip(atoms, sp))) + "\nSum of atomic charges : 0.0\n")

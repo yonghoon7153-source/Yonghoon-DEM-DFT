@@ -1,0 +1,79 @@
+================================================================================
+TEST 3(a): MISSING EASIEST BOND — B vs SCORE vs G3 (LITHIUM)
+================================================================================
+  True physics (lam_out=0.5, k0=1): score(Y=na_ec)=+0.6208 V > score(X=na_fec)=+0.3568 V (true diff Y-X = +0.2640 V)
+  With c1=0.10 MISSING from Y:      score(Y=na_ec)=+0.0683 V < score(X=na_fec)=+0.3568 V (apparent diff X-Y = +0.2885 V)
+  Result na_ec(Y) ↔ na_fec(X):
+    E1:    {'판정': '가르지 못한다', '까닭': ['전위의 차가 문턱 0.15 을 넘지 않는다'], '차': 0.050000000000000044, '범위': [0.050000000000000044, 0.050000000000000044]}
+    B:     {'판정': '보류', '까닭': ['na_ec: 고비를 못 찾은 결합이 있다 (c1) — 그 길의 장벽이 더 낮을 수 있다'], '차': 0.35000000000000014, '범위': [0.35000000000000014, 0.35000000000000014]}
+    Score: {'판정': '뒤가 높다', '차': {0.5: -0.2885070346349996, 1.0: -0.2816107569607458}, '범위': [-0.28851183449951223, -0.28160595709623315]}
+    >>> BUG VERIFIED? True
+  Case 3a-2 (found bond 0.80 eV unreachable at 1 s^-1, easiest 0.10 missing):
+    Score: {'판정': '보류', '까닭': ['na_ec: 끊기는 빠르기가 정한 값에 닿지 않는 조합이 있다']}
+  Case 3a-3 (G3 lithium): TRUE (all bonds found) -> ok=False val=[-0.413, -0.413]
+                          MISSING c1 on li_ec    -> ok=True val=[0.161, 0.161] (FALSE PASS!)
+
+================================================================================
+TEST 3(b): ONE FUNCTIONAL GONE (G2 FAIL / MISSING SP / STATE-FLIP DEADLOCK)
+================================================================================
+  3b-1 (M06-2X fails G2 by +0.15 eV, wB97X-V passes):
+    G2 ok: v=True, m=False
+    막는_까닭: ['M06-2X: 기준 계산과 어긋나 뺀다 — 한 방법만 남으면 순서를 말하지 않는다']
+    All pairs held?: True
+    Are failed-functional 'm' numbers STILL emitted unflagged in V['종']['na_fec']['E1']?: True (0.150 V)
+  3b-2 (M06-2X SPs missing on na_fec):
+    G2 ok: v=True, m=None
+    na_fec 모자람: ['한 점이 모자라다']
+    All pairs held?: True
+  3b-3 (m65 missing on non-CC species na_pc):
+    na_ec ↔ na_pc:  ['보류', '보류', '보류']
+    na_ec ↔ na_fec: ['뒤가 높다', '뒤가 낮다', '뒤가 높다']
+
+================================================================================
+TEST 3(c): FAILED REFERENCE JOBS (G2)
+================================================================================
+  3c-1 (1 of 6 missing: na_emc t c3): G2 v=None m=None all_held=True
+  3c-2 (HF diff 3e-4 > 2e-4 Eh):      G2 v=None m=None why=['na_fec b: 기준 계산들이 서로 다른 전자 상태다']
+  3c-3 ((T1) missing on na_ec b):     G2 v=None m=None all_held=True
+  3c-4 ((T1) HF diff 3e-4 Eh):        G2 v=None m=None why=['na_fec b: (T1) — 기준 계산들이 서로 다른 전자 상태다']
+  3c-5 ((T1) shifts by 0.12 eV):      used=(T1) G2 v=False m=False
+
+================================================================================
+TEST 3(d): SPECIES NEVER FINISHED (p, b, o, vf/mf, li_ec/li_fec, g0_*, eps)
+================================================================================
+  p missing on na_ec             -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['보류', '보류', '보류']
+  b missing on na_ec             -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['보류', '보류', '보류']
+  o missing on na_ec             -> ec↔fec=['뒤가 높다', '뒤가 낮다', '뒤가 높다'] | fec↔emc=['앞이 높다', '앞이 낮다', '앞이 높다']
+  vf missing on na_ec            -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['앞이 높다', '앞이 낮다', '앞이 높다']
+  mf missing when wide=True      -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['앞이 높다', '앞이 낮다', '앞이 높다']
+  li_ec missing                  -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['보류', '보류', '보류']
+  li_fec missing                 -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['보류', '보류', '보류']
+  1 of 4 g0 missing (tfdmc)      -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['보류', '보류', '보류']
+  1 of 3 eps missing (v10)       -> ec↔fec=['보류', '보류', '보류'] | fec↔emc=['보류', '보류', '보류']
+
+================================================================================
+TEST 3(e) & END-TO-END fake_red.py TESTS
+================================================================================
+  3e-1 After Round 1 push fails on na_ec__t2_c1:
+    na_ec table keys: ['p', 'b', 't:e1', 'o:e1']
+    na_ec remaining need: [('na_ec__t1_e1', 'fp'), ('na_ec__t1_e1', 'fm'), ('na_ec__t1_e1', 'vg'), ('na_ec__t1_e1', 'mg'), ('na_ec__t1_e1', 'x3'), ('na_ec__t1_e1', 'x4'), ('na_ec__t1_e1', 'c3'), ('na_ec__t1_e1', 'c3t')]
+  3e-1 After Round 2 (all need == []): {}
+    na_ec 결합: {'찾음': ['e1'], '못_찾음': ['c1']}
+    na_ec ↔ na_fec E1:    {'판정': '가르지 못한다', '까닭': ['전위의 차가 문턱 0.15 을 넘지 않는다'], '차': 0.05000010588459092, '범위': [0.050000105883817536, 0.0500001058853643]}
+    na_ec ↔ na_fec B:     {'판정': '보류', '까닭': ['na_ec: 고비를 못 찾은 결합이 있다 (c1) — 그 길의 장벽이 더 낮을 수 있다'], '차': 0.3300001001928969, '범위': [0.33000010019212345, 0.3300001002215125]}
+    na_ec ↔ na_fec Score: {'판정': '뒤가 높다', '차': {0.5: -0.2767063270144619, 1.0: -0.1827260445395277}, '범위': [-0.27920824040365827, -0.18260222402986293]}
+    >>> E2E CONFIRMED: push-dropped bond c1 holds B, does NOT hold Score (FALSE WINNER!): True
+
+  3b-4 E2E DEADLOCK TEST (b1 ok in v, electron->Na in m; b2 ok in both within 1 kcal/mol):
+    Pool.need(na_ec): []
+    Pool.best(near(b), 'v'): na_ec__b1
+    Pool.best(near(b), 'm'): na_ec__b2
+    tabulate(na_ec)['b'] ids: ['na_ec__b2']
+    na_ec 모자람: ['바깥 함수의 몫을 못 쟀다 (b)', '한 점이 모자라다 (ωB97X-V ε 10 b · ωB97X-V ε 65 b)', 'λ_안 이 없다']
+    na_ec ↔ na_fec E1: {'판정': '보류', '까닭': ['na_ec: 바깥 함수의 몫을 못 쟀다 (b)', 'na_ec: 한 점이 모자라다 (ωB97X-V ε 10 b · ωB97X-V ε 65 b)', 'na_ec: λ_안 이 없다']}
+    >>> DEADLOCK VERIFIED (need == [] YET permanent HOLD!): True
+
+  3e-2 E2E PUSH SCF-FAILURE TEST:
+    red_list rc=0, Pool.need(na_ec)=[], linked=None
+    na_ec 모자람=['가장 낮은 고비가 두 꼴을 잇는지 안 봤다 (ωB97X-V · c1)', '가장 낮은 고비가 두 꼴을 잇는지 안 봤다 (M06-2X · c1)']
+    na_ec ↔ na_fec E1=보류 (SAFE HOLD, though need==[]!)

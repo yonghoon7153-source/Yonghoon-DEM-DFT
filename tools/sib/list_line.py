@@ -98,7 +98,7 @@ bash $HOME/work/sib_red_list_ibb.sh stop
 ## 만든 법과 시험
 
 - 목록: `python3 tools/sib/red_read.py need <세트=결과 …> --build @SET@`. 스크립트와 이 문서는 `tools/sib/list_line.py fill` 이 썼어요.
-- 러너 `tools/sib/red_list.py`, 잡 파일 `tools/sib/red_list_ibb.sbatch`, 올리기는 1 단계의 것 (`tools/sib/red_ibb.py`) 이에요. 줄의 시험은 `python3 tools/sib/test_red_ibb.py --line=list` 예요.
+- 러너 `tools/sib/red_list.py` (잡 하나의 증거를 보는 자는 판독과 같은 `tools/sib/red_job.py`), 잡 파일 `tools/sib/red_list_ibb.sbatch`, 올리기는 1 단계의 것 (`tools/sib/red_ibb.py`) 이에요. 줄의 시험은 `python3 tools/sib/test_red_ibb.py --line=list` 예요.
 - ⛔ 여기서 확인하지 못한 것: 진짜 ORCA 가 (T1) 과 궤도 이어받기의 낱말을 받는지. 잡이 시작하자마자 작은 라디칼로 수준마다 하나씩 먼저 봐요.
 """
 

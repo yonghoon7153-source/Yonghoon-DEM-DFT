@@ -1,14 +1,17 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-31 · managed-files: 938
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-31 · managed-files: 941
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 729건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 732건)
 - 2027-01-01 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
-- 2027-01-01 · `kb/reviews/codex_HG_prompt_sib_stage1_reader_2027_01_01.md` — HG 프롬프트 — 소듐 전해질의 환원 차례 1 단계: 결과를 열기 전에, 판독 도구가 정한 규칙대로만 말하는지 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 ab581c92…
+- 2027-01-01 · `kb/reviews/agy_HG_reply_sib_stage1_reader_2027_01_01.md` — agy HG 회신 (⚑보조) — 소듐 1 단계 결과의 판독 도구 (ab581c92c) — NO-GO · P0 여덟 묶음 · P1 다섯 · P2 · Q1–Q9 · 수령 2027-01-01 01:23 (사용자가 붙여 넣음 · 증거 Z…
+- 2027-01-01 · `kb/reviews/claude_HG_reconcile_sib_stage1_reader_2027_01_01.md` — HG 대조표 — 소듐 1 단계 결과의 판독 도구 (ab581c92c) · Codex · agy (⚑보조) · 둘 다 NO-GO · 지적은 거의 다 맞다 → 결과를 열기 전에 판독 도구를 새로 썼다 · 정할 칸 하나 · 대조 끝 · 판독 도구를 새로 썼다 (red_job.py · red_…
+- 2027-01-01 · `kb/reviews/codex_HG_prompt_sib_stage1_reader_2027_01_01.md` — HG 프롬프트 — 소듐 전해질의 환원 차례 1 단계: 결과를 열기 전에, 판독 도구가 정한 규칙대로만 말하는지 — 반박 두 곳 (Codex · agy 같은 글) · 회신 둘 반입 (Codex 01-01 01:22 · agy 01:23…
+- 2027-01-01 · `kb/reviews/codex_HG_reply_sib_stage1_reader_2027_01_01.md` — Codex HG 회신 — 소듐 1 단계 결과의 판독 도구 (ab581c92c) — NO-GO (이 도구로는 열지 말 것 · 도는 계산은 그대로) · P0 다섯 · P1 다섯 · P2 넷 · Q1–Q9 · 수령 2027-01-01 01:22 (사용자가 붙여 넣음 · 증거 Z…
 - 2027-01-01 · `kb/reviews/codex_HH_prompt_zn_reading_tools_2027_01_01.md` — HH 프롬프트 — Zn–I₂ 전지 분리막의 바인더 (PVDF · PAA): 개정 10 으로 다시 쓴 판독 도구와 페이지가 정한 규칙대로만 말하는지 — 반박 두 곳 (Codex · agy 같은 글) · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 ab581c92…
 - 2027-01-01 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-31 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
@@ -24,9 +27,6 @@
 - 2026-12-31 · `kb/reviews/codex_HF_reply_sib_reduction_order_card_2026_12_31.md` — Codex HF 회신 — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 · 도구 · 시작 구조 (7f405becf) — 1 단계 일괄 · 2 단계 NO-GO · 작은 대조부터 권함 · P0 셋 (기준 분자 둘이 다른 이성질체 · 닿지 못하는 시작 전위 · 탈락한 방법이 판정을 바꿈) · Q1–Q10 · 수령 2026-12-31 18:05 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/projects/b2o3_oxygen_check_line_2026_12_30.md` — B2O3 산소 자리의 확인 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · ✅ 끝 (12-31 11:13 · GPU 18.8 시간 · 올라옴 2…
 - 2026-12-31 · `kb/projects/cascade_metal_site_line_2026_12_29.md` — 논문 2 의 금속 자리 계산 — gabia 에서 UMA 와 DFT 를 차례로 도는 줄 · 눈금의 진동을 다시 내고 이어서 대조 둘 (Zn · Ge) 을 도는 …
-- 2026-12-31 · `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — kgy 에서 작은 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용 · 녹이는 에너지) · 도는 중 (kgy · 12-31 16:19 KST 시작) · 결과 0 건
-- 2026-12-31 · `kb/projects/li2s_stage2b_gabia_line_2026_12_30.md` — Li₂S 양극 도핑 2 단계 — gabia 에서 큰 셀의 DFT 를 도는 줄 (빈자리를 떼어 내는 비용이 셀 크기에 얼마나 흔들리나) · 도는 중 (gabia · 12-31 16:19 KST 시작) · 결과…
-- 2026-12-31 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 첫 카드 (환원 차례) 의 1 단계가 kgy 와 ibb 에서 돈다 (…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -219,7 +219,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (507)
+## reviews/ (510)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-31 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -260,6 +260,7 @@
 - `kb/reviews/agy_HD_reply_zn_binder_cluster_rules_2026_12_30.md` — agy (⚑보조) HD 회신 — Zn–I₂ 분리막 바인더의 규칙 (b97844783) — NO-GO · P0 아홉 (사슬 길이 규칙 · 못 잰 폭 · 수가 아닌 값 · 떨어짐의 까닭 · 6 단계의 밀어냄 …) · P1 여섯 · P2 셋 · 첫 물 떼기는 C (여기서 멈춤)  (2026-12-30 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/agy_HE_reply_cascade_neutral_recalc_claims_2026_12_31.md` — agy HE 회신 (⚑보조) — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 다섯 답과 다섯 문장 (eb3690640) — 문장 A · C · E 조건부 · B · D NO-GO (답 2 를 결과에서 거두라) · P0 셋 · P1 여섯 · P2 둘 · Q1–Q9  (2026-12-31 · 수령 2026-12-31 17:18 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/agy_HF_reply_sib_reduction_order_card_2026_12_31.md` — agy HF 회신 (⚑보조) — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 · 도구 · 시작 구조 (7f405becf) — 1 단계 · 2 단계 NO-GO · P0 여섯 · P1 넷 · P2 하나 · Q1–Q10  (2026-12-31 · 수령 2026-12-31 17:25 (사용자가 붙여 넣음 · 증거 Z…)
+- `kb/reviews/agy_HG_reply_sib_stage1_reader_2027_01_01.md` — agy HG 회신 (⚑보조) — 소듐 1 단계 결과의 판독 도구 (ab581c92c) — NO-GO · P0 여덟 묶음 · P1 다섯 · P2 · Q1–Q9  (2027-01-01 · 수령 2027-01-01 01:23 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)
@@ -324,6 +325,7 @@
 - `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문  (2026-12-31 · 대조 끝 · 사용자가 3 절의 다섯 칸을 권고대로 정하고 4 절 (개…)
 - `kb/reviews/claude_HE_reconcile_cascade_neutral_recalc_claims_2026_12_31.md` — HE 대조표 — 논문 2 재계산의 다섯 답과 다섯 문장 (eb3690640) · Codex (A · D NO-GO) · agy (⚑보조 · B · D NO-GO) 항목별 대조 — 다섯 수는 다 재현 · 말 셋을 거둔다 · 고친 문장 · 정할 칸 넷  (2026-12-31 · 사용자 결정 12-31 18:30 — 네 칸 모두 권고대로 (D-20…)
 - `kb/reviews/claude_HF_reconcile_sib_reduction_order_card_2026_12_31.md` — HF 대조표 — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 (7f405becf) · Codex · agy (⚑보조) · 둘 다 NO-GO · 항목별 대조 — 도는 1 단계는 살린다 · 기준 분자 둘을 다시 낸다 · 정할 칸 다섯 · 개정 1 초안  (2026-12-31 · 대조 끝 · 사용자가 3 절의 다섯 칸과 4 절 (개정 1) 을 권고…)
+- `kb/reviews/claude_HG_reconcile_sib_stage1_reader_2027_01_01.md` — HG 대조표 — 소듐 1 단계 결과의 판독 도구 (ab581c92c) · Codex · agy (⚑보조) · 둘 다 NO-GO · 지적은 거의 다 맞다 → 결과를 열기 전에 판독 도구를 새로 썼다 · 정할 칸 하나  (2027-01-01 · 대조 끝 · 판독 도구를 새로 썼다 (red_job.py · red_…)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -626,7 +628,8 @@
 - `kb/reviews/codex_HE_reply_cascade_neutral_recalc_claims_2026_12_31.md` — Codex HE 회신 — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 다섯 답과 다섯 문장 (eb3690640) — 다섯 수는 다 재현 · 문장 A · D NO-GO · B · C · E 조건부 · P0 셋 · P1 다섯 · P2 셋 · Q1–Q9 · 영어 대체 문장 다섯  (2026-12-31 · 수령 2026-12-31 17:24 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/codex_HF_prompt_sib_reduction_order_card_2026_12_30.md` — HF 프롬프트 — 소듐 전해질의 음극 쪽에서 카보네이트와 PF₆⁻ 는 어떤 차례로 깨지나 — 계산 전의 설계 검토 — 반박 두 곳 (Codex · agy 같은 글)  (2026-12-30 · 회신 둘 반입 (agy 12-31 17:25 보조 · Codex 18…)
 - `kb/reviews/codex_HF_reply_sib_reduction_order_card_2026_12_31.md` — Codex HF 회신 — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 · 도구 · 시작 구조 (7f405becf) — 1 단계 일괄 · 2 단계 NO-GO · 작은 대조부터 권함 · P0 셋 (기준 분자 둘이 다른 이성질체 · 닿지 못하는 시작 전위 · 탈락한 방법이 판정을 바꿈) · Q1–Q10  (2026-12-31 · 수령 2026-12-31 18:05 (사용자가 붙여 넣음 · 증거 Z…)
-- `kb/reviews/codex_HG_prompt_sib_stage1_reader_2027_01_01.md` — HG 프롬프트 — 소듐 전해질의 환원 차례 1 단계: 결과를 열기 전에, 판독 도구가 정한 규칙대로만 말하는지 — 반박 두 곳 (Codex · agy 같은 글)  (2027-01-01 · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 ab581c92…)
+- `kb/reviews/codex_HG_prompt_sib_stage1_reader_2027_01_01.md` — HG 프롬프트 — 소듐 전해질의 환원 차례 1 단계: 결과를 열기 전에, 판독 도구가 정한 규칙대로만 말하는지 — 반박 두 곳 (Codex · agy 같은 글)  (2027-01-01 · 회신 둘 반입 (Codex 01-01 01:22 · agy 01:23…)
+- `kb/reviews/codex_HG_reply_sib_stage1_reader_2027_01_01.md` — Codex HG 회신 — 소듐 1 단계 결과의 판독 도구 (ab581c92c) — NO-GO (이 도구로는 열지 말 것 · 도는 계산은 그대로) · P0 다섯 · P1 다섯 · P2 넷 · Q1–Q9  (2027-01-01 · 수령 2027-01-01 01:22 (사용자가 붙여 넣음 · 증거 Z…)
 - `kb/reviews/codex_HH_prompt_zn_reading_tools_2027_01_01.md` — HH 프롬프트 — Zn–I₂ 전지 분리막의 바인더 (PVDF · PAA): 개정 10 으로 다시 쓴 판독 도구와 페이지가 정한 규칙대로만 말하는지 — 반박 두 곳 (Codex · agy 같은 글)  (2027-01-01 · 발송 대기 (사용자가 두 곳에 보낸다) · 기준 커밋 ab581c92…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)

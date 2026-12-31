@@ -1,0 +1,26 @@
+{"blocked": [], "case": "E01_SP_coordinates_different", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 전자를 받는 전위가 높다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 조건부 점수가 높다 (2 단계의 후보 — 문장으로 쓰지 않는다)"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "relevant": ["뒤가 높다", "가르지 못한다", "뒤가 높다"]}
+{"accepted": true, "bad": {}, "case": "E01_SP_coordinates_different_used"}
+{"blocked": [], "case": "E02_nonconvergence_note", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 전자를 받는 전위가 높다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 조건부 점수가 높다 (2 단계의 후보 — 문장으로 쓰지 않는다)"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "relevant": ["뒤가 높다", "가르지 못한다", "뒤가 높다"]}
+{"accepted": true, "bad": {}, "case": "E02_nonconvergence_note_used"}
+{"accepted": true, "blocked": [], "case": "E03_spin_line_order", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 전자를 받는 전위가 높다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 조건부 점수가 높다 (2 단계의 후보 — 문장으로 쓰지 않는다)"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "read_metal_spin": 0.0, "relevant": ["뒤가 높다", "가르지 못한다", "뒤가 높다"]}
+{"accepted": true, "asked": ["na_ec__b1.vr"], "bad": {}, "case": "E04_parent_good", "full": true, "gbw": false, "receipt": true, "remaining": []}
+{"accepted": true, "asked": ["na_ec__b1.vr"], "bad": {}, "case": "E05_parent_wrong_spin_echo_no_receipt", "full": true, "gbw": false, "receipt": false, "remaining": []}
+{"blocked": [], "case": "E05_cli", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 전자를 받는 전위가 높다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 조건부 점수가 높다 (2 단계의 후보 — 문장으로 쓰지 않는다)"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "relevant": ["뒤가 높다", "가르지 못한다", "뒤가 높다"]}
+{"accepted": false, "asked": ["na_ec__b1.vr"], "bad": {"na_ec__b1.vr": "이어받은 궤도가 속껍질 기저의 전자 상태가 아니다"}, "case": "E06_parent_energy_mismatch", "full": false, "gbw": true, "receipt": true, "remaining": ["na_ec__b1.vr"]}
+{"accepted": false, "case": "E07_requested_retry_ignored", "primary_requested": true, "readable_with_both": {"na_ec__b1.v": "출력이 되울린 입력이 실행한 입력과 다르다"}, "replacement_valid": true, "still_asked": true}
+{"blocked": [], "case": "E08_primary_first", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 전자를 받는 전위가 높다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 조건부 점수가 높다 (2 단계의 후보 — 문장으로 쓰지 않는다)"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "relevant": ["뒤가 높다", "가르지 못한다", "뒤가 높다"]}
+{"blocked": [], "case": "E09_second_first", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: 가르지 못한다 — 전위의 부호가 조합마다 다르다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: 보류 — na_ec: 끊기는 빠르기가 정한 값에 닿지 않는 조합이 있다"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "relevant": ["가르지 못한다", "가르지 못한다", "보류"]}
+{"case": "E10_swap", "different_verdict": true, "same_seals": true, "two_inputs_identical": true}
+{"asked": [], "bad": {}, "case": "E11_failed_receipt_no_hash", "ok": true}
+{"bad": {"na_fec__nt1_c1.t": "출력이 되울린 입력이 실행한 입력과 다르다"}, "case": "E12_t_spin_and_echo", "code": null, "reask_geometry": true, "why": null}
+{"case": "E13_SMD_effective_epsilon_changed", "echoed_actual_epsilon": 80.4, "gates": [true, true, true, true], "job_ok": true}
+{"case": "E14_before_opening", "first_line": "모자란 잡 1: 고비에서 뒤로 1", "pushed": ["na_ec__t2_c1.fm"], "rc": 0}
+{"case": "E15_before_opening", "first_line": "모자란 잡 1: 온전한 기저 (궤도 이어받음) 1", "rc": 0}
+{"case": "E16_before_opening", "first_line": "모자란 잡 4: M06-2X 온전한 기저 4", "rc": 0}
+{"case": "E17_failure_tail", "failure_buffer": ["[clock]   ⛔ d.m10: no epsilon  (0.0 분)", "      | SYNTHETIC", "      | FINAL SINGLE POINT ENERGY [SYNTHETIC_SENTINEL]", "      | FAIL"], "marker_leaked": true}
+{"blocked": [], "case": "E18_amendment_missing_in_toy_ledger", "cli": ["EC ↔ FEC (Na⁺) · 전자를 받는 전위: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 전자를 받는 전위가 높다", "EC ↔ FEC (Na⁺) · 끊기는 장벽: 가르지 못한다 — 장벽의 차가 문턱 0.15 을 넘지 않는다", "EC ↔ FEC (Na⁺) · 점수: Na⁺ 하나에 붙은 분자끼리 견주면 FEC 가 EC 보다 조건부 점수가 높다 (2 단계의 후보 — 문장으로 쓰지 않는다)"], "gates": [true, true, true, true], "pending": {}, "rc": 0, "relevant": ["뒤가 높다", "가르지 못한다", "뒤가 높다"], "runner_refused": true}
+{"bad": {}, "case": "E19_bad_echo_and_state", "reask_sp": false, "status": "state", "why": ["한 점에서 전자가 옮겨 앉았다 (금속 1.00 · 분자 0.00)"]}
+{"bad": {"na_ec__t2_c1.v": "출력에 실행이 둘 섞여 있다"}, "case": "E20_two_complete_SP_runs", "usable": false}
+{"bad": {}, "case": "E21_duplicate_termination_only", "usable": true}
+{"accepted": true, "case": "E22_rounded_before_spin_gate", "raw_mol": 0.7996, "stored_mol": 0.8}
+{"accepted": true, "case": "E23_stale_parent_hash", "parent_receipt_mismatch": true, "remaining": []}

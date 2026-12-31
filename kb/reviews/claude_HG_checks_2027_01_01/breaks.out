@@ -1,0 +1,69 @@
+잡힘     두 실행                        0 s  red_job.py --selftest · ⛔ ⛔음성: 실행이 둘 (앞의 것이 중간에 끊겼어도)
+잡힘     끝 뒤의 셈                      0 s  red_job.py --selftest · IndexError: list index out of range
+잡힘     덜 풀린 꼬리표                   31 s  run_test.py hurt · ⛔ 증거 · SCF 가 덜 풀렸다는 꼬리표
+잡힘     스핀 번호                       0 s  red_job.py --selftest · ⛔ 스핀: 원소와 함께 읽는다 · ⛔음성: 번호가 건너뛰면 안 읽는다
+잡힘     스핀 절댓값                      0 s  red_job.py --selftest · ⛔ 자리: 금속 0.5 미만 · 분자 0.8 이상 · ⛔음성: 부호가 반대라고 지워지지 않는다
+잡힘     금속 0.5                      0 s  red_job.py --selftest · TypeError: argument of type 'NoneType' is not iterable
+잡힘     분자 0.8                      0 s  red_job.py --selftest · ⛔ 자리: 금속 0.5 미만 · 분자 0.8 이상 · ⛔음성: 부호가 반대라고 지워지지 않는다
+잡힘     금속에 앉은 꼴                    0 s  red_job.py --selftest · ⛔ 자리: 전자가 금속에 앉은 꼴은 거꾸로 본다 · 고비와 끊긴 꼴도 본다
+잡힘     이온이 붙어 있나                   0 s  red_job.py --selftest · IndexError: list index out of range
+잡힘     늘어난 결합                      0 s  red_job.py --selftest · IndexError: list index out of range
+⛔ 안 잡힘 새 결합                       90 s  
+잡힘     몫 0.2                       0 s  red_job.py --selftest · ⛔ ⛔음성: 몫이 모자라고 늘어난 결합도 없으면 (꼴만 바뀌는 고비) 고비가 아니다
+잡힘     애매한 고비                      0 s  red_job.py --selftest · ⛔ ⛔음성: 몫은 모자란데 결합이 이미 늘어나 있으면 빼지 않고 사람이 본다
+잡힘     둘째 단계                       0 s  red_job.py --selftest · IndexError: list index out of range
+잡힘     함께 늘어남                      0 s  red_job.py --selftest · ⛔ 고비: 함께 늘어나는 결합을 적는다
+잡힘     미는 크기                       0 s  red_job.py --selftest · ⛔ 밀기: 가장 많이 움직이는 원자가 0.20 Å · 앞은 결합이 늘어나는 쪽이다
+잡힘     사본 지문                      35 s  run_test.py hurt · KeyError: 'na_ec__p1.v'
+잡힘     입력 봉인                      40 s  run_test.py hurt · ⛔ 증거 · 실행한 입력이 규칙의 것과 다름
+잡힘     ORCA 판                     39 s  run_test.py hurt · ⛔ 증거 · 판이 다름
+잡힘     되울림                        25 s  run_test.py hurt · ⛔ 밀기 · 되울린 입력이 다름 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+잡힘     아세톤                        53 s  run_test.py hurt · KeyError: 'g0_fec__z1.z'
+⛔ 안 잡힘 용매 절                       91 s  
+⛔ 안 잡힘 유전율 줄                      92 s  
+잡힘     유전율 다                      38 s  run_test.py hurt · ⛔ 증거 · 유전율의 둘째 값이 다름
+잡힘     기체                         43 s  run_test.py hurt · ⛔ 증거 · 기체 계산에 용매가 들어감
+⛔ 안 잡힘 원소                         89 s  
+잡힘     준 좌표                       31 s  run_test.py hurt · ⛔ 증거 · 찍힌 좌표가 준 좌표와 다름
+잡힘     정류점 줄                      38 s  run_test.py hurt · ⛔ 증거 · 정류점의 줄이 없음
+잡힘     온도                         43 s  run_test.py hurt · ⛔ 증거 · 온도가 다름
+잡힘     낮은 진동                      44 s  run_test.py hurt · ⛔ 증거 · 낮은 진동의 셈이 다름
+잡힘     열화학 에너지                    35 s  run_test.py hurt · ⛔ 증거 · 열화학의 전자 에너지가 다름
+잡힘     수치 진동으로                     0 s  red_job.py --selftest · ⛔ 기술: 진동의 식이 안 풀린 것 (수치 진동으로) · 스스로 꺼진 것 · SCF 가 안 풀린 것을 가른다
+잡힘     밀기의 수렴                     26 s  run_test.py hurt · ⛔ 밀기 · 이완이 안 끝남 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+잡힘     꼬리표를 보나                    33 s  run_test.py hurt · ⛔ 증거 · SCF 가 덜 풀렸다는 꼬리표
+⛔ 안 잡힘 없는 잡                       88 s  
+잡힘     지문                         38 s  run_test.py hurt · KeyError: 'na_ec__p1.v'
+⛔ 안 잡힘 이어받은 자취                    92 s  
+잡힘     증거가 먼저                     23 s  run_test.py hurt · ⛔ 밀기 · 출력에 실행이 둘 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+잡힘     스핀 절이 있나                   34 s  run_test.py hurt · ⛔ 기준 계산 · 스핀 절이 없음 → 확인하지 못했다
+잡힘     S2                         47 s  run_test.py hurt · KeyError: 'na_ec__t2_c1.v'
+잡힘     한 점의 자리                    26 s  run_test.py hurt · ⛔ 증거는 온전하고 스핀만 Na 로 → 그 후보를 빼고 다음 것에 필요한 잡을 달라고 한다
+잡힘     한 점의 자리 (고비)               28 s  run_test.py hurt · ⛔ 증거는 온전하고 스핀만 Na 로 → 그 후보를 빼고 다음 것에 필요한 잡을 달라고 한다
+잡힘     좌표 파일                      44 s  run_test.py hurt · KeyError: 'na_ec__p1.g'
+잡힘     허수 하나                      55 s  run_test.py hurt · ⛔ 허수가 둘인 고비 (러너가 좌표를 안 남김) → 탈락이지 못 낸 것이 아니다
+⛔ 안 잡힘 고비의 허수                     96 s  
+⛔ 안 잡힘 고비의 전자                     98 s  
+⛔ 안 잡힘 좌표가 없음                    108 s  
+잡힘     밀기의 전자                     27 s  run_test.py hurt · ⛔ 밀기 · 열린 쪽의 전자가 Na 에 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+잡힘     밀기의 몸                      25 s  run_test.py hurt · ⛔ 밀기 · 이온이 떨어져 나감 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+⛔ 안 잡힘 닫힌 쪽의 각                   102 s  
+잡힘     T1                         22 s  run_test.py hurt · ⛔ T1 진단이 큰 기준 계산은 막지 않고 적는다
+잡힘     같은 결합                      77 s  run_test.py read · ⛔ 진짜 세트 둘: 종 스물둘 · 시작 백아흔여섯을 한데 읽는다 · 기준 계산은 세 종 · DMC 의 두 쪽은 같은 결합이다
+잡힘     세트의 같은 결합                  14 s  run_test.py hurt · zn_orca.Refuse: g0_fec: 세트가 같다고 적은 결합이 화학식으로는 같지 않다
+잡힘     앞 세트                       85 s  run_test.py read · ⛔ ⛔음성: 같은 종의 표가 다르거나, 다른 1 단계의 보충 세트면 거부한다
+잡힘     1 단계 하나                    74 s  run_test.py read · KeyError: '앞_세트'
+잡힘     기준 계산의 종                   27 s  run_test.py hurt · ⛔ 기준 분자의 밀기 하나가 없음 (EMC) → 기준 계산의 고비를 확인하지 못했다 · 다른 짝도 보류 · 그 잡을 달라고 한다
+잡힘     표가 같나                      77 s  run_test.py read · ⛔ ⛔음성: 같은 종의 표가 다르거나, 다른 1 단계의 보충 세트면 거부한다
+잡힘     다른 이성질체                    84 s  run_test.py read · ⛔ 가짜 1 단계와 보충 세트를 읽어 한데 모은다 · 다른 이성질체로 만든 기준 분자는 뺀다
+잡힘     목록의 앞 세트                  100 s  run_test.py read · ⛔ ⛔음성: 다른 세트에서 지은 목록의 결과는 받지 않는다
+잡힘     어긋난 두 결과                   51 s  run_test.py hurt · KeyError: 'na_ec__b1.m10'
+잡힘     온전한 것을 쓴다                  48 s  run_test.py hurt · ⛔ 앞의 결과는 증거가 깨졌고 다시 낸 것이 온전하면 뒤의 것을 쓴다
+잡힘     들뜬 상태                      54 s  run_test.py hurt · KeyError: 'na_ec__t2_c1.vf'
+⛔ 안 잡힘 앞 계산의 자격                  162 s  
+⛔ 안 잡힘 앞 계산의 에너지                 160 s  
+⛔ 안 잡힘 앞 계산의 지문                  169 s  
+잡힘     못 읽은 밀기                    26 s  run_test.py hurt · ⛔ 밀기 · 이온이 떨어져 나감 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+잡힘     못 읽은 밀기 (거짓)               26 s  run_test.py hurt · ⛔ 밀기 · 이온이 떨어져 나감 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
+잡힘     닫힌 쪽 하나                    26 s  run_test.py hurt · ⛔ 밀기 · 둘 다 열린 꼴로 감 → 잇지 않는다: 그 고비를 빼고 다음 고비를 밀라고 한다
+⛔ 안 잡힘 끊긴 결합의 이름                  73 s  
