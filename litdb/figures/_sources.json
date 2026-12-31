@@ -7854,5 +7854,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "zhou2023_sis2_sns_zns_mns_doped_li7p3s10p7br0p3_conductivity_ccd": {
+  "figures": 24,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
