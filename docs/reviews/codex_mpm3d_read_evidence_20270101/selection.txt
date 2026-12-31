@@ -1,0 +1,25 @@
+synthetic decision examples. ratios x1000. 50MPa x3 | 3MPa x3 | distances | choices for tolerance 0,.05,.10
+[970, 1010, 1000] [700, 980, 1000] [0, 120, 140] none none none
+[970, 1010, 1000] [330, 750, 1000] [250, 0, 140] se se se
+[970, 1010, 1000] [340, 410, 800] [240, 170, 0] all_except_am_am all_except_am_am all_except_am_am
+[970, 1010, 1000] [480, 700, 730] [100, 0, 0] se se none
+[970, 1010, 1000] [479, 700, 730] [101, 0, 0] se se se
+[970, 1010, 1000] [960, 800, 1050] [100, 0, 190] se se none
+[970, 1010, 1000] [961, 800, 1050] [101, 0, 190] se se se
+[970, 1010, 1000] [359, 980, 1000] [221, 120, 140] se se se
+[970, 1010, 1000] [360, 980, 1000] [220, 120, 140] se se none
+[970, 1010, 1000] [410, 500, 780] [170, 80, 0] all_except_am_am all_except_am_am se
+[900, 910, 1150] [700, 780, 1000] [0, 0, 140] none none none
+[899, 900, 1150] [700, 780, 1000] [0, 0, 140] se se se
+[None, 1151, 1150] [600, 690, 1030] [0, 0, 170] all_except_am_am all_except_am_am all_except_am_am
+[899, None, 1151] [760, 780, 1010] [0, 0, 150] no_arm no_arm no_arm
+registered forecast box at .01 intervals; all pass 50; tolerance 0 {'none': 5456}
+illustration only, equally spaced .30-1.10 grid (not probabilities) 0 {'none': 239867, 'all_except_am_am': 122622, 'se': 168952}
+registered forecast box at .01 intervals; all pass 50; tolerance 100 {'none': 5456}
+illustration only, equally spaced .30-1.10 grid (not probabilities) 100 {'none': 367681, 'all_except_am_am': 39636, 'se': 124124}
+50x, seed ratios 1.4 and .6; avg(r) 1.0 pool 0.76 choices none se
+low ratio 0.58 extra series R (in high R) hiding an unchanged .98 bulk ratio 0.7037297677691766
+low ratio 0.86 extra series R (in high R) hiding an unchanged .98 bulk ratio 0.14238253440911247
+same connected topology: aperture radius ratio 1.0 conductivity ratio 1.0
+same connected topology: aperture radius ratio 0.5 conductivity ratio 0.6666666666666666
+same connected topology: aperture radius ratio 0.25 conductivity ratio 0.4

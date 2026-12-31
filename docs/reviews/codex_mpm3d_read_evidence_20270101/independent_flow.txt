@@ -1,0 +1,62 @@
+BED bed_held_300MPa.npz 111 0 estimated outliers solid (unscaled triangle volume) 0.7724743868213407
+BED bed_opened_50MPa_nothing_tied.npz 111 11 estimated outliers solid (unscaled triangle volume) 0.7576226687502803
+TEST 2:0
+  voxels [48, 48, 111] phase 0.0 SE 82076 overlap 1545 closed 1224
+   through 82076 flux error 2.6e-08
+  z cut 0 111 f 0.04860334891322201
+   through 39403 flux error 2.8e-09
+  z cut 28 83 f 0.052276274466899184
+  voxels [48, 48, 114] phase 0.0 SE 82943 overlap 1286 closed 1262
+   through 82943 flux error 6.5e-08
+  z cut 0 114 f 0.04237397090084484
+   through 41210 flux error 2.3e-09
+  z cut 28 86 f 0.05069458097553465
+ratio open/held f_z, f_z_inside 0.8718323294244744 0.9697435689996224
+TEST 2:0.5
+  voxels [48, 48, 111] phase 0.5 SE 82107 overlap 1520 closed 1234
+   through 82107 flux error 4e-08
+  z cut 0 111 f 0.04921904433435809
+   through 39477 flux error 1.7e-08
+  z cut 28 83 f 0.05379753582491408
+  voxels [48, 48, 114] phase 0.5 SE 83029 overlap 1306 closed 1272
+   through 83029 flux error 4e-08
+  z cut 0 114 f 0.04254608265894641
+   through 41214 flux error 2.1e-08
+  z cut 28 86 f 0.04925646861070169
+ratio open/held f_z, f_z_inside 0.8644231767264623 0.9155896799996295
+TEST 3:0
+  voxels [72, 72, 167] phase 0.0 SE 277651 overlap 5259 closed 1620
+   through 277651 flux error 3.6e-08
+  z cut 0 167 f 0.05153026279144114
+   through 133936 flux error 9.4e-09
+  z cut 42 125 f 0.05648897526762258
+  voxels [72, 72, 171] phase 0.0 SE 279906 overlap 4249 closed 1593
+   through 279906 flux error 3e-08
+  z cut 0 171 f 0.04379542603390635
+   through 135200 flux error 2.6e-09
+  z cut 43 128 f 0.052189700095129736
+ratio open/held f_z, f_z_inside 0.8498971994604402 0.9238917832705486
+TEST 3:0.5
+  voxels [72, 72, 167] phase 0.5 SE 277579 overlap 5207 closed 1610
+   through 277579 flux error 1.4e-08
+  z cut 0 167 f 0.05100490380102914
+   through 133939 flux error 5.3e-09
+  z cut 42 125 f 0.056160519459701005
+  voxels [72, 72, 171] phase 0.5 SE 279802 overlap 4241 closed 1582
+   through 279802 flux error 4.3e-08
+  z cut 0 171 f 0.044489767866323866
+   through 135273 flux error 1.3e-08
+  z cut 43 128 f 0.050984201377833965
+ratio open/held f_z, f_z_inside 0.8722645187192017 0.9078299465235289
+TEST 4:0
+  voxels [96, 96, 223] phase 0.0 SE 658936 overlap 12461 closed 1760
+   through 658936 flux error 1.4e-08
+  z cut 0 223 f 0.052315912712931706
+   through 318364 flux error 2.4e-08
+  z cut 56 167 f 0.05759988347996317
+  voxels [96, 96, 228] phase 0.0 SE 663295 overlap 10106 closed 1787
+   through 663295 flux error 4.5e-08
+  z cut 0 228 f 0.04641393509210482
+   through 322840 flux error 2.8e-08
+  z cut 57 171 f 0.05320068397755935
+ratio open/held f_z, f_z_inside 0.8871858041890187 0.9236248541382183

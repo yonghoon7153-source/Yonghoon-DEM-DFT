@@ -1,0 +1,69 @@
+BED bed_held_300MPa.npz 111 0 estimated outliers solid (unscaled triangle volume) 0.7724743868213407
+BED bed_opened_50MPa_nothing_tied.npz 111 11 estimated outliers solid (unscaled triangle volume) 0.7576226687502803
+AM only, scale and phase 2 0.0
+  voxels [48, 48, 111] phase 0.0 AM 113880 overlap 1545 closed 312
+   through 113880 flux error 1.1e-09
+  z cut 0 111 f 0.03309656295535704
+   through 59073 flux error 6.6e-09
+  z cut 28 83 f 0.08433699751215175
+  voxels [48, 48, 114] phase 0.0 AM 114846 overlap 1286 closed 292
+  z cut 0 114 f 0.0
+   through 55335 flux error 8.4e-10
+  z cut 28 86 f 0.056928606332107556
+f_z, inside [0.03309656 0.084337  ] [0.         0.05692861] AM open/held [0.         0.67501343]
+AM only, scale and phase 2 0.5
+  voxels [48, 48, 111] phase 0.5 AM 113915 overlap 1520 closed 317
+   through 113915 flux error 1e-09
+  z cut 0 111 f 0.03169228176447331
+   through 59109 flux error 9.9e-09
+  z cut 28 83 f 0.08271673507626769
+  voxels [48, 48, 114] phase 0.5 AM 114723 overlap 1306 closed 289
+  z cut 0 114 f 0.0
+   through 57241 flux error 3e-09
+  z cut 28 86 f 0.059573888028872375
+f_z, inside [0.03169228 0.08271674] [0.         0.05957389] AM open/held [0.         0.72021566]
+AM only, scale and phase 3 0.0
+  voxels [72, 72, 167] phase 0.0 AM 385769 overlap 5259 closed 423
+   through 385769 flux error 1.3e-09
+  z cut 0 167 f 0.034106504206318194
+   through 200558 flux error 8.1e-09
+  z cut 42 125 f 0.08837192968940409
+  voxels [72, 72, 171] phase 0.0 AM 387388 overlap 4249 closed 384
+  z cut 0 171 f 0.0
+   through 190766 flux error 1.2e-09
+  z cut 43 128 f 0.05817327694629018
+f_z, inside [0.0341065  0.08837193] [0.         0.05817328] AM open/held [0.         0.65827777]
+AM only, scale and phase 3 0.5
+  voxels [72, 72, 167] phase 0.5 AM 385669 overlap 5207 closed 383
+   through 385669 flux error 6.5e-10
+  z cut 0 167 f 0.026914078148318105
+   through 200543 flux error 9.7e-09
+  z cut 42 125 f 0.0876478583995395
+  voxels [72, 72, 171] phase 0.5 AM 387392 overlap 4241 closed 375
+  z cut 0 171 f 0.0
+   through 190788 flux error 1.1e-09
+  z cut 43 128 f 0.05740571634851294
+f_z, inside [0.02691408 0.08764786] [0.         0.05740572] AM open/held [0.         0.65495857]
+AM only, scale and phase 4 0.0
+  voxels [96, 96, 223] phase 0.0 AM 915514 overlap 12461 closed 451
+   through 915514 flux error 4.6e-10
+  z cut 0 223 f 0.03443671894009375
+   through 476622 flux error 6.2e-09
+  z cut 56 167 f 0.09063739210541052
+  voxels [96, 96, 228] phase 0.0 AM 918341 overlap 10106 closed 394
+   through 918341 flux error 3.6e-09
+  z cut 0 228 f 0.014382023705239647
+   through 480333 flux error 8.1e-09
+  z cut 57 171 f 0.06186249287952642
+f_z, inside [0.03443672 0.09063739] [0.01438202 0.06186249] AM open/held [0.41763629 0.68252728]
+AM only, scale and phase 4 0.5
+  voxels [96, 96, 223] phase 0.5 AM 915422 overlap 12358 closed 496
+   through 915422 flux error 9.2e-10
+  z cut 0 223 f 0.03393884970145051
+   through 476525 flux error 3.5e-09
+  z cut 56 167 f 0.08982645776453621
+  voxels [96, 96, 228] phase 0.5 AM 918141 overlap 10070 closed 408
+  z cut 0 228 f 0.0
+   through 453714 flux error 4.2e-09
+  z cut 57 171 f 0.06055724320763651
+f_z, inside [0.03393885 0.08982646] [0.         0.06055724] AM open/held [0.        0.6741582]

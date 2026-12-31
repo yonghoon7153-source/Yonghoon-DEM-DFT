@@ -1,0 +1,63 @@
+"""Source identities only. No titles, identities or copies of literature cards.
+Requires the three literature revisions locally. Output includes the digest
+of the selected lines, in order, with their original line terminators.
+"""
+import hashlib, platform, os, subprocess, sys
+from pathlib import Path
+sys.stdout.reconfigure(newline="\n")
+ROOT=Path(__file__).resolve().parents[3]
+def git(*args):
+    return subprocess.check_output(["git","-C",str(ROOT),*args],env=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='file'))
+refs=[
+["c168a6f17df9a50cc048d36d21a5b4ae98c61669","3138b30771b5fc55455e594be266cefa8cdc16f1","10.1115/1.1866166",[38]],
+["c168a6f17df9a50cc048d36d21a5b4ae98c61669","d45e72263e089c9b8053184f357305298eb2ee83","10.1038/s41467-024-49183-3",[26,31]],
+["c168a6f17df9a50cc048d36d21a5b4ae98c61669","e55b5e1233cf751e12697ccac01ac0f47ca9979a","10.1002/bte2.20220061",[200,204]],
+["c168a6f17df9a50cc048d36d21a5b4ae98c61669","b7f41a0c5bb9bf5c5eb9c1183faa4dea528391d2","10.1039/D2TA02378D",[26,27]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","68e529daa24d970896ee029ab32bd619831e10c7","10.1016/j.softx.2016.09.002",[51,77]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","e7c3ef16d4597fa7db82ef6d3874c4e8ef45d227","10.1038/s41467-025-56514-5",[45,89,90]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","9f9fd7cf4fdd46b63bdfd8993db7d2fd21a72d25","10.1088/0508-3443/17/12/310",[71]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","ff87f7b4da59aeb8df39f74b624fb8b52ab5891b","10.1021/acsami.4c01322",[83,84]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","53f13e266defca2732b4db9083150f343e500e9f","10.1016/j.est.2022.106279",[81]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","64cfcc00fa02aec7039ecbc35831aae7ebbe82b0","10.1021/acsami.6c03789",[94,95,96,97,197]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","edce1c87039f7109bbb5e51d33fb7d254692d05b","10.1021/acselectrochem.6c00144",[5,24,25,36,40,42,51,71,101,102,106,186,187,188,189,190]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","40403af654c8f201e4b85a69cd9bab8363a612c2","10.1021/acsenergylett.3c01975",[149]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","dd261d214c08d6f482b45861de6296e58a4c60d5","10.1002/aenm.202304230",[88,89,90]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","d397dae7edb86b304c6a2bc653c040372cadba89","10.1016/S1359-6454(03)00296-9",[275]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","4a1bacf012a36eae14539126c1289c4c82fb151c","10.1016/j.mex.2022.101857",[93]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","a47a32a7855563f0121a4a024e6bd1212a8951bb","10.1021/acsaem.2c03755",[191]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","06680b6bf515ce8c17372d44c6f6d6293c44375f","10.1016/j.powtec.2024.119891",[199]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","22666f96e2092579a3473e8d2f606122badce5d2","10.1080/00219592.2026.2696146",[50,51,52]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","ebb1f440f75b1b9a1ece04e727d97c6710333bb6","10.1016/j.electacta.2025.146536",[75]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","e419f7429c5af3400336bd5f9893f1392dc9e582","10.1002/batt.70302",[48,454]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","118d11d70589ab44f0b4ed6dd644a647c9996729","10.1016/j.jpowsour.2025.238682",[47]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","d45e72263e089c9b8053184f357305298eb2ee83","10.1038/s41467-024-49183-3",[26]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","aed41e6af287a91abcd890ac522b19e05f9c63b6","10.1006/jcph.2002.7101",[331]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","abee43bb61be6a383a936562e4875dc22414202b","10.1007/s40571-017-0168-1",[53]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","e68f36b318969d01b5bbb284a36545f9dd0787af","10.1002/nme.2360",[196]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","ebb1f440f75b1b9a1ece04e727d97c6710333bb6","10.1016/j.electacta.2025.146536",[45,75,76]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","0eba900b561ee3cd879a4cd94459dc28464a55e6","10.5796/electrochemistry.25-71025",[84,94]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","5556ce586e6b899cb76f65bbfc349740c948222f","10.1016/j.est.2026.120973",[188,189]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","3166c5e9e12c53b3613cb39ce3ba2c3e12fdc07b","10.1016/j.est.2024.110431",[68]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","d5e6824642aede5b948aebeb8f2a815b81bcbd74","10.1021/acsenergylett.4c03387",[27]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","952a9f16281cf556f9d3556a2058fbdc2a069583","10.1016/S1359-6454(00)00066-5",[25]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","db4ac06735be869042ec7c8c74939cceda36d8fb","10.1016/j.jpowsour.2020.228437",[110,111,112]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","865bae3b3e0a72e84551237bba26dfdb2b934578","10.1016/j.eml.2022.101920",[76,77]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","f591eec33577b74a224f56bb20c1f1a60fe6c026","10.1002/batt.202300032",[28]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","c090f5b130b301bb8434dd3180249dd5c763c634","10.1021/acsnano.5c04431",[169]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","118d11d70589ab44f0b4ed6dd644a647c9996729","10.1016/j.jpowsour.2025.238682",[46,47]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","d5be4279e78b81348ec868670ba7788efeed649b","10.1103/PhysRevLett.124.208003",[43]],
+["0b3c306dd9374c545e9834ff472b33064ff287c2","f62b354b898ee36f811fef4e1d04c74e853014dd","10.1016/S1359-6454(02)00402-0",[27]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","25c7260da91d567927535be21b6b558bf08c9ae2","10.1002/aenm.202302309",[237,238,239,240]],
+["eb1ca7260b7ae5265a75ce7445b69d2cd1a751dd","9d7175a14abc7dc0191a5f5277bd299fba785465","10.1149/1945-7111/ad510e",[37,38,39,40,41,43,45]]
+]
+print("python",platform.python_version(),"git",git("--version").decode().strip())
+groups={rev:set(git("ls-tree","--format=%(objectname)",rev+":litdb/papers").decode().split()) for rev in sorted(set(r[0] for r in refs))}
+print("index rev blob DOI lines sha256(selected-lines)")
+for i,(revision,oid,doi,lines) in enumerate(refs):
+    assert oid in groups[revision]
+    card=git("cat-file","blob",oid)
+    assert doi.lower().encode() in card.lower()
+    content=card.splitlines(keepends=True)
+    subset=b''.join(content[n-1] for n in lines)
+    print(i,revision[:9],oid,doi,','.join(map(str,lines)),hashlib.sha256(subset).hexdigest())
+print("entries",len(refs),"unique DOIs",len(set(x[2].lower() for x in refs)))

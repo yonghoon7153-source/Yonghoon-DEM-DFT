@@ -1,0 +1,53 @@
+BED bed_held_300MPa.npz 111 0 estimated outliers solid (unscaled triangle volume) 0.7724743868213407
+BED bed_opened_50MPa_nothing_tied.npz 111 11 estimated outliers solid (unscaled triangle volume) 0.7576226687502803
+independent SE 0.0625 0.0
+  voxels [64, 64, 149] phase 0.0 SE 195713 overlap 3760 closed 1462
+   through 195713 flux error 3.4e-08
+  z cut 0 149 f 0.05063281701355319
+   through 95890 flux error 7.9e-09
+  z cut 37 112 f 0.05597200661515765
+  voxels [64, 64, 152] phase 0.0 SE 196565 overlap 3037 closed 1502
+   through 196565 flux error 4.9e-08
+  z cut 0 152 f 0.04478191185035558
+   through 95612 flux error 1e-08
+  z cut 38 114 f 0.051283959232220136
+independent SE 0.0625 0.5
+  voxels [64, 64, 149] phase 0.5 SE 195687 overlap 3654 closed 1478
+   through 195687 flux error 2.4e-08
+  z cut 0 149 f 0.05083260458107591
+   through 95858 flux error 1.7e-08
+  z cut 37 112 f 0.056180713962891655
+  voxels [64, 64, 152] phase 0.5 SE 196687 overlap 2973 closed 1531
+   through 196687 flux error 4.6e-08
+  z cut 0 152 f 0.04500565530293325
+   through 95712 flux error 2.7e-08
+  z cut 38 114 f 0.05176454493831571
+independent AM 0.125 0.0
+  voxels [32, 32, 74] phase 0.0 AM 33728 overlap 461 closed 225
+   through 33728 flux error 8.7e-10
+  z cut 0 74 f 0.0317429590496091
+   through 17954 flux error 9.3e-09
+  z cut 18 56 f 0.0807646040441256
+  voxels [32, 32, 76] phase 0.0 AM 34035 overlap 364 closed 222
+  z cut 0 76 f 0.0
+   through 16816 flux error 1.5e-09
+  z cut 19 57 f 0.05712433820456814
+independent AM 0.125 0.5
+  voxels [32, 32, 74] phase 0.5 AM 33757 overlap 459 closed 229
+   through 33757 flux error 2e-09
+  z cut 0 74 f 0.023148516829758225
+   through 17960 flux error 2.5e-09
+  z cut 18 56 f 0.08269819206083
+  voxels [32, 32, 76] phase 0.5 AM 33981 overlap 349 closed 216
+   through 33981 flux error 1e-09
+  z cut 0 76 f 0.020296772904449898
+   through 17762 flux error 9.6e-09
+  z cut 19 57 f 0.05850955242525101
+pinned ('SE', 0.0625, 0.0) [0.05380499 0.058752  ] [0.04828335 0.05440663]
+ratio open/held z,inside ('SE', 0.0625, 0.0) independent [0.88444441 0.916243  ] pinned [0.89737682 0.92603876] difference % [-1.44113501 -1.05781293]
+pinned ('SE', 0.0625, 0.5) [0.05445905 0.05917803] [0.04880883 0.05473248]
+ratio open/held z,inside ('SE', 0.0625, 0.5) independent [0.88536985 0.9213935 ] pinned [0.89624835 0.92487835] difference % [-1.21378269 -0.37678941]
+pinned ('AM', 0.125, 0.0) [0.03874369 0.0940362 ] [0.         0.07126186]
+ratio open/held z,inside ('AM', 0.125, 0.0) independent [0.         0.70729423] pinned [0.         0.75781302] difference % [        nan -6.66639298]
+pinned ('AM', 0.125, 0.5) [0.03168271 0.09509898] [0.02762504 0.07274081]
+ratio open/held z,inside ('AM', 0.125, 0.5) independent [0.87680662 0.70750703] pinned [0.87192803 0.76489573] difference % [ 0.55951748 -7.50281375]

@@ -1,0 +1,23 @@
+BED bed_held_300MPa.npz 111 0 estimated outliers solid (unscaled triangle volume) 0.7724743868213407
+BED bed_opened_50MPa_nothing_tied.npz 111 11 estimated outliers solid (unscaled triangle volume) 0.7576226687502803
+   q 1 coverage 0.17386498949109772 area_SE_SE 20.93902657551221 AM side 33.82030012466383 SE side 32.84861247901506
+   through 95 flux error 2.8e-09
+   SE graph 0.06330330236487706
+   q 1 coverage 0.1505482596588126 area_SE_SE 18.965282609267028 AM side 29.625643315776465 SE side 28.81618066615405
+   through 95 flux error 3e-09
+   SE graph 0.0553403132328734
+quadrature n = 1 ratio open/held: AM coverage, SE-SE, network [0.86589175 0.9057385  0.87420895]
+   q 3 coverage 0.17551541350246075 area_SE_SE 21.631787953666276 AM side 34.111049354279146 SE side 33.971139976790326
+   through 95 flux error 4.5e-09
+   SE graph 0.06408842076726604
+   q 3 coverage 0.15196385248485678 area_SE_SE 19.564448471012195 AM side 29.885713017245997 SE side 29.768976764958378
+   through 95 flux error 3e-09
+   SE graph 0.056955563363145986
+quadrature n = 3 ratio open/held: AM coverage, SE-SE, network [0.86581486 0.90443049 0.88870287]
+   q 5 coverage 0.17561955913583305 area_SE_SE 21.657464114087503 AM side 34.12838635064955 SE side 33.988066487629766
+   through 95 flux error 4.5e-09
+   SE graph 0.06411096224594166
+   q 5 coverage 0.15210214327300445 area_SE_SE 19.610346206272453 AM side 29.9135929337666 SE side 29.786431227443803
+   through 95 flux error 2.7e-09
+   SE graph 0.05725214890165716
+quadrature n = 5 ratio open/held: AM coverage, SE-SE, network [0.86608886 0.90547749 0.89301653]

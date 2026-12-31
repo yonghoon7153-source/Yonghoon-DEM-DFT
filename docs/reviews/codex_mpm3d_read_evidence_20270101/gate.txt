@@ -1,0 +1,34 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+too early porosity fall (pp) 2.1052631578947323
+  150 150 slow, count, stage False 0 load
+  150 150 slow, count, stage False 0 load
+  150 150 slow, count, stage False 0 load
+below porosity fall (pp) 9.999999999999998
+  29.999 29.999 slow, count, stage False 0 load
+equality porosity fall (pp) 9.999999999999998
+  30 0 slow, count, stage True 0 load
+equality porosity fall (pp) 9.999999999999998
+  0 30 slow, count, stage True 0 load
+one side only porosity fall (pp) 9.999999999999998
+  137 19 slow, count, stage True 0 load
+  669 19 slow, count, stage True 0 load
+  150 19 slow, count, stage True 0 load
+no inserted plate porosity fall (pp) 9.999999999999998
+  137 19 slow, count, stage True 1 load
+  669 19 slow, count, stage True 2 load
+  150 19 slow, count, stage True 3 hold
+reset on one miss porosity fall (pp) 9.999999999999998
+  100 100 slow, count, stage True 1 load
+  100 100 slow, count, stage True 2 load
+  100 99.999 slow, count, stage True 0 load
+  100 100 slow, count, stage True 1 load
+  100 100 slow, count, stage True 2 load
+  100 100 slow, count, stage True 3 hold
+simultaneous steps 0
+opposite impulses porosity fall (pp) 9.999999999999998
+  110.0 110.0 slow, count, stage True 1 load
+  110.0 110.0 slow, count, stage True 2 load
+  110.0 110.0 slow, count, stage True 3 hold
+measured ratio (rounded inputs, requester) 0.5473684210526315
+null same sign chances for 3 and 5 independent continuous symmetric signs 0.25 0.0625
+15% threshold reference denominator check: 1.151/1 vs 1/1.151 15.100000000000001 -13.119026933101651

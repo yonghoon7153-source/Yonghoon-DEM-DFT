@@ -1,0 +1,3 @@
+height 9.290 um · coverage of AM 16.46 % · areas (um2) AM-AM 2.34 (23 contacts) · AM-SE 32.97 (199 contacts) · SE-SE 21.40 (183 contacts) · points brought back 0
+SE: part of the volume 0.3319 · f_z 0.0529 (inside 0.0566) · f_x 0.0677 · f_y 0.0633
+AM: part of the volume 0.4495 · f_z 0.0377 (inside 0.0923) · f_x 0.0284 · f_y 0.0185

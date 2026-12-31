@@ -1,0 +1,12 @@
+DEVELOPMENT_DATA_ONLY physics_result=false
+Official tests 68 sum. Resource warning reported separately. rc 0 ResourceWarning(unclosed file) 1
+A4: metric, pinned_held, pinned_open, pinned_ratio, independent_held, independent_open, independent_ratio, relative_difference_%
+coverage 0.164622981 0.141987372 0.862500308 0.175619559 0.152102143 0.866088857 +0.41606
+SE-SE 21.404443573 19.223256646 0.898096537 21.657464114 19.610346206 0.905477488 +0.82184
+SE_graph 0.061483900 0.053278313 0.866540887 0.064110962 0.057252149 0.893016528 +3.05533
+SE_z 0.052948316 0.047515110 0.897386604 0.052315913 0.046413935 0.887185804 -1.13672
+SE_inside 0.056621353 0.054977873 0.970974195 0.057599883 0.053200684 0.923624854 -4.87648
+AM_z 0.037658585 0.000000000 0.000000000 0.034436719 0.014382024 0.417636295 undefined
+AM_inside 0.092289926 0.065186003 0.706317639 0.090637392 0.061862493 0.682527282 -3.36822
+true residual checks 30 max steps/true-scaled-residual/relative-work-error 165.0 9.9927632e-09 3.5436581e-07
+P1 geometric bounds / butt / series / stage transition: reproduced in transcripts

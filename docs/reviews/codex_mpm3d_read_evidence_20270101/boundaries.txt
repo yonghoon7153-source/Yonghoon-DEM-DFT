@@ -1,0 +1,11 @@
+columns x y z inner inside cut_fraction
+series_z 1 1 0.8888888889 0.8 0.8 1
+contact_outside_cut 1 1 0.8888888889 1 1 1
+no_lid 1 1 0 nan 1 1
+two_periodic_seams_0 0.8 1 1 1 1 1
+two_periodic_seams_1 0.8 1 1 1 1 1
+two_periodic_seams_5 0.8 1 1 1 1 1
+two_periodic_seams_8 0.8 1 1 1 1 1
+x_cut 0 0.9166666667 0.9166666667 0.9166666667 0.9166666667 0.9166666667
+shut exterior face False cut voxels 20 rim counts in cut [0, 0, 0] inside 0.17204301075268816
+shut exterior face True cut voxels 20 rim counts in cut [4, 0, 0] inside 0.17325493086883167

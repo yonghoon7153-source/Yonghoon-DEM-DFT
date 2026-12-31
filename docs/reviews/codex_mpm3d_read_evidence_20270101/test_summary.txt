@@ -1,0 +1,7 @@
+rc 0 ResourceWarning(unclosed file) 1
+other warnings 0
+cut file case in diagnostics True
+----------------------------------------------------------------------
+Ran 33 tests in 10.643s
+
+OK

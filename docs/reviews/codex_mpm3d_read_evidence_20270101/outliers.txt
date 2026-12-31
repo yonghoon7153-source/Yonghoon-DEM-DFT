@@ -1,0 +1,17 @@
+affine 3 1 max_offset 0.44279 moved 0 V/V0 0.994573
+affine 3 2 max_offset 0.64649 moved 0 V/V0 0.994573
+affine 3 3 max_offset 0.95622 moved 0 V/V0 0.994573
+affine 3 4 max_offset 1.27053 moved 0 V/V0 0.994573
+affine 3 5 max_offset 1.58618 moved 1 V/V0 0.994285
+affine 4 1 max_offset 0.40625 moved 0 V/V0 0.997267
+affine 4 2 max_offset 0.62447 moved 0 V/V0 0.997267
+affine 4 3 max_offset 0.9136 moved 0 V/V0 0.997267
+affine 4 4 max_offset 1.21052 moved 0 V/V0 0.997267
+affine 4 5 max_offset 1.50975 moved 1 V/V0 0.997167
+affine 8 1 max_offset 0.44871 moved 0 V/V0 0.999255
+affine 8 2 max_offset 0.70421 moved 0 V/V0 0.999255
+affine 8 3 max_offset 1.03215 moved 0 V/V0 0.999255
+affine 8 4 max_offset 1.36825 moved 0 V/V0 0.999255
+affine 8 5 max_offset 1.70675 moved 8 V/V0 0.9992
+dimple min_gap_before_bounds 0.05968759164167192 1.6599999999999997 tolerance 0.05 moved [0] apex 1.5500000000000003 to 3.1999957199181126 post_lower_bound 0.01000363841631069 back 1 contacts 1 measured_area 0.06603992627249264
+tip min_gap_before_bounds 0.009999999999999787 0.009999999999999787 tolerance 0.05 moved [0] apex 4.85 to 3.200004280081888 post_lower_bound 1.659996361506273 back 1 contacts 0 measured_area 0.0

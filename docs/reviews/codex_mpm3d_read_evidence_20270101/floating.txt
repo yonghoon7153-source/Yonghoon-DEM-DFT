@@ -1,0 +1,16 @@
+x strip 7 69 78 hz 0.06260031324120849 no z through True G exact x = 0
+  groups 2 coarse sum 9.45362899074098e-10 threshold 3.752009479743023e-10 classified tied? True
+  unmodified along x NOT_READ: 3.3e-05 left after 20000 steps
+  unmodified along y {'f': np.float64(0.8749999999999999), 'steps': 0, 'unknowns': 37674}
+  groups 1 coarse sum -3.029798634202052e-13 threshold 3.752009479743023e-10 classified tied? False
+  one group steps 54 left 7.784695235922183e-09 direct residual 8.281363828626618e-09 x flux -1.7741728025593183e-15 max error of gradient 6.094263219069695e-10
+  one physical gauge steps 247 left 9.19949628621651e-09 direct residual 9.823778995186174e-09 x flux -4.804576778548372e-15 max error of gradient 8.401574852490157e-10
+  sum b and largest row sum defect -3.552713678800501e-15 6.245004513516506e-17
+x strip 7 69 78 hz 0.0625 no z through True G exact x = 0
+  groups 2 coarse sum 0.0 threshold 3.7500000000000005e-10 classified tied? False
+  unmodified along x {'f': np.float64(1.0836263193274566e-10), 'steps': 96, 'unknowns': 37674}
+  unmodified along y {'f': np.float64(0.875), 'steps': 0, 'unknowns': 37674}
+  groups 1 coarse sum 0.0 threshold 3.7500000000000005e-10 classified tied? False
+  one group steps 54 left 6.831627990905563e-09 direct residual 7.304786791711031e-09 x flux -2.2936254654498253e-16 max error of gradient 5.919918236174659e-10
+  one physical gauge steps 247 left 9.22817966619618e-09 direct residual 9.85748094483696e-09 x flux 5.897105752641305e-16 max error of gradient 7.73868996661875e-10
+  sum b and largest row sum defect 0.0 0.0

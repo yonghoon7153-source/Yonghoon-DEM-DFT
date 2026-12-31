@@ -1,0 +1,10 @@
+k 4 H 16 lo,hi 4 12 vertices 36 edges 35 R_series 36 exact fz 0.037037037037037035
+iteration 4 recursive left 0.05412658773652742 target 1e-08 nonzero node residuals 2 worst flux defect 0.0625
+in,out,work 0.0625 0.0625 0.0625 energy f 0.08333333333333333 flow test True
+true current 0.027777777777777776 computed downward current in middle segment 0.0
+tiny control with normal budget 36 0.037037037037037035 vs exact 0.037037037037037035
+k 20000 H 65536 lo,hi 12768 52768 vertices 145540 edges 145539 R_series 145540 exact fz 0.03752462095185745
+PIN through accepted fz 0.08333333333333333 steps 20000 error % 122.076416015625
+iteration 20000 recursive left 1.3214498957466504e-05 target 1e-08 nonzero node residuals 96168 worst flux defect 1.5258789060612621e-05
+in,out,work 1.52587890625e-05 1.5258789062494725e-05 1.5258789062500024e-05 energy f 0.08333333333333347 flow test True
+true current 6.870963309055929e-06 computed downward current in middle segment -1.887379141862766e-15

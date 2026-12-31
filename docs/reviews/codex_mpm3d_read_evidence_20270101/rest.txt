@@ -1,0 +1,22 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+test gap, speed ratio, pad thickness, lid travel, mach 0.0 0.0 18.0 6.0 0.01 wall speed 0.060889761251051756 initial porosity 0.1428571428571429
+[Taichi] Starting on arch=x64
+observation cap MAX_FRAMES load-ended True frames load 211 hold 75
+steps phase lid_speed_ratio porous lid_MPa floor_MPa inside_MPa unsolved
+4120 load 0.25 -0.005483 82.21606 77.49443 274.38724 0
+4140 load 0.25 -0.00571 91.53199 48.12021 236.18448 0
+4160 load 0.25 -0.005937 142.52698 52.58621 188.91534 0
+4180 load 0.25 -0.006164 290.92 237.83516 152.74325 0
+4200 load 0.25 -0.006392 592.75653 334.91544 139.11117 0
+4220 load 0.25 -0.006619 832.25478 139.13346 145.91011 0
+4240 hold -0.25 -0.006392 135.74456 62.06546 173.94932 0
+4260 hold -0.25 -0.006164 0.0 236.76656 227.69136 0
+4280 hold -0.25 -0.005937 0.0 259.75192 293.44732 0
+4300 hold -0.25 -0.00571 0.0 135.76025 327.90314 0
+4320 hold -0.25 -0.005483 0.0 150.05813 316.3265 0
+4340 hold -0.25 -0.005256 0.0 228.2265 289.12508 0
+slow first after frame 187 unsolved load sum 0
+end of load A separation in cells mx -3.4457837827517324e-07
+end of load A separation in cells x 0.4985326391911826
+A hold observations beyond 40 35 inside outside 80-120 MPa 27 lid outside 80-120 MPa 34 zero lid means 17
+mean inside MPa first 10 holding frames 219.55053863957795

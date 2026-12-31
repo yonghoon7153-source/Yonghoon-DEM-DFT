@@ -1,0 +1,29 @@
+height-derived pitch only. All strips have exact f_x=0. No large-bed solve here.
+s101_c8 reported_missing True
+0.06258795977286866 coarse ratio -4.171257 tied? False accepted 96 0.0 anchor steps, f, residual 247 1.158382713002607e-15 9.82779710838741e-09
+s101_c8_xy reported_missing False
+0.06254299114689481 coarse ratio 3.605925 tied? True accepted 96 9.762980819753126e-11 anchor steps, f, residual 247 5.089824366932784e-15 9.842825799497003e-09
+s101_c12 reported_missing False
+0.06243056523218516 coarse ratio -1.959322 tied? False accepted 96 0.0 anchor steps, f, residual 247 2.704943808483571e-15 9.883287006528821e-09
+s101_c14 reported_missing True
+0.06235600847556484 coarse ratio 2.204182 tied? True accepted 96 1.3336353170486009e-10 anchor steps, f, residual 246 2.2151677453456604e-15 1.0423329300477643e-08
+s202_c8 reported_missing False
+0.06253669375058542 coarse ratio 1.950636 tied? True accepted 96 1.0945807583019401e-10 anchor steps, f, residual 247 1.6137556834336705e-15 9.844935542659378e-09
+s202_c8_x reported_missing False
+0.06252095957311438 coarse ratio -3.912815 tied? False accepted 96 0.0 anchor steps, f, residual 247 3.395416612312786e-15 9.850274612650714e-09
+s202_c8_y reported_missing False
+0.06250960007271518 coarse ratio 3.030281 tied? True accepted 96 1.044720422134708e-10 anchor steps, f, residual 247 3.457410253058495e-15 9.85416395575527e-09
+s202_c8_xy reported_missing False
+0.06259866548954844 coarse ratio -0.1109 tied? False accepted 96 0.0 anchor steps, f, residual 247 -8.780756377225095e-16 9.824318577989261e-09
+s202_c12 reported_missing False
+0.06266332821974004 coarse ratio -0.368327 tied? False accepted 96 0.0 anchor steps, f, residual 247 -3.3782511657428465e-15 9.80921623769072e-09
+s202_c12_xy reported_missing False
+0.062451844519952705 coarse ratio -1.944089 tied? False accepted 96 0.0 anchor steps, f, residual 247 2.2626673234205804e-15 9.874999665659086e-09
+s202_c14 reported_missing False
+0.06255193572925259 coarse ratio 4.378155 tied? True accepted 96 8.570704091624857e-11 anchor steps, f, residual 247 -1.491240757356943e-15 9.839797801044833e-09
+s202_c8_mu00 reported_missing False
+0.06241703769362402 coarse ratio -4.406933 tied? False accepted 96 1.0016627548152088e-10 anchor steps, f, residual 246 -2.5269950878534814e-15 1.0623812472946368e-08
+s202_c8_am025 reported_missing False
+0.06246077925073173 coarse ratio -1.961584 tied? False accepted 96 1.1914328258854985e-10 anchor steps, f, residual 247 5.3756753373863104e-15 9.87164020765364e-09
+s202_c8_slow reported_missing False
+0.06268610783058294 coarse ratio -0.172026 tied? False accepted 96 0.0 anchor steps, f, residual 247 6.8302051945261276e-15 9.810480666966082e-09
