@@ -5,7 +5,7 @@
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · 봉인 = 1저자의 GO · **빈칸 `<…>` 하나는 작은 침대에서 재는 중인 값이 채운다** (§3 의 읽는 조건 ④).
 > 문헌 메모 = `docs/reviews/suyoung_3d_stage5_shear_20261230/README.md` · 도구 = `scripts/suyoung_3d_shear_dev.py` (`docs/data/suyoung_3d_shear_dev_20261230/README.md`) · 읽는 도구 = `scripts/suyoung_3d_contact_area.py` (`docs/data/suyoung_3d_contact_area_20261230/README.md`).
 
-> **v0.2 (12-31 오후) 에서 바꾼 것** — ① 격자 8 칸 · 단계 ④ 가 끝남 (`docs/data/suyoung_3d_stage4_20261231/README.md`) ② 읽는 조건 = 두 반박 창의 권고를 합친 것 (`docs/reviews/rebuttal_compare_mpm3d_shear_20261231.md` §2) · 단계 전체가 아니라 **실제로 미는 장면만** 본다 ③ 마찰 두 값 (단계 ④ 의 규칙: 마찰을 바꾸면 고체 몫이 선 0.01 을 넘었다) → 충전 202 에서 ② · ③ 한 짝씩 ④ 도구의 P1 넷을 고친 뒤의 커밋을 쓴다.
+> **v0.2 (12-31 오후) 에서 바꾼 것** — ① 격자 8 칸 · 단계 ④ 가 끝남 (`docs/data/suyoung_3d_stage4_20261231/README.md`) ② 읽는 조건 = 두 반박 창의 권고를 합친 것 (`docs/reviews/rebuttal_compare_mpm3d_shear_20261231.md` §2) · 단계 전체가 아니라 **실제로 미는 장면만** 본다 ③ 마찰 두 값 (단계 ④ 의 규칙: 마찰을 바꾸면 고체 몫이 선 0.01 을 넘었다) → 충전 202 에서 ② · ③ 한 짝씩 ④ 도구의 P1 넷을 고친 뒤의 커밋을 쓴다 ⑤ 누르기는 뚜껑과 바닥이 **함께** 목표에 닿아야 끝난다 (뚜껑이 얇은 판을 친 순간을 목표로 읽던 것을 고침 · `SELF-289`).
 > **v0.1 (12-30 밤) 에서 바꾼 것** — ① 이온과 전자의 전도도를 세 방향으로 함께 읽고 이온에 선을 둔다 (읽는 도구가 12-31 에 생겼다 · 이음매 시험에서 닿은 넓이의 합이 9 % 많은데도 이온 전도도는 0.67 배인 일이 있었다 → 넓이만으로는 모자란다) ② 300 MPa 머묾이 끝난 상태를 지우지 않는다 (놓기가 거기서 갈라져 나온다).
 
 ## 1. 묻는 것
@@ -101,7 +101,7 @@
 
 ## 6. 내기 전에 통과할 것
 
-1. 두 반박 창 (`docs/reviews/rebuttal_mpm3d_shear_request_20261230.md`) = 받음 (12-31 · 둘 다 HOLD · 서로 다른 P1 넷 → 모두 고침 · 시험 50 · 고장 61 · `docs/reviews/rebuttal_compare_mpm3d_shear_20261231.md`).  남은 것 = 고친 넷과 이 초안만 보는 **좁은 재확인** 한 번 (봉인 직전이므로).
+1. 두 반박 창 (`docs/reviews/rebuttal_mpm3d_shear_request_20261230.md`) = 받음 (12-31 · 둘 다 HOLD · 서로 다른 P1 넷 → 모두 고침 · 시험 52 · 고장 64 · `docs/reviews/rebuttal_compare_mpm3d_shear_20261231.md`).  남은 것 = 고친 넷과 이 초안만 보는 **좁은 재확인** 한 번 (봉인 직전이므로).
 2. 카드에서 도구의 시험 21 개가 프로세서와 같은 선을 넘을 것 (`docs/data/suyoung_3d_shear_dev_20261230/on_card.py cuda` · 10 분쯤 · 여러 줄기로는 12-30 밤에 모두 통과).
 3. 판을 낀 등록 침대가 카드에 들어가고 400 걸음을 도는 것 (5 분).
    - 2 와 3 을 한 번에 하는 블록 = `docs/reviews/suyoung_3d_stage5_shear_20261230/card_check_block.txt` (둘째 줄에 저장소 이름만 채워 붙이면 점검만 한다 · 내는 줄은 따로 `a5_send` · 카드 한 장 · 두 시간쯤 [추정] · 실제 입도의 런이 끝나 카드가 빌 때 · 12-31 밤에 고친 도구의 커밋으로 다시 만듦).

@@ -66,6 +66,9 @@ Programs of the lid
     it at the end of the stage), in the direction of the shear.
     Every load and stage leaves a state (.state_end_load_A, _stage_A, _load_B, _stage_B): arms can branch off there (resume, allow_change), and there the height is known.  A
     stage that is over cannot be changed.  may_change (--may-change) names what may differ from the state, as side.b_shear: anything else is refused (OTHER_CHANGES_THAN_SAID).
+    While loading between plates E's rules look at the floor too: slow as soon as either of lid and floor has slow_at x target, over when both have the target for three frames in
+    a row.  At full speed the lid runs into its hard plate, 100 to 700 MPa for three frames, and between two hits it feels nothing: in a toy bed such a hit ended the load to 100 MPa
+    while the floor had 19, the lid had never slowed down, and it took 400 frames of the stage until the load was there.  At the slow speed lid and floor go together.
     What a sheared bed loses in height costs load: the servo is proportional, and the lid goes down no faster than the slow speed.  A toy bed of 21 grains at 0.1 GPa was short
     of 20, 9 and 4 % of its load on average with the lid going sideways at 8, 2 and 1 times the slow speed, of 1 % without shear.  So: sideways no faster than the slow speed, a
     firm servo over many frames, and a look at the mean, lowest and highest load of each stage, which the receipt tells.  While a bed gets lower the damping also carries 2 to
@@ -578,6 +581,7 @@ class ShearEngine(E.Engine):
                    side_travel_um=self.side_travel * self.bed.lx_um, lid_shear=self.lid_shear.copy(), w_side=self.a_side[None], d_rub=self.a_rub[None],
                    bed_shear=self.bed_shear.copy(), layers_vx=layers[:, 0].tolist(), layers_vy=layers[:, 1].tolist())
         out["remainder"] += out["w_side"] - out["d_rub"]
+        self.p_floor = out["p_floor_gpa"]
         if self.stage is not None:
             out["stage"] = self.stage
         if self.plate:                                                             # the bed is what lies between the plates
@@ -791,6 +795,11 @@ class PathSchedule(E.LidSchedule):
             first, p = s["p_low"] is None, float(p_mean)
             s.update(p_sum=s["p_sum"] + n * p, p_low=p if first else min(p, s["p_low"]), p_high=p if first else max(p, s["p_high"]))
         s["z"] = float(z)
+        if self.sim.plate and not stay:                                                # loading between plates (head of the file)
+            floor = float(self.sim.p_floor)
+            if not s["slow"] and self.porosity(z) <= self.porosity0 - 0.05 and max(float(p_mean), floor) >= self.p["slow_at"] * self.p["target_gpa"]:
+                s["slow"], s["slow_step"] = True, s["load"] + self.p["substeps"]
+            p_mean = min(float(p_mean), floor)
         super().update(z, p_mean, p_max)
         if stay and self.side.servo_mean_frames > 1:                                   # what the servo sees next; after the last frame too: the stage may be asked to go on from its state
             s["p_last"] = seen + (float(p_mean) - seen) / self.side.servo_mean_frames

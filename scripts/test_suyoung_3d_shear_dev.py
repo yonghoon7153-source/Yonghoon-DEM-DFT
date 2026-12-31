@@ -851,6 +851,7 @@ class FakeBed:
         """tired: part of its stiffness that the spring loses in every frame of the hold (then the lid has to follow downwards; below 0: upwards)."""
         self.side_program, self.side_v, self.dt, self.tired, self.stiff = side, None, 0.01, tired, 2.0
         self.frame_steps, self.upright, self.stage, self.push = 0, False, None, 0.0         # push: load / speed downwards, the answer of a hard plate to the lid
+        self.plate, self.p_floor, self.hits, self.hit = 0.0, 0.0, 0, 0                      # hits: at full speed the lid runs into its plate once in so many frames, three frames long, and feels nothing in between
         self.bed_shear = np.zeros(2)                                                        # gets half of what the lid makes, and loses a hundredth of it in every frame without motion
         self.p = dict(target_gpa=0.3, v_wall=0.02, dt=self.dt, z_lid0=2.0, z_floor=1.0, dx=0.05, solid_volume=0.4, box_area=1.0, hold_steps=100, max_unload_steps=5000, detach_confirm_steps=40, detach_rest_steps=40)
         self.p.update(program)
@@ -871,6 +872,11 @@ class FakeBed:
                 z = new
                 loads.append(max(0.0, self.load(z) + self.push * rows_v))
             rows.append(dict(phase=phase, n=n, v=v, z=z, down=rows_v, side=self.side_v, way=way, load=np.mean(loads), shearing=getattr(sch, "shearing", None), shear=shear, stage=self.stage, upright=self.upright))
+            self.p_floor = rows[-1]["floor"] = float(np.mean(loads))
+            if self.hits and phase == "load":
+                fast = v < -0.01
+                self.hit = 3 if fast and len(rows) % self.hits == 0 else self.hit
+                loads, self.hit = [0.7] * n if self.hit else [0.0] * n if fast else loads, max(0, self.hit - 1)
             self.bed_shear = self.bed_shear + 0.5 * shear * np.array([1.0, 0.0]) if shear else 0.99 * self.bed_shear
             sch.update(z, float(np.mean(loads)), float(np.max(loads)))
             self.stiff *= 1.0 - self.tired * (phase == "hold")
@@ -1157,6 +1163,37 @@ class Stages(unittest.TestCase):
         with self.assertRaises(ValueError):
             S.PathProgram(a_gpa=0.1, a_steps=100, servo_mean_frames=0)
 
+    def test_between_plates_a_hit_of_the_lid_is_not_the_load(self):
+        """At full speed the lid runs into its hard plate: hundreds of MPa for a few frames and nothing in between.  The engine's rules (slow from a part of the target on, over when three frames in a row are at
+        the target) take such a hit for the load; between plates the floor has to say the same."""
+        ends = {}
+        for plate, hits in ((0.0, 0), (0.0, 30), (0.1, 0), (0.1, 30)):
+            fake, sch = self.path()
+            fake.plate, fake.hits = plate, hits
+            rows, _ = fake.go(sch, 2.0)
+            self.assertEqual(sch.status, "OK")
+            for stage, target in (("A", 0.1), ("B", 0.3)):
+                there = [r for r in rows if (r["stage"], r["phase"]) == (stage, "load")]
+                ends[plate, hits, stage] = [r["floor"] / target for r in there[-4:]], next(r["floor"] for r in there if r["v"] == -0.005) / 0.1
+        for stage in "AB":
+            self.assertEqual(ends[0.1, 0, stage], ends[0.0, 0, stage])                          # a smooth load: as the engine
+            for hits in (0, 30):
+                last, slow = ends[0.1, hits, stage]
+                self.assertTrue(last[0] < 1.0 <= min(last[1:]) <= max(last) < 1.1, ends)
+        self.assertLess(ends[0.1, 30, "A"][1], sch.p["slow_at"] + 0.1)                         # slow no later than without hits
+        self.assertLess(max(ends[0.0, 30, "A"][0]), 0.6)                                       # the engine's own rule: over with the first hit
+
+    def test_between_plates_the_lid_slows_down_in_time(self):
+        """The plate has run ahead of the lid: the lid feels nothing, the bed is at the load where the lid has to be slow already."""
+        fake, sch = self.path()
+        fake.plate, fake.hits = 0.1, 10 ** 6                                                   # no hit, and nothing felt, as long as the lid is fast
+        rows, _ = fake.go(sch, 2.0)
+        there = [r for r in rows if (r["stage"], r["phase"]) == ("A", "load")]
+        slow = next((k for k, r in enumerate(there) if r["v"] == -0.005), None)
+        self.assertIsNotNone(slow, "never slow")
+        self.assertTrue(sch.p["slow_at"] <= there[slow - 1]["floor"] / 0.1 < sch.p["slow_at"] + 0.1, [r["floor"] for r in there])
+        self.assertEqual(sch.status, "OK")
+
     def test_a_longer_last_stage_is_the_stage_asked_for_at_once(self):
         """The state at the end of stage B, gone on with more steps, against the run that was asked for so many from the beginning: frame by frame, also when the servo looks at a running mean
         (30 December 2026: the state had kept the raw load of the last frame)."""
@@ -1379,6 +1416,9 @@ class StagesOnDisk(Case):
                 return S.run_bed(bed, d, name=name, **{**self.ASK, "target_gpa": 0.3, "platen_mach": 0.02, "side": side, "mu_floor": 1.0, "mu_lid": 1.0, "plate_cells": 3, "mu_plate": 0.9, **kw})
             whole = go("whole")
             rows, last = whole["frames"], whole["parts"][-1]
+            for stage, target in (("A", 0.1), ("B", 0.3)):                                     # a load is over when lid and floor have it, not when the lid has run into its plate
+                there = [min(r["p_lid_gpa"], r["p_floor_gpa"]) / target for r in rows if (r["stage"], r["phase"]) == (stage, "load")]
+                self.assertGreaterEqual(min(there[-3:]), 1.0, (stage, np.round(there[-8:], 3)))
             self.assertEqual((whole["status"], whole["materials"], last["n_colours"], whole["bed"]["plate_cells"]), ("OK", ["AM", "SE", "PLATE"], [1, 1, 2], 3))
             self.assertIn("3 cells thick, friction with the grains 0.9", whole["walls"])
             with np.load(Path(d) / last["go_on_from"]) as st:
@@ -1620,6 +1660,9 @@ class Guard(unittest.TestCase):
 
 MUTANTS = {
     # name: (text, text instead of it, tests that must go red)
+    "while loading between plates the lid alone is asked": ("            p_mean = min(float(p_mean), floor)\n", "", "Stages.test_between_plates_a_hit_of_the_lid_is_not_the_load"),
+    "while loading between plates the floor alone is asked": ("p_mean = min(float(p_mean), floor)", "p_mean = floor", "StagesOnDisk.test_two_grains_between_plates"),
+    "slow only when the lid feels the load": ("max(float(p_mean), floor) >= self.p[\"slow_at\"]", "float(p_mean) >= self.p[\"slow_at\"]", "Stages.test_between_plates_the_lid_slows_down_in_time"),
     "lid speed left out of the slip": ("ti.f64(self.mu_lid) * j, self.side[None])", "ti.f64(self.mu_lid) * j, 0.0 * self.side[None])", "NodeLaw.test_one_body_by_hand Shear Roll"),
     "load of the whole node, not the body's own": ("ti.f64(self.mu_floor) * j, ti.Vector", "ti.f64(self.mu_floor) * (j + self.b_floor[b ^ 1]), ti.Vector", "NodeLaw.test_two_bodies_and_a_floor_by_hand"),
     "impulse of the earlier sweeps forgotten": ("want = t[b] + m * (v_wall - v) ", "want = m * (v_wall - v) ", "NodeLaw.test_two_bodies_and_a_floor_by_hand NodeLaw.test_random_nodes_obey_the_law"),
