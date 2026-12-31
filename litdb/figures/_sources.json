@@ -7846,5 +7846,36 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "yu2022_in2s3_doped_li7p3s11_electrochemical_decomposition_li_s_assb": {
+  "figures": 35,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "zhou2023_sis2_sns_zns_mns_doped_li7p3s10p7br0p3_conductivity_ccd": {
+  "figures": 24,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
+ },
+ "choi2024_zno_gas_absorbent_catholyte_sulfide_assb": {
+  "figures": 53,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
+ },
+ "li2024_sio2_geo2_sno2_codoped_li7p3s11_cation_anion_roles": {
+  "figures": 42,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
