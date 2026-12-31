@@ -1,7 +1,7 @@
 ---
 title: "근거 지도 — 우리가 쓰는 값 · 방법과 문헌"
 date: 2026-12-24
-updated: 2026-12-29
+updated: 2026-12-31
 tags: [methodology, litdb, 근거, governance]
 status: 사용 중
 kind: reference
@@ -19,14 +19,14 @@ evidenceScope: multi-source-mixed
 
 > **이 파일은 손으로 고치지 않는다.** `db/governance/method_basis.json` 을 고치고 `python3 tools/litdb/basis.py table --write` 로 다시 낸다. 쓰는 법 = 스킬 `litdb-first` (`.claude/skills/litdb-first/SKILL.md`).
 > 사용자 2026-12-24 *"우리가 쓰는 값과 방법을 한 줄씩 적고, 줄마다 근거 논문과 문헌의 범위를 붙입니다. 근거가 없으면 없다고 적습니다."* DEM 세션의 지도와 판정 말이 같다.
-> 논문 가지 판 `f2fafc38d` · 인용한 줄은 `litdb/papers/<이름>.md` 의 L 번 줄이고, 검사가 글자까지 견준다.
+> 논문 가지 판 `96a7172bd` · 인용한 줄은 `litdb/papers/<이름>.md` 의 L 번 줄이고, 검사가 글자까지 견준다.
 > **판정** — 맞음 · 범위 안 · 다름 · 문헌끼리 갈림 · 근거 없음 (뒤의 셋에는 할 일). (한 편) = 받쳐 주는 논문이 하나뿐이다. 근거 없음 = 틀렸다는 뜻이 아니라 말해 주는 논문을 못 찾았다는 뜻이다.
 > 논문마다 붙은 말 — 잰 값 · 계산한 값 · 쓴 선례 (그 논문이 골라 쓴 것) · 권고 · 서술. 쓴 선례는 잰 값이 아니다.
 > 문헌 값은 소환값이다. 조건과 함께만 옮기고 우리 절대값과 한 축에 놓지 않는다. 여기 적힌 우리 쪽은 설정 · 문턱이고 계산 결과가 아니다 (결과의 판정은 `litdb/our_dft_baseline.md`).
 
 읽은 범위: 값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 서문을 끝까지 읽은 것 (12-24) = zn-solvation · zn-iodine · zn-interface · se-lis · se-mech. 나머지 장은 아직 통독하지 않았다.
 
-항목 57 개 · 근거 논문 78 편 · 맞음 14 · 범위 안 9 · 다름 10 · 문헌끼리 갈림 11 · 근거 없음 13. **근거 없음 13 개**.
+항목 58 개 · 근거 논문 79 편 · 맞음 14 · 범위 안 9 · 다름 11 · 문헌끼리 갈림 11 · 근거 없음 13. **근거 없음 13 개**.
 
 ## 근거가 없는 것 (먼저 메울 곳)
 
@@ -100,6 +100,7 @@ evidenceScope: multi-source-mixed
 |---|---|---|---|
 | 덩어리 계산의 수준 (방법)<br>`zn.level_of_theory` | r2SCAN-3c + SMD (물) · 순서는 ωB97X-D4/def2-TZVPP 단일점으로 확인<br>`db/properties/zn_binder_cluster_estimand_2026_12_23.json` | B3LYP/def2-TZVPP/SMD · ωB97X-V/def2-TZVPD/SMD · BP86/def2-SVP/C-PCM · B97-3c + 연속 용매<br>· `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` L32 [쓴 선례] NWChem · B3LYP/def2-TZVPP · SMD<br>· `li2023_eutectic_electrolyte_solvation_anodeless_zn` L16 [쓴 선례] ωB97X-V/def2-TZVPD/SMD<br>· `cao2025_skin_qsse_ppta_cof_tfb_tapt_desolvation_zn_i2` L25 [쓴 선례] BP86/def2-SVP · C-PCM<br>· `qu2026_stepwise_desolvation_porous_carbon_zn_edlc` L251 [쓴 선례] B97-3c + 이름 없는 연속 용매 | 범위 안 — r2SCAN-3c 를 쓴 Zn 논문은 아직 없다. 그래서 문헌 재현 한 줄은 논문과 같은 B3LYP 로 따로 낸다. |
 | 교환 에너지의 식 (방법)<br>`zn.exchange_reaction` | [Zn(H₂O)₆]²⁺ + L → [Zn(H₂O)₅L] + H₂O · ΔG 와 바인더끼리의 차<br>`db/properties/zn_binder_cluster_estimand_2026_12_23.json` | 같은 식이다 (첫 껍질 물 하나 ↔ 작용기). choi2026 은 ΔE 만, li2023 은 ΔG 와 물의 기준까지 준다<br>· `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` L19 [쓴 선례] 첫 껍질 물 하나 → 작용기 · ΔE<br>· `li2023_eutectic_electrolyte_solvation_anodeless_zn` L20 [쓴 선례] 물 ↔ 리간드 교환 · ΔG | 맞음 — ΔE 와 ΔG 를 섞어 견주지 않는다. |
+| 계산 방법이 '음이온이 물을 밀어내고 Zn²⁺ 에 바로 붙나' 를 실험처럼 재나 (황산 이온으로 본 점검) (방법)<br>`zn.sulfate_check` | [Zn(H₂O)₆]·SO₄ → [Zn(H₂O)₅(SO₄)]·H₂O 의 ΔG −0.13 eV (r2SCAN-3c · SMD · 298.15 K · 훑기 폭 0.01 eV)<br>`db/properties/zn_step3a_reading_2026_12_31.json` · `db/properties/zn_step3a_exchange_prereg_2026_12_28.json` | 포화 ZnSO₄ 의 Raman 에서 바로 붙은 쌍 44 % · 물 낀 쌍 56 % → 겉보기 +0.006 eV (가정 셋 · ±0.05 eV 급의 어림). 이 비를 숫자로 적은 논문은 우리 서랍에 한 편이다<br>· `yang2020_mof_ionic_sieve_membrane_zn_iodide` L121 [잰 값] 포화 용액에서 SSIP 56 % · CIP 44 % | 다름 (한 편) — 값을 옮겨 맞추지 않는다. 우리 방법은 음이온의 산소를 물보다 더 좋아한다 (황산 이온 0.13 eV · 아세트산 이온 0.38 eV) 고 적는다. –COO⁻ 가 낀 말은 0.38 eV 를 덜어 내도 남을 때만 쓴다 |
 | 문헌을 되살리는 기준점 (값)<br>`zn.step1_reference` | 프로피온산 음이온의 교환 ΔE = −0.44 ± 0.10 eV (1 단계)<br>`db/properties/zn_binder_cluster_estimand_2026_12_23.json` | −0.44 eV (B3LYP/def2-TZVPP/SMD · 단자리 · 물 여섯)<br>· `choi2026_ria_paa_bacterial_cellulose_anionic_nanochannel_separator_zn` L279 [계산한 값] COO⁻ −0.44 eV | 맞음 (한 편) — 한 편의 값 하나라 "문헌과 맞는다 · 어긋난다" 까지만 말한다. 실험 안정도 상수 (아세트산) 를 둘째 기준으로 쓴다. |
 | 물의 기준 상태 (방법)<br>`zn.water_reference` | 양쪽의 물 수를 같게 두고, 나온 물은 물속 (55.34 M) 기준으로 센다<br>`db/properties/zn_binder_cluster_estimand_2026_12_23.json` | 물 수를 양쪽에서 같게 두라는 권고가 있다. 물 기준을 안 적은 논문은 보정만으로 값이 다섯 배에서 열 배 바뀐다<br>· `riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg` L24 [권고] 물 수를 같게 두면 이온 순서가 0.14 eV 안에서 맞는다<br>· `wang2018_zntfsi_litfsi_water_in_salt_solvation_zn_anode` L21 [서술] 물의 표준 상태가 안 적혔다 | 맞음 — 물의 기준을 안 적은 논문 값은 옮기지 않는다. |
 | 탈용매화 단계 에너지로 말할 수 있는 것 (해석)<br>`zn.desolvation_wording` | 단계 에너지는 장벽이 아니다. 절대 부호로 "저절로 떨어진다" 고 쓰지 않는다<br>`db/properties/zn_binder_cluster_estimand_2026_12_23.json` | 첫 물을 떼는 에너지가 기체 +1.14 eV 에서 연속 용매 0.00 eV 로 바뀐다 · 여섯을 한꺼번에 떼는 기체상 값 (19.1 eV) 을 장벽처럼 쓴 논문이 있다<br>· `riccardi2013_cluster_continuum_hydration_free_energy_zn_cd_hg` L26 [계산한 값] 기체 +1.14 → 물속 0.00 eV<br>· `wei2022_sppb_sulfonated_polyphenylene_coated_zn_anode_desolvation_zn_i2` L28 [계산한 값] 기체상 여섯 다 떼는 합 · 끝 상태가 다름 | 문헌끼리 갈림 — 끝 상태 · 물 수 · 전하가 같은 것끼리만 견준다. |

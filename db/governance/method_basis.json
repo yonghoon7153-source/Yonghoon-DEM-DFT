@@ -9,8 +9,8 @@
   "봉인된 카드는 고치지 않는다. 새 카드의 근거_논문 칸이 여기 id 를 부른다."
  ],
  "since": "2026-12-25",
- "updated": "2026-12-29",
- "논문_가지_판": "f2fafc38d",
+ "updated": "2026-12-31",
+ "논문_가지_판": "96a7172bd",
  "read_scope": "값 표 (lit-reader 12-24 04:23 KST 판 182,316 줄 · 사용자가 준 최신 표 200,341 줄) 에서 물성 이름 · 계 · 조건으로 찾고, 여기 인용한 줄은 digest 에서 다시 읽었다. 장 서문을 끝까지 읽은 것 (12-24) = zn-solvation · zn-iodine · zn-interface · se-lis · se-mech. 나머지 장은 아직 통독하지 않았다.",
  "items": [
   {
@@ -1020,6 +1020,29 @@
     }
    ],
    "action": "ΔE 와 ΔG 를 섞어 견주지 않는다."
+  },
+  {
+   "id": "zn.sulfate_check",
+   "track": "Zn 배터리",
+   "kind": "방법",
+   "what": "계산 방법이 '음이온이 물을 밀어내고 Zn²⁺ 에 바로 붙나' 를 실험처럼 재나 (황산 이온으로 본 점검)",
+   "ours": "[Zn(H₂O)₆]·SO₄ → [Zn(H₂O)₅(SO₄)]·H₂O 의 ΔG −0.13 eV (r2SCAN-3c · SMD · 298.15 K · 훑기 폭 0.01 eV)",
+   "where": [
+    "db/properties/zn_step3a_reading_2026_12_31.json",
+    "db/properties/zn_step3a_exchange_prereg_2026_12_28.json"
+   ],
+   "range": "포화 ZnSO₄ 의 Raman 에서 바로 붙은 쌍 44 % · 물 낀 쌍 56 % → 겉보기 +0.006 eV (가정 셋 · ±0.05 eV 급의 어림). 이 비를 숫자로 적은 논문은 우리 서랍에 한 편이다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "yang2020_mof_ionic_sieve_membrane_zn_iodide",
+     "line": 121,
+     "how": "잰 값",
+     "lit": "포화 용액에서 SSIP 56 % · CIP 44 %",
+     "quote": "**SSIP 56 % · CIP 44 %**"
+    }
+   ],
+   "action": "값을 옮겨 맞추지 않는다. 우리 방법은 음이온의 산소를 물보다 더 좋아한다 (황산 이온 0.13 eV · 아세트산 이온 0.38 eV) 고 적는다. –COO⁻ 가 낀 말은 0.38 eV 를 덜어 내도 남을 때만 쓴다"
   },
   {
    "id": "zn.step1_reference",

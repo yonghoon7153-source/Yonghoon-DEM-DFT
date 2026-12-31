@@ -7,6 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 726건)
+- 2026-12-31 · `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌 · 사용 중
 - 2026-12-31 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-31 · `kb/reviews/agy_HE_reply_cascade_neutral_recalc_claims_2026_12_31.md` — agy HE 회신 (⚑보조) — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 다섯 답과 다섯 문장 (eb3690640) — 문장 A · C · E 조건부 · B · D NO-GO (답 2 를 결과에서 거두라) · P0 셋 · P1 여섯 · P2 둘 · Q1–Q9 · 수령 2026-12-31 17:18 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/reviews/agy_HF_reply_sib_reduction_order_card_2026_12_31.md` — agy HF 회신 (⚑보조) — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 · 도구 · 시작 구조 (7f405becf) — 1 단계 · 2 단계 NO-GO · P0 여섯 · P1 넷 · P2 하나 · Q1–Q10 · 수령 2026-12-31 17:25 (사용자가 붙여 넣음 · 증거 Z…
@@ -26,7 +27,6 @@
 - 2026-12-31 · `kb/projects/sib_reduction_ibb_line_2026_12_31.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계의 나머지 종을 ibb 의 CPU 에서 나눠 도는 줄 · 도는 중 (ibb · 잡 451293 – 451296 · 12-31 …
 - 2026-12-31 · `kb/projects/sib_reduction_line_2026_12_30.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄 · 도는 중 (kgy · 12-31 16:17 KST 시작) · 결과 0 건
 - 2026-12-31 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
-- 2026-12-31 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 읽었다 (…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -103,7 +103,7 @@
 - `kb/methodology/md_adaptive_v2_protocol_2026_08_27.md` — MD 생산길이 표준 — `MDadaptive-v2` (200 ps 고정을 순차 연장으로 바꾼다)  (2026-08-27 · 채택)
 - `kb/methodology/md_axis_status_2026_09_07.md` — MD 축 현황 — 무엇이 살아있고 무엇이 죽었나 (2026-09-07 정리)  (2026-09-07 · 정본 색인)
 - `kb/methodology/md_conductivity_protocol.md` — MD 이온전도도 추출 프로토콜 (논문용 — 고정 설정)
-- `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌  (2026-12-29 · 사용 중)
+- `kb/methodology/method_literature_basis.md` — 근거 지도 — 우리가 쓰는 값 · 방법과 문헌  (2026-12-31 · 사용 중)
 - `kb/methodology/microstructure_ml_transfer_to_cascade_2026_08_25.md` — 미세구조 ML 세미나에서 cascade 로 이전 가능한 것 — 화학이 아니라 설계·평가 방법론  (2026-08-25 · 진행)
 - `kb/methodology/modelC_v2_slab_fix.md` — modelC v2 Slab Construction — Convention Fix
 - `kb/methodology/name_vs_substance_2026_09_09.md` — 이름과 실체가 갈린다 — 하루에 여섯 번 (2026-09-09)  (2026-09-09 · 진행)
