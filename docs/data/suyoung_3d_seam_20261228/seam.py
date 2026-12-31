@@ -17,7 +17,8 @@ DEVELOPMENT_DATA_ONLY, physics_result false, 2026-12-28.  What is asked and how 
   python seam.py test                  known answers (a minute)
 
 A run ends on SIGTERM with its state saved; the same command goes on from there.  Points, grain numbers and strain are carried over as they are: a part is a choice of grains,
-never a cut through one.  SEAM_CELLS=8 in the environment: 8 cells per electrolyte diameter instead of 6 (the same spheres, the same cut)."""
+never a cut through one.  SEAM_CELLS=8 in the environment: 8 cells per electrolyte diameter instead of 6 (the same spheres, the same cut).
+SEAM_SEED=202: another packing (12-31)."""
 from dataclasses import replace
 import json
 import math
@@ -30,7 +31,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import suyoung_3d_engine_v2 as E  # noqa: E402
 
-BED = dict(cells_per_d_se=int(os.environ.get("SEAM_CELLS", "6")), seed=101, lx_um=4.0, ly_um=4.0, lz_um=22.0, d_am_um=2.0, d_se_um=1.0, n_am_target=16)
+BED = dict(cells_per_d_se=int(os.environ.get("SEAM_CELLS", "6")), seed=int(os.environ.get("SEAM_SEED", "101")), lx_um=4.0, ly_um=4.0, lz_um=22.0, d_am_um=2.0, d_se_um=1.0, n_am_target=16)
 MU, YIELD_GPA = 0.5, 0.43                  # all pairs of grains; electrolyte (stage 3 on the screen, still preliminary)
 PROGRAM = dict(target_gpa=0.30, platen_mach=0.0025, slow_at=0.75, slow_factor=0.5, hold_steps=400, stop_after="hold")
 DAMP_HOLD = 0.05
