@@ -22,7 +22,7 @@ CITED = [("scripts/reil_c4_monitor.py", (202, 205), ['elif st:', '"state": "STAR
          (f"evidence/{OLD.name}/judge_model_v6.py", (1515, 1519), ['r["state"] == "COMPLETED" and not row_ok', '"legit_incomplete"']), (f"evidence/{OLD.name}/judge_model_v6.py", (2536, 2539), ["def defects(r):", "return [], []"]),
          (f"evidence/{OLD.name}/judge_model_v6.py", (2689, 2689), ['"legit_incomplete"']), (COR, (123, 123), ["유효한 실행 175 · 유효하지 않지만 앞뒤가 맞는 것 21"]), (COR, (290, 290), ["`valid` — 유효한 실행 175 / `invalid` 21"]),
          (REQ, (1294, 1294), ["test_t05_synthetic_records_match_the_runner"]), (REQ, (429, 429), ["그 실행은 유효할 수 있다"]), (REQ, (501, 501), ["`_completed_errors` :1327"]), (REQ, (1573, 1573), ["`finished_notice_lost_in_the_queue`"]),
-         (REQ, (1564, 1564), ["유효하지 않지만 앞뒤가 맞는"]), (REQ, (716, 716), ["세기만 했다"])]
+         (REQ, (1564, 1564), ["유효하지 않지만 앞뒤가 맞는"]), (REQ, (716, 716), ["세기만 했다"]), (REQ, (1739, 1739), ["끝만 잃으면 감시는 그 행을 하던 것으로 적은 채 중지 없이 끝난다"])]
 WHAT = {"judge_model_v6": "등록한 기록 모두의 답", "checks_table_v6": "확인의 표", "field_table_v6": "칸을 하나씩 바꾼 표", "field_table_v6_checks": "확인을 하나씩 뺀 판정기", "field_table_v6_shape": "실제 기록의 칸과 견줌",
         "copies_v6": "두 곳에 적힌 값의 한 자리만 바꾼 표", "facts_v6": "여러 곳에 적힌 사실의 일부만 바꾼 표", "facts_v6_pieces": "그 사실의 자리를 일부만 바꿔도 받는 조각", "replay_v6": "2026-12-08 의 규칙 기록", "filter_v6": "최적화기가 점을 거르고 고르는 식",
         "random_runs_v6": "무작위 정상 실행과 그 변조", "cases_v6": "경우마다 바탕과 바뀐 칸"}
@@ -50,7 +50,9 @@ def table():
     return "\n".join(rows)
 
 
-WHY = {"judge_model_v6": "기록의 이름 하나 — 답은 그대로다", "copies_v6": "보류가 되는 정상 기록에만 있는 묶음의 수와 그 목록 (아래)"}      # 다른 줄이 있는데 까닭이 없으면 여기서 멈춘다
+WHY = {"judge_model_v6": "기록의 이름 하나 — 답은 그대로다", "copies_v6": "보류가 되는 정상 기록에만 있는 묶음의 수와 그 목록 (아래)", "random_runs_v6": "무작위로 지은 실행의 구성을 센 줄 하나 (아래)",
+       "facts_v6_pieces": "찾으면서 판정한 기록의 수 넷 (아래) — 조각은 그대로 0",
+       "cases_v6": "바탕의 이름 다섯과, 그 기록에서 거짓이 되는 옛 항목의 목록 여섯 줄"}      # 다른 줄이 있는데 까닭이 없으면 여기서 멈춘다
 
 
 def files():
@@ -84,6 +86,11 @@ def problems(text):
     copies = (HERE / "copies_v6.out.txt").read_text(encoding="utf-8")
     if "나머지 99 에만 있는 묶음 — 우연히 같기 어려운 값 20 · 쉬운 값 12" not in copies:
         out.append("사본 표의 출력에 없다 — 20 · 12")
+    runs = (HERE / "random_runs_v6.out.txt").read_text(encoding="utf-8")
+    out += [f"무작위 실행의 출력에 없다 — {x}" for x in ("인계할 unit 이 없는 실행 237 ·", "끝 기록을 쓴 뒤에 무효가 된 실행 25 ·") if x not in runs]
+    pieces = (HERE / "facts_v6_pieces.out.txt").read_text(encoding="utf-8")
+    if "갈리는 사실 86 에서 0 (판정한 기록 72924) · 고정한 사실 114 에서 0 (판정한 기록 14440)" not in pieces:
+        out.append("조각을 찾은 출력에 없다 — 72924 · 14440")
     out += [f"시험이 맞추는 표가 앞 폴더와 다르다 — {j}" for j in ("CHECKS_v6.json", "FIELD_TABLE_v6.json", "COPIES_v6.json", "FACTS_v6.json") if (HERE / j).read_bytes() != (OLD / j).read_bytes()]
     for m in re.findall(r"\{\{[^}]*\}\}", text):
         out.append(f"채우지 않은 자리 {m}")
