@@ -1,7 +1,7 @@
 # 🔋 LITDB — Zn 배터리 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 38편 · 생성 2026-12-31
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `Zn-battery` (label `Zn 배터리`) · digest 39편 · 생성 2026-12-31
 > 트랙 허브 = `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` (채정 · 수계 Zn–I₂ · MOF-808 코팅 셀룰로스 분리막 · 바인더 PVDF → PAA)
 > 비교 문서 = `comparison_vs_ours_Zn.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § Zn 배터리 축
 
@@ -50,7 +50,7 @@
 | `zhang2026_edta_functionalized_mof_iodine_conversion_zn_i2` | EDTA-Functionalized Metal-Organic Framework With Synergistic Adsorption and Facilitated Iodine Conversion for High-Performance Zinc-Iodine Batteries — Zhang (Yifan), Feng, Luo, Wan | mixed | 2026-12-22 | 🖼 66 |
 | `zhu2025_polar_nonpolar_zno_coated_gf_separator_porous_carbon_iodine_host_zn_i2` | Polar-Nonpolar Synergy Toward High-Performance Aqueous Zinc–Iodine Batteries — Zhu, Guan, Zhang, … Ma, Sun (Small 2025) | mixed | 2026-12-21 | 🖼 45 |
 
-## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (10편)
+## 분리막 · 코팅 · 바인더 (MOF · PAA · PVDF · 셀룰로스) (11편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@
 | `hu2025_pah_paa_self_assembled_polyelectrolyte_coated_zn_anode` | Self-assembled polyelectrolytes with ion-separation accelerating channels for highly stable Zn-ion batteries — Hu (Xueying) et al. (Nat. Commun. 2025 · 16 · 2316) — Zn 박에 양이온 고분자 P | mixed | 2026-12-22 | 🖼 57 |
 | `li2025_paa_functionalized_glass_fiber_separator_zn_anode` | Enhanced reversibility and electrochemical stability of Zn anode in aqueous zinc-ion batteries utilizing zincophilic polyacrylic acid-functionalized glass fiber separators — Li (Su | exp | 2026-12-22 | 🖼 54 |
 | `li2025_paa_modified_zn_anode_002_facet` | Bi-Functional Interfacial Modification Enables Highly-Exposed Zn(002) Crystal Facet Towards Durable Zn Metal Batteries — Li (Jingyi) · Zeng (Li) (공동 1저자), Luo (Dan), Du (Dayue), Yu | mixed | 2026-12-22 | 🖼 29 |
+| `li2025_pvdf_coated_cosmetic_cotton_separator_zn_anode` | Bifunctional interface engineering of fluorinated cosmetic cotton separators: synergistic Zn²⁺ kinetics and hydrophobic shielding for ultra-stable Zn anodes — Li (Suhong · 공동 1), Q | mixed | 2026-12-31 | 🖼 54 |
 | `liu2025_paa_binder_v2o5_cathode_zn` | Polyacrylic Acid Binder Enabling High Areal Capacity V₂O₅·nH₂O Cathode for Aqueous Zinc-Ion Batteries — Liu (Han), Sun (Jie), Sun (Peiyan), Zhao, Ma, Shi, Wang (Yizhan), Wei (Yingj | mixed | 2026-12-22 | 🖼 49 |
 | `xu2026_hydroxyl_regulated_cellulose_binder_zn` | Hydroxyl chemistry regulation of cellulose biopolymers for aqueous zinc battery binders — Xu (Rongfu · 공동 1저자), Chen (Ningxin · 공동 1저자), Yuan, Guo, Deng, Chen (En), Yan (교신), Wang  | mixed | 2026-12-22 | 🖼 93 |
 | `yang2026_pvdf_modified_glass_fiber_separator_zn_anode` | PVDF-modified glass fiber separators enable uniform Zn²⁺ flux for highly stable aqueous zinc-ion batteries — Yang (Jia), He (Xinyuan), Zhao (Jinxuan), Wang (Wen), Zhu (Wentao), Wei | exp | 2026-12-31 | 🖼 44 |

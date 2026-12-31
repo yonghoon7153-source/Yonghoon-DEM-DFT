@@ -1,0 +1,64 @@
+figure,panel,series,quantity,x,x_unit,y,y_unit,uncertainty,method,note
+Fig. S4,inset,CP,real-axis intercept R,0,ohm (-Z''),1.84,ohm,0.02,화소 (직선 맞춤 셋),맞춤 범위에 따라 1.831-1.847
+Fig. S4,inset,PVDF-CP,real-axis intercept R,0,ohm (-Z''),1.71,ohm,0.02,화소 (직선 맞춤 셋),맞춤 범위에 따라 1.698-1.709
+Fig. S14,main,CP,current I0,5,s,0.1195,mA,0.002,화소 (곡선 두께의 가운데),눈으로 0.121 · 화소 0.1188
+Fig. S14,main,CP,current Is,994,s,0.0953,mA,0.002,화소 (곡선 두께의 가운데),600 s 0.0985 · 끝까지 줄어듦
+Fig. S14,inset,CP before,right end of arc R0,,,1190,ohm,25,화소 (점의 폭의 가운데),지름으로 읽으면 1110
+Fig. S14,inset,CP after,right end of arc Rs,,,2125,ohm,45,화소 (점의 폭의 가운데),지름으로 읽으면 2080
+Fig. 3f,main,PVDF-CP,current I0,8,s,0.047,mA,0.001,화소 (곡선 두께의 가운데),눈으로 0.0475 · 화소 0.0465
+Fig. 3f,main,PVDF-CP,current Is,990,s,0.0405,mA,0.001,화소 (곡선 두께의 가운데),700 s 뒤 거의 평평
+Fig. 3f,inset,PVDF-CP before,right end of arc R0,,,925,ohm,25,화소 (점의 폭의 가운데),지름으로 읽으면 900
+Fig. 3f,inset,PVDF-CP after,right end of arc Rs,,,1070,ohm,25,화소 (점의 폭의 가운데),지름으로 읽으면 1042
+Fig. 2a,a,CP,failure time,166,h,,,3,화소 (채운 몫이 끊기는 열),본문 약 164 h
+Fig. 2a,a,0.1 wt% PVDF-CP,failure time,620,h,,,4,화소 (채운 몫이 끊기는 열),글에 숫자 없음
+Fig. 2a,a,2 wt% PVDF-CP,failure time,743,h,,,4,화소 (채운 몫이 끊기는 열),글에 숫자 없음
+Fig. 2a,a,1 wt% PVDF-CP,end of record,1825,h,,,3,화소 (채운 몫이 끊기는 열),전압이 살아 있음 (하한)
+Fig. 2a,a,1 wt% PVDF-CP,voltage envelope top/bottom,780,h,0.143 / -0.134,V,0.005,화소 (곡선 두께의 가운데),
+Fig. 2a,a,1 wt% PVDF-CP,voltage envelope top/bottom,1815,h,0.220 / -0.191,V,0.005,화소 (곡선 두께의 가운데),780 h 의 약 1.5 배
+Fig. 2b,b,CP,failure time,237,h,,,4,화소 (채운 몫이 끊기는 열),본문 231 h
+Fig. 2b,b,PVDF-CP,end of record,2810,h,,,4,화소 (채운 몫이 끊기는 열),전압이 살아 있음 (하한)
+Fig. 2b,b,PVDF-CP,voltage envelope top/bottom,1000,h,0.096 / -0.100,V,0.004,화소 (곡선 두께의 가운데),1 mA/cm2
+Fig. 2c,c,CP,failure time,41,h,,,2,화소 (채운 몫이 끊기는 열),본문 42 h
+Fig. 2c,c,PVDF-CP,end of record,1100,h,,,3,화소 (채운 몫이 끊기는 열),전압이 살아 있음 (하한)
+Fig. 2e,e,CP,"failure time (rate test, returning 2 mA/cm2 step)",57,h,,,1,화소 (채운 몫이 끊기는 열),글에 없음 · 부드러운 단락의 꼴
+Fig. 2e,e,CP,voltage top/bottom before failure (2 mA/cm2),50-56,h,0.165 / -0.122,V,0.006,화소 (곡선 두께의 가운데),
+Fig. 2e,e,CP,voltage top/bottom after failure (1 mA/cm2),67-75,h,0.015 / -0.014,V,0.004,화소 (곡선 두께의 가운데),가끔 0.11-0.12 V 로 튐
+Fig. 2e,e,PVDF-CP,end of record,79,h,,,1,화소 (채운 몫이 끊기는 열),전압이 살아 있음 (하한)
+Fig. S10,a,CP,failure time (4 mA/cm2 2 mAh/cm2),148,h,,,2,벡터 자료,글에 숫자 없음
+Fig. S10,a,PVDF-CP,end of record,650,h,,,1,벡터 자료,전압이 살아 있음 (하한)
+Fig. S10,a,CP / PVDF-CP,highest positive voltage,10-20,h,0.186 / 0.133,V,0.002,벡터 자료,처음에는 CP 가 높음
+Fig. S10,a,CP / PVDF-CP,highest positive voltage,100-120,h,0.133 / 0.127,V,0.002,벡터 자료,거의 같음
+Fig. S10,b,CP,failure time (5 mA/cm2 5 mAh/cm2),125,h,,,2,화소 (채운 몫이 끊기는 열),글에 숫자 없음
+Fig. S10,b,CP,voltage top/bottom after failure (5 mA/cm2),129-206,h,0.004 to 0.018 / -0.004 to -0.018,V,0.002,화소 (곡선 두께의 가운데),129 h 0.004 · 152-182 h 0.018 (가장 큼) · 190 h 0.012 · 입힌 쪽 (약 +-0.07) 의 1/4 쯤 이하
+Fig. S10,b,PVDF-CP,end of record,430,h,,,1,화소 (채운 몫이 끊기는 열),전압이 살아 있음 (하한)
+Fig. S10,b,PVDF-CP,peak voltage top/bottom,128,h,0.123 / -0.087,V,0.004,화소 (곡선 두께의 가운데),
+Fig. S10,b,PVDF-CP,peak voltage top/bottom,350,h,0.071 / -0.078,V,0.004,화소 (곡선 두께의 가운데),대표 폭은 +-0.066 V
+Fig. 3e,e,CP,current density,990,s,-11.55,mA/cm2,0.15,화소 (곡선 두께의 가운데),
+Fig. 3e,e,PVDF-CP,current density,990,s,-5.30,mA/cm2,0.15,화소 (곡선 두께의 가운데),
+Fig. 3g,g,CP,HER current,-0.395,V,-0.0838,A,0.001,화소 (곡선 두께의 가운데),
+Fig. 3g,g,PVDF-CP,HER current,-0.395,V,-0.0165,A,0.001,화소 (곡선 두께의 가운데),
+Fig. S15,,CP,OER current,2.7,V,0.0170,A,0.0005,화소 (곡선 두께의 가운데),
+Fig. S15,,PVDF-CP,OER current,2.7,V,0.0065,A,0.0005,화소 (곡선 두께의 가운데),
+Fig. 3h,h,CP,log i (mA/cm2) at trough +-50 mV,-1.042 / -0.942,V,-2.56 / -2.56,log,0.03,화소 (곡선 두께의 가운데),
+Fig. 3h,h,PVDF-CP,log i (mA/cm2) at trough +-50 mV,-1.025 / -0.925,V,-2.95 / -2.92,log,0.03,화소 (곡선 두께의 가운데),전류비 약 0.4
+Fig. 3h,h,CP / PVDF-CP,log i at the positive end of the scan,-0.853,V,-2.00 / -2.45,log,0.03,화소 (곡선 두께의 가운데),축의 이름표 (mA cm-2) 대로면 0.01 / 0.004 mA/cm2 · Fig. 3e 보다 100 배 넘게 작음
+Fig. S18,a,CP / PVDF-CP,Z' at arc end before cycling,,,1230 / 845,ohm,15,눈으로 · 화소,
+Fig. S18,b,CP / PVDF-CP,Z' at arc end after cycling,,,740 / 420,ohm,15,눈으로 · 화소,
+Fig. S1,F map,PVDF-CP,fraction of F pixels in fibre gaps,,,0.49-0.82,fraction,문턱 80-150 에서 0.31-0.89,화소 문턱 110,띠 셋
+Fig. S1,F map,PVDF-CP,fraction of F pixels on fibre faces,,,0.05-0.06,fraction,문턱 80-150 에서 0.02-0.10,화소 문턱 110,두 자리
+Fig. 5c,F map,PVDF-CP cycled,fraction of F pixels: seam / faces / hole,,,0.76-0.91 / 0.11-0.19 / 0.02,fraction,문턱을 바꿔도 순서는 같음,화소 문턱 110,
+Fig. 6h,h,CP,capacity: early falling point / plateau start,,,159 / 126,mAh/g,3,화소 (곡선 두께의 가운데),유지율 26.1 % 의 기준은 159
+Fig. 6h,h,PVDF-CP,capacity: plateau start,,,175,mAh/g,5,화소 (곡선 두께의 가운데),유지율 88.0 % 의 기준
+Fig. S20 / 6i,,CP / PVDF-CP,voltage after 24 h rest,24,h,1.16 / 1.21,V,0.01,눈으로 두 번,
+Fig. 1j,inset,PVDF,CF2 units in the fragment,,,9,count,0,확대본 둘,끝은 CH3 로 보임
+Fig. 1j,inset,cellulose,rings in the fragment,,,4,count,1,확대본 둘 · O 의 수,O 가 20 개 보임 (고리 3 · 4 · 5 개면 16 · 21 · 26)
+Fig. 1j,inset,PVDF / cellulose,heavy atoms in the fragment,,,37 / 45,count,0 / 11,화소 덩이 세기 (PVDF) · 고리의 수 (셀룰로스),PVDF C 19 + F 18 · 셀룰로스 고리 4 개 = C 24 + O 21
+Fig. 1j,inset,PVDF / cellulose,drawn length of the fragment,,,124 / 109,pixel,2,화소,두 칸의 Zn 간격이 같음 (같은 축척)
+Fig. 1f,f,PVDF powder / PVDF-CP,depth of the 840 cm-1 dip relative to powder,840,cm-1,0.18,ratio,0.05,화소 (곡선 두께의 가운데),양옆 바탕에서 잰 깊이
+Fig. 1f,f,PVDF powder,depth of the 762 cm-1 dip relative to its 840 cm-1 dip,762,cm-1,0.73,ratio,0.08,화소 (곡선 두께의 가운데),21 / 29 화소
+Fig. 1f,f,PVDF-CP,depth at 762 cm-1,762,cm-1,0.0,pixel,0.4,화소 (곡선 두께의 가운데),840 골은 6 화소 · 가루와 같은 비면 4-5 화소여야 함
+Fig. 1k,k,CP / PVDF-CP,stress at 3 % strain,3,%,0.33 / 1.44,MPa,0.05,화소 (곡선 두께의 가운데),처음 뻣뻣함 4 배쯤
+Fig. S7,a / b,PVDF-CP / CP,red / blue of the right chamber (lower = bluer),0,h,1.07 / 0.70,ratio,상자를 바꾸면 1.06-1.07 / 0.53-0.70,사진 화소 (가운데 60 % 폭),CP 는 0 h 에 이미 옅은 파란빛 · 농도로 못 바꿈
+Fig. S7,a / b,PVDF-CP / CP,red / blue of the right chamber (lower = bluer),2,h,0.28 / 0.09,ratio,상자를 바꾸면 0.14-0.32 / 0.03-0.13,사진 화소 (가운데 60 % 폭),위쪽 1/3 만 보면 0.76 / 0.28
+Fig. S7,a / b,PVDF-CP / CP,red / blue of the right chamber (lower = bluer),6,h,0.00 / 0.03,ratio,0.05,사진 화소 (가운데 60 % 폭),둘 다 파람
+Fig. 5f,f,CP cycled,peaks at ZnSO4.6H2O positions,15.2 / 18.0 / 20.3 / 22.1,deg 2theta,,,0.1,화소,부산물 (Zn4SO4(OH)6.5H2O) 자리는 16.3 / 24.5 · 높이는 24.5 가 18.0 · 20.3 과 비슷하고 22.1 은 그 6 할쯤
