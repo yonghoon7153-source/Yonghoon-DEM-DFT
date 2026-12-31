@@ -829,7 +829,7 @@ def fig_binders(starts=STARTS, where=None, kept=None, s=19.5):
 
 def fig_against(starts=STARTS, where=None):
     """바인더로 물 하나를 바꾸는 자유 에너지를 PVDF 의 것과 견준 차 (음수 = PVDF 보다 유리하다) — 점은 그 차, 점 밑의 가는 줄은 확인마다 움직인 폭, 띠는 결과 전에 정한 '말하지 않는' 범위 (짝마다 다르다).
-    PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다. 확인마다의 차는 zn_rank.checks 의 것이고, 판독에 적힌 차와 바인더의 값이 서로 안 맞으면 그리지 않는다."""
+    PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다. 확인마다의 차는 판독이 적은 것 (짝의 '확인' · 개정 10) 이고, 판독에 적힌 차와 바인더의 값이 서로 안 맞으면 그리지 않는다."""
     import zn_rank as R
     r = order_reading(where); t = r["바인더"]; ref = next((k for k in ("PVDF", "셀룰로스") if t[k]["토막"]), None); en = {k: e for k, e, _ in BINDER}
     if not ref:
@@ -843,7 +843,7 @@ def fig_against(starts=STARTS, where=None):
             raise Refuse(f"{ko} ↔ {ref}: 값이 다 모이지 않았다")
         if any(abs(p["차"][k] - (t[p["앞"]][k] - t[p["뒤"]][k])) > 1e-9 for k in R.K):
             raise Refuse(f"{ko} ↔ {ref}: 적힌 차와 바인더의 값이 다르다")
-        sg = 1 if p["앞"] == ko else -1; v = [sg * x for _, x, _ in R.checks(p, t, r["치우침_황산"]) if x is not None]; got.append((name, sg * p["차"]["G"], min(v), max(v), p["문턱"]))
+        sg = 1 if p["앞"] == ko else -1; v = [sg * x for _, x, _ in p["확인"] if x is not None]; got.append((name, sg * p["차"]["G"], min(v), max(v), p["문턱"]))
     v = [y for g in got for y in (g[2], g[3], -g[4], g[4])]; st = next(s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5.5); lo, hi = st * math.floor(min(v) / st - 0.25), st * math.ceil(max(v) / st + 0.25)
     px = lambda z: 110 + (z - lo) * 280 / (hi - lo); hits = lambda z, w, s: (lambda a, b: a < 112 or b > 396 or a < px(w) + 2 and b > px(-w) - 2)(*((px(z) + 9, px(z) + 52) if s == "right" else (px(z) - 52, px(z) - 9)))
     side = lambda z, w: next((s for s in (("left", "right") if z < 0 else ("right", "left")) if not hits(z, w, s)), "right" if px(z) < 250 else "left")      # 숫자가 띠와 축 끝을 피하는 쪽 (띠 안에 든 점은 넓은 쪽)
@@ -1143,13 +1143,13 @@ def selftest():
             dots_ = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{ACC}"', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); line_ = re.findall(r'<path d="M([\d.]+) [\d.]+v6M\1 [\d.]+H([\d.]+)M\2 [\d.]+v6"', x)
             return [[at_(d_), at_(l_[0]), at_(l_[1]), at_(b0), at_(float(b0) + float(b1))] for d_, l_, (b0, b1) in zip(dots_, line_, band_)]
         put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": 0.4, "셀룰로스": 0.2}); a1, u1 = fig_against(where=tmp), fig_binders(where=tmp, kept=tmp); u2 = fig_binders(where=tmp, kept=tmp); near_ = lambda x, y: len(x) == len(y) and all(abs(p - q) <= 0.011 for l_, m_ in zip(x, y) for p, q in zip(l_, m_))      # noqa: E731
-        ok(near_(rows_(a1), [[-0.80, -0.80, -0.42, -0.10, 0.10], [-0.30, -0.40, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.20, -0.05, 0.05]]) and [w in a1 for w in ("PAA, –COO⁻", "PAA, –COOH", "Cellulose", "minus PVDF", "−0.80")] == [True] * 5 and not han(a1) and a1 == fig_against(where=tmp), "견준 그림: 점 · 확인마다 움직인 폭 · 말하지 않는 띠가 제 값의 자리에 있다 · 늘 같은 그림 · 한글 없음")
-        put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": None, "셀룰로스": 0.2}); ok(near_(rows_(fig_against(where=tmp)), [[-0.80, -0.80, -0.42, -0.10, 0.10], [-0.30, -0.30, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.23, -0.05, 0.05]]), "견준 그림: 여섯째 확인의 모양이 안 남았으면 그 확인은 가는 줄에 넣지 않는다")
+        ok(near_(rows_(a1), [[-0.80, -1.18, -0.42, -0.10, 0.10], [-0.30, -0.40, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.20, -0.05, 0.05]]) and [w in a1 for w in ("PAA, –COO⁻", "PAA, –COOH", "Cellulose", "minus PVDF", "−0.80")] == [True] * 5 and not han(a1) and a1 == fig_against(where=tmp), "견준 그림: 점 · 확인마다 움직인 폭 · 말하지 않는 띠가 제 값의 자리에 있다 · 늘 같은 그림 · 한글 없음")
+        put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": None, "셀룰로스": 0.2}); ok(near_(rows_(fig_against(where=tmp)), [[-0.80, -1.18, -0.42, -0.10, 0.10], [-0.30, -0.30, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.23, -0.05, 0.05]]), "견준 그림: 여섯째 확인의 모양이 안 남았으면 그 확인은 가는 줄에 넣지 않는다")
         put3(cell={"e": 0.60}); ok(near_([rows_(fig_against(where=tmp))[2]], [[0.25, 0.25, 0.25, -0.05, 0.05]]), "견준 그림: 판독에 PVDF 가 앞에 적힌 짝은 부호를 뒤집는다 (셀룰로스가 불리하면 양수)")
-        put3(acid={"w": 0.13}); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.13, 0.13], "견준 그림: 훑기 폭이 넓은 짝은 그 폭이 띠다")
-        put3(day="2025_12_31"); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.13, 0.13], "3 단계: 판독이 둘이면 가장 새것을 쓴다")
+        put3(acid={"w": 0.13}); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.14, 0.14], "견준 그림: 훑기 폭이 넓은 짝은 그 차의 폭 (네 종의 것을 모은 것) 이 띠다")
+        put3(day="2025_12_31"); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.14, 0.14], "3 단계: 판독이 둘이면 가장 새것을 쓴다")
         put3(gone=("pvdf",)); a2 = fig_against(where=tmp)
-        ok(near_(rows_(a2), [[-0.57, -0.57, -0.19, -0.10, 0.10], [-0.07, -0.07, -0.07, -0.05, 0.05]]) and "minus cellulose" in a2.lower() and "PVDF" not in a2, "견준 그림: PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다")
+        ok(near_(rows_(a2), [[-0.57, -0.95, -0.19, -0.10, 0.10], [-0.07, -0.07, -0.07, -0.05, 0.05]]) and "minus cellulose" in a2.lower() and "PVDF" not in a2, "견준 그림: PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다")
         part = u1.split('class="mol"')[1:]; want_ = [len(S.read_xyz(os.path.join(k3, n_ + ".xyz"))) for n_ in ("zn_paa3rr_m", "zn_paa3rr_h", "pvdf_w5", "cell_w5")]
         ok([len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', x)) for x in part] == want_ == [47, 48, 39, 67] and u1 == u2 and [re.search(r'mol-sub">([^ ]+) ', x)[1] for x in part] == ["Zn–O(–COO⁻)", "Zn–O(–COOH)", "Zn–F", "Zn–O(cellulose)"] and not han(u1), "바인더의 모양: 칸마다 원자 수와 이름표가 맞는다 · 늘 같은 그림 · 한글 없음")
         near_z = []
