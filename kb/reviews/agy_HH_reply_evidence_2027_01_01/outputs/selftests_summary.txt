@@ -1,0 +1,81 @@
+=== Official --selftest summary (baseline commit ab581c92c4cbfdcee0af699906777f5953cd2679) ===
+
+--- chain_page.py ---
+  ✓ 사슬 4 의 모양 문장도 고른 구조에서 센다
+  ✓ 모양의 문장은 고른 구조에서 센 수소 결합을 따른다 (둘 다 · 둘일 때만 · 셋일 때만 · 없음)
+통과 32 · 실패 0
+
+--- esp_page.py ---
+  ✓ 자리마다의 표: 산소와 F 는 낮은 값만, 수소와 탄소는 높은 값만 한 줄씩
+  ✓ ⛔음성: 단계 표의 글이 비면 짓지 않는다
+  esp_page selftest: ⭕ 38 · ⛔ 0
+
+--- iodine_page.py ---
+  ✓ 두 물 모형이 0.001 eV 넘게 다르면 짓되 알린다
+  ✓ ⛔음성: 모르는 까닭은 그냥 옮기지 않고 멈춘다
+통과 68 · 실패 0
+
+--- order_page.py ---
+  ✓ ⛔음성: 올린 지문과 다른 구조
+  ✓ ⛔음성: 폴더 둘에 다른 구조가 있으면 고르지 않는다
+통과 68 · 실패 0
+
+--- reading_fixes.py ---
+  ⭕ 고침이 원본에 들어 있다 — 이 파일은 지워도 된다
+
+--- shortlist_check.py ---
+  ⭕ ⛔음성: 수가 아닌 값은 세지 않는다
+  ⭕ 화면에 종과 표시가 있다
+통과 10 · 실패 0
+
+--- zn_bind.py ---
+  ⭕ 구조 찾기: 진동은 이완한 구조 · 밀어서 다시 낸 것은 민 뒤의 구조에서 · ⛔음성: 그 종의 폴더가 없거나 둘이면 거부
+  ⭕ 시작 수 · 넘기는 수가 결정 원장의 개정 1 과 같다
+  zn_bind selftest: ⭕ 68 · ⛔ 0
+
+--- zn_chain.py ---
+  ⭕ ⛔음성: 다시 찾은 세트를 빼고 다시 읽으면 값도 파일도 안 내고, 앞의 확정 기록을 못 쓰게 바꾼다
+  ⭕ 명령 줄: 다 모아 다시 읽으면 새 확정 기록이 선다 · ⛔음성: 잘못 준 파일은 거부하고 앞 기록은 그대로 둔다
+  zn_chain selftest: ⭕ 53 · ⛔ 0
+
+--- zn_draw.py ---
+    ours, nw = exchange_ev(raw), json.load(open(nwc, encoding="utf-8"))["dE_eV"]["NWChem"]["total"]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<SHADOW>/db/raw/zn_nwchem_check_2026_12_23/split.json'
+
+--- zn_esp.py ---
+  File "<SHADOW>/tools/zn/zn_esp.py", line 154, in extremes
+    from scipy.spatial import cKDTree
+ModuleNotFoundError: No module named 'scipy'
+
+--- zn_funnel.py ---
+  ⭕ ⛔음성: 출력이 영수증과 다르면 쓰지 않는다
+  ⭕ 올린 사본: 이름을 가린 출력은 원본 · 사본 지문이 둘 다 맞을 때만 같은 출력으로 읽는다
+zn_funnel selftest: ⭕ 59 · ⛔ 0
+
+--- zn_iodine.py ---
+  ⭕ 만든 구조: 종마다 주 꼴이고 원자 수가 맞는다 · 늘 같은 구조
+  ⭕ 만든 구조 폴더: 두 세트의 종이 다 있고, 떨어진 종은 파일이 없다
+  zn_iodine selftest: ⭕ 113 · ⛔ 0
+
+--- zn_pack.py ---
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<SHADOW>/db/raw/zn_step3b_starts_2026_12_29/structures.tar.xz'
+
+--- zn_rank.py ---
+  ⭕ 덜 끝난 자료로 다시 읽으면 값을 안 내고, 앞의 확정 기록을 못 쓰게 바꾼다 (규칙 2)
+  ⭕ 화면: 바인더 넷의 짝 여섯 · 빠진 값은 — · JSON 으로 쓸 수 있다
+  zn_rank selftest: ⭕ 78 · ⛔ 0
+
+--- zn_rules.py ---
+  ⭕ 다른 고르기: 고르기와 묶음마다의 최저 (겹치면 한 번 · 값이 없는 것과 빈 묶음은 뺀다)
+  ⭕ 세기: 본 것 · 남은 것 · 떨어진 것 · 다른 꼴 · 실패 (이완하지 않은 것은 안 센다)
+  zn_rules selftest: ⭕ 23 · ⛔ 0
+
+--- zn_esp.py (with numpy + scipy, native) ---
+zn_esp selftest: ⭕ 72 · ⛔ 0 · 건너뜀 1 (pyscf)
+zn_esp selftest (with numpy + matplotlib + scipy/shim): ⭕ 78 · ⛔ 0 · 건너뜀 1 (pyscf)
+
+--- zn_draw.py / zn_pack.py ---
+Excluded db/raw/zn_step3b_starts_2026_12_29/structures.tar.xz for strict blindness compliance; audited synthetically in audit_hh2.py and audit_hh4.py.

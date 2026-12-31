@@ -43,7 +43,7 @@ INK, MUT, ACC = "#1f2937", "#4b5563", "#0d9488"      # MUT 는 흰 바탕 작은
 #: 원소 → (색 · 그림 반지름 Å). O · F 는 하우스 팔레트 (F 는 Cl 의 연두) · Zn · I 는 설계 안내 페이지와 같은 색.
 ELEM = {"C": ("#4b5563", 0.34), "H": ("#f3f4f6", 0.21), "O": ("#be123c", 0.36), "F": ("#65a30d", 0.34),
         "Zn": ("#64748b", 0.62), "I": ("#7c3aed", 0.70)}
-II_CUT = 3.30
+II_CUT = 3.40                                             # 이어진 요오드 사이 — zn_search.I_I_MAX 와 같다 (시험이 맞대 본다). 이보다 짧게 잡으면 판독이 온전하다고 본 I₃⁻ 가 그림에서 끊긴다
 #: 구조 → (x · y · z 축 회전, 도) — 아래 stand() 로 세운 뒤에 건다. best_view 가 찾은 값을 렌더로 보고 옮겨 적었다 (그림이 기계마다 같게).
 VIEW = {"zn_w6": (25, 18, 0), "zn_w5_ac_mono": (0, -32, 0), "zn_w5_ac_mono2": (-40, -8, 0), "zn_w5_ac_chel": (56, -16, 0),
         "zn_w5_ac_mono_out": (32, -16, 0), "acetate": (-32, -32, 0), "h2o": (0, 0, 0), "paa3_rr": (56, 32, 0),
@@ -476,14 +476,14 @@ def fig_grown(starts=STARTS, where=KEPT):
 GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다고 보는 범위 · 문헌 점
 
 
-def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=(), halo=False):
-    """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말, 표식 목록).
+def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=(), halo=False, note=""):
+    """가로 점 그림 — 왼쪽 칸 (col px) 에 줄 이름 두 줄, 오른쪽에 표식. rows = (굵은 이름, 곁말 (둘이면 (윗줄, 아랫줄)), 표식 목록).
     표식 = ("our" | "ref" | "was", 값, 글, "left" | "right"[, 점 밑의 작은 글]) 점 ("was" 는 앞 값 — 빈 고리라 새 점과 겹쳐도 보인다) · ("range", 낮은 값, 높은 값, 글) 막대 · ("ok", 낮은 값, 높은 값) 그 줄에만 거는 맞다고 보는 범위 ·
-    ("link", 값, 값) 잇는 줄 · ("spread", 낮은 값, 높은 값) 점 밑의 가는 줄 (확인마다 움직인 폭). band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다.
-    halo = 숫자에 흰 테두리를 둘러 띠의 점선 위에서도 읽히게 한다."""
+    ("link", 값, 값[, "ref"]) 잇는 줄 (넷째가 있으면 회색) · ("spread", 낮은 값, 높은 값) 점 밑의 가는 줄 (확인마다 움직인 폭). band = (낮은 값, 높은 값, 글) 는 모든 줄에 거는 맞다고 보는 범위. key = ("our" | "ref" | "was", 글) 의 목록이면 맨 위에 점 색의 이름표를 둔다.
+    halo = 숫자에 흰 테두리를 둘러 띠의 점선 위에서도 읽히게 한다. note = 맨 밑에 한 줄 (숫자에 붙은 표시의 뜻 — 그림만 떼어 가도 따라가게)."""
     W, L, R, top, step = 400, col, 390, (26 if band else 8) + (20 if key else 0), 42
     y1 = top + step * len(rows) + 2
-    H = y1 + 40
+    H = y1 + 40 + (18 if note else 0)
 
     def x(v):
         if not lo <= v <= hi:
@@ -501,16 +501,16 @@ def dots(rows, lo, hi, ticks, title, label, band=None, col=128, key=(), halo=Fal
     g += [f'<path d="M{n1(x(t))} {top}V{y1}" stroke="{GRID}" stroke-width="1"/>' for t in ticks]
     g.append(f'<path d="M{L} {y1}H{R}" stroke="{REF}" stroke-width="1"/>')
     g += [f'<path d="M{n1(x(t))} {y1}v4" stroke="{REF}" stroke-width="1"/>' + text(min(x(t), W - 2 - 3.2 * len(f"{t:g}")), y1 + 16, ("−" if t < 0 else "") + f"{abs(t):g}", 11.5, MUT) for t in ticks]
-    g.append(text((L + R) / 2, H - 5, title, 12, INK))
+    g.append(text((L + R) / 2, y1 + 35, title, 12, INK) + (text(2, H - 5, note, 11.5, MUT, anchor="start") if note else ""))
     for k, (name, sub, marks) in enumerate(rows):
         ym = top + step * (k + 0.5) + 1
-        g.append(text(2, ym - 1.5 if sub else ym + 4.5, name, 12.5, INK, True, "start") + (text(2, ym + 13, sub, 11.5, MUT, anchor="start") if sub else ""))
+        two = isinstance(sub, tuple); g.append(text(2, ym - 8 if two else ym - 1.5 if sub else ym + 4.5, name, 12.5, INK, True, "start") + (text(2, ym + 5.5, sub[0], 11.5, MUT, anchor="start") + text(2, ym + 18, sub[1], 11.5, MUT if sub[1] == "no claim" else INK, anchor="start") if two else text(2, ym + 13, sub, 11.5, MUT, anchor="start") if sub else "")); sub = ", ".join(sub) if two else sub
         for m in marks:
             tip = f"<title>{html.escape(name + (', ' + sub if sub else ''))}: "
             if m[0] == "ok":
                 g.append(zone(m[1], m[2], ym - 13, ym + 13))
             elif m[0] == "link":
-                g.append(f'<path d="M{n1(x(m[1]))} {n1(ym)}H{n1(x(m[2]))}" stroke="{ACC}" stroke-width="2" opacity=".5"/>')
+                g.append(f'<path d="M{n1(x(m[1]))} {n1(ym)}H{n1(x(m[2]))}" stroke="{REF if len(m) > 3 else ACC}" stroke-width="2" opacity=".5"/>')
             elif m[0] == "spread":
                 g.append(f'<g>{tip}{signed(m[1])} to {signed(m[2])} eV over the checks</title><path d="M{n1(x(m[1]))} {n1(ym + 9)}v6M{n1(x(m[1]))} {n1(ym + 12)}H{n1(x(m[2]))}M{n1(x(m[2]))} {n1(ym + 9)}v6" stroke="{REF}" stroke-width="1.5" fill="none"/></g>')
             elif m[0] == "range":
@@ -598,14 +598,16 @@ def fig_chain(starts=STARTS, where=CHAINS):
             out.append(got[0])
         return out
     lo, hi, where_ = next((lo - i * st, hi + j * st, s) for n in range(9) for i in range(n + 1) for j in [n - i] for s in [sides(lo - i * st, hi + j * st)] if s)
-    rows = []
+    low, U, rows = set((d.get("표지") or {}).get(Q.LOWER) or {}), {**C.CHAIN, **C.FOUR}, []
+    star = ["*" if any(f"{p}{U[m]}_{s}" in low for m in (n, n + 1) for p in ("", q) for s in ss) else "" for q, ss in (("zn_", "h"), ("zn_", "m"), ("zn_", "hm"), ("i3_", "h"), ("i3_", "m"))]      # '더 낮은 꼴이 남아 있을 수 있다' 가 붙은 종이 든 줄
     for k, (name, sub) in enumerate([("Water exchange", A), ("Water exchange", B), ("Gap of the two", f"{B} minus {A}"), ("I₃⁻ binding", A), ("I₃⁻ binding", B)]):
         side = where_[k]
         rows.append((name, sub + ("" if b[k] is not None else ", not bound" if "둘 다" in said[k] else ", one length only"),
-                     ([("was", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
+                     ([("was", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]) + star[k], side)] if b[k] is not None else [])))
     return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "Change when the PAA chain grows (eV)",
                 f"Change of five energies when the PAA chain grows from {n} to {n + 1} units: " + "; ".join(f"{r[0]} {r[1]} {num(y) + ' eV' if y is not None else ''}".strip() for r, y in zip(rows, b))
-                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", f"{n - 1} to {n} units"), ("our", f"{n} to {n + 1} units")], halo=True)
+                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", f"{n - 1} to {n} units"), ("our", f"{n} to {n + 1} units")], halo=True,
+                note="* a lower-energy shape may remain for one of the molecules" if any(s and y is not None for s, y in zip(star, b)) else "")
 
 
 def fig_cell(starts=STARTS):
@@ -802,17 +804,36 @@ BINDER = (("PAA –COO⁻", "PAA, –COO⁻", "Zn–O(–COO⁻)"), ("PAA –COO
 
 
 def order_reading(where=None):
-    import json
-    r = json.load(open(newest(where or CHAINS, "zn_step3_reading_", ".json"), encoding="utf-8")); late = [k for k, x in r["바인더"].items() if "아직" in x]
+    """3 단계의 가장 새 판독 — 개정 10 의 확정 기록만 (zn_rules.accept). 가장 새것이 못 쓰게 된 것이면 앞의 것으로 물러서지 않고 멈춘다."""
+    import zn_rank as R
+    import zn_rules as Q
+    try:
+        r = Q.accept(newest(where or CHAINS, "zn_step3_reading_", ".json"), R.KIND)
+    except Q.Refuse as x:
+        raise Refuse(str(x))
+    late = [k for k, x in r["바인더"].items() if "아직" in x]
     if late or any(p["말"] == "아직" for p in r["순서"]):                    # 아직 안 온 바인더를 '떨어졌다' 로 그리지 않는다
         raise Refuse(f"값이 다 모이지 않았다: {late}")
+    if off := [k for k, x in r["바인더"].items() if x["토막"] and any(x[c] != x["배열"][x["토막"]][c] for c in (*R.K, "폭"))]:
+        raise Refuse(f"{off[0]}: 고른 배열의 값과 바인더의 값이 다르다")
     return r
+
+
+def chosen(folder, r, names):
+    """그리거나 싣는 구조가 판독 r 이 고른 바로 그것인가 — INDEX.json 의 세트 · 이름표 · 잡 · 파일의 지문 (zn_chain.bound)."""
+    import zn_chain as C
+    import zn_rules as Q
+    try:
+        if names:                                                          # 빈 목록을 주면 zn_chain.bound 는 '다' 로 읽는다
+            C.bound(folder, r, names)
+    except Q.Refuse as x:
+        raise Refuse(str(x))
 
 
 def fig_binders(starts=STARTS, where=None, kept=None, s=19.5):
     """바인더의 원자 하나가 물 하나를 대신해 Zn²⁺ 에 붙은 구조 — 물속에서 이완 · 바인더마다 답이 된 것 · 모두 같은 눈금. 이완하면 떨어지는 바인더는 그릴 모양이 없어서 뺀다."""
     import zn_rank as R
-    r, d, out = order_reading(where)["바인더"], newest(kept or KEPT, "zn_step3_relaxed_"), []
+    full, d, out = order_reading(where), newest(kept or KEPT, "zn_step3_relaxed_"), []; r = full["바인더"]; chosen(d, full, [R.cplx(x["토막"]) for x in r.values() if x["토막"]])
     W, H = 300, 226
     for ko, en, lab in BINDER:
         if not r[ko]["토막"]:
@@ -834,8 +855,12 @@ def fig_binders(starts=STARTS, where=None, kept=None, s=19.5):
     return f'<div class="mol-grid{" three" if len(out) == 3 else ""}"{"" if len(out) == 3 else " style=" + chr(34) + "grid-template-columns: repeat(2, 1fr)" + chr(34)}>\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"] + ["F"] * bool(r["PVDF"]["토막"]))
 
 
+WAY = {"rr": "alternating groups", "mm": "groups on one side"}               # PAA 토막의 두 배열
+
+
 def fig_against(starts=STARTS, where=None):
     """바인더로 물 하나를 바꾸는 자유 에너지를 PVDF 의 것과 견준 차 (음수 = PVDF 보다 유리하다) — 점은 그 차, 점 밑의 가는 줄은 확인마다 움직인 폭, 띠는 결과 전에 정한 '말하지 않는' 범위 (짝마다 다르다).
+    채운 점은 확인을 다 넘어 순서를 말하는 짝뿐이다. 갈리지 않는 짝과 확인이 남은 짝은 회색 고리로 그리고 이름 밑에 그렇게 적는다. PAA 의 두 배열을 다 견줬으면 배열마다 한 줄이다. '더 낮은 꼴이 남아 있을 수 있다' 가 붙은 종이 든 줄에는 별표를 단다.
     PVDF 가 이완에서 떨어졌으면 셀룰로스와 견준다. 확인마다의 차는 판독이 적은 것 (짝의 '확인' · 개정 10) 이고, 판독에 적힌 차와 바인더의 값이 서로 안 맞으면 그리지 않는다."""
     import zn_rank as R
     r = order_reading(where); t = r["바인더"]; ref = next((k for k in ("PVDF", "셀룰로스") if t[k]["토막"]), None); en = {k: e for k, e, _ in BINDER}
@@ -848,28 +873,39 @@ def fig_against(starts=STARTS, where=None):
             continue
         if p is None or p["차"] is None:
             raise Refuse(f"{ko} ↔ {ref}: 값이 다 모이지 않았다")
-        if any(abs(p["차"][k] - (t[p["앞"]][k] - t[p["뒤"]][k])) > 1e-9 for k in R.K):
-            raise Refuse(f"{ko} ↔ {ref}: 적힌 차와 바인더의 값이 다르다")
-        sg = 1 if p["앞"] == ko else -1; v = [sg * x for _, x, _ in p["확인"] if x is not None]; got.append((name, sg * p["차"]["G"], min(v), max(v), p["문턱"]))
-    v = [y for g in got for y in (g[2], g[3], -g[4], g[4])]; st = next(s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5.5); lo, hi = st * math.floor(min(v) / st - 0.25), st * math.ceil(max(v) / st + 0.25)
-    px = lambda z: 110 + (z - lo) * 280 / (hi - lo); hits = lambda z, w, s: (lambda a, b: a < 112 or b > 396 or a < px(w) + 2 and b > px(-w) - 2)(*((px(z) + 9, px(z) + 52) if s == "right" else (px(z) - 52, px(z) - 9)))
+        sg, every = 1 if p["앞"] == ko else -1, p.get("배열마다") or [p]
+        for e in every:
+            a, b = e["토막"]
+            if any(abs(e["차"][k] - (t[p["앞"]]["배열"][a][k] - t[p["뒤"]]["배열"][b][k])) > 1e-9 for k in R.K):
+                raise Refuse(f"{ko} ↔ {ref}: 적힌 차와 바인더의 값이 다르다")
+            if e["말"] not in (*R.WIN, "갈리지 않는다", R.LEFT):
+                raise Refuse(f"{ko} ↔ {ref}: 모르는 말이다 ({e['말']})")
+            v = [sg * x for _, x, _ in e["확인"] if x is not None]; state = "" if e["말"] in R.WIN else "one check left" if e["말"] == R.LEFT else "cannot tell"; turn = WAY[(a if sg > 0 else b)[4:6]] if len(every) > 1 else f"minus {en[ref]}"
+            got.append((name + "*" * bool(R.marked(r, e["토막"])), (turn, state) if state else turn, sg * e["차"]["G"], min(v), max(v), e["문턱"], state))
+    v = [y for g in got for y in (g[3], g[4], -g[5], g[5])]; st = next((s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5.5), None)
+    if st is None:
+        raise Refuse(f"값이 {min(v):.1f} 에서 {max(v):.1f} eV 까지 벌어졌다 — 손으로 본다")
+    lo, hi = st * math.floor(min(v) / st - 0.25), st * math.ceil(max(v) / st + 0.25); col = 120
+    px = lambda z: col + (z - lo) * (390 - col) / (hi - lo); hits = lambda z, w, s: (lambda a, b: a < col + 2 or b > 396 or a < px(w) + 2 and b > px(-w) - 2)(*((px(z) + 9, px(z) + 52) if s == "right" else (px(z) - 52, px(z) - 9)))
     side = lambda z, w: next((s for s in (("left", "right") if z < 0 else ("right", "left")) if not hits(z, w, s)), "right" if px(z) < 250 else "left")      # 숫자가 띠와 축 끝을 피하는 쪽 (띠 안에 든 점은 넓은 쪽)
-    return dots([(n, f"minus {en[ref]}", [("ok", -w, w), ("spread", a, b), ("our", g, signed(g), side(g, w))]) for n, g, a, b, w in got], lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], f"Water exchange, difference from {en[ref]} (eV)",
-                f"Free energy of replacing one water on zinc by a binder, minus the same energy for {en[ref]}: " + "; ".join(f"{n} {signed(g)} eV, {signed(a)} to {signed(b)} over the checks, too close to call within {w:.2f} eV" for n, g, a, b, w in got) + ".", col=110)
+    return dots([(n, sub, [("ok", -w, w), ("spread", a, b), ("was" if state else "our", g, signed(g), side(g, w))]) for n, sub, g, a, b, w, state in got], lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], f"Water exchange, difference from {en[ref]} (eV)",
+                f"Free energy of replacing one water on zinc by a binder, minus the same energy for {en[ref]}: " + "; ".join(f"{n}{'' if sub == f'minus {en[ref]}' else ', ' + (sub[0] + ', ' + sub[1] if isinstance(sub, tuple) else sub)} {signed(g)} eV, {signed(a)} to {signed(b)} over the checks, too close to call within {w:.2f} eV" for n, sub, g, a, b, w, _ in got) + ".", col=col,
+                key=(("our", "Passed every check"), ("was", "No order claimed")) if any(g[6] for g in got) else (), note="* a lower-energy shape may remain for one of the molecules" if any(g[0].endswith("*") for g in got) else "")
 
 
 HOLD = (("pvdf", "PVDF", ""), ("paa3rr_h", "PAA, –COOH", ""), ("paa3rr_m", "PAA, –COO⁻", ""), ("zn_paa3rr_m", "PAA, –COO⁻", "with Zn²⁺"), ("cell", "Cellulose", ""))      # 6 단계의 토막 → 영어 이름 두 줄
 HALO = {"i3": "I₃⁻", "i2": "I₂"}
 
 
-def iodine_reading(where=None):
+def iodine_reading(where=None, whole=False):
+    """6 단계의 가장 새 판독 — 개정 10 의 확정 기록만. whole = 판독 전체 (아니면 {(요오드종, 토막): 줄})."""
     import zn_iodine as I
     import zn_rules as Q
     try:
         r = Q.accept(newest(where or CHAINS, "zn_step6_reading_", ".json"), I.KIND)      # 개정 10 의 확정 기록만
     except Q.Refuse as x:
         raise Refuse(str(x))
-    return {(t["X"], t["토막"]): t for t in r["토막"]}
+    return r if whole else {(t["X"], t["토막"]): t for t in r["토막"]}
 
 
 def star6(t, en):
@@ -881,7 +917,7 @@ def fig_touch(x, where=None, kept=None, most=19.5):
     """요오드종 x 가 토막에 닿은 구조 — 물속에서 이완 · 토막마다 답이 된 것 · 모두 같은 눈금 (칸에 다 들어가는 가장 큰 것). 떨어진 토막은 그릴 모양이 없어서, 보류인 토막은 값이 없어서 뺀다."""
     import zn_iodine as I
     r, d, got = iodine_reading(where), newest(kept or KEPT, "zn_step6_relaxed_"), []
-    W, H = 300, 226; near = {"H (O–H)": "I···H–O", "H (C–H)": "I···H–C", "O": "I···O", "C": "I···C", "F": "I···F"}
+    W, H = 300, 226; near = {"H (O–H)": "I···H–O", "H (C–H)": "I···H–C", "O": "I···O", "C": "I···C", "F": "I···F", "Zn": "I···Zn"}; chosen(d, iodine_reading(where, whole=True), [f"{x}_{p}" for p, _, _ in HOLD if "없음" not in r[x, p]["결합"]])
     for p, en, more in HOLD:
         b = r[x, p]["결합"]
         if "없음" in b:
@@ -904,7 +940,9 @@ def fig_touch(x, where=None, kept=None, most=19.5):
 
 
 def fig_held(x, where=None):
-    """요오드종 x 가 토막에 닿을 때의 에너지 (채운 점) 와 1 M 자유 에너지 (빈 고리) — 음수면 닿은 쪽이 낮다. 띠는 결과 전에 정한 '말하지 않는' 범위 (토막마다 다르다). 떨어졌거나 보류인 토막은 뺀다."""
+    """요오드종 x 가 토막에 닿을 때의 에너지 (채운 점) 와 1 M 자유 에너지 (빈 고리) — 음수면 닿은 쪽이 낮다. 띠는 결과 전에 정한 '말하지 않는' 범위 (토막마다 다르다). 떨어졌거나 보류인 토막은 뺀다.
+    색이 있는 점은 확인을 다 넘어 유리하다 · 불리하다고 말하는 접촉뿐이다. 가르지 못한 것은 회색 점으로 그리고 이름 밑에 그렇게 적는다 (띠 밖에 있어도 다른 확인에서 막힌 것이 있다)."""
+    import zn_iodine as I
     r = iodine_reading(where); got = [(en if more else star6(r[x, p], en), more and star6(r[x, p], more), r[x, p]) for p, en, more in HOLD if "없음" not in r[x, p]["결합"]]
     if not got:
         raise Refuse(f"{HALO[x]} 가 닿은 채로 남은 토막이 없다")
@@ -915,10 +953,10 @@ def fig_held(x, where=None):
     rows = []
     for en, more, t in got:
         E, G, w = t["결합"]["E"], t["결합"]["G"], t["문턱"]; a, b = ("left", "right") if E <= G else ("right", "left")
-        rows.append((en, more, [("ok", -w, w), ("link", min(E, G), max(E, G)), ("our", E, signed(E), a), ("was", G, signed(G), b)]))
+        said = t["말"] in (I.GOOD, I.BAD); rows.append((en, more if said else (more, "no claim") if more else "no claim", [("ok", -w, w), ("link", min(E, G), max(E, G), *(() if said else ("ref",))), ("our" if said else "ref", E, signed(E), a), ("was", G, signed(G), b)]))
     return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], f"Change when {HALO[x]} touches the binder (eV)",
-                f"Energy and free energy change when {HALO[x]} touches a binder fragment in water: " + "; ".join(f"{en}{' ' + more if more else ''} {signed(t['결합']['E'])} and {signed(t['결합']['G'])} eV, too close to call within {t['문턱']:.2f} eV" for en, more, t in got) + ".",
-                col=104, key=(("our", "Energy"), ("was", "Free energy at 1 M")), halo=True)
+                f"Energy and free energy change when {HALO[x]} touches a binder fragment in water: " + "; ".join(f"{en}{' ' + more if more else ''} {signed(t['결합']['E'])} and {signed(t['결합']['G'])} eV, too close to call within {t['문턱']:.2f} eV{'' if t['말'] in (I.GOOD, I.BAD) else ', no claim'}" for en, more, t in got) + ".",
+                col=104, key=(("our" if any(t["말"] in (I.GOOD, I.BAD) for *_, t in got) else "ref", "Energy"), ("was", "Free energy at 1 M")), halo=True)
 
 
 FIGS = {"touch_iodide": lambda starts=STARTS: fig_touch("i3"), "touch_iodine": lambda starts=STARTS: fig_touch("i2"), "held_iodide": lambda starts=STARTS: fig_held("i3"), "held_iodine": lambda starts=STARTS: fig_held("i2"),
@@ -1039,6 +1077,9 @@ def selftest():
         ok(hit == 750, f"사슬 그림: 숫자가 앞 값의 고리나 축 끝을 덮지 않는다 ({hit}/750)")
         put_chain({**i3, 2: (-0.14, None)}, last="둘 다 안 붙음")
         ok("not bound" in fig_chain(where=tmp), "사슬 그림: 둘 다 안 붙은 것도 글로 적는다")
+        import zn_rules as RULES
+        z_ = put_chain(); plain = fig_chain(where=tmp); store({**z_, "표지": {RULES.LOWER: {"i3_paa3rr_h": "까닭", "paa1_m": "까닭"}}}); c7 = fig_chain(where=tmp)
+        ok("*" not in plain and c7.count("*</text>") == 1 and "* a lower-energy shape may remain" in c7 and float(re.search(r'viewBox="0 0 400 (\d+)"', c7).group(1)) == float(re.search(r'viewBox="0 0 400 (\d+)"', plain).group(1)) + 18, "사슬 그림: 표지가 붙은 종이 든 줄의 숫자에만 별표와 뜻 한 줄 (이번에 견준 두 길이의 종만)")
         put_chain(d=0.01)
         ok(refused(lambda: fig_chain(where=tmp), "다르다"), "⛔음성: 판독에 적힌 변화가 표의 값과 다르면 그리지 않는다")
         q4 = put_chain(); q4["표_eV"].update({f"사슬 4 {s}": {"교환_ΔG": (0.05, -0.40)[k], "I3_결합_E": (-0.27, None)[k]} for k, s in enumerate(("–COOH", "–COO⁻"))}); say4 = dict(zip("가나다라마", (0.02, 0.01, -0.01, 0.01, "둘 다 안 붙음")))
@@ -1157,16 +1198,26 @@ def selftest():
         k3 = os.path.join(tmp, "zn_step3_relaxed_2026_01_01"); R.toy_kept(k3)
 
         def put3(day="2026_01_01", change=None, **k):
-            r_ = R.toy(**k); change and change(r_); json.dump(r_, open(os.path.join(tmp, f"zn_step3_reading_{day}.json"), "w", encoding="utf-8"), ensure_ascii=False); return r_
+            r_ = R.toy_closed(change, **k); json.dump(r_, open(os.path.join(tmp, f"zn_step3_reading_{day}.json"), "w", encoding="utf-8"), ensure_ascii=False); return r_
 
         def rows_(x):
             """그린 자리에서 되읽은 줄마다의 [점, 가는 줄의 두 끝, 띠의 두 끝] (eV). 맨 끝의 숫자는 폭 안으로 당겨 적어서 자로 쓰지 않는다."""
             tk = [(float(a), float(b.replace("−", "-"))) for a, b in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle"[^>]*>(−?[\d.]+)</text>', x)]; b_ = (tk[-2][1] - tk[0][1]) / (tk[-2][0] - tk[0][0]); at_ = lambda p_: round(tk[0][1] + (float(p_) - tk[0][0]) * b_, 2)      # noqa: E731
-            dots_ = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{ACC}"', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); line_ = re.findall(r'<path d="M([\d.]+) [\d.]+v6M\1 [\d.]+H([\d.]+)M\2 [\d.]+v6"', x)
+            dots_ = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="(?:6" fill="{ACC}"|8" fill="none")', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); line_ = re.findall(r'<path d="M([\d.]+) [\d.]+v6M\1 [\d.]+H([\d.]+)M\2 [\d.]+v6"', x)
             return [[at_(d_), at_(l_[0]), at_(l_[1]), at_(b0), at_(float(b0) + float(b1))] for d_, l_, (b0, b1) in zip(dots_, line_, band_)]
         put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": 0.4, "셀룰로스": 0.2}); a1, u1 = fig_against(where=tmp), fig_binders(where=tmp, kept=tmp); u2 = fig_binders(where=tmp, kept=tmp); near_ = lambda x, y: len(x) == len(y) and all(abs(p - q) <= 0.011 for l_, m_ in zip(x, y) for p, q in zip(l_, m_))      # noqa: E731
         ok(near_(rows_(a1), [[-0.80, -1.18, -0.42, -0.10, 0.10], [-0.30, -0.40, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.20, -0.05, 0.05]]) and [w in a1 for w in ("PAA, –COO⁻", "PAA, –COOH", "Cellulose", "minus PVDF", "−0.80")] == [True] * 5 and not han(a1) and a1 == fig_against(where=tmp), "견준 그림: 점 · 확인마다 움직인 폭 · 말하지 않는 띠가 제 값의 자리에 있다 · 늘 같은 그림 · 한글 없음")
-        put3(five={"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": None, "셀룰로스": 0.2}); ok(near_(rows_(fig_against(where=tmp)), [[-0.80, -1.18, -0.42, -0.10, 0.10], [-0.30, -0.30, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.23, -0.05, 0.05]]), "견준 그림: 여섯째 확인의 모양이 안 남았으면 그 확인은 가는 줄에 넣지 않는다")
+        full_ = lambda x: (len(re.findall(rf'r="6" fill="{ACC}"', x)), len(re.findall('r="8" fill="none"', x)), x.count(">cannot tell<"), x.count(">one check left<"), x.count(">No order claimed<")); all5 = {"PAA –COO⁻": -0.4, "PAA –COOH": 0.0, "PVDF": 0.4, "셀룰로스": 0.2}; s1 = full_(a1)      # noqa: E731
+        put3(five={**all5, "PVDF": None}); a5 = fig_against(where=tmp); ok(near_(rows_(a5), [[-0.80, -1.18, -0.42, -0.10, 0.10], [-0.30, -0.30, -0.30, -0.05, 0.05], [-0.23, -0.23, -0.23, -0.05, 0.05]]), "견준 그림: 여섯째 확인의 모양이 안 남았으면 그 확인은 가는 줄에 넣지 않는다")
+        put3(); a6 = fig_against(where=tmp); put3(five=all5, acid={"e": 0.284, "other": 0.025}, low=("cell_w5",)); a7 = fig_against(where=tmp)
+        ok((s1, full_(a5), full_(a6)) == ((3, 0, 0, 0, 0), (0, 3, 3, 0, 1), (0, 3, 0, 3, 1)), f"견준 그림: 채운 점은 확인을 다 넘은 짝뿐 · 갈리지 않는 짝과 확인이 남은 짝은 회색 고리에 그 말이 붙는다 {(s1, full_(a5), full_(a6))}")
+        ok(full_(a7) == (3, 1, 1, 0, 1) and a7.count(">alternating groups<") == 1 and a7.count(">groups on one side<") == 1 and len(rows_(a7)) == 4 and near_([[x[0]] for x in rows_(a7)], [[-0.80], [-0.07], [-0.04], [-0.23]]) and a7.count(">Cellulose*<") == 1 and "* a lower-energy shape may remain" in a7 and "*" not in a1, "견준 그림: 두 배열의 답이 갈리면 배열마다 한 줄 · 표지가 붙은 종이 든 줄에만 별표와 그 뜻")
+        put3(five=all5, coo={"e": -14.0}); ok(refused(lambda: fig_against(where=tmp), "벌어졌다"), "⛔음성: 축에 못 담을 만큼 벌어진 값은 그리지 않고 멈춘다")
+        import zn_rules as Q0
+        for w_, f_ in (("확정 기록이 아니다", lambda d_: d_.pop("확정")), ("못 쓰게 된", lambda d_: d_.update(무효={"까닭": "x"})), ("지문이 다르다", lambda d_: d_["바인더"]["PVDF"].update(폭=9.0))):
+            put3(five=all5); g_ = os.path.join(tmp, "zn_step3_reading_2026_01_01.json"); d_ = json.load(open(g_, encoding="utf-8")); f_(d_); Q0.dump(g_, d_); put3(day="2025_12_31", five=all5); ok(refused(lambda: fig_against(where=tmp), w_) and refused(lambda: fig_binders(where=tmp, kept=tmp), w_), f"⛔음성: {w_} — 앞의 멀쩡한 판독으로 물러서지 않고 멈춘다")
+        import zn_search as ZS
+        ok(II_CUT == ZS.I_I_MAX, "이어진 요오드 사이의 문턱은 훑기 도구의 것과 같다")
         put3(cell={"e": 0.60}); ok(near_([rows_(fig_against(where=tmp))[2]], [[0.25, 0.25, 0.25, -0.05, 0.05]]), "견준 그림: 판독에 PVDF 가 앞에 적힌 짝은 부호를 뒤집는다 (셀룰로스가 불리하면 양수)")
         put3(acid={"w": 0.13}); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.14, 0.14], "견준 그림: 훑기 폭이 넓은 짝은 그 차의 폭 (네 종의 것을 모은 것) 이 띠다")
         put3(day="2025_12_31"); ok(rows_(fig_against(where=tmp))[1][3:] == [-0.14, 0.14], "3 단계: 판독이 둘이면 가장 새것을 쓴다")
@@ -1188,24 +1239,27 @@ def selftest():
         ok(refused(lambda: fig_binders(where=tmp, kept=tmp), "모이지 않았다"), "⛔음성: 덜 모인 판독이면 모양도 그리지 않는다 ('떨어졌다' 와 다르다)")
         put3(change=lambda r_: r_["순서"][1].update(차=None)); ok(refused(lambda: fig_against(where=tmp), "모이지 않았다"), "⛔음성: 짝의 차가 비어 있으면 그리지 않는다")
         put3(change=lambda r_: r_["바인더"]["PVDF"].update(G=0.0)); ok(refused(lambda: fig_against(where=tmp), "바인더의 값이 다르다"), "⛔음성: 적힌 차와 바인더의 값이 다르면 그리지 않는다")
-        put3(); shutil.copy(os.path.join(k3, "zn_paa3rr_h.xyz"), os.path.join(k3, "pvdf_w5.xyz")); ok(refused(lambda: fig_binders(where=tmp, kept=tmp), "물 다섯과 바인더 하나가 아니다"), "⛔음성: 산소로 붙은 구조를 PVDF 라고 그리지 않는다")
+        put3(); ix_ = os.path.join(k3, "INDEX.json"); i0_ = json.load(open(ix_, encoding="utf-8")); shutil.copy(os.path.join(k3, "zn_paa3rr_h.xyz"), os.path.join(k3, "pvdf_w5.xyz")); r1_ = refused(lambda: fig_binders(where=tmp, kept=tmp), "지문과 다르다"); i1_ = copy.deepcopy(i0_); i1_["종"]["pvdf_w5"]["파일_sha256"] = i0_["종"]["zn_paa3rr_h"]["파일_sha256"]; json.dump(i1_, open(ix_, "w", encoding="utf-8")); ok(r1_ and refused(lambda: fig_binders(where=tmp, kept=tmp), "물 다섯과 바인더 하나가 아니다"), "⛔음성: 기록과 다른 구조 파일 · 산소로 붙은 구조를 PVDF 라고 그리지 않는다")
+        for c_ in ({"이름표": "B7"}, {"세트": "zn_step3d_2099_01_01"}, {"잡": "zn_paa3rr_m__A1_po"}):
+            i2_ = copy.deepcopy(i0_); i2_["종"]["zn_paa3rr_m"].update(c_); json.dump(i2_, open(ix_, "w", encoding="utf-8")); ok(refused(lambda: fig_binders(where=tmp, kept=tmp), "판독이 고른 것이 아니다"), f"⛔음성: 모아 둔 구조가 판독이 고른 것과 다르면 그리지 않는다 {c_}")
     # 6 단계 — 요오드종이 닿은 모양 · 닿을 때의 에너지와 자유 에너지
     with tempfile.TemporaryDirectory() as tmp:
         import zn_iodine as I
         import zn_rules as Q
-        k6 = os.path.join(tmp, "zn_step6_relaxed_2026_01_01"); I.toy_kept(k6); one6 = {n_: Q.seal_of(n_) for n_ in list(Q.CHAIN_SETS)[:1]}
+        k6 = os.path.join(tmp, "zn_step6_relaxed_2026_01_01"); I.toy_kept(k6)
 
         def put6(change=None, seal=True, **k):
-            r_ = I.toy(**k); change and change(r_); json.dump(Q.close(r_, I.KIND, one6) if seal else r_, open(os.path.join(tmp, "zn_step6_reading_2026_01_01.json"), "w", encoding="utf-8"), ensure_ascii=False)
+            r_ = I.toy_closed(change, **k); json.dump(r_ if seal else {a_: b_ for a_, b_ in r_.items() if a_ != "확정"}, open(os.path.join(tmp, "zn_step6_reading_2026_01_01.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
         def held_(x):
             """그린 자리에서 되읽은 줄마다의 [채운 점, 빈 고리, 띠의 두 끝, 이음줄의 두 끝] (eV)."""
             tk = [(float(a), float(b.replace("−", "-"))) for a, b in re.findall(r'<text x="([\d.]+)" y="[\d.]+" text-anchor="middle" font-size="11.5"[^>]*>(−?[\d.]+)</text>', x)]; b_ = (tk[-2][1] - tk[0][1]) / (tk[-2][0] - tk[0][0]); at_ = lambda p_: round(tk[0][1] + (float(p_) - tk[0][0]) * b_, 2)      # noqa: E731
-            full = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="{ACC}"', x); ring = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="8" fill="none" stroke="{REF}"', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); link_ = re.findall(rf'<path d="M([\d.]+) [\d.]+H([\d.]+)" stroke="{ACC}"', x)
+            full = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="6" fill="(?:{ACC}|{REF})"', x); ring = re.findall(rf'<circle cx="([\d.]+)" cy="[\d.]+" r="8" fill="none" stroke="{REF}"', x); band_ = re.findall(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', x); link_ = re.findall(rf'<path d="M([\d.]+) [\d.]+H([\d.]+)" stroke="(?:{ACC}|{REF})" stroke-width="2" opacity', x)
             return [[at_(e_), at_(g_), at_(b0), at_(float(b0) + float(b1)), at_(l0), at_(l1)] for e_, g_, (b0, b1), (l0, l1) in zip(full, ring, band_, link_)]
         near6 = lambda x, y: len(x) == len(y) and all(abs(p - q) <= 0.011 for l_, m_ in zip(x, y) for p, q in zip(l_, m_))      # noqa: E731
         put6(); h3, h2 = fig_held("i3", tmp), fig_held("i2", tmp); m3, m2 = fig_touch("i3", tmp, tmp), fig_touch("i2", tmp, tmp); want6 = lambda x, w: [[e, g, -w[i], w[i], min(e, g), max(e, g)] for i, (e, g) in enumerate(I.TOY[f"{x}_{p}"] for p, *_ in HOLD)]      # noqa: E731
         ok(near6(held_(h3), want6("i3", [0.1] * 5)) and near6(held_(h2), want6("i2", [0.05, 0.05, 0.1, 0.1, 0.05])), "닿을 때의 에너지: 점과 고리와 띠가 제 값의 자리에 있다 · 전하가 끼면 띠가 0.10")
+        hue = lambda x: (len(re.findall(rf'r="6" fill="{ACC}"', x)), len(re.findall(rf'r="6" fill="{REF}"', x)), x.count(">no claim<")); put6(i2_paa3rr_m={"e": -0.60, "g": -0.30}); h5 = fig_held("i2", tmp); put6(i2_paa3rr_m={"e": -0.95, "g": -0.60}); h6 = fig_held("i2", tmp); put6(); ok(hue(h3) == (1, 4, 4) and hue(h2) == hue(h5) == (0, 5, 5) and hue(h6) == (1, 4, 4) and f'r="5" fill="{REF}"' in h5 and f'r="5" fill="{ACC}"' in h6, f"닿을 때의 에너지: 색이 있는 점은 말하는 접촉뿐 — –COO⁻ 는 띠 밖에 있어도 0.38 eV 를 못 견디면 회색이고 'no claim' 이 붙는다 {(hue(h3), hue(h2), hue(h5), hue(h6))}")
         ok(all(w in h3 for w in ("PVDF", "PAA, –COOH", "PAA, –COO⁻", "with Zn²⁺", "Cellulose", "Free energy at 1 M", "I₃⁻ touches", "−0.42", "+0.27")) and "I₂ touches" in h2 and h3.count('paint-order="stroke"') == 10 and h3 == fig_held("i3", tmp) and not any(han(q) for q in (h3, h2, m3, m2)), "닿을 때의 에너지: 이름표와 숫자 · 늘 같은 그림 · 한글 없음")
         part = [x.split('class="mol"')[1:] for x in (m3, m2)]; size = [[I.count(f"{x}_{p}") for p, *_ in HOLD] for x in ("i3", "i2")]
         ok([[len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', q)) for q in w] for w in part] == size == [[26, 35, 34, 50, 54], [25, 34, 33, 49, 53]] and m3 == fig_touch("i3", tmp, tmp), "닿은 모양: 칸마다 원자 수가 맞는다 · 늘 같은 그림")
@@ -1222,7 +1276,8 @@ def selftest():
         put6(i3_cell={"e": -7.0}); ok(refused(lambda: fig_held("i3", tmp), "벌어졌다"), "⛔음성: 한 축에 못 담을 만큼 벌어진 값은 까닭을 말하고 멈춘다")
         put6(seal=False); ok(refused(lambda: fig_held("i3", tmp), "확정 기록이 아니다") and refused(lambda: fig_touch("i3", tmp, tmp), "확정 기록이 아니다"), "⛔음성: 확정 기록이 아니면 그리지 않는다")
         put6(change=lambda r_: r_["토막"][0]["결합"]["요오드"]["닿은_원자_Å"].update(F=3.40)); ok(refused(lambda: fig_touch("i3", tmp, tmp), "판독의 것과 다르다"), "⛔음성: 남긴 구조의 거리가 판독과 다르면 그리지 않는다")
-        far = [(e, [p[0] + 9.0 * (e == "I"), p[1], p[2]]) for e, p in I.toy_at("i3_pvdf")]; put6(change=lambda r_: r_["토막"][0]["결합"].update(요오드=I.facts(far))); open(os.path.join(k6, "i3_pvdf.xyz"), "w").write(S.xyz_text(far, "far")); ok(refused(lambda: fig_touch("i3", tmp, tmp), "닿은 모양이 아니다"), "⛔음성: 떨어진 구조를 닿은 모양이라고 그리지 않는다")
+        far = [(e, [p[0] + 9.0 * (e == "I"), p[1], p[2]]) for e, p in I.toy_at("i3_pvdf")]; put6(change=lambda r_: r_["토막"][0]["결합"].update(요오드=I.facts(far))); open(os.path.join(k6, "i3_pvdf.xyz"), "w").write(S.xyz_text(far, "far")); r1_ = refused(lambda: fig_touch("i3", tmp, tmp), "지문과 다르다"); ix_ = os.path.join(k6, "INDEX.json"); i_ = json.load(open(ix_, encoding="utf-8")); i_["종"]["i3_pvdf"]["파일_sha256"] = Q.sha(os.path.join(k6, "i3_pvdf.xyz")); Q.dump(ix_, i_); ok(r1_ and refused(lambda: fig_touch("i3", tmp, tmp), "닿은 모양이 아니다"), "⛔음성: 기록과 다른 구조 파일 · 떨어진 구조를 닿은 모양이라고 그리지 않는다")
+        i_["종"]["i3_cell"]["이름표"] = "B7"; Q.dump(ix_, i_); put6(); ok(refused(lambda: fig_touch("i3", tmp, tmp), "판독이 고른 것이 아니다"), "⛔음성: 모아 둔 구조가 판독이 고른 것과 다르면 그리지 않는다")
     # 3 일차 (중간 기록) — 전지의 단면 · 붙은 구조 넷 · 두 번 찾은 답의 어긋남
     c = fig_cell()
     ok(c.count("<svg") == 1 and all(w in c for w in ("Zn anode", "Separator", "I₂ cathode", "MOF-808", "PVDF or PAA", "Zn²⁺ should pass", "I₃⁻ should not")) and c == fig_cell(), "전지의 단면: 이름표가 다 있다 · 늘 같은 그림")

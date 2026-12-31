@@ -1,0 +1,90 @@
+{
+ "files": {
+  "lines/reading_fixes": "675250dcc0cba09f7ee4c4060e0c98811820bbf6422886ba86a895345422d90b",
+  "zn_starts": "7092669d51dfb40e9ed2dea5827db31566a58139766fe5a42bcfcddfce8ddbfe",
+  "zn_orca": "faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5",
+  "zn_search": "9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93",
+  "zn_strip": "9a966c938696b02e049fe8b8fba0d009b961116e9419fe01d93c3bc102bb9851",
+  "zn_strip2x": "d2c20ce333c670ebaa44fc176791bb60e374eb2e52a1ad5de5cbb4d3b2517770",
+  "zn_seed": "27e222ca6e248356fadf4d22754fb691b1074677ebeb5026aae63bb86799ffea",
+  "zn_again": "3d80cd0f1490c7abc24bb33f8c3a39e53fc61570e9fb17dfc3a9d73b31f13728",
+  "zn_collect": "ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df",
+  "zn_cost": "b1bf72bb10030c1aa1afab51774b7ba806ac92256dadfb18125c203fb3f2e0ed",
+  "lines/strip_page": "5f4e33d46bcbe95ad42a3edc1ef90ffb35f3cf47a8cbd13898244d3c3c9ddf80",
+  "lines/chain_page": "bd76c9e8c86da9d0114ef1b5fced7f1dea8cdd5793de8d5b8dc5ea690d8ba39c",
+  "lines/esp_page": "4f6aa629668e1cc32614b420d58f419b744c777e63dadc1faa483b2d2dce4f07",
+  "lines/iodine_page": "9def5a55d340873dc6a28efa4fcb951b168f765d5f12d0e79eb49c82c00d3c12",
+  "lines/order_page": "9cdb48f2831a65df5a493c081686b1b6ac7a1dabbf338bdd44adb8d1a64efdc6",
+  "lines/shortlist_check": "c6ab7f0839f5fb509bd5cfc6deed5428d0b29ea36943ff3d10d285e96d79e495",
+  "zn_bind": "78d96058c2e85ef68da5107a8d450c2ccea1d303302c832e536a2a6361bc636d",
+  "zn_chain": "47ed4e80af77cefd1949f60e8e4711ab7c5fb1f237cc7d95ac68c54a8d9accb2",
+  "zn_draw": "508580333bf7a524dd56ee63faa8e7193659e6d83eef3ec5ad3455a33b1278a3",
+  "zn_esp": "2c46c979df20a1aa14d5d7ee964f0930520a04f17613da42f5b915dc2d06fc01",
+  "zn_funnel": "4790187e352d4e26ba31fe7458eeb6d215b7bd563d36222a7c4808c59d527720",
+  "zn_iodine": "f5503e752628e1a2b4a56c936ba75892934d17edd4332501df38e5314ca08796",
+  "zn_pack": "9ebe52d6b587c5e398e0d9750fe4196207239cd2b30d4f2f46351a1670e91274",
+  "zn_rank": "35c73f44401398a70545a6d108b15ae9c9fa11b32b66b5f463c76a39650ccaae",
+  "zn_rules": "8b44c061fe0a35d06368e52b44b75c679d3336ed56df481a02b996d4121a32c7"
+ },
+ "am10": [
+  "lines/chain_page.py",
+  "lines/esp_page.py",
+  "lines/iodine_page.py",
+  "lines/order_page.py",
+  "lines/shortlist_check.py",
+  "zn_bind.py",
+  "zn_chain.py",
+  "zn_draw.py",
+  "zn_esp.py",
+  "zn_funnel.py",
+  "zn_iodine.py",
+  "zn_pack.py",
+  "zn_rank.py",
+  "zn_rules.py"
+ ],
+ "ratified": {
+  "id": "D-2026-12-31-zn-binder-cluster-amend10",
+  "decision_state": "active",
+  "ratification": {
+   "state": "ratified"
+  },
+  "machine": {
+   "limit_eV": 0.05,
+   "limit_charged_eV": 0.1,
+   "chain": {
+    "over_any": "사슬 4 를 더한다",
+    "next_over": "묻는다",
+    "one_length_only": "사슬 4 를 더한다",
+    "sets": {
+     "zn_step2a_2026_12_24": "all",
+     "zn_step2d_2026_12_28": "all",
+     "zn_step2e_2026_12_28": [
+      "zn_paa3rr_m"
+     ],
+     "zn_step2f_2026_12_29": [
+      "i3_paa2r_h",
+      "i3_paa2r_m",
+      "i3_paa3rr_h",
+      "i3_paa3rr_m"
+     ]
+    }
+   },
+   "width": {
+    "species": "두 고르기를 모은 묶음 A 의 최저 G 와 묶음 B 의 최저 G 의 차",
+    "difference": "max(제곱합의 제곱근, 한쪽으로 미는 폭의 합)"
+   },
+   "carboxylate_shift_eV": {
+    "2.10": 0.38,
+    "1.39": 0.3
+   },
+   "shared_water_hbond": {
+    "H_to_O_max_A": 2.5,
+    "O_H_O_min_deg": 130,
+    "also_report_deg": 150
+   },
+   "sulfate_check_eV": 0.1,
+   "iodine_reference_eV": 0.001,
+   "esp_min_shapes": 2
+  }
+ }
+}

@@ -1,0 +1,92 @@
+
+=== Suite 0: Shadow vs Reference am10/ Parity ===
+  ✅ [CHECK_PASS    ] S0 :: shadow_matches_am10_and_BASE — all 14 files verified
+
+=== Suite 1: Rule 1 (Completeness, Required Sets, Shortlist, Extra Sets) ===
+  🛡️ [DEFENSE_HELD  ] S1 :: chain_missing_required_set_holds — all 4 required sets A/B/E/F hold with no table
+  🔥 [BUG_REPRODUCED] S1 :: chain4_unapproved_set_name_accepted — zn_chain.py:91 accepted rogue set 'zn_step2_rogue_old' for Chain 4 and emitted '사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV)...'
+  🔥 [BUG_REPRODUCED] S1 :: zn_bind_missing_extra_sp_dict_not_caught — zn_bind.py:464 unready() passed when cell had 덧잡={}; emitted full table with cell 혼성E=None
+  🔥 [BUG_REPRODUCED] S1 :: shortlist_inconsistent_value_vs_flag_unverified — zn_chain.py:202 (and zn_bind.py:480) trusts 표시=='' even when 합쳐서=0.50 > 0.05 eV, hiding the flag
+  🔥 [BUG_REPRODUCED] S1 :: zn_chain_keep_ignores_unsettled_width — zn_chain.py:255 keep() without --only skips settled() and exports structures despite zn_paa2r_h width=0.08 > 0.05 eV
+
+=== Suite 2: Rule 2 & Q6 (Closed Records, Voiding, Stale/Old/Tampered Leakage) ===
+  🔥 [BUG_REPRODUCED] S2 :: accept_allows_empty_sets_dict — zn_rules.py:89 accept() loop runs 0 times when 확정['세트']=={} and accepts record with zero verified set seals
+  🛡️ [DEFENSE_HELD  ] S2 :: accept_blocks_6_tamper_vectors — blocked: missing_확정, old_rule_amend9, tampered_content, wrong_kind, tampered_seal, voided_doc
+  🔥 [BUG_REPRODUCED] S2 :: order_page_renders_voided_unconfirmed_record — order_page.py:143 never calls zn_rules.accept(); generated full HTML page claiming 'PAA 는 ... PVDF 보다 유리하다' from a VOIDED (무효) record!
+  🛡️ [DEFENSE_HELD  ] S2 :: chain_page_blocks_voided_record — chain_page.py:96 calls RULES.accept() and rejects voided record
+  🔥 [BUG_REPRODUCED] S2 :: zn_again_verdict_skips_accept — zn_again.py:269 accepted forged amend9/bad-digest 확정 record (zn_step2_chain_reading_2099_01_01.json) without calling zn_rules.accept()
+  🔥 [BUG_REPRODUCED] S2 :: zn_rank_reading_unready_outside_try — zn_rank.py:657 B.unready() is outside try..except Q.Hold; raised uncaught Q.Hold (pvdf: 훑기 폭이 수가 아니거나 음수다 — 손으로 본다) -> main() exits 2 and SKIPS Q.void()!
+  🔥 [BUG_REPRODUCED] S2 :: zn_rank_values_sane_raises_refuse_skips_void — zn_rank.py:210 values()->B.sane() raises P.Refuse (pvdf: 에너지나 훑기 폭이 수가 아니다 — 손으로 본다) escaping reading() try-block -> main() exits 2 and SKIPS Q.void()!
+  🔥 [BUG_REPRODUCED] S2 :: zn_bind_sane_raises_refuse_skips_void — zn_bind.py:397 sane() raises P.Refuse (so4_w5: 에너지나 훑기 폭이 수가 아니다 — 손으로 본다) instead of Q.Hold; bypasses judge() try-block -> main() exits 2 and SKIPS Q.void()!
+  🔥 [BUG_REPRODUCED] S2 :: day_page_order_with_3c_skips_void_in_db_properties — day_page.sh:167 writes step3b to JB=$O/$B3.json; when step3b holds, zn_rank.py:718 voids dirname($JB)=$O instead of db/properties/, leaving prior zn_step3_reading_*.json confirmed!
+  🔥 [BUG_REPRODUCED] S2 :: upstream_void_does_not_invalidate_downstream — Voiding zn_step2_chain_reading_*.json leaves dependent zn_step3_reading_*.json passing Q.accept() (Q.accept never verifies 받은_판독 files are unvoided)
+  🔥 [BUG_REPRODUCED] S2 :: zn_rank_build_without_early_crashes_missing_shortlist — zn_rank.py:149 calls C.read(docs) with short=None -> always crashes with Refuse(raised Refuse: --shortlist 가 shortlist_check.py 의 JSON 이 아니다)
+  🔥 [BUG_REPRODUCED] S2 :: zn_bind_amend11_not_checked_in_ledger — zn_bind.py:803 reads unsealed db/properties/zn_step3a_exchange_prereg_2026_12_28.json['⏩_물만_두른_아연의_기준'] without checking D-2026-12-31-zn-binder-cluster-amend11 active+ratified in decisions.json
+
+=== Suite 3: Rule 3 (NaN, +/-Inf, bool, string, negative width) ===
+  🛡️ [DEFENSE_HELD  ] S3 :: zn_rules_real_and_width
+  🔥 [BUG_REPRODUCED] S3 :: zn_bind_versus_direct_E=NaN_forbidden_win — zn_bind.py:449 versus() returned '–COO⁻ 가 황산 이온보다 바로 붙기 쉽다' on E=NaN!
+  🔥 [BUG_REPRODUCED] S3 :: zn_bind_versus_direct_혼성E=NaN_forbidden_win — zn_bind.py:449 versus() returned '–COO⁻ 가 황산 이온보다 바로 붙기 쉽다' on 혼성E=NaN!
+  🔥 [BUG_REPRODUCED] S3 :: zn_bind_versus_direct_반지름E=NaN_forbidden_win — zn_bind.py:449 versus() returned '–COO⁻ 가 황산 이온보다 바로 붙기 쉽다' on 반지름E=NaN!
+  🔥 [BUG_REPRODUCED] S3 :: zn_bind_versus_nan_in_ties_passes — zn_bind.py:453 any(x*s <= 0) evaluates False on NaN, letting NaN tied E pass!
+  🔥 [BUG_REPRODUCED] S3 :: shortlist_check_neginf_hides_flag — shortlist_check.py:33 accepts -inf (e==e is True) -> min(a)-min(all)=NaN -> NaN>0.05 is False -> 표시='' (flag hidden!)
+  🔥 [BUG_REPRODUCED] S3 :: zn_strip_accepts_negative_width — shadow zn_strip.py accepts wide=-0.05 -> '–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어진다 (문턱 0.10 eV) — 사슬 3 의 첫 단계로 확인한 뒤에만 문장으로 쓴다'
+  🛡️ [DEFENSE_HELD  ] S3 :: zn_chain_rejects_non_real_numbers — 6/6 vectors held
+
+=== Suite 4: Rule 4 (Structure Handover & Receipt/_final.xyz Integrity) ===
+  🔥 [BUG_REPRODUCED] S4 :: zn_rank_received_ok_ignores_set_and_geom_hash — zn_rank.py:196 strips set name via .split(' · ')[-1] and checks no set name, no seal, and no structure sha256!
+  🔥 [BUG_REPRODUCED] S4 :: zn_orca_ignores_tampered_final_xyz — zn_orca.py:423 only checks {jb}.xyz, NOT {jb}_final.xyz against receipt['final_xyz_sha256'] or .out; yet zn_funnel/zn_bind/zn_rank read {jb}_final.xyz for shape & Rule 13 H-bond!
+  🔥 [BUG_REPRODUCED] S4 :: zn_orca_skips_out_sha256_when_missing — zn_orca.py:404 `if rec.get('out_sha256')` skips hash check when out_sha256 is absent/None, accepting tampered E=-99.9999999999
+  🔥 [BUG_REPRODUCED] S4 :: zn_funnel_parse_any_appended_output_reads_failed_tail — zn_funnel.py:55 + zn_orca.py:260 accepts appended SP output (normal=True from 1st run) and reads E=-123.456789 from failed 2nd run!
+  🔥 [BUG_REPRODUCED] S4 :: zn_orca_ignores_missing_smd_cds_and_O_radius — zn_orca.py:435 checks p['solv'] but NEVER checks p['smd'] (parsed on line 304!) and skips O/I radius checks when radii dict is empty!
+
+=== Suite 5: Rule 5 & 23 (Detachment, Census Bugs, PVDF Wording) ===
+  🔥 [BUG_REPRODUCED] S5 :: census_counts_x_failures_as_other_shape — zn_rules.py:174 counts '✗ 이완 실패' & '✗ 양성자 이동' as 다른_꼴 instead of 실패: {'본_것': 3, '남은_것': 0, '떨어진_것': 1, '다른_꼴': 2, '실패': 0}
+  🔥 [BUG_REPRODUCED] S5 :: census_duplicate_merged_tag_counted_as_remaining — B1 merged into A1 in opt, po A1 detached: lost()='떨어짐' (claims PVDF detached!) while census()={'본_것': 4, '남은_것': 1, '떨어진_것': 3, '다른_꼴': 0, '실패': 0} (falsely claims 남은_것=1, crashing order_page!)
+  🔥 [BUG_REPRODUCED] S5 :: lost_returns_away_with_zero_relaxed_structures — zn_rank.py:174 lost() (and zn_chain.py:77 gone) never checks 본_것 > 0; returns AWAY with 0 relaxed structures!
+  🛡️ [DEFENSE_HELD  ] S5 :: lost_blocks_mixed_failure_imag_other_shape
+  🔥 [BUG_REPRODUCED] S5 :: zn_rank_show_omits_rule23_exact_pvdf_sentence — zn_rank.py:354 show() prints '이완하면 첫 껍질에서 떨어진다' instead of Rule 23's exact phrase (order_page.py:203 DOES use the exact phrase)
+
+=== Suite 6: Rule 6 (Pooled Spread, Missing Selection, Doubled Step 3 Deadlock) ===
+  🛡️ [DEFENSE_HELD  ] S6 :: spread_pools_across_both_selections — pooled spread=0.0300 eV
+  🔥 [BUG_REPRODUCED] S6 :: spread_does_not_verify_against_값 — zn_rules.py:126 trusts 묶음의_최저_G=0.0 even when rec['값'] has A1=-10.0, B1=-9.99 (0.272 eV spread)
+  🔥 [BUG_REPRODUCED] S6 :: step3_unready_deadlocks_after_doubling — zn_bind.py:469 unready() (shared by zn_rank.py) has no 두배 exemption & zn_strip.py:275 rejects K=2*RULE -> permanent deadlock if any Step 3a/3b/3c species remains > 0.05 eV after doubling
+
+=== Suite 7: Rule 7 & Q5 (joint() Formula, Cancellation, Stoichiometry) ===
+  🛡️ [DEFENSE_HELD  ] S7 :: gap_cancels_w6_h2o_w5out1_and_signs_exact — EX_W=0.1000 (exp 0.10), FV_W=0.1100 (exp 0.11)
+  🔥 [BUG_REPRODUCED] S7 :: gap_stoichiometry_k_gt_1_underestimates_rss — zn_bind.py:404 expands 2*h2o via Counter.elements() into [0.04, 0.04]: got W=0.090000 instead of correlated RSS=0.106301 eV (gap=0.0163 eV)
+
+=== Suite 8: Rule 8 (G-ties across ALL checks & Flag Propagation) ===
+  🔥 [BUG_REPRODUCED] S8 :: zn_funnel_ignores_E_name_tiebreak — zn_funnel.py:266 picked A1 (E=-10.0) over B1 (same G=-10.0, lower E=-10.05) — violates Rule 8 (G, E, 이름) order!
+  🔥 [BUG_REPRODUCED] S8 :: zn_rank_simultaneous_2species_tie_forbidden_win — zn_rank.py:247 substitutes only 1 tied species at a time -> emitted FORBIDDEN '앞이 낫다' even though simultaneous tied conformers flip ΔΔE from -0.10 to +0.02 eV!
+  🔥 [BUG_REPRODUCED] S8 :: zn_bind_versus_simultaneous_2species_tie_forbidden_win — zn_bind.py:452 substitutes 1 tied species at a time -> emitted FORBIDDEN '–COO⁻ 가 황산 이온보다 바로 붙기 쉽다' despite simultaneous tie flipping ΔΔE to +0.02 eV!
+  🔥 [BUG_REPRODUCED] S8 :: zn_rank_tie_ignores_139A_and_hybrid_checks — zn_rank.py:247 only checks ΔΔE sign on ties; ignores ΔΔG+(ΔΔE_139-ΔΔE) (flips from -0.25 to 0.00!) and never evaluates rz/hy SPs on tied conformers -> FORBIDDEN '앞이 낫다'
+  🔥 [BUG_REPRODUCED] S8 :: step2_lower_conformer_flags_dropped_in_step3 — CRITICAL Rule 8 violation: chain['표지'] flags on paa1_m, zn_paa1_m, zn_paa3rr_m, paa3rr_h ALL VANISHED in zn_bind (표지={}) AND zn_rank (표지={})!
+
+=== Suite 9: Rules 9 & 10 (Chain 2->3, 3->4, Sensitivity) ===
+  🛡️ [DEFENSE_HELD  ] S9 :: chain_2to3_and_3to4_and_i3_detach_rules — all 7 Rule 9 branches verified
+  🛡️ [DEFENSE_HELD  ] S9 :: rule10_selection_sensitivity_reported_without_changing_verdict
+
+=== Suite 10: Rules 11-16 (Thresholds, 6-combo Shifts, H-bond, Sulfate, rr/mm, 5+1) ===
+  🛡️ [DEFENSE_HELD  ] S10 :: rule11_exact_thresholds_and_charge_detection
+  🛡️ [DEFENSE_HELD  ] S10 :: rule12_all_6_combos_both_directions_and_orders
+  🛡️ [DEFENSE_HELD  ] S10 :: rule13_shared_water_hbond_geometry_filters
+  🛡️ [DEFENSE_HELD  ] S10 :: rule14_sulfate_3way_sign_and_separate_application
+  🔥 [BUG_REPRODUCED] S10 :: order_page_sulfate_endpoint_labels_inverted_when_d_pos — When d=+0.15>0, 옮길_두_끝_eV=[-0.11, -0.19] has smaller |end| first, but order_page.py:283 hardcodes ①='큰 끝' and ②='작은 끝'
+  🔥 [BUG_REPRODUCED] S10 :: zn_rank_order_masks_아직_as_APART_and_order_page_prints_유리하다 — P0 FORBIDDEN CLAIM: paa3mm_h_w4_out1 width=None -> compare()='아직' -> order() masks it as '배열에 따라 다르다' -> order_page.py prints '한쪽으로 나란한 배열에서는 PAA 의 –COOH 로 바꾸는 것이 0.28 eV 유리하다.'!
+  🔥 [BUG_REPRODUCED] S10 :: order_page_says_PAA_는_when_one_tacticity_detached — order_page.py:251-252 prints 'PAA 는 –COO⁻ 든 –COOH 든 PVDF 보다 유리하다' even when paa3rr_h completely detached from Zn²⁺!
+  🛡️ [DEFENSE_HELD  ] S10 :: rule16_5plus1_and_decision8_max6_left — eq=갈리지 않는다, gt=앞이 낫다, opp=갈리지 않는다, gone=갈리지 않는다, none=아직, left_count=6
+
+=== Suite 11: Rule 21, Rule 22, amend11, reading_fixes, day_page.sh ===
+  🔥 [BUG_REPRODUCED] S11 :: rule21_first_water_strip_stop_not_enforced — zn_strip.py:488 still emits '–COO⁻ 가 붙어 있으면 첫 물이 더 쉽게 떨어진다 (문턱 0.10 eV) — 사슬 3 의 첫 단계로 확인한 뒤에만 문장으로 쓴다', strip_page.py:139 still writes '셋인 토막으로 확인' (lacks Rule 21 exact sentence), and day_page.sh:139 exempts step4 from zn_rules check
+  🔥 [BUG_REPRODUCED] S11 :: shortlist_check_uses_failed_receipt_E — shortlist_check.py:32 ignores receipt['state']=='failed'; failed A1's bogus E=-101 Eh masks A20's real 0.20 eV miss -> 표시=''!
+  🔥 [BUG_REPRODUCED] S11 :: amend11_mixed_geometry_and_width_audit — Real Step0 vs Step4 w6: dE=+0.0023 eV (within ±0.01 guard), dG=-0.0316 eV (Step0 lower by 0.0316 eV), yet out['w6'] mixes Step0 E,G with Step4 rz/hy SPs and reports Step4 spread=0.0000 eV (< |dG|=0.0316 eV)!
+  🔥 [BUG_REPRODUCED] S11 :: day_page_grep_zn_rules_fooled_by_order_page_docstring — day_page.sh:140 `grep -q zn_rules` passes on order_page.py solely due to docstring (L5: 글은 판정 (zn_rank.py 의 order · 개정 10 의 규칙 = zn_rules) 의 갈래마다 다 갖고 있고, 숫자는 전부 판독 JSON 에서 온다. 값이 덜 모인 바인더가 있으면 짓지 않는다. PAA 의 두 배열이 갈리면 배열마다 적고, PVDF 가 안 남으면 허락한 문장 (규칙 23) 과 본 구조의 수를 적는다.); order_page.py never imports zn_rules!
+  🛡️ [DEFENSE_HELD  ] S11 :: reading_fixes_done_returns_1_on_unapplied_repo — rc=1
+
+================ SUMMARY ================
+  BUG_REPRODUCED  : 44
+  DEFENSE_HELD    : 16
+  CHECK_PASS      : 1
+  CHECK_FAIL      : 0
+  TOTAL PROBES    : 61

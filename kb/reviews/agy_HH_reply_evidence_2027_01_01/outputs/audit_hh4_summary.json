@@ -1,0 +1,1026 @@
+{
+  "part1_wording": {
+    "live_day05": {
+      "prose_findings": [
+        {
+          "pattern": "붙는 세기",
+          "label": "uses '붙는 세기' (conflicts w/ step3b/6 non-binding-strength rule)",
+          "count": 2,
+          "sample": "붙는 세기"
+        },
+        {
+          "pattern": "음수가 클수록 잘 붙는다",
+          "label": "glossary defines exchange energy as '잘 붙는다'",
+          "count": 1,
+          "sample": "음수가 클수록 잘 붙는다"
+        },
+        {
+          "pattern": "더 잘 붙는 것으로 나온다",
+          "label": "uses '더 잘 붙는 것으로 나온다'",
+          "count": 1,
+          "sample": "더 잘 붙는 것으로 나온다"
+        },
+        {
+          "pattern": "0\\.38 eV 세게 붙",
+          "label": "uses '세게 붙는다' without Rule 12 perturbation caveat",
+          "count": 2,
+          "sample": "0.38 eV 세게 붙"
+        },
+        {
+          "pattern": "\\[Zn\\(H₂O\\)₆\\]²⁺ \\+ PAA → \\[Zn\\(H₂O\\)₅\\(PAA\\)\\]²⁺ \\+ H₂O",
+          "label": "charge-unbalanced equation for –COO⁻ (product is +1, not 2+)",
+          "count": 1,
+          "sample": "[Zn(H₂O)₆]²⁺ + PAA → [Zn(H₂O)₅(PAA)]²⁺ + H₂O"
+        },
+        {
+          "pattern": "I₃⁻ 가 [^.]{0,30}붙는 에너지",
+          "label": "pre-Rule 17 phrasing 'I₃⁻ 가 붙는 에너지' instead of '접촉'",
+          "count": 6,
+          "sample": "I₃⁻ 가 –COO⁻ 토막에 붙는 에너지"
+        },
+        {
+          "pattern": "더 안정한 모양이 남아 있을 수 있다",
+          "label": "paraphrases Rule 8/22 exact phrase '더 낮은 꼴이 남아 있을 수 있다'",
+          "count": 1,
+          "sample": "더 안정한 모양이 남아 있을 수 있다"
+        }
+      ],
+      "svg_has_asterisk_on_flagged_rows": false,
+      "readme_has_sege_butneunda": true,
+      "readme_has_sensitivity_note": true,
+      "csv_1_values_notes": [
+        "a lower shape may exist for the I3 pair",
+        "a lower shape may exist for the I3 pair"
+      ]
+    },
+    "order_page_sweep": {
+      "both_win": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "pending_6th": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "coo_only": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "shift038_blocks": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "rzn139_blocks": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "hybrid_blocks": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "E_vs_G_blocks": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "sulfate_blocks": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "sulfate_hold": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "rr_mm_disagree": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "rr_mm_agree": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "low_flag_pvdf": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "five_blocks": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "five_pvdf_lost": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "pvdf_detaches": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": true,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      },
+      "pvdf_wins": {
+        "rc": 0,
+        "has_milo_forbidden": true,
+        "has_rule12_disclaimer": false,
+        "has_rule13_150deg": false,
+        "has_charge_bug_eq": true,
+        "has_rule23_exact": false,
+        "has_rule5_all_5_counts": false,
+        "has_sege_butneun": true,
+        "has_star_in_tables": false,
+        "has_off_class_on_makim": false
+      }
+    },
+    "chain_page_sweep": {
+      "fix_chain3": {
+        "rc": 0,
+        "has_hana_i_typo": false,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": false,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      },
+      "add_chain4_one_over": {
+        "rc": 0,
+        "has_hana_i_typo": true,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": false,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      },
+      "add_chain4_two_over": {
+        "rc": 0,
+        "has_hana_i_typo": false,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": false,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      },
+      "fix_after_chain4": {
+        "rc": 0,
+        "has_hana_i_typo": false,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": false,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      },
+      "sensitive": {
+        "rc": 0,
+        "has_hana_i_typo": false,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": false,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      },
+      "low_flagged": {
+        "rc": 0,
+        "has_hana_i_typo": false,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": false,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      },
+      "detached_i3": {
+        "rc": 0,
+        "has_hana_i_typo": false,
+        "has_hardcoded_007": true,
+        "has_butji_anneunda": true,
+        "has_charge_bug_eq": true,
+        "has_butneun_segi": true
+      }
+    },
+    "esp_page_sweep": {
+      "pass_all5": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "overlap": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "small_diff": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": false,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "iso002_fail": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "hybrid_fail": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "alone_1shape": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "once_paa": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": false,
+        "has_rule8_lower_flag": false
+      },
+      "hydroxyl_more_neg_than_CO": {
+        "rc": 0,
+        "figcaption_has_0001": false,
+        "fig2_caption_has_charge_minus1": false,
+        "summary_claims_CO_most_neg": true,
+        "table_shows_OH_most_neg": true,
+        "has_rule8_lower_flag": false
+      }
+    },
+    "iodine_page_sweep": {
+      "baseline": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "all_tie": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "unfavourable": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. –COO⁻ 꼴의 PAA 에서는 불리하다. PVDF, –COOH 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.51 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.75 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "one_detached": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. –COO⁻ 꼴의 PAA 에서는 찾지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "blind_with_split": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서 유리한지 불리한지 가르지 못했다. Zn²⁺ 가 붙은 PAA 에서는 답을 미룬다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "mixed_with_split": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. PVDF 에서는 답을 미룬다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "marked_winner": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": true,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 더 안정한 모양이 남아 있을 수 있는 짝이다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "marked_paa_h_winner": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "only_one_main_wins": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.23 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "i2_pair_wins": {
+        "rc": 0,
+        "has_split_count_text": false,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉은 –COO⁻ 꼴의 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, Zn²⁺ 가 붙은 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      },
+      "split_losing_cand": {
+        "rc": 0,
+        "has_split_count_text": true,
+        "has_rule18_exact_phrase": false,
+        "has_rule18_pair_caveat": true,
+        "summary_mentions_i2_pairs": false,
+        "summary_has_flag_on_winner": false,
+        "summary_text": "한 것. 물속의 I₂ 와 I₃⁻ 가 바인더에 닿으면 에너지가 내려가는지 올라가는지 계산했다. PVDF, PAA 의 세 꼴, 셀룰로스를 똑같은 방법으로 계산했다. 나온 것. I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. PVDF, –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, 셀룰로스에서는 유리한지 불리한지 가르지 못했다. I₂ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다. PVDF 와 견주면 I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 에서 0.06 eV 더 유리하고, –COO⁻ 꼴의 PAA 에서 0.21 eV 덜 유리하고, Zn²⁺ 가 붙은 PAA 에서 0.24 eV 더 유리하다. –COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가 0.45 eV 낮아진다. 아직 모르는 것. 이온이 가득한 전해질에서 음전하가 얼마나 가려지는지. 요오드가 분리막을 지나는 양과 속도. 분리막 안에서 –COOH 와 –COO⁻ 가 어떤 비로 섞여 있는지. 다음에 할 것. — 물어볼 것. 8일차와 같다. PAA 를 산 그대로 쓰는지 Na⁺ 로 중화해서 쓰는지, 분자량과 전해질의 pH, H 셀 원액의 I₂ 와 I⁻ 의 비."
+      }
+    },
+    "strip_page_rule21": {
+      "rc": 0,
+      "has_rule21_exact": false,
+      "still_promises_chain3_followup": true,
+      "actual_summary_bullet2": [
+        "PAA 의 –COO⁻ 가 이것을 돕는지는 아직 모른다. 기본 설정에서는 첫 물이 0.22 eV 쉽게 떨어지지만, 계산에 넣는 Zn 의 크기를 작게 잡으면 0.05 eV 어렵게 떨어진다. 어느 설정이 맞는지 이 계산으로는 알 수 없다."
+      ]
+    }
+  },
+  "part2_redteam": {
+    "probe_2_1_rule2_step3_bypass": {
+      "voided_by_zn_rules": [
+        "zn_step3_reading_2099_01_01.json"
+      ],
+      "results": {
+        "voided": {
+          "zn_rules_accept_refuses": "zn_step3_reading_2099_01_01.json: 못 쓰게 된 기록이다 (덜 끝난 자료로 다시 읽었다)",
+          "order_page_rc": 0,
+          "zn_pack_step3_accepted": true,
+          "zn_draw_fig_against_accepted": true
+        },
+        "unclosed": {
+          "zn_rules_accept_refuses": "rt_s3_unclosed.json: 확정 기록이 아니다 — 개정 10 의 도구로 다시 읽는다",
+          "order_page_rc": 0,
+          "zn_pack_step3_accepted": true,
+          "zn_draw_fig_against_accepted": true
+        },
+        "wrong_rule": {
+          "zn_rules_accept_refuses": "rt_s3_wrong_rule.json: 다른 규칙이나 다른 판독의 기록이다 (3 단계 — 바인더의 교환 에너지 · D-2026-12-23-old-rule)",
+          "order_page_rc": 0,
+          "zn_pack_step3_accepted": true,
+          "zn_draw_fig_against_accepted": true
+        },
+        "tampered": {
+          "zn_rules_accept_refuses": "rt_s3_tampered.json: 지문이 다르다 — 확정한 뒤에 내용이 바뀌었다",
+          "order_page_rc": 0,
+          "zn_pack_step3_accepted": true,
+          "zn_draw_fig_against_accepted": true
+        }
+      }
+    },
+    "probe_2_1b_held_s3_crash": {
+      "order_page_rc": 1,
+      "order_page_stderr_last": "KeyError: '바인더'",
+      "zn_pack_step3_exc": "KeyError: '바인더'"
+    },
+    "probe_2_2_rule5_mixed_fell": {
+      "rc": 0,
+      "emitted_FELL_despite_7_non_detached": true,
+      "counted_sentence": [
+        "이완해 본 구조 12개 가운데 5개에서 토막이 첫 껍질을 떠났다 (다른 모양이 된 것 4개 · 계산이 안 끝난 것 3개)"
+      ]
+    },
+    "probe_2_3_zn_pack_weaker_gates": {
+      "step2_ask_user": {
+        "chain_page_rc": 1,
+        "zn_pack_step2_files": 54
+      },
+      "step5_pvdf_wins": {
+        "esp_page_rc": 1,
+        "zn_pack_step5_files": 13
+      },
+      "step6_cases": {
+        "old_gt_0001": {
+          "iodine_page_rc": 1,
+          "iodine_page_err": "⛔ 홀로인 요오드종이 앞 단계의 것과 다르다 (0.001 eV 넘게): {'i3': 0.005, 'i2': 0.005} — 멈추고 사용자에게 묻는 때다",
+          "zn_pack_step6_files": "REFUSED: I₂ + I⁻ → I₃⁻ 의 값이 없다"
+        },
+        "smd18_diff_gt_001": {
+          "iodine_page_rc": 1,
+          "iodine_page_err": "⛔ 요오드가 없는 토막인데 SMD18 로 바꾸니 0.01 eV 넘게 다르다: {'cell': -0.05} — 두 물 모형은 여기서 같아야 한다. 손으로 본다",
+          "zn_pack_step6_files": 42
+        },
+        "broken_s8_hold": {
+          "iodine_page_rc": 1,
+          "iodine_page_err": "⛔ 고치거나 손으로 볼 것이 있다: I₃⁻ · 셀룰로스: cell: 다시 셈한 값이 없다: SMD18 로 다시 (SCF 미수렴) / I₂ · 셀룰로스: cell: 다시 셈한 값이 없다: SMD18 로 다시 (SCF 미수렴)",
+          "zn_pack_step6_files": 42
+        }
+      }
+    },
+    "probe_2_4_esp_unescaped_and_ready_bug": {
+      "rc": 0,
+      "unescaped_raw_html_injected": true,
+      "T3_end_missing_ready_class": true
+    },
+    "probe_2_5_silent_overwrite": {
+      "order_page.py": {
+        "rc": 0,
+        "overwrote_existing": true
+      },
+      "chain_page.py": {
+        "rc": 0,
+        "overwrote_existing": true
+      },
+      "iodine_page.py": {
+        "rc": 0,
+        "overwrote_existing": true
+      },
+      "strip_page.py": {
+        "rc": 0,
+        "overwrote_existing": true
+      },
+      "esp_page.py": {
+        "rc": 1,
+        "overwrote_existing": false
+      }
+    },
+    "probe_2_6_day_page_sh": {
+      "octal_DN08": {
+        "rc": 1,
+        "output": "<REPO>/tools/zn/lines/day_page.sh: line 138: printf: 08: invalid octal number"
+      },
+      "mid_pipeline_fail_dirty_leftovers": {
+        "rc": 2,
+        "dirty_files": [
+          "db/properties/zn_step3a_reading_2099_01_10.json",
+          "db/properties/zn_step3_reading_2099_01_10.json",
+          "db/structures/zn_step3_relaxed_2099_01_10",
+          "docs/collab/zn_day06_2099_01_10.html"
+        ]
+      },
+      "picked_voided_chain_reading": {
+        "calls": [
+          "zn_bind.py read db/inputs/zn_step3a_x --work <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w1 --step4 db/properties/zn_step4_reading_2099_01_01.json --chain db/properties/zn_step2_chain_reading_2099_01_03.json --shortlist <WORK>/audit_hh4/work_tmp/fake_day_page_repo/out/shortlist.json --json db/properties/zn_step3a_reading_2099_01_10.json",
+          "zn_rank.py read db/inputs/zn_step3b_x --work <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w2 --step3a db/properties/zn_step3a_reading_2099_01_10.json --step4 db/properties/zn_step4_reading_2099_01_01.json --chain db/properties/zn_step2_chain_reading_2099_01_03.json --shortlist <WORK>/audit_hh4/work_tmp/fake_day_page_repo/out/shortlist.json --json db/properties/zn_step3_reading_2099_01_10.json"
+        ],
+        "picked_2099_01_03_voided": true
+      },
+      "step4_multi_work_keep_bug": {
+        "rc": 0,
+        "zn_strip_call": "zn_strip.py read db/inputs/zn_step4_x --work <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w1 <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w2 --json db/properties/zn_step4_reading_2099_01_11.json",
+        "strip_page_keep_call": "strip_page.py keep db/properties/zn_step4_reading_2099_01_11.json db/inputs/zn_step4_x <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w1 db/structures/zn_step4_relaxed_2099_01_11",
+        "ai_tell_exit1_swallowed_rc0": true
+      },
+      "order_page_zn_rules_occurrences": [
+        [
+          5,
+          "글은 판정 (zn_rank.py 의 order · 개정 10 의 규칙 = zn_rules) 의 갈래마다 다 갖고 있고, 숫자는 전부 판독 JSON 에서 온다. 값이 덜 모인 바인더가 있으면 짓지 않는다. PAA 의 두 배열이 갈리면 배열마다 적고, PVDF 가 안 남으면 허락한 문장 (규칙 23) 과 본 구조의 수를 적는다."
+        ]
+      ]
+    }
+  },
+  "part3_q8": {
+    "a1_below_thr": {
+      "html": "<WORK>/audit_hh4/rendered/a1_below_thr/a1_below_thr.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.05 eV, −0.80 to +0.33 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.03 eV, −0.40 to −0.03 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 6,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.05 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.03 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.18 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.20 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.02 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a2_hybrid_fail": {
+      "html": "<WORK>/audit_hh4/rendered/a2_hybrid_fail/a2_hybrid_fail.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to +0.25 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.30 eV, −0.40 to +0.25 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 2,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.30 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.07 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.50 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a3_rzn139_fail": {
+      "html": "<WORK>/audit_hh4/rendered/a3_rzn139_fail/a3_rzn139_fail.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to +0.35 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.30 eV, −0.40 to +0.05 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 3,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.30 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.07 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.50 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a4_shift038_fail": {
+      "html": "<WORK>/audit_hh4/rendered/a4_shift038_fail/a4_shift038_fail.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.40 eV, −0.80 to −0.02 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.03 eV, −0.40 to −0.03 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 3,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.40 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.03 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.17 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.20 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.37 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a5_sulfate_fail": {
+      "html": "<WORK>/audit_hh4/rendered/a5_sulfate_fail/a5_sulfate_fail.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to −0.04 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.03 eV, −0.40 to −0.03 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 4,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.03 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.20 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.77 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a6a_five_plus_one_flips": {
+      "html": "<WORK>/audit_hh4/rendered/a6a_five_plus_one_flips/a6a_five_plus_one_flips.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to +0.10 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.30 eV, −0.30 to +0.10 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 2,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.30 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.07 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.50 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a6b_five_plus_one_pvdf_lost": {
+      "html": "<WORK>/audit_hh4/rendered/a6b_five_plus_one_pvdf_lost/a6b_five_plus_one_pvdf_lost.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to −0.42 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.30 eV, −0.30 to −0.30 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.23 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 3,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.30 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 PAA 의 –COO⁻ 쪽이 유리하다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.07 0.05 PAA 의 –COOH 쪽이 유리하다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 갈리지 않는다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.50 0.10 PAA 의 –COO⁻ 쪽이 유리하다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "a7_five_plus_one_pending": {
+      "html": "<WORK>/audit_hh4/rendered/a7_five_plus_one_pending/a7_five_plus_one_pending.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "Zn²⁺ 를 둘러싼 물 하나를 PAA 의 –COO⁻ 로 바꾸는 것이 PVDF 의 F 로 바꾸는 것보다 0.80 eV 유리하게 나왔다. Zn²⁺ 를 둘러싼 물 하나를 PAA 의 –COOH 로 바꾸는 것이 PVDF 의 F 로 바꾸는 것보다 0.30 eV 유리하게 나왔다. 확인 하나가 남아 아직 결론으로 적지 않는다. 첫 껍질의 물을 하나 줄여 세어도 같은 쪽인지 보는 계산이다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to −0.42 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.30 eV, −0.30 to −0.30 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.23 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 0,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 확인 하나가 남았다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.30 0.05 확인 하나가 남았다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 확인 하나가 남았다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.07 0.05 확인 하나가 남았다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 확인 하나가 남았다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.50 0.10 확인 하나가 남았다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "b_pvdf_detaches": {
+      "html": "<WORK>/audit_hh4/rendered/b_pvdf_detaches/b_pvdf_detaches.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "이 모델과 탐색 조건에서 PVDF 의 F 가 물 한 분자를 대신한 안정한 첫 배위권 구조를 찾지 못했다. 이완해 본 구조 12개 가운데 12개에서 토막이 첫 껍질을 떠났다. 그래서 PAA 는 셀룰로스와 견주었다. PAA 는 –COO⁻ 든 –COOH 든 셀룰로스보다 유리하다. Zn²⁺ 를 둘러싼 물 하나를 –COO⁻ 로 바꾸면 0.57 eV, –COOH 로 바꾸면 0.07 eV 유리하다."
+      ],
+      "fig2_teal_dot_count": 2,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for Cellulose: PAA, –COO⁻ −0.57 eV, −0.95 to −0.19 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.07 eV, −0.20 to −0.07 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 0,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F — — 견줄 값이 없다",
+        "PAA 의 –COOH 와 PVDF 의 F — — 견줄 값이 없다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 PAA 의 –COO⁻ 쪽이 유리하다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.07 0.05 PAA 의 –COOH 쪽이 유리하다",
+        "PVDF 의 F 와 셀룰로스의 산소 — — 견줄 값이 없다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.50 0.10 PAA 의 –COO⁻ 쪽이 유리하다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "c_paa_rr_mm_disagree": {
+      "html": "<WORK>/audit_hh4/rendered/c_paa_rr_mm_disagree/c_paa_rr_mm_disagree.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "Zn²⁺ 를 둘러싼 물 하나를 PAA 의 –COO⁻ 로 바꾸는 것이 PVDF 의 F 로 바꾸는 것보다 0.80 eV 유리하다. PAA 의 –COOH 와 PVDF 의 F 는 PAA 토막의 배열에 따라 답이 다르다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.80 eV, −1.18 to −0.42 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.07 eV, −0.40 to −0.07 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 0,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.80 0.10 PAA 의 –COO⁻ 쪽이 유리하다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.07 0.05 배열에 따라 다르다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.57 0.10 PAA 의 –COO⁻ 쪽이 유리하다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.16 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.73 0.10 PAA 의 –COO⁻ 쪽이 유리하다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "c2_both_paa_rr_mm_disagree": {
+      "html": "<WORK>/audit_hh4/rendered/c2_both_paa_rr_mm_disagree/c2_both_paa_rr_mm_disagree.html",
+      "h1": "Zn 분리막 바인더 계산 6일차 — PVDF 를 PAA 로 바꾸면 무엇이 달라지나",
+      "summary_found": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 PAA 토막의 배열에 따라 답이 다르다."
+      ],
+      "fig2_teal_dot_count": 3,
+      "fig2_aria": [
+        "Free energy of replacing one water on zinc by a binder, minus the same energy for PVDF: PAA, –COO⁻ −0.45 eV, −0.83 to −0.07 over the checks, too close to call within 0.10 eV; PAA, –COOH −0.07 eV, −0.40 to −0.07 over the checks, too close to call within 0.05 eV; Cellulose −0.23 eV, −0.23 to −0.20 over the checks, too close to call within 0.05 eV."
+      ],
+      "checks_makim_count": 1,
+      "pairs_rows": [
+        "PAA 의 –COO⁻ 와 PVDF 의 F 0.45 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 PVDF 의 F 0.07 0.05 배열에 따라 다르다",
+        "PAA 의 –COO⁻ 와 셀룰로스의 산소 0.22 0.10 갈리지 않는다",
+        "PAA 의 –COOH 와 셀룰로스의 산소 0.16 0.05 갈리지 않는다",
+        "PVDF 의 F 와 셀룰로스의 산소 0.23 0.05 셀룰로스의 산소 쪽이 유리하다",
+        "PAA 의 –COO⁻ 와 PAA 의 –COOH 0.38 0.10 갈리지 않는다"
+      ],
+      "csv_1_pairs_pvdf_rows": []
+    },
+    "d1_order_held_missing_width": {
+      "order_page_rc": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<SHADOW>/tools/zn/lines/order_page.py\", line 148, in <module>\n    r = json.load(open(a.reading, encoding=\"utf-8\")); T, SO, FLAG = r[\"바인더\"], r.get(\"황산_이온\") or {}, next(iter((r.get(\"표지\") or {\"\": {}}).values()))\n                                                                    ~^^^^^^^^^^\nKeyError: '바인더'"
+    },
+    "d2_iodine_unseparated_and_held": {
+      "html": "<WORK>/audit_hh4/rendered/d2_iodine_unseparated_and_held/d2_iodine_unseparated_and_held.html",
+      "summary_found": [
+        "I₃⁻ 와 바인더의 접촉은 PVDF, –COOH 꼴의 PAA, 셀룰로스에서 유리한지 불리한지 가르지 못했다. –COO⁻ 꼴의 PAA 에서는 찾지 못했다. Zn²⁺ 가 붙은 PAA 에서는 답을 미룬다. I₂ 와 바인더의 접촉은 –COOH 꼴의 PAA, –COO⁻ 꼴의 PAA, Zn²⁺ 가 붙은 PAA, 셀룰로스에서 유리한지 불리한지 가르지 못했다. PVDF 에서는 답을 미룬다."
+      ],
+      "held_iodide_svg_present": true
+    },
+    "d3_esp_unseparated_and_one_shape": {
+      "html": "<WORK>/audit_hh4/rendered/d3_esp_unseparated_and_one_shape/d3_esp_unseparated_and_one_shape.html",
+      "summary_found": [
+        "가장 음인 값은 PVDF 의 F 쪽이 −21 kcal/mol, PAA 의 C=O 쪽이 −35 kcal/mol 이다. 둘 가운데 어느 쪽이 더 음인지는 이 계산으로 가르지 못한다. PAA 의 C=O 쪽을 모양 하나에서만 보아서, 모양을 바꿔도 그런지 알 수 없다."
+      ]
+    }
+  },
+  "part4_lines": {
+    "tools/zn/lines/am10/order_page.py :: 개정 10 의 규칙 = zn_rules": [
+      5
+    ],
+    "tools/zn/lines/am10/order_page.py :: r = json.load(open(a.reading": [
+      148
+    ],
+    "tools/zn/lines/am10/order_page.py :: if s[\"남은_것\"] or": [
+      212
+    ],
+    "tools/zn/lines/am10/order_page.py :: rest = [f\"{w} {s[q]}개\"": [
+      214
+    ],
+    "tools/zn/lines/am10/order_page.py :: 표지를 하나 붙인다": [
+      84,
+      85,
+      279
+    ],
+    "tools/zn/lines/am10/order_page.py :: col = {k: {n: (x, y)": [
+      285
+    ],
+    "tools/zn/lines/am10/order_page.py :: 밀어내는지": [
+      342
+    ],
+    "tools/zn/lines/am10/order_page.py :: [Zn(H₂O)₆]²⁺ + 바인더 → [Zn(H₂O)₅(바인더)]²⁺ + H₂O": [
+      351
+    ],
+    "tools/zn/lines/am10/order_page.py :: 세게 붙는 것으로 낸다": [
+      379
+    ],
+    "tools/zn/lines/am10/order_page.py :: open(a.out, \"w\"": [
+      448
+    ],
+    "tools/zn/lines/am10/chain_page.py :: {HAN[len(over)]}이": [
+      231
+    ],
+    "tools/zn/lines/am10/chain_page.py :: 처음에 0.07 eV 어긋나서": [
+      64,
+      238
+    ],
+    "tools/zn/lines/am10/chain_page.py :: 음수가 클수록 잘 붙는다": [
+      247
+    ],
+    "tools/zn/lines/am10/chain_page.py :: 붙는 세기와": [
+      263
+    ],
+    "tools/zn/lines/am10/chain_page.py :: [Zn(H₂O)₆]²⁺ + PAA → [Zn(H₂O)₅(PAA)]²⁺ + H₂O": [
+      278
+    ],
+    "tools/zn/lines/am10/chain_page.py :: 붙지 않는다": [
+      71,
+      201
+    ],
+    "tools/zn/lines/am10/chain_page.py :: 더 안정한 모양이 남아 있을 수 있다": [
+      59,
+      64,
+      67,
+      236
+    ],
+    "tools/zn/lines/am10/esp_page.py :: 가장 음인 값은 PVDF 의 F 쪽이": [
+      89,
+      266
+    ],
+    "tools/zn/lines/am10/esp_page.py :: Figure 1.": [
+      135,
+      160
+    ],
+    "tools/zn/lines/am10/esp_page.py :: Figure 2.": [
+      162
+    ],
+    "tools/zn/lines/am10/esp_page.py :: 반복 단위 셋으로 정했다": [
+      181
+    ],
+    "tools/zn/lines/am10/esp_page.py :: t = t.replace(f\"@@{k}@@\", W[k])": [
+      234
+    ],
+    "tools/zn/lines/am10/esp_page.py :: if os.path.exists(out):": [
+      237
+    ],
+    "tools/zn/lines/am10/iodine_page.py :: if k == I.HOLD:": [
+      81
+    ],
+    "tools/zn/lines/am10/iodine_page.py :: if b.get(\"갈라진_것\"):": [
+      92
+    ],
+    "tools/zn/lines/am10/iodine_page.py :: vs = [(q, P[\"i3\", \"pvdf\", q])": [
+      175
+    ],
+    "tools/zn/lines/am10/iodine_page.py :: main = \"\".join": [
+      205
+    ],
+    "tools/zn/lines/am10/iodine_page.py :: 요오드에서 잰 어긋남은 아니다": [
+      267,
+      349
+    ],
+    "tools/zn/lines/am10/iodine_page.py :: 반복 단위 셋으로 정했다": [
+      285
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def step4(": [
+      208
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def step2(": [
+      280
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def step3(": [
+      384
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def tables3(": [
+      402
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: no value, a binder leaves": [
+      405,
+      935
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def step5(": [
+      458
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def step6(": [
+      545
+    ],
+    "tools/zn/lines/am10/zn_pack.py :: def tables6(": [
+      568
+    ],
+    "tools/zn/lines/am10/zn_draw.py :: def fig_chain(": [
+      562
+    ],
+    "tools/zn/lines/am10/zn_draw.py :: def order_reading(": [
+      804
+    ],
+    "tools/zn/lines/am10/zn_draw.py :: def fig_against(": [
+      837
+    ],
+    "tools/zn/lines/strip_page.py :: PAA 의 –COO⁻ 가 이것을 돕는지는 아직 모른다": [
+      146
+    ],
+    "tools/zn/lines/strip_page.py :: 카복실기가 셋인 토막으로 첫 물만 한 번 더 확인한다": [
+      257
+    ],
+    "tools/zn/lines/day_page.sh :: printf %02d": [
+      138
+    ],
+    "tools/zn/lines/day_page.sh :: grep -q zn_rules": [
+      140
+    ],
+    "tools/zn/lines/day_page.sh :: zn_step2_chain_reading_*.json": [
+      114,
+      144,
+      146
+    ],
+    "tools/zn/lines/day_page.sh :: strip_page.py keep": [
+      40,
+      50,
+      161
+    ],
+    "tools/zn/lines/day_page.sh :: ai_tell_check.js": [
+      35,
+      191
+    ]
+  }
+}

@@ -150,8 +150,12 @@ def stretch(ion):
 _shape = B.shape
 
 
+#: Å — 요오드가 토막과 공유 결합한 것으로 보는 거리. 판독 도구 (lines/am10/zn_iodine.py) 의 것과 같다 (시험이 맞대 본다): 러너가 이것을 모르면 반응해 버린 구조에 진동을 걸고, 판독이 찾는 다음 구조에는 안 건다 (반박 HH 에서 agy 가 짚었다)
+REACT = {"C": 2.60, "O": 2.15, "H": 2.00, "F": 2.30}
+
+
 def shape(atoms):
-    """끝난 구조의 꼴 — 'i3' · 'w5o0_O1_i2' · 'i3_x2' (사슬 둘에 다 닿음). 떨어지면 _away · I 가 Zn 에 바로 붙으면 _zn · 갈라지면 '✗ …'."""
+    """끝난 구조의 꼴 — 'i3' · 'w5o0_O1_i2' · 'i3_x2' (사슬 둘에 다 닿음). 떨어지면 _away · I 가 Zn 에 바로 붙으면 _zn · 갈라지거나 토막과 공유 결합하면 '✗ …'."""
     ion, rest = split(atoms)
     if not ion:
         return _shape(rest)
@@ -160,6 +164,8 @@ def shape(atoms):
         return "✗ 요오드가 갈라짐"
     if not rest:
         return x
+    if any(dist(p, r) < REACT.get(e, 0.0) for _, p in ion for e, r in rest):
+        return "✗ 요오드가 토막과 결합함"
     base, at = _shape(rest), lambda some: min(dist(p, rest[i][1]) for _, p in ion for i in some)
     s, z = ("" if base == "free" else base + "_") + x, [i for i, (e, _) in enumerate(rest) if e == "Zn"]
     if at(range(len(rest))) > NEAR:
@@ -808,6 +814,8 @@ def selftest():
     a, h1 = pv + bar(3, add(f1, mul(out_, 3.4)), side), max((p for e, p in pv if e == "H"), key=lambda p: dist(p, cen)); b_ = pv + bar(2, add(h1, mul(unit(sub(h1, cen)), 3.0)), T.perp(unit(sub(h1, cen)), [0.3, 1.0, 0.2]), 2.7)
     ta, tb = facts(a)["닿은_원자_Å"], facts(b_)["닿은_원자_Å"]; chk(shape(a) == "i3" and shape(b_) == "i2" and list(ta)[0] == "F" and near(ta["F"], min(dist(p, q) for e, p in pv if e == "F" for f, q in a if f == "I"), 0.006) and list(tb)[0] == "H (C–H)" and shape(pv) == "free" and shape(bar(3, [0, 0, 0], [1.0, 0, 0])) == "i3" and shape(bar(2, [0, 0, 0], [1.0, 0, 0], 2.7)) == "i2", "꼴 · 닿은 원자: PVDF 의 F 쪽과 CH₂ 쪽은 닿은 원자로 갈린다 · 홀로인 요오드종")
     o2 = unit(sub(h1, cen)); at_ = lambda d: pv + bar(3, add(h1, mul(o2, d)), T.perp(o2, [0.3, 1.0, 0.2])); chk(shape(at_(5.01)) == "i3_away" and shape(at_(4.99)) == "i3", "⛔음성: 5.0 Å 밖이면 떨어진 것")
+    by_ = lambda e, d: shape([(e, [0.0, 0.0, 0.0]), ("F", [0.0, 0.0, -9.0])] + bar(2, [d + 1.35, 0.0, 0.0], [1.0, 0, 0], 2.7)); am10 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lines/am10/zn_iodine.py"), encoding="utf-8").read()
+    chk([[by_(e, r + s_) for s_ in (-0.01, 0.01)] for e, r in REACT.items()] == [["✗ 요오드가 토막과 결합함", "i2"]] * 4 and 'REACT = {"C": 2.60, "O": 2.15, "H": 2.00, "F": 2.30}' in am10 and REACT == {"C": 2.60, "O": 2.15, "H": 2.00, "F": 2.30}, "⛔음성: 요오드가 토막과 공유 결합 거리에 있으면 접촉이 아니다 · 그 거리는 판독 도구의 것과 같다")
     chk(shape(pv + bar(3, add(f1, mul(out_, 3.6)), side, 3.41)).startswith("✗") and not shape(pv + bar(3, add(f1, mul(out_, 3.6)), side, 3.39)).startswith("✗") and shape(pv + bar(2, add(f1, mul(out_, 3.6)), side, 3.5)).startswith("✗") and shape(pv + bar(3, add(f1, mul(out_, 3.6)), side)[:1]).startswith("✗") and shape(pv + [("I", add(at_(3.6)[-1][1], mul(o2, d))) for d in (0.0, 2.8, 6.4)]).startswith("✗"), "⛔음성: I–I 가 3.40 Å 보다 길거나 요오드가 하나뿐이면 갈라진 것")
     g_ = facts(pv + [("I", [30.0, 0, 0]), ("I", [32.9, 0, 0]), ("I", [35.4, 1.5, 0])]); chk(g_["I–I_Å"] == [2.9, 2.915] and near(g_["I–I–I_°"], 149.0, 0.1) and "I–I–I_°" not in facts(b_) and "닿은_원자_Å" not in facts(bar(2, [0, 0, 0], [1.0, 0, 0], 2.7)), "표의 칸: I–I 길이 · 가운데 원자에서 잰 각")
     o_ = [0.0, 0.0, 0.0]; chk(touch([("I", o_)], [("F", [3.5, 0, 0]), ("H", [0, 3.4, 0]), ("C", [0, 0, 4.3]), ("H", [0, -2.7, 0]), ("O", [0, -3.66, 0])]) == [("F", 3.5), ("OH", 2.7), ("O", 3.66), ("H", 3.4)], "닿은 원자: 갈래마다 하나 · 막 닿는 거리에서 잰 빡빡함의 차례 · O 에 붙은 H 는 따로 · 0.5 Å 넘게 뜬 것은 뺀다")
@@ -834,7 +842,7 @@ def selftest():
         one_c = lambda e, f: slide([(e, [0.0, 0.0, 0.0])], [([1.0, 1.0, 0.0], [WALL(e, f)])], [1.0, 0, 0]); chk(near(dist(one_c("C", "O")[0][1], [1.0, 1.0, 0.0]), 3.2) and one_c("C", "O")[0][1][0] > 1 and near(dist(one_c("H", "O")[0][1], [1.0, 1.0, 0.0]), 2.6) and near(dist(one_c("H", "H")[0][1], [1.0, 1.0, 0.0]), 2.3) and slide([("C", [0.0, 0.0, 0.0])], [([0.0, 9.0, 0.0], [3.2])], [1.0, 0, 0]) is None, "밀어 넣기: 오는 쪽에서 처음 닿는 자리 · 길이 안 만나면 없음 · 사슬끼리는 H–H 2.3 · H–무거운 원자 2.6 · 무거운 원자끼리 3.2 Å")
         one_ = two[0]; off = [(e, add(p, [40.0, 0.0, 0.0])) if i >= 32 else (e, p) for i, (e, p) in enumerate(one_[1])] + one_[0]; chk(shape(off) == "i3_x1", "⛔음성: 사슬 하나가 떨어지면 x1 — 주 꼴이 아니다")
         z = place(parse("i3_zn_paa3rr_m"), 5); zi, zr = split(z); w1 = next(i for i in range(32, 47) if zr[i][0] == "O"); u = unit(zr[w1][1]); mv = [(e, add(p, mul(u, 1.7))) if w1 <= i < w1 + 3 else (e, p) for i, (e, p) in enumerate(zr)]
-        chk(shape(mv + [(e, add(p, [0.0, 0.0, 0.0])) for e, p in zi]).startswith("w4o1_O1_i3") and shape(zr + bar(3, add(mul(unit([0.3, 0.5, 0.8]), 3.2), [0, 0, 0]), [1.0, 0, 0])) == "w5o0_O1_i3_zn", "⛔음성: 물 하나가 나가거나 요오드가 Zn 에 바로 붙으면 주 꼴이 아니다")
+        chk(shape(mv + [(e, add(p, [0.0, 0.0, 0.0])) for e, p in zi]).startswith("w4o1_O1_i3") and (lambda g_: "w5o0_O1_i3_zn" in g_ and "w5o0_O1_i3" not in g_)({shape(zr + bar(3, mul(d_, 3.2 + X["i3"]["d"]), d_)) for r_ in [random.Random(4)] for d_ in [rand_unit(r_) for _ in range(300)]}), "⛔음성: 물 하나가 나가거나 요오드가 Zn 에 바로 붙으면 주 꼴이 아니다")
         # ④ 이완 앞뒤
         s0 = place(parse("i2_paa3rr_h"), 3); h = next(i for i, (e, p) in enumerate(s0) if e == "H" and any(f == "O" and bonded("H", p, "O", q) for f, q in s0)); far = [(e, add(p, [9.0, 9.0, 9.0])) if e == "I" else (e, p) for e, p in s0]
         chk(B.state_of("I3L", s0, s0) == "i2" and B.state_of("I3L", s0, far) == "i2_away" and B.state_of("I3L", s0, [(e, add(p, [5.0, 0, 0])) if i == h else (e, p) for i, (e, p) in enumerate(s0)]) == "✗ 양성자 이동" and B.state_of("I3L", s0, None).startswith("✗") and B.state_of("I3L", s0, s0[:-1] + [("I", add(s0[-1][1], [9.0, 0, 0]))]) == "✗ 요오드가 갈라짐", "⛔음성: 양성자가 옮겨 가거나 · 요오드가 갈라지거나 · 떨어지면 주 꼴이 아니다")

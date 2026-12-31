@@ -1,0 +1,317 @@
+==========================================================================================
+HH-3 INDEPENDENT RAW RECOMPUTATION AUDIT (Q3)
+==========================================================================================
+
+[0] SEAL & PROVENANCE VERIFICATION
+  zn_step2a_2026_12_24         files=295 bad=0 seal=098bd61065b53654.. match_r2=True match_r3=True
+  zn_step2d_2026_12_28         files=452 bad=0 seal=61b69b2ceead467c.. match_r2=True match_r3=True
+  zn_step2e_2026_12_28         files= 46 bad=0 seal=8a3d764343e02f88.. match_r2=True match_r3=True
+  zn_step2f_2026_12_29         files=192 bad=0 seal=eaefcb26b6283a6f.. match_r2=True match_r3=True
+  zn_step3a_2026_12_28         files=329 bad=0 seal=c95f38253d808df4.. match_r2=True match_r3=True
+  zn_step4_2026_12_28          files=331 bad=0 seal=3e1b7e4be5acaf85.. match_r2=True match_r3=True
+  zn_step4b_2026_12_30         files= 45 bad=0 seal=e963867daf03fe60.. match_r2=True match_r3=True
+  zn_binder_cluster_2026_12_23 files= 43 bad=0 seal=8fd411c239ec31b7.. match_r2=True match_r3=True
+  Step2 확정.지문 match: True (pub=9f22f2e72e82a59c.. calc=9f22f2e72e82a59c..)
+  Step3a 확정.지문 match: True (pub=c841253b181f0ba8.. calc=c841253b181f0ba8..)
+  Step3a 받은_판독 zn_step4_reading sha match: True
+    repo=1c65eb98cc572b54e8e275977e04322176b252492fcc62b25e4b90f7a8da795c
+    pub3=1c65eb98cc572b54e8e275977e04322176b252492fcc62b25e4b90f7a8da795c
+  Step3a 받은_판독 zn_step2_chain_reading sha match: True
+    repo=b45f7ab7da6ac5c9fa32bd35f897cfe6b1b95a3092dd37c2af3fe00d81d838e7
+    pub3=b45f7ab7da6ac5c9fa32bd35f897cfe6b1b95a3092dd37c2af3fe00d81d838e7
+
+[1] STEP 0 WATER REFERENCES (raw ORCA .out)
+  h2o   (h2o_r2_smd): ok=True E=-76.430854476029 G_raw=-76.42738081 srot=0.00498870 srot1=0.00564316 G_sn1=-76.4280352700 vmin=1609.86
+  w6    (zn_w6_r2_smd): ok=True E=-2237.785259550375 G_raw=-2237.67910301 srot=0.01377696 srot1=0.01377696 G_sn1=-2237.6791030100 vmin=75.13
+  w5w1  (zn_w5_w1_r2_smd): ok=True E=-2237.777768043561 G_raw=-2237.67015496 srot=0.01401905 srot1=0.01401905 G_sn1=-2237.6701549600 vmin=4.16
+
+[1b] STEP 4 RAW REFERENCES (raw ORCA .out.xz)
+  Step4 w6__A3_fq:    ok=True E=-2237.785342639248 G_raw=-2237.67794322 srot=0.01377670 srot1=0.01377670 G_sn1=-2237.67794322 vmin=87.09
+  Step4 w6__A3_rz:    ok=True E=-2237.804508807385 Zn_r=1.39
+  Step4 w6__A3_hy:    ok=True E=-2238.111854024165 bang=! wB97X-D4 def2-TZVPP TightSCF SMD(WATER)
+  Step4 h2o__R1_hy:   ok=True E=-76.489686916717
+  Step4 coo_w5__R1_rz:ok=True E=-2468.599275178512 Zn_r=1.39
+  Step4 coo_w5__R1_hy:ok=True E=-2469.145141923182
+  Step4 w5_out1__A9:  ok=True E=-2237.777880403237 G_sn1=-2237.66911900 (vs Step0 w5w1 G=-2237.67015496, diff=+0.028190 eV)
+  Step0 vs Step4 w6:  dE=+0.002261 eV, dG=-0.031559 eV
+
+==========================================================================================
+[2] READING A — STEP 2 CHAIN LENGTH (raw replay of 2a, 2d, 2e, 2f)
+==========================================================================================
+  Receipt vs raw .out.xz mismatches across 2a/2d/2e/2f: 0
+  Non-trivial symmetry-number corrections (sn != 1) in Step 2: 0
+
+  --- Species-level pooling, chosen structure, width, ties, drops/pushes ---
+  i3            pick=6_12_24:R1 (opt) E= -893.4453570682 G=          None vmin=  None w=None     ties(1e-6)=1 match=True
+  i3_paa1_h     pick=6_12_24:B1 (fq ) E=-1201.1170551925 G=-1201.04221824 vmin= 26.26 w=0.013264 ties(1e-6)=1 match=True
+  i3_paa1_m     pick=6_12_24:A1 (fq ) E=-1200.6522584067 G=-1200.59124359 vmin=  9.11 w=0.010581 ties(1e-6)=1 match=True
+  i3_paa2r_h    pick=6_12_29:A5 (fq ) E=-1468.2950529506 G=-1468.15478097 vmin= 12.75 w=0.058031 ties(1e-6)=1 match=True (old_w=0.012557, pooled_sets_w=0.004409)
+  i3_paa2r_m    pick=6_12_28:A10(fq ) E=-1467.8425115205 G=-1467.71510206 vmin=  16.1 w=0.007062 ties(1e-6)=1 match=True (old_w=0.334662, pooled_sets_w=0.024292)
+  i3_paa3rr_h   pick=6_12_28:B16(fq ) E=-1735.4714025104 G=-1735.26625203 vmin=   7.6 w=0.029849 ties(1e-6)=1 match=True (old_w=0.120507, pooled_sets_w=0.066825)
+  i3_paa3rr_m   pick=6_12_29:A21(fq ) E=-1735.0246224830 G=-1734.82952064 vmin= 15.01 w=0.046858 ties(1e-6)=1 match=True (old_w=0.021865, pooled_sets_w=0.046858)
+  paa1_h        pick=6_12_24:A1 (fq ) E= -307.6654900748 G= -307.57862093 vmin= 31.64 w=0.000000 ties(1e-6)=1 match=True
+  paa1_m        pick=6_12_24:A7 (fq ) E= -307.2043817478 G= -307.12995745 vmin= 37.25 w=0.000000 ties(1e-6)=1 match=True
+  paa2r_h       pick=6_12_28:A1 (fq ) E= -574.8420162124 G= -574.69101258 vmin= 12.99 w=0.000000 ties(1e-6)=1 match=True
+      [zn_step2d_2026_12_28] pushes={'fq A2': '허수 모드 -22.4 cm⁻¹'} drops={}
+  paa2r_m       pick=6_12_28:A1 (fq ) E= -574.3918090348 G= -574.25317116 vmin= 60.94 w=0.000000 ties(1e-6)=1 match=True
+  paa3rr_h      pick=6_12_28:B2 (fq ) E= -842.0182742482 G= -841.80234784 vmin= 18.41 w=0.016708 ties(1e-6)=1 match=True
+  paa3rr_m      pick=6_12_24:A1 (fq ) E= -841.5710556582 G= -841.36575163 vmin= 44.37 w=0.022491 ties(1e-6)=1 match=True
+  zn_paa1_h     pick=6_12_24:A1 (fq ) E=-2469.0235700358 G=-2468.82806554 vmin= 23.82 w=0.000000 ties(1e-6)=1 match=True
+  zn_paa1_m     pick=6_12_24:A6 (fq ) E=-2468.5832892350 G=-2468.40131083 vmin= 22.94 w=0.000000 ties(1e-6)=1 match=True
+  zn_paa2r_h    pick=6_12_28:B3 (fq ) E=-2736.2060969489 G=-2735.94210433 vmin= 24.91 w=0.015106 ties(1e-6)=1 match=True
+  zn_paa2r_m    pick=6_12_28:A3 (fq ) E=-2735.7665269307 G=-2735.51592756 vmin=  14.3 w=0.003329 ties(1e-6)=1 match=True
+  zn_paa3rr_h   pick=6_12_28:B1 (fq ) E=-3003.3883776649 G=-3003.05499419 vmin= 29.38 w=0.030188 ties(1e-6)=1 match=True
+  zn_paa3rr_m   pick=6_12_24:A1 (fq ) E=-3002.9471290324 G=-3002.63096054 vmin=  2.11 w=0.068434 ties(1e-6)=2 match=True (old_w=0.035427, pooled_sets_w=0.035427)
+
+  --- I3 census check (센_수) ---
+  i3_paa1_h     calc={'본_것': 12, '남은_것': 12, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} pub={'본_것': 12, '남은_것': 12, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} match=True
+  i3_paa1_m     calc={'본_것': 15, '남은_것': 15, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} pub={'본_것': 15, '남은_것': 15, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} match=True
+  i3_paa2r_h    calc={'본_것': 29, '남은_것': 29, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} pub={'본_것': 29, '남은_것': 29, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} match=True
+  i3_paa2r_m    calc={'본_것': 25, '남은_것': 25, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} pub={'본_것': 25, '남은_것': 25, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} match=True
+  i3_paa3rr_h   calc={'본_것': 29, '남은_것': 29, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} pub={'본_것': 29, '남은_것': 29, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} match=True
+  i3_paa3rr_m   calc={'본_것': 30, '남은_것': 30, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} pub={'본_것': 30, '남은_것': 30, '떨어진_것': 0, '다른_꼴': 0, '실패': 0} match=True
+
+  --- Chain table (6 rows: 사슬 1/2/3 x –COOH/–COO⁻) ---
+  사슬 1 –COOH     dE=-0.09999876 dG=+0.14726762 (exactStd=+0.14728468) dG5+1=-0.09622123 I3E=-0.16892964 w=(0.00000,0.00000,0.01326) maxDiff=0.00e+00
+  사슬 1 –COO⁻     dE=-0.66674462 dG=-0.44890039 (exactStd=-0.44888332) dG5+1=-0.69238923 I3E=-0.06856156 w=(0.00000,0.00000,0.01058) maxDiff=0.00e+00
+  사슬 2 –COOH     dE=-0.26328818 dG=+0.10244665 (exactStd=+0.10246372) dG5+1=-0.14104219 I3E=-0.20897447 w=(0.00000,0.01511,0.05803) maxDiff=0.00e+00
+  사슬 2 –COO⁻     dE=-0.55274003 dG=-0.21496464 (exactStd=-0.21494758) dG5+1=-0.45845349 I3E=-0.14545622 w=(0.00000,0.00333,0.00706) maxDiff=0.00e+00
+  사슬 3 –COOH     dE=-0.42717366 dG=+0.06014383 (exactStd=+0.06016090) dG5+1=-0.18334501 I3E=-0.21146496 w=(0.01671,0.03019,0.02985) maxDiff=0.00e+00
+  사슬 3 –COO⁻     dE=-0.58962448 dG=-0.28170084 (exactStd=-0.28168378) dG5+1=-0.52518968 I3E=-0.22339886 w=(0.02249,0.06843,0.04686) maxDiff=0.00e+00
+
+  --- 2 -> 3 Changes (5 quantities) ---
+  교환 ΔG –COOH                  calc=-0.0423028211  pub=-0.0423028211  diff=0.00e+00  >0.05? False
+  교환 ΔG –COO⁻                  calc=-0.0667361969  pub=-0.0667361969  diff=0.00e+00  >0.05? True
+  그 둘의 차 (–COO⁻ − –COOH)       calc=-0.0244333758  pub=-0.0244333758  diff=0.00e+00  >0.05? False
+  I₃⁻ 결합 –COOH                 calc=-0.0024904949  pub=-0.0024904949  diff=0.00e+00  >0.05? False
+  I₃⁻ 결합 –COO⁻                 calc=-0.0779426379  pub=-0.0779426379  diff=0.00e+00  >0.05? True
+
+  --- Rule 10 Selection Sensitivity (다섯_수의_범위_eV) ---
+  am10 mode: 9510/115200 combos give 사슬 3 -> sensitive=True (pub=고르기에 민감하다)
+  all_sets mode: 66963/2359296 combos give 사슬 3 -> sensitive=True
+  cand counts (am10): {'paa2r_h': 1, 'zn_paa2r_h': 3, 'i3_paa2r_h': 4, 'paa3rr_h': 2, 'zn_paa3rr_h': 3, 'i3_paa3rr_h': 5, 'paa2r_m': 1, 'zn_paa2r_m': 4, 'i3_paa2r_m': 5, 'paa3rr_m': 2, 'zn_paa3rr_m': 2, 'i3_paa3rr_m': 4}
+  cand counts (all):  {'paa2r_h': 1, 'zn_paa2r_h': 3, 'i3_paa2r_h': 8, 'paa3rr_h': 2, 'zn_paa3rr_h': 3, 'i3_paa3rr_h': 8, 'paa2r_m': 1, 'zn_paa2r_m': 4, 'i3_paa2r_m': 8, 'paa3rr_m': 2, 'zn_paa3rr_m': 4, 'i3_paa3rr_m': 8}
+  교환 ΔG –COOH                  am10=[-0.07411701, -0.00570813] pub=[-0.07411701, -0.00570813] diff=(0.0e+00,0.0e+00) | all_sets=[-0.074117, -0.005708]
+  교환 ΔG –COO⁻                  am10=[-0.12454760, +0.00169799] pub=[-0.12454760, +0.00169799] diff=(0.0e+00,0.0e+00) | all_sets=[-0.124548, +0.001698]
+  그 둘의 차 (–COO⁻ − –COOH)       am10=[-0.11883947, +0.07581500] pub=[-0.11883947, +0.07581500] diff=(0.0e+00,0.0e+00) | all_sets=[-0.118839, +0.075815]
+  I₃⁻ 결합 –COOH                 am10=[-0.07831796, +0.08271681] pub=[-0.07831796, +0.08271681] diff=(0.0e+00,0.0e+00) | all_sets=[-0.078318, +0.128929]
+  I₃⁻ 결합 –COO⁻                 am10=[-0.20284225, +0.05722240] pub=[-0.20284225, +0.05722240] diff=(0.0e+00,0.0e+00) | all_sets=[-0.468676, +0.300246]
+
+  --- Rule 22 (first-half miss > 0.05 eV) vs amend7 ⑤ (xTB rank > 12) on ALL Step 2 sets ---
+  Set                    Species           nSP   A_miss   B_miss  AB_miss  rkA  rkB  R22>0.05 Am7_rk>12 ActiveSet?
+  zn_step2a_2026_12_24   paa1_m         23/23   0.00000  0.00000  0.00000    7    2     False     False       True
+  zn_step2a_2026_12_24   paa1_h         16/16   0.00000  0.00000  0.00000    1    1     False     False       True
+  zn_step2a_2026_12_24   i3_paa1_m      48/48   0.00000  0.00493  0.00000    9   15     False      True       True
+  zn_step2a_2026_12_24   i3_paa1_h      48/48   0.00000  0.00000  0.00000    1    1     False     False       True
+  zn_step2a_2026_12_24   zn_paa1_m      48/48   0.00000  0.00000  0.00000    3    7     False     False       True
+  zn_step2a_2026_12_24   zn_paa1_h      48/48   0.00632  0.00313  0.00400   17   17     False      True       True
+  zn_step2a_2026_12_24   paa3rr_m       48/48   0.00000  0.00000  0.00000    1    2     False     False       True
+  zn_step2a_2026_12_24   zn_paa3rr_m    48/48   0.00000  0.00000  0.00000    1    5     False     False      False
+  zn_step2d_2026_12_28   paa2r_m        48/48   0.00000  0.00000  0.00000    1    1     False     False       True
+  zn_step2d_2026_12_28   paa2r_h        48/48   0.01811  0.01731  0.01811   15   13     False      True       True
+  zn_step2d_2026_12_28   i3_paa2r_m     48/48   0.00000  0.00952  0.00000   12   17     False      True      False
+  zn_step2d_2026_12_28   i3_paa2r_h     48/48   0.08108  0.00000  0.00000   16    2     False      True      False
+  zn_step2d_2026_12_28   paa3rr_h       48/48   0.00000  0.00000  0.00000    4    3     False     False       True
+  zn_step2d_2026_12_28   i3_paa3rr_m    48/48   0.14544  0.02170  0.05079   20   20      True      True      False
+  zn_step2d_2026_12_28   i3_paa3rr_h    48/48   0.11809  0.00920  0.04445   22   16     False      True      False
+  zn_step2d_2026_12_28   zn_paa2r_m     48/48   0.03605  0.00000  0.00000   22    8     False      True       True
+  zn_step2d_2026_12_28   zn_paa2r_h     48/48   0.00795  0.01643  0.00795   16   22     False      True       True
+  zn_step2d_2026_12_28   zn_paa3rr_h    48/48   0.00429  0.00000  0.00000   21    1     False      True       True
+  zn_step2e_2026_12_28   zn_paa3rr_m    48/48   0.00520  0.00000  0.00000   16    7     False      True       True
+  zn_step2f_2026_12_29   i3_paa2r_m     48/48   0.00000  0.00000  0.00000    1    1     False     False       True
+  zn_step2f_2026_12_29   i3_paa2r_h     48/48   0.04286  0.00926  0.04086   15   24     False      True       True
+  zn_step2f_2026_12_29   i3_paa3rr_m    48/48   0.05639  0.00000  0.03924   13    5     False      True       True
+  zn_step2f_2026_12_29   i3_paa3rr_h    48/48   0.00000  0.00000  0.00000    1    6     False     False       True
+
+  --- zn_day05_2026_12_31.html Verification (SVG, text, H-bonds, Zn-O, embedded ZIP) ---
+  zn_paa1_m (One unit): CN=6 Zn-O(COO-)=[2.0315] Zn-O(w)=[2.121, 2.126, 2.146, 2.153, 2.159]
+    H-bonds (<2.5A): [('water', 'COO-', 1.631, 164.2)]
+  zn_paa2r_m (Two units): CN=6 Zn-O(COO-)=[2.0575] Zn-O(w)=[2.117, 2.13, 2.14, 2.141, 2.147]
+    H-bonds (<2.5A): [('COOH', 'COO-', 1.601, 175.1), ('water', 'COO-', 2.294, 131.5), ('water', 'COO-', 1.843, 154.7)]
+  zn_paa3rr_m (Three units): CN=6 Zn-O(COO-)=[2.05] Zn-O(w)=[2.115, 2.116, 2.141, 2.152, 2.154]
+    H-bonds (<2.5A): [('COOH', 'COOH', 2.316, 74.0), ('COOH', 'COO-', 1.637, 173.9), ('water', 'COOH', 1.861, 172.9), ('water', 'COO-', 1.718, 160.7)]
+  Embedded ZIP: 40745 bytes, 42 files
+  -- ZIP CSV: zn_paa_length_data_2026_12_31/tables/0_structures_list.csv --
+file,description,net_charge,atoms,formula,method,state
+01_PAA1_COOH,"PAA fragment, one unit, -COOH",0,14,C4 H8 O2,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+02_PAA1_COO-,"PAA fragment, one unit, -COO-",-1,13,C4 H7 O2,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+03_PAA2_COOH,"PAA fragment, two units, -COOH",0,23,C7 H12 O4,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+04_PAA2_COO-,"PAA fragment, two units, -COO-",-1,22,C7 H11 O4,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+05_PAA3_COOH,"PAA fragment, three units, -COOH",0,32,C10 H16 O6,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+06_PAA3_COO-,"PAA fragment, three units, -COO-",-1,31,C10 H15 O6,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+07_Zn_5H2O_PAA1_COOH,"Zn2+ with five water molecules and a PAA fragment, one unit, bound through -COOH",2,30,C4 H18 O7 Zn,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+08_Zn_5H2O_PAA1_COO-,"Zn2+ with five water molecules and a PAA fragment, one unit, bound through -COO-",1,29,C4 H17 O7 Zn,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+09_Zn_5H2O_PAA2_COOH,"Zn2+ with five water molecules and a PAA fragment, two units, bound through -COOH",2,39,C7 H22 O9 Zn,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+10_Zn_5H2O_PAA2_COO-,"Zn2+ with five water molecules and a PAA fragment, two units, bound through -COO-",1,38,C7 H21 O9 Zn,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+11_Zn_5H2O_PAA3_COOH,"Zn2+ with five water molecules and a PAA fragment, three units, bound through -COOH",2,48,C10 H26 O11 Zn,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+12_Zn_5H2O_PAA3_COO-,"Zn2+ with five water molecules and a PAA fragment, three units, bound through -COO-",1,47,C10 H25 O11 Zn,"r2SCAN-3c, SMD water, ORCA 6.1.1",final
+13_I3-_PAA1_COOH,"I3- next to a PAA fragment, one unit, -COOH",-1,17,C4 H8 I3 O2,"r2SCAN-3c, SMD18 water, ORCA 6.1.1",final
+14_I3-_PAA1_COO-,"I3- next to a PAA fragment, one unit, -COO-",-2,16,C4 H7 I3 O2,"r2SCAN-3c, SMD18 water, ORCA 6.1.1",final
+15_I3-_PAA2_COOH,"I3- next to a PAA fragment, two units, -COOH",-1,26,C7 H12 I3 O4,"r2SCAN-3c, SMD18 water, ORCA 6.1.1",final
+16_I3-_PAA2_COO-,"I3- next to a PAA fragment, two units, -COO-",-2,25,C7 H11 I3 O4,"r2SCAN-3c, SMD18 water, ORCA 6.1.1",final
+17_I3-_PAA3_COOH,"I3- next to a PAA fragment, three units, -COOH",-1,35,C10 H16 I3 O6,"r2SCAN-3c, SMD18 water, ORCA 6.1.1",final
+18_I3-_PAA3_COO-,"I3- next to a PAA fragment, three units, -COO-",-2,34,C10 H15 I3 O6,"r2SCAN-3c, SMD18 water, ORCA 6.1.1",final
+  -- ZIP CSV: zn_paa_length_data_2026_12_31/tables/1_values_by_length.csv --
+PAA_length,PAA_form,exchange_dE_eV,exchange_dG_eV,I3_binding_dE_eV,difference_between_two_searches_PAA_eV,difference_between_two_searches_Zn_eV,difference_between_two_searches_I3_eV,note
+one unit,-COOH,-0.100,0.147,-0.169,0.000,0.000,0.013,
+one unit,-COO-,-0.667,-0.449,-0.069,0.000,0.000,0.011,
+two units,-COOH,-0.263,0.102,-0.209,0.000,0.015,0.058,a lower shape may exist for the I3 pair
+two units,-COO-,-0.553,-0.215,-0.145,0.000,0.003,0.007,
+three units,-COOH,-0.427,0.060,-0.211,0.017,0.030,0.030,
+three units,-COO-,-0.590,-0.282,-0.223,0.022,0.068,0.047,a lower shape may exist for the I3 pair
+  -- ZIP CSV: zn_paa_length_data_2026_12_31/tables/2_change_from_two_to_three_units.csv --
+quantity,change_eV,threshold_eV,within_threshold
+"exchange free energy, -COOH",-0.042,0.05,yes
+"exchange free energy, -COO-",-0.067,0.05,no
+"exchange free energy, -COO- minus -COOH",-0.024,0.05,yes
+"I3- binding energy, -COOH",-0.002,0.05,yes
+"I3- binding energy, -COO-",-0.078,0.05,no
+  -- ZIP CSV: zn_paa_length_data_2026_12_31/tables/3_Zn_O_distances.csv --
+file,Zn_O_PAA_Angstrom,Zn_O_water1_Angstrom,Zn_O_water2_Angstrom,Zn_O_water3_Angstrom,Zn_O_water4_Angstrom,Zn_O_water5_Angstrom,Zn_O_water6_Angstrom
+07_Zn_5H2O_PAA1_COOH,2.104,2.096,2.101,2.112,2.112,2.154,
+08_Zn_5H2O_PAA1_COO-,2.031,2.121,2.126,2.146,2.153,2.159,
+09_Zn_5H2O_PAA2_COOH,2.115,2.101,2.101,2.110,2.113,2.164,
+10_Zn_5H2O_PAA2_COO-,2.058,2.117,2.130,2.140,2.141,2.147,
+11_Zn_5H2O_PAA3_COOH,2.128,2.087,2.090,2.117,2.120,2.169,
+12_Zn_5H2O_PAA3_COO-,2.050,2.115,2.116,2.141,2.152,2.154,
+  -- ZIP CSV: zn_paa_length_data_2026_12_31/tables/4_hydrogen_bonds.csv --
+file,donor,acceptor,H_O_distance_Angstrom
+04_PAA2_COO-,-COOH,-COO-,1.38
+06_PAA3_COO-,-COOH,-COO-,1.46
+06_PAA3_COO-,-COOH,-COO-,1.53
+07_Zn_5H2O_PAA1_COOH,-COOH,water,1.78
+08_Zn_5H2O_PAA1_COO-,water,-COO-,1.63
+09_Zn_5H2O_PAA2_COOH,-COOH,water,1.77
+09_Zn_5H2O_PAA2_COOH,water,-COOH,1.78
+10_Zn_5H2O_PAA2_COO-,-COOH,-COO- (O bound to Zn2+),1.60
+10_Zn_5H2O_PAA2_COO-,water,-COO-,1.84
+11_Zn_5H2O_PAA3_COOH,-COOH,water,1.75
+11_Zn_5H2O_PAA3_COOH,water,-COOH,1.79
+11_Zn_5H2O_PAA3_COOH,water,-COOH,1.80
+12_Zn_5H2O_PAA3_COO-,-COOH,-COO- (O bound to Zn2+),1.64
+12_Zn_5H2O_PAA3_COO-,water,-COO-,1.72
+12_Zn_5H2O_PAA3_COO-,water,-COOH,1.86
+16_I3-_PAA2_COO-,-COOH,-COO-,1.40
+18_I3-_PAA3_COO-,-COOH,-COO-,1.46
+18_I3-_PAA3_COO-,-COOH,-COO-,1.52
+  ZIP XYZ vs raw chosen _final.xyz: 18 checked, mismatches=0 (max_d=8.38e-09 A)
+  Figure 1 SVG 1->2 rings vs raw: [(-0.0447, -0.0448, 0.0001), (0.234, 0.2339, 0.0), (0.2789, 0.2788, 0.0001), (-0.0402, -0.04, 0.0001), (-0.0768, -0.0769, 0.0001)]
+  Figure 1 SVG 2->3 dots  vs raw: [(-0.0422, -0.0423, 0.0001), (-0.0667, -0.0667, 0.0), (-0.0244, -0.0244, 0.0001), (-0.0026, -0.0025, 0.0001), (-0.0779, -0.0779, 0.0)]
+
+==========================================================================================
+[3] READING B — STEP 3a SULFATE CHECK (raw replay of zn_step3a_2026_12_28)
+==========================================================================================
+  Receipt vs raw .out.xz mismatches in Step 3a: 0
+  Non-trivial symmetry-number corrections (sn != 1) in Step 3a: 1
+   SROT: zn_step3a_2026_12_28/so4__A1_fq srot=0.00966956 srot1=0.01201576 delta=-0.063843 eV
+
+  --- Cross-machine check: kgy partial cell_w5 vs ibba complete cell_w5 ---
+  cell_w5__A2_fq: kgy_ok=True ibba_ok=True dE=2.870838947760247e-07 eV dG=-1.3877796339448554e-05 eV
+  cell_w5__A19_fq: kgy_ok=False ibba_ok=True dE=None eV dG=None eV
+  cell_w5__A2_opt: kgy_ok=True ibba_ok=True dE=-1.452298027004024e-06 eV dG=None eV
+
+  --- Step 3a Species Replay vs Published JSON ---
+  so4_w5       pick=A3 (fq) E=-2860.7187976380 G=-2860.62312093 vmin= 34.07 w=0.000000 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  so4          pick=A1 (fq) E= -699.3321244540 G= -699.34522695 vmin=404.66 w=0.000000 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  so4_w6x      pick=A5 (fq) E=-2937.1571689382 G=-2937.03960198 vmin= 40.96 w=0.000208 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  so4_w5_out1  pick=A12(fq) E=-2937.1630175566 G=-2937.04428310 vmin= 41.53 w=0.011251 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  coo_aq2      pick=B1 (fq) E= -460.0843723759 G= -459.97084391 vmin= 26.59 w=0.004162 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  coo_w6x      pick=A1 (pf) E=-2545.0220813291 G=-2544.81636477 vmin= 19.23 w=0.000000 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+      pushes={'fq A1': '허수 모드 -196.6 cm⁻¹'} drops={}
+  coo_w5_out1  pick=B4 (fq) E=-2545.0266810983 G=-2544.82219901 vmin= 31.61 w=0.012210 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  cell_w5      pick=A2 (fq) E=-3537.7650255488 G=-3537.27909166 vmin= 23.85 w=0.000000 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+  cell         pick=A1 (fq) E=-1376.3911904429 G=-1376.02366496 vmin= 15.62 w=0.015608 ties=1 match(tag/E/G/w/rz/hy/sel)=True/True/True/True/True/True/True
+
+  --- Verify coo_w6x__A1 pushed geometry used for pf, rz, hy ---
+  coo_w6x__A1_pf_start.xyz: max_dist_to_opt=0.037320 A, max_dist_to_po=0.000000 A
+  coo_w6x__A1_rz_start.xyz: max_dist_to_opt=0.037320 A, max_dist_to_po=0.000000 A
+  coo_w6x__A1_hy_start.xyz: max_dist_to_opt=0.037320 A, max_dist_to_po=0.000000 A
+
+  --- CRITICAL Rule 13 H-bond check on so4_w6x and coo_w6x (all freq AND all opt) ---
+  Species: so4_w6x (n_freq=8)
+    A5   (fq) G=-2937.03960198 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.618A max_ang=178.9° pass130=True pass150=True
+    B1   (fq) G=-2937.03959435 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.625A max_ang=179.2° pass130=True pass150=True
+    A10  (fq) G=-2937.03952401 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.616A max_ang=178.6° pass130=True pass150=True
+    A2   (fq) G=-2937.03843573 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.631A max_ang=178.8° pass130=True pass150=True
+    A8   (fq) G=-2937.03816715 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.618A max_ang=178.7° pass130=True pass150=True
+    A1   (fq) G=-2937.03809736 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.624A max_ang=178.9° pass130=True pass150=True
+    A3   (fq) G=-2937.03798230 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.626A max_ang=178.8° pass130=True pass150=True
+    B4   (fq) G=-2937.02694086 n(<=2.5A)=3 n(>130°)=3 n(>150°)=2 min_d=1.704A max_ang=160.0° pass130=True pass150=True
+    Summary calc={'본_것': 8, '수소_결합이_있는_것': 8, '뺀_것': [], '답이_바뀌었나': False, '더_곧은_각에서도_같은_답': True, '더_곧은_각의_남은_것': 8}
+    Summary pub ={'본_것': 8, '수소_결합이_있는_것': 8, '뺀_것': [], '답이_바뀌었나': False, '더_곧은_각에서도_같은_답': True, '더_곧은_각의_남은_것': 8}  MATCH=True
+  Species: coo_w6x (n_freq=10)
+    A1   (pf) G=-2544.81636477 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.595A max_ang=175.2° pass130=True pass150=True
+    A10  (fq) G=-2544.81516922 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.587A max_ang=175.1° pass130=True pass150=True
+    A14  (fq) G=-2544.81499131 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.604A max_ang=175.3° pass130=True pass150=True
+    A3   (fq) G=-2544.81482803 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.596A max_ang=175.6° pass130=True pass150=True
+    A5   (fq) G=-2544.81468939 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.594A max_ang=175.1° pass130=True pass150=True
+    B4   (fq) G=-2544.81431062 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.603A max_ang=175.7° pass130=True pass150=True
+    A6   (fq) G=-2544.81415505 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.604A max_ang=175.1° pass130=True pass150=True
+    B7   (fq) G=-2544.81399268 n(<=2.5A)=3 n(>130°)=3 n(>150°)=3 min_d=1.598A max_ang=174.9° pass130=True pass150=True
+    A4   (fq) G=-2544.80840255 n(<=2.5A)=3 n(>130°)=3 n(>150°)=2 min_d=1.752A max_ang=153.6° pass130=True pass150=True
+    A2   (fq) G=-2544.80710354 n(<=2.5A)=3 n(>130°)=3 n(>150°)=1 min_d=1.645A max_ang=160.5° pass130=True pass150=True
+    Summary calc={'본_것': 10, '수소_결합이_있는_것': 10, '뺀_것': [], '답이_바뀌었나': False, '더_곧은_각에서도_같은_답': True, '더_곧은_각의_남은_것': 10}
+    Summary pub ={'본_것': 10, '수소_결합이_있는_것': 10, '뺀_것': [], '답이_바뀌었나': False, '더_곧은_각에서도_같은_답': True, '더_곧은_각의_남은_것': 10}  MATCH=True
+
+  --- Rule 22 (shortlist_check) & xTB rank on Step 3a ---
+  Species          nSP   A_miss   B_miss  AB_miss  rkA  rkB  R22>0.05  rk>12
+  so4_w5        41/41   0.00000  0.00000  0.00000    3   10     False  False
+  so4            2/2    0.00000  0.00000  0.00000    1    1     False  False
+  so4_w6x       48/48   0.00000  0.00000  0.00000   10    7     False  False
+  so4_w5_out1   48/48   0.02872  0.00487  0.00487   18   13     False   True
+  coo_aq2       48/48   0.00000  0.00000  0.00000   10   11     False  False
+  coo_w6x       48/48   0.00575  0.00000  0.00575   14    9     False   True
+  coo_w5_out1   48/48   0.00000  0.00000  0.00000    1    5     False  False
+  cell_w5       48/48   0.03518  0.00000  0.03518   19    2     False   True
+  cell          48/48   0.00000  0.00000  0.00000    1    6     False  False
+
+  --- Step 3a 값_Eh Verification ---
+  h2o          match=True
+  w6           match=True
+  coo_w5       match=True
+  coo          match=True
+  so4_w5       match=True
+  so4          match=True
+  so4_w6x      match=True
+  so4_w5_out1  match=True
+  coo_aq2      match=True
+  coo_w6x      match=True
+  coo_w5_out1  match=True
+  cell_w5      match=True
+  cell         match=True
+
+  --- Step 3a 8 Reaction Rows (code STD vs exact STD vs published JSON) ---
+  [0] so4 pair (out1)  E=-0.159149 G=-0.127380 (exactStd=-0.127380) rz=-0.074073 hy= -0.197878 W=0.011253 maxDiff=0.00e+00
+  [1] so4 pair (+h2o)  E=+0.204543 G=-0.129306 (exactStd=-0.129143) rz=+0.280031 hy=  0.193196 W=0.000208 maxDiff=0.00e+00
+  [2] so4 exchange     E=-0.878060 G=-0.626879 (exactStd=-0.626862) rz=-0.732768 hy= -0.948562 W=0.000000 maxDiff=0.00e+00
+  [3] coo pair (out1)  E=-0.125166 G=-0.158758 (exactStd=-0.158758) rz=-0.098404 hy= -0.142377 W=0.012210 maxDiff=0.00e+00
+  [4] coo pair (+h2o)  E=+0.215994 G=-0.168140 (exactStd=-0.167977) rz=+0.243916 hy=  0.222689 W=0.000000 maxDiff=0.00e+00
+  [5] coo exchange     E=-0.666745 G=-0.448900 (exactStd=-0.448883) rz=-0.577945 hy=      None W=0.000000 maxDiff=0.00e+00
+  [6] coo aq2 exch     E=-0.169275 G=-0.491880 (exactStd=-0.491537) rz=-0.080476 hy= -0.152166 W=0.004162 maxDiff=0.00e+00
+  [7] cell exchange    E=-0.528718 G=-0.015513 (exactStd=-0.015496) rz=-0.541929 hy= -0.586649 W=0.015608 maxDiff=0.00e+00
+
+  --- Sulfate Check (Rule 14) ---
+  ΔG(so4_w6x -> so4_w5_out1) = -0.1273797644 eV
+  Raman EXP: code=+0.006200 eV, exact -kT ln(44/56)=+0.00619608 eV
+  d (code)  = -0.1335797644 eV (pub=-0.1335797644, diff=0.00e+00)
+  d (exact) = -0.1335758396 eV
+  W         = 0.0112527353 eV (pub=0.0112527353, diff=0.00e+00)
+  |d| + W   = 0.1448324997 eV (vs 0.10)
+  |d| - W   = 0.1223270291 eV (vs 0.10)
+  Verdict   = 어긋난다 (pub=어긋난다)
+  Shift ends= [0.14483249971338416, 0.12232702905352252] (pub=[0.14483249971338416, 0.12232702905352252])
+
+  --- –COO⁻ vs SO₄²⁻ Comparison ---
+  E        calc=+0.0339829164 pub=+0.0339829164 diff=0.00e+00
+  G        calc=-0.0313779937 pub=-0.0313779937 diff=0.00e+00
+  반지름E     calc=-0.0243309714 pub=-0.0243309714 diff=0.00e+00
+  혼성E      calc=+0.0555011419 pub=+0.0555011419 diff=0.00e+00
+  폭        calc=+0.0166046775 pub=+0.0166046775 diff=0.00e+00
+  Zn 2.10 A shifts (-0.38, 0, +0.38): [-0.4114, -0.0314, 0.3486]
+  Zn 1.39 A shifts (-0.30, 0, +0.30): [-0.3897, -0.0897, 0.2103]
+  Sulfate shifts (±0.1448, ±0.1223): [0.1135, -0.1762, 0.0909, -0.1537]
+
+  --- Sensitivity check: Step 0 w6 vs Step 4 w6 in Step 3a exchange rows ---
+  Step0 w6 - Step4 w6: dE=+0.002261 eV, dG=-0.031559 eV
+  Note: subtracting w6 in exchange means Step0 w6 shifts exchange ΔG by +0.031559 eV vs Step4 w6.
+  In pair reactions (so4_w6x->so4_w5_out1, coo_w6x->coo_w5_out1) and binder differences: w6 cancels identically (0.0 eV).

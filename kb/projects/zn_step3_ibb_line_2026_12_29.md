@@ -42,7 +42,7 @@ evidenceScope: single-source
 꺼졌거나 시간 한도에 걸린 뒤 이어 돌릴 때도 **같은 줄**이에요. 큐에 있는 잡은 또 내지 않고, 끝난 계산은 다시 안 돌아요.
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn3_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3_ibb.sh > $F && echo "2c93e76aa8253fb9a7ace1f40a1f3b10c2765a016be8273efb640bbaa830a5ea  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/zn3_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/zn/zn3_ibb.sh > $F && echo "ba65b9c3bde1c0044b4105add07881e0b1c038f9b8f3d50bcdf46b0bc9301709  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (다른 잡은 건드리지 않았다)"
 ```
 
 ## 보는 줄

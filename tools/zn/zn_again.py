@@ -263,12 +263,27 @@ def allowed(need=(AMEND,)):
     return " · ".join(need)
 
 
-def verdict(folder=None):
-    """저장소의 가장 새 사슬 길이 판독 — '사슬 4 를 더한다' 가 아니면 거부. 3 → 4 까지 읽었으면 사슬 4 의 세트는 더 필요 없다."""
-    fs = sorted(glob.glob(os.path.join(folder or os.path.join(F.Z.REPO, "db/properties"), "zn_step2_chain_reading_*.json"))); d = F.load(fs[-1]) if fs else {}
-    if not d.get("말", "").startswith(SAID) or not d.get("확정") or "변화_3→4_eV" in d:
-        raise Refuse(f"사슬 길이의 판독이 '{SAID}' 가 아니다 ({os.path.basename(fs[-1]) + ': ' + d.get('말', '말이 없다') if fs else '판독이 없다'})")
-    return os.path.basename(fs[-1])
+def rules():
+    """개정 10 의 규칙 (zn_rules.py) — 고친 사본에서는 이 파일 옆에, 저장소에서는 lines/am10 에 있다. 그 파일 하나만 불러온다 (그 폴더의 다른 도구가 끼어들지 않게)."""
+    import importlib.util
+    for p in (os.path.join(HERE, "zn_rules.py"), os.path.join(HERE, "lines", "am10", "zn_rules.py")):
+        if os.path.exists(p):
+            s = importlib.util.spec_from_file_location("zn_rules", p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+    raise Refuse("개정 10 의 규칙 (zn_rules.py) 이 없다")
+
+
+def verdict():
+    """저장소에서 지금 받을 수 있는 가장 새 사슬 길이의 확정 기록 — '사슬 4 를 더한다' 가 아니면 거부. 3 → 4 까지 읽었으면 사슬 4 의 세트는 더 필요 없다."""
+    Q, repo = rules(), F.Z.REPO; p, skip = Q.newest("zn_step2_chain_reading_", repo) if os.path.isdir(os.path.join(repo, "db/properties")) else (None, [])
+    if not p:
+        raise Refuse("지금 받을 수 있는 사슬 길이의 판독이 없다" + (f" ({' · '.join(skip)})" if skip else ""))
+    try:
+        d = Q.accept(os.path.join(repo, p), "2 단계 — 사슬 길이", repo)
+    except Q.Refuse as x:
+        raise Refuse(str(x))
+    if not d.get("말", "").startswith(SAID) or "변화_3→4_eV" in d:
+        raise Refuse(f"사슬 길이의 판독이 '{SAID}' 가 아니다 ({os.path.basename(p)}: {d.get('말', '말이 없다')})")
+    return os.path.basename(p)
 
 
 def told(r):
@@ -483,9 +498,12 @@ if "--opt" in a:
                         b0 = body(S.n_atoms(S.parse_name(bare(sp)))); os.makedirs(os.path.join(O4, sp)); rr = [{"batch": b, "k": k, "e": -10.0 - k * 0.01, "s": -5.0, "atoms": S.put_i3([(e, list(p)) for e, p in b0], random.Random(100 * (b == "B") + k)), "ver": "v", "state": "i3"} for b in "AB" for k in range(4)]
                         open(os.path.join(O4, sp, "ROWS.jsonl"), "w").write("\n".join(json.dumps(z, ensure_ascii=False) for z in [{"종": sp, "이완": S.RELAX, "점수": S.SCORE, "xtb": sha}] + rr) + "\n")
                     search(x, O4, [], N4, list(FOUR), 2); H = lambda k: os.path.join(t, k, "zn_step2h_2099_01_01"); P4 = os.path.join(t, "repo4", "db/properties"); os.makedirs(P4); keep_r, F.Z.REPO = F.Z.REPO, os.path.join(t, "repo4"); os.makedirs(os.path.join(t, "h")); buf = io.StringIO()
-                    rd = lambda n, **k: F.dump(os.path.join(P4, f"zn_step2_chain_reading_{n}.json"), k); go = lambda where: on_set(["build", H(where), "--search", N4]); no = [refuses(lambda: go("x0"), "판독이 없다")]
-                    rd("2099_01_01", 말="사슬 3 으로 굳힌다", 확정={"규칙": "x"}); no.append(refuses(lambda: go("x1"), "굳힌다")); rd("2099_01_02", 말=SAID + " — 문턱"); no.append(refuses(lambda: go("x2"), "2099_01_02")); rd("2099_01_03", 말=SAID, 확정={"규칙": "x"}, **{"변화_3→4_eV": {}}); no.append(refuses(lambda: go("x3"), "2099_01_03")); rd("2099_01_04", 말=SAID + " — 문턱", 확정={"규칙": "x"})
-                    chk(all(no) and not any(os.path.exists(H(f"x{i}")) for i in range(4)), f"⛔음성: 사슬 길이의 판독이 없거나 · 굳었거나 · 확정이 아니거나 · 3 → 4 까지 읽었으면 사슬 4 의 세트를 짓지 않는다 ({no})")
+                    QR = rules(); os.makedirs(os.path.join(t, "repo4/db/inputs/zn_x")); open(os.path.join(t, "repo4/db/inputs/zn_x/SHA256SUMS"), "w").write("x"); K2 = "2 단계 — 사슬 길이"; seal_ = {"zn_x": QR.seal_of("zn_x", os.path.join(t, "repo4"))}
+                    rd = lambda n, shut=True, kind=K2, bend=lambda d: d, **k: F.dump(os.path.join(P4, f"zn_step2_chain_reading_{n}.json"), bend(QR.close(k, kind, seal_)) if shut else k); go = lambda where: on_set(["build", H(where), "--search", N4]); no = [refuses(lambda: go("x0"), "판독이 없다")]
+                    rd("2099_01_01", False, 말=SAID + " — 문턱", 확정={"규칙": "x"}); no.append(refuses(lambda: go("x1"), "판독이 없다")); rd("2099_01_01", kind="다른 판독", 말=SAID + " — 문턱"); no.append(refuses(lambda: go("x1"), "다른 판독"))
+                    rd("2099_01_01", bend=lambda d: {**d, "말": SAID + " — 고쳤다"}, 말="사슬 3 으로 굳힌다"); no.append(refuses(lambda: go("x1"), "지문이 다르다")); rd("2099_01_01", 말="사슬 3 으로 굳힌다"); no.append(refuses(lambda: go("x1"), "굳힌다")); rd("2099_01_02", False, 말=SAID + " — 문턱"); no.append(refuses(lambda: go("x2"), "2099_01_01"))
+                    rd("2099_01_03", 말=SAID, **{"변화_3→4_eV": {}}); no.append(refuses(lambda: go("x3"), "2099_01_03")); rd("2099_01_04", 말=SAID + " — 문턱"); rd("2099_01_05", False, 말="사슬 3 으로 굳힌다", 무효={"까닭": "덜 끝났다"})
+                    chk(all(no) and not any(os.path.exists(H(f"x{i}")) for i in range(4)), f"⛔음성: 사슬 길이의 판독이 없거나 · 굳었거나 · 확정이 아니거나 (꼴만 흉내 냈거나 · 다른 판독이거나 · 뒤에 손댔거나) · 3 → 4 까지 읽었으면 사슬 4 의 세트를 짓지 않는다 ({no})")
                     with contextlib.redirect_stdout(buf):
                         rc4 = go("h")
                     s4 = F.check(H("h"))[0] if rc4 == 0 else []; chk(rc4 == 0 and [(z["name"], z["K"], z["mode"], z["env"]) for z in s4] == [(n, 8, "both", "smd18") for n in FOUR] and "2099_01_04.json" in buf.getvalue() and "봉인" in buf.getvalue(), "사슬 4: 가장 새 판독이 '사슬 4 를 더한다' 면 두 종 · 두 배 · 두 고르기 · 요오드 용매로 봉인하고, 어느 판독으로 지었는지 말한다")

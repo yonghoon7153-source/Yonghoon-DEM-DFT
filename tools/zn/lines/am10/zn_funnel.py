@@ -6,7 +6,7 @@
   python3 tools/zn/zn_funnel.py check  <세트> [--approved]                봉인 · 규칙 · 구조 대조 (--approved: 카드와 개정 1 의 비준까지)
   python3 tools/zn/zn_funnel.py run    <세트> --work W --orca /절대/orca [--species 종…] [--cap_h 시간] [--np_cap 12] [--min_np 4] [--retry] [--past_check]
   python3 tools/zn/zn_funnel.py status <세트> --work W                    감시 화면 (영수증만 읽는다)
-  python3 tools/zn/zn_funnel.py read   <세트> --work W… [--json F]        종마다 고른 것 · 묶음의 최저 · 훑기 폭 · 두 규칙의 비교 (출력을 다시 읽는다 · 올린 사본도 된다 · 기계가 둘이면 폴더 둘)
+  python3 tools/zn/zn_funnel.py read   <세트> --work W… [--json F] [--show]   종마다 고른 것 · 묶음의 최저 · 훑기 폭 · 두 규칙의 비교 (출력을 다시 읽는다 · 올린 사본도 된다 · 기계가 둘이면 폴더 둘). 화면에는 다 끝났는지만 찍고, 이름표와 폭은 --show 일 때만
   python3 tools/zn/zn_funnel.py --selftest
 
 차례 (종마다 · 규칙 = RULE = 카드 개정 1 · 훑기의 시작 수와 넘기는 수도 여기 든다): ① 시작 구조 전부를 r2SCAN-3c · 물속 단일점으로 다시 세운다 ② 묶음마다 그 최저에서 sp_window 안의 것을 낮은 차례로 이완한다 (적어도 opt_min · 많아야 opt_max ·
@@ -52,9 +52,14 @@ CHANGED = "출력 파일이 영수증을 쓴 뒤 바뀌었다"                  
 _parse = Z.parse_out
 
 
+LAST = {}                                              # 바로 앞에 읽은 출력 (좌표 · 반지름) — 읽을 때의 더 깐깐한 확인 (Funnel.strict) 이 쓴다
+
+
 def parse_any(text):
-    """이완 낱말이 없는 입력 (단일점 · 진동만) 에는 수렴 줄 · 정류점 줄이 없다 → 마지막 에너지 · 마지막 좌표를 그 잡의 값으로 읽는다. 이완 잡은 그대로."""
-    p = _parse(text)
+    """이완 낱말이 없는 입력 (단일점 · 진동만) 에는 수렴 줄 · 정류점 줄이 없다 → 마지막 에너지 · 마지막 좌표를 그 잡의 값으로 읽는다. 이완 잡은 그대로. 한 파일에 실행이 둘이거나 끝 표시 뒤에 셈이 더 있으면 정상 종료로 보지 않는다."""
+    p = LAST["p"] = _parse(text); stop = "****ORCA TERMINATED NORMALLY****"
+    if p["normal"] and (text.count(stop) != 1 or len(re.findall(r"^\s*INPUT FILE\s*$", text, re.M)) != 1 or "FINAL SINGLE POINT ENERGY" in text[text.index(stop):]):
+        p["normal"] = False
     bang = next((x for x in p["echo"] or [] if x.startswith("!")), "")
     if bang and "opt" not in bang.lower() and p["normal"]:
         fs = re.findall(r"FINAL SINGLE POINT ENERGY\s+-?\d+\.\d+([^\n]*)", text)
@@ -193,7 +198,7 @@ def plan(s, R, G, start):
         if r is not None and not r["ok"]:
             drop["opt R1"] = " · ".join(r["why"])
         rec["답"] = {"이름표": "R1", "E": r["E"], "G": None} if r is not None and r["ok"] else None
-        rec["값"] = {"R1": {"잡": "opt", "E": r["E"], "G": None}} if rec["답"] else {}      # 개정 10: 판독 도구가 구조마다의 값을 본다
+        rec.update(값={"R1": {"잡": "opt", "E": r["E"], "G": None}} if rec["답"] else {}, 남은_구조={"R1": "R1"} if rec["답"] else {})      # 개정 10: 판독 도구가 구조마다의 값을 본다
         return ([("opt", "R1")] if r is None else []), rec
     mine = {}                                           # 묶음 → {구조: xTB 순위} · 다른 묶음과 같은 구조는 그쪽 이름표로 (한 번만 돌린다)
     for t in s["tags"]:
@@ -263,8 +268,9 @@ def plan(s, R, G, start):
         return need, rec
     val = {x: v for x, (_, v) in got.items() if v}
     rec["단일점_최저의_xTB_순위"] = first
-    rec["답"] = min(val.values(), key=lambda v: v["G"], default=None)
+    rec["답"] = min(val.values(), key=lambda v: (v["G"], v["E"], v["이름표"]), default=None)      # 규칙 8: G 가 똑같으면 E · 이름의 차례
     rec["값"] = {x: {"잡": v["잡"], "E": v["E"], "G": v["G"]} for x, v in val.items()}      # 개정 10: 진동까지 낸 구조마다의 값 (폭 · 같은 값 · 다른 고르기)
+    rec["남은_구조"] = dict(rep)                          # 이완이 끝나고 꼴이 그대로인 구조 → 같은 것으로 모은 대표. 나머지는 버린_것 에 까닭이 있다 (둘 다 아니면 판독이 멈춘다)
     for rule in dict.fromkeys(r for r, _ in take):
         low = {b: min((val[x]["G"] for x in freq[rule, b] if x in val), default=None) for b in mine}
         ab = [g for g in low.values() if g is not None]
@@ -325,7 +331,7 @@ class Funnel(Z.Runner):
     """zn_orca.Runner 의 잡 하나 돌리기 · 잠금 · 신호를 그대로 쓰고, 봉인 확인과 차례만 바꾼다. look: None = 돌리기 · 'read' = 출력을 다시 읽기 · 'fast' = 영수증만."""
     def __init__(self, root, work, orca="", cap=12, retry=False, min_np=4, look=None):
         self.set, self.work, self.cap, self.retry, self.min_np, self.look, self.numhess = root, work, cap, retry, min_np, look, "none"
-        self.orca, self.child, self.cur, self.rows = orca, None, None, {}
+        self.orca, self.child, self.cur, self.rows, self.odd = orca, None, None, {}, {}
         self.species, self.seal = (load(os.path.join(root, "FUNNEL.json"))["species"], None) if look == "fast" else check(root)
         if look:                                        # 읽을 때는 입력을 새로 지어 견준다 (작업 폴더를 안 건드린다)
             self.tmp = tempfile.TemporaryDirectory(prefix="zn_funnel_"); self.root = self.tmp.name
@@ -376,6 +382,22 @@ class Funnel(Z.Runner):
         raw, up = ({ln[66:]: ln[:64] for ln in open(p, encoding="utf-8").read().splitlines()} if os.path.exists(p) else {} for p in P)
         return raw.get(f) == rec["out_sha256"] and up.get(f) == Z.sha(os.path.join(self.work, f))
 
+    def strict(self, env, kind, n, rec):
+        """읽을 때만 — 영수증에 출력의 지문이 있나 · 끝 구조의 파일이 영수증의 지문과 출력의 마지막 좌표 둘 다와 같나 · 용매 모형의 반지름이 출력에 찍혔나 (env = 그 잡의 용매 — 종의 것이 아니라 잡의 것이다: 물속 종에도 기체 단일점이 있다). → 어긋난 까닭들."""
+        p, f, why = LAST.get("p") or {}, os.path.join(self.work, n, n + "_final.xyz"), []
+        if not rec.get("out_sha256"):
+            why.append("영수증에 출력의 지문이 없다")
+        if kind in ("opt", "po"):
+            a, g = read_xyz(f) if os.path.exists(f) else None, p.get("geom")
+            if a is None or rec.get("final_xyz_sha256") != Z.sha(f):
+                why.append("끝 구조의 파일이 없거나 영수증의 지문과 다르다")
+            elif not g or [e for e, _ in a] != [e for e, _ in g] or max(dist(x, y) for (_, x), (_, y) in zip(a, g)) > 2e-3:
+                why.append("끝 구조의 파일이 출력의 마지막 좌표와 다르다")
+        have, need = p.get("radii") or {}, {e for e, _ in (p.get("geom") or p.get("geom_last") or [])} & ({"O", "I"} if env.startswith("smd18") else {"O"} if env.startswith("smd") else set())
+        if any(have.get(e) is None for e in need):
+            why.append("용매 모형의 반지름이 출력에 안 찍혔다")
+        return why
+
     def row(self, s, kind, tag):
         """끝난 잡의 판독 줄. 아직이거나 계산이 안 된 것 (SOFT 밖의 까닭) 이면 None — 그 자리에서 멈춘다."""
         n = f"{s['name']}__{tag}_{kind}"
@@ -386,9 +408,13 @@ class Funnel(Z.Runner):
             if self.look == "fast":
                 r = dict(rec.get("summary") or {}, ok=st == "done", why=rec.get("why") or [], code=rec.get("code"))
             else:
-                r = Z.read_job(self.root, self.work, self.prepare(s, kind, tag))
+                j = self.prepare(s, kind, tag); r = Z.read_job(self.root, self.work, j)
                 if CHANGED in r["why"] and self.same_output(n, rec):
                     r["why"].remove(CHANGED); r.update(ok=not r["why"], code=rec.get("code"))
+                if r["ok"] and (odd := self.strict(j["env"], kind, n, rec)):
+                    r.update(ok=False, code="tampered", why=odd)
+                if not r["ok"] and r["code"] not in SOFT:
+                    self.odd[n] = " · ".join(r["why"])
             if not r["ok"] and r["code"] not in SOFT:
                 return None
             self.rows[n] = r
@@ -512,8 +538,8 @@ def read(root, works):
         own = [f for f in F if any(n.startswith(s["name"] + "__") for n in os.listdir(f.work))]
         if len(own) > 1:
             raise Refuse(f"{s['name']} 이 두 폴더에 다 있다 — 어느 쪽인지 정한 뒤 읽는다")
-        nxt, rec = (own or F)[0].plan(s)
-        out.append(dict(rec, 남은_잡=[f"{t} {KIND[k][1]}" for k, t in nxt]))
+        f = (own or F)[0]; nxt, rec = f.plan(s)
+        out.append(dict(rec, 남은_잡=[f"{t} {KIND[k][1]}" for k, t in nxt], **({"못_읽은_것": odd} if (odd := {n: x for n, x in f.odd.items() if n.startswith(s["name"] + "__")}) else {})))
     return out, F[0].seal
 
 
@@ -550,6 +576,9 @@ def selftest():
     head = lambda bang: f"Program Version 6.1.1\nINPUT FILE\n|  1> # x\n|  2> ! r2SCAN-3c {bang}\n|  3>   ****END OF INPUT****\nFINAL SINGLE POINT ENERGY      -10.5\n"
     end = "****ORCA TERMINATED NORMALLY****\n"
     a, b, c = parse_any(head("TightSCF SMD(WATER)") + end), parse_any(head("TightSCF TightOpt") + end), parse_any(head("TightSCF"))
+    x2, x3 = head("TightSCF SMD(WATER)") + end + head("TightSCF SMD(WATER)") + end, head("TightSCF SMD(WATER)") + end + "FINAL SINGLE POINT ENERGY      -11.5\n"
+    x4, x5 = head("TightSCF SMD(WATER)") + end + "again\n" + end, head("TightSCF SMD(WATER)") + head("TightSCF SMD(WATER)") + end      # 끝 표시만 둘 · 끊긴 실행 뒤에 다시 돈 것
+    chk(not any(parse_any(x)["normal"] or parse_any(x)["converged"] for x in (x2, x3, x4, x5)) and a["normal"], "⛔음성: 한 파일에 실행이 둘이거나 끝 표시 뒤에 셈이 더 있으면 그 출력을 안 쓴다")
     chk(a["converged"] and a["E"] == -10.5 and not b["converged"] and b["E"] is None and not c["converged"] and c["E"] is None, "판독: 단일점은 마지막 에너지를 쓴다 · ⛔음성: 수렴 줄 없는 이완 · 정상 종료 줄 없는 단일점은 안 쓴다")
     mol = S.fake_ligand(None, 1)
     zn6 = S.put_zn(mol, random.Random(3))
@@ -600,6 +629,9 @@ def selftest():
     chk(did(d, "opt") == "A1 A2 A3 A4 B1 B2" and did(d, "fq") == "A1 A2 B1", "진동: 셋이 0.05 eV 안이어도 둘까지")
     d, r = sim(spec(), near, opt={"A1": 0.02, "A2": 0.0, "B1": 0.1, "B2": 0.5}, g={"A1": -0.3, "A2": 0.0, "B1": -0.2})
     chk(r["답"]["이름표"] == "A1" and abs(r["고른_것"]["줄임"]["훑기_폭_eV"] - 0.1) < 1e-9, "고르기는 자유 에너지로 (에너지의 둘째가 이길 수 있다)")
+    d, r = sim(spec(), near, opt={"A1": 0.02, "A2": 0.0, "B1": 0.1, "B2": 0.5}, g={"A1": -0.3, "A2": -0.3, "B1": -0.2}); d2, r2 = sim(spec(), two([0.0, 0.01, 2, 3, 4], [0.0, 1, 2, 3, 4]), opt={"A1": 0.02, "A2": 0.02 + 1e-4, "B1": 0.1, "B2": 0.5}, g={"A1": -0.3, "A2": -0.3, "B1": -0.2})
+    r3 = sim(spec(), far, opt={"A1": 0.3, "B1": 0.1}, g={"A1": -0.3, "B1": -0.3})[1]; chk(r3["답"]["이름표"] == "B1", "G 가 똑같은 것이 다른 묶음에 있어도 E 가 낮은 것을 고른다 (묶음 A 가 먼저라고 고르지 않는다)")
+    chk(did(d, "fq") == "A2 A1 B1" and r["답"]["이름표"] == "A2" and r2["답"]["이름표"] == "A1" and r["남은_구조"] == {"A1": "A1", "A2": "A2", "B1": "B1", "B2": "B2"}, "G 가 똑같으면 E 가 낮은 것 (먼저 나온 것이 아니라) · 남은 구조를 다 적는다")
     d, r = sim(spec(), far, why={("opt", "A2"): "proton"}, shape=None)
     chk(did(d, "opt") == "A1 A2 A3 B1 B2" and r["버린_것"]["opt A2"] == "까닭 proton", "⛔음성: 이완하다 깨진 것은 빼고 다음 것으로 채운다")
     d, r = sim(spec(), far, why={("opt", f"A{i}"): "noopt" for i in range(1, 6)})
@@ -612,7 +644,7 @@ def selftest():
     chk(did(d, "sp").split() == [f"A{i}" for i in range(1, 6)] + [f"B{i}" for i in range(2, 6)] and did(d, "opt") == "A1 A2 B2", "두 묶음에서 같은 시작은 한 번만 돌리고 두 묶음에 다 센다")
     chk(sim(spec(dup={"B1": "A1", "B2": "A1"}.items()), far)[1]["고른_것"]["줄임"]["이완"]["B"] == ["A1", "B3"], "한 묶음의 둘이 같은 구조를 가리키면 하나로 센다")
     d, r = sim(spec(), far, opt={"A1": 0.0, "B1": 0.0, "A2": 0.4, "B2": 0.5})
-    chk(did(d, "fq") == "A1" and r["고른_것"]["줄임"]["훑기_폭_eV"] == 0.0 and r["고른_것"]["줄임"]["진동"] == {"A": ["A1"], "B": ["A1"]}, "이완 뒤 같은 구조로 모이면 진동은 한 번 · 훑기 폭 0")
+    chk(did(d, "fq") == "A1" and r["남은_구조"] == {"A1": "A1", "A2": "A2", "B1": "A1", "B2": "B2"} and r["고른_것"]["줄임"]["훑기_폭_eV"] == 0.0 and r["고른_것"]["줄임"]["진동"] == {"A": ["A1"], "B": ["A1"]}, "이완 뒤 같은 구조로 모이면 진동은 한 번 · 훑기 폭 0")
     d, r = sim(spec(), far, why={("fq", "A1"): "imag"})
     chk([j for j in d if j[1] == "A1"] == [("sp", "A1"), ("opt", "A1"), ("fq", "A1"), ("po", "A1"), ("pf", "A1")] and r["답"] ["잡"] == "pf" and not r["버린_것"] and "fq A1" in r["민_것"], "허수 모드: 밀어서 이완 · 진동을 다시 하고 그 값을 쓴다")
     d, r = sim(spec(), far, why={("fq", "A1"): "imag", ("pf", "A1"): "imag"})
@@ -768,9 +800,10 @@ def selftest():
         chk(rc == 2 and "앞 잡의 결과가 바뀌었다" in open(os.path.join(W2, "STOPPED.txt")).read() and not os.path.exists(os.path.join(W2, ".lock")), "⛔음성: 앞 잡의 끝 구조가 바뀌었으면 그 뒤를 이어 가지 않고, 까닭을 적고 잠금을 푼다")
         open(ff, "w").write(t)
         jf = os.path.join(T, "read.json")
-        a, b, c = cli("check", root, "--approved"), cli("status", root, "--work", W, "--width", "60"), cli("read", root, "--work", W, "--json", jf)
+        a, b, c, c2 = cli("check", root, "--approved"), cli("status", root, "--work", W, "--width", "60"), cli("read", root, "--work", W, "--json", jf, "--show"), cli("read", root, "--work", W)
         chk(a[0] == b[0] == c[0] == 0 and "종 4 · 시작 구조 22" in a[1] and "amend1" in a[1] and max(map(Z.cells, b[1].split("\n"))) <= 60 and "── zn_paa1_m · 가장 낮은 것 A3" in c[1] and load(jf)["species"] == recs and load(jf)["rule"] == RULE,
             "명령줄: 대조 (비준까지) · 감시 (폭 맞춤) · 판독 (JSON = 함수가 낸 것)")
+        chk(c2[0] == 0 and c2[1].count("다 끝났다") == 4 and "eV" not in c2[1] and "A3" not in c2[1], "명령줄: --show 를 안 주면 판독의 화면에 이름표도 폭도 안 나온다")
         chk(cli("run", root, "--orca", orca)[0] == 2 and cli("status", root, "--work", W, W2)[0] == 2 and cli("read", root, "--work", W, W2)[0] == 2, "⛔음성: 작업 폴더가 없거나 · 감시에 둘을 주거나 · 한 종이 두 폴더에 있으면 안 한다")
         q = load(os.path.join(W3, "RUNNER.json")); q["seal"] = "0" * 64; dump(os.path.join(W3, "RUNNER.json"), q)
         chk(go(W3)[0] == 2 and refuses(lambda: read(root, [W, W2]), "두 폴더에"), "⛔음성: 다른 세트의 작업 폴더 · 한 종이 두 폴더에 있으면 거부")
@@ -784,6 +817,12 @@ def selftest():
         put(raw, "0" * 64); b = {r["종"]: r["남은_잡"] for r in read(root, [W])[0]}["zn_paa1_m"]
         put("0" * 64, Z.sha(of)); c = {r["종"]: r["남은_잡"] for r in read(root, [W])[0]}["zn_paa1_m"]
         chk(a["남은_잡"] == [] and a["답"] == by["zn_paa1_m"]["답"] and b == c == ["A3 이완"], "올린 사본: 이름을 가린 출력은 원본 · 사본 지문이 둘 다 맞을 때만 같은 출력으로 읽는다")
+        # ── 읽을 때의 더 깐깐한 확인 (반박 HH) ──
+        put(raw, Z.sha(of)); one_ = lambda: {r["종"]: r for r in read(root, [W])[0]}["zn_paa1_m"]; ff, rf = os.path.join(W, "zn_paa1_m__A3_opt", "zn_paa1_m__A3_opt_final.xyz"), os.path.join(W, "zn_paa1_m__A3_opt", "receipt.json"); f0, r0, o0 = open(ff).read(), load(rf), open(of).read(); L_ = f0.split("\n"); w_ = L_[2].split(); hurt = {}
+        moved = "\n".join(L_[:2] + [f"{w_[0]} {float(w_[1]) + 0.05:.6f} {w_[2]} {w_[3]}"] + L_[3:])
+        open(ff, "w").write(moved); hurt["다른 구조"] = one_(); dump(rf, dict(r0, final_xyz_sha256=Z.sha(ff))); hurt["지문까지 고친 다른 구조"] = one_(); open(ff, "w").write(f0); dump(rf, {k: v for k, v in r0.items() if k != "final_xyz_sha256"}); hurt["구조의 지문이 없음"] = one_()
+        dump(rf, {k: v for k, v in r0.items() if k != "out_sha256"}); hurt["출력의 지문이 없음"] = one_(); dump(rf, r0); open(of, "w").write("\n".join(x for x in o0.split("\n") if "Radius for O" not in x)); put(raw, Z.sha(of)); hurt["반지름이 안 찍힘"] = one_(); open(of, "w").write(o0); put(raw, Z.sha(of))
+        chk(one_()["답"] == by["zn_paa1_m"]["답"] and all(x["남은_잡"] == ["A3 이완"] and x.get("못_읽은_것") for x in hurt.values()) and "마지막 좌표와 다르다" in str(hurt["지문까지 고친 다른 구조"]) and "안 찍혔다" in str(hurt["반지름이 안 찍힘"]), "⛔음성: 끝 구조의 파일이 바뀌었거나 (지문까지 고쳤어도) · 영수증에 지문이 없거나 · 용매 반지름이 출력에 없으면 그 구조를 안 쓰고 까닭을 적는다")
     finally:
         Z.LEDGER = real
         for z, x in zip((signal.SIGTERM, signal.SIGINT, signal.SIGHUP), old):
@@ -802,7 +841,7 @@ def main():
     ap.add_argument("cmd", choices=["build", "check", "run", "status", "read"]); ap.add_argument("set")
     ap.add_argument("--search", nargs="+", default=[]); ap.add_argument("--both", nargs="+", default=[]); ap.add_argument("--i3", action="store_true"); ap.add_argument("--approved", action="store_true")
     ap.add_argument("--work", nargs="+", default=[]); ap.add_argument("--orca", default=""); ap.add_argument("--species", nargs="+", default=[]); ap.add_argument("--cap_h", type=float); ap.add_argument("--np_cap", type=int, default=12)
-    ap.add_argument("--min_np", type=int, default=4); ap.add_argument("--retry", action="store_true"); ap.add_argument("--past_check", action="store_true"); ap.add_argument("--json"); ap.add_argument("--width", type=int, default=150)
+    ap.add_argument("--min_np", type=int, default=4); ap.add_argument("--retry", action="store_true"); ap.add_argument("--past_check", action="store_true"); ap.add_argument("--json"); ap.add_argument("--show", action="store_true"); ap.add_argument("--width", type=int, default=150)
     a = ap.parse_args()
     root, W = os.path.abspath(a.set), [os.path.abspath(w) for w in a.work]
     if a.cmd in ("run", "status") and len(W) != 1 or a.cmd == "read" and not W:
@@ -817,8 +856,8 @@ def main():
             print(status(root, W[0], a.width))
         elif a.cmd == "read":
             recs, h = read(root, W)
-            for r in recs:
-                print("\n".join(lines(r)) if not r["남은_잡"] else f"── {r['종']} · 아직 (다음 {r['남은_잡'][0]})")
+            for r in recs:                                # 숫자와 이름표는 --show 를 줄 때만 — 표가 다 모이기 전의 화면에 값이 새지 않게 한다 (규칙 1)
+                print(f"── {r['종']} · 아직 (다음 {r['남은_잡'][0]})" + "".join(f"\n  ⚠ {n}: {x}" for n, x in (r.get("못_읽은_것") or {}).items()) if r["남은_잡"] else "\n".join(lines(r)) if a.show else f"── {r['종']} · 다 끝났다")
             if a.json:
                 dump(a.json, {"schema": "zn_funnel_read/v1", "seal_sha256": h, "rule": RULE, "species": recs})
         else:

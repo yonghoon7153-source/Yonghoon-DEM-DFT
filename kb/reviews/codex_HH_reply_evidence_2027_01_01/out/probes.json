@@ -1,0 +1,892 @@
+{
+ "baseline": "ab581c92c4cbfdcee0af699906777f5953cd2679",
+ "data": "ALL SYNTHETIC, except source hashes and ratification parameters",
+ "tests": {
+  "C01_funnel_equal_G": {
+   "type": "counterexample",
+   "observed": {
+    "winner": "A1",
+    "expected": "B1"
+   }
+  },
+  "C02_four_complete": {
+   "type": "control",
+   "observed": "사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다"
+  },
+  "C03_four_truncated": {
+   "type": "control",
+   "observed": "아직 — 모자란 것 2 개"
+  },
+  "C04_lower_B_changes_verdict": {
+   "type": "control",
+   "observed": "사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다"
+  },
+  "C05_missing_B_value_summary_left": {
+   "type": "counterexample",
+   "observed": {
+    "before": "사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다",
+    "after": "사용자에게 묻는다 — 사슬 4 로도 굳지 않는다 (사슬 5 로 가지 않는다) — 문턱 (0.05 eV) 을 넘은 것: 교환 ΔG –COO⁻ · 그 둘의 차 (–COO⁻ − –COOH)",
+    "reported_width": 0.019999999999999997
+   }
+  },
+  "C06_marked_missing_width": {
+   "type": "control",
+   "observed": "아직 — 훑기 폭을 못 잰 종이 있다 (한 묶음에 남은 구조가 없다 · 손으로 본다)"
+  },
+  "C07_tied_individual_reason": {
+   "type": "counterexample",
+   "observed": {
+    "reported": "사용자에게 묻는다 — 사슬 4 로도 굳지 않는다 (사슬 5 로 가지 않는다) — 문턱 (0.05 eV) 을 넘은 것: 교환 ΔG –COO⁻ · 그 둘의 차 (–COO⁻ − –COOH) · I₃⁻ 결합 –COO⁻",
+    "other": "사용자에게 묻는다 — 사슬 4 로도 굳지 않는다 (사슬 5 로 가지 않는다) — 문턱 (0.05 eV) 을 넘은 것: 교환 ΔG –COO⁻ · 그 둘의 차 (–COO⁻ − –COOH)"
+   }
+  },
+  "C08_tie_overall_held": {
+   "type": "control",
+   "observed": "아직 — G 가 똑같은 구조가 여럿인데 어느 것을 고르느냐에 따라 말이 바뀐다"
+  },
+  "C09_shortlist_contradiction": {
+   "type": "counterexample",
+   "observed": {
+    "row": {
+     "종": "zn_paa4rrr_m",
+     "합쳐서": 0.09,
+     "표시": ""
+    },
+    "flags": {
+     "더 낮은 꼴이 남아 있을 수 있다": {}
+    }
+   }
+  },
+  "C10_flag_present": {
+   "type": "control",
+   "observed": {
+    "더 낮은 꼴이 남아 있을 수 있다": {
+     "zn_paa4rrr_m": "앞선 절반만 봤으면 0.090 eV 를 놓쳤을 것이다"
+    }
+   }
+  },
+  "C11_four_I_large_width": {
+   "type": "control",
+   "observed": {
+    "폭_eV": 0.08,
+    "세트": "zn_step2h_mock",
+    "폭의_세트": "zn_step2h_mock"
+   }
+  },
+  "C12_one_detached": {
+   "type": "control",
+   "observed": "사용자에게 묻는다 — 사슬 4 로도 굳지 않는다 (사슬 5 로 가지 않는다) — 문턱 (0.05 eV) 을 넘은 것: I₃⁻ 결합 –COO⁻"
+  },
+  "C13_both_detached": {
+   "type": "control",
+   "observed": {
+    "교환 ΔG –COOH": 0.0,
+    "교환 ΔG –COO⁻": 0.0,
+    "그 둘의 차 (–COO⁻ − –COOH)": 0.0,
+    "I₃⁻ 결합 –COOH": 0.0,
+    "I₃⁻ 결합 –COO⁻": "둘 다 안 붙음"
+   }
+  },
+  "C14_failure_blocks_gone": {
+   "type": "control",
+   "observed": "아직 — 손으로 본다"
+  },
+  "C15_keep_swapped_xyz_no_list": {
+   "type": "counterexample",
+   "observed": {
+    "output_same": true,
+    "receipt_no_longer_matches": true,
+    "xyz_changed": true
+   }
+  },
+  "C15b_list_rejects_wrong_xyz": {
+   "type": "control",
+   "observed": false
+  },
+  "C16_CLI": {
+   "type": "control",
+   "observed": 0
+  },
+  "C17_stale_rejected_input": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 2,
+    "still_valid": true
+   }
+  },
+  "C18_normal_incomplete_withdrawal": {
+   "type": "control",
+   "observed": {
+    "rc": 3,
+    "retired": true
+   }
+  },
+  "C19_parent_ignored": {
+   "type": "counterexample",
+   "observed": {
+    "parent_invalid": true,
+    "child_accepted": true
+   }
+  },
+  "C20_old": {
+   "type": "control",
+   "observed": "기록: 다른 규칙이나 다른 판독의 기록이다 (2 단계 — 사슬 길이 · legacy)"
+  },
+  "C20_edited": {
+   "type": "control",
+   "observed": "기록: 지문이 다르다 — 확정한 뒤에 내용이 바뀌었다"
+  },
+  "C20_seal": {
+   "type": "control",
+   "observed": "기록: 읽은 세트 zn_step2a_2026_12_24 의 봉인이 저장소의 것과 다르다"
+  },
+  "R01_two_tied_E": {
+   "type": "counterexample",
+   "observed": {
+    "answer": "앞이 낫다",
+    "delta": -0.007999999999999967,
+    "joint": 0.0020000000000000508,
+    "required": "갈리지 않는다"
+   }
+  },
+  "R02_one_sign_flip": {
+   "type": "control",
+   "observed": [
+    "G 가 똑같은 구조 가운데 어느 것을 고르느냐에 따라 ΔE 의 부호가 바뀐다"
+   ]
+  },
+  "R03_intervals": {
+   "type": "boundary",
+   "observed": {
+    "delta": 0.04000000000000001,
+    "joint_width": 0.03162277660168379,
+    "sum_of_two_widths": 0.044721359549995794,
+    "tool_overlap": false,
+    "selected": "앞이 낫다",
+    "other": "갈리지 않는다"
+   }
+  },
+  "R04_eligible_both": {
+   "type": "control",
+   "observed": [
+    "paa3rr_m_w4_out1",
+    "paa3rr_h_w4_out1",
+    "paa3mm_h_w4_out1",
+    "pvdf_w4_out1",
+    "cell_w4_out1"
+   ]
+  },
+  "R05_six_stresses_and_separate_endpoints": {
+   "type": "control",
+   "observed": [
+    [
+     "자유 에너지",
+     -0.8,
+     true
+    ],
+    [
+     "에너지",
+     -0.8,
+     true
+    ],
+    [
+     "다른 방법",
+     -0.8,
+     true
+    ],
+    [
+     "Zn 반지름",
+     -0.8,
+     true
+    ],
+    [
+     "–COO⁻ +0.38",
+     -0.42000000000000004,
+     true
+    ],
+    [
+     "–COO⁻ −0.38",
+     -1.1800000000000002,
+     true
+    ],
+    [
+     "Zn 반지름 · –COO⁻ +0.30",
+     -0.5,
+     true
+    ],
+    [
+     "Zn 반지름 · –COO⁻ −0.30",
+     -1.1,
+     true
+    ],
+    [
+     "황산 이온 ①",
+     -0.66,
+     true
+    ],
+    [
+     "황산 이온 ②",
+     -0.68,
+     true
+    ],
+    [
+     "다섯 + 하나",
+     -0.8,
+     true
+    ]
+   ]
+  },
+  "R06_signed_sulfate": {
+   "type": "boundary",
+   "observed": {
+    "말": "어긋난다",
+    "d_eV": -0.13,
+    "W_eV": 0.01,
+    "옮길_두_끝_eV": [
+     0.14,
+     0.12000000000000001
+    ],
+    "글": "잰 눈금 (0 근처) 과의 차 -0.13 eV · 폭 0.01 eV · 여유 0.10 eV → 어긋난다. 우리 방법은 음이온의 산소를 물보다 더 좋아한다. 값을 옮겨 맞추지 않고, 전하가 다른 짝은 두 끝을 다 걸어도 남을 때만 순서를 말한다."
+   }
+  },
+  "R07_no_fifth_width": {
+   "type": "control",
+   "observed": "아직"
+  },
+  "R08_shared_refs_cancel": {
+   "type": "control",
+   "observed": {
+    "W": 0.03162277660168379,
+    "last": [
+     "다섯 + 하나",
+     -0.4,
+     true
+    ]
+   }
+  },
+  "R09_wrong_source_for_same_job": {
+   "type": "counterexample",
+   "observed": {
+    "accepted": true,
+    "upstream": "zn_step2d_2026_12_28",
+    "submitted": "legacy",
+    "hash_supplied": "all zeroes"
+   }
+  },
+  "R10_wrong_energy": {
+   "type": "control",
+   "observed": "paa3rr_m: 세트가 받은 구조나 값이 사슬 길이의 확정 기록이 고른 것과 다르다 — 손으로 본다"
+  },
+  "R11_upstream_flag_missing": {
+   "type": "counterexample",
+   "observed": {
+    "required": "paa3rr_h",
+    "flags": {
+     "더 낮은 꼴이 남아 있을 수 있다": {}
+    }
+   }
+  },
+  "R12_failed_hybrid": {
+   "type": "control",
+   "observed": {
+    "말": "아직 — 확인 단일점이 안 된 것이 있다 — 손으로 본다",
+    "까닭": [
+     "pvdf_w5 hy: mock failure"
+    ]
+   }
+  },
+  "R13_order_page_void": {
+   "type": "counterexample",
+   "observed": {
+    "retired": true,
+    "page_contains": "PAA 는 –COO⁻ 든 –COOH 든 PVDF 보다 유리하다"
+   }
+  },
+  "R14_step3_pack_void": {
+   "type": "counterexample",
+   "observed": {
+    "rows": 4,
+    "foreign_index": true
+   }
+  },
+  "R15_page_gone": {
+   "type": "control",
+   "observed": "limited sentence and counts"
+  },
+  "R16_gone_wording": {
+   "type": "counterexample",
+   "observed": {
+    "csv": "one water replaced by PVDF F,,,,,,,,,the binder leaves the first shell on relaxation",
+    "cli": "  PVDF           이완하면 첫 껍질에서 떨어진다 — pvdf (이완한 구조 12 개: 남은 것 0 · 떨어진 것 12 · 다른 꼴 0 · 실패 0)"
+   }
+  },
+  "R17_too_close": {
+   "type": "control",
+   "observed": "both named; no whole-PAA preference"
+  },
+  "R18_pending_inside_APART": {
+   "type": "counterexample",
+   "observed": {
+    "sub": [
+     "앞이 낫다 — 다섯 + 하나의 셈이 남았다",
+     "갈리지 않는다"
+    ],
+    "summary": "배열에 따라 다르다",
+    "pending_disclaimer": false,
+    "sentence": true
+   }
+  },
+  "R19_tables_missing_flags": {
+   "type": "counterexample",
+   "observed": {
+    "0_structures_list.csv": false,
+    "1_pairs.csv": true,
+    "5_pairs_for_each_arrangement.csv": false,
+    "2_checks.csv": false,
+    "3_values_behind_the_differences.csv": false,
+    "4_Zn_distances.csv": false
+   }
+  },
+  "R20_non_early_build": {
+   "type": "counterexample",
+   "observed": "--shortlist 가 shortlist_check.py 의 JSON 이 아니다"
+  },
+  "I01_full_read": {
+   "type": "control",
+   "observed": [
+    19,
+    10,
+    20
+   ]
+  },
+  "I02_tie_drops_correction": {
+   "type": "counterexample",
+   "observed": {
+    "answer": "접촉이 유리하다",
+    "E": -0.49,
+    "tie": [
+     -0.47
+    ],
+    "alternative": "가르지 못했다",
+    "why": [
+     "–COO⁻ 를 0.38 eV 옮기면 -0.09 eV 가 된다"
+    ]
+   }
+  },
+  "I03_tie_reaches_page": {
+   "type": "counterexample",
+   "observed": "접촉이 유리하다."
+  },
+  "I04_tie_pair": {
+   "type": "counterexample",
+   "observed": {
+    "primary": "뒤의 접촉이 더 유리하다",
+    "other": "갈리지 않는다",
+    "why": [
+     "–COO⁻ 를 0.38 eV 옮기면 차가 +0.09 eV 가 된다"
+    ]
+   }
+  },
+  "I05_SP_failure_not_counted": {
+   "type": "counterexample",
+   "observed": {
+    "returned": "이어지는 접촉을 찾지 못했다",
+    "census": {
+     "본_것": 2,
+     "남은_것": 0,
+     "떨어진_것": 2,
+     "다른_꼴": 0,
+     "실패": 0
+    },
+    "page": true
+   }
+  },
+  "I06_mixed_hold": {
+   "type": "control",
+   "observed": "보류"
+  },
+  "I07_wrong_PVDF_label": {
+   "type": "counterexample",
+   "observed": "I₃⁻: 가르지 못했다 5 / I₂: 접촉이 유리하다 1 · 가르지 못했다 4"
+  },
+  "I08_missing_s8": {
+   "type": "control",
+   "observed": {
+    "rows": 2,
+    "pairs": 8
+   }
+  },
+  "I09_page_stops_s8": {
+   "type": "control",
+   "observed": "refused"
+  },
+  "I08_missing_hy": {
+   "type": "control",
+   "observed": {
+    "rows": 1,
+    "pairs": 4
+   }
+  },
+  "I09_page_stops_hy": {
+   "type": "control",
+   "observed": "refused"
+  },
+  "I10_CSV_hold_wrong_reason": {
+   "type": "counterexample",
+   "observed": "I2,PAA3_COO-,-1,on hold,,,,,,,,2,2,0,0,0,\"no contact was left, but not every shape simply fell off\""
+  },
+  "I08_missing_rz": {
+   "type": "control",
+   "observed": {
+    "rows": 1,
+    "pairs": 4
+   }
+  },
+  "I09_page_stops_rz": {
+   "type": "control",
+   "observed": "refused"
+  },
+  "I11_failed_but_has_numeric": {
+   "type": "counterexample",
+   "observed": "접촉이 유리하다"
+  },
+  "I12_contact_missing": {
+   "type": "control",
+   "observed": "보류"
+  },
+  "I13_null_contact": {
+   "type": "counterexample",
+   "observed": {
+    "accepted": "접촉이 유리하다",
+    "contact": {
+     "I–I_Å": [
+      2.68
+     ],
+     "닿은_원자_Å": {
+      "O": null
+     }
+    }
+   }
+  },
+  "I14_bad_ref": {
+   "type": "control",
+   "observed": [
+    "보류",
+    "보류",
+    "보류",
+    "보류",
+    "보류"
+   ]
+  },
+  "I15_bad_ref_secondary": {
+   "type": "boundary",
+   "observed": {
+    "a": {
+     "둘이_감쌀_때 (2 L + I₃⁻)": null,
+     "둘째_사슬을_더할_때": 0.0,
+     "까닭": "보류"
+    },
+    "gauge": null
+   }
+  },
+  "I16_split_count_not_exported": {
+   "type": "counterexample",
+   "observed": {
+    "stored": 1,
+    "header": "iodine_species,fragment,net_charge,answer,dE_eV,dG_1M_eV,threshold_eV,dE_Zn_radius_1.39_eV,dE_wB97X-D4_eV,dispersion_part_eV,difference_between_two_searches_eV,shapes_relaxed,stayed_in_contact,moved_away,changed_shape,not_finished,note"
+   }
+  },
+  "I17_one_group_only": {
+   "type": "control",
+   "observed": {
+    "verdict": "보류",
+    "other": "가르지 못했다"
+   }
+  },
+  "I18_inherited_counts": {
+   "type": "counterexample",
+   "observed": {
+    "pre": {
+     "본_것": 4,
+     "남은_것": 4,
+     "떨어진_것": 0,
+     "다른_꼴": 0,
+     "실패": 0
+    },
+    "post": null,
+    "post_splits": 0
+   }
+  },
+  "I19_inherited_flags": {
+   "type": "control",
+   "observed": {
+    "더 낮은 꼴이 남아 있을 수 있다": {
+     "i3_paa3rr_m": "test",
+     "cell": "test",
+     "i2_paa3rr_h": "점수를 고를 때 그 점수로 낮은 넷이 DFT 의 최저를 0.077 eV 놓쳤다"
+    }
+   }
+  },
+  "I20_lone_X_cancel": {
+   "type": "control",
+   "observed": {
+    "row": 0.991,
+    "pair": 0.0020000000000000018
+   }
+  },
+  "I21_picked_wrong_runner": {
+   "type": "counterexample",
+   "observed": {
+    "reported": "zn_step3b_2099_01_01 · pvdf__A1_opt",
+    "actual_wrong": true
+   }
+  },
+  "M01_old_worktree_and_stray_tag": {
+   "type": "counterexample",
+   "observed": [
+    "pvdf",
+    "pvdf__Z9"
+   ]
+  },
+  "M02_G_min_outside_electronic_window": {
+   "type": "boundary",
+   "observed": {
+    "pvdf": 0.11,
+    "pvdf__B1": 0.0
+   }
+  },
+  "M03_complete": {
+   "type": "control",
+   "observed": {
+    "code": 0,
+    "word": {
+     "말": "paa_h 쪽이 더 음이다",
+     "까닭": []
+    }
+   }
+  },
+  "M04_area_language_without_area": {
+   "type": "counterexample",
+   "observed": {
+    "ion_max": 31,
+    "claimed": true,
+    "least_negative": true
+   }
+  },
+  "M05_unlinked_images": {
+   "type": "counterexample",
+   "observed": "identical 1x1 png for all six assets"
+  },
+  "M06_incomplete_closed": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 0,
+    "keys": [
+     "paa_h",
+     "pvdf"
+    ],
+    "word": {
+     "말": "paa_h 쪽이 더 음이다",
+     "까닭": []
+    },
+    "page_stopped": true
+   }
+  },
+  "M07_wide_stop": {
+   "type": "control",
+   "observed": {
+    "code": 3,
+    "has_table": false
+   }
+  },
+  "M08_side_table_when_stopped": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 0,
+    "has_table": true
+   }
+  },
+  "M09_removed_outlier": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 0,
+    "still_on_disk": true,
+    "order": {
+     "말": "paa_h 쪽이 더 음이다",
+     "까닭": []
+    }
+   }
+  },
+  "M10_one_shape": {
+   "type": "control",
+   "observed": {
+    "말": "순서를 말하지 않는다",
+    "까닭": [
+     "배좌 하나에서만 본 자리가 있다"
+    ]
+   }
+  },
+  "M11_duplicate_shape": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 0,
+    "reported": 2,
+    "unique": 1,
+    "word": {
+     "말": "paa_h 쪽이 더 음이다",
+     "까닭": []
+    }
+   }
+  },
+  "M12_no_parent_digests": {
+   "type": "counterexample",
+   "observed": {
+    "사슬_길이": "x",
+    "판독": {}
+   }
+  },
+  "M13_early_stale": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 2,
+    "stale": true
+   }
+  },
+  "M14_edited_single_point": {
+   "type": "control",
+   "observed": {
+    "rc": 3,
+    "void": true
+   }
+  },
+  "M15_gap_equal": {
+   "type": "control",
+   "observed": {
+    "말": "순서를 말하지 않는다",
+    "까닭": [
+     "차가 5 kcal/mol 을 넘지 않는다"
+    ]
+   }
+  },
+  "M16_overlap": {
+   "type": "control",
+   "observed": {
+    "말": "순서를 말하지 않는다",
+    "까닭": [
+     "배좌의 범위가 겹친다"
+    ]
+   }
+  },
+  "M17_iso_tie": {
+   "type": "control",
+   "observed": {
+    "말": "순서를 말하지 않는다",
+    "까닭": [
+     "등치면 0.002 에서 순서가 다르다"
+    ]
+   }
+  },
+  "M18_hybrid_reversed": {
+   "type": "control",
+   "observed": {
+    "말": "순서를 말하지 않는다",
+    "까닭": [
+     "혼성 범함수의 밀도에서 순서가 다르다"
+    ]
+   }
+  },
+  "M19_one_inside_window": {
+   "type": "counterexample",
+   "observed": {
+    "rc": 0,
+    "window_count": 1,
+    "counted": 2,
+    "word": {
+     "말": "paa_h 쪽이 더 음이다",
+     "까닭": []
+    }
+   }
+  },
+  "X01_5_changes_for_4": {
+   "type": "counterexample",
+   "observed": {
+    "both": true,
+    "gone_label": true
+   }
+  },
+  "X02_not_evaluable_as_yes": {
+   "type": "counterexample",
+   "observed": "three to four units,\"I3- binding energy, -COO-\",not bound at either length,0.05,yes"
+  },
+  "X03_all_gone_with_survivor": {
+   "type": "counterexample",
+   "observed": {
+    "census": {
+     "본_것": 2,
+     "남은_것": 1,
+     "떨어진_것": 1,
+     "다른_꼴": 0,
+     "실패": 0
+    },
+    "word": "둘 다 안 붙음"
+   }
+  },
+  "X04_PVDF_away_with_survivor": {
+   "type": "counterexample",
+   "observed": {
+    "본_것": 2,
+    "남은_것": 1,
+    "떨어진_것": 1,
+    "다른_꼴": 0,
+    "실패": 0
+   }
+  },
+  "X05_nan_water_E": {
+   "type": "counterexample",
+   "observed": {
+    "stage3": 0.0,
+    "returned": true
+   }
+  },
+  "X06_chain_nan_water_E": {
+   "type": "control",
+   "observed": "아직 — 손으로 본다"
+  },
+  "X05_nan_w6_G": {
+   "type": "counterexample",
+   "observed": {
+    "stage3": 0.0,
+    "returned": true
+   }
+  },
+  "X06_chain_nan_w6_G": {
+   "type": "control",
+   "observed": "아직 — 손으로 본다"
+  },
+  "X07_rank_nan_in_manifest": {
+   "type": "counterexample",
+   "observed": "received_ok accepted NaN"
+  },
+  "X08_foreign_job_rank": {
+   "type": "control",
+   "observed": "paa3rr_m: 세트가 받은 구조나 값이 사슬 길이의 확정 기록이 고른 것과 다르다 — 손으로 본다"
+  },
+  "X09_I_nan_in_manifest": {
+   "type": "counterexample",
+   "observed": "agreed accepted NaN"
+  },
+  "X10_null_G_late_exception": {
+   "type": "boundary",
+   "observed": "unsupported operand type(s) for -: 'float' and 'NoneType'"
+  },
+  "X11_width_oracle": {
+   "type": "control",
+   "observed": {
+    "main": 600,
+    "sixth": 600,
+    "iodine_pairs": 600,
+    "iodine_rows": 600
+   }
+  },
+  "X12_chain_sensitivity_oracle": {
+   "type": "control",
+   "observed": {
+    "cases": 32,
+    "total": 260096,
+    "first": 4096,
+    "largest": 13824
+   }
+  },
+  "X13_sulfate_agree": {
+   "type": "control",
+   "observed": "맞는다"
+  },
+  "X13_sulfate_gray": {
+   "type": "control",
+   "observed": "보류"
+  },
+  "X13_sulfate_disagree": {
+   "type": "control",
+   "observed": "어긋난다"
+  },
+  "X14_shortlist_failed_job": {
+   "type": "counterexample",
+   "observed": {
+    "failed_counted": {
+     "종": "species",
+     "낸_수": 26,
+     "있어야_할_수": 26,
+     "A": 0.0,
+     "B": 0.0,
+     "합쳐서": 0.0,
+     "표시": ""
+    },
+    "excluded": {
+     "종": "species",
+     "낸_수": 25,
+     "있어야_할_수": 26,
+     "A": 0.09,
+     "B": 0.0,
+     "합쳐서": 0.09,
+     "표시": "더 낮은 꼴이 남아 있을 수 있다"
+    }
+   }
+  },
+  "X15_sixth_subselection": {
+   "type": "boundary",
+   "observed": {
+    "queued": [
+     "paa3rr_h_w4_out1",
+     "pvdf_w4_out1",
+     "cell_w4_out1"
+    ],
+    "sub": [
+     [
+      "paa3rr_h",
+      "pvdf"
+     ],
+     [
+      "paa3mm_h",
+      "pvdf"
+     ]
+    ]
+   }
+  },
+  "X16_nonregistered_four_unit_I3": {
+   "type": "counterexample",
+   "observed": {
+    "old": "zn_step2h_2098_01_01",
+    "K": 120,
+    "required": 240,
+    "closed": "사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다",
+    "cli_code": 0,
+    "accepted": true
+   }
+  },
+  "X17_empty_seal_table": {
+   "type": "counterexample",
+   "observed": {
+    "rule": "D-2026-12-31-zn-binder-cluster-amend10",
+    "sets": {}
+   }
+  },
+  "X18_referenced_winner_absent": {
+   "type": "control",
+   "observed": "zn_paa4rrr_m: 구조마다의 값이 없는 판독이다 — 개정 10 의 zn_funnel.py 로 다시 읽는다"
+  },
+  "X19_C05_closed_by_cli": {
+   "type": "counterexample",
+   "observed": {
+    "code": 0,
+    "accepted_answer": "사용자에게 묻는다 — 사슬 4 로도 굳지 않는다 (사슬 5 로 가지 않는다) — 문턱 (0.05 eV) 을 넘은 것: 교환 ΔG –COO⁻ · 그 둘의 차 (–COO⁻ − –COOH)"
+   }
+  },
+  "X20_per_species_before_full_gate": {
+   "type": "boundary",
+   "observed": {
+    "shows_width": true,
+    "summary": "── i2_paa3rr_m · 가장 낮은 것 A1\n  줄임: 이완 A A1 · B B1 / 진동 A A1 · B B1 / 훑기 폭 0.000 eV\n  카드: 이완 A A1 · B B1 / 진동 A A1 · B B1 / 훑기 폭 0.000 eV\n  단일점이 가장 낮은 것의 xTB 순위 A 1 · B 1\n  혼성 단일점: 됐다\n  기체 단일점: 됐다"
+   }
+  }
+ }
+}

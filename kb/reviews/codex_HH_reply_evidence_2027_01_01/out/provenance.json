@@ -1,0 +1,201 @@
+{
+  "ancestry_witness": "4f6cebb0ecdfe63c8ce8448d4a96c450ee4f41c6",
+  "archive_source": {
+    "git_files": 10739,
+    "input_bytes_index_sha256": "1533abbd47671017e1c7877c144aee4aaa0d393e1781e2e2a6edce7e180c989a",
+    "local_export_bytes": 193556480,
+    "local_export_sha256": "be409cb473d4918d698fe7a98bb06e8dc0f288387cf90f58cb03e687b094ae55",
+    "scope": [
+      "zn_step2a_2026_12_24",
+      "zn_step2d_2026_12_28",
+      "zn_step2e_2026_12_28",
+      "zn_step2f_2026_12_29",
+      "zn_step3a_2026_12_28"
+    ],
+    "tree": "db/inputs and db/raw at the pinned commit only"
+  },
+  "base_overlay_sha256_verified_files": 14,
+  "code_and_docs": {
+    "db/governance/decisions.json": {
+      "bytes": 1564838,
+      "sha256": "532f37079e3523907afc32c6d73227b507e3a7d5e8b926fc816c7326a5917ee3",
+      "source_blob": "37e7fa4147fceeff6113bfbebea2ba603ad4647c"
+    },
+    "db/properties/zn_step2_chain_reading_2026_12_31.json": {
+      "bytes": 10480,
+      "sha256": "b45f7ab7da6ac5c9fa32bd35f897cfe6b1b95a3092dd37c2af3fe00d81d838e7",
+      "source_blob": "5353e1316aedbed8df146d69dafa5ed3d15d3e1b"
+    },
+    "db/properties/zn_step3a_exchange_prereg_2026_12_28.json": {
+      "bytes": 19157,
+      "sha256": "0876d753b13b6e3198546da6b27653df39de38899ba19d3151c040192239218b",
+      "source_blob": "f970d8de05e47c61592303fdba43a3aed97f9e37"
+    },
+    "db/properties/zn_step3a_reading_2026_12_31.json": {
+      "bytes": 28007,
+      "sha256": "a63295a1b1254cff22b3b0ae9e710731ef4bad1bd05546c4ca6cdec070fcfd39",
+      "source_blob": "876ef29a00b1a30b6d41ff9d70cd2473000dca7f"
+    },
+    "db/properties/zn_step3b_binder_order_prereg_2026_12_28.json": {
+      "bytes": 27116,
+      "sha256": "c4b47049ef677070d7e5f63e3963ea4b2d403d42dbc8ebe0729289d7d25aafd5",
+      "source_blob": "6d7ac79af6fa8f51b7f74c83d39c65d38d9a10cd"
+    },
+    "db/properties/zn_step5_esp_prereg_2026_12_28.json": {
+      "bytes": 18267,
+      "sha256": "f7ba9fe7fd79275ee48d13edb8b8cfc4aeabe4f876f8ceb5d4fad65af3cceb70",
+      "source_blob": "ce59a4881be31f634794021a92d027e9c6932c4e"
+    },
+    "db/properties/zn_step6_iodine_prereg_2026_12_28.json": {
+      "bytes": 35659,
+      "sha256": "91c40db4b9362c68b414754f960752d5207b559ae45c3fc6c69e67fbdd4053eb",
+      "source_blob": "d1cce4c968299413061c67e71be06d71a55c1ba9"
+    },
+    "docs/collab/zn_day05_2026_12_31.html": {
+      "bytes": 114487,
+      "sha256": "5d2bf96aaf0b457bc4bd3ffb84c8f28e7abc4c7d436f5a9602474f447a38989f",
+      "source_blob": "d84aeece8620eb3543bc2c6f0248b39b98dd936a"
+    },
+    "tools/zn/lines/am10/BASE.json": {
+      "bytes": 2235,
+      "sha256": "3b8504b051cf1d834020afc06afc2a378d34aa98498bf5038d683542f9abe97b",
+      "source_blob": "3dd7a80265aea1a129a3286c89f63627827cee4f"
+    },
+    "tools/zn/lines/am10/chain_page.py": {
+      "bytes": 40218,
+      "sha256": "bd76c9e8c86da9d0114ef1b5fced7f1dea8cdd5793de8d5b8dc5ea690d8ba39c",
+      "source_blob": "272e51c49f4659d9db2ccb767b2aeffd7990184c"
+    },
+    "tools/zn/lines/am10/esp_page.py": {
+      "bytes": 30541,
+      "sha256": "4f6aa629668e1cc32614b420d58f419b744c777e63dadc1faa483b2d2dce4f07",
+      "source_blob": "a521b335245f3311c1061517d996d39362b89e3e"
+    },
+    "tools/zn/lines/am10/iodine_page.py": {
+      "bytes": 46604,
+      "sha256": "9def5a55d340873dc6a28efa4fcb951b168f765d5f12d0e79eb49c82c00d3c12",
+      "source_blob": "bed8463597308c930449645e7112b66cc97368d5"
+    },
+    "tools/zn/lines/am10/order_page.py": {
+      "bytes": 50914,
+      "sha256": "9cdb48f2831a65df5a493c081686b1b6ac7a1dabbf338bdd44adb8d1a64efdc6",
+      "source_blob": "737b80438da1438af8b1211bfd747e13f2c4d531"
+    },
+    "tools/zn/lines/am10/shortlist_check.py": {
+      "bytes": 8865,
+      "sha256": "c6ab7f0839f5fb509bd5cfc6deed5428d0b29ea36943ff3d10d285e96d79e495",
+      "source_blob": "2219642802a45361d1f1b953d86259e42033b8d3"
+    },
+    "tools/zn/lines/am10/zn_bind.py": {
+      "bytes": 79562,
+      "sha256": "78d96058c2e85ef68da5107a8d450c2ccea1d303302c832e536a2a6361bc636d",
+      "source_blob": "3ae78378cf57c1f1763557f0019b1f09b0dc3d8f"
+    },
+    "tools/zn/lines/am10/zn_chain.py": {
+      "bytes": 61173,
+      "sha256": "47ed4e80af77cefd1949f60e8e4711ab7c5fb1f237cc7d95ac68c54a8d9accb2",
+      "source_blob": "b7865c69bff882445c9d87a25fd06959847aaf14"
+    },
+    "tools/zn/lines/am10/zn_draw.py": {
+      "bytes": 112031,
+      "sha256": "508580333bf7a524dd56ee63faa8e7193659e6d83eef3ec5ad3455a33b1278a3",
+      "source_blob": "6229cefc93e499054bb1eefc678445a77f4b85a0"
+    },
+    "tools/zn/lines/am10/zn_esp.py": {
+      "bytes": 109203,
+      "sha256": "2c46c979df20a1aa14d5d7ee964f0930520a04f17613da42f5b915dc2d06fc01",
+      "source_blob": "c09e7329f89e3fb6d987b51938587132a8cf8d86"
+    },
+    "tools/zn/lines/am10/zn_funnel.py": {
+      "bytes": 64703,
+      "sha256": "4790187e352d4e26ba31fe7458eeb6d215b7bd563d36222a7c4808c59d527720",
+      "source_blob": "bf476c7936ba1bfd83d16a5edbcf6b53e962f7ae"
+    },
+    "tools/zn/lines/am10/zn_iodine.py": {
+      "bytes": 145804,
+      "sha256": "f5503e752628e1a2b4a56c936ba75892934d17edd4332501df38e5314ca08796",
+      "source_blob": "f6558347f304074825c7abe5a9d6afffef0349c4"
+    },
+    "tools/zn/lines/am10/zn_pack.py": {
+      "bytes": 103941,
+      "sha256": "9ebe52d6b587c5e398e0d9750fe4196207239cd2b30d4f2f46351a1670e91274",
+      "source_blob": "eb14a7321712ebea2c8762eadb57571dc4c15bbe"
+    },
+    "tools/zn/lines/am10/zn_rank.py": {
+      "bytes": 88974,
+      "sha256": "35c73f44401398a70545a6d108b15ae9c9fa11b32b66b5f463c76a39650ccaae",
+      "source_blob": "777a3fda0b8008e1acbf18c610cc4582f5442e55"
+    },
+    "tools/zn/lines/am10/zn_rules.py": {
+      "bytes": 21268,
+      "sha256": "8b44c061fe0a35d06368e52b44b75c679d3336ed56df481a02b996d4121a32c7",
+      "source_blob": "afa8110f3f7f4cb24c38cb43682e92508e208523"
+    },
+    "tools/zn/lines/day_page.sh": {
+      "bytes": 34044,
+      "sha256": "0f54355857b0c25d8642861d8be667cc13c9c9b2240de787f6bf50f41621284f",
+      "source_blob": "a93a27b0075980b36515e6d1cef0e60820758905"
+    },
+    "tools/zn/lines/reading_fixes.py": {
+      "bytes": 29408,
+      "sha256": "675250dcc0cba09f7ee4c4060e0c98811820bbf6422886ba86a895345422d90b",
+      "source_blob": "96e63d61758af9d744c7eb9db9e2446dc04c4025"
+    }
+  },
+  "commit": "ab581c92c4cbfdcee0af699906777f5953cd2679",
+  "cross_checks": {
+    "compact_replay_matches_byte_for_byte": true,
+    "git_queries_compared_fields_and_choices_equal": true,
+    "git_queries_facts_equal": true,
+    "git_queries_integrity_equal": true,
+    "synthetic_probes_source_overlay_git_equal": true
+  },
+  "decision": "D-2026-12-31-zn-binder-cluster-amend10",
+  "prompt_sha256": "e80a4ae311ec6213aef4a7871dedce1a8458e24c189d7d9504a57998fd5903b8",
+  "protocol": "HH",
+  "rule_count": 23,
+  "runtime": {
+    "secondary_read_and_reader_checks": "Linux Python 3.12.3, numpy 2.5.2, matplotlib 3.11.1",
+    "stdlib_first_read": "3.13.17"
+  },
+  "selftest_scope": {
+    "finished_on_minimal_fixtures": [
+      "zn_rules 23",
+      "shortlist_check 10",
+      "zn_chain 53",
+      "order_page 68",
+      "esp_page 38"
+    ],
+    "limits": "A request to bring additional prerequisites outside the five open sets was rejected by automated approval review. No further external-stage fixtures were imported. Missing files/templates and shadow setup prevent treating the partial selftests as a validation. No energy jobs were launched. Provided experiments use mock work folders and read no live results.",
+    "partial_or_inconclusive": [
+      "zn_bind",
+      "zn_draw",
+      "zn_esp",
+      "zn_funnel",
+      "zn_iodine",
+      "zn_pack",
+      "zn_rank",
+      "chain_page",
+      "iodine_page",
+      "day_page.sh 39/40 on limited fixture"
+    ]
+  },
+  "spot_check_methods": {
+    "headline_crossings_and_chain_state": "HTML day 05, lines 128 and 164 compared with replay; wording lines 166,193,200 inspected",
+    "initial_2a_and_second_2e_funnel_width": "widths_day05.json"
+  },
+  "synthetic_assertions": {
+    "boundary": 7,
+    "control": 55,
+    "counterexample": 49
+  },
+  "tracking_branch": "claude/friendly-meitner-lldvar",
+  "unrounded_angle_difference_for_full_coordinate_rebuild": [
+    [
+      ".per_set.8.choices.2.bridge",
+      174.82401028321775,
+      174.82401028321772,
+      2.842170943040401e-14
+    ]
+  ]
+}

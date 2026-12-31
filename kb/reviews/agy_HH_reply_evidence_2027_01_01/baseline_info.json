@@ -1,0 +1,47 @@
+{
+  "letter": "HH",
+  "repository": "Yonghoon-DEM-DFT",
+  "branch": "claude/friendly-meitner-lldvar",
+  "baseline_commit": "ab581c92c4cbfdcee0af699906777f5953cd2679",
+  "blindness": {
+    "kb_reviews_excluded": true,
+    "zn_step3b_excluded": true,
+    "zn_step2g_excluded": true,
+    "orca_executed": false,
+    "jobs_submitted": false,
+    "repository_modified": false
+  },
+  "verdict": {
+    "four_units": "conditional GO",
+    "pvdf_against_paa": "NO-GO",
+    "iodine": "NO-GO",
+    "maps": "NO-GO"
+  },
+  "target_sha256": {
+    "tools/zn/lines/am10/BASE.json": "3b8504b051cf1d834020afc06afc2a378d34aa98498bf5038d683542f9abe97b",
+    "tools/zn/lines/am10/chain_page.py": "bd76c9e8c86da9d0114ef1b5fced7f1dea8cdd5793de8d5b8dc5ea690d8ba39c",
+    "tools/zn/lines/am10/esp_page.py": "4f6aa629668e1cc32614b420d58f419b744c777e63dadc1faa483b2d2dce4f07",
+    "tools/zn/lines/am10/iodine_page.py": "9def5a55d340873dc6a28efa4fcb951b168f765d5f12d0e79eb49c82c00d3c12",
+    "tools/zn/lines/am10/order_page.py": "9cdb48f2831a65df5a493c081686b1b6ac7a1dabbf338bdd44adb8d1a64efdc6",
+    "tools/zn/lines/am10/shortlist_check.py": "c6ab7f0839f5fb509bd5cfc6deed5428d0b29ea36943ff3d10d285e96d79e495",
+    "tools/zn/lines/am10/zn_bind.py": "78d96058c2e85ef68da5107a8d450c2ccea1d303302c832e536a2a6361bc636d",
+    "tools/zn/lines/am10/zn_chain.py": "47ed4e80af77cefd1949f60e8e4711ab7c5fb1f237cc7d95ac68c54a8d9accb2",
+    "tools/zn/lines/am10/zn_draw.py": "508580333bf7a524dd56ee63faa8e7193659e6d83eef3ec5ad3455a33b1278a3",
+    "tools/zn/lines/am10/zn_esp.py": "2c46c979df20a1aa14d5d7ee964f0930520a04f17613da42f5b915dc2d06fc01",
+    "tools/zn/lines/am10/zn_funnel.py": "4790187e352d4e26ba31fe7458eeb6d215b7bd563d36222a7c4808c59d527720",
+    "tools/zn/lines/am10/zn_iodine.py": "f5503e752628e1a2b4a56c936ba75892934d17edd4332501df38e5314ca08796",
+    "tools/zn/lines/am10/zn_pack.py": "9ebe52d6b587c5e398e0d9750fe4196207239cd2b30d4f2f46351a1670e91274",
+    "tools/zn/lines/am10/zn_rank.py": "35c73f44401398a70545a6d108b15ae9c9fa11b32b66b5f463c76a39650ccaae",
+    "tools/zn/lines/am10/zn_rules.py": "8b44c061fe0a35d06368e52b44b75c679d3336ed56df481a02b996d4121a32c7",
+    "tools/zn/lines/day_page.sh": "0f54355857b0c25d8642861d8be667cc13c9c9b2240de787f6bf50f41621284f",
+    "tools/zn/lines/reading_fixes.py": "675250dcc0cba09f7ee4c4060e0c98811820bbf6422886ba86a895345422d90b",
+    "tools/zn/zn_orca.py": "faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5",
+    "tools/zn/zn_collect.py": "ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df",
+    "db/properties/zn_step2_chain_reading_2026_12_31.json": "b45f7ab7da6ac5c9fa32bd35f897cfe6b1b95a3092dd37c2af3fe00d81d838e7",
+    "db/properties/zn_step3a_reading_2026_12_31.json": "a63295a1b1254cff22b3b0ae9e710731ef4bad1bd05546c4ca6cdec070fcfd39",
+    "db/properties/zn_step3b_binder_order_prereg_2026_12_28.json": "c4b47049ef677070d7e5f63e3963ea4b2d403d42dbc8ebe0729289d7d25aafd5",
+    "db/properties/zn_step5_esp_prereg_2026_12_28.json": "f7ba9fe7fd79275ee48d13edb8b8cfc4aeabe4f876f8ceb5d4fad65af3cceb70",
+    "db/properties/zn_step6_iodine_prereg_2026_12_28.json": "91c40db4b9362c68b414754f960752d5207b559ae45c3fc6c69e67fbdd4053eb",
+    "docs/collab/zn_day05_2026_12_31.html": "5d2bf96aaf0b457bc4bd3ffb84c8f28e7abc4c7d436f5a9602474f447a38989f"
+  }
+}

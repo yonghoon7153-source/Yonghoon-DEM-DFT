@@ -1,0 +1,48 @@
+{
+ "pooled_initial_and_repeat_both_round_to_007": false,
+ "used_by_current_reading": [
+  "zn_step2e_2026_12_28",
+  0.06843418738859644
+ ],
+ "widths": [
+  {
+   "max_of_methods_eV": 0.06843418738859644,
+   "pooled_eV": 0.03542677587202214,
+   "set": "zn_step2a_2026_12_24",
+   "tags": {
+    "A": {
+     "energy": "A2",
+     "rank": "A1"
+    },
+    "B": {
+     "energy": "B15",
+     "rank": "B2"
+    }
+   },
+   "within_method_eV": {
+    "energy": 0.02669436991106968,
+    "rank": 0.06843418738859644
+   }
+  },
+  {
+   "max_of_methods_eV": 0.06843418738859644,
+   "pooled_eV": 0.06843418738859644,
+   "set": "zn_step2e_2026_12_28",
+   "tags": {
+    "A": {
+     "energy": "A3",
+     "rank": "A3"
+    },
+    "B": {
+     "energy": "B3",
+     "rank": "B3"
+    }
+   },
+   "within_method_eV": {
+    "energy": 0.06843418738859644,
+    "rank": 0.06843418738859644
+   }
+  }
+ ],
+ "wording": "Day 05 line 200 and chain_page.py:237-238. Check the definition of the historical number separately."
+}

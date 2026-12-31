@@ -1,0 +1,51 @@
+Python: python3 (3.12.3) | scipy_shimmed=False
+
+================ PART 1: STEP 6 (zn_iodine.py) ================
+🔴 [S6-01] (P0) zn_iodine.word() omits -COO- 0.38 eV and Zn 1.39 A shifts on equal-G tied conformers (Rule 8) -> REPRODUCED
+    -COO- tie: word(E=-0.60, same=[-0.45])='접촉이 유리하다' vs word(E=-0.45)='가르지 못했다'; Zn tie: word(E=-0.40, R=+0.20, same=[-0.25])='접촉이 유리하다' vs word(E=-0.25, R=+0.20)='가르지 못했다'
+🔴 [S6-02] (P0) zn_iodine.pair() omits -COO- shift on equal-G ties AND misses Cartesian (e_a, e_b) tie pairs (Rule 8) -> REPRODUCED
+    -COO- tie pair: pair()='앞의 접촉이 더 유리하다' vs direct='갈리지 않는다'; Cartesian tie pair (-0.26 vs -0.24, thr=0.05): pair()='앞의 접촉이 더 유리하다' vs direct='갈리지 않는다'
+🔴 [S6-03] (P0) zn_iodine.bind() uses wrong '+' sign for fragment p ties AND zn_funnel.plan() ignores (G, E, tag) tie-breaking (Rule 8) -> REPRODUCED
+    bind() computed 같은_ΔE=[-0.45000000000000506] (WRONG: -0.45 instead of true -0.05!) -> word()='접촉이 유리하다'; zn_funnel.plan() picked 'A1' (E=-10.0) over B1 (E=-10.1) at identical G=-9.9
+🔴 [S6-04] (P0) Rule 3 bypasses in zn_iodine.one(): bool E/G coerced to float, G=None crashes word() with TypeError, NaN in r['값'] ignored -> REPRODUCED
+    bool E on i3_cell -> E=1.0(float), sane_passed=True; bool E=True,G=False on given i3_paa3rr_m -> E=1.0,G=0.0, sane_passed=True; bool frag E=True,s8=-5.0 -> G=-11.0 (corrupted -6 Eh!), sane_passed=True; G=None -> uncaught TypeError: '>' not supported between instances of 'NoneType' and 'float'; NaN in r['값'] -> 같은_E=[], sane_passed=True
+🔴 [S6-05] (P0) Rule 4 gap: zn_iodine.agreed() skips set/label/job checks for pvdf/cell & checks no geometry hash; C.whole() skips _final.xyz without SHA256SUMS -> REPRODUCED
+    wrong set/job 'WRONG_SET_9999 · pvdf__Z99_opt' on pvdf accepted ('토막' in reading: True); C.whole() returned True on overwritten _final.xyz when work/SHA256SUMS absent
+🔴 [S6-06] (P0) Rule 5 / Rule 19 / Prereg §4: census() phantom survivor, lost() mislabels failures, Step 2 i3_paa3rr_* drop 갈라진_것/수, covalent C-I (2.10 A) accepted -> REPRODUCED
+    census(dedup failed fq)={'본_것': 2, '남은_것': 1, '떨어진_것': 0, '다른_꼴': 0, '실패': 1}; lost(all sp fail)={'본_것': 2, '남은_것': 0, '떨어진_것': 0, '다른_꼴': 2, '실패': 0}; i3_paa3rr_m 수=None, 갈라진_것=0; covalent C-I 2.10 A: shape()='i2', B.state_of()='i2'
+🔴 [S6-07] (P0) Rule 2 / Q6 gaps: shortlist.json unsealed, all-HOLD (0.001 eV ref fail) still closes as '확정', Q.accept accepts empty seals={} -> REPRODUCED
+    all 10 rows HOLD when i2/i3 shift +5 meV yet '토막' in reading=True (CLI main:1272 stamps '확정'!); Q.accept(seals={}) accepted=True; shortlist has no seal check
+🔴 [S6-08] (P1) zn_iodine.pair(): d['E']==0.0 breaks symmetry (falsely invokes -COO- shift) & pair() ignores d['G']+shift sign flips -> REPRODUCED
+    at dE==0: pair(ION,pvdf)=['차 0.00 eV 가 문턱 0.10 eV 를 넘지 않는다', 'ΔE 와 ΔG 의 부호가 다르다', '혼성 범함수에서 부호가 다르다'] vs pair(pvdf,ION)=['차 0.00 eV 가 문턱 0.10 eV 를 넘지 않는다', 'ΔE 와 ΔG 의 부호가 다르다', '혼성 범함수에서 부호가 다르다', '–COO⁻ 를 0.38 eV 옮기면 차가 -0.38 eV 가 된다']; dG+0.38=+0.28 (sign flipped!) yet pair()='앞의 접촉이 더 유리하다'; dG+R=+0.15 (sign flipped!) yet pair()='앞의 접촉이 더 유리하다'
+🔴 [S6-09] (P2) zn_iodine.parse_out() crashes on 'Symmetry Number: 0'; zn_orca.read_job() parses but ignores p['smd'] (SMD-CDS) -> REPRODUCED
+    parse_out(Symmetry Number: 0) raised ValueError: math domain error; p['smd'] checked in zn_orca.read_job()=False
+🔴 [S6-11] (P1) Rule 1 stdout pre-leak: zn_iodine.py main() prints P.lines(r) (winning conformers & widths) BEFORE Rule 1 hold -> REPRODUCED
+    read with only 6a (missing 6b) exited rc=3 (HOLD) yet already printed '가장 낮은 것' and '훑기 폭' before '→ 아직 — 세트 둘이 다 있어야 한다'
+🟢 [S6-10] (DEFENSE) Step 6 defenses verified: missing set/incomplete/doubling hold whole table; width=None holds ONLY affected row & pairs; same-X joint() exact -> DEFENDED
+    one_set held=True, incomp held=True, double held=True; width=None isolated to i2_cell + 4 pairs; same-X W=0.110 (expected 0.110); note: if pair() misused cross-X (p==q), cell does not cancel (W=0.0632 vs hypot(0.02,0.02)=0.0283)
+
+================ PART 2: STEP 5 (zn_esp.py) ================
+🔴 [S5-01] (P0) Rule 1 violation: zn_esp.py read prints values and closes valid '확정' records with missing fragments! -> REPRODUCED
+    missing cell & paa_m -> rc=0, closed & accepted, order='paa_h 쪽이 더 음이다'; missing pvdf & paa_h -> rc=0, closed & accepted, order='값이 다 있지 않다'
+🔴 [S5-02] (P0) Rule 2 / Q6 violation: zn_esp.py read fails to void on --early error, leaves 확정.받은_판독={}, and closes after upstream chain/step3 voided -> REPRODUCED
+    --early read rc=2, prior closed record still accepted=True; after voiding upstream chain & step3: read rc=0, 확정.받은_판독={}
+🔴 [S5-03] (P0) Rule 8 & Rule 22 violations in zn_esp.py: '더 낮은 꼴' flags completely dropped; pick() breaks Rule 8 tie-order & accepts G=NaN on 3-stage species -> REPRODUCED
+    표지/'더 낮은 꼴' in Step 5 reading=False; tied G=-9.9 (paa3mm_h E=-10.05 < paa3rr_h E=-10.0) -> pick() wrongly chose 'paa3rr_h'; paa3mm_h with G=NaN accepted by pick() -> rep='paa3rr_h' (Rule 3 violation!)
+🔴 [S5-04] (P0) Rule 4 failures in zn_esp.py pick()/chosen()/relaxed(): stray job ingested, wrong seal_sha256 & forged 버린_것 accepted, non-winning PAA tacticity E unchecked, _final.xyz tamper ingested, 답=None TypeError -> REPRODUCED
+    stray Z99 ingested=True; forged r1 seal/drop accepted (A2 dropped); paa3mm_h +1 Eh mismatch accepted; tampered _final.xyz ingested=True; 답=None raised TypeError: 'NoneType' object is not subscriptable
+🔴 [S5-05] (P1) zn_esp.py math/runtime edges: wide() silently ignores NaN, spots() can plot stale fitted vertex != exact V_s,min, cubes() pad=5.0<7.0 unchecked, scipy missing in isolated interpreter -> REPRODUCED
+    wide(cell V_s,min=[NaN,-38])=([], []); spots argmin picks stale fitted -34.8 (idx 1) over exact -34.2; extremes(1D chain)=[0, 3] (exact: [0, 3]); isolated-py scipy rc=1
+🟢 [S5-06] (DEFENSE) Step 5 defenses verified: Rule 20 (min_shapes=2), spread 20.0 vs 20.01 boundary, hybrid/iso reversal blocking, charge separation -> DEFENDED
+    alone -> {'말': '순서를 말하지 않는다', '까닭': ['배좌 하나에서만 본 자리가 있다']}; spread=20.0 -> []; spread=20.01 -> [['pvdf', '가장 음인 곳', 20.01], ['pvdf', 'F: C–F', 20.01]]; hybrid reversal -> {'말': '순서를 말하지 않는다', '까닭': ['혼성 범함수의 밀도에서 순서가 다르다']}
+
+================ PART 3: zn_draw.py ================
+🔴 [D-01] (P1) zn_draw.order_reading() bypasses Q.accept() (draws VOIDED/unclosed/tampered Step 3 records) & fig_against/fig_chain omit Rule 8 '*' flags -> REPRODUCED
+    fig_against() rendered VOIDED Step 3 reading without error; '*' in fig_against=False; '*' in fig_chain=False
+🔴 [D-02] (P1) zn_draw.fig_touch() crashes with uncaught KeyError: 'Zn' on valid i3_zn_paa3rr_m (3.3 <= I···Zn < 4.0 A) -> REPRODUCED
+    valid structure shape='w5o0_O1_i3', top contact='Zn' (3.35 A) -> fig_touch() raised KeyError: 'Zn'
+🔴 [D-03] (P1) zn_draw.py II_CUT=3.30 A vs zn_iodine.py I_I_MAX=3.40 A mismatch: valid I3- complex (I-I=3.35 A) rejected by fig_touch() -> REPRODUCED
+    I-I=[2.93, 3.35], zn_iodine.shape()='i3' -> zn_draw.fig_touch() raised Refuse: i3_pvdf: 이어진 덩어리가 2 이어야 하는데 3
+🔴 [D-04] (P1) zn_draw.fig_held() plots -COO-/Zn-blocked EVEN rows outside [-w,+w] band with no check spread/indicator; fig_against() crashes with StopIteration (>11 eV) -> REPRODUCED
+    i2_paa3rr_m E=-0.62, G=-0.30, w=0.10, verdict='가르지 못했다' yet fig_held() has check spread=False; fig_against(coo=-12 eV) raised 'StopIteration: '
+
+SUMMARY: P0=11 · P1=7 · P2=1 · DEFENSES_VERIFIED=2 (total checks=21)

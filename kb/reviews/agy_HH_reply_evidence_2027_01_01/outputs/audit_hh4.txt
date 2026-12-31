@@ -1,0 +1,106 @@
+==============================================================================
+HH-4 INDEPENDENT AUDIT SCRIPT — STARTING
+==============================================================================
+
+[PART 1] Exhaustive Wording Audit across all pages, packs, and Day 5 HTML
+  Day 5 live HTML: 7 wording hits; Fig 1 SVG has flag asterisk=False
+    - uses '붙는 세기' (conflicts w/ step3b/6 non-binding-strength rule) (x2): '붙는 세기'
+    - glossary defines exchange energy as '잘 붙는다' (x1): '음수가 클수록 잘 붙는다'
+    - uses '더 잘 붙는 것으로 나온다' (x1): '더 잘 붙는 것으로 나온다'
+    - uses '세게 붙는다' without Rule 12 perturbation caveat (x2): '0.38 eV 세게 붙'
+    - charge-unbalanced equation for –COO⁻ (product is +1, not 2+) (x1): '[Zn(H₂O)₆]²⁺ + PAA → [Zn(H₂O)₅(PAA)]²⁺ + H₂O'
+    - pre-Rule 17 phrasing 'I₃⁻ 가 붙는 에너지' instead of '접촉' (x6): 'I₃⁻ 가 –COO⁻ 토막에 붙는 에너지'
+    - paraphrases Rule 8/22 exact phrase '더 낮은 꼴이 남아 있을 수 있다' (x1): '더 안정한 모양이 남아 있을 수 있다'
+  order_page.py: swept 16 branches — ALL have '밀어내는지'=True, Rule12 disclaimer=False, Rule13 150deg=False, charge-bug eq=True, table '*' on low_flag_pvdf=False
+  chain_page.py: swept 7 branches — '하나이' typo on 1-over=True, hardcoded 0.07=True, '붙지 않는다' on detached_i3=True
+  esp_page.py: swept 8 branches — Fig captions have 0.001=False, Fig2 caption states net charge -1=False, hydroxyl_more_neg_than_CO FALSE summary=True vs table=True
+  iodine_page.py: swept 11 branches — split count on blind=False, split count on mixed=False, split count on normal=True, marked_paa_h_winner summary flagged=False, i2_pair_wins summary mentions I2 pairs=False
+  strip_page.py (Rule 21): exact Rule 21 sentence=False, contradictory chain-3 promise=True
+
+[PART 2] Red-Team Gate, Security & Failure-Mode Probes
+  [P2.1] Rule 2 Step 3 Bypass (voided/unclosed/wrong_rule/tampered):
+    - voided: order_page rc=0, zn_pack=True, zn_draw=True (zn_rules would refuse: zn_step3_reading_2099_01_01.json: 못 쓰게 된 기록이다 (덜 끝난 자료로 다시 읽었다))
+    - unclosed: order_page rc=0, zn_pack=True, zn_draw=True (zn_rules would refuse: rt_s3_unclosed.json: 확정 기록이 아니다 — 개정 10 의 도구로 다시 읽는다)
+    - wrong_rule: order_page rc=0, zn_pack=True, zn_draw=True (zn_rules would refuse: rt_s3_wrong_rule.json: 다른 규칙이나 다른 판독의 기록이다 (3 단계 — 바인더의 교환 에너지 · D-2026-12-23-old-rule))
+    - tampered: order_page rc=0, zn_pack=True, zn_draw=True (zn_rules would refuse: rt_s3_tampered.json: 지문이 다르다 — 확정한 뒤에 내용이 바뀌었다)
+  [P2.1b] Held Step 3 JSON: order_page="KeyError: '바인더'", zn_pack="KeyError: '바인더'"
+  [P2.2] Rule 5 mixed failure in order_page.py: rc=0, emitted_FELL=True, text=['이완해 본 구조 12개 가운데 5개에서 토막이 첫 껍질을 떠났다 (다른 모양이 된 것 4개 · 계산이 안 끝난 것 3개)']
+  [P2.3] zn_pack weaker validation: step2 ask_user (page rc=1, pack files=54); step5 pvdf_wins (page rc=1, pack files=13); step6 cases={'old_gt_0001': (1, 'REFUSED: I₂ + I⁻ → I₃⁻ 의 값이 없다'), 'smd18_diff_gt_001': (1, 42), 'broken_s8_hold': (1, 42)}
+  [P2.4] esp_page.py: unescaped HTML injected=True, T3='끝' missing ready class=True
+  [P2.5] Silent overwrite of existing HTML: {'order_page.py': True, 'chain_page.py': True, 'iodine_page.py': True, 'strip_page.py': True, 'esp_page.py': False}
+  [P2.6] day_page.sh sandbox tests:
+    - DN=08 octal crash: rc=1, out='<REPO>/tools/zn/lines/day_page.sh: line 138: printf: 08: invalid octal number'
+    - Mid-pipeline zn_draw fail leftovers (4): ['db/properties/zn_step3a_reading_2099_01_10.json', 'db/properties/zn_step3_reading_2099_01_10.json', 'db/structures/zn_step3_relaxed_2099_01_10', 'docs/collab/zn_day06_2099_01_10.html']
+    - Voided chain reading picked by ls|tail: True
+    - step4 keep drops w2: keep='strip_page.py keep db/properties/zn_step4_reading_2099_01_11.json db/inputs/zn_step4_x <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w1 db/structures/zn_step4_relaxed_2099_01_11' vs read='zn_strip.py read db/inputs/zn_step4_x --work <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w1 <WORK>/audit_hh4/work_tmp/fake_day_page_repo/w2 --json db/properties/zn_step4_reading_2099_01_11.json'
+    - ai_tell_check.js exit 1 swallowed (day_page rc=0): True
+    - order_page.py 'zn_rules' lines (ONLY docstring!): [(5, '글은 판정 (zn_rank.py 의 order · 개정 10 의 규칙 = zn_rules) 의 갈래마다 다 갖고 있고, 숫자는 전부 판독 JSON 에서 온다. 값이 덜 모인 바인더가 있으면 짓지 않는다. PAA 의 두 배열이 갈리면 배열마다 적고, PVDF 가 안 남으면 허락한 문장 (규칙 23) 과 본 구조의 수를 적는다.')]
+
+[PART 3] Rendering Q8 Unseparated PVDF vs PAA Scenarios -> <HH_OUT>/rendered/
+  Rendered a1_below_thr                 | teal dots=3 | checks 막힘=6 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a2_hybrid_fail               | teal dots=3 | checks 막힘=2 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a3_rzn139_fail               | teal dots=3 | checks 막힘=3 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a4_shift038_fail             | teal dots=3 | checks 막힘=3 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a5_sulfate_fail              | teal dots=3 | checks 막힘=4 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a6a_five_plus_one_flips      | teal dots=3 | checks 막힘=2 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a6b_five_plus_one_pvdf_lost  | teal dots=3 | checks 막힘=3 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 이 계산으로 갈리지 않는다....
+  Rendered a7_five_plus_one_pending     | teal dots=3 | checks 막힘=0 | found=Zn²⁺ 를 둘러싼 물 하나를 PAA 의 –COO⁻ 로 바꾸는 것이 PVDF 의 F 로 바꾸는 것보다 0.80 eV 유리하게 나왔다. Zn²⁺ 를 둘러싼 물 하나...
+  Rendered b_pvdf_detaches              | teal dots=2 | checks 막힘=0 | found=이 모델과 탐색 조건에서 PVDF 의 F 가 물 한 분자를 대신한 안정한 첫 배위권 구조를 찾지 못했다. 이완해 본 구조 12개 가운데 12개에서 토막이 첫 껍질...
+  Rendered c_paa_rr_mm_disagree         | teal dots=3 | checks 막힘=0 | found=Zn²⁺ 를 둘러싼 물 하나를 PAA 의 –COO⁻ 로 바꾸는 것이 PVDF 의 F 로 바꾸는 것보다 0.80 eV 유리하다. PAA 의 –COOH 와 PVDF ...
+  Rendered c2_both_paa_rr_mm_disagree   | teal dots=3 | checks 막힘=1 | found=PAA 의 –COO⁻ 와 PVDF 의 F 는 이 계산으로 갈리지 않는다. PAA 의 –COOH 와 PVDF 의 F 는 PAA 토막의 배열에 따라 답이 다르다....
+  Rendered d1_order_held_missing_width  | order_page rc=1 (KeyError: '바인더')
+  Rendered d2_iodine_unseparated_and_held | found=I₃⁻ 와 바인더의 접촉은 PVDF, –COOH 꼴의 PAA, 셀룰로스에서 유리한지 불리한지 가르지 못했다. –COO⁻ 꼴의 PAA 에서는 찾지 못했다. Zn²⁺...
+  Rendered d3_esp_unseparated_and_one_shape | found=가장 음인 값은 PVDF 의 F 쪽이 −21 kcal/mol, PAA 의 C=O 쪽이 −35 kcal/mol 이다. 둘 가운데 어느 쪽이 더 음인지는 이 계산으로...
+
+[PART 4] Exact 1-indexed line-number verification in <HH_REPO>
+  tools/zn/lines/am10/order_page.py:[5] -> 개정 10 의 규칙 = zn_rules
+  tools/zn/lines/am10/order_page.py:[148] -> r = json.load(open(a.reading
+  tools/zn/lines/am10/order_page.py:[212] -> if s["남은_것"] or
+  tools/zn/lines/am10/order_page.py:[214] -> rest = [f"{w} {s[q]}개"
+  tools/zn/lines/am10/order_page.py:[84, 85, 279] -> 표지를 하나 붙인다
+  tools/zn/lines/am10/order_page.py:[285] -> col = {k: {n: (x, y)
+  tools/zn/lines/am10/order_page.py:[342] -> 밀어내는지
+  tools/zn/lines/am10/order_page.py:[351] -> [Zn(H₂O)₆]²⁺ + 바인더 → [Zn(H₂O)₅(바인더)]²⁺ + H₂O
+  tools/zn/lines/am10/order_page.py:[379] -> 세게 붙는 것으로 낸다
+  tools/zn/lines/am10/order_page.py:[448] -> open(a.out, "w"
+  tools/zn/lines/am10/chain_page.py:[231] -> {HAN[len(over)]}이
+  tools/zn/lines/am10/chain_page.py:[64, 238] -> 처음에 0.07 eV 어긋나서
+  tools/zn/lines/am10/chain_page.py:[247] -> 음수가 클수록 잘 붙는다
+  tools/zn/lines/am10/chain_page.py:[263] -> 붙는 세기와
+  tools/zn/lines/am10/chain_page.py:[278] -> [Zn(H₂O)₆]²⁺ + PAA → [Zn(H₂O)₅(PAA)]²⁺ + H₂O
+  tools/zn/lines/am10/chain_page.py:[71, 201] -> 붙지 않는다
+  tools/zn/lines/am10/chain_page.py:[59, 64, 67, 236] -> 더 안정한 모양이 남아 있을 수 있다
+  tools/zn/lines/am10/esp_page.py:[89, 266] -> 가장 음인 값은 PVDF 의 F 쪽이
+  tools/zn/lines/am10/esp_page.py:[135, 160] -> Figure 1.
+  tools/zn/lines/am10/esp_page.py:[162] -> Figure 2.
+  tools/zn/lines/am10/esp_page.py:[181] -> 반복 단위 셋으로 정했다
+  tools/zn/lines/am10/esp_page.py:[234] -> t = t.replace(f"@@{k}@@", W[k])
+  tools/zn/lines/am10/esp_page.py:[237] -> if os.path.exists(out):
+  tools/zn/lines/am10/iodine_page.py:[81] -> if k == I.HOLD:
+  tools/zn/lines/am10/iodine_page.py:[92] -> if b.get("갈라진_것"):
+  tools/zn/lines/am10/iodine_page.py:[175] -> vs = [(q, P["i3", "pvdf", q])
+  tools/zn/lines/am10/iodine_page.py:[205] -> main = "".join
+  tools/zn/lines/am10/iodine_page.py:[267, 349] -> 요오드에서 잰 어긋남은 아니다
+  tools/zn/lines/am10/iodine_page.py:[285] -> 반복 단위 셋으로 정했다
+  tools/zn/lines/am10/zn_pack.py:[208] -> def step4(
+  tools/zn/lines/am10/zn_pack.py:[280] -> def step2(
+  tools/zn/lines/am10/zn_pack.py:[384] -> def step3(
+  tools/zn/lines/am10/zn_pack.py:[402] -> def tables3(
+  tools/zn/lines/am10/zn_pack.py:[405, 935] -> no value, a binder leaves
+  tools/zn/lines/am10/zn_pack.py:[458] -> def step5(
+  tools/zn/lines/am10/zn_pack.py:[545] -> def step6(
+  tools/zn/lines/am10/zn_pack.py:[568] -> def tables6(
+  tools/zn/lines/am10/zn_draw.py:[562] -> def fig_chain(
+  tools/zn/lines/am10/zn_draw.py:[804] -> def order_reading(
+  tools/zn/lines/am10/zn_draw.py:[837] -> def fig_against(
+  tools/zn/lines/strip_page.py:[146] -> PAA 의 –COO⁻ 가 이것을 돕는지는 아직 모른다
+  tools/zn/lines/strip_page.py:[257] -> 카복실기가 셋인 토막으로 첫 물만 한 번 더 확인한다
+  tools/zn/lines/day_page.sh:[138] -> printf %02d
+  tools/zn/lines/day_page.sh:[140] -> grep -q zn_rules
+  tools/zn/lines/day_page.sh:[114, 144, 146] -> zn_step2_chain_reading_*.json
+  tools/zn/lines/day_page.sh:[40, 50, 161] -> strip_page.py keep
+  tools/zn/lines/day_page.sh:[35, 191] -> ai_tell_check.js
+
+==============================================================================
+DONE. Full JSON report saved to <WORK>/audit_hh4/audit_hh4_results.json
+==============================================================================

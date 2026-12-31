@@ -127,7 +127,7 @@ dl.words dd { margin: 0; min-width: 0; }
 <p><strong>핵심.</strong></p>
 <ol>
 <li>아연 이온은 물을 벗을수록 다음 물을 떼기 어렵다. 첫 물에 1.25 eV, 마지막 물에 4.51 eV 가 든다 (용매 없이 셈한 값). 값을 옮겨 쓸 때는 이 숫자를 쓴다.</li>
-<li>PAA 의 –COO⁻ 가 이것을 돕는지는 아직 모른다. 기본 설정에서는 첫 물이 0.17 eV 쉽게 떨어지지만, 계산에 넣는 Zn 의 크기를 작게 잡으면 0.06 eV 어렵게 떨어진다. 어느 설정이 맞는지 이 계산으로는 알 수 없다.</li>
+<li>PAA 의 –COO⁻ 가 이것을 돕는지는 용매 모형에 따라 부호가 바뀌어 방향을 정할 수 없었다. 기본 설정에서는 첫 물이 0.17 eV 쉽게 떨어지지만, 계산에 넣는 Zn 의 크기를 작게 잡으면 0.06 eV 어렵게 떨어진다. 어느 설정이 맞는지 이 계산으로는 알 수 없어서 이 물음은 여기서 멈춘다.</li>
 <li>이 결과만으로 PAA 가 PVDF 보다 낫다고 말할 수 없다. PVDF 를 넣은 계산이 아니다. 두 바인더를 견주는 값 (교환 에너지) 은 3 단계에서 나온다.</li>
 </ol>
 <p><strong>한 것.</strong> 아연 이온 (Zn²⁺) 은 물속에서 물 분자 여섯 개에 둘러싸여 있다. 전극에 붙어 아연 금속이 되려면 이 물을 벗어야 한다. 물을 하나씩 뗄 때마다 에너지가 얼마나 드는지 계산했다. PAA 의 –COO⁻ 하나가 붙어 있을 때와 없을 때를 나란히 했다.</p>
@@ -188,7 +188,7 @@ dl.words dd { margin: 0; min-width: 0; }
 <figcaption>Figure 3. Energy to remove the first water with one –COO⁻ attached, minus the same energy without it, under five conditions. Negative means easier with –COO⁻. The band was fixed beforehand as too close to call. For the last row only the sign counts.</figcaption>
 </figure>
 <p>기본 설정에서는 –COO⁻ 가 붙은 쪽이 0.17 eV 쉽다. 그런데 물 모형에 넣는 Zn 의 반지름을 <span class="nb">2.10 Å</span> 에서 <span class="nb">1.39 Å</span> 으로 바꾸면 차이가 +0.06 eV 가 된다.</p>
-<p>두 반지름은 프로그램마다 달리 쓰는 값이고, 어느 쪽이 실제 물에 더 가까운지는 이 계산으로 알 수 없다. 그래서 어느 쪽이 쉬운지 적지 않는다. 가르려면 둘레의 물까지 원자로 넣은 더 큰 계산이 필요하다.</p>
+<p>두 반지름은 프로그램마다 달리 쓰는 값이고, 어느 쪽이 실제 물에 더 가까운지는 이 계산으로 알 수 없다. 그래서 어느 쪽이 쉬운지 적지 않고, 이 물음은 여기서 멈춘다. 가르려면 둘레의 물까지 원자로 넣은 더 큰 계산을 새로 정해야 한다.</p>
 <p>마지막 줄 (Water stays near) 은 시작 모양을 두 배로 늘려 한 번 더 확인한 값이다. 그래도 따로 찾은 두 묶음의 답이 0.05 eV 벌어져 있어, 이 줄의 숫자는 그만큼 흔들릴 수 있다.</p>
 
 <h2 id="table">단계마다의 값</h2>
