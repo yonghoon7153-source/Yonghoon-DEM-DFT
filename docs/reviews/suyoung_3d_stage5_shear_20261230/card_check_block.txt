@@ -2,7 +2,7 @@ set +H
 A5_REPO='<계정>/<저장소>'
 # 수영 3D 단계 ⑤ 준비 · 전단 도구가 카드에서도 같은 답을 내는지 — 카드 한 장 · 두 시간 안쪽 · 개발 자료 (등록 런이 아니다)
 A5_DIR="$HOME/suyoung3d_stage5_card_check_20261231"
-A5_COMMIT=a28b59edb01caf904b87bf290316e7bed4341bd6
+A5_COMMIT=135caf22ef41518b1f0b44c326c4f34f8c57cd6c
 mkdir -p "$A5_DIR" "$A5_DIR/logs"
 cat > "$A5_DIR/check.sh" <<'A5_CHECK_END'
 # 카드에서 전단 도구를 확인한다 · 개발 자료 · physics_result false
@@ -40,8 +40,8 @@ cat > "$A5_DIR/sums" <<'A5_SUMS_END'
 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de  code/scripts/suyoung_3d_am_benchmark.py
 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22  code/scripts/suyoung_3d_stage4_dev.py
 e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  code/scripts/additives.py
-36903ae265adf6d086fd92ab5c1a28f396fcca8c683a33840838f56b3e88e3c2  code/scripts/suyoung_3d_shear_dev.py
-a60b11ff90717d5da9f0f9bc2aae9e2296017088b213c319702f0f50aeb18f9b  code/scripts/test_suyoung_3d_shear_dev.py
+7acc2833825d1f7cd1bb5dd1f0e74ec4963eeac4c86e2adba2026343e00b465f  code/scripts/suyoung_3d_shear_dev.py
+48aabf5b127e41ec77ce7e452796a77b862fd84af93aeab70e86196ad9f0dbea  code/scripts/test_suyoung_3d_shear_dev.py
 0f5369890d423d8a39971ccee534393484cc1c37f6351ad39a77da94c36bae8b  code/scripts/test_suyoung_3d_engine_v2.py
 b0e2bbb926a64f9a92ddb319f651dbfd04a0efd40986d6dc0af3a4bd1e8bca21  code/docs/data/suyoung_3d_shear_dev_20261230/on_card.py
 162f943837561f4dcda6f774bef8262f8a252fb75380d4546af5fc408ef32286  check.sh
