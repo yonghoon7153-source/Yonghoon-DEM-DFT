@@ -1,7 +1,7 @@
 # 🧂 LITDB — 소듐 이온전지 축 인덱스
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
-> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 50편 · 생성 2026-12-31
+> 소속 = `litdb/topics.json` 의 slug 항목에 주제 태그 `SIB` · digest 51편 · 생성 2026-12-31
 > 트랙 허브 = `kb/projects/sib_dft_mlip_track_2026_12_30.md` (소듐 이온전지 음극의 SEI · DFT · MLIP)
 > 비교 문서 = `comparison_vs_ours_SIB.md` ('우리 계획과 비교' — 우리 계산은 아직 없다) · 카드 더하는 법 = `litdb/README.md` § 소듐 이온전지 축
 
@@ -33,12 +33,13 @@
 | `kumar2026_omol25_uma_na_electrolyte_solvation_structure_mlip` | OMol25 로 학습한 MLIP (UMA) 로 돌린 소듐 전해질 MD — 밀도는 실험보다 5–12 % 높지만 줄이 잘 서고, X선 S(Q) 는 글라임 여섯에서만 견줬다. Na⁺ 배위수와 이온쌍 비율은 실험과 숫자로 견준 적이 없는 계산값이다 — Kumar, N. et al. (J. Phys. Chem. Lett. 2026 | MLIP | 2026-12-30 | 🖼 53 |
 | `liu2026_sodium_sei_formation_interface_reactor_sampling_mlip` | 소듐 금속 위에서 EC 와 DME 전해질이 깨지는 모습을 100 ns 까지 돌린 반응 퍼텐셜 (qNEP) — EC 는 탄산염과 에틸렌으로 빠르게, DME 는 느리게 깨진다. 다만 전극 전위가 없고 전하는 DFT 와 맞춰 보지 않은 숨은 값이며 스핀을 껐다. DME 쪽의 NaF 는 SI 의 큰 상자에서 처음 약 6 ns 만 | MLIP | 2026-12-30 | 🖼 67 |
 
-## Na⁺ 용매화 (3편)
+## Na⁺ 용매화 (4편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `cresce2017_na_carbonate_electrolyte_solvation_nmr_raman` | 소듐 카보네이트 전해질의 Na⁺ 용매화를 라만 · 적외선 · 질량 분석 · NMR 과 덩어리 셈으로 본 논문 — DMC 속 Na⁺ 는 '카보닐 산소 약 3.1 + PF₆⁻ 의 F 약 2.5', PC 속은 '5–6' 이라고 적는다. 다만 두 수를 낸 셈은 글에 없고 (붙은 용매 분자를 센 라만은 낮은 쪽 어림이다) 5–6  | exp+DFT | 2026-12-30 | 🖼 40 |
 | `liu2020_na_solvation_carbonate_ether_solvents_dft` | Na⁺ 하나에 용매를 하나씩 붙이면 단계 ΔG 는 EC · PC · DEC · DMC · EMC · THF 에서 넷째까지, DOL · DME 에서 셋째까지 음수다 — 다만 바깥 용매도 음이온도 없는 덩어리의 값이라 액체의 배위수가 아니고, 넷째의 부호 (DEC −0.24 · DOL +1.84 · DME +2.72 kcal | DFT | 2026-12-30 | 🖼 46 |
+| `monti2020_napf6_natfsi_carbonate_solvation_ion_pairing_raman` | 소듐 전해질 EC:DMC (무게 1:1) 의 Na⁺ 둘레를 라만으로 세면 용매가 0.3 → 1.0 M 에서 3.3–3.5 → 2.8–2.9 개로 줄고, 저자의 띠 나누기와 라만 활성도를 쓰면 EC 와 DMC 가 거의 반반이다. 다만 인쇄된 식만으로는 이 수가 나오지 않고 (용매/염의 비를 곱해야 하는 것으로 읽힌다), 같 | exp+DFT | 2026-12-31 | 🖼 45 |
 | `zheng2022_fec_pc_na_solvation_raman_coordination` | FEC 와 PC 를 섞은 1 M NaPF₆ 에서 라만으로 센 Na⁺ 용매화 — FEC 의 배위수는 3.66 (FEC 만) · 1.94 (부피 1:1) · 1.21 (1:4) · 0.66 (1:9) 이고 고전 MD 도 비슷한 수를 낸다. 껍질의 FEC/PC 비를 벌크의 몰 비로 나누면 인쇄된 수로는 0.76 (1:1) ·  | exp+MD | 2026-12-31 | 🖼 48 |
 
 ## SEI 의 녹음 · 이온 이동 (5편)
