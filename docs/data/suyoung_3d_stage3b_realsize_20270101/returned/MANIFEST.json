@@ -1,0 +1,28 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE3B_REAL_SIZES",
+ "physics_result": false,
+ "stage": "3b",
+ "made": "2026-12-31T22:35:49Z",
+ "complete": true,
+ "ending": "READ",
+ "plan_sha256": "4a747d1cb5be9791917fe8c6f083b06a0df05752a59ab747ff81e53a6f88ed35",
+ "runner_sha256": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3",
+ "left_on_the_server": [
+  {
+   "file": "five_mu00.part1.frames.jsonl",
+   "bytes": 9865588
+  },
+  {
+   "file": "five_mu00.part1.state_end_hold.npz",
+   "bytes": 1348321997
+  },
+  {
+   "file": "five_mu05.part1.frames.jsonl",
+   "bytes": 11168245
+  },
+  {
+   "file": "five_mu05.part1.state_end_hold.npz",
+   "bytes": 1348322021
+  }
+ ]
+}

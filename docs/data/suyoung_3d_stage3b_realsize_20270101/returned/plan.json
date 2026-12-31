@@ -1,0 +1,44 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE3B_REAL_SIZES",
+ "physics_result": false,
+ "stage": "3b",
+ "arch": "cuda",
+ "threads": null,
+ "versions": ["3.10", "1.26.4", "1.7.3"],
+ "memory_mib": 18000,
+ "disk_gb": 8,
+ "code": {"commit": "96a2fbfa922152dc3f98cbd409b54ed9935e1ac7", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage3b_run.py": "3e5f2d582598759e766f7aa9afd8d52fcf1e1bd8311a386193175e8c9e1cb9bf"}},
+ "env": {"TI_FAST_MATH": "0"},
+ "engine": {"contact_rule": "simultaneous", "touch_rule": "local_gap", "wall_touch_rule": "local_gap", "transfer": "double"},
+ "pace": {"beat_s": 60, "poll_s": 60, "lost_s": 900},
+ "state_every_steps": 10000,
+ "start_solid": 0.3,
+ "target_gpa": 0.3,
+ "damp_hold": 0.05,
+ "hold_most": 200000,
+ "servo_mean_frames": 20,
+ "lost_share": 0.03,
+ "still": {"steps": 10000, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1},
+ "cut_um": 2.0,
+ "lids": {
+  "main": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.5, "servo_kp": 4.0}
+ },
+ "packs": {
+  "five": {"n": 1690.901058, "grains": 2399, "aim_um3": 885.0, "sizes_um": [0.71, 0.8, 0.9, 1.15, 1.46], "side_um": 10.0, "seed": 200003, "sha256": "c1a2b8cedde69cd71816ea64e8a61a97bc7d6b2c80dc12db60e48cf1113c78ef"}
+ },
+ "beds": {
+  "five@12": {"colours": 20, "list_fraction": 0.7, "pool_gb": 12, "points_m": 12.23, "steps_load": 149000, "steps_half_more": 63000, "steps_hold": 24000, "ms": 118.0, "porosity_at_slow_pct": 42.0}
+ },
+ "walk": {
+  "tries": 1,
+  "goal_pct": 11.5,
+  "band": {"100": [0.834, 0.911], "200": [0.928, 0.974]},
+  "runs": [
+   {"run": "five_mu05", "pack": "five", "cells": 12, "mu": 0.5, "sy": 0.426, "lid": "main"},
+   {"run": "five_mu00", "pack": "five", "cells": 12, "mu": 0.0, "sy": 0.556, "lid": "main"}
+  ]
+ },
+ "lid_of": "봉인한 단계 ③ · 둘째 안 · 유지의 되먹임 두 배 (1 % 모자라면 Mach 2 × 10⁻⁴ · 스무 프레임쯤의 평균)",
+ "yield_gpa": {"mu05": 0.426, "mu00": 0.556},
+ "yield_from": "judge_stage3.json sha256 2e40ac863c553028ad2dda318a3d23ea4a10228f22940e296b71d8d029880773"
+}

@@ -1,0 +1,38 @@
+{
+ "run": "five_mu00",
+ "spec": {
+  "run": "five_mu00",
+  "pack": "five",
+  "cells": 12,
+  "mu": 0.0,
+  "sy": 0.556,
+  "lid": "main"
+ },
+ "status": "DONE",
+ "failed": 0,
+ "engine_name": "five_mu00",
+ "room": {},
+ "attempts": [
+  {
+   "claim": 1,
+   "job": "451290",
+   "started": "2026-12-31T13:30:13Z",
+   "log": "five_mu00.1.log",
+   "engine_name": "five_mu00",
+   "ended": "2026-12-31T18:58:41Z",
+   "seconds": 19708.1,
+   "exit_code": 0,
+   "cut": false,
+   "status": "DONE",
+   "why": ""
+  }
+ ],
+ "states": [
+  {
+   "file": "five_mu00.part1.state_end_hold.npz",
+   "bytes": 1348321997,
+   "sha256": "3196d09f2206de06a391ab1e3303097644da6b430d98b1c5cb6266867e5a44dc"
+  }
+ ],
+ "why": ""
+}
