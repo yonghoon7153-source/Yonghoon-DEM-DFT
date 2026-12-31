@@ -6,6 +6,7 @@
   python3 tools/sib/red_list.py run    <목록> --work W --orca /절대/orca [--part 1/4] [--cap_h 시간] [--np_cap 12] [--min_np 4] [--retry]
   python3 tools/sib/red_list.py slurm  --mpi <OpenMPI 폴더> -- run <목록> …   학교 클러스터의 잡 안에서 (그 잡이 받은 몫으로)
   python3 tools/sib/red_list.py status <목록> --work W [--part 1/4]        감시 화면 (영수증만 읽는다)
+  python3 tools/sib/red_list.py board  <목록> --work <잡 폴더들이 든 곳>      ibb 의 잡마다 큐의 형편과 감시 화면 (로그인 노드에서 · 읽기만)
   python3 tools/sib/red_list.py --selftest
 
 차례: 프로브 (작은 라디칼로, 이 몫에 든 수준마다 하나) → 목록의 차례대로 (기준 계산은 맨 뒤). 궤도를 이어받는 한 점은 앞 계산 하나를 먼저 돈다. 멈췄다 다시 붙이면 끝난 것 다음부터 돈다.
@@ -35,6 +36,8 @@ def check(root):
     p = os.path.join(root, "SHA256SUMS")
     if not os.path.exists(p):
         raise Refuse(f"봉인 (SHA256SUMS) 이 없다: {root}")
+    if not os.path.isfile(os.path.join(root, "LIST.json")) or not os.path.isdir(os.path.join(root, "inputs")):
+        raise Refuse(f"계산의 목록이 아니다 (LIST.json 과 inputs 가 있어야 한다): {root}")
     want = dict(reversed(ln.split("  ", 1)) for ln in open(p, encoding="ascii").read().splitlines()); have = ["LIST.json"] + sorted("inputs/" + n for n in os.listdir(os.path.join(root, "inputs")))
     if sorted(want) != sorted(have):
         raise Refuse(f"봉인 목록과 파일이 다르다: {sorted(set(want) ^ set(have))[:3]}")
@@ -195,7 +198,8 @@ def status(root, work, part=None, width=150):
     L.append(f"잡       {sum(v == 'done' for v in st.values())}/{len(J)} 끝" + (f" · 못 낸 것 {sum(v == 'failed' for v in st.values())}" if "failed" in st.values() else "")); by = {}
     for j in J:
         o = by.setdefault(j["lev"], [0, 0]); o[1] += 1; o[0] += st[j["name"]] in ("done", "failed")
-    L += [f"  [{'끝' if a == n else '진행' if a else '대기'}] {WORD.get(k, k):<24s} {a}/{n}" for k, (a, n) in by.items()]; n = b.get("job")
+    n = b.get("job"); now = next((j["lev"] for j in J if n and n in (j["name"], j.get("first"))), None) if run else None
+    L += [f"  [{'끝' if a == m else '진행' if a or k == now else '대기'}] {WORD.get(k, k):<24s} {a}/{m}" for k, (a, m) in by.items()]
     if run and n:
         f = os.path.join(work, n, n + ".out"); p = Z.parse_out(open(f, encoding="utf-8", errors="replace").read() if os.path.exists(f) else ""); rec = load(os.path.join(work, n, "receipt.json")) or {}
         L.append(f"지금     {n} ({WORD.get(re.sub('_a$', '', n.rsplit('.', 1)[1]), '')})" + (f" · 이완 {p['cycles']} 바퀴째" if p["cycles"] else "") + f" · {Z.hm(time.time() - rec.get('t0', time.time()))}"); ps = Z.session_pids(b.get("job_sid")); L.append(f"CPU      ORCA {b.get('np')} 랭크 · 프로세스 {len(ps)} 개 · 합계 {Z.cpu_of(ps):.0f} %")
@@ -205,6 +209,16 @@ def status(root, work, part=None, width=150):
     if end or stop:
         L.append(("끝       " if end else "멈춤     ") + open(os.path.join(work, "END.txt" if end else "STOPPED.txt"), encoding="utf-8").read().strip())
     return "\n".join(Z.cut(x, width) for x in L + ["판정     여기서는 안 한다 — 결과를 올린 뒤 읽는다"])
+
+
+def board(root, top, width=150):
+    """ibb 의 잡마다 큐의 형편과 러너 화면 — 1 단계의 화면 (red_ibb.py status) 에 이 목록의 것을 끼운다."""
+    import red_ibb as G
+    keep, G.R.status = G.R.status, lambda r, w, q: status(r, w, None, q)
+    try:
+        return G.status(top, root, width).replace("SIB 환원 차례 · 1 단계 ·", "SIB 환원 차례 · 1 단계의 마지막 묶음 ·", 1)
+    finally:
+        G.R.status = keep
 
 
 def slurm(argv):
@@ -222,7 +236,7 @@ def main(argv=None):
     try:
         if argv[:1] == ["slurm"]:
             return slurm(argv[1:])
-        A = argparse.ArgumentParser(description="SIB 환원 차례 — 목록의 계산"); A.add_argument("cmd", choices=["check", "run", "status"]); A.add_argument("list"); A.add_argument("--work"); A.add_argument("--orca"); A.add_argument("--part"); A.add_argument("--cap_h", type=float)
+        A = argparse.ArgumentParser(description="SIB 환원 차례 — 목록의 계산"); A.add_argument("cmd", choices=["check", "run", "status", "board"]); A.add_argument("list"); A.add_argument("--work"); A.add_argument("--orca"); A.add_argument("--part"); A.add_argument("--cap_h", type=float)
         A.add_argument("--np_cap", type=int, default=12); A.add_argument("--min_np", type=int, default=4); A.add_argument("--retry", action="store_true"); A.add_argument("--approved", action="store_true"); A.add_argument("--width", type=int, default=150); a = A.parse_args(argv)
         root = a.list if os.path.isabs(a.list) else os.path.join(R.REPO, a.list) if os.path.isdir(os.path.join(R.REPO, a.list)) else os.path.abspath(a.list)
         if a.cmd == "check":
@@ -231,6 +245,8 @@ def main(argv=None):
             raise Refuse("--work 가 있어야 한다")
         if a.cmd == "status":
             print(status(root, a.work, a.part, a.width)); return 0
+        if a.cmd == "board":
+            print(board(root, os.path.abspath(a.work), a.width)); return 0
         r = ListRunner(root, os.path.abspath(a.work), a.orca or "", a.np_cap, a.retry, a.min_np, a.part)
         try:
             return r.go(a.cap_h)

@@ -95,7 +95,7 @@ exec "$PYX" "$W/tools/zn/zn3_ibb.py" status --root "$R" --width "\${COLUMNS:-150
 W2
 for x in $N; do
   d=; for y in $ALL; do [ "$(col $y 4)" = "$(col $x 4)" ] && read -r j st <<< "$(inq $y)" && [ -n "$j" ] && d=$d:$j; done      # 같은 줄의 잡이 큐에 있으면 그것이 끝난 뒤에
-  d=$d$(printf '%s\n' "$Q" | awk -v l="$(col $x 4)" '$1 ~ /^sib_/ && (index("abef", substr($1, 5)) ? 1 : index("cdgh", substr($1, 5)) ? 2 : l) == l { printf ":%s", $2 }')      # 같은 줄에 소듐의 잡 (a b 와 그 짝 e f = 1 · c d 와 g h = 2 · 모르는 이름은 어느 줄이든) 이 있으면 그것까지 — 두 묶음을 합쳐 마흔 칸을 넘지 않게
+  d=$d$(printf '%s\n' "$Q" | awk -v l="$(col $x 4)" '$1 ~ /^sib_/ && (index("abefij", substr($1, 5)) ? 1 : index("cdghkl", substr($1, 5)) ? 2 : l) == l { printf ":%s", $2 }')      # 같은 줄에 소듐의 잡 (a b e f i j = 1 · c d g h k l = 2 · 모르는 이름은 어느 줄이든) 이 있으면 그것까지 — 두 묶음을 합쳐 마흔 칸을 넘지 않게
   raw=$(sbatch --parsable -J zn3_$x --no-requeue ${d:+--dependency=afterany$d} -t "${TL:-7-00:00:00}" "--output=$L/%x_%j.log" --export=REPO="$W",HOME="$HOME",PYX="$PYX",MPI="$P",ORCA="$O",SET="$(col $x 2)",TOOL="$(col $x 5)",WORK="$R/$x",SPECIES="$(col $x 3 | tr ' ' :)",RETRY="${RETRY:-0}" "$W/tools/zn/zn3_ibb.sbatch") || stop "sbatch 가 거절했다 (위 줄)"
   j=${raw%%;*}; printf '%s\n' "$j" | grep -qxE '[0-9]+' || stop "sbatch 응답이 이상하다 ('$raw') · 접수됐는지 모른다 — 다시 붙이지 말고 이 화면을 보내 주세요"
   { grep -v "^$x " "$R/JOBS"; echo "$x $j $(col $x 2) $(col $x 5)"; } > "$R/JOBS.new"; mv "$R/JOBS.new" "$R/JOBS"; Q="$Q

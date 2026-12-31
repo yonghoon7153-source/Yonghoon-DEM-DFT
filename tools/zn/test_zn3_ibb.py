@@ -174,9 +174,9 @@ t2.LANE = [(SH, "b|" + SETS[0] + "|cell|2|", "b|" + SETS[0] + "|cell|1|")]
 def t_sodium(H):
     """큐에 소듐의 잡 (tools/sib/red_ibb.sh · red_more_ibb.sh) 이 있으면 같은 줄의 것이 끝난 뒤에 — 다른 줄의 것 · 이름이 비슷한 것은 기다리지 않고, 모르는 이름의 소듐 잡은 다 기다린다."""
     a, b = list(KIN); L = {r.split("|")[0]: r.split("|")[3] for r in re.search(r'^T="(.*?)"$', rd(SH), re.S | re.M)[1].split("\n")}
-    H.flag("others", json.dumps([{"i": str(90 + i), "j": n, "T": s, "C": 10, "l": "1:00:00", "dep": []} for i, (n, s) in enumerate((("sib_a", "RUNNING"), ("sib_b", "PENDING"), ("sib_c", "RUNNING"), ("sib_d", "PENDING"), ("sib_e", "PENDING"), ("sib_f", "RUNNING"), ("sib_g", "RUNNING"), ("sib_h", "PENDING"), ("sib_z", "RUNNING"), ("xsib_a", "RUNNING")))]))
-    o = H.go(); want = {"1": ["90:91:94:95:98"], "2": ["92:93:96:97:98"]}
-    chk([t2.deps(c) for c in H.sub()] == [want[L[x]] for x in (a, b)] and "앞 잡 90:91:94:95:98 이 끝난 뒤" in o, "소듐의 잡이 큐에 있으면 같은 줄의 넷과 모르는 이름의 것이 끝난 뒤에 시작한다")
+    H.flag("others", json.dumps([{"i": str(90 + i), "j": n, "T": s, "C": 10, "l": "1:00:00", "dep": []} for i, (n, s) in enumerate((("sib_a", "RUNNING"), ("sib_b", "PENDING"), ("sib_c", "RUNNING"), ("sib_d", "PENDING"), ("sib_e", "PENDING"), ("sib_f", "RUNNING"), ("sib_g", "RUNNING"), ("sib_h", "PENDING"), ("sib_i", "RUNNING"), ("sib_l", "PENDING"), ("sib_z", "RUNNING"), ("xsib_a", "RUNNING")))]))
+    o = H.go(); want = {"1": ["90:91:94:95:98:100"], "2": ["92:93:96:97:99:100"]}
+    chk([t2.deps(c) for c in H.sub()] == [want[L[x]] for x in (a, b)] and "앞 잡 90:91:94:95:98:100 이 끝난 뒤" in o, "소듐의 잡이 큐에 있으면 같은 줄의 것과 모르는 이름의 것이 끝난 뒤에 시작한다")
     H.unflag("others")
 
 
@@ -189,7 +189,7 @@ t2.MUT.update({"비준": (SH, '--approved || exit 1; done )', '--approved || tru
                "종 고르기": (SB, "--species ${SPECIES//:/ }", "", ["보통"]), "큐를 못 봄": (PY, "        if live is None:", "        if False:", ["감시"]), "살아 있나": (PY, "Z.alive = lambda pid, start: live", "Z.alive = lambda pid, start: True", ["감시"]), "러너의 몫": (PY, "S.TOOLS = RUNNERS; ", "", ["보통"]),
                "세트마다의 대조": (SH, "awk -F'|' '!s[$2]++ { print $1 }'", "head -1 | cut -d'|' -f1", ["비준7"]), "더한 도구": (PY, ', "zn_again")', ")", ["더하기"]), "줄마다의 차례": (SH, '[ "$(col $y 4)" = "$(col $x 4)" ] && read', "read", ["더하기"]),
                "개정 7": ("tools/zn/zn_again.py", 'if len(e) != 1 or e[0].get("decision_state") != "active" or (e[0].get("ratification") or {}).get("state") != "ratified":', "if len(e) != 1:", ["비준7"]), "개정 7 의 규칙": ("tools/zn/zn_again.py", 'if i == AMEND and e[0].get("machine") != rule():', "if False:", ["비준7"])})
-t2.MUT.update({"소듐의 잡": (SH, "$1 ~ /^sib_/", "$1 ~ /^none$/", ["소듐"]), "소듐의 줄": (SH, 'index("abef"', 'index("cdgh"', ["소듐"]), "소듐의 짝": (SH, 'index("abef", substr($1, 5)) ? 1', 'index("ab", substr($1, 5)) ? 1', ["소듐"]), "모르는 소듐 잡": (SH, "? 2 : l) == l", "? 2 : 0) == l", ["소듐"])})
+t2.MUT.update({"소듐의 잡": (SH, "$1 ~ /^sib_/", "$1 ~ /^none$/", ["소듐"]), "소듐의 줄": (SH, 'index("abefij"', 'index("cdghkl"', ["소듐"]), "소듐의 짝": (SH, 'index("abefij", substr($1, 5)) ? 1', 'index("ab", substr($1, 5)) ? 1', ["소듐"]), "모르는 소듐 잡": (SH, "? 2 : l) == l", "? 2 : 0) == l", ["소듐"])})
 t2.MUT = {k: v for k, v in t2.MUT.items() if set(v[3]) <= set(t2.CASES)}
 
 def main():

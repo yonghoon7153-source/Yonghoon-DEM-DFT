@@ -1,7 +1,7 @@
 # 봉인한 세트 하나를 ibb 의 표 (tools/zn/zn3_ibb.sh) 에 줄로 더하고 문서를 맞춘다.  python3 ibb_rows.py <사본> <설정.json>  ·  python3 ibb_rows.py --selftest
 # 설정: {"세트": "zn_step6a_…", "날짜": "YYYY-MM-DD", "제목": "요오드 앞 묶음", "말": "문서에 넣을 한 문단", "읽는_법": "…", "잡": [{"글자": "g", "줄": 2, "종": ["i3_zn_paa3rr_m", …], "말": "…", "어림": "35"}, …]}
 # 하는 일: 표에 줄 더하기 → 도구와 세트의 지문 더하기 → 문서의 제목 · 표 · 문단 · 올리는 곳 · 읽는 법 → 지문 다시 적기 (test_zn3_ibb.py --repin). 그다음은 python3 tools/zn/test_zn3_ibb.py.
-# 더하는 줄 하나: Zn 의 잡은 같은 줄에 있는 소듐의 잡 (sib_a … h) 이 끝난 뒤에 시작한다. 모르는 이름의 소듐 잡은 줄과 상관없이 다 기다린다 (두 묶음을 합쳐 마흔 칸 — 소듐 쪽은 모르는 Zn 잡을 다 기다리므로 서로 막히지 않는다: 낼 때 큐에 있던 것만 기다린다).
+# 더하는 줄 하나: Zn 의 잡은 같은 줄에 있는 소듐의 잡 (sib_a … l) 이 끝난 뒤에 시작한다. 모르는 이름의 소듐 잡은 줄과 상관없이 다 기다린다 (두 묶음을 합쳐 마흔 칸 — 소듐 쪽은 모르는 Zn 잡을 다 기다리므로 서로 막히지 않는다: 낼 때 큐에 있던 것만 기다린다).
 # ⛔ 못 하는 것: 세트를 짓지 않는다 · 도는 잡을 모른다 (있는 줄은 그대로 두고 더하기만 한다 — 같은 글자나 같은 세트가 있으면 멈춘다) · 비준을 대신하지 않는다 (ibb 의 줄이 붙을 때마다 그 단계의 도구가 본다).
 import json, os, re, shutil, subprocess, sys, tempfile
 
@@ -79,7 +79,7 @@ pins = re.search(r'^PINS="(.*?)"$', t, re.S | re.M)[1].split("\n"); have = {x.sp
 i = next(k for k, x in enumerate(pins) if x.endswith("tools/zn/zn_strip.py")); new = [f"{zero}  tools/zn/{x}.py" for x in sorted(need) if f"tools/zn/{x}.py" not in have]
 pins2 = pins[:i] + new + pins[i:] + [f"{zero}  {s}/SHA256SUMS"]
 t = once(t, T, T + "".join(f"\n{j['글자']}|{s}|{' '.join(j['종'])}|{j['줄']}|{tool}" for j in js)); t = once(t, "\n".join(pins), "\n".join(pins2))
-SIB = r"""  d=$d$(printf '%s\n' "$Q" | awk -v l="$(col $x 4)" '$1 ~ /^sib_/ && (index("abef", substr($1, 5)) ? 1 : index("cdgh", substr($1, 5)) ? 2 : l) == l { printf ":%s", $2 }')      # 같은 줄에 소듐의 잡 (a b 와 그 짝 e f = 1 · c d 와 g h = 2 · 모르는 이름은 어느 줄이든) 이 있으면 그것까지 — 두 묶음을 합쳐 마흔 칸을 넘지 않게"""
+SIB = r"""  d=$d$(printf '%s\n' "$Q" | awk -v l="$(col $x 4)" '$1 ~ /^sib_/ && (index("abefij", substr($1, 5)) ? 1 : index("cdghkl", substr($1, 5)) ? 2 : l) == l { printf ":%s", $2 }')      # 같은 줄에 소듐의 잡 (a b e f i j = 1 · c d g h k l = 2 · 모르는 이름은 어느 줄이든) 이 있으면 그것까지 — 두 묶음을 합쳐 마흔 칸을 넘지 않게"""
 if SIB not in t:                                                            # 기다릴 앞 잡에 소듐의 잡도 넣는다 (한 번만)
     a = "      # 같은 줄의 잡이 큐에 있으면 그것이 끝난 뒤에"; t = once(t, a, a + "\n" + SIB)
 m = re.search(r"(?:Zn 배터리|3 단계) \((.*?)\) · 한 번에 잡 둘", t); must(m, "첫 화면의 글이 다르다"); t = once(t, m[0], f"Zn 배터리 ({m[1]} · {c['제목']} {len(order)}) · 한 번에 잡 둘")
