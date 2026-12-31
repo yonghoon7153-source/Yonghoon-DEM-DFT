@@ -18,7 +18,7 @@ a4_go(){
   if [ -n "$(squeue -h -u "$USER" -n a4_areas -o %i 2> /dev/null)" ]; then echo "· 이미 읽는 잡이 있음 — 새로 내지 않음"; return; fi
   printf '%s\n' '#!/bin/bash' "for k in 0 1 2 3; do \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage4_areas.py \"$A4_FROM\" areas_\$k.json \$k/4 > part_\$k.txt 2>&1 & done; wait" \
     'cat part_?.txt; tar czf areas_return_0101.tgz areas_?.json part_?.txt && echo "✅ 묶음 = $PWD/areas_return_0101.tgz"' > "$A4_DIR/read.sh"
-  cd "$A4_DIR" && sbatch --job-name=a4_areas --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=48G --time=24:00:00 --output=areas_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
+  cd "$A4_DIR" && sbatch --job-name=a4_areas --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=64G --time=24:00:00 --output=areas_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
   cd
 }
 a4_go

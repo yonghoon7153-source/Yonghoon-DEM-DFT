@@ -34583,12 +34583,13 @@
   {
    "id": "SELF-293",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "밤 게이트 (2027-01-01 · 단계 215)",
    "opened_in": "docs/session_20260923_progress.md",
    "title": "12-31 저녁에 만든 자기검사 (scripts/test_suyoung_3d_stage4b.py) 를 등재하지 않아 밤 게이트가 마지막에서 걸리고, 커밋 52 개가 하루 늦게 본 가지로 간다",
    "note": "커밋한 뒤 돌리는 점검 (`--related`) 이 바꾼 파일을 읽는 시험만 돌리고 등재는 보지 않았다 → 등재를 빠뜨린 것도 그 자리에서 잡게 함.  배운 것 = 게이트에만 있는 검사는 하루에 한 번만 본다: 몇 초짜리는 커밋할 때 본다.",
+   "claimed_fixed_sha": "87f24dc53",
    "evidence_tests": [
     "scripts/check_selftest_inventory.py"
    ]
