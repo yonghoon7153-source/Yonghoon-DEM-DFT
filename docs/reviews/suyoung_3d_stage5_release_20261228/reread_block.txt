@@ -1,12 +1,12 @@
 set +H
 R5_REPO='<계정>/<저장소>'
-# 수영 3D 단계 ⑤ 놓기 — 다 놓은 침대의 접촉 넓이와 이온 · 전자의 길을 고친 도구로 다시 읽는다 · 카드 없이 코어 넷 · 놓기의 폴더는 읽기만 한다 · 개발 자료
+# 수영 3D 단계 ⑤ 놓기 — 다 놓은 침대의 접촉 넓이와 이온 · 전자의 길을 1-1 에 고친 도구로 다시 읽는다 (다시 붙이면 새로 끝난 런만 더 읽는다) · 카드 없이 코어 넷 · 놓기의 폴더는 읽기만 한다 · 개발 자료
 R5_FROM="$HOME/suyoung3d_stage5_release_20261231"
-R5_DIR="$HOME/suyoung3d_stage5_reread_20261231"
-R5_URL="https://raw.githubusercontent.com/$R5_REPO/71c07a15e7a1d226efa7505cfeb50a5855a7eb36/scripts"
-R5_SUMS='12c9c3655e4f886d4a3d7daaa3e36b9c090533210c200dd69360119c2f88c269  suyoung_3d_contact_area.py
-9de722687c20a30feb34f93e5c7e58047297ff20e0fe539b1a686b4c59c79915  suyoung_3d_transport.py
-4e6539e53bcd5528d81c7de3684fde9f4d6d269a0ad43d669d7e7cbb448237cb  suyoung_3d_stage5_reread.py'
+R5_DIR="$HOME/suyoung3d_stage5_reread_20270101"
+R5_URL="https://raw.githubusercontent.com/$R5_REPO/7aef5e82ce408c4ea8f69dca90035513ed58eb5d/scripts"
+R5_SUMS='aef952c7c174b91ce04bb6fe058a740847571d60d892983763b57df3fcd9f545  suyoung_3d_contact_area.py
+351d2eabdf46a0248e483aef35a5e17790adf8e88bf800b066fedc4a2050864b  suyoung_3d_transport.py
+ced907099b8006cdf05fbc1a3c4abfbc8bded8270c8044d54b23f0a8b02a4c56  suyoung_3d_stage5_reread.py'
 r5_get(){ for f in suyoung_3d_contact_area.py suyoung_3d_transport.py suyoung_3d_stage5_reread.py; do curl -fsSL --retry 3 --max-time 120 -o "$R5_DIR/$f" "$R5_URL/$f" || return 1; done; }
 r5_right(){ (cd "$R5_DIR" 2> /dev/null && printf '%s\n' "$R5_SUMS" | sha256sum -c --quiet - > /dev/null 2>&1); }
 r5_go(){
@@ -18,7 +18,7 @@ r5_go(){
   if [ -n "$(squeue -h -u "$USER" -n s5_again -o %i 2> /dev/null)" ]; then echo "· 이미 읽는 잡이 있음 — 새로 내지 않음"; return; fi
   printf '%s\n' '#!/bin/bash' "for k in 0 1 2 3; do \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage5_reread.py \"$R5_FROM\" . \$k/4 > part_\$k.txt 2>&1 & done; wait" \
     'grep -hv "Taichi" part_?.txt; tar czf reread_return.tgz out/readings part_?.txt && echo "✅ 묶음 = $PWD/reread_return.tgz"' > "$R5_DIR/read.sh"
-  cd "$R5_DIR" && sbatch --job-name=s5_again --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=48G --time=24:00:00 --output=again_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
+  cd "$R5_DIR" && sbatch --job-name=s5_again --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=64G --time=24:00:00 --output=again_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
   cd
 }
 r5_go
