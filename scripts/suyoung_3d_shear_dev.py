@@ -309,8 +309,8 @@ def with_plates(bed, cells, mu=1.0, lid_v=0.0):
     the lid: at rest it would be hit by it."""
     if cells == 0:
         return bed
-    if cells != int(cells) or cells < 2:
-        raise ValueError("a plate is 2 whole cells thick at least: through a thinner one the grains would feel the wall")
+    if cells != int(cells) or cells < 3:
+        raise ValueError("a plate is 3 whole cells thick at least: through two cells a yielding block at 300 MPa got 0.65 to 0.88 of the shear of the lid, through three 0.99 to 1.09")
     am = next((m for m in bed.materials if m.name == "AM"), None) or E.material_am(bed.info.get("dens_gen", "lab20261014"))
     plate, n, nm = E.Material(PLATE, am.e_gpa, am.nu, NO_YIELD, am.rho), len(bed.body_material), len(bed.materials)
     side, thick, low = (bed.lx_um, bed.ly_um), cells * bed.dx * bed.lx_um, (bed.z_lid0 - bed.z_floor + cells * bed.dx) * bed.lx_um
@@ -792,7 +792,7 @@ class PathSchedule(E.LidSchedule):
             s.update(p_sum=s["p_sum"] + n * p, p_low=p if first else min(p, s["p_low"]), p_high=p if first else max(p, s["p_high"]))
         s["z"] = float(z)
         super().update(z, p_mean, p_max)
-        if stay and s["phase"] == "hold" and self.side.servo_mean_frames > 1:           # what the servo sees next
+        if stay and self.side.servo_mean_frames > 1:                                   # what the servo sees next; after the last frame too: the stage may be asked to go on from its state
             s["p_last"] = seen + (float(p_mean) - seen) / self.side.servo_mean_frames
 
     def _end(self, phase):

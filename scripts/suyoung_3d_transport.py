@@ -51,19 +51,6 @@ class Grid:
         return self.from_um + (np.asarray(at) + 0.5) * self.h
 
 
-def skins_of(points_um, body, made, sides_um):
-    n = int(body.max()) + 1
-    first = np.append(np.flatnonzero(np.diff(body, prepend=-1)), len(body))
-    meshes, out = {}, []
-    for g in range(n):
-        s = slice(first[g], first[g + 1])
-        key = made[s].tobytes()
-        if key not in meshes:
-            meshes[key] = A.Mesh(made[s])
-        out.append(A.Skin(*A.in_one_piece(points_um[s], sides_um), meshes[key]))
-    return out
-
-
 def near(skin, p, chunk=40_000):
     """(signed distance, direction outwards) of many places."""
     parts = [skin.nearest(p[a:a + chunk], np.inf) for a in range(0, len(p), chunk)]
@@ -317,10 +304,11 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um, l
     points, body, is_am = np.asarray(points_um, float), np.asarray(body), np.asarray(is_am, bool)
     if not (points.shape == np.shape(made) == (len(body), 3) and np.isfinite(points).all() and np.array_equal(np.unique(body), np.arange(len(is_am))) and (np.diff(body) >= 0).all() and lid_um > floor_um):
         raise ValueError("NOT_READ: places, grains and directions do not belong together, or a place is no number")
-    skins, grid = skins_of(points, body, np.asarray(made, float), sides_um), Grid(sides_um, floor_um, lid_um, voxel * cell_um)
+    skins, left_behind = A.surfaces(points, body, np.asarray(made, float), sides_um, cell_um)
+    grid = Grid(sides_um, floor_um, lid_um, voxel * cell_um)
     label, touch_um, box = filled(skins, grid), touch * cell_um, sides_um[0] * sides_um[1] * (lid_um - floor_um)
     volume = np.array([q.volume for q in skins])
-    out = dict(label=LABEL, physics_result=False, voxels=list(grid.n), voxel_um=grid.h.tolist(), touch_cells=touch, cell_um=float(cell_um), solid_part=float(volume.sum() / box), solid_part_of_voxels=float((label >= 0).mean()), carriers={})
+    out = dict(label=LABEL, physics_result=False, voxels=list(grid.n), voxel_um=grid.h.tolist(), touch_cells=touch, cell_um=float(cell_um), left_behind=left_behind, solid_part=float(volume.sum() / box), solid_part_of_voxels=float((label >= 0).mean()), carriers={})
     for kind in carriers:
         carrier = is_am == (kind == "AM")
         part, voxels = float(volume[carrier].sum() / box), np.append(carrier, False)[label]

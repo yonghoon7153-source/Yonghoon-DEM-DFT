@@ -417,6 +417,10 @@ class Stage4(unittest.TestCase):
             want = A.read(p, np.repeat([0, 1, 2], [len(s) for s in now]), [True, False, False], np.vstack([dots(len(s)) for s in now]), [AM, SE, SE], SIDES, CELL, floor_um=0.0, lid_um=6.0)
             self.assertAlmostEqual(q["area_um2"]["SE-SE"], want["area_um2"]["SE-SE"], places=6)
             self.assertAlmostEqual(q["normals_xx_yy_zz_xz_yz_xy"]["SE-SE"][0], want["normals"]["SE-SE"][0][0], places=6)
+            for part, there in (("0/2", ["s1_c8_x"]), ("1/2", [])):                                  # two processes share the beds
+                Q.main(run, run / f"part{part[0]}.json", part)
+                self.assertEqual(list(json.loads((run / f"part{part[0]}.json").read_text())) if there else (run / f"part{part[0]}.json").is_file(), there or False)
+            self.assertEqual(json.loads((run / "part0.json").read_text())["s1_c8_x"]["area_um2"], q["area_um2"])
             before = (run / "areas.json").read_text()
             Q.main(run, run / "areas.json")                                                     # what is there is not read again
             self.assertEqual(before, (run / "areas.json").read_text())
@@ -450,6 +454,29 @@ class Stage4(unittest.TestCase):
             got = json.loads((run / "areas.json").read_text())
             self.assertEqual(got["s1_c8"]["area_um2"], got["s1_c8_x"]["area_um2"])
 
+    def test_points_left_behind_do_not_cost_the_bed(self):
+        """(31 December 2026: all fourteen beds of the server were refused for a few points above the lid.)  A floor or a lid that stands a cell from the bed is still refused."""
+        with tempfile.TemporaryDirectory() as d:
+            Q, run, now, plan = self.folder(d)
+            state = run / "out" / "beds" / "s1_c8_x.part2.state_end_hold.npz"
+            with np.load(state) as good:
+                mx, host = good["mx"].copy(), good["host"].copy()
+            Q.main(run, run / "clean.json")
+            lost, cell = mx.copy(), 1.0 / (8 * 20.0)
+            lost[5000, 2], lost[len(now[0]) + 100] = host[0] + 9 * cell, [0.25, 0.25, 6 * cell]
+            np.savez(state, mx=lost, host=host)
+            Q.main(run, run / "areas.json")
+            clean, got = (json.loads((run / q).read_text())["s1_c8_x"] for q in ("clean.json", "areas.json"))
+            self.assertEqual((clean["left_behind"], got["left_behind"], got["contacts"]), (0, 2, clean["contacts"]))
+            self.assertAlmostEqual(got["area_um2"]["SE-SE"], clean["area_um2"]["SE-SE"], delta=0.01)
+            self.assertAlmostEqual(got["flow"]["carriers"]["AM"]["answers"][0]["f_z"], clean["flow"]["carriers"]["AM"]["answers"][0]["f_z"], delta=1e-3)
+            self.assertEqual(len(got["walls_cells"]), 2)
+            for by, wall in ((1.6, "lid"), (-1.6, "lid"), (1.6, "floor"), (-1.6, "floor")):
+                shifted = mx + [0, 0, by * cell] if wall == "floor" else mx
+                np.savez(state, mx=shifted, host=host + (by * cell if wall == "lid" else 0.0) * np.eye(1, len(host))[0])
+                Q.main(run, run / f"{wall}{by}.json")
+                self.assertIn("FLOOR_OR_LID", json.loads((run / f"{wall}{by}.json").read_text())["s1_c8_x"]["not_read"])
+
     def test_a_bed_that_is_not_the_plans(self):
         with tempfile.TemporaryDirectory() as d:
             Q, run, _, plan = self.folder(d)
@@ -457,6 +484,80 @@ class Stage4(unittest.TestCase):
             for sizes in (((1, AM), (3, SE)), ((2, SE), (1, AM))):
                 with self.assertRaises(SystemExit):
                     Q.grains_of(marks, 20.0, 8, sizes)
+
+
+class LeftBehind(unittest.TestCase):
+    """A surface point that has lost its grain stays where it was (engine: _move_surface), above the lid perhaps, or deep in another grain."""
+
+    def setUp(self):
+        global SPACING
+        self.was, SPACING = SPACING, 0.7                                                       # as in the engine
+
+    def tearDown(self):
+        global SPACING
+        SPACING = self.was
+
+    def bed(self):
+        """An AM ball on the floor with an SE ball pressed on its top, across the border of the box, and the lid on that; beside them an SE ball that touches nothing."""
+        return dict(grains([cut((19.6, 10, 2.9), AM, (0, 0, 1), 2.8), cut((19.6, 10, 6.09), SE, (0, 0, -1), 0.4), ball((8, 10, 3), SE)], ["AM", "SE", "SE"]), floor_um=0.0, lid_um=6.55)
+
+    def some_lost(self, given, which, to):
+        p = given["points_um"].copy()
+        p[which] = to
+        return dict(given, points_um=p)
+
+    def ring(self, given, point):
+        body = given["body"]
+        first = int(np.flatnonzero(body == body[point])[0])
+        tri = A.triangles(given["made"][body == body[point]]) + first
+        return np.setdiff1d(np.unique(tri[(tri == point).any(1)]), [point])
+
+    def test_they_change_nothing(self):
+        good = self.bed()
+        clean, on_am, on_se = A.read(**good), 700, int(np.flatnonzero(good["body"] == 1)[200])
+        self.assertEqual(clean["left_behind"], 0)
+        self.assertGreater(clean["area_um2"]["AM-SE"], 0.3)
+        for name, which, to in (("one far above the lid", [on_se], (19.7, 10.1, 7.9)), ("one deep in the AM grain", [on_se], (19.6, 10, 3.5)), ("one of AM in the open", [on_am], (15, 14, 6)),
+                                ("two neighbours, side by side", [on_se, int(self.ring(good, on_se)[0])], (19.6, 10, 3.6)),
+                                ("a point and all around it", [on_am, *self.ring(good, on_am)], (17.0, 10, 9.0))):
+            with self.subTest(name):
+                got = A.read(**self.some_lost(good, which, to))
+                self.assertEqual((got["left_behind"], got["contacts"], got["deep_points"]), (len(which), clean["contacts"], clean["deep_points"]))
+                for k in ("AM-SE", "SE-SE", "AM-AM"):
+                    self.assertAlmostEqual(got["area_um2"][k], clean["area_um2"][k], delta=0.01)
+                self.assertAlmostEqual(got["coverage"], clean["coverage"], delta=1e-4)
+                self.assertAlmostEqual(got["surface_um2"]["AM"], clean["surface_um2"]["AM"], delta=0.02)
+                self.assertAlmostEqual(got["surface_um2"]["SE"], clean["surface_um2"]["SE"], delta=0.02)
+
+    def test_they_come_back_to_where_they_belong(self):
+        good = self.bed()
+        clean, _ = A.surfaces(good["points_um"], good["body"], good["made"], SIDES, CELL)
+        k = int(np.flatnonzero(good["body"] == 1)[200])
+        got, many = A.surfaces(**{q: self.some_lost(good, [k], (19.7, 10.1, 7.9))[q] for q in ("points_um", "body", "made", "sides_um", "cell_um")})
+        at = k - int(np.flatnonzero(good["body"] == 1)[0])
+        self.assertEqual(many, 1)
+        self.assertLess(np.linalg.norm(got[1].centre - got[1].place.mean(0)), 1e-9)
+        self.assertLess(np.linalg.norm(A.folded(got[1].place[at] - clean[1].place[at], SIDES)), 0.3 * CELL)
+        self.assertTrue(np.array_equal(np.delete(np.round(got[1].place, 9), at, 0), np.delete(np.round(clean[1].place, 9), at, 0)))
+
+    def test_where_none_is_lost_nothing_is_moved(self):
+        """Two balls that the engine pressed until they yielded, and shapes with sharp rims."""
+        folder = Path(os.environ.get("AREA_REPO", HERE.parent)) / "docs" / "data" / "suyoung_3d_contact_area_20261230"
+        z = np.load(folder / "pressed_balls.npz")
+        beds = [(z[f"points_{c}"][k].astype(float), z[f"body_{c}"], (float(z[f"box_{c}"]),) * 2, 1.0 / c) for c in (6, 8, 12) for k in range(len(z[f"flat_{c}"]))]
+        good = self.bed()
+        beds.append((good["points_um"], good["body"], SIDES, CELL))
+        for p, body, sides, cell in beds:
+            made = np.vstack([dots(q) for q in np.bincount(body)])
+            got, many = A.surfaces(p, body, made, sides, cell)
+            self.assertEqual(many, 0)
+            for g, s in enumerate(got):
+                self.assertTrue(np.array_equal(s.place, A.in_one_piece(p[body == g], sides)[0]))
+
+    def test_a_grain_that_has_lost_all_is_refused(self):
+        good = self.bed()
+        with self.assertRaises(ValueError):
+            A.read(**self.some_lost(good, good["body"] == 2, np.random.default_rng(1).random((int((good["body"] == 2).sum()), 3)) * 6.0))
 
 
 class Refusals(unittest.TestCase):
@@ -490,6 +591,13 @@ FAULTS = {                                                    # what is broken -
     "the lid is that of the engine, not the plate": ("lid = float(np.median(z[z <= middle]))", "pass"),
     "what lies deep in a grain passes for free": ("if len(lost):", "if False:"),
     "what lies beside a grain passes for deep in it": ("far[lost[far[lost] > 0.0]] = np.inf", "far[lost] = -np.abs(far[lost])"),
+    "points left behind stay where they are": ("ring, STRAY * cell_um)", "ring, 1e9)"),
+    "good points are moved": ("STRAY = 1.5 ", "STRAY = 0.2 "),
+    "the mean of the neighbours, lost ones too": ("told = (ring[at] >= 0) & ~left[ring[at]]", "told = ring[at] >= 0"),
+    "the middle of the neighbours is their mean": ("return 0.5 * (q[at, (many - 1) // 2] + q[at, many // 2])", "return np.where(np.isinf(q), 0.0, q).sum(1) / many[:, None]"),
+    "only the new ones are put back": ("left = gone.copy()", "left = new.copy()"),
+    "looked at once only": ("while True: ", "for _ in (0, 1):\n        if _:\n            return place, gone  #"),
+    "the middle of the grain stays": ("back, back.mean(0), many", "back, centre + 0.02, many"),
 }
 
 

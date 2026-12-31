@@ -3,6 +3,8 @@
 DEVELOPMENT_DATA_ONLY.  Reads, never runs: NumPy and SciPy, no graphics card.
 
 surface     the surface points of a grain are joined to triangles once, on the ball as it was made; the triangles go with the points.
+left behind a surface point that has lost its grain stays where it was while the grain moves on (engine: _move_surface; at 300 MPa 6 to 28 in 100 000): above the lid, or inside another grain.
+            One that stands farther than STRAY from the median of its neighbours on the ball is put on the mean of those that did not stray; left_behind says how many.
 distance    from a surface point to the surface of another grain (um), below 0 inside it; the nearest grain or wall takes the point.
 touching    distance <= TOUCH: the surfaces meet or lie in one another.  In the engine pressed surfaces come to rest 0.1 to 0.2 cells inside each other.
             The limit was set by finite elements of a yielding ball: it gives their contact area at 6, 8 and 12 cells per um alike, once a side is flattened by
@@ -24,6 +26,7 @@ from scipy.spatial import ConvexHull, cKDTree
 
 LABEL = "DEVELOPMENT_DATA_ONLY"
 TOUCH = 0.05                    # cells
+STRAY = 1.5                     # cells.  In pressed beds of the engine the farthest good point stands 0.9 from that median, the points left behind 3 and more
 REACH = 2.0                     # cells: surface points farther than this from every point of the other grain are not looked at
 KINDS = ("AM-AM", "AM-SE", "SE-SE")
 FLOOR, LID, NOBODY = -2, -3, -1
@@ -74,6 +77,48 @@ class Mesh:
         corner, many = self.tri.ravel()[at], np.bincount(self.tri.ravel(), minlength=len(made))
         self.fan = np.full((len(made), many.max()), -1)                                                     # the triangles around every point
         self.fan[corner, np.arange(len(at)) - np.repeat(np.cumsum(many) - many, many)] = at // 3
+        self.ring = np.where(self.fan >= 0, np.take_along_axis(np.roll(self.tri, -1, 1)[self.fan], (self.tri[self.fan] == np.arange(len(made))[:, None, None]).argmax(2)[..., None], 2)[..., 0], -1)   # its neighbours: the next corner of each
+
+
+def median_around(place, ring):
+    """Coordinate by coordinate the median of the places around every point: one or two of them that strayed do not move it."""
+    there = ring >= 0
+    q, many, at = np.sort(np.where(there[..., None], place[ring], np.inf), axis=1), there.sum(1), np.arange(len(ring))
+    return 0.5 * (q[at, (many - 1) // 2] + q[at, many // 2])
+
+
+def brought_back(place, ring, much):
+    """(places, which of them had been left behind)"""
+    place, gone = place.copy(), np.zeros(len(place), bool)
+    while True:                                                                                          # a point all of whose neighbours strayed with it is seen once those are back
+        new = ~gone & (np.linalg.norm(place - median_around(place, ring), axis=1) > much)
+        if not new.any():
+            return place, gone
+        gone |= new
+        left = gone.copy()
+        while left.any():                                                                                 # all of them once more, from the border of a hole inwards
+            at = np.flatnonzero(left)
+            told = (ring[at] >= 0) & ~left[ring[at]]
+            at, told = at[told.any(1)], told[told.any(1)]
+            if not len(at) or gone.mean() > 0.2:
+                raise ValueError(f"NOT_READ: a grain has lost {gone.mean():.0%} of its surface points")
+            place[at] = (place[ring[at]] * told[..., None]).sum(1) / told.sum(1)[:, None]
+            left[at] = False
+
+
+def surfaces(points_um, body, made, sides_um, cell_um):
+    """([Skin of every grain], how many surface points had been left behind)"""
+    first, meshes, out, many = np.append(np.flatnonzero(np.diff(body, prepend=-1)), len(body)), {}, [], 0
+    for a, b in zip(first[:-1], first[1:]):
+        key = made[a:b].tobytes()
+        if key not in meshes:
+            meshes[key] = Mesh(made[a:b])
+        place, centre = in_one_piece(points_um[a:b], sides_um)
+        back, gone = brought_back(place, meshes[key].ring, STRAY * cell_um)
+        if gone.any():
+            place, centre, many = back, back.mean(0), many + int(gone.sum())
+        out.append(Skin(place, centre, meshes[key]))
+    return out, many
 
 
 class Skin:
@@ -164,13 +209,7 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
     if not (points.shape == made.shape == (len(body), 3) and np.isfinite(points).all() and len(radius) == n and np.array_equal(np.unique(body), np.arange(n)) and (np.diff(body) >= 0).all()):
         raise ValueError("NOT_READ: places, grains and directions do not belong together, or a place is no number")
     first = np.append(np.flatnonzero(np.diff(body, prepend=-1)), len(body))
-    meshes, skins = {}, []
-    for g in range(n):
-        s = slice(first[g], first[g + 1])
-        key = made[s].tobytes()
-        if key not in meshes:
-            meshes[key] = Mesh(made[s])
-        skins.append(Skin(*in_one_piece(points[s], sides_um), meshes[key]))
+    skins, left_behind = surfaces(points, body, made, sides_um, cell_um)
     of_ball = np.array([q.volume for q in skins]) / (4.0 / 3.0 * math.pi * radius ** 3)
     if not ((of_ball > 0.7) & (of_ball < 1.3)).all():
         raise ValueError(f"NOT_READ: the surface of grain {int(np.abs(of_ball - 1).argmax())} encloses {of_ball[np.abs(of_ball - 1).argmax()]:.2f} of its volume")
@@ -252,7 +291,7 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
     def total(limit):
         some = below(limit)
         return {k: sum(0.5 * float(some[q[0]].sum() + some[q[1]].sum()) for name, q in areas(some).items() if kind(*name[:2]) == k) for k in KINDS}
-    return dict(label=LABEL, physics_result=False, touch_cells=touch, cell_um=float(cell_um), deep_points=deep, grains=grains, pairs=pairs, contacts=count, area_um2=summed,
+    return dict(label=LABEL, physics_result=False, touch_cells=touch, cell_um=float(cell_um), left_behind=left_behind, deep_points=deep, grains=grains, pairs=pairs, contacts=count, area_um2=summed,
                 area_at_um2={f"{q:g}": total(q) for q in also}, surface_um2={k: sum(q["surface_um2"] for q in grains if q["kind"] == k) if any(q["kind"] == k for q in grains) else None for k in ("AM", "SE")},
                 coverage=sum(q["touches_SE_um2"] for q in ams) / open_um2 if open_um2 > 0 else None, normals={k: of(k) for k in KINDS},
                 centres={k: tensor(np.array(centres[k]), np.ones(count[k])) if count[k] else None for k in KINDS}, points=dict(distance_um=near, partner=who, corner=corner, area_um2=area, touching_um2=much))

@@ -14,10 +14,11 @@ a4_go(){
   a4_right || a4_get
   if a4_right; then echo "✅ 읽는 도구 셋 · 지문 맞음"; else echo "⛔ 읽는 도구를 받지 못했거나 지문이 다름 — 아무것도 내지 않음"; return; fi
   if "$HOME/gpu-venv/bin/python" -c 'import numpy, scipy.spatial, scipy.sparse.linalg' 2> /dev/null; then echo "✅ 파이썬 (numpy · scipy)"; else echo "⛔ gpu-venv 에 scipy 가 없음 — 내지 않음"; return; fi
-  echo "✅ 읽을 수 있는 침대 $(ls "$A4_FROM/out/beds" 2> /dev/null | grep -c 'state_end_hold.npz$') 개 (다시 붙이면 새로 끝난 것만 더 읽는다)"
+  echo "✅ 읽을 수 있는 침대 $(ls "$A4_FROM/out/beds" 2> /dev/null | grep -c 'state_end_hold.npz$') 개 (다시 붙이면 못 읽은 것만 더 읽는다)"
   if [ -n "$(squeue -h -u "$USER" -n a4_areas -o %i 2> /dev/null)" ]; then echo "· 이미 읽는 잡이 있음 — 새로 내지 않음"; return; fi
-  cd "$A4_DIR" && sbatch --job-name=a4_areas --partition=cpu --qos=cpu-60 -n 1 --mem=12G --time=12:00:00 --output=areas_%j.out --export=ALL,OMP_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 \
-    --wrap "\"$HOME/gpu-venv/bin/python\" suyoung_3d_stage4_areas.py \"$A4_FROM\" areas.json"
+  printf '%s\n' '#!/bin/bash' "for k in 0 1 2 3; do \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage4_areas.py \"$A4_FROM\" areas_\$k.json \$k/4 > part_\$k.txt 2>&1 & done; wait" \
+    'cat part_?.txt; tar czf areas_return.tgz areas_?.json part_?.txt && echo "✅ 묶음 = $PWD/areas_return.tgz"' > "$A4_DIR/read.sh"
+  cd "$A4_DIR" && sbatch --job-name=a4_areas --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=24G --time=12:00:00 --output=areas_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
   cd
 }
 a4_go

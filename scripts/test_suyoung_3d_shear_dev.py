@@ -1157,6 +1157,23 @@ class Stages(unittest.TestCase):
         with self.assertRaises(ValueError):
             S.PathProgram(a_gpa=0.1, a_steps=100, servo_mean_frames=0)
 
+    def test_a_longer_last_stage_is_the_stage_asked_for_at_once(self):
+        """The state at the end of stage B, gone on with more steps, against the run that was asked for so many from the beginning: frame by frame, also when the servo looks at a running mean
+        (30 December 2026: the state had kept the raw load of the last frame)."""
+        for mean in (1, 5, 40):
+            for shear in (0.0, 0.03):
+                ask = dict(b_shear=shear, tired=0.004, mean=mean)
+                fake, sch = self.path(b_steps=700, **ask)
+                rows, _ = fake.go(sch, 2.0)
+                f, short = self.path(b_steps=500, **ask)
+                first, z = f.go(short, 2.0)
+                self.assertEqual((short.status, short.s["ended"]), ("OK", "hold"))
+                g, longer = self.path(b_steps=700, state=noted(short), **ask)
+                g.stiff, g.bed_shear = f.stiff, f.bed_shear
+                rest, _ = g.go(longer, z)
+                self.assertEqual([(r["phase"], r["n"], r["v"], r["z"], r["load"]) for r in first + rest], [(r["phase"], r["n"], r["v"], r["z"], r["load"]) for r in rows], (mean, shear))
+                self.assertEqual(longer.s, sch.s)
+
     def test_a_stage_that_is_too_short_is_refused_at_the_start(self):
         """The bed is never higher than the lid stands: 1200 steps of 4e-4 give a shear of 0.48 at least."""
         for bad in (dict(a_shear=0.4804), dict(b_shear=0.2404), dict(a_shear=0.4, a_steps=999), dict(a_shear=0.4, speed=1.0)):
@@ -1421,7 +1438,7 @@ class Plates(Case):
             self.assertEqual((len(z), {*two.v[two.body == body, 2]}), (4 * bed.nx * bed.ny * 6, {np.float32(v)}))
             np.testing.assert_allclose([z[:, 2].min(), z[:, 2].max(), m.min(), m.max()], [low + bed.dx / 4, low + t - bed.dx / 4, low, low + t], atol=1e-12)
             self.assertAlmostEqual(len(z) * two.body_pvol[body], t * bed.area, delta=1e-15)
-        for bad in (1, -3, 2.5):
+        for bad in (1, 2, -3, 3.5):
             with self.assertRaises(ValueError):
                 S.with_plates(bed, bad)
         #  the plates shorten the step as AM does, also in a bed of SE alone: the lid program has to count its stages in steps of that length
@@ -1636,6 +1653,8 @@ MUTANTS = {
     "second load at full speed": ("slow = self.half == 1", "slow = False", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
     "one name for the states of both halves": ("RunFiles=PathFiles if path else E.RunFiles", "RunFiles=E.RunFiles", "StagesOnDisk.test_a_block"),
     "servo looks at the last frame after all": ("self.side.servo_mean_frames > 1:", "self.side.servo_mean_frames > 1000:", "Stages.test_the_servo_may_look_at_a_running_mean"),
+    "the running mean ends with the stage": ("        if stay and self.side.servo_mean_frames > 1:", "        if stay and s[\"phase\"] == \"hold\" and self.side.servo_mean_frames > 1:", "Stages.test_a_longer_last_stage_is_the_stage_asked_for_at_once"),
+    "a plate of two cells passes": ("cells < 3:", "cells < 2:", "Plates.test_what_is_added_to_a_bed"),
     "lowest load of nought forgotten": ("p_low=p if first else min(p, s[\"p_low\"])", "p_low=min(p, s[\"p_low\"] or math.inf)", "Stages.test_the_servo_may_look_at_a_running_mean"),
     "servo that clatters not refused": ("if firm >= 2 * frames - 1:", "if False:", "Stages.test_the_command_line_hands_everything_on"),
     "plates that slide along the walls not refused": ("if plate_cells and mu_plate > 0.0 and min(mu_floor, mu_lid) <= 0.0:", "if False:", "Stages.test_the_command_line_hands_everything_on"),
