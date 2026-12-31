@@ -1,0 +1,12 @@
+# so4__A1_sp - Zn binder clusters, stage 3 - start so4__A1_sp.xyz sha256 f4e6c0fcf5ada3d4
+! r2SCAN-3c TightSCF SMD(WATER)
+%pal nprocs 4 end
+%maxcore 2500
+%geom MaxIter 200 end
+* xyz -2 1
+  S      0.00000000    -0.00000000    -0.00000000
+  O      0.86190584     0.86190584     0.86190584
+  O      0.86190584    -0.86190584    -0.86190584
+  O     -0.86190584     0.86190584    -0.86190584
+  O     -0.86190584    -0.86190584     0.86190584
+*

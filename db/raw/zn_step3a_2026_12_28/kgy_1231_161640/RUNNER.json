@@ -1,0 +1,29 @@
+{
+ "pid": 2051547,
+ "start": 312464123,
+ "started": "12-29 20:31:43",
+ "t0": 1798543903.407789,
+ "budget": 4,
+ "cores": 8,
+ "seal": "c95f38253d808df46837b4ca4003e024983df3bfe56ccb01236e3fb686b1113a",
+ "tool_sha256": "552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b",
+ "todo": [
+  "so4_w5",
+  "so4",
+  "so4_w6x",
+  "so4_w5_out1",
+  "coo_aq2",
+  "coo_w6x",
+  "coo_w5_out1",
+  "cell_w5",
+  "cell"
+ ],
+ "cap_h": null,
+ "species": "cell_w5",
+ "job": "cell_w5__A19_fq",
+ "job_sid": 3379021,
+ "job_start": 328120319,
+ "job_t0": 1798700465.164132,
+ "np": 4,
+ "maxcore_mb": 2500
+}
