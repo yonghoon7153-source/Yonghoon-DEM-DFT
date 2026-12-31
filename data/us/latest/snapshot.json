@@ -2,9 +2,9 @@
   "meta": {
     "market_desk": "us",
     "currency": "USD",
-    "run_id": 45,
-    "release_tag": "run45_20270101073200",
-    "generated_at": "2027-01-01 07:32 KST",
+    "run_id": 46,
+    "release_tag": "run46_20270101074626",
+    "generated_at": "2027-01-01 07:46 KST",
     "as_of_date": "2026-12-31",
     "quotes_updated_at": "2026-12-31 16:00",
     "is_intraday_snapshot": false,
@@ -134,7 +134,7 @@
     "profiles_collected_count": 611
   },
   "macro": {
-    "updated_at": "2027-01-01 07:31 KST",
+    "updated_at": "2027-01-01 07:46 KST",
     "indices": [
       {
         "id": "SPX",
@@ -1191,11 +1191,11 @@
         "id": "DXY",
         "name": "달러 인덱스",
         "unit": "pt",
-        "close": 107.46,
-        "change": 0.46,
-        "change_pct": 0.43,
+        "close": 107.45,
+        "change": 0.45,
+        "change_pct": 0.42,
         "trade_date": "2026-12-31",
-        "observed_at": "01-01 07:06 KST",
+        "observed_at": "01-01 07:27 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1206,7 +1206,7 @@
           106.4,
           106.81,
           107.0,
-          107.46
+          107.45
         ]
       },
       {
@@ -1235,11 +1235,11 @@
         "id": "USDKRW",
         "name": "원/달러",
         "unit": "원",
-        "close": 1330.42,
-        "change": -0.13,
-        "change_pct": -0.01,
+        "close": 1330.31,
+        "change": -0.24,
+        "change_pct": -0.02,
         "trade_date": "2026-12-30",
-        "observed_at": "01-01 07:30 KST",
+        "observed_at": "01-01 07:46 KST",
         "session": "",
         "source": "Yahoo Finance",
         "sparkline": [
@@ -1251,7 +1251,7 @@
           1333.25,
           1337.14,
           1330.55,
-          1330.42
+          1330.31
         ]
       }
     ],
@@ -1284,7 +1284,7 @@
       "previous_close": 44.4,
       "previous_1_week": 52.4,
       "previous_1_month": 30.0,
-      "timestamp": "2026-12-31T22:13:21",
+      "timestamp": "2026-12-31T22:28:20",
       "source": "CNN Fear & Greed"
     }
   },

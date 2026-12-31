@@ -6,7 +6,7 @@
   "market_flow": {
     "source": "Yahoo Finance · CNN Fear & Greed · Naver 해외주식",
     "as_of_date": "2026-12-31",
-    "updated_at": "2027-01-01 07:31 KST",
+    "updated_at": "2027-01-01 07:46 KST",
     "indices": [
       {
         "id": "SPX",
@@ -74,10 +74,10 @@
       {
         "id": "DXY",
         "name": "달러 인덱스",
-        "close": 107.46,
-        "change_pct": 0.43,
+        "close": 107.45,
+        "change_pct": 0.42,
         "trade_date": "2026-12-31",
-        "observed_at": "01-01 07:06 KST",
+        "observed_at": "01-01 07:27 KST",
         "session": ""
       },
       {
@@ -92,10 +92,10 @@
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1330.42,
-        "change_pct": -0.01,
+        "close": 1330.31,
+        "change_pct": -0.02,
         "trade_date": "2026-12-30",
-        "observed_at": "01-01 07:30 KST",
+        "observed_at": "01-01 07:46 KST",
         "session": ""
       }
     ],
@@ -128,7 +128,7 @@
       "previous_close": 44.4,
       "previous_1_week": 52.4,
       "previous_1_month": 30.0,
-      "timestamp": "2026-12-31T22:13:21",
+      "timestamp": "2026-12-31T22:28:20",
       "source": "CNN Fear & Greed"
     }
   },
