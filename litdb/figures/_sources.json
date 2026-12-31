@@ -7806,5 +7806,13 @@
   "pdfs": [
    "main.pdf"
   ]
+ },
+ "fei2024_insoluble_inorganic_sei_preformation_dissolution_na_ion": {
+  "figures": 35,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf",
+   "si.pdf"
+  ]
  }
 }
