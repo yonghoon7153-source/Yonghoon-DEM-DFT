@@ -11,7 +11,7 @@
 #   푼 폴더 = land_zn.sh 나 zn_collect.py --unpack 이 만든 것. zn_step2f_… (I₃⁻ 를 다시 찾은 세트 · 개정 7) 는 zn_again.py 로 읽는다.
 #   chain 은 세트 넷을 다 줘야 한다 (개정 10). 네 세트의 단일점으로 더 낮은 꼴이 남았을 종을 먼저 가려 (shortlist_check.py) 그 표지를 사슬 판독에 넘긴다.
 #   개정 10 의 규칙을 아직 안 쓰는 판독 도구로는 그 단계를 읽지 않는다 (도구에 zn_rules 가 없으면 멈춘다).
-#   order (3 단계 · 바인더끼리 견주기) 는 저장소에 있는 가장 새 4 단계 판독과 사슬 길이의 판독을 같이 읽는다. 둘 가운데 하나라도 없으면 시작하지 않는다.
+#   order (3 단계 · 바인더끼리 견주기) 는 저장소에 있는 가장 새 4 단계 판독과 사슬 길이의 판독을 같이 읽는다. 둘 가운데 하나라도 없으면 시작하지 않는다. 앞부분 (3a) 도 그 사슬 판독으로 다시 읽어 새 날짜로 남긴다.
 #   zn_step3c_… (여섯째 확인) 를 같이 주면 3b 까지의 판독을 OUT 에 먼저 내고, 거기에 여섯째 확인을 더한 것이 저장소의 판독이 된다.
 #   iodine (6 단계 · I₂ 와 I₃⁻ 가 토막에 붙나) 는 6a 의 판독을 OUT 에 먼저 내고, 거기에 6b 를 더한 것이 저장소의 판독이 된다. 구조는 두 세트의 것을 한 폴더에 남긴다.
 #   esp (5 단계 · 겉면의 정전 퍼텐셜) 의 폴더는 zn_esp.py pick 이 모으고 run 이 다 셈한 것이다 (토막마다 나눠 모았으면 다 적는다). 그림과 cube 는 커서 저장소에 안 넣고 OUT 에 ZIP 으로 따로 낸다.
@@ -71,8 +71,9 @@ zn_pack.py check db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day0
   F="zn_strip.py read"; go step4 2099-01-06 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 1 ] && [[ $o == *"가짜 거부"* ]] && echo 1)" "⛔음성: 판독이 거부하면 거기서 멈추고 까닭을 보인다"
   : > "$T/calls"; go order 2099-01-07 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1,$T/w2" zn_step3b_2026_12_31="$T/w3,$T/w4"
   R4=db/properties/zn_step4_reading_2099_01_02.json; RC=db/properties/zn_step2_chain_reading_2099_01_04.json; R3=db/properties/zn_step3a_reading_2099_01_07.json; R=db/properties/zn_step3_reading_2099_01_07.json; KK=db/structures/zn_step3_relaxed_2099_01_07; PG=docs/collab/zn_day06_2099_01_07.html; PK=db/properties/zn_step3_pack_2099_01_07.json
-  want="zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work T/w1 T/w2 --step4 $R4 --json $R3
-zn_rank.py read db/inputs/zn_step3b_2026_12_31 --work T/w3 T/w4 --step3a $R3 --step4 $R4 --chain $RC --json $R
+  want="shortlist_check.py db/inputs/zn_step3a_2026_12_28=T/w1,T/w2 db/inputs/zn_step3b_2026_12_31=T/w3,T/w4 --json T/out/shortlist.json
+zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work T/w1 T/w2 --step4 $R4 --chain $RC --shortlist T/out/shortlist.json --json $R3
+zn_rank.py read db/inputs/zn_step3b_2026_12_31 --work T/w3 T/w4 --step3a $R3 --step4 $R4 --chain $RC --shortlist T/out/shortlist.json --json $R
 order_page.py keep $KK $R3=db/inputs/zn_step3a_2026_12_28=T/w1,T/w2 $R=db/inputs/zn_step3b_2026_12_31=T/w3,T/w4
 order_page.py $R $PG 2099-01-07 --day 6 --where T/w.json
 zn_draw.py fill $PG
@@ -80,14 +81,16 @@ zn_pack.py step3 $R $KK --date 2099-01-07 --json $PK
 zn_pack.py page $PK $PG
 zn_draw.py check $PG
 zn_pack.py check $PK $PG"
-  ck "$([ $rc = 0 ] && [ "$(calls)" = "$want" ] && echo 1)" "3 단계: 아홉 걸음을 차례대로 · 가장 새 4 단계 판독과 사슬 길이의 판독을 넘긴다"
+  ck "$([ $rc = 0 ] && [ "$(calls)" = "$want" ] && echo 1)" "3 단계: 열 걸음을 차례대로 · 표지의 근거를 먼저 내고, 가장 새 4 단계 판독과 사슬 길이의 판독을 넘긴다"
   : > "$T/calls"; go order 2099-01-10 7 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3" zn_step3c_2027_01_02="$T/w2,$T/w4"; X=2099_01_10; R3=db/properties/zn_step3a_reading_$X.json; R=db/properties/zn_step3_reading_$X.json; JB=T/out/zn_step3b_2026_12_31.json
-  want="zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work T/w1 --step4 $R4 --json $R3
-zn_rank.py read db/inputs/zn_step3b_2026_12_31 --work T/w3 --step3a $R3 --step4 $R4 --chain $RC --json $JB
-zn_rank.py read db/inputs/zn_step3c_2027_01_02 --work T/w2 T/w4 --step3a $R3 --step4 $R4 --chain $RC --after $JB --json $R
+  want="shortlist_check.py db/inputs/zn_step3a_2026_12_28=T/w1 db/inputs/zn_step3b_2026_12_31=T/w3 db/inputs/zn_step3c_2027_01_02=T/w2,T/w4 --json T/out/shortlist.json
+zn_bind.py read db/inputs/zn_step3a_2026_12_28 --work T/w1 --step4 $R4 --chain $RC --shortlist T/out/shortlist.json --json $R3
+zn_rank.py read db/inputs/zn_step3b_2026_12_31 --work T/w3 --step3a $R3 --step4 $R4 --chain $RC --shortlist T/out/shortlist.json --json $JB
+zn_rank.py read db/inputs/zn_step3c_2027_01_02 --work T/w2 T/w4 --step3a $R3 --step4 $R4 --chain $RC --shortlist T/out/shortlist.json --after $JB --json $R
 order_page.py keep db/structures/zn_step3_relaxed_$X $R3=db/inputs/zn_step3a_2026_12_28=T/w1 $JB=db/inputs/zn_step3b_2026_12_31=T/w3 $R=db/inputs/zn_step3c_2027_01_02=T/w2,T/w4"
-  ck "$([ $rc = 0 ] && [ "$(calls | head -n 4)" = "$want" ] && [ "$(calls | sed -n 5p)" = "order_page.py $R docs/collab/zn_day07_$X.html 2099-01-10 --day 7 --where T/w.json" ] && [ "$(calls | wc -l)" = 10 ] && echo 1)" "3 단계 · 여섯째 확인까지: 앞 판독은 작업 폴더에 두고, 더한 판독만 저장소에 남긴다"
-  : > "$T/calls"; F="zn_rank.py read"; go order 2099-01-11 8 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3" zn_step3c_2027_01_02="$T/w2"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 2 ] && [ ! -e "$T/db/structures/zn_step3_relaxed_2099_01_11" ] && echo 1)" "⛔음성: 앞 판독이 거부하면 여섯째 확인은 읽지 않는다"
+  ck "$([ $rc = 0 ] && [ "$(calls | head -n 5)" = "$want" ] && [ "$(calls | sed -n 6p)" = "order_page.py $R docs/collab/zn_day07_$X.html 2099-01-10 --day 7 --where T/w.json" ] && [ "$(calls | wc -l)" = 11 ] && echo 1)" "3 단계 · 여섯째 확인까지: 앞 판독은 작업 폴더에 두고, 더한 판독만 저장소에 남긴다"
+  : > "$T/calls"; F="zn_rank.py read"; go order 2099-01-11 8 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3" zn_step3c_2027_01_02="$T/w2"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 3 ] && [ ! -e "$T/db/structures/zn_step3_relaxed_2099_01_11" ] && echo 1)" "⛔음성: 앞 판독이 거부하면 여섯째 확인은 읽지 않는다"
+  : > "$T/calls"; F="shortlist_check.py db/inputs/zn_step3a_2026_12_28=$T/w1"; go order 2099-01-08 8 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 1 ] && [[ $o == *"표지의 근거"* ]] && [ ! -e "$T/db/properties/zn_step3a_reading_2099_01_08.json" ] && echo 1)" "⛔음성: 표지의 근거를 못 내면 아무것도 읽지 않는다"
   : > "$T/calls"; echo '{}' > "$T/db/properties/zn_step3a_reading_2099_01_09.json"; go order 2099-01-09 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; ck "$([ $rc = 1 ] && [ ! -s "$T/calls" ] && [[ $o == *"이미 있다: db/properties/zn_step3a_reading_2099_01_09.json"* ]] && echo 1)" "⛔음성: 앞부분의 판독이 이미 있으면 덮어쓰지 않는다"
   : > "$T/calls"; go order 2099-01-08 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1"; r1=$([[ $o == *"모자라다"* ]] && echo $rc); mv "$T/$RC" "$T/rc.json"; mv "$T/db/properties/zn_step2_chain_reading_2099_01_03.json" "$T/rc3.json"; go order 2099-01-08 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; r2=$([[ $o == *"사슬 길이의 판독이 없다"* ]] && echo $rc); mv "$T/rc.json" "$T/$RC"
   mv "$T/$R4" "$T/r4.json"; go order 2099-01-08 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1" zn_step3b_2026_12_31="$T/w3"; r3=$([[ $o == *"4 단계의 판독이 없다"* ]] && echo $rc); mv "$T/r4.json" "$T/$R4"; ck "$([ "$r1$r2$r3" = 111 ] && [ ! -s "$T/calls" ] && echo 1)" "⛔음성: 나머지 세트 · 사슬 길이의 판독 · 4 단계의 판독 가운데 하나라도 없으면 아무것도 읽지 않는다"
@@ -142,6 +145,7 @@ for x in $L; do [ ! -e "$x" ] || { echo "⛔ 이미 있다: $x"; exit 1; }; done
 F=(); W=(); G=()                                                        # G = 세트마다 '봉인한 폴더=푼 폴더' (표지의 근거를 낼 때)
 for x in "$@"; do IFS=, read -ra d <<< "${x#*=}"; for y in "${d[@]}"; do [ -d "$y" ] || { echo "⛔ 폴더가 없다: $y"; exit 1; }; done; done
 read_one() { python3 -B "tools/zn/$1" read "${@:2}" > "$O/read.txt" 2>&1 || { echo "⛔ 판독 ($1)"; tail -n 5 "$O/read.txt"; exit 1; }; cat "$O/read.txt" >> "$O/reads.txt"; echo "판독 ✅ ${1%.py} · $(basename "$2" .json)"; }
+flags() { python3 -B tools/zn/lines/shortlist_check.py "${G[@]}" --json "$O/shortlist.json" >> "$O/reads.txt" || { echo "⛔ 표지의 근거 (shortlist_check.py)"; exit 1; }; }
 if [ "$FROM" != page ]; then : > "$O/reads.txt"; fi
 for x in "$@"; do s=${x%%=*}; IFS=, read -ra d <<< "${x#*=}"; W+=("${d[@]}"); f=$O/$s.json; F+=("$f"); G+=("db/inputs/$s=${x#*=}"); t=zn_funnel.py; case $s in zn_step2f_*) t=zn_again.py;; esac
   [ "$KIND" = chain ] && [ "$FROM" != page ] && read_one $t "db/inputs/$s" --work "${d[@]}" --json "$f"; done
@@ -153,8 +157,8 @@ elif [ "$KIND" = order ]; then
   C3=; for x in "$@"; do case $x in zn_step3a_*) A3=${x%%=*}; WA=${x#*=};; zn_step3b_*) B3=${x%%=*}; WB=${x#*=};; zn_step3c_*) C3=${x%%=*}; WC=${x#*=};; esac; done; IFS=, read -ra da <<< "$WA"; IFS=, read -ra db <<< "$WB"
   if [ "$FROM" != page ]; then
     JB=$J; [ -z "$C3" ] || { JB=$O/$B3.json; IFS=, read -ra dc <<< "$WC"; }
-    read_one zn_bind.py "db/inputs/$A3" --work "${da[@]}" --step4 "$S4" --json "$J3"; read_one zn_rank.py "db/inputs/$B3" --work "${db[@]}" --step3a "$J3" --step4 "$S4" --chain "$CH" --json "$JB"
-    [ -z "$C3" ] || read_one zn_rank.py "db/inputs/$C3" --work "${dc[@]}" --step3a "$J3" --step4 "$S4" --chain "$CH" --after "$JB" --json "$J"
+    flags; SH=(--step4 "$S4" --chain "$CH" --shortlist "$O/shortlist.json"); read_one zn_bind.py "db/inputs/$A3" --work "${da[@]}" "${SH[@]}" --json "$J3"; read_one zn_rank.py "db/inputs/$B3" --work "${db[@]}" --step3a "$J3" "${SH[@]}" --json "$JB"
+    [ -z "$C3" ] || read_one zn_rank.py "db/inputs/$C3" --work "${dc[@]}" --step3a "$J3" "${SH[@]}" --after "$JB" --json "$J"
     python3 -B tools/zn/lines/order_page.py keep "$K" "$J3=db/inputs/$A3=$WA" "$JB=db/inputs/$B3=$WB" ${C3:+"$J=db/inputs/$C3=$WC"} | tail -n 1; fi
   python3 -B tools/zn/lines/order_page.py "$J" "$P" "$D" --day "$DN" --where "$WH" | tail -n 1
   python3 -B tools/zn/zn_draw.py fill "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py step3 "$J" "$K" --date "$D" --json "$Q" | tail -n 1
@@ -171,8 +175,7 @@ elif [ "$KIND" = esp ]; then
   python3 -B tools/zn/zn_esp.py maps "${W[@]}" --out "$M"; python3 -B tools/zn/lines/esp_page.py "$J" "$P" "$D" --day "$DN" --where "$WH" --maps "$M"
   python3 -B tools/zn/zn_pack.py step5 "$J" "$K" --date "$D" --json "$Q" | tail -n 1; python3 -B tools/zn/zn_esp.py bundle "${W[@]}" --maps "$M" --date "$D" --out "$O/zn_esp_maps_$U.zip"
 else
-  if [ "$FROM" != page ]; then python3 -B tools/zn/lines/shortlist_check.py "${G[@]}" --json "$O/shortlist.json" >> "$O/reads.txt" || { echo "⛔ 표지의 근거 (shortlist_check.py)"; exit 1; }
-    read_one zn_chain.py "${F[@]}" --shortlist "$O/shortlist.json" --json "$J"; python3 -B tools/zn/zn_chain.py keep "${F[@]}" --work "${W[@]}" --to "$K" | tail -n 1; fi
+  if [ "$FROM" != page ]; then flags; read_one zn_chain.py "${F[@]}" --shortlist "$O/shortlist.json" --json "$J"; python3 -B tools/zn/zn_chain.py keep "${F[@]}" --work "${W[@]}" --to "$K" | tail -n 1; fi
   python3 -B tools/zn/lines/chain_page.py "$J" "$P" "$D" --day "$DN" --kept "$K" --where "$WH" | tail -n 1
   python3 -B tools/zn/zn_draw.py fill "$P" | tail -n 1; python3 -B tools/zn/zn_pack.py step2 "$J" "$K" --date "$D" --json "$Q" | tail -n 1
 fi
