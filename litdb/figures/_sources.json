@@ -7776,5 +7776,12 @@
    "main.pdf",
    "si.pdf"
   ]
+ },
+ "amin2026_distilled_mlip_uma_na_electrolyte_ion_transport": {
+  "figures": 62,
+  "generated": "2026-12-31",
+  "pdfs": [
+   "main.pdf"
+  ]
  }
 }
