@@ -3,9 +3,9 @@ A4_REPO='<계정>/<저장소>'
 # 수영 3D 단계 ④ 의 눌린 침대에서 피복 · 접촉 넓이를 읽고, 이어서 이온과 전자의 길을 읽는다 · 카드 없이 코어 하나 · 상태 파일은 읽기만 한다 · 개발 자료
 A4_FROM="$HOME/suyoung3d_stage4_grid_20261224"
 A4_DIR="$HOME/suyoung3d_stage4_areas_20261231"
-A4_URL="https://raw.githubusercontent.com/$A4_REPO/1f3599c1bd4b894382de4c2ba1e95a23f1d1f642/scripts"
+A4_URL="https://raw.githubusercontent.com/$A4_REPO/68956b698335011a1ec1fb45ca389cfd011e9670/scripts"
 A4_SUMS='c62233bf6b7598ab52c960e2d3daa156a5c554fa7786c93a616772a956a4cc88  suyoung_3d_contact_area.py
-248524641a446c07cc53d5f55d46da4b787e167b281b4b603c26d2eab58a83e5  suyoung_3d_transport.py
+87a9f79e2061552b12e8e7f7ef3043c4857ba8c4a6c2eccba4ea1d6c8e20c42f  suyoung_3d_transport.py
 a25b72a458e87cd2ac51e91db92d61db3873881268136e3e6f75a2aeb657fc41  suyoung_3d_stage4_areas.py'
 a4_get(){ for f in suyoung_3d_contact_area.py suyoung_3d_transport.py suyoung_3d_stage4_areas.py; do curl -fsSL --retry 3 --max-time 120 -o "$A4_DIR/$f" "$A4_URL/$f" || return 1; done; }
 a4_right(){ (cd "$A4_DIR" 2> /dev/null && printf '%s\n' "$A4_SUMS" | sha256sum -c --quiet - > /dev/null 2>&1); }
