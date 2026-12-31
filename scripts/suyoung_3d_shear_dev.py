@@ -38,6 +38,9 @@ Plates (run_bed: plate_cells, mu_plate; default none)
   Without plates all of these are E's own.  Lists per material keep a last entry for the plates: 0.  A plate counts as thick as it was made (300 MPa squeeze both together by
   0.01 cell).  Not told apart: loads, sideways forces and at_limit of lid and floor are those of the walls on the plates; momentum, energies and work are those of grains and
   plates together.
+  The band from 1/4 to 3/4 (p_inside_gpa, share_inside) and solid_fraction look at the faces where they are now, and a point counts with the part of its own height that lies in the
+  band.  E counts it in or out by its middle: in flat layers 9 cells high a whole row of points fell out, and 300 MPa read as 267.  In a bed of random grains the two ways differ by
+  0.1 % of the pressure and by 0.0002 of the share (74 cells high, 16 grains of AM).
   A hard plate answers every move of the lid at once, with density x wave speed x speed: a servo that commands more than the missing load by that clatters (0 to 700 MPa in the
   block; refused: SERVO_TOO_FIRM).
 
@@ -56,11 +59,13 @@ Programs of the lid
     servo_mean_frames   the servo looks at a running mean of the load over so many frames (1: at the last frame, as E's; stages 3 and 4 had 20).  Between plates it may then be
                   2 x frames - 1 times as firm.
     It is meant for arms that differ by the shear and by nothing else.  A stage has the same steps, frames, servo and damping whether the lid goes sideways in it or not.  The
-    motion starts with the stage and ends inside it, within half a step of the shear asked for: a stage too short for that is refused at the start (STAGE_TOO_SHORT), with the
-    height that the bed has then; it only gets lower on the way.  The loads before the stages last as long as the bed needs for them; the second one is made at the slow speed
+    motion starts with the stage and ends inside it, within half a step of the shear asked for (less than half a step is none): a stage too short for that is refused at the start
+    (STAGE_TOO_SHORT), with the height that the bed has then.  A bed that gets higher on the way may still fall short: the receipt says so (done false).  The loads before the stages last as long as the bed needs for them; the second one is made at the slow speed
     (slow_factor) from its start, or the lid would hit the pressed bed.
+    The receipt tells of every stage: shear (what the lid made), bed_shear_moving (what the bed got of it up to the frame in which the motion ended) and bed_shear (what is left of
+    it at the end of the stage), in the direction of the shear.
     Every load and stage leaves a state (.state_end_load_A, _stage_A, _load_B, _stage_B): arms can branch off there (resume, allow_change), and there the height is known.  A
-    stage that is over cannot be changed.
+    stage that is over cannot be changed.  may_change (--may-change) names what may differ from the state, as side.b_shear: anything else is refused (OTHER_CHANGES_THAN_SAID).
     What a sheared bed loses in height costs load: the servo is proportional, and the lid goes down no faster than the slow speed.  A toy bed of 21 grains at 0.1 GPa was short
     of 20, 9 and 4 % of its load on average with the lid going sideways at 8, 2 and 1 times the slow speed, of 1 % without shear.  So: sideways no faster than the slow speed, a
     firm servo over many frames, and a look at the mean, lowest and highest load of each stage, which the receipt tells.  While a bed gets lower the damping also carries 2 to
@@ -89,7 +94,7 @@ Records of a frame, besides those of E
   What is left over (remainder) in a shear goes with the speed of the lid: 8 % of the work of the shear at 0.004 of the wave speed, 4 % at 0.002 (AM ball on an SE slab).
 
 Command line: RUN with every option of E, and --mu-floor --mu-lid --plate-cells --mu-plate, --shear-with-press --shear-after --shear-after-speed --shear-keep --shear-angle,
-  --stage-a-gpa --stage-a-steps --stage-a-shear --stage-b-shear --stage-speed --servo-mean-frames.  With --stage-a-gpa it is a path; --target-gpa and --hold-steps are then
+  --stage-a-gpa --stage-a-steps --stage-a-shear --stage-b-shear --stage-speed --servo-mean-frames, --may-change.  With --stage-a-gpa it is a path; --target-gpa and --hold-steps are then
   those of stage B.
 The engine is looked for beside this file, in a folder 'scripts' above it, and in $SUYOUNG_SCRIPTS.  Memory: 40 bytes more for every body in the lists of nodes, and one more
 field of the grid for the plates.
@@ -384,16 +389,38 @@ class ShearEngine(E.Engine):
         self.side_travel, self.bed_shear, self.shear_rate, self.lid_shear = np.zeros(2), np.zeros(2), np.zeros(2), np.zeros(2)
         self.plate = bed.info.get("plate_cells", 0) * bed.dx                       # thickness of one plate, 0: none
         self.n_grains = len(bed.body_material) - (2 if self.plate else 0)
+        self.may_change, self._late = None, []                                     # names of the settings that may differ from a state (None: E's rule); signals that wait for the end of a frame
         for k in SIDE_SUMS + SIDE_FRAME:
             setattr(self, k, ti.field(ti.f64, ()))
         self.l_m, self.l_v, self.l_sum = ti.field(ti.f64, LAYERS), ti.Vector.field(2, ti.f64, LAYERS), ti.Vector.field(7, ti.f64, ())
         with names_in_engine(NodeSystem=functools.partial(WallNodes, mu_floor=self.mu_floor, mu_lid=self.mu_lid)):
             super().__init__(bed, *rules, **more)
         self.b_vz = ti.field(ti.f64, self.ns.cap[1])                               # vertical speed of the listed bodies before the solve
+        if self.plate:                                                             # surface points on the inner faces of the plates
+            z, near = bed.mx[:, 2], 1e-3 * bed.dx
+            self.on_faces = [np.flatnonzero((bed.mbody == self.n_grains + k) & (np.abs(z - at) < near)) for k, at in enumerate((bed.z_floor + self.plate, bed.z_lid0 - self.plate))]
 
     def span(self):
         """Heights of the two faces that press the bed: floor and lid, or the inner faces of the plates."""
         return self.bed.z_floor + self.plate, self.z_lid - self.plate
+
+    def faces(self):
+        """The same as they are now: mean height of the surface points on each.  Under 300 MPa a plate of 3 cells is 0.005 cell thinner than it was made."""
+        z = self.mx.to_numpy()[:, 2].astype(float)
+        return tuple(float(z[q].mean()) for q in self.on_faces)
+
+    def run(self, n, lid_v, move=None, halt=()):
+        """E's.  A signal in the last step of a frame waits until the frame is written: E would save the state first, and what only that step knows (stage, sideways speed, use of the lists)
+        would be lost to the frame."""
+        if self._late:                                                             # it is written, and nothing was done since
+            halt.extend(self._late)
+            self._late = []
+            return
+        before = self.steps
+        super().run(n, lid_v, move, halt)
+        if halt and n and self.steps - before == n:
+            self._late = list(halt)
+            del halt[:]
 
     def substep(self, lid_v):
         side = (float(self.side_v[0]), float(self.side_v[1]))
@@ -561,14 +588,42 @@ class ShearEngine(E.Engine):
         return out
 
     def readings(self):
-        return self.readings_between(*self.span()) if self.plate else super().readings()
+        return self.readings_between(*self.faces()) if self.plate else super().readings()
+
+    @ti.kernel
+    def _read_bed(self, low: ti.f64, high: ti.f64):
+        """E's _read_points over the grains alone; in the band a point counts with the part of its height that lies there (it stands for a cube of its volume)."""
+        ti.loop_config(serialize=self.serial)
+        for m in range(self.n_mat):
+            self.m_behind[m, 0], self.m_behind[m, 1], self.m_pressed[m], self.m_load[m] = 0.0, 0.0, 0.0, 0.0
+        ti.loop_config(serialize=self.serial)
+        for p in range(self.n_pts):
+            b = self.body[p]
+            if b < self.n_grains:
+                m, vol, z = self.colour_mat[self.b_colour[b]], ti.cast(self.b_vol[b], ti.f64), ti.cast(self.x[p][2], ti.f64)
+                one = 1.0
+                if ti.static(self.old_mapping):
+                    one = 0.0
+                Fd = ti.cast(self.F[p], ti.f64) + one * ti.Matrix.identity(ti.f64, 3)
+                now = vol * Fd.determinant()
+                self.m_pressed[m] += now
+                if z < low:
+                    self.m_behind[m, 0] += vol
+                if z > high:
+                    self.m_behind[m, 1] += vol
+                side = ti.max(now, 1e-3 * vol) ** (1.0 / 3.0)
+                part = ti.min(1.0, (0.25 * (high - low) + 0.5 * side - ti.abs(z - 0.5 * (low + high))) / side)
+                if part > 0.0:
+                    U, sig, V = ti.svd(ti.cast(Fd, ti.f32))
+                    eps = ti.Vector([ti.log(ti.min(ti.max(sig[0, 0], 1e-3), 1e3)), ti.log(ti.min(ti.max(sig[1, 1], 1e-3), 1e3)), ti.log(ti.min(ti.max(sig[2, 2], 1e-3), 1e3))])
+                    tau_zz = self.b_lam[b] * (eps[0] + eps[1] + eps[2]) + 2.0 * self.b_mu[b] * (U[2, 0] ** 2 * eps[0] + U[2, 1] ** 2 * eps[1] + U[2, 2] ** 2 * eps[2])
+                    self.m_load[m] -= part * vol * ti.cast(tau_zz, ti.f64)
 
     def readings_between(self, low, high):
-        """E's readings (its kernel, its formulas), but from one height to another and without the plates."""
-        grains, h = np.arange(self.n_mat) < self.n_mat - (1 if self.plate else 0), max(high - low, self.dx)
-        self._read_points(low, high)
-        load, pressed = np.where(grains, self.m_load.to_numpy(), 0.0), np.where(grains, self.m_pressed.to_numpy(), 0.0)
-        behind = np.where(grains[:, None], 100.0 * self.m_behind.to_numpy() / np.maximum(self.mat_volume, 1e-300)[:, None], 0.0)
+        """E's readings (its formulas), but from one height to another, over the grains alone, and in the band by the part of every point that lies there."""
+        h = max(high - low, self.dx)
+        self._read_bed(low, high)
+        load, pressed, behind = self.m_load.to_numpy(), self.m_pressed.to_numpy(), 100.0 * self.m_behind.to_numpy() / np.maximum(self.mat_volume, 1e-300)[:, None]
         total = float(load.sum())
         p = total / (0.5 * self.ly * h)
         return dict(solid_fraction=float(pressed.sum()) / (self.ly * h), beyond_floor_pct=behind[:, 0], beyond_lid_pct=behind[:, 1],
@@ -586,6 +641,16 @@ class ShearEngine(E.Engine):
         ours = np.zeros(8)
         ours[: len(st["host"]) - 5] = st["host"][5:]
         self.side_travel, self.bed_shear, self.shear_rate, self.lid_shear = ours[:2], ours[2:4], ours[4:6], ours[6:]
+
+    def load(self, path, program=None, allow_change=None):
+        """E's; with may_change set, every setting that differs has to be named there."""
+        change = super().load(path, program=program, allow_change=allow_change)
+        if self.may_change is not None:
+            names = [q for k, (was, now) in change.items() for q in ([f"{k}.{q}" for q in sorted({*was, *now}) if was.get(q) != now.get(q)] if isinstance(was, dict) and isinstance(now, dict) else [k])]
+            other = [q for q in names if q not in self.may_change]
+            if other:
+                raise E.Refused(f"OTHER_CHANGES_THAN_SAID: {', '.join(other)}; said: {', '.join(self.may_change) or 'none'}")
+        return change
 
     def settings(self):
         return dict(super().settings(), mu_floor=self.mu_floor, mu_lid=self.mu_lid, side=asdict(self.side_program), shear_code_sha256=CODE_SHA256)
@@ -680,7 +745,11 @@ class PathSchedule(E.LidSchedule):
         slow = self.half == 1
         self.p.update(self.halves[self.half])
         self.s.update(phase="load", ended=None, slow=slow, slow_step=self.s["load"] if slow else None, above=0, reached=False, hold=0, load_from=self.s["load"],
-                      got=0.0, sheared=self.shears[self.half] == 0.0, p_sum=0.0, p_low=None, p_high=None)
+                      got=0.0, sheared=self.shears[self.half] == 0.0, p_sum=0.0, p_low=None, p_high=None, bed_from=0.0, bed_moving=0.0)
+
+    def _bed_shear(self):
+        """What the bed has gone through so far, in the direction of the shear."""
+        return float(np.dot(self.sim.bed_shear, self.side.direction))
 
     def _steps_left(self, shear, height):
         return shear * height / (self.v_side * self.p["dt"])
@@ -698,11 +767,11 @@ class PathSchedule(E.LidSchedule):
                                 "height is known, and less than at the start.)")
 
     def _sideways(self):
-        """So many steps of the frame at hand go sideways, from its first on: the shear ends within half a step of what was asked."""
+        """So many steps of the frame at hand go sideways, from its first on: the shear ends within half a step of what was asked (so less than half a step is none)."""
         if self.s["phase"] != "hold" or self.s["sheared"]:
             return 0, 0.0
         left = self._steps_left(self.shears[self.half] - self.s["got"], self.s["z"] - self.p["z_floor"])
-        return min(self.plan()[0], max(1, math.floor(left + 0.5))), left
+        return min(self.plan()[0], math.floor(left + 0.5)), left
 
     def move(self, z, v):
         new, stay = super().move(z, v), self.s["phase"] == "hold"
@@ -717,7 +786,8 @@ class PathSchedule(E.LidSchedule):
             n, (m, left) = self.plan()[0], self._sideways()
             if m:
                 s["got"] += m * self.v_side * self.p["dt"] / (s["z"] - low + 0.5 * (z - s["z"]) * m / n)
-                s["sheared"] = m + 0.5 >= left
+                s["bed_moving"] = self._bed_shear() - s["bed_from"]
+            s["sheared"] = m + 0.5 >= left
             first, p = s["p_low"] is None, float(p_mean)
             s.update(p_sum=s["p_sum"] + n * p, p_low=p if first else min(p, s["p_low"]), p_high=p if first else max(p, s["p_high"]))
         s["z"] = float(z)
@@ -727,6 +797,8 @@ class PathSchedule(E.LidSchedule):
 
     def _end(self, phase):
         super()._end(phase)
+        if phase == "load":
+            self.s["bed_from"] = self._bed_shear()
         if phase == "hold":
             self.s["stages"].append(self._told())
             if len(self.s["stages"]) == 1:
@@ -735,7 +807,7 @@ class PathSchedule(E.LidSchedule):
     def _told(self):
         s = self.s
         return dict(stage=STAGES[self.half], target_gpa=self.p["target_gpa"], load_steps=s["load"] - s["load_from"], steps=s["hold"], asked=self.shears[self.half],
-                    shear=s["got"], p_mean_gpa=s["p_sum"] / max(1, s["hold"]), p_low_gpa=s["p_low"], p_high_gpa=s["p_high"])
+                    shear=s["got"], done=bool(s["sheared"]), bed_shear_moving=s["bed_moving"], bed_shear=self._bed_shear() - s["bed_from"], p_mean_gpa=s["p_sum"] / max(1, s["hold"]), p_low_gpa=s["p_low"], p_high_gpa=s["p_high"])
 
     def restore(self, s):
         """What still comes may have changed (E's load wants a reason for that), a stage that is over may not; but the last one may go on, by E's rule."""
@@ -768,8 +840,11 @@ class PathFiles(E.RunFiles):
         super().state(sim, sch, program, what, whole)
 
 
-def run_bed(bed, out_dir, *, mu_floor=0.0, mu_lid=0.0, side=None, plate_cells=0, mu_plate=1.0, **kw):
-    """E.run_bed (same files, states, exit codes) with rubbing walls, a sideways program (SideProgram or PathProgram) and plates.  bed: without plates, they are put in here."""
+def run_bed(bed, out_dir, *, mu_floor=0.0, mu_lid=0.0, side=None, plate_cells=0, mu_plate=1.0, may_change=None, **kw):
+    """E.run_bed (same files, states, exit codes) with rubbing walls, a sideways program (SideProgram or PathProgram) and plates.  bed: without plates, they are put in here.
+    may_change: names of what may differ from the state of resume (head of the file)."""
+    if may_change is not None and kw.get("resume") is None:
+        raise ValueError("may_change goes with resume")
     made, side, path = [], side or SideProgram(), isinstance(side, PathProgram)
     options = dict(kw.get("engine_options", {}))
     if bed.info.get("plate_cells"):
@@ -793,6 +868,7 @@ def run_bed(bed, out_dir, *, mu_floor=0.0, mu_lid=0.0, side=None, plate_cells=0,
 
     def engine(*a, **k):
         made.append(ShearEngine(*a, mu_floor=mu_floor, mu_lid=mu_lid, side=side, **k))
+        made[-1].may_change = None if may_change is None else tuple(may_change)
         return made[-1]
 
     def lid(**k):
@@ -833,6 +909,7 @@ def main(argv=None):
     ap.add_argument("--stage-b-shear", type=float, default=q.b_shear, help="path: shear in stage B (default 0)")
     ap.add_argument("--stage-speed", type=float, default=q.speed, help="path: sideways speed / lid speed of the loading (default 1)")
     ap.add_argument("--servo-mean-frames", type=int, default=q.servo_mean_frames, help="path: the servo looks at the mean load of so many frames (default 1: the last one, as E's)")
+    ap.add_argument("--may-change", default=None, help="with --resume and --allow-change: what may differ from the state, names with commas between them (side.b_shear); anything else is refused")
     argv = sys.argv[1:] if argv is None else list(argv)
     a, rest = ap.parse_known_args(argv)
     if {"-h", "--help"} & set(rest):
@@ -845,7 +922,8 @@ def main(argv=None):
         if a.stage_a_steps is None or side != SideProgram(angle_deg=a.shear_angle):
             ap.error("--stage-a-gpa goes with --stage-a-steps, and not with the other program (--shear-with-press, --shear-after and their options)")
         side = PathProgram(a.stage_a_gpa, a.stage_a_steps, angle_deg=a.shear_angle, **stages)
-    with names_in_engine(run_bed=functools.partial(run_bed, mu_floor=a.mu_floor, mu_lid=a.mu_lid, side=side, plate_cells=a.plate_cells, mu_plate=a.mu_plate)):
+    with names_in_engine(run_bed=functools.partial(run_bed, mu_floor=a.mu_floor, mu_lid=a.mu_lid, side=side, plate_cells=a.plate_cells, mu_plate=a.mu_plate,
+                                                  may_change=None if a.may_change is None else tuple(a.may_change.split(",")))):
         return E.main(rest)
 
 

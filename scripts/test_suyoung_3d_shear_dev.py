@@ -77,6 +77,7 @@ LINE_COAST = 1e-6             # a bed that goes sideways with the lid: part of i
 LINE_RING = 0.01              # struck block: difference of its vertical motion with and without sideways motion / first swing
 LINE_REST = 1e-4              # what damping takes from a block at rest in 400 steps / elastic energy
 LINE_READ = 1e-6              # readings between the plates against plain numpy
+LINE_FLAT = 5e-3              # flat layers under 300 MPa between plates: pressure read inside / 300 - 1; part of AM in it, difference (2e-3 before the first look; rows 0.56 cell high count as cubes)
 LINE_HANDED = 1e-4            # what the plates hand to a grain against the change of its momentum / impulse of the lid
 LINE_PLATE = 0.10             # solid block between plates: its shear / what the lid made of it - 1
 LINE_HEIGHT = 0.02            # flat layer pressed by load: resting height against the exact one, cells
@@ -673,7 +674,11 @@ class Same(Case):
                     sim.side_v = side
                 sim.run(60, -0.05 * cp)
                 fr = sim.frame()
-                ends.append((sim.state(), fr, sim.readings() if side is None or any(side) else sim.readings_between(sim.bed.z_floor, sim.z_lid)))      # the way that beds between plates are read
+                ends.append((sim.state(), fr, sim.readings()))
+                if side is not None:                                                      # the way that beds between plates are read: but for the band the engine's numbers too
+                    other = sim.readings_between(sim.bed.z_floor, sim.z_lid)
+                    for k in ("solid_fraction", "beyond_floor_pct", "beyond_lid_pct"):
+                        self.assertTrue(np.array_equal(np.asarray(ends[0][2][k]), np.asarray(other[k])), k)
             self.assertGreater(ends[0][1]["p_lid_gpa"], 0.0)
             self.assertGreater(ends[0][1]["nodes_three_or_more"], 0)
             for st, fr, rd in ends[1:]:
@@ -846,6 +851,7 @@ class FakeBed:
         """tired: part of its stiffness that the spring loses in every frame of the hold (then the lid has to follow downwards; below 0: upwards)."""
         self.side_program, self.side_v, self.dt, self.tired, self.stiff = side, None, 0.01, tired, 2.0
         self.frame_steps, self.upright, self.stage, self.push = 0, False, None, 0.0         # push: load / speed downwards, the answer of a hard plate to the lid
+        self.bed_shear = np.zeros(2)                                                        # gets half of what the lid makes, and loses a hundredth of it in every frame without motion
         self.p = dict(target_gpa=0.3, v_wall=0.02, dt=self.dt, z_lid0=2.0, z_floor=1.0, dx=0.05, solid_volume=0.4, box_area=1.0, hold_steps=100, max_unload_steps=5000, detach_confirm_steps=40, detach_rest_steps=40)
         self.p.update(program)
 
@@ -865,6 +871,7 @@ class FakeBed:
                 z = new
                 loads.append(max(0.0, self.load(z) + self.push * rows_v))
             rows.append(dict(phase=phase, n=n, v=v, z=z, down=rows_v, side=self.side_v, way=way, load=np.mean(loads), shearing=getattr(sch, "shearing", None), shear=shear, stage=self.stage, upright=self.upright))
+            self.bed_shear = self.bed_shear + 0.5 * shear * np.array([1.0, 0.0]) if shear else 0.99 * self.bed_shear
             sch.update(z, float(np.mean(loads)), float(np.max(loads)))
             self.stiff *= 1.0 - self.tired * (phase == "hold")
         return rows, z
@@ -1122,7 +1129,7 @@ class Stages(unittest.TestCase):
                 f, half = self.path(**ask)
                 first, z1 = f.go(half, 2.0, frames=cut)
                 g, again = self.path(**ask, state=noted(half))
-                g.stiff = f.stiff
+                g.stiff, g.bed_shear = f.stiff, f.bed_shear                                   # both are in the state of a real bed
                 rest, z2 = g.go(again, z1)
                 self.assertEqual(([(r["phase"], r["n"], r["v"], r["z"], r["shear"], r["stage"]) for r in first + rest], again.s), ([(r["phase"], r["n"], r["v"], r["z"], r["shear"], r["stage"]) for r in rows], sch.s), cut)
                 if half.s["sheared"] and half.s["got"] > 0.0:                                  # finished is what the state calls finished
@@ -1162,6 +1169,59 @@ class Stages(unittest.TestCase):
         for bad in (dict(a_gpa=0.0), dict(a_steps=0), dict(a_shear=-0.1), dict(b_shear=float("nan")), dict(speed=0.0)):
             with self.assertRaises(ValueError):
                 S.PathProgram(**dict(dict(a_gpa=0.1, a_steps=100), **bad))
+
+    def starts(self, **ask):
+        """{stage: (state at the end of the load before it, height of the lid, stiffness, shear of one step)} of an arm without shear."""
+        fake, sch = self.path(**ask)
+        z, at = 2.0, {}
+        while sch.status is None:
+            _, z = fake.go(sch, z, frames=1)
+            if sch.s["phase"] == "hold" and sch.s["hold"] == 0 and sch.status is None:
+                at["AB"[len(sch.s["stages"])]] = (noted(sch), z, fake.stiff, sch.v_side * fake.dt / (z - fake.p["z_floor"]))
+        return at
+
+    def test_less_than_half_a_step_is_none_on_every_way(self):
+        """A shear asked for from the beginning and one asked for only in the branch at the end of the load before it: the same steps, the nearest whole number."""
+        for stage, (state, z, stiff, unit) in self.starts().items():
+            for part, steps in ((0.25, 0), (0.49, 0), (0.51, 1), (1.25, 1), (1.6, 2)):
+                ask = {f"{stage.lower()}_shear": part * unit}
+                fake, sch = self.path(**ask)
+                rows, _ = fake.go(sch, 2.0)
+                g, branch = self.path(**ask, state=state)
+                g.stiff = stiff
+                rest, _ = g.go(branch, z)
+                one = sch.v_side * fake.dt
+                self.assertEqual([round(sum(np.hypot(*r["way"]) for r in q) / one) for q in (rows, rest)], [steps, steps], (stage, part))
+                self.assertEqual([(r["n"], r["z"], r["shear"]) for r in rows[-len(rest):]], [(r["n"], r["z"], r["shear"]) for r in rest])
+                self.assertEqual([q["done"] for q in sch.report()["stages"]], [True, True])
+
+    def test_a_shear_that_falls_short_is_told(self):
+        """A spring that stiffens lifts the lid after the look at the start: the same way then shears less.  Half a step may be missing, not more."""
+        for tired, done in ((0.004, True), (-0.004, False)):
+            state, z, stiff, unit = self.starts(a_steps=1200, b_steps=300, tired=tired)["A"]
+            fake, sch = self.path(a_shear=1199.9 * unit, a_steps=1200, b_steps=300, tired=tired, state=state)
+            fake.stiff = stiff
+            fake.go(sch, z)
+            told = sch.report()["stages"][0]
+            self.assertEqual((told["done"], told["asked"] - told["shear"] > 0.5 * unit), (done, not done), told)
+
+    def test_what_the_bed_gets_of_a_shear(self):
+        """While the lid goes sideways, and what is left of it at the end of the stage; in the direction of the shear."""
+        fake, sch = self.path(a_shear=0.2, b_shear=0.1)
+        rows, _ = fake.go(sch, 2.0)
+        before = 0.0                                                                           # what the bed has at the start of a stage: what is left of the stage before it
+        for q, r in zip("AB", sch.report()["stages"]):
+            there = [p for p in rows if (p["stage"], p["phase"]) == (q, "hold")]
+            before *= 0.99 ** sum((p["stage"], p["phase"]) == (q, "load") for p in rows)
+            still = sum(p["shear"] == 0.0 for p in there)
+            self.assertGreater(still, 3)
+            self.assertAlmostEqual(r["bed_shear_moving"], 0.5 * r["shear"], delta=1e-9)
+            end = (before + 0.5 * r["shear"]) * 0.99 ** still
+            self.assertAlmostEqual(r["bed_shear"], end - before, delta=1e-9)
+            before = end
+        plain, none = self.path()
+        plain.go(none, 2.0)
+        self.assertEqual([(q["bed_shear_moving"], q["bed_shear"]) for q in none.report()["stages"]], [(0.0, 0.0)] * 2)
 
     def test_what_is_over_cannot_be_changed(self):
         """A state is taken up with another program (the settings in the state want a reason for that, see on the disk): what still comes may change, a stage that is over may not; at the height of the
@@ -1213,13 +1273,17 @@ class Stages(unittest.TestCase):
         with mock.patch.object(S, "run_bed", run), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             self.assertEqual(go(*path, "--mu-floor", "1", "--mu-lid", "1", "--plate-cells", "3", "--mu-plate", "0.8", "--hold-steps", "500", "--target-gpa", "0.3"), 0)
             self.assertEqual(got["side"], S.PathProgram(a_gpa=0.1, a_steps=9000, a_shear=1.0, b_shear=0.1, speed=4.0, angle_deg=90.0, servo_mean_frames=20))
-            self.assertEqual((got["plate_cells"], got["mu_plate"], got["hold_steps"], got["target_gpa"]), (3, 0.8, 500, 0.3))
+            self.assertEqual((got["plate_cells"], got["mu_plate"], got["hold_steps"], got["target_gpa"], got["may_change"]), (3, 0.8, 500, 0.3, None))
+            go(*path, "--may-change", "side.b_shear,side.a_shear")
+            self.assertEqual(got["may_change"], ("side.b_shear", "side.a_shear"))
             go()
             self.assertEqual((got["side"], got["plate_cells"], got["mu_plate"]), (S.SideProgram(), 0, 1.0))
             for bad in (path + ["--shear-after", "0.1"], path + ["--shear-with-press", "0.1"], path[4:], path[:2]):       # two programs; a stage without its pressure, without its length
                 with self.assertRaises(SystemExit) as stop:
                     go(*bad)
                 self.assertEqual(stop.exception.code, 2)
+        with self.assertRaisesRegex(ValueError, "goes with resume"):
+            S.run_bed(None, "nowhere", may_change=("side.b_shear",))
         with tempfile.TemporaryDirectory() as d:
             for code, more in (("SHEAR_WITHOUT_FRICTION", path + ["--damp-hold", "0.05", "--mu-lid", "1"]), ("SHEAR_WITHOUT_FRICTION", path + ["--damp-hold", "0.05", "--mu-lid", "1", "--mu-floor", "1", "--plate-cells", "3", "--mu-plate", "0"]),
                                ("STAGE_TOO_SHORT", path + ["--damp-hold", "0.05", "--mu-lid", "1", "--mu-floor", "1"]), ("DAMPING_NOT_GIVEN", path[:4] + ["--stop-after", "load"]),
@@ -1253,19 +1317,17 @@ class StagesOnDisk(Case):
                 self.assertAlmostEqual(q["shear"], asked, delta=4e-4)
             #  the sums of the engine (step by step) and of the lid program (frame by frame), and the sideways way
             self.assertAlmostEqual(rows[-1]["lid_shear"][0], sum(q["shear"] for q in told), delta=LINE_SUM)
-            stop = next(r["steps"] for r in rows if (r["stage"], r["phase"]) == ("A", "hold")) - 7
-            move, sims = S.PathSchedule.move, []
-
-            def cut(sch, z, v):
-                if sch.sim.steps == stop:
-                    os.kill(os.getpid(), signal.SIGTERM)
-                sims.append(sch.sim)
-                return move(sch, z, v)
-            with mock.patch.object(S.PathSchedule, "move", cut):
-                r = go("cut")
-            self.assertEqual((r["status"], r["exit_code"], sims[-1].frame_steps % 20 != 0), ("ENDED_BY_SIGNAL: 15", 143, True))
-            go("cut", resume=Path(d) / r["go_on_from"])
-            self.assertEqual(E.read_frames(Path(d) / "cut.json"), json.loads(json.dumps(rows)))
+            first, move = next(r["steps"] for r in rows if (r["stage"], r["phase"]) == ("A", "hold")), S.PathSchedule.move
+            for name, stop, written in (("cut", first - 7, False), ("cut_full", first - 1, True)):          # in the middle of a frame; in its last step: then the frame is written before the state
+                def cut(sch, z, v):
+                    if sch.sim.steps == stop:
+                        os.kill(os.getpid(), signal.SIGTERM)
+                    return move(sch, z, v)
+                with mock.patch.object(S.PathSchedule, "move", cut):
+                    r = go(name)
+                self.assertEqual((r["status"], r["exit_code"], r["frames"][-1]["steps"] == first), ("ENDED_BY_SIGNAL: 15", 143, written))
+                go(name, resume=Path(d) / r["go_on_from"])
+                self.assertEqual(E.read_frames(Path(d) / f"{name}.json"), json.loads(json.dumps(rows)), name)
             #  arm without shear; the arm with it goes on from its state at the end of the first load: the same as the whole run, bit for bit
             still = replace(side, a_shear=0.0, b_shear=0.0)
             arm = go("still", side=still)
@@ -1276,7 +1338,11 @@ class StagesOnDisk(Case):
             at = state(r"still\.part1\.state_end_load_A\.npz")
             with self.assertRaisesRegex(E.Refused, "STATE_WITH_OTHER_RULES: side"):
                 go("branch", resume=at)
-            r = go("branch", resume=at, allow_change="the arm with shear")
+            only = dict(resume=at, allow_change="the arm with shear", may_change=("side.a_shear", "side.b_shear"))
+            for more in (dict(damp_hold=0.01), dict(side=replace(side, speed=2.0)), dict(servo_kp=0.3)):
+                with self.assertRaisesRegex(E.Refused, "OTHER_CHANGES_THAN_SAID: " + ("side.speed" if "side" in more else next(iter(more)))):
+                    go("branch", **only, **more)
+            r = go("branch", **only)
             self.assertEqual((r["status"], list(r["parts"][-1]["changed"])), ("OK", ["side"]))
             self.assertEqual(E.read_frames(Path(d) / "branch.json"), json.loads(json.dumps(rows)))
             with self.assertRaisesRegex(E.Refused, "STAGE_IS_OVER"):
@@ -1385,18 +1451,25 @@ class Plates(Case):
             shear, rate = shear + 0.5 * (rate + new) * 20 * sim.dt, new
         rd, h, kind = sim.readings(), hi - lo, bed.body_material[bed.body][:n]
         self.assertAlmostEqual(fr["lid_height_um"], h * bed.lx_um, delta=1e-9)
+        layers_at, face = (z - lo) / h * 8, lambda b, side: side(bed.mx[bed.mbody == b, 2])
+        lo, hi = (st["mx"][bed.mbody == b, 2][bed.mx[bed.mbody == b, 2] == face(b, side)].mean(dtype=float) for b, side in ((6, np.max), (7, np.min)))
+        give = [(lo - bed.z_floor - t) / bed.dx, (sim.z_lid - t - hi) / bed.dx]
+        self.assertTrue(0.05 < max(map(abs, give)) < 1.0, give)                                  # cells: a plate struck like this runs ahead of the lid, so the two ways to say where it is differ
+        h = hi - lo
         self.assertGreater(1.0 - fr["lid_height_um"] / 2.43, 0.05)
         F = st["F"][:n].astype(float) + np.eye(3)
         self.assertAlmostEqual(rd["solid_fraction"], (vol * np.linalg.det(F)).sum() / (bed.area * h), delta=LINE_READ)
-        inside, load = np.abs(z - 0.5 * (lo + hi)) <= 0.25 * h, np.zeros(3)
-        for q in np.flatnonzero(inside):
-            load[kind[q]] -= vol[q] * stress(F[q], bed.materials[kind[q]])[2, 2] * np.linalg.det(F[q])
+        tall, load = np.cbrt(vol * np.linalg.det(F)), np.zeros(3)                              # a point stands for a cube of its volume
+        part = np.clip(np.minimum(z + 0.5 * tall, 0.5 * (lo + hi) + 0.25 * h) - np.maximum(z - 0.5 * tall, 0.5 * (lo + hi) - 0.25 * h), 0.0, None) / tall
+        self.assertGreater(((part > 0.0) & (part < 1.0)).sum(), 20)
+        for q in np.flatnonzero(part):
+            load[kind[q]] -= part[q] * vol[q] * stress(F[q], bed.materials[kind[q]])[2, 2] * np.linalg.det(F[q])
         np.testing.assert_allclose(rd["share_inside"], load / load.sum(), atol=1e-4)           # the engine takes the strain in float32
         self.assertAlmostEqual(rd["p_inside_gpa"] / (load.sum() / (0.5 * bed.area * h)), 1.0, delta=1e-4)
         behind = [[100.0 * vol[(kind == k) & side].sum() / vol[kind == k].sum() for k in (0, 1)] + [0.0] for side in (z < lo, z > hi)]
         np.testing.assert_allclose([rd["beyond_floor_pct"], rd["beyond_lid_pct"]], behind, atol=1e-9)
         self.assertAlmostEqual(fr["bed_shear"][0], shear, delta=1e-6 * abs(shear))
-        k = np.clip(np.floor((z - lo) / h * 8), 0, 7)
+        k = np.clip(np.floor(layers_at), 0, 7)
         layers = np.array([np.average(v[k == q, 0], weights=m[:n][k == q]) if (k == q).any() else np.nan for q in range(8)])
         np.testing.assert_allclose(fr["layers_vx"], layers, rtol=1e-6)
         #  the plates hand on what the walls push and what they lose of their own speed themselves; the entries of the plates are empty
@@ -1406,6 +1479,35 @@ class Plates(Case):
         self.assertGreater(handed.sum(), 0.01)
         self.assertLessEqual(abs(handed.sum() - by_wall) / max(handed.sum(), fr["p_lid_gpa"]), LINE_HANDED)
         self.assertEqual([*handed[6:], *fr["floor_by_body_gpa"][6:]], [0.0] * 4)
+
+    def test_flat_layers_of_known_stress(self):
+        """AM below, SE above, 9 cells together, both under 300 MPa and held sideways: the pressure inside is 300 MPa wherever the boundary lies, and AM has its part of the band.  Set, not computed: the first
+        reader (E's way: a point counts by its middle, the faces as they were made) said 267 MPa for 3.002 cells of AM."""
+        SE, AM = E.material_se(sigma_y_gpa=0.426), E.material_am()
+        cells, w, plate, worst = 8, 0.5, 3, [0.0, 0.0]
+        am, se = (math.exp(strain_for(0.3, q)) for q in (AM, SE))                              # height under 300 MPa / height before
+        for low in (3.002, 3.006, 2.25, 2.4, 6.7):
+            made = np.array([low / am, (9.0 - low) / se])
+            bed = E.bed_from_bodies([E.Box((0.0, 0.0, 0.0), (w, w, made[0] / cells), 0), E.Box((0.0, 0.0, made[0] / cells), (w, w, made.sum() / cells), 1)], materials=(AM, SE), friction=np.full((2, 2), 0.5),
+                                    box_um=(w, w, 2.0), cells_per_um=cells, lid_um=made.sum() / cells)
+            E.start("cpu", threads=1)
+            sim = S.ShearEngine(S.with_plates(bed, plate), mu_floor=1.0, mu_lid=1.0, transfer="double", **RULES)
+            st, b, J = sim.state(), sim.bed, np.array([am, se, am, am])
+            was, now = (np.array([plate, plate + q[0], 0.0, plate + q.sum()]) for q in (made, np.array([low, 9.0 - low])))      # bottoms of AM, SE, lower and upper plate, in cells
+            now += np.array([plate * am - plate, plate * am - plate, 0.0, plate * am - plate])
+            for key, of in (("x", b.body), ("mx", b.mbody)):
+                st[key][:, 2] = b.z_floor + b.dx * (now[of] + ((st[key][:, 2] - b.z_floor) / b.dx - was[of]) * J[of])
+            st["F"][:, 2, 2] = J[b.body] - 1.0
+            st["host"][0] = b.z_floor + (2 * plate * am + 9.0) * b.dx
+            sim.set_state(st)
+            got, share = sim.readings(), max(0.0, min(low, 6.75) - 2.25) / 4.5
+            off = got["p_inside_gpa"] / 0.3 - 1.0, got["share_inside"][0] - share
+            self.say(f"{low} cells of AM under {9.0 - low:.3f} of SE: pressure inside {300.0 * (1.0 + off[0]):.3f} MPa, part of AM {got['share_inside'][0]:.5f} (exact {share:.5f})")
+            worst = [max(a, abs(q)) for a, q in zip(worst, off)]
+            if low == 3.002:
+                self.assertGreater(abs(sim.span()[1] - sim.span()[0] - 9.0 * b.dx) / b.dx, 0.01)                              # by the plates as made the bed is 0.011 cell thinner
+        self.say(f"flat layers under 300 MPa: pressure inside within {100 * worst[0]:.3f} %, part of AM within {worst[1]:.5f}")
+        self.assertLessEqual(max(worst), LINE_FLAT)
 
     def test_loads_by_grain(self):
         """Two balls that do not touch each other: what the plates hand to each of them is the change of its momentum."""
@@ -1526,9 +1628,9 @@ MUTANTS = {
     "a stage that is over may be changed": ("if was[n] != now[n] and not (n == 1 and longer):", "if False:", "Stages.test_what_is_over_cannot_be_changed"),
     "a longer last stage is told as a third one": ("stages=s[\"stages\"][:1] if longer else list(s[\"stages\"])", "stages=list(s[\"stages\"])", "Stages.test_what_is_over_cannot_be_changed"),
     #  the path
-    "shear that ends a step late": ("return min(self.plan()[0], max(1, math.floor(left + 0.5))), left", "return min(self.plan()[0], max(1, math.ceil(left + 0.5))), left", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
+    "shear that ends a step late": ("return min(self.plan()[0], math.floor(left + 0.5)), left", "return min(self.plan()[0], math.ceil(left + 0.5)), left", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
     "stage B sheared like A": ("left = self._steps_left(self.shears[self.half] - self.s[\"got\"]", "left = self._steps_left(self.shears[0] - self.s[\"got\"]", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
-    "steps with shear do not count for the stage": ("                s[\"sheared\"] = m + 0.5 >= left\n", "                s[\"sheared\"] = m + 0.5 >= left\n                s[\"hold\"] -= m\n", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
+    "steps with shear do not count for the stage": ("            s[\"sheared\"] = m + 0.5 >= left\n", "            s[\"sheared\"] = m + 0.5 >= left\n            s[\"hold\"] -= m\n", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
     "short stage not noticed": ("if have < 1 or need > have + 1e-6:", "if have < 1:", "Stages.test_a_stage_that_is_too_short_is_refused_at_the_start Stages.test_what_is_over_cannot_be_changed"),
     "stage B held at the load of A": ("        self.p.update(self.halves[self.half])\n        self.s.update(phase=\"load\"", "        self.p.update(dict(self.halves[self.half], target_gpa=self.halves[0][\"target_gpa\"]))\n        self.s.update(phase=\"load\"", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
     "second load at full speed": ("slow = self.half == 1", "slow = False", "Stages.test_the_arms_differ_by_the_shear_and_by_nothing_else"),
@@ -1538,6 +1640,11 @@ MUTANTS = {
     "servo that clatters not refused": ("if firm >= 2 * frames - 1:", "if False:", "Stages.test_the_command_line_hands_everything_on"),
     "plates that slide along the walls not refused": ("if plate_cells and mu_plate > 0.0 and min(mu_floor, mu_lid) <= 0.0:", "if False:", "Stages.test_the_command_line_hands_everything_on"),
     "shear without friction not refused": ("if max(side.a_shear, side.b_shear) > 0.0 and min(", "if False and min(", "Stages.test_the_command_line_hands_everything_on"),
+    "a quarter of a step is one step": ("return min(self.plan()[0], math.floor(left + 0.5)), left", "return min(self.plan()[0], max(1, math.floor(left + 0.5))), left", "Stages.test_less_than_half_a_step_is_none_on_every_way"),
+    "a shear that falls short is told as done": ("done=bool(s[\"sheared\"])", "done=True", "Stages.test_a_shear_that_falls_short_is_told"),
+    "shear of the bed since the start of the run, not of the stage": ("bed_shear=self._bed_shear() - s[\"bed_from\"]", "bed_shear=self._bed_shear()", "Stages.test_what_the_bed_gets_of_a_shear"),
+    "state saved before the frame is written": ("        if halt and n and self.steps - before == n:\n", "        if False:\n", "StagesOnDisk.test_a_block"),
+    "a branch may change what it does not say": ("            if other:\n", "            if False:\n", "StagesOnDisk.test_a_block"),
     #  records and damping
     "wall without friction at its limit": ("        if ti.static(self.mu_floor > 0.0):                                         # a wall", "        if ti.static(True):                                         # a wall", "NodeLaw.test_a_wall_without_friction_is_never_at_its_limit"),
     "no damping while the lid goes sideways": ("            self._vertical_speeds(k_hi, damping)\n", "            self._vertical_speeds(k_hi, 0.0)\n", "Damping.test_vertical_speed_only"),
@@ -1548,7 +1655,9 @@ MUTANTS = {
     "plates that yield": ("NO_YIELD = 1e6 ", "NO_YIELD = 0.1 ", "Plates.test_what_is_added_to_a_bed Plates.test_the_shear_reaches_the_bed"),
     "plates with the friction of AM": ("friction[:nm, :nm] = bed.friction", "friction[:nm, :nm] = bed.friction\n    friction[nm, :nm] = friction[:nm, nm] = bed.friction[0]", "Plates.test_what_is_added_to_a_bed"),
     "bed read from wall to wall": ("return self.bed.z_floor + self.plate, self.z_lid - self.plate", "return self.bed.z_floor, self.z_lid", "Plates.test_no_reading_counts_the_plates StagesOnDisk.test_two_grains_between_plates"),
-    "plates counted as solid": ("self.n_mat - (1 if self.plate else 0), max(high - low, self.dx)", "self.n_mat, max(high - low, self.dx)", "Plates.test_no_reading_counts_the_plates"),
+    "plates counted as solid": ("            if b < self.n_grains:\n                m, vol, z", "            if b >= 0:\n                m, vol, z", "Plates.test_no_reading_counts_the_plates"),
+    "band from the faces as they were made": ("self.readings_between(*self.faces())", "self.readings_between(*self.span())", "Plates.test_no_reading_counts_the_plates"),
+    "a point in or out of the band by its middle": ("part = ti.min(1.0, (0.25 * (high - low) + 0.5 * side - ti.abs(z - 0.5 * (low + high))) / side)", "part = ti.cast(ti.abs(z - 0.5 * (low + high)) <= 0.25 * (high - low), ti.f64)", "Plates.test_flat_layers_of_known_stress"),
     "points of the plates in the shear of the bed": ("                if self.body[p] >= self.n_grains:\n", "                if self.body[p] < 0:\n", "Plates.test_no_reading_counts_the_plates"),
     "loads of the walls left in the list of the grains": ("                out[k][self.n_grains:] = 0.0\n", "                pass\n", "Plates.test_no_reading_counts_the_plates StagesOnDisk.test_two_grains_between_plates"),
     "friction of the plates left out of the loads": ("ti.cast(self.ns.p_n[p][2], ti.f64) + self.ns.p_tau[p][2]", "ti.cast(self.ns.p_n[p][2], ti.f64)", "Plates.test_loads_by_grain"),
