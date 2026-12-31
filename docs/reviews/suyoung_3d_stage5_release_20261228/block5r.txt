@@ -21,11 +21,11 @@ CPU_EACH=20
 QOS_GPU_MAX=5
 TIME_S=86400
 DISK_GB=60
-SAID='단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 열일곱'
+SAID='단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 50 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 열일곱'
 END_ON_PAPER='2027-01-02 00:00:00 +0900'
-COMMIT=7b8323387b7df8c5d3eb389b7662d06733ecc301
+COMMIT=9caf12756d23ac3e9568b842ab0d31147e09bd7b
 CODE_TGZ=stage5r_code.tgz
-CODE_TGZ_SHA256=1fe3912c6fe3f6d94a536f54bc484175eebc02cadf0d85d476ab4011dc90a55e
+CODE_TGZ_SHA256=b6a6c41a0b161a2a558f1dba6ac63d8f8456273bf448c2863a366b61a686ce8e
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
 BAD=0
 ok(){ echo "  ✅ $*"; }
@@ -42,8 +42,11 @@ e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  scripts/additi
 f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f  scripts/suyoung_3d_stage4_run.py
 c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a  scripts/suyoung_3d_shear_dev.py
 e66f5a450fdc173200d895ed5867770f9ee3569655b95728639c96b0eb2fba98  scripts/suyoung_3d_release_dev.py
-7932adb86c7bf7b9b0b23e00171a16c04131a20a00083521dba3b98ac746ac4d  scripts/suyoung_3d_contact_area.py
-37e8bf96068120e675a223f315505a0f9eb949e9a193ae54cf6a417b617611a8  scripts/suyoung_3d_stage5_release_run.py
+c62233bf6b7598ab52c960e2d3daa156a5c554fa7786c93a616772a956a4cc88  scripts/suyoung_3d_contact_area.py
+87a9f79e2061552b12e8e7f7ef3043c4857ba8c4a6c2eccba4ea1d6c8e20c42f  scripts/suyoung_3d_transport.py
+f587b8087af452a8e93e1456f95021480f21a2e67b101147339afb575d5183b1  scripts/suyoung_3d_stage5_release_run.py
+fbc51d8ebd40019f7e28478d69c7f58ac208ab4297b41ce36667cd726f33d461  scripts/test_suyoung_3d_release_dev.py
+eec76be33936901eed43e8869ceea96ef236d670e98ea77aaf4cc1efffd1999b  docs/data/suyoung_3d_release_dev_20261231/on_card.py
 CODE_PINS
 }
 
@@ -82,7 +85,7 @@ chk_venv(){
 
 chk_sources(){  # 시작할 상태가 옛 폴더에 다 있나 · 접촉을 읽는 데 SciPy 가 있나
   local W
-  if "$PY" -c 'import scipy.spatial' 2> /dev/null; then ok "scipy 있음"; else bad "gpu-venv 에 scipy 가 없음 — 접촉을 읽지 못한다"; fi
+  if "$PY" -c 'import scipy.spatial, scipy.sparse.linalg' 2> /dev/null; then ok "scipy 있음"; else bad "gpu-venv 에 scipy 가 없음 — 접촉과 이온의 길을 읽지 못한다"; fi
   if [ "$BAD" = 0 ]; then :; else return; fi
   W=$("$PY" -B "$RUN/s3_run.py" sources 2>&1)
   if [ "$?" = 0 ]; then ok "단계 ③ · ④ 의 상태 파일 $W"; else bad "시작할 상태가 빠짐: $W"; fi
@@ -321,17 +324,19 @@ cat > "$S5R_DIR/plan.json" <<'S5R_PLAN_JSON_END'
  "lost_share": 0.03,
  "cut_um": 2.0,
  "disk_gb": 20,
- "code": {"commit": "7b8323387b7df8c5d3eb389b7662d06733ecc301", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_shear_dev.py": "c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a", "scripts/suyoung_3d_release_dev.py": "e66f5a450fdc173200d895ed5867770f9ee3569655b95728639c96b0eb2fba98", "scripts/suyoung_3d_contact_area.py": "7932adb86c7bf7b9b0b23e00171a16c04131a20a00083521dba3b98ac746ac4d", "scripts/suyoung_3d_stage5_release_run.py": "37e8bf96068120e675a223f315505a0f9eb949e9a193ae54cf6a417b617611a8"}},
+ "code": {"commit": "9caf12756d23ac3e9568b842ab0d31147e09bd7b", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_shear_dev.py": "c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a", "scripts/suyoung_3d_release_dev.py": "e66f5a450fdc173200d895ed5867770f9ee3569655b95728639c96b0eb2fba98", "scripts/suyoung_3d_contact_area.py": "c62233bf6b7598ab52c960e2d3daa156a5c554fa7786c93a616772a956a4cc88", "scripts/suyoung_3d_transport.py": "87a9f79e2061552b12e8e7f7ef3043c4857ba8c4a6c2eccba4ea1d6c8e20c42f", "scripts/suyoung_3d_stage5_release_run.py": "f587b8087af452a8e93e1456f95021480f21a2e67b101147339afb575d5183b1", "scripts/test_suyoung_3d_release_dev.py": "fbc51d8ebd40019f7e28478d69c7f58ac208ab4297b41ce36667cd726f33d461", "docs/data/suyoung_3d_release_dev_20261231/on_card.py": "eec76be33936901eed43e8869ceea96ef236d670e98ea77aaf4cc1efffd1999b"}},
  "pool_gb": 21,
  "state_every_steps": 10000,
  "list_fraction": 0.7,
  "rise": 0.12,
  "max_free_steps": 60000,
+ "card_tests": {"script": "docs/data/suyoung_3d_release_dev_20261231/on_card.py", "where": "cuda", "tests": 12, "names": []},
  "may_change": ["bonds", "mu_floor", "mu_lid", "release", "release_code_sha256", "shear_code_sha256", "side"],
  "old": {"3": "../suyoung3d_stage3_se_20261224", "4": "../suyoung3d_stage4_grid_20261224"},
- "arms": {"none": null, "energy": {"energy_j_m2": 0.28}, "never": {"strength_gpa": 1000.0}},
- "release": {"stops_gpa": [0.1, 0.03, 0.01, 0.003], "fold_steps": 6000, "rest_steps": 4000, "free_mach": 0.0005},
+ "arms": {"none": null, "energy": {"energy_j_m2": 0.28}, "se": {"strength_gpa": 1000.0, "kinds": ["SE-SE"]}, "never": {"strength_gpa": 1000.0}},
+ "release": {"stops_gpa": [0.1, 0.05, 0.03, 0.01, 0.003], "fold_steps": 6000, "rest_steps": 4000, "free_mach": 0.0005},
  "quiet": {"load": 0.03, "load_mpa": 0.3, "drift": 0.0005},
+ "flow": {"voxel_um": {"SE": 0.0625, "AM": 0.125}, "at_once": 4},
  "walk": {
   "tries": 1,
   "measured_pct": [1.6, 2.2],
@@ -339,26 +344,26 @@ cat > "$S5R_DIR/plan.json" <<'S5R_PLAN_JSON_END'
    {"run": "se_p1_none", "from": [3, "confirm_p1"], "expect": {"pack": "p1", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "none", "slower": 1, "damp": 0.05},
    {"run": "se_p1_never", "from": [3, "confirm_p1"], "expect": {"pack": "p1", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "never", "slower": 1, "damp": 0.05},
    {"run": "am_s101_c8_none", "from": [4, "s101_c8"], "expect": {"pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.05},
+   {"run": "am_s101_c8_se", "from": [4, "s101_c8"], "expect": {"pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "se", "slower": 1, "damp": 0.05},
    {"run": "am_s101_c8_never", "from": [4, "s101_c8"], "expect": {"pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "never", "slower": 1, "damp": 0.05},
-   {"run": "se_p1_energy", "from": [3, "confirm_p1"], "expect": {"pack": "p1", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "energy", "slower": 1, "damp": 0.05},
-   {"run": "am_s101_c8_energy", "from": [4, "s101_c8"], "expect": {"pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "energy", "slower": 1, "damp": 0.05},
    {"run": "am_s202_c8_none", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.05},
+   {"run": "am_s202_c8_se", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "se", "slower": 1, "damp": 0.05},
    {"run": "am_s202_c8_never", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "never", "slower": 1, "damp": 0.05},
    {"run": "se_p2_none", "from": [3, "confirm_p2"], "expect": {"pack": "p2", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "none", "slower": 1, "damp": 0.05},
    {"run": "se_p2_never", "from": [3, "confirm_p2"], "expect": {"pack": "p2", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "never", "slower": 1, "damp": 0.05},
    {"run": "se_p3_none", "from": [3, "confirm_p3"], "expect": {"pack": "p3", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "none", "slower": 1, "damp": 0.05},
    {"run": "se_p3_never", "from": [3, "confirm_p3"], "expect": {"pack": "p3", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "never", "slower": 1, "damp": 0.05},
+   {"run": "se_p1_energy", "from": [3, "confirm_p1"], "expect": {"pack": "p1", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "energy", "slower": 1, "damp": 0.05},
    {"run": "am_s101_c8_none_slow", "from": [4, "s101_c8"], "expect": {"pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 2, "damp": 0.05},
    {"run": "am_s101_c8_none_undamped", "from": [4, "s101_c8"], "expect": {"pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.0},
-   {"run": "am_s202_c8_energy", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "energy", "slower": 1, "damp": 0.05},
    {"run": "am_s101_c12_none", "from": [4, "s101_c12"], "expect": {"pack": "s101", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.05},
-   {"run": "am_s101_c12_never", "from": [4, "s101_c12"], "expect": {"pack": "s101", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "never", "slower": 1, "damp": 0.05}
+   {"run": "am_s101_c12_se", "from": [4, "s101_c12"], "expect": {"pack": "s101", "cells": 12, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "se", "slower": 1, "damp": 0.05}
   ]
  }
 }
 S5R_PLAN_JSON_END
-S5R_SUMS='8603a60975e32b2c149277dd36a161fc  s5r_tool.sh
+S5R_SUMS='f63a99334afb00431354531cd72b4264  s5r_tool.sh
 343900d2ecff0d57f2d419c45270377c  s5r_job.sh
 0e4e55bbf665e02f6d16b605912ce0e9  s3_run.py
-e11dba4919de64cfc62dedbe71dd1560  plan.json'
+0d37f30f60800173c7852c095add8b32  plan.json'
 if (cd "$S5R_DIR" && printf '%s\n' "$S5R_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S5R_REPO" > "$S5R_DIR/code_source.txt"; bash "$S5R_DIR/s5r_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi
