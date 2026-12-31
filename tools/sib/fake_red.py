@@ -14,7 +14,8 @@ import sys
 import time
 
 ATOM = {"H": -0.5, "Li": -7.4, "C": -38.0, "O": -75.0, "F": -99.7, "Na": -162.1, "P": -341.1}
-LEVEL = {"g": 0.0, "t": 0.0, "z": 0.3, "gn": 0.0, "tn": 0.0, "zn": 0.3, "v": -0.2, "m": -0.3, "vf": -0.2, "v10": -0.2, "v65": -0.2, "vg": -0.2, "mg": -0.3, "lam": -0.2, "x3": -0.1, "x4": -0.15, "c3": -0.12}
+LEVEL = {"g": 0.0, "t": 0.0, "z": 0.3, "gn": 0.0, "tn": 0.0, "zn": 0.3, "v": -0.2, "m": -0.3, "vf": -0.2, "v10": -0.2, "v65": -0.2, "vg": -0.2, "mg": -0.3, "lam": -0.2, "x3": -0.1, "x4": -0.15, "c3": -0.12,
+         "m10": -0.3, "m65": -0.3, "mf": -0.3, "vr": -0.2, "mr": -0.3, "vr_a": -0.2, "mr_a": -0.3, "c3t": -0.12}
 
 
 def look(name):
@@ -42,7 +43,7 @@ def main():
             on = False
         elif on:
             f = ln.split(); atoms.append((f[0], [float(x) for x in f[1:4]]))
-    if c.get("꼴") and lev in ("g", "t", "z", "gn", "tn", "zn"):
+    if c.get("꼴") and lev in ("g", "t", "z", "gn", "tn", "zn", "fp", "fm"):
         X = open(c["꼴"]).read().split("\n"); atoms = [(ln.split()[0], [float(v) for v in ln.split()[1:4]]) for ln in X[2:2 + int(X[0])]]
     eps = re.search(r"^%cpcm epsilon ([\d.]+)", text, re.M); eps = float(eps[1]) if eps else None
     solv = eps is not None or any(b.startswith("SMD(") for b in bang)
@@ -60,6 +61,10 @@ def main():
     w("--------------\nSCF ITERATIONS\n--------------")
     if mode == "scf":
         w("       *           SCF NOT CONVERGED AFTER 300 CYCLES      *\nORCA finished by error termination in LEANSCF"); return 55
+    mo = re.search(r'^%moinp "([^"]+)"', text, re.M)
+    if ("MOREAD" in bang) != bool(mo) or (mo and not os.path.exists(mo[1])):      # 이어받을 궤도 파일이 없으면 ORCA 도 멈춘다
+        w("INPUT ERROR\nCannot open the orbital file"); return 25
+    open(name + ".gbw", "w").write("x")
     if mode == "mpi":
         w("[node][btl_tcp.c:559] recv(23) failed: Connection reset by peer (104)"); return 1
     opt = any("OPT" in b for b in bang)
@@ -72,7 +77,7 @@ def main():
     if opt:
         w("         *                GEOMETRY OPTIMIZATION CYCLE   1            *\n                    ***        THE OPTIMIZATION HAS CONVERGED     ***\n               *** FINAL ENERGY EVALUATION AT THE STATIONARY POINT ***")
     w("---------------------------------\nCARTESIAN COORDINATES (ANGSTROEM)\n---------------------------------\n" + "\n".join(f"  {a:<2s} {p[0]:12.6f} {p[1]:12.6f} {p[2]:12.6f}" for a, p in atoms) + "\n")
-    hf = e + 0.5 + (0.03 if lev == "x4" else 0.0)
+    hf = e - LEVEL.get(lev, 0.0) + c.get("하트리폭", 0.0) + 0.5 + (0.03 if lev == "x4" else 0.0)      # 상관 계산의 하트리–폭은 수준이 달라도 같은 상태면 같다 ("하트리폭" = 다른 상태로 간 척)
     w(f"Total Energy       :  {hf if lev[0] in 'cx' else e:24.14f} Eh            -1000.00000 eV")
     if m > 1 and mode != "nospin":
         sp = c.get("스핀") or [0.0] * (len(atoms) - 1) + [1.0]

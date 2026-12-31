@@ -57,7 +57,8 @@ bash $HOME/work/sib_red_start.sh stop
 
 ```
 python3 tools/sib/red_ibb.py merge <새 폴더> db/raw/sib_reduction_2026_12_30/<kgy 의 런> db/raw/sib_reduction_2026_12_30/<ibb 의 런>
-python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <새 폴더> --json <파일>
+# ⛔ 판정에 red_orca.py read 를 쓰지 않는다 (개정 1). 보충 세트까지 다 올라온 뒤에 새 판독으로 읽는다
+python3 tools/sib/red_read.py need db/inputs/sib_reduction_2026_12_30=<새 폴더> db/inputs/sib_reduction_more_2026_12_31=<보충 세트를 모은 폴더> --build <새 목록 폴더>
 ```
 
 화면에는 말만 나오고 숫자는 JSON 에만 적혀요. 1 단계에서 나온 차례는 후보예요. 문장은 2 단계 (첫 껍질을 채운 덩어리) 까지 부호가 같을 때만 써요.

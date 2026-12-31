@@ -63,7 +63,8 @@ bash $HOME/work/sib_red_ibb.sh stop
 
 ```
 python3 tools/sib/red_ibb.py merge <새 폴더> db/raw/sib_reduction_2026_12_30/<kgy 의 런> db/raw/sib_reduction_2026_12_30/<ibb 의 런>
-python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <새 폴더> --json <파일>
+# ⛔ 판정에 red_orca.py read 를 쓰지 않는다 (개정 1). 보충 세트까지 다 올라온 뒤에 새 판독으로 읽는다
+python3 tools/sib/red_read.py need db/inputs/sib_reduction_2026_12_30=<새 폴더> db/inputs/sib_reduction_more_2026_12_31=<보충 세트를 모은 폴더> --build <새 목록 폴더>
 ```
 
 기계가 달라도 ORCA 의 판과 입력이 같아서 한 표에 놓아요. 12-24 의 점검에서 같은 여섯 계산의 에너지가 hit2 와 1.3 × 10⁻⁷ Eh 안에서 같았어요 (`kb/projects/zn_step2_ibb_check_2026_12_24.md`). 어느 쪽이 돌았는지는 표의 몫 나누기에 있어요.

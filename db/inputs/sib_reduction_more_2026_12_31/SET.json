@@ -1,0 +1,1097 @@
+{
+ "schema": "sib_red_set/v1",
+ "단계": 1,
+ "_설명": "SIB 환원 차례 · 보충 세트 (개정 1 ㄹ) 의 시작 구조 — 결과가 아니다. 1 단계의 결과를 열기 전에 지었다. 상태는 끝난 구조에서 다시 가른다. g0r_ = 논문의 구조로 다시 만든 기준 분자 · _a = 전자가 Na 에 앉은 꼴 (온전한 기저).",
+ "만든_법": {
+  "도구": "tools/sib/red_starts_more.py",
+  "g-xTB": {
+   "덩어리": [
+    "--gxtb"
+   ],
+   "맨 분자": [
+    "--gxtb",
+    "--cosmo",
+    "acetonitrile"
+   ]
+  }
+ },
+ "카드": "db/properties/sib_reduction_order_estimand_2026_12_30.json",
+ "앞_세트": {
+  "폴더": "db/inputs/sib_reduction_2026_12_30",
+  "봉인": "058ea3458e90c271008eb50d8873e1e76d1a613e117c8b86b78a17ba2d79c1bb"
+ },
+ "rule": {
+  "near_kcal": 1.0,
+  "keep": 2,
+  "lam_out": [
+   0.5,
+   1.0
+  ],
+  "k0": [
+   1.0,
+   0.01
+  ],
+  "eps": [
+   30.0,
+   10.0,
+   65.0
+  ],
+  "Eabs": {
+   "Na": 1.73,
+   "Li": 1.4
+  },
+  "order_V": 0.15,
+  "pair_err_V": 0.1,
+  "core_err_V": 0.05,
+  "spin_b": 0.8,
+  "spin_a": 0.5,
+  "flat_deg": 350.0,
+  "imag_ts": -100.0,
+  "imag_min": -30.0,
+  "broken": 1.3,
+  "touch": {
+   "Na": 2.6,
+   "Li": 2.3
+  },
+  "g0": {
+   "fec": -0.12,
+   "mfdmc": -0.23,
+   "dfdmc": 0.14,
+   "tfdmc": 0.36
+  },
+  "g0_tol": 0.08,
+  "g0_ref": 1.46
+ },
+ "species": [
+  {
+   "name": "g0r_dfdmc",
+   "말": "맨 DFDMC (G0)",
+   "mol_name": "dfdmc",
+   "cation": null,
+   "atoms": [
+    "F",
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "F",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "env": [],
+   "carbonyl": [
+    4,
+    3,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     3,
+     2,
+     1.3324
+    ],
+    "e1": [
+     2,
+     1,
+     1.4029
+    ],
+    "c2": [
+     3,
+     5,
+     1.3318
+    ],
+    "e2": [
+     5,
+     6,
+     1.4032
+    ],
+    "f": [
+     0,
+     1,
+     1.373
+    ],
+    "f2": [
+     6,
+     7,
+     1.3728
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "g0r_tfdmc",
+   "말": "맨 TFDMC (G0)",
+   "mol_name": "tfdmc",
+   "cation": null,
+   "atoms": [
+    "F",
+    "C",
+    "F",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "F",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [],
+   "mol": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "env": [],
+   "carbonyl": [
+    5,
+    4,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     4,
+     3,
+     1.3365
+    ],
+    "e1": [
+     3,
+     1,
+     1.3802
+    ],
+    "c2": [
+     4,
+     6,
+     1.3298
+    ],
+    "e2": [
+     6,
+     7,
+     1.403
+    ],
+    "f": [
+     0,
+     1,
+     1.3427
+    ],
+    "f2": [
+     1,
+     2,
+     1.3451
+    ],
+    "f3": [
+     7,
+     8,
+     1.3726
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "li_ec",
+   "말": "에틸렌 카보네이트 + Li⁺",
+   "mol_name": "ec",
+   "cation": "Li",
+   "atoms": [
+    "Li",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.329
+    ],
+    "e1": [
+     3,
+     4,
+     1.437
+    ],
+    "c2": [
+     2,
+     6,
+     1.329
+    ],
+    "e2": [
+     6,
+     5,
+     1.4372
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na_vc",
+   "말": "바이닐렌 카보네이트 + Na⁺",
+   "mol_name": "vc",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.3411
+    ],
+    "e1": [
+     3,
+     4,
+     1.3853
+    ],
+    "c2": [
+     2,
+     6,
+     1.3397
+    ],
+    "e2": [
+     6,
+     5,
+     1.3853
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na_fec",
+   "말": "플루오로에틸렌 카보네이트 + Na⁺",
+   "mol_name": "fec",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.325
+    ],
+    "e1": [
+     3,
+     4,
+     1.4303
+    ],
+    "c2": [
+     2,
+     7,
+     1.343
+    ],
+    "e2": [
+     7,
+     5,
+     1.3912
+    ],
+    "f": [
+     5,
+     6,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "li_fec",
+   "말": "플루오로에틸렌 카보네이트 + Li⁺",
+   "mol_name": "fec",
+   "cation": "Li",
+   "atoms": [
+    "Li",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.325
+    ],
+    "e1": [
+     3,
+     4,
+     1.4303
+    ],
+    "c2": [
+     2,
+     7,
+     1.343
+    ],
+    "e2": [
+     7,
+     5,
+     1.3912
+    ],
+    "f": [
+     5,
+     6,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na3_pf6_2",
+   "말": "육플루오로인산 이온 둘 + Na⁺ 셋 (짝을 이룬 염)",
+   "mol_name": "pf6",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "Na",
+    "Na",
+    "P",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "P",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F",
+    "F"
+   ],
+   "metal": [
+    0,
+    1,
+    2
+   ],
+   "mol": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "env": [],
+   "carbonyl": null,
+   "bonds": {
+    "f1": [
+     3,
+     4,
+     1.5683
+    ],
+    "f2": [
+     3,
+     5,
+     1.6484
+    ],
+    "f3": [
+     3,
+     6,
+     1.5683
+    ],
+    "f4": [
+     3,
+     7,
+     1.6484
+    ],
+    "f5": [
+     3,
+     8,
+     1.5683
+    ],
+    "f6": [
+     3,
+     9,
+     1.6484
+    ],
+    "f7": [
+     10,
+     11,
+     1.6484
+    ],
+    "f8": [
+     10,
+     12,
+     1.5683
+    ],
+    "f9": [
+     10,
+     13,
+     1.6484
+    ],
+    "f10": [
+     10,
+     14,
+     1.5683
+    ],
+    "f11": [
+     10,
+     15,
+     1.6484
+    ],
+    "f12": [
+     10,
+     16,
+     1.5683
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na_emc",
+   "말": "에틸 메틸 카보네이트 + Na⁺",
+   "mol_name": "emc",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "C",
+    "O",
+    "C",
+    "O",
+    "O",
+    "C",
+    "C",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "env": [],
+   "carbonyl": [
+    4,
+    3,
+    2,
+    5
+   ],
+   "bonds": {
+    "c1": [
+     3,
+     2,
+     1.3228
+    ],
+    "e1": [
+     2,
+     1,
+     1.4453
+    ],
+    "c2": [
+     3,
+     5,
+     1.3205
+    ],
+    "e2": [
+     5,
+     6,
+     1.4499
+    ]
+   },
+   "same": {},
+   "core": true,
+   "cc": false
+  },
+  {
+   "name": "na_ec_a",
+   "말": "에틸렌 카보네이트 + Na⁺ · 전자가 Na 에 앉은 꼴 (온전한 기저)",
+   "mol_name": "ec",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.329
+    ],
+    "e1": [
+     3,
+     4,
+     1.437
+    ],
+    "c2": [
+     2,
+     6,
+     1.329
+    ],
+    "e2": [
+     6,
+     5,
+     1.4372
+    ]
+   },
+   "same": {
+    "c2": "c1",
+    "e2": "e1"
+   },
+   "core": false,
+   "cc": false
+  },
+  {
+   "name": "na_fec_a",
+   "말": "플루오로에틸렌 카보네이트 + Na⁺ · 전자가 Na 에 앉은 꼴 (온전한 기저)",
+   "mol_name": "fec",
+   "cation": "Na",
+   "atoms": [
+    "Na",
+    "O",
+    "C",
+    "O",
+    "C",
+    "C",
+    "F",
+    "O",
+    "H",
+    "H",
+    "H"
+   ],
+   "metal": [
+    0
+   ],
+   "mol": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "env": [],
+   "carbonyl": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bonds": {
+    "c1": [
+     2,
+     3,
+     1.325
+    ],
+    "e1": [
+     3,
+     4,
+     1.4303
+    ],
+    "c2": [
+     2,
+     7,
+     1.343
+    ],
+    "e2": [
+     7,
+     5,
+     1.3912
+    ],
+    "f": [
+     5,
+     6,
+     1.3711
+    ]
+   },
+   "same": {},
+   "core": false,
+   "cc": false
+  }
+ ],
+ "starts": [
+  {
+   "id": "g0r_dfdmc__z1",
+   "species": "g0r_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0r_dfdmc__z2",
+   "species": "g0r_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0r_dfdmc__ze1",
+   "species": "g0r_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0r_dfdmc__ze2",
+   "species": "g0r_dfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0r_tfdmc__z1",
+   "species": "g0r_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0r_tfdmc__z2",
+   "species": "g0r_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": 0,
+   "mult": 1
+  },
+  {
+   "id": "g0r_tfdmc__ze1",
+   "species": "g0r_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "g0r_tfdmc__ze2",
+   "species": "g0r_tfdmc",
+   "kind": "z",
+   "bond": null,
+   "q": -1,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__nt1_e1",
+   "species": "li_ec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_ec__nt2_e1",
+   "species": "li_ec",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_vc__nt1_c2",
+   "species": "na_vc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__nt1_f",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec__nt2_f",
+   "species": "na_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__nt1_f",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "li_fec__nt2_f",
+   "species": "li_fec",
+   "kind": "t",
+   "bond": "f",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__nt1_f9",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f9",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__nt2_f9",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f9",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__nt1_f10",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f10",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na3_pf6_2__nt2_f10",
+   "species": "na3_pf6_2",
+   "kind": "t",
+   "bond": "f10",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__np1",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__np2",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__np3",
+   "species": "na_emc",
+   "kind": "p",
+   "bond": null,
+   "q": 1,
+   "mult": 1
+  },
+  {
+   "id": "na_emc__nb1",
+   "species": "na_emc",
+   "kind": "b",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt1_c1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt2_c1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "c1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt1_e1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt2_e1",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e1",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt1_c2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt2_c2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "c2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt1_e2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_emc__nt2_e2",
+   "species": "na_emc",
+   "kind": "t",
+   "bond": "e2",
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_ec_a__a1",
+   "species": "na_ec_a",
+   "kind": "a",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  },
+  {
+   "id": "na_fec_a__a1",
+   "species": "na_fec_a",
+   "kind": "a",
+   "bond": null,
+   "q": 0,
+   "mult": 2
+  }
+ ]
+}

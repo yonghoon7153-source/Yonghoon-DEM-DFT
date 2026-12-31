@@ -3,6 +3,7 @@
 
   python3 tools/sib/test_red_ibb.py [이름 …]      … --show 이름 (화면 그대로)      … --mutate [이름 …] (검사를 하나씩 꺼 보고 빨강이 되는지)
   python3 tools/sib/test_red_ibb.py --repin        도구나 세트를 고친 뒤: 스크립트의 지문 목록과 문서의 지문을 다시 적는다 (붙인 뒤에는 쓰지 않는다)
+  … --line=more   보충 세트의 줄 (kb/projects/sib_reduction_more_2026_12_31.md → red_more_ibb.sh) 을 같은 시험으로 (위의 모든 꼴에 붙일 수 있다)
 
 가짜 클러스터 (Slurm · MPI · git 서버 · 집) 는 tools/zn/test_zn2_ibb.py 의 것이고, ORCA 는 fake_red.py 다. 세트는 종마다 시작을 둘씩만 남기고 다시 봉인한 것이다.
 ⛔ 못 하는 것: 진짜 Slurm 의 자리 배정 · 메모리 한도 · 속도, 진짜 ORCA 6.1.1 이 우리 낱말을 받는지는 모른다. kgy 가 정말 제 몫만 도는지는 test_red_start.py 가 본다.
@@ -21,9 +22,9 @@ sys.path[:0] = [os.path.join(REPO, "tools", "zn"), HERE]
 import test_zn2_ibb as t2  # noqa: E402
 import red_orca as R  # noqa: E402
 
-t0, chk, rd, fp, A = t2.t0, t2.chk, t2.rd, t2.fp, t2.ARGS
-SET, CARD, KG = "db/inputs/sib_reduction_2026_12_30", os.path.relpath(R.CARD, REPO), "tools/sib/red_start.sh"
-t2.DOC, t2.SH, t2.SB, t2.PY = os.path.join(REPO, "kb/projects/sib_reduction_ibb_line_2026_12_31.md"), "tools/sib/red_ibb.sh", "tools/sib/red_ibb.sbatch", "tools/sib/red_ibb.py"
+t0, chk, rd, fp, A = t2.t0, t2.chk, t2.rd, t2.fp, t2.ARGS; MORE = "--line=more" in A; AMEND = "D-2026-12-30-sib-reduction-order-amend1"
+SET, CARD, KG = "db/inputs/" + ("sib_reduction_more_2026_12_31" if MORE else "sib_reduction_2026_12_30"), os.path.relpath(R.CARD, REPO), "tools/sib/red_start.sh"; RUNS, TD = ("sib_more_2026_12_31", "sib_more") if MORE else ("sib_ibb_2026_12_31", "sib_ibb")
+t2.DOC, t2.SH, t2.SB, t2.PY = os.path.join(REPO, "kb/projects", "sib_reduction_more_2026_12_31.md" if MORE else "sib_reduction_ibb_line_2026_12_31.md"), "tools/sib/red_more_ibb.sh" if MORE else "tools/sib/red_ibb.sh", "tools/sib/red_ibb.sbatch", "tools/sib/red_ibb.py"
 SH, SB, PY = t2.SH, t2.SB, t2.PY; t2.SALL = t2.SETS = [SET]
 t2.FAST = [(a, """for _ in $(seq 60); do squeue -h -u "$USER" -o '%T %r' | grep -q '^PENDING Priority' || break; sleep 0.1; done; for x in $N""" if a.startswith("sleep 5;") else b) for a, b in t2.FAST]
 K = {f[0]: (f[1].split(), f[2]) for f in (ln.split("|") for ln in re.search(r'^T="(.*?)"$', rd(SH), re.S | re.M)[1].split("\n"))}; L = list(K); J = lambda x: f"sib_{x}"
@@ -46,7 +47,7 @@ def mini(a, b, n=2):
         os.makedirs(os.path.dirname(os.path.join(src, r)), exist_ok=True); shutil.copy(os.path.join(REPO, r), os.path.join(src, r))
 
 
-t2.mini = mini; X0 = {}
+t2.mini = mini; X0 = {}; LV = lambda s: {"t": "t", "z": "z"}.get(s["kind"], "g")      # 시작 하나의 첫 수준 (고비 · 기준 분자 · 나머지)
 
 
 class Ibb(t2.Ibb):
@@ -59,20 +60,20 @@ export FAKE_RED={self.plan} FAKE_RED_LOG={self.root}/red.log; echo "$1 btl=$OMPI
 """)
 
     def __setattr__(self, k, v):                                       # 부모가 옛 실행 폴더를 적는다 → 이 줄의 폴더로
-        super().__setattr__(k, v.replace("runs/zn2b_2026_12_24", "runs/sib_ibb_2026_12_31") if k == "R" and isinstance(v, str) else v)
+        super().__setattr__(k, v.replace("runs/zn2b_2026_12_24", "runs/" + RUNS) if k == "R" and isinstance(v, str) else v)
 
     def fake(self, **k):
         json.dump(k, open(self.plan + ".new", "w")); os.replace(self.plan + ".new", self.plan)
 
-    def both(self, state="active", rat="ratified", card=None):
-        self.put("db/governance/decisions.json", json.dumps({"decisions": [{"id": R.DECISION, "decision_state": state, "card_sha256": card or R.sha(os.path.join(self.src, CARD)), "ratification": {"state": rat}}]}))
+    def both(self, state="active", rat="ratified", card=None, more="active"):
+        self.put("db/governance/decisions.json", json.dumps({"decisions": [{"id": R.DECISION, "decision_state": state, "card_sha256": card or R.sha(os.path.join(self.src, CARD)), "ratification": {"state": rat}}] + ([{"id": AMEND, "decision_state": more, "ratification": {"state": "ratified"}}] if more else [])}))
 
     def calls(self):
         p = os.path.join(self.root, "red.log"); return open(p).read().split() if os.path.exists(p) else []
 
     def job1(self, x):
         """잡 x 의 첫 계산 (프로브 다음)"""
-        return next(f"{s['id']}.{'t' if s['kind'] == 't' else 'g'}" for s in self.doc() if s["species"] == next(n for n in nat if n in K[x][0]))
+        return next(f"{s['id']}.{LV(s)}" for s in self.doc() if s["species"] == next(n for n in nat if n in K[x][0]))
 
     def doc(self):
         return json.load(open(os.path.join(self.src, SET, "SET.json"), encoding="utf-8"))["starts"]
@@ -102,19 +103,19 @@ def t_normal(H):
     np_ = {json.load(open(os.path.join(H.R, x, n, "receipt.json"), encoding="utf-8"))["np"] for x in K for n in os.listdir(os.path.join(H.R, x)) if "__" in n}; ln = open(H.elog).read().split("\n")[:-1]
     chk(np_ == {5} and all("btl=self,vader" in x and x.endswith("omp=1") for x in ln if ".inp" in x), "보통: 남의 잡으로 꽉 찬 노드에서도 랭크 다섯 · MPI 는 우리 설정 (노드의 tcp 가 아니다)")
     s = H.screen(); chk(len(w) == 1 and w[0] == H.watch and all(f"── {x} · 잡 6000" in s for x in K) and s.count("큐에 없다 (끝났거나 꺼졌다)") == len(K) and s.count("러너     끝") == len(K) and all(f"[끝] {n:<10s}" in s for n in ours()) and not re.search(r"^(CPU|기계)  ", s, re.M) and s.count("판정     ") == 1 and "⚠" not in s and "na_ec " not in s, "보통: 화면이 준 watch 줄 = 문서의 줄 · 잡마다 큐와 제 종의 상태만 보여 주고 로그인 노드의 부하는 안 보여 준다")
-    v = os.listdir(os.path.join(H.env["HOME"], "work/sib_ibb")); D = os.path.join(H.env["HOME"], "work/sib_ibb", v[0]); fs = {os.path.relpath(os.path.join(b, f), D) for b, _, q in os.walk(D) for f in q}
+    v = os.listdir(os.path.join(H.env["HOME"], "work", TD)); D = os.path.join(H.env["HOME"], "work", TD, v[0]); fs = {os.path.relpath(os.path.join(b, f), D) for b, _, q in os.walk(D) for f in q}
     chk(H.state() == H.before and len(v) == 1 and len(v[0]) == 12 and not any(x.startswith(("litdb", "kb", "db/raw")) for x in fs), "보통: 메인 사본의 판 · 고친 파일 · 가지 · 설정이 그대로다 · 필요한 파일만 받는다")
     n = len(a); H.put("kb/note.md", "v7\n"); H.push("moved on"); o = H.go(); chk(o.count("맡은 종이 다 끝나 있다") == len(K) and "새로 낼 잡이 없다" in o and len(H.sub()) == n and "⛔" not in o, "끝난 뒤 다시 붙이면 아무것도 안 낸다")
     o = H.go(H.load); up, msg = H.clone(); got, r, txt = H.merged(up)
-    chk(o.count("✅ 올렸다") == 1 and "눌러서" in o and len(up) == 1 and re.fullmatch(r"ibb_\d{4}_\d{6}", os.path.basename(up[0])) and "raw: SIB 환원 차례 회수 — ibb" in msg and "Zn" not in msg and "올리는 잡: a · b · c · d" in o and not os.path.exists(H.R + "/.up"), "올리기: 넷을 새 폴더 하나로 한 번에 올린다 · 임시 폴더를 안 남긴다")
+    chk(o.count("✅ 올렸다") == 1 and "눌러서" in o and len(up) == 1 and re.fullmatch(r"ibb_\d{4}_\d{6}", os.path.basename(up[0])) and "raw: SIB 환원 차례 회수 — ibb" in msg and "Zn" not in msg and "올리는 잡: " + " · ".join(L) in o and not os.path.exists(H.R + "/.up"), "올리기: 넷을 새 폴더 하나로 한 번에 올린다 · 임시 폴더를 안 남긴다")
     if len(up) != 1:
         return
     chk(got == ours() and "바뀌었다" not in r, f"올리기: 다시 풀어 모아 읽으면 맡은 종이 다 끝까지 읽힌다 — 이름을 가린 출력도 읽는다 ({len(got or [])})")
     chk(not any(n.lower() in txt.lower() for n in t2.NODES) and "<host>" in txt and not any(n.lower() in o.lower() for n in t2.NODES) and H.root not in txt, "올리기: 계산 노드의 이름과 집 폴더를 가린다")
     n1 = len(up); o = H.go(H.load); chk("이미 올라가 있다" in o and len(H.clone()[0]) == n1, "올리는 줄을 또 붙이면 새로 올리지 않는다")
     got, r, _ = H.merged([up[0], up[0]]); chk(got is None and "같은 계산이 두 곳에 있다" in r, "⛔음성: 같은 계산이 두 곳에 있으면 모으지 않는다")
-    D2 = os.path.join(H.env["HOME"], "work/sib_ibb", v[0], PY); col = lambda *skip: t0.sh([sys.executable, "-B", D2, "collect", "--root", H.R, "--repo", H.M, "--dest", "db/raw/" + os.path.basename(SET), "--label", "part" + skip[0], "--skip", *skip], env=H.env)
-    col("c", "d"); col("a", "b"); two = [u for u in H.clone()[0] if os.path.basename(u).startswith("part")]; got, r, _ = H.merged(two); chk(len(two) == 2 and got == ours(), "모으기: 기계 (잡) 마다 따로 올린 것 둘을 모아도 다 읽힌다")
+    D2 = os.path.join(H.env["HOME"], "work", TD, v[0], PY); col = lambda *skip: t0.sh([sys.executable, "-B", D2, "collect", "--root", H.R, "--repo", H.M, "--dest", "db/raw/" + os.path.basename(SET), "--label", "part" + skip[0], "--skip", *skip], env=H.env)
+    col(*L[2:]); col(*L[:2]); two = [u for u in H.clone()[0] if os.path.basename(u).startswith("part")]; got, r, _ = H.merged(two); chk(len(two) == 2 and got == ours(), "모으기: 기계 (잡) 마다 따로 올린 것 둘을 모아도 다 읽힌다")
 
 
 def t_zinc(H):
@@ -127,6 +128,19 @@ def t_zinc(H):
     H.until(lambda: "zn3_e" in H.live(), 10); o = H.go(); late = [x for x in K if K[x][1] == "2"]; ok = H.until(lambda: H.live() == sorted([*map(J, late), "zn3_e"]), 240); s = H.screen()
     chk(ok and o.count("기다리는 중 (Dependency)") == 2 and s.count("기다리는 중 (Dependency)") == 2 and all(H.end(x) != (x in late) for x in K) and not any(H.ran(x) for x in late), "기다림: 도는 Zn 잡과 같은 줄의 둘만 기다리고 나머지 둘은 먼저 돈다")
     t0.sh([H.root + "/bin/scancel", z], env=H.env); chk(H.idle(240) and all(H.end(x) for x in K) and all(H.ran(x) == set(K[x][0]) for x in K), "기다림: Zn 잡이 끝나면 저절로 시작해 끝까지 간다")
+
+
+def t_before(H):
+    """보충 세트의 줄: 표에 적은 1 단계의 잡이 큐에 있으면 그것이 끝난 뒤에 · Zn 잡이 있으면 그것도."""
+    other = lambda *n: H.flag("others", json.dumps([{"i": str(90 + i), "j": x, "T": "RUNNING", "C": 10, "l": "1:00:00", "dep": []} for i, x in enumerate(n)]))
+    other("sib_a", "sib_b", "sib_c", "sib_d", "gbrlx"); o = H.go(); d = [t2.deps(c) for c in H.sub()]
+    chk(d == [["90"], ["91"], ["92"], ["93"]] and o.count("이 끝난 뒤") == 4 and "✅ 냈다" in o, "기다림: 잡마다 표에 적은 1 단계의 잡 하나를 기다린다 (남의 잡은 안 기다린다)")
+    H.idle(240); shutil.rmtree(H.R); n = len(H.sub()); other("sib_b", "zn3_g"); H.go(); d = [t2.deps(c) for c in H.sub()[n:]]; chk(d == [["91"], ["90:91"], ["91"], ["91"]], "기다림: 큐에 Zn 잡이 있으면 넷 다 그것까지 기다린다 (DEM 몫의 칸을 쓰지 않는다)"); H.idle(240); shutil.rmtree(H.R); H.unflag("others")
+    f = H.root + "/s.sbatch"; open(f, "w").write("#!/bin/bash\n#SBATCH -N 1\n#SBATCH --ntasks=5\n#SBATCH --cpus-per-task=2\n#SBATCH --mem=40G\n#SBATCH -t 7-00:00:00\nsleep 900\n"); z = t0.sh([H.root + "/bin/sbatch", "--parsable", "-J", "sib_c", f"--output={H.root}/s.log", "--export=REPO=x", f], env=H.env).strip().split(";")[0]
+    H.until(lambda: "sib_c" in H.live(), 10); o = H.go(); w = L[2]; ok = H.until(lambda: H.live() == sorted([J(w), "sib_c"]), 240); s = H.screen(); chk(ok and s.count("기다리는 중 (Dependency)") == 1 and all(H.end(x) != (x == w) for x in K) and not H.ran(w), "기다림: 도는 1 단계의 잡과 짝인 하나만 기다리고 나머지 셋은 먼저 돈다")
+    t0.sh([H.root + "/bin/scancel", z], env=H.env); chk(H.idle(240) and all(H.end(x) for x in K) and all(H.ran(x) == set(K[x][0]) for x in K), "기다림: 앞 잡이 끝나면 저절로 시작해 끝까지 간다")
+    for m in ("proposed", None):
+        H.both(more=m); H.push("amend"); n = len(H.sub()); shutil.rmtree(H.R, ignore_errors=True); o = H.go(); chk("개정 1 이 승인되지 않았다" in o and len(H.sub()) == n and "보내 주세요" in o, "⛔음성: 개정 1 이 " + ("승인 전이면" if m else "원장에 없으면") + " 내지 않는다")
 
 
 def t_watch(H):
@@ -161,7 +175,7 @@ def t_pins(H):
     for rel in FILES:
         t = open(os.path.join(H.src, rel), encoding="utf-8").read(); H.put(rel, t + "\n"); H.push("touch"); o = H.go(); chk(f"{rel}: FAILED" in o and "내지 않았다" in o and not H.sub(), f"⛔음성: {'/'.join(rel.split('/')[-2:])} 가 바뀌어 있으면 내지 않는다"); H.put(rel, t)
     p = f"{SET}/starts/{H.doc()[3]['id']}.xyz"; t = open(os.path.join(H.src, p)).read(); H.put(p, t.replace("0", "1", 1)); H.push("start changed"); o = H.go(); chk("봉인된 파일이 바뀌었다" in o and not H.sub(), "⛔음성: 시작 구조 하나가 바뀌어 있어도 내지 않는다"); H.put(p, t)
-    t = open(os.path.join(H.src, SH), encoding="utf-8").read(); H.put(SH, t + "# changed\n"); H.push("script changed"); o = H.go(); chk("sib_red_ibb.sh: FAILED" in o and "== ①" not in o and "보내 주세요" in o, "⛔음성: 스크립트가 줄의 지문과 다르면 부르지 않는다"); H.put(SH, t); H.push("back")
+    t = open(os.path.join(H.src, SH), encoding="utf-8").read(); H.put(SH, t + "# changed\n"); H.push("script changed"); o = H.go(); chk(f"sib_{os.path.basename(SH)}: FAILED" in o and "== ①" not in o and "보내 주세요" in o, "⛔음성: 스크립트가 줄의 지문과 다르면 부르지 않는다"); H.put(SH, t); H.push("back")
     H.flag("before_job", 'echo "# x" >> "$1/tools/zn/zn_orca.py"\n'); H.go(); H.idle(); s = H.screen(); chk("받아 둔 파일이 바뀌었다" in s and not H.calls() and s.count("⚠") >= len(K), "⛔음성: 기다리는 사이 도구가 바뀌면 잡이 돌리지 않고 화면이 까닭을 보여 준다"); H.unflag("before_job")
     os.rename(H.origin, H.origin + ".gone"); o = H.go(); chk("== ①" not in o and "보내 주세요" in o, "⛔음성: 저장소를 못 받으면 멈춘다")
 
@@ -190,12 +204,12 @@ def t_missing(H):
         os.rename(p, H.root + "/away"); o = H.go(); chk(frag in o and not H.sub() and "보내 주세요" in o, f"⛔음성: {m} 이 없으면 멈춘다"); os.rename(H.root + "/away", p)
     H.exe("home/apps/openmpi-4.1.6-conda/lib/BROKEN", ""); o = H.go(); chk("빠진 라이브러리: libhwloc" in o and not H.sub(), "⛔음성: MPI 에 빠진 라이브러리가 있으면 내지 않는다"); os.remove(H.A + "/openmpi-4.1.6-conda/lib/BROKEN")
     m = open(H.A + "/openmpi-4.1.6-conda/bin/mpirun").read(); H.exe("home/apps/openmpi-4.1.6-conda/bin/mpirun", m.replace("echo rank1", "exit 1")); o = H.go(); chk("랭크 둘이 안 뜬다" in o and not H.sub(), "⛔음성: 랭크 둘이 안 뜨면 내지 않는다"); H.exe("home/apps/openmpi-4.1.6-conda/bin/mpirun", m)
-    o = H.go(H.load); chk("올릴 폴더나 도구가 없다" in o, "⛔음성: 낸 적이 없으면 올리지 않는다"); o = H.go("bash $HOME/work/sib_red_ibb.sh again"); chk("할 일은" in o, "⛔음성: 모르는 할 일은 안 한다")
+    o = H.go(H.load); chk("올릴 폴더나 도구가 없다" in o, "⛔음성: 낸 적이 없으면 올리지 않는다"); o = H.go(H.halt.replace(" stop", " again")); chk("할 일은" in o, "⛔음성: 모르는 할 일은 안 한다")
     H.go(); H.idle(240); H.flag("nosinfo"); o = H.go(H.load); chk("계산 노드의 이름을 못 읽었다" in o and not H.clone()[0], "⛔음성: 노드의 이름을 못 읽으면 올리지 않는다")
 
 
 def t_abort(H):
-    a, b, c = L[:3]; g = lambda x: [f"{s['id']}.{'t' if s['kind'] == 't' else 'g'}" for n in K[x][0] for s in H.doc() if s["species"] == n]; one, two, pair = g(a)[0], g(b)[0], g(c)[:2]
+    a, b, c = L[:3]; g = lambda x: [f"{s['id']}.{LV(s)}" for n in K[x][0] for s in H.doc() if s["species"] == n]; one, two, pair = g(a)[0], g(b)[0], g(c)[:2]
     H.fake(**{one.rsplit(".", 1)[0]: {"모드": "cpscf"}, two: {"모드": "abort"}, **{x: {"모드": "abort"} for x in pair}}); H.go(); H.idle(240); s = H.screen()
     chk(H.end(a) and H.calls().count(one) == H.calls().count(one + "n") == 1, "진동의 식이 안 풀려 꺼진 구조는 수치 진동으로 바로 다시 내고, 그 잡은 끝까지 간다")
     chk(not H.end(b) and H.ran(b) == set(K[b][0]) and two in H.text(f"{b}/STOPPED.txt") and "나머지는 다 끝났다" in s and "ORCA 가 스스로 꺼져 못 낸 계산 1" in s, "ORCA 가 다른 데서 꺼진 계산 하나는 두고 나머지를 끝까지 돈다 · 화면은 '멈춤' 과 그 이름을 보여 준다")
@@ -203,8 +217,9 @@ def t_abort(H):
     n = len(H.calls()); H.fake(); H.go(H.line.replace("bash $F", "RETRY=1 bash $F")); chk(H.idle(240) and all(H.end(x) for x in K) and H.calls().count(two) == 2 and one not in H.calls()[n:], "RETRY=1 이면 못 낸 것만 다시 돌아 넷 다 끝난다")
 
 
-CASES = {"보통": t_normal, "기다림": t_zinc, "감시": t_watch, "한도": t_limit, "거두기": t_stop, "지문": t_pins, "승인": t_ledger, "제출": t_submit, "다시": t_retry, "꺼짐": t_abort, "없는것": t_missing}
+CASES = {"보통": t_normal, "기다림": t_before if MORE else t_zinc, "감시": t_watch, "한도": t_limit, "거두기": t_stop, "지문": t_pins, "승인": t_ledger, "제출": t_submit, "다시": t_retry, "꺼짐": t_abort, "없는것": t_missing}
 RO = "tools/sib/red_orca.py"
+WAIT = {"1 단계의 잡": (SH, "$1 == k || ", "", "기다림"), "개정의 승인": (SH, '$AMEND 2> /dev/null || stop', '$AMEND 2> /dev/null || echo', "기다림"), "Zn 잡도": (SH, " || $1 ~ /^zn[0-9]/", "", "기다림")} if MORE else {}
 MUT = {
     "이미 큐에": (SH, 'if [ -n "$j" ]; then echo "   sib_$x: 이미', 'if false; then echo "   sib_$x: 이미', "감시"), "끝난 잡": (SH, 'elif [ -e "$R/$x/END.txt" ]', "elif false", "보통"), "큐 조회": (SH, '|| stop "squeue 조회 실패', '|| echo "squeue 조회 실패', "거두기"),
     "지문 목록": (SH, 'sha256sum -c --quiet SIB_PINS && "$PYX" -B tools', '"$PYX" -B tools', "지문"), "승인": (SH, 'check "$SET" --approved )', 'check "$SET" )', "승인"), "빠진 라이브러리": (SH, '[ -z "$x" ] || stop "빠진', '[ -z "$x" ] || echo "빠진', "없는것"), "랭크 둘": (SH, '] || stop "랭크 둘', '] || echo "랭크 둘', "없는것"),
@@ -214,6 +229,9 @@ MUT = {
     "올린 사본": (RO, "not self.same_output(n, rec)", "True", "보통"), "큐를 못 봄": (PY, "        if live is None:", "        if False:", "감시"), "기다리는 잡의 화면": (PY, 'elif word.startswith("기다리는 중"):', "elif False:", "감시"), "로그의 까닭": (PY, "for x in bad[-2:]]", "for x in []]", "한도"),
     "살아 있나": (PY, "Z.alive = lambda pid, start, r=live: bool(r)", "Z.alive = lambda pid, start, r=live: True", "감시"), "두 번 돈 계산": (PY, '                if two:\n', "                if False:\n", "보통"), "지문 목록 모으기": (PY, "if ln[66:].split(\"/\")[0] in new]", "if False]", "보통"), "커밋 글": (PY, 't.replace(x, "raw: SIB 환원 차례 회수")', "t", "보통"),
 }
+
+if MORE:
+    MUT.pop("Zn 의 줄"); MUT.update(WAIT)
 
 
 def run(names, patch=()):
@@ -245,7 +263,7 @@ def closure(names):
 
 
 def main():
-    me = [sys.executable, "-B", os.path.abspath(__file__)]; t0.SHOW = "--show" in A; names = [x for x in A if not x.startswith("--")]
+    me = [sys.executable, "-B", os.path.abspath(__file__), *(["--line=more"] if MORE else [])]; t0.SHOW = "--show" in A; names = [x for x in A if not x.startswith("--")]
     if "--repin" in A:
         return t2.repin()
     if "--case" in A:
@@ -260,11 +278,11 @@ def main():
         for k, r in Q:
             print(("  빨강 " if good(r) else "  ⛔ 확인 ") + k + ("" if good(r) else "\n" + r.stdout[-700:]))
         print(f"  변이 {red}/{len(Q)} 빨강"); return 0 if red == len(Q) else 1
-    fs, doc = t2.fences(), rd(os.path.relpath(t2.DOC, REPO)); pins = re.findall(r"([0-9a-f]{64})  ((?:tools|db)/[^\s\"]+)", rd(SH)); mine = re.search(r'^MINE="([^"]+)"', rd(KG), re.M)[1].split(); allsp = [*mine, *(n for v in K.values() for n in v[0])]
+    fs, doc = t2.fences(), rd(os.path.relpath(t2.DOC, REPO)); pins = re.findall(r"([0-9a-f]{64})  ((?:tools|db)/[^\s\"]+)", rd(SH)); mine = [] if MORE else re.search(r'^MINE="([^"]+)"', rd(KG), re.M)[1].split(); allsp = [*mine, *(n for v in K.values() for n in v[0])]
     chk(len(fs) == 4 and all("\n" not in x for x in fs) and [x.count(fp(rd(SH))) for x in fs] == [1, 0, 0, 0] and all(fp(open(os.path.join(REPO, r), "rb").read()) == h for h, r in pins), "문서: 줄마다 한 줄 · 지문이 맞다 (안 맞으면 --repin)")
     need = {f for f in closure([PY, RO]) if not os.path.basename(f).startswith(("test_", "fake_"))} | {SB, SET + "/SHA256SUMS", "tools/sdcp/orca_mpi_env.sh"}; chk(need <= {r for _, r in pins}, f"지문 목록에 불러오는 도구가 다 있다 {sorted(need - {r for _, r in pins})}")
     chk(sorted(allsp) == sorted(nat) and len(set(allsp)) == len(allsp), f"종 {len(nat)} 을 kgy 와 잡 넷이 겹치지 않게 하나씩 맡는다")
-    chk(f"| kgy | {' · '.join(mine)} |" in doc and all(f"| ibb sib_{x} | {' · '.join(v[0])} |" in doc for x, v in K.items()) and {v[1] for v in K.values()} == {"1", "2"} and sum(v[1] == "1" for v in K.values()) == 2, "문서의 표가 두 스크립트의 표와 같다 · Zn 의 줄 하나 (칸 스물) 에 잡 둘씩")
+    chk((MORE or f"| kgy | {' · '.join(mine)} |" in doc) and all(f"| ibb sib_{x} | {' · '.join(v[0])} |" in doc for x, v in K.items()) and ([v[1] for v in K.values()] == list("abcd") if MORE else {v[1] for v in K.values()} == {"1", "2"} and sum(v[1] == "1" for v in K.values()) == 2), "문서의 표가 두 스크립트의 표와 같다 · Zn 의 줄 하나 (칸 스물) 에 잡 둘씩")
     chk(all(subprocess.run(["bash", "-n", "-c", x]).returncode == 0 for x in (*fs, rd(SH), rd(SB))) and not re.search(r"\d+\.\d+\.\d+\.\d+|git push|pkill", doc + rd(SH) + rd(SB)), "문법 · 주소 · push · pkill 없음")
     if names:
         run(names)
