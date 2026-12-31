@@ -44,7 +44,7 @@ FREE = "free"
 def named(run):
     """se_p1_none -> 순수 전해질 p1 · 붙음 없음;  am_s101_c8_none_slow -> 복합 s101 · 8 칸 · 붙음 없음 · 두 배 느리게."""
     kind, pack, *more = run.split("_")
-    words = dict(ARMS, slow="두 배 느리게", undamped="감쇠 없이")
+    words = dict(ARMS, slow="두 배 느리게", undamped="감쇠 없이", mu00="전해질끼리 마찰 0", am025="활물질 쪽 마찰 0.25")
     return " · ".join([("순수 전해질 " if kind == "se" else "복합 ") + pack] + [f"{q[1:]} 칸" if re.fullmatch(r"c\d+", q) else words.get(q, q) for q in more])
 
 

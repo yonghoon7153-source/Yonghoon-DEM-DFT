@@ -33,7 +33,7 @@ TAICHI = importlib.util.find_spec("taichi") is not None and importlib.util.find_
 class Plan(unittest.TestCase):
     def test_every_run_begins_with_a_run_that_there_is(self):
         p, pressed = m.plan(), {q["run"]: q for q in m.four.the_runs(dict(mu05=m.YIELD, mu00=0.556))}
-        self.assertEqual((len(p["walk"]["runs"]), len({q["run"] for q in p["walk"]["runs"]})), (17, 17))
+        self.assertEqual((len(p["walk"]["runs"]), len({q["run"] for q in p["walk"]["runs"]})), (21, 21))
         for q in p["walk"]["runs"]:
             stage, run = q["from"]
             if stage == 3:
@@ -44,21 +44,23 @@ class Plan(unittest.TestCase):
                 spec = pressed[run]
             self.assertEqual({k: spec[k] for k in q["expect"]}, q["expect"], q["run"])
             self.assertIn(q["arm"], p["arms"])
-        self.assertEqual(m.YIELD, json.loads((m.four.FOLDER / "fill.json").read_text())["mu05"])
+        self.assertEqual(dict(mu05=m.YIELD, mu00=m.YIELD_MU0), {k: json.loads((m.four.FOLDER / "fill.json").read_text())[k] for k in ("mu05", "mu00")})
 
     def test_the_draft_says_the_same(self):
         text = (m.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
-        for words in ("300 → 100 → 50 → 30 → 10 → 3 MPa", "0.28 J/m²", "전해질끼리만 붙음", "감쇠 0.05", "항복 0.426", "±3 %", "±0.3 MPa", "0.05 %", "1.6–2.2 %", "0.0625 µm", "0.125 µm"):
+        for words in ("300 → 100 → 50 → 30 → 10 → 3 MPa", "0.28 J/m²", "전해질끼리만 붙음", "감쇠 0.05", "항복 0.426", "±3 %", "±0.3 MPa", "0.05 %", "1.6–2.2 %", "0.0625 µm", "0.125 µm", "전해질끼리 마찰 0 (항복 0.556)", "활물질 쪽 마찰 0.25", "스물하나"):
             self.assertIn(words, text)
         arms = [(q["from"][0], q["arm"]) for q in m.the_runs() if q["slower"] == 1 and q["damp"] == 0.05]
-        self.assertEqual({k: arms.count(k) for k in set(arms)}, {(3, "none"): 3, (3, "never"): 3, (3, "energy"): 1, (4, "none"): 3, (4, "se"): 3, (4, "never"): 2})
+        self.assertEqual({k: arms.count(k) for k in set(arms)}, {(3, "none"): 3, (3, "never"): 3, (3, "energy"): 1, (4, "none"): 5, (4, "se"): 5, (4, "never"): 2})
         self.assertEqual((m.ARMS["se"], [1e3 * q for q in m.RELEASE["stops_gpa"]]), (dict(m.ARMS["never"], kinds=["SE-SE"]), [100.0, 50.0, 30.0, 10.0, 3.0]))
 
     def test_the_words(self):
         self.assertEqual(rn.named("se_p1_none"), "순수 전해질 p1 · 붙음 없음")
         self.assertEqual(rn.named("am_s101_c8_none_slow"), "복합 s101 · 8 칸 · 붙음 없음 · 두 배 느리게")
         self.assertEqual(rn.named("am_s101_c12_se"), "복합 s101 · 12 칸 · 전해질끼리만 붙음")
+        self.assertEqual(rn.named("am_s202_c8_mu00_se"), "복합 s202 · 8 칸 · 전해질끼리 마찰 0 · 전해질끼리만 붙음")
         self.assertEqual({q["arm"] for q in m.the_runs()}, set(rn.ARMS))
+        self.assertFalse([q["run"] for q in m.the_runs() if "_" in rn.named(q["run"])])               # every word of every name is known to the screen
 
 
 class Walk(unittest.TestCase):
@@ -141,7 +143,7 @@ class Source(unittest.TestCase):
         s3.write(self.run_ / "plan.json", self.p)
         with in_folder(self.run_):
             bad = rn.sources(self.p)
-        self.assertEqual(len(bad), 5)                                                       # p2, p3 of stage 3; s101 at 8 and 12 cells and s202 of stage 4
+        self.assertEqual(len(bad), 7)                                                       # p2, p3 of stage 3; s101 at 8 and 12 cells, s202 with its three frictions of stage 4
         self.assertFalse(any("confirm_p1" in q for q in bad))
 
 

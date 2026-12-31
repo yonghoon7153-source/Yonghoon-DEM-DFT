@@ -40,7 +40,7 @@ OTHERS = ("scripts/suyoung_3d_stage3_run.py", "scripts/suyoung_3d_stage4_run.py"
 HOURS, DISK_GB, MEM_GB = 24, 60, 40                 # time limit of a job; free disk (seven states of 1.4 GB on the way, times two or three cards); memory of the machine (four flows of 4 GB beside the bed)
 LINKS = {1: 3, 2: 2, 3: 1}
 
-YIELD = 0.426
+YIELD, YIELD_MU0 = 0.426, 0.556                       # stage 3: friction 0.5 and friction 0 between SE grains
 ARMS = dict(none=None, energy=dict(energy_j_m2=0.28), se=dict(strength_gpa=1000.0, kinds=["SE-SE"]), never=dict(strength_gpa=1000.0))
 RELEASE = dict(stops_gpa=[0.1, 0.05, 0.03, 0.01, 0.003], fold_steps=6000, rest_steps=4000, free_mach=0.0005)      # the small bed: twice as slow changes less than 2 % (README of the tool)
 FLOW = dict(voxel_um=dict(SE=0.0625, AM=0.125), at_once=4)             # SE as suyoung_3d_stage4_areas.py reads the pressed beds, AM (6 um) on wider ones; processes at a time
@@ -57,14 +57,18 @@ def code_files():
 
 
 def the_runs():
-    """The seventeen runs of the draft in the order in which the cards take them: after the first four the outline of the answer is there."""
+    """The twenty-one runs of the draft in the order in which the cards take them: after the first four the outline of the answer is there."""
     def se(pack, arm):
         return dict(run=f"se_{pack}_{arm}", **{"from": [3, f"confirm_{pack}"]}, expect=dict(pack=pack, cells=12, mu=0.5, sy=YIELD), arm=arm, slower=1, damp=0.05)
 
-    def am(pack, cells, arm, more="", slower=1, damp=0.05):
-        return dict(run=f"am_{pack}_c{cells}_{arm}{more}", **{"from": [4, f"{pack}_c{cells}"]}, expect=dict(pack=pack, cells=cells, mu=0.5, mu_am=0.5, sy=YIELD, shift=[0.0, 0.0], lid="main"), arm=arm, slower=slower, damp=damp)
+    def am(pack, cells, arm, more="", slower=1, damp=0.05, of="", **other):
+        return dict(run=f"am_{pack}_c{cells}{of}_{arm}{more}", **{"from": [4, f"{pack}_c{cells}{of}"]}, expect=dict(dict(pack=pack, cells=cells, mu=0.5, mu_am=0.5, sy=YIELD, shift=[0.0, 0.0], lid="main"), **other), arm=arm,
+                    slower=slower, damp=damp)
+
+    def rub(arm):                                                                   # stage 4: with these frictions the solid part went beyond its line, so both values are run here
+        return [am("s202", 8, arm, of="_mu00", mu=0.0, sy=YIELD_MU0), am("s202", 8, arm, of="_am025", mu_am=0.25)]
     return [se("p1", "none"), se("p1", "never"), am("s101", 8, "none"), am("s101", 8, "se"), am("s101", 8, "never"), am("s202", 8, "none"), am("s202", 8, "se"), am("s202", 8, "never"),
-            se("p2", "none"), se("p2", "never"), se("p3", "none"), se("p3", "never"), se("p1", "energy"), am("s101", 8, "none", "_slow", slower=2), am("s101", 8, "none", "_undamped", damp=0.0),
+            *rub("se"), *rub("none"), se("p2", "none"), se("p2", "never"), se("p3", "none"), se("p3", "never"), se("p1", "energy"), am("s101", 8, "none", "_slow", slower=2), am("s101", 8, "none", "_undamped", damp=0.0),
             am("s101", 12, "none"), am("s101", 12, "se")]
 
 
@@ -76,7 +80,7 @@ def plan():
                 walk=dict(tries=1, measured_pct=[1.6, 2.2], runs=the_runs()))
 
 
-SAID = "단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 50 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 열일곱"
+SAID = "단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 50 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 스물하나"
 SOURCES = '''chk_sources(){  # 시작할 상태가 옛 폴더에 다 있나 · 접촉을 읽는 데 SciPy 가 있나
   local W
   if "$PY" -c 'import scipy.spatial, scipy.sparse.linalg' 2> /dev/null; then ok "scipy 있음"; else bad "gpu-venv 에 scipy 가 없음 — 접촉과 이온의 길을 읽지 못한다"; fi
