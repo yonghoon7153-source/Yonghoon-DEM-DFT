@@ -607,3 +607,4 @@ return_436862/SHA256SUMS.txt	external	리포 안 docs/data/coating_stage3b0_r3_2
 by_hand/q_hold2.txt	external	리포 안 docs/data/suyoung_3d_stage3_20261229/returned/ 아래의 줄인 이름	agy 판정문 원문 그대로 (Antigravity · 12-30 MPM3D-BASE-1230 반입)
 fig4d/digitized.csv	external	litdb 가지의 sonzogni2024 그림 판독 (줄인 이름)	agy 판정문 원문 그대로 (Antigravity · 12-30 MPM3D-BASE-1230 반입)
 stage4/areas/README.md	external	sha256:6891634e699b71aa41605d275f81e55a6828a7f0bb1c8549ad3f11a11f34a2c6 (인계 ZIP AGY_MPM3D-READ-0101_review.zip · 리포 밖)	agy 판정문 MPM3D-READ-0101 원문 그대로 — 줄여 쓴 이름이고 실물은 docs/data/suyoung_3d_stage4_20261231/areas/README.md (Antigravity · 우리가 고치지 않는 파일)
+areas/README.md	external	sha256:c6b65ac0e97c6ee49c74b44c4afa6d41c56f6def3f2c90a052f1b2d903edaa83 (인계 ZIP CODEX_MPM3D-READ-0101_review.zip · 리포 밖)	Codex 판정문 MPM3D-READ-0101 원문 그대로 — 줄여 쓴 이름이고 실물은 docs/data/suyoung_3d_stage4_20261231/areas/README.md (우리가 고치지 않는 파일)
