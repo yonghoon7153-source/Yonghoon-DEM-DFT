@@ -34,14 +34,16 @@ TITLE, STAGE, JOBNAME, RUN_FOLDER = "단계 ⑤ · 놓기", "5r", "se5r", "suyou
 BLOCK, TOOL, JOB, CODE_TGZ, RETURN = "block5r.txt", "s5r_tool.sh", "s5r_job.sh", "stage5r_code.tgz", "stage5r_return"
 RUNNER = "scripts/suyoung_3d_stage5_release_run.py"
 CARD_TESTS = dict(script="docs/data/suyoung_3d_release_dev_20261231/on_card.py", where="cuda", tests=12, names=[])      # what the first job runs before it opens a bed
-OTHERS = ("scripts/suyoung_3d_stage3_run.py", "scripts/suyoung_3d_stage4_run.py", "scripts/suyoung_3d_shear_dev.py", "scripts/suyoung_3d_release_dev.py", "scripts/suyoung_3d_contact_area.py", RUNNER,
+OTHERS = ("scripts/suyoung_3d_stage3_run.py", "scripts/suyoung_3d_stage4_run.py", "scripts/suyoung_3d_shear_dev.py", "scripts/suyoung_3d_release_dev.py", "scripts/suyoung_3d_contact_area.py",
+          "scripts/suyoung_3d_transport.py", RUNNER,
           "scripts/test_suyoung_3d_release_dev.py", CARD_TESTS["script"])
-HOURS, DISK_GB, MEM_GB = 24, 60, 40                 # time limit of a job; free disk (six states of 1.4 GB on the way, times two or three cards); memory of the machine
+HOURS, DISK_GB, MEM_GB = 24, 60, 40                 # time limit of a job; free disk (seven states of 1.4 GB on the way, times two or three cards); memory of the machine (four flows of 4 GB beside the bed)
 LINKS = {1: 3, 2: 2, 3: 1}
 
 YIELD = 0.426
-ARMS = dict(none=None, energy=dict(energy_j_m2=0.28), never=dict(strength_gpa=1000.0))
-RELEASE = dict(stops_gpa=[0.1, 0.03, 0.01, 0.003], fold_steps=6000, rest_steps=4000, free_mach=0.0005)      # to be fixed after the small bed (README of the tool)
+ARMS = dict(none=None, energy=dict(energy_j_m2=0.28), se=dict(strength_gpa=1000.0, kinds=["SE-SE"]), never=dict(strength_gpa=1000.0))
+RELEASE = dict(stops_gpa=[0.1, 0.05, 0.03, 0.01, 0.003], fold_steps=6000, rest_steps=4000, free_mach=0.0005)      # the small bed: twice as slow changes less than 2 % (README of the tool)
+FLOW = dict(voxel_um=dict(SE=0.0625, AM=0.125), at_once=4)             # SE as suyoung_3d_stage4_areas.py reads the pressed beds, AM (6 um) on wider ones; processes at a time
 QUIET = dict(load=0.03, load_mpa=0.3, drift=0.0005)
 MAY_CHANGE = ["bonds", "mu_floor", "mu_lid", "release", "release_code_sha256", "shear_code_sha256", "side"]     # settings that the state of a pressed bed does not know
 
@@ -61,23 +63,23 @@ def the_runs():
 
     def am(pack, cells, arm, more="", slower=1, damp=0.05):
         return dict(run=f"am_{pack}_c{cells}_{arm}{more}", **{"from": [4, f"{pack}_c{cells}"]}, expect=dict(pack=pack, cells=cells, mu=0.5, mu_am=0.5, sy=YIELD, shift=[0.0, 0.0], lid="main"), arm=arm, slower=slower, damp=damp)
-    return [se("p1", "none"), se("p1", "never"), am("s101", 8, "none"), am("s101", 8, "never"), se("p1", "energy"), am("s101", 8, "energy"), am("s202", 8, "none"), am("s202", 8, "never"),
-            se("p2", "none"), se("p2", "never"), se("p3", "none"), se("p3", "never"), am("s101", 8, "none", "_slow", slower=2), am("s101", 8, "none", "_undamped", damp=0.0), am("s202", 8, "energy"),
-            am("s101", 12, "none"), am("s101", 12, "never")]
+    return [se("p1", "none"), se("p1", "never"), am("s101", 8, "none"), am("s101", 8, "se"), am("s101", 8, "never"), am("s202", 8, "none"), am("s202", 8, "se"), am("s202", 8, "never"),
+            se("p2", "none"), se("p2", "never"), se("p3", "none"), se("p3", "never"), se("p1", "energy"), am("s101", 8, "none", "_slow", slower=2), am("s101", 8, "none", "_undamped", damp=0.0),
+            am("s101", 12, "none"), am("s101", 12, "se")]
 
 
 def plan():
     p = three.plan(firm=True)
     keep = ("arch", "threads", "versions", "memory_mib", "env", "engine", "pace", "lost_share", "cut_um")
     return dict(label=LABEL, physics_result=False, stage=STAGE, **{k: p[k] for k in keep}, disk_gb=20, code=dict(commit=fill_in()["commit"], files=code_files()), pool_gb=21, state_every_steps=10000, list_fraction=0.7, rise=0.12,
-                max_free_steps=60000, card_tests=CARD_TESTS, may_change=list(MAY_CHANGE), old={"3": f"../{three.RUN_FOLDER}", "4": f"../{four.RUN_FOLDER}"}, arms=ARMS, release=RELEASE, quiet=QUIET,
+                max_free_steps=60000, card_tests=CARD_TESTS, may_change=list(MAY_CHANGE), old={"3": f"../{three.RUN_FOLDER}", "4": f"../{four.RUN_FOLDER}"}, arms=ARMS, release=RELEASE, quiet=QUIET, flow=FLOW,
                 walk=dict(tries=1, measured_pct=[1.6, 2.2], runs=the_runs()))
 
 
-SAID = "단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 열일곱"
+SAID = "단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 50 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 열일곱"
 SOURCES = '''chk_sources(){  # 시작할 상태가 옛 폴더에 다 있나 · 접촉을 읽는 데 SciPy 가 있나
   local W
-  if "$PY" -c 'import scipy.spatial' 2> /dev/null; then ok "scipy 있음"; else bad "gpu-venv 에 scipy 가 없음 — 접촉을 읽지 못한다"; fi
+  if "$PY" -c 'import scipy.spatial, scipy.sparse.linalg' 2> /dev/null; then ok "scipy 있음"; else bad "gpu-venv 에 scipy 가 없음 — 접촉과 이온의 길을 읽지 못한다"; fi
   if [ "$BAD" = 0 ]; then :; else return; fi
   W=$("$PY" -B "$RUN/s3_run.py" sources 2>&1)
   if [ "$?" = 0 ]; then ok "단계 ③ · ④ 의 상태 파일 $W"; else bad "시작할 상태가 빠짐: $W"; fi

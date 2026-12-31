@@ -48,22 +48,24 @@ class Plan(unittest.TestCase):
 
     def test_the_draft_says_the_same(self):
         text = (m.FOLDER / "registration_draft.md").read_text(encoding="utf-8")
-        for words in ("300 → 100 → 30 → 10 → 3 MPa", "0.28 J/m²", "감쇠 0.05", "항복 0.426", "±3 %", "±0.3 MPa", "0.05 %", "1.6–2.2 %"):
+        for words in ("300 → 100 → 50 → 30 → 10 → 3 MPa", "0.28 J/m²", "전해질끼리만 붙음", "감쇠 0.05", "항복 0.426", "±3 %", "±0.3 MPa", "0.05 %", "1.6–2.2 %", "0.0625 µm", "0.125 µm"):
             self.assertIn(words, text)
         arms = [(q["from"][0], q["arm"]) for q in m.the_runs() if q["slower"] == 1 and q["damp"] == 0.05]
-        self.assertEqual({k: arms.count(k) for k in set(arms)}, {(3, "none"): 3, (3, "never"): 3, (3, "energy"): 1, (4, "none"): 3, (4, "never"): 3, (4, "energy"): 2})
+        self.assertEqual({k: arms.count(k) for k in set(arms)}, {(3, "none"): 3, (3, "never"): 3, (3, "energy"): 1, (4, "none"): 3, (4, "se"): 3, (4, "never"): 2})
+        self.assertEqual((m.ARMS["se"], [1e3 * q for q in m.RELEASE["stops_gpa"]]), (dict(m.ARMS["never"], kinds=["SE-SE"]), [100.0, 50.0, 30.0, 10.0, 3.0]))
 
     def test_the_words(self):
         self.assertEqual(rn.named("se_p1_none"), "순수 전해질 p1 · 붙음 없음")
         self.assertEqual(rn.named("am_s101_c8_none_slow"), "복합 s101 · 8 칸 · 붙음 없음 · 두 배 느리게")
-        self.assertEqual(rn.named("am_s101_c12_never"), "복합 s101 · 12 칸 · 끝까지 붙음")
+        self.assertEqual(rn.named("am_s101_c12_se"), "복합 s101 · 12 칸 · 전해질끼리만 붙음")
+        self.assertEqual({q["arm"] for q in m.the_runs()}, set(rn.ARMS))
 
 
 class Walk(unittest.TestCase):
     def test_order_and_endings(self):
         p = m.plan()
         first = [q["run"] for q in rn.walk(p, {})["runs"]]
-        self.assertEqual(first[:4], ["se_p1_none", "se_p1_never", "am_s101_c8_none", "am_s101_c8_never"])
+        self.assertEqual(first[:4], ["se_p1_none", "se_p1_never", "am_s101_c8_none", "am_s101_c8_se"])
         read = {q: dict(failed=0, porosity_pct=12.0) for q in first}
         self.assertEqual(rn.walk(p, read)["ending"], "READ")
         broke = dict(read, se_p2_none=dict(failed=1))
@@ -193,17 +195,89 @@ class CardTests(unittest.TestCase):
         self.assertEqual(count, p["card_tests"]["tests"])
 
 
+class Flows(unittest.TestCase):
+    """Every state in a process of its own, not more at a time than asked for; one without an answer costs no other its own."""
+
+    def test_each_its_own_and_one_that_fails(self):
+        with tempfile.TemporaryDirectory() as d, in_folder(Path(d)):
+            (Path(d) / "s3_run.py").write_text("import json, sys, time\nfrom pathlib import Path\nf, g = sys.argv[2:]\nopen('times', 'a').write(f'{time.time()} 1;')\ntime.sleep(0.4)\nopen('times', 'a').write(f'{time.time()} -1;')\n"
+                                               "if Path(f).stem == '1':\n    raise RuntimeError('NOT_READ: on purpose')\nPath(g).write_text(json.dumps(dict(SE=dict(f_z_inside=Path(f).stem))))\n")
+            files = {k: Path(d) / f"{k}.npz" for k in ["start", 0, 1, 2, 3]}
+            got = rn.flows(dict(flow=dict(voxel_um=0.1, at_once=2)), files)
+            self.assertEqual({k: q.get("SE", {}).get("f_z_inside") for k, q in got.items()}, {"start": "start", 0: "0", 1: None, 2: "2", 3: "3"})
+            self.assertIn("on purpose", got[1]["not_read"])
+            now, most = 0, 0
+            for _, step in sorted((float(q.split()[0]), int(q.split()[1])) for q in (Path(d) / "times").read_text().split(";") if q):
+                now += step
+                most = max(most, now)
+            self.assertEqual((now, most), (0, 2))
+
+    def test_against_the_end_of_the_hold(self):
+        at = lambda **k: dict(flow={q: dict(f_z_inside=v) for q, v in k.items()})
+        got = dict(start=at(SE=0.05, AM=0.0), stops=[at(SE=0.04, AM=0.02), dict(flow=dict(not_read="x")), {}])
+        self.assertAlmostEqual(rn.passes(got, got["stops"][0]), 0.8)
+        self.assertEqual([rn.passes(got, q) for q in got["stops"][1:]] + [rn.passes(got, got["stops"][0], "AM")], [None, None, None])
+
+
+class Stretch(unittest.TestCase):
+    """A made-up bed whose grains move apart by known parts, with a gap that opens under the electrolyte."""
+
+    def test_the_gaps_at_the_ends_do_not_count(self):
+        import numpy as np
+        from types import SimpleNamespace as N
+        rng, floor, lid = np.random.default_rng(3), 0.1, 0.6
+        kind = np.array([0] * 6 + [1] * 60)
+        z = rng.uniform(floor, lid, len(kind))
+        body = np.repeat(np.arange(len(kind)), rng.integers(4, 9, len(kind)))
+        x0 = np.column_stack([rng.random((len(body), 2)), z[body]])
+        x0[:, 2] += rng.normal(0.0, 0.01, len(body))
+        bed = N(body=body, body_material=kind, materials=(N(name="AM"), N(name="SE")), z_floor=floor)
+        centre = np.array([x0[body == b, 2].mean() for b in range(len(kind))])
+        x1 = x0.copy()
+        x1[:, 2] += np.where(kind[body] == 0, 0.0 + 0.05 * (centre[body] - floor), 0.003 + 0.02 * (centre[body] - floor))
+        got = rn.stretch(bed, x0, x1, lid)
+        self.assertAlmostEqual(got["AM"], 5.0, places=9)
+        self.assertAlmostEqual(got["SE"], 2.0, places=9)
+        only = np.isin(body, np.flatnonzero(kind == 1))                                     # without AM: the middle half says 2 as well, wherever its limits lie
+        se = N(body=body[only] - 6, body_material=np.zeros(60, int), materials=(N(name="SE"),), z_floor=floor)
+        self.assertAlmostEqual(rn.stretch(se, x0[only], x1[only], lid)["inside"], 2.0, places=9)
+        bent = x0[only].copy()
+        c = centre[6:][se.body]
+        bent[:, 2] += np.where((c - floor) / (lid - floor) > 0.75, -0.05, 0.0) + np.where((c - floor) / (lid - floor) < 0.25, 0.05, 0.0) + 0.02 * c        # the outer quarters jump inwards, some of them into the middle half
+        self.assertAlmostEqual(rn.stretch(se, x0[only], bent, lid)["inside"], 2.0, places=9)
+        self.assertLess(rn.stretch(se, x0[only], bent, lid)["SE"], 0.0)
+        self.assertIsNone(rn.stretch(N(body=np.array([0, 1]), body_material=np.zeros(2, int), materials=(N(name="SE"),), z_floor=0.0), np.zeros((2, 3)), np.zeros((2, 3)), 1.0)["SE"])
+
+
 class Screen(unittest.TestCase):
     def test_what_the_two_ends_say(self):
         p = m.plan()
         with tempfile.TemporaryDirectory() as d, in_folder(Path(d)):
             for never, none, want in ((1.2, 2.6, "두 끝이 잰 값을 감싼다"), (2.4, 5.0, "둘 다 크다"), (0.7, 1.4, "둘 다 작다")):
                 for q in p["walk"]["runs"]:
-                    v = dict(none=none, never=never, energy=none)[q["arm"]]
-                    s3.write(s3.OUT / "readings" / f"{q['run']}.json", dict(inner_pct=14.0, start=dict(inner_pct=11.5), stops=[dict(stop=100.0, rise_pct=0.5), dict(stop="free", rise_pct=v)], not_quiet=[]))
+                    v = dict(none=none, se=none, never=never, energy=none)[q["arm"]]
+                    s3.write(s3.OUT / "readings" / f"{q['run']}.json", dict(inner_pct=14.0, start=dict(inner_pct=11.5, flow=dict(SE=dict(f_z_inside=0.2))), not_quiet=[],
+                                                                            stops=[dict(stop=100.0, rise_pct=9.5, stretch_pct=dict(inside=0.5)), dict(stop=50.0, rise_pct=9.7, stretch_pct=dict(inside=0.7), flow=dict(SE=dict(f_z_inside=0.15))),
+                                                                                   dict(stop="free", rise_pct=9.9, stretch_pct=dict(inside=v))]))
                 w = rn.walk(p, {q["run"]: dict(failed=0, porosity_pct=14.0) for q in p["walk"]["runs"]})
                 self.assertIn(want, rn.meaning(p, w))
                 self.assertIn("떨어질 때", rn.table_words(p, w)[0])
+                self.assertIn("이온 0.75 배 (50 MPa)", rn.table_words(p, w)[0])
+
+
+    def test_what_a_run_is_doing(self):
+        p, spec = m.plan(), m.the_runs()[0]
+        with tempfile.TemporaryDirectory() as d, in_folder(Path(d)):
+            self.assertIn("준비 중", rn.progress(p, spec)[0])
+            s3.BEDS.mkdir(parents=True)
+            frames = s3.BEDS / f"{spec['run']}.part3.frames.jsonl"
+            for more, want in ((dict(mode="go", stop=1), "빼는 중 · 멈춤 2/5 · 뚜껑 70.0 MPa"), (dict(mode="rest", stop=1), "쉬는 중"), (dict(mode="free", stop=5), "마지막 멈춤 뒤 여는 중")):
+                frames.write_text(json.dumps(dict(p_lid_gpa=0.07, steps=1234, **more)) + "\n")
+                self.assertIn(want, rn.progress(p, spec)[0])
+            s3.write(s3.BEDS / f"{spec['run']}.json", dict(status="RUNNING"))
+            self.assertIn("여는 중", rn.progress(p, spec)[0])
+            s3.write(s3.BEDS / f"{spec['run']}.json", dict(status="OK"))
+            self.assertIn("읽는 중", rn.progress(p, spec)[0])
 
 
 class Block(unittest.TestCase):
@@ -248,11 +322,12 @@ class Tiny(unittest.TestCase):
                 kinds = {stage: self.old(top, stage) for stage in (3, 4)}
             before = {str(f): (f.stat().st_mtime_ns, f.stat().st_size) for f in top.rglob("*") if f.is_file()}
             run, p = top / m.RUN_FOLDER, copy.deepcopy(m.plan())
-            p["card_tests"] = dict(p["card_tests"], where="cpu1", tests=1, names=["Guard"])
+            p["card_tests"], p["flow"] = dict(p["card_tests"], where="cpu1", tests=1, names=["Guard"]), dict(voxel_um=dict(SE=0.125, AM=0.25), at_once=2)
             p.update(arch="cpu", threads=1, memory_mib=0, disk_gb=0, pool_gb=1, list_fraction=0.3, cut_um=0.3, state_every_steps=300, pace=dict(beat_s=0.5, poll_s=1.0, lost_s=20.0), release=dict(stops_gpa=[0.1, 0.03], fold_steps=400, rest_steps=400,
                      free_mach=0.002, firm=0.3, mean_frames=2, softer=0.0), quiet=dict(load=9.0, load_mpa=900.0, drift=1.0))                    # too little room for the lists on purpose
             runs = {q["run"]: q for q in p["walk"]["runs"]}
-            p["walk"]["runs"] = [dict(runs["se_p1_never"], expect=kinds[3]), dict(runs["am_s101_c8_energy"], expect=kinds[4])]
+            p["walk"]["runs"] = [dict(runs["se_p1_energy"], expect=kinds[3]), dict(runs["se_p1_never"], run="se_p1_se", arm="se", damp=0.0, expect=kinds[3]), dict(runs["am_s101_c8_never"], expect=kinds[4])]
+            # in the tiny composite no SE touches SE: the arm that ties only them is tried on SE alone, and without damping: that one ends at its last stop
             for name in p["code"]["files"]:
                 (run / "code" / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / name, run / "code" / name)
@@ -264,26 +339,32 @@ class Tiny(unittest.TestCase):
             lane = go("lane", "1")
             log = "\n".join(f.read_text()[-1500:] for f in sorted((run / "out/logs").glob("*.log")))
             self.assertEqual(lane.returncode, 0, lane.stdout + lane.stderr + log)
-            for name in ("se_p1_never", "am_s101_c8_energy"):
+            for name in ("se_p1_energy", "se_p1_se", "am_s101_c8_never"):
                 q = json.loads((run / f"out/readings/{name}.json").read_text())
-                self.assertEqual([s["stop"] for s in q["stops"]], [100.0, 30.0, "free"])
+                n = 2 if name == "se_p1_se" else 3
+                self.assertEqual([s["stop"] for s in q["stops"]], [100.0, 30.0, "free"][:n])
                 rise = [s["rise_pct"] for s in q["stops"]]
                 self.assertTrue(0.0 < rise[0] < rise[-1] < 60.0, rise)
+                self.assertEqual([sorted(s["stretch_pct"]) for s in q["stops"]], [["SE", "inside"] if name.startswith("se") else ["AM", "SE", "inside"]] * n)
                 self.assertGreater(sum(q["start"]["contacts"].values()), 0)
                 self.assertGreater(q["ties"]["tied_points"], 0)
                 self.assertEqual(len(q["stops"][0]["side_in_mpa"]), 1 if name.startswith("se") else 2)
                 self.assertGreater(q["stops"][-1]["inner_pct"], q["start"]["inner_pct"])
-                self.assertEqual(len(list((run / "out/marks").glob(f"{name}.*.npz"))), 3)
-            self.assertEqual([f.name for f in (run / "out/beds").glob("*.npz")], [])                                   # the states are gone
+                self.assertEqual(len(list((run / "out/marks").glob(f"{name}.*.npz"))), n + 1)
+                flows = [s["flow"] for s in [q["start"], *q["stops"]]]
+                self.assertEqual([sorted(s) for s in flows], [["SE"] if name.startswith("se") else ["AM", "SE"]] * (n + 1))
+                self.assertGreater(flows[0]["SE"]["part_inside"], 0.02)
+                self.assertEqual({s["SE"]["f_z_inside"] >= 0.0 for s in flows}, {True})
+            self.assertEqual([f.name for f in (run / "out/beds").glob("*.npz")] + [f.name for f in (run / "out/flow").rglob("*")], [])            # the states are gone
             self.assertEqual({str(f): (f.stat().st_mtime_ns, f.stat().st_size) for f in top.rglob("*") if f.is_file() and m.RUN_FOLDER not in str(f)}, before)      # the old folders were only read
             told = go("status").stdout
-            self.assertIn("순수 전해질 p1 · 끝까지 붙음   되돌아옴 100 MPa", told)
+            self.assertIn("순수 전해질 p1 · 0.28 J/m²   안쪽 늘어남 100 MPa", told)
             self.assertIn("더 시작할 런이 없다", told)
             packed = go("pack", str(run / "r.tgz"))
             self.assertEqual(packed.returncode, 0, packed.stdout + packed.stderr)
             with tarfile.open(run / "r.tgz") as tf:
                 names = tf.getnames()
-            self.assertTrue({"out/readings/se_p1_never.json", "out/readings/am_s101_c8_energy.json", "MANIFEST.json"} <= set(names), names)
+            self.assertTrue({"out/readings/se_p1_energy.json", "out/readings/se_p1_se.json", "out/readings/am_s101_c8_never.json", "MANIFEST.json"} <= set(names), names)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 README.md beside this file says what is asked.  The beds are those of the seam check (docs/data/suyoung_3d_seam_20261228/seam.py): NCM 2 um + electrolyte 1 um, 4 x 4 um, held at 300 MPa.
 
   python small_bed.py ARM BED STATES OUT      ARM: none | energy | never | none_slow | none_undamped ...; BED: whole | low0; STATES: folder of the seam runs; OUT: a new folder
-  python small_bed.py read OUT                the table
+  python small_bed.py read OUT [STATES]       the table; with STATES: also how far the grains have moved apart (stretch of the runner, scripts/suyoung_3d_stage5_release_run.py)
 SEAM_CELLS as in the seam check (6 or 8 cells per electrolyte diameter)."""
 import json
 import os
@@ -19,6 +19,7 @@ SPEED = dict(fold_steps=3000, rest_steps=2000)                                  
 ARMS = {"none": {}, "energy": dict(bonds=dict(energy_j_m2=0.28)), "never": dict(bonds=dict(strength_gpa=1000.0)),
         "none_slow": dict(slow=2), "never_slow": dict(slow=2, bonds=dict(strength_gpa=1000.0)), "none_undamped": dict(damp=0.0), "strong": dict(bonds=dict(energy_j_m2=5.3)),
         "se_tied": dict(bonds=dict(strength_gpa=1000.0, kinds=("SE-SE",)), stops=(0.1, 0.05, 0.03, 0.01, 0.003))}       # electrolyte never parts from electrolyte, NCM parts from everything
+ARMS.update(se_tied_whole=dict(ARMS["se_tied"], slow=2), none_whole=dict(slow=2, stops=ARMS["se_tied"]["stops"]))     # for BED whole, twice as high: twice the steps are the same speed
 
 
 def run(arm, which, states, out):
@@ -45,8 +46,11 @@ def run(arm, which, states, out):
     return rec["exit_code"]
 
 
-def read(out):
+def read(out, states=None):
+    import seam
     import suyoung_3d_release_dev as R
+    import suyoung_3d_stage5_release_run as runner
+    pressed = seam.jammed() if states else None
     for f in sorted(Path(out).glob("*.json")):
         rec = json.loads(f.read_text())
         q = rec["parts"][-1]
@@ -54,18 +58,22 @@ def read(out):
         if not told.get("stops"):
             print(f.stem, rec["status"])
             continue
-        start = told["height_start_um"]
+        start, which = told["height_start_um"], f.stem.split("_")[0]
         print(f"{f.stem}: {rec['status']}, held at {start:.4f} um")
+        if states:
+            bed, at = pressed if which == "whole" else seam.part_of(pressed, seam.chosen(seam.places(pressed), which)), seam.load(seam.last_state(states, which, "hold"))
         for s in R.stops_of(frames, start):
             am, se = s["axial_in"][:2], s["side_in"][:2]
             print(f"  {1e3 * s['lid_gpa']:7.2f} MPa (floor {1e3 * s['floor_gpa']:6.2f}, inside {1e3 * s['inside_gpa']:6.2f}): rise {s['rise_pct']:.3f} %, side {1e3 * s['side_gpa']:6.1f} MPa; "
                   f"axial / side stress in NCM {1e3 * am[0]:6.1f} / {1e3 * se[0]:6.1f}, in SE {1e3 * am[1]:6.1f} / {1e3 * se[1]:6.1f}" + (f"; tied {[round(b, 2) for b in s['bonds_um2']]} um2" if s["bonds_um2"] else ""))
+        for g in sorted(f.parent.glob(f"{f.stem}.part*.state_end_*.npz"), key=lambda q: q.stat().st_mtime) if states else []:
+            print(f"  {g.name.split('.state_end_')[1][:-4]:12s} grains apart by " + ", ".join(f"{k} {v:.2f} %" for k, v in runner.stretch(bed, at["x"], seam.load(g)["x"], float(at["host"][0])).items()))
         print(f"  lid free: rise {told['rise_free_pct'] if told['rise_free_pct'] is None else round(told['rise_free_pct'], 3)} %; opened in {told['opened_steps'] + told['steps_unload']} steps")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "read":
-        read(sys.argv[2])
+    if len(sys.argv) in (3, 4) and sys.argv[1] == "read":
+        read(*sys.argv[2:])
     elif len(sys.argv) == 5 and sys.argv[1] in ARMS:
         Path(sys.argv[4]).mkdir(parents=True, exist_ok=True)
         sys.exit(run(*sys.argv[1:]))

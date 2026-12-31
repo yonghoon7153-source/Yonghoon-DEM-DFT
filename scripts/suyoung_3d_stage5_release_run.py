@@ -14,8 +14,9 @@ What is different:
   source      nothing is pressed here.  A run begins with the state at the end of the hold of a run of stage 3 or 4, in the folder of that stage on the same cluster.  That folder is only read.  The
               state has to be the one that the reading of that run names (size, sha256), the bed the one of that state (the engine compares)
   press       opens the bed by the program of the plan; at every stop the engine leaves a state
-  reading     of every stop: loads, height, porosity inside, stress in each material, contacts (suyoung_3d_contact_area.py); against the same reading of the state it began with.  The states then go,
-              the surface points stay (out/marks): every later question about contacts can be asked there
+  reading     of every stop: loads, height, how far the grains have moved apart (stretch), porosity inside, stress in each material, contacts (suyoung_3d_contact_area.py), how well ions and electrons get through (suyoung_3d_transport.py,
+              each state in a process of its own); against the same reading of the state it began with.  The states then go, the surface points stay (out/marks): every later question about
+              contacts can be asked there
   door        behind the door of stage 3: the tool has never opened a bed on a card.  Before the first one it has to give there the answers that are known (on_card.py of its folder, the lines of its
               tests); once for a run folder and a plan.  A wrong number: nothing is opened
 
@@ -27,6 +28,7 @@ import math
 from pathlib import Path
 import re
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -34,7 +36,7 @@ import sys
 import suyoung_3d_stage3_run as s3
 
 ENDINGS = dict(READ="다 읽음", HOLD="보류")
-ARMS = dict(none="붙음 없음", energy="0.28 J/m²", never="끝까지 붙음")
+ARMS = dict(none="붙음 없음", energy="0.28 J/m²", se="전해질끼리만 붙음", never="끝까지 붙음")
 BEDS_OF = {3: "순수 전해질", 4: "복합"}
 FREE = "free"
 
@@ -174,7 +176,8 @@ def press(run):
         print(f"room: colours {colours}, lists {lists:g}, {layers} of {bed.nz} layers")
         print(s3.ENGINE_STARTS, flush=True)
         eng.start(p["arch"], p["threads"], p["pool_gb"])
-        program = R.ReleaseProgram(**dict(p["release"], fold_steps=spec["slower"] * p["release"]["fold_steps"], rest_steps=spec["slower"] * p["release"]["rest_steps"], free_mach=p["release"]["free_mach"] / spec["slower"]))
+        program = R.ReleaseProgram(**dict(p["release"], fold_steps=spec["slower"] * p["release"]["fold_steps"], rest_steps=spec["slower"] * p["release"]["rest_steps"], free_mach=p["release"]["free_mach"] / spec["slower"],
+                                             to_free=spec["damp"] > 0.0))             # without damping the bed keeps trembling at the lid: such a run ends at its last stop
         try:
             got = R.run_bed(here, s3.BEDS, name=name, release=program, bonds=bonds, **{k: was[k] for k in ("target_gpa", "platen_mach", "slow_at", "slow_factor", "servo_kp", "hold_steps", "damp_hold")},
                             damp_unload=spec["damp"], stop_after="unload", max_unload_steps=p["max_free_steps"], state_every_steps=p["state_every_steps"],
@@ -199,33 +202,83 @@ def press(run):
     return 0
 
 
-def contacts_of(bed, mx, z_lid):
-    """What suyoung_3d_contact_area says of one state, without its long lists."""
+def contacts_of(bed, mx, z_lid, file):
+    """What suyoung_3d_contact_area says of one state, without its long lists.  file: what this reader and the next one ask for goes there."""
+    import numpy as np
     import suyoung_3d_contact_area as area
-    q = area.of_engine(bed, mx, z_lid)
-    return {k: q[k] for k in ("contacts", "area_um2", "surface_um2", "coverage", "normals", "centres", "deep_points", "floor_um", "lid_um")}
+    _, given = area.balls_of(bed, mx, z_lid)
+    np.savez(file, **given)
+    q = area.read(**given)
+    return dict({k: q[k] for k in ("contacts", "area_um2", "surface_um2", "coverage", "normals", "centres", "deep_points")}, floor_um=given["floor_um"], lid_um=given["lid_um"])
+
+
+def flow(p, file, target):
+    """How well ions (SE) and electrons (AM) get through one state, from what contacts_of has left in the file.  Runs in a process of its own, without a card."""
+    import numpy as np
+    import suyoung_3d_transport as T
+    with np.load(file, allow_pickle=False) as q:
+        given = {k: q[k] if q[k].ndim else float(q[k]) for k in q.files}
+    out = {}
+    for kind, voxel in p["flow"]["voxel_um"].items():
+        r = T.read(**given, voxel=voxel / given["cell_um"], axes="xyz", carriers=(kind,))["carriers"][kind]
+        if r["answers"]:
+            out[kind] = dict({k: r["answers"][0][k] for k in ("f_z_inside", "f_z", "f_z_inner", "f_x", "f_y")}, part=r["part"], part_inside=r["part_inside"], connected=r["connected"])
+    s3.write(Path(target), out)
+    return 0
+
+
+def flows(p, files):
+    """{name: what flow() says} of the files of contacts_of, so many processes at a time.  One that gives no answer does not cost the others theirs: it can be asked again from out/marks."""
+    todo, going, out = dict(files), {}, {}
+    while todo or going:
+        while todo and len(going) < p["flow"]["at_once"]:
+            name, f = next(iter(todo.items()))
+            del todo[name]
+            going[name] = (f, subprocess.Popen([sys.executable, "-B", str(s3.RUN / "s3_run.py"), "flow", str(f), str(f.with_suffix(".json"))], cwd=s3.RUN, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+        name, (f, child) = next(iter(going.items()))
+        said = child.communicate()[0]
+        del going[name]
+        out[name] = s3.read(f.with_suffix(".json")) if child.returncode == 0 else dict(not_read=(said.strip().splitlines() or [f"exit code {child.returncode}"])[-1][:300])
+    return out
+
+
+def stretch(bed, x0, x1, z_lid0):
+    """How far a bed has been drawn out between two states, per cent of its height: the slope of the rise of its grains over the height at which they stood (their centres, every grain counts
+    the same; None: fewer than three).  inside: grains that stood in the middle half; SE, AM: all of one kind.  The height of the lid says more than this: SE that nothing ties to floor and lid
+    draws back from them while AM still holds them apart, and a thick electrode has no such ends."""
+    import numpy as np
+    n = len(bed.body_material)
+    many = np.bincount(bed.body, minlength=n)
+    z, up = (np.bincount(bed.body, q[:, 2].astype(float), n) / many for q in (x0, x1))
+    up, at = up - z, (z - bed.z_floor) / (z_lid0 - bed.z_floor)
+    of = lambda m: float(100.0 * np.polyfit(z[m], up[m], 1)[0]) if m.sum() > 2 else None
+    kind = np.asarray(bed.body_material)
+    return dict(inside=of((at > 0.25) & (at < 0.75)), **{q.name: of(kind == i) for i, q in enumerate(bed.materials)})
 
 
 def reading(R, p, spec, name, bed, start):
-    """Every stop of a run whose lid is free.  start: the state it began with."""
+    """Every stop of a run that is over, the last of them the lid that has come free (if it was to).  start: the state it began with."""
     import numpy as np
     rec = s3.receipt_of(name)
     last, um = rec["parts"][-1], bed.lx_um
     told, frames, vol = last["schedule"], s3.frames_of(name), bed.body_pvol[bed.body] * um ** 3
     inner = lambda x, high: s3.porosities((x[:, 2].astype(float) - bed.z_floor) * um, vol, high, um, p["cut_um"])["inner_pct"]
     begin = (start["z_lid"] - bed.z_floor) * um
-    base = dict(height_um=begin, inner_pct=inner(start["x"], begin), **contacts_of(bed, start["mx"], start["z_lid"]))
     means, stops, bad = R.stops_of(frames, begin), [], []
-    marks = s3.OUT / "marks"
+    marks, asks = s3.OUT / "marks", s3.OUT / "flow" / name
     marks.mkdir(parents=True, exist_ok=True)
-    for i, asked in enumerate(p["release"]["stops_gpa"] + [FREE]):
+    shutil.rmtree(asks, ignore_errors=True)
+    asks.mkdir(parents=True)
+    np.savez(marks / f"{name}.start.npz", mx=start["mx"].astype(np.float32), z_lid=start["z_lid"], label=p["label"])
+    base = dict(height_um=begin, inner_pct=inner(start["x"], begin), **contacts_of(bed, start["mx"], start["z_lid"], asks / "start.npz"))
+    for i, asked in enumerate(p["release"]["stops_gpa"] + ([] if told["height_free_um"] is None else [FREE])):
         what = "end_unload" if asked == FREE else f"end_stop_{1e3 * asked:g}MPa"
         f = next(q for q in s3.files_of(name) if q.name.endswith(f".state_{what}.npz"))
         with np.load(f, allow_pickle=False) as st:
             x, mx, z_lid = st["x"], st["mx"], float(st["host"][0])
         np.savez(marks / f"{name}.{what}.npz", mx=mx.astype(np.float32), z_lid=z_lid, label=p["label"])
         high = told["height_free_um"] if asked == FREE else (z_lid - bed.z_floor) * um
-        q = dict(stop=asked if asked == FREE else 1e3 * asked, height_um=high, rise_pct=100.0 * (high / begin - 1.0), inner_pct=inner(x, high), **contacts_of(bed, mx, z_lid))
+        q = dict(stop=asked if asked == FREE else 1e3 * asked, height_um=high, rise_pct=100.0 * (high / begin - 1.0), stretch_pct=stretch(bed, start["x"], x, start["z_lid"]), inner_pct=inner(x, high), **contacts_of(bed, mx, z_lid, asks / f"{i}.npz"))
         if asked == FREE:
             end = [r for r in frames if r["phase"] == "unload"][-20:]
             mean = lambda k: np.mean([r[k] for r in end], axis=0)
@@ -239,6 +292,11 @@ def reading(R, p, spec, name, bed, start):
             if not quiet:
                 bad.append(f"{1e3 * asked:g} MPa: lid {1e3 * one['p_mean_gpa']:.2f} MPa, moved {1e3 * one['drift_um']:.2f} nm")
         stops.append(q)
+    said = flows(p, {k: asks / f"{k}.npz" for k in ["start", *range(len(stops))]})
+    for k, q in enumerate(stops):
+        q["flow"] = said[k]
+    base["flow"] = said["start"]
+    shutil.rmtree(asks, ignore_errors=True)
     way = [[r["steps"], r["p_lid_gpa"], r["p_floor_gpa"], r["p_inside_gpa"], r["lid_height_um"]] for r in frames if r["phase"] == "unload"][::5]
     return dict(label=p["label"], physics_result=False, run=spec["run"], spec=spec, engine_name=name, plan_sha256=s3.sha256(s3.RUN / "plan.json"), engine_sha256=last["settings"]["code_sha256"],
                 tool_sha256=last["settings"]["release_code_sha256"], ties=last["settings"]["bonds"], damping_per_step=last["damping_per_step"]["unload"], fast_math=last.get("fast_math"), steps=last["last_step"], opened_steps=told["opened_steps"],
@@ -260,13 +318,20 @@ def more_room(message, rec):
 
 # --- what the screen says ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+def passes(got, at, kind="SE"):
+    """How well the inside conducts at a stop, against the end of the hold; None where there is no answer."""
+    a, b = ((q.get("flow") or {}).get(kind, {}).get("f_z_inside") for q in (at, got["start"]))
+    return a / b if a is not None and b else None
+
+
 def table_words(p, w):
     out = []
     for q in p["walk"]["runs"]:
         got = s3.reading_of(q["run"])
         if got is not None:
             at = lambda v: "떨어질 때" if v["stop"] == FREE else f"{v['stop']:g} MPa"
-            out.append(f"  {named(q['run'])}   되돌아옴 " + " · ".join(f"{at(v)} {v['rise_pct']:.2f}" for v in got["stops"]) + f" %  · 안쪽 기공 {got['start']['inner_pct']:.1f} → {got['inner_pct']:.1f} %"
+            out.append(f"  {named(q['run'])}   안쪽 늘어남 " + " · ".join(f"{at(v)} {v['stretch_pct']['inside']:.2f}" for v in got["stops"]) + f" %  · 뚜껑 높이 {got['stops'][-1]['rise_pct']:+.2f} %  · 안쪽 기공 {got['start']['inner_pct']:.1f} → {got['inner_pct']:.1f} %"
+                       + "".join(f" · 이온 {passes(got, v):.2f} 배 ({at(v)})" for v in got["stops"] if v["stop"] == 50.0 and passes(got, v) is not None)
                        + ("" if not got["not_quiet"] else f"  ⚠ 조용하지 않은 멈춤 {len(got['not_quiet'])} 개"))
     return out
 
@@ -279,7 +344,7 @@ def meaning(p, w):
     for arm in ("never", "none"):
         got = [s3.reading_of(q["run"]) for q in p["walk"]["runs"] if q["from"][0] == 3 and q["arm"] == arm and q["slower"] == 1]
         if got and all(got):
-            ends[arm] = sum(q["stops"][-1]["rise_pct"] for q in got) / len(got)
+            ends[arm] = sum(q["stops"][-1]["stretch_pct"]["inside"] for q in got) / len(got)
     words, (low, high) = "", p["walk"]["measured_pct"]
     if len(ends) == 2:
         said = "감싼다" if ends["never"] <= high and ends["none"] >= low else "둘 다 작다" if ends["none"] < low else "둘 다 크다"
@@ -291,6 +356,8 @@ def meaning(p, w):
 def progress(p, spec):
     """(words, share done) of a run that is being opened, from its newest frame."""
     rec = s3.ledger(spec["run"])
+    if (s3.receipt_of(rec["engine_name"]) or {}).get("status") == "OK":
+        return "다 놓음 · 멈춤마다 접촉과 전도도를 읽는 중", 0.97
     f = sorted(s3.BEDS.glob(f"{rec['engine_name']}.part*.frames.jsonl"), key=lambda q: q.stat().st_mtime)
     line = s3.last_words(f[-1], 60000).rstrip("\n").rsplit("\n", 1)[-1] if f else ""
     try:
@@ -319,7 +386,7 @@ def status():
             print(f"도는 것: {named(q['run'])} — {words}" + (f"\n      ⚠ {quiet / 60:.0f} 분째 소식이 없다 — 그 잡이 큐에 없으면 다른 카드가 이어받는다" if quiet > p["pace"]["lost_s"] else ""))
     print("도는 것: 없음") if not running else None
     rows = table_words(p, w)
-    print("읽은 것 (유지 끝 높이에서 되돌아온 몫)" + ("" if rows else ": 아직 없음"))
+    print("읽은 것 (유지 끝에 견준 몫)" + ("" if rows else ": 아직 없음"))
     print("\n".join(rows)) if rows else None
     wait = [q for q in w["runs"] if q["run"] not in running]
     if w["ending"]:
@@ -405,4 +472,6 @@ def main(run, argv=None):
         bad = sources(s3.plan())
         print("\n".join(bad) if bad else "모두 있음")
         return 1 if bad else 0
+    if argv[:1] == ["flow"]:
+        return flow(s3.plan(), *argv[1:])
     return s3.main(argv)
