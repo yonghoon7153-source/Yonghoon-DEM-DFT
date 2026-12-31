@@ -1,0 +1,117 @@
+========================================================================
+A1. KNOWN-ANSWER SHAPES (engine point spacing 0.7 cells vs fine 0.35 cells)
+========================================================================
+
+[A1-0] Mesh.full area inflation factor (applied to flat contact triangles too!):
+  SE 6c       : n_pts=  231, mesh.full=1.01370 (+1.37%)
+  SE 8c       : n_pts=  411, mesh.full=1.00763 (+0.76%)
+  SE 12c      : n_pts=  924, mesh.full=1.00337 (+0.34%)
+  SE 14c      : n_pts= 1257, mesh.full=1.00249 (+0.25%)
+  AM 2um 6c   : n_pts=  924, mesh.full=1.00337 (+0.34%)
+  AM 3um 8c   : n_pts=14772, mesh.full=1.00021 (+0.02%)
+  AM 3um 12c  : n_pts=33237, mesh.full=1.00009 (+0.01%)
+
+[A1-1] Sphere pressed onto flat floor (R=0.5 um, 8c, gap=0 vs gap=-0.1c):
+  -- spacing = 0.7 cells (n_pts=411, mesh.full=1.0076) --
+    flat=   5%R (d= 2.5c) gap=0    : got=0.07884, flat_exact=0.07658 ( +2.95%), rim_exact=0.09608 (-17.94%)
+    flat=   5%R (d= 2.5c) gap=-0.1c: got=0.12745, flat_exact=0.07658 (+66.43%), rim_exact=0.13237 ( -3.72%)
+    flat=  10%R (d= 3.5c) gap=0    : got=0.14397, flat_exact=0.14923 ( -3.52%), rim_exact=0.16871 (-14.66%)
+    flat=  10%R (d= 3.5c) gap=-0.1c: got=0.19521, flat_exact=0.14923 (+30.81%), rim_exact=0.20302 ( -3.85%)
+    flat=  15%R (d= 4.2c) gap=0    : got=0.20551, flat_exact=0.21795 ( -5.71%), rim_exact=0.23741 (-13.44%)
+    flat=  15%R (d= 4.2c) gap=-0.1c: got=0.26337, flat_exact=0.21795 (+20.84%), rim_exact=0.26972 ( -2.36%)
+    flat=  20%R (d= 4.8c) gap=0    : got=0.27163, flat_exact=0.28274 ( -3.93%), rim_exact=0.30219 (-10.11%)
+    flat=  20%R (d= 4.8c) gap=-0.1c: got=0.32756, flat_exact=0.28274 (+15.85%), rim_exact=0.33250 ( -1.49%)
+    flat=  30%R (d= 5.7c) gap=0    : got=0.37733, flat_exact=0.40055 ( -5.80%), rim_exact=0.41994 (-10.15%)
+    flat=  30%R (d= 5.7c) gap=-0.1c: got=0.43325, flat_exact=0.40055 ( +8.16%), rim_exact=0.44623 ( -2.91%)
+  -- spacing = 0.35 cells (n_pts=1642, mesh.full=1.0019) --
+    flat=   5%R (d= 2.5c) gap=0    : got=0.09304, flat_exact=0.07658 (+21.50%), rim_exact=0.09608 ( -3.16%)
+    flat=   5%R (d= 2.5c) gap=-0.1c: got=0.13353, flat_exact=0.07658 (+74.38%), rim_exact=0.13237 ( +0.87%)
+    flat=  10%R (d= 3.5c) gap=0    : got=0.16317, flat_exact=0.14923 ( +9.34%), rim_exact=0.16871 ( -3.28%)
+    flat=  10%R (d= 3.5c) gap=-0.1c: got=0.20567, flat_exact=0.14923 (+37.83%), rim_exact=0.20302 ( +1.31%)
+    flat=  15%R (d= 4.2c) gap=0    : got=0.23138, flat_exact=0.21795 ( +6.16%), rim_exact=0.23741 ( -2.54%)
+    flat=  15%R (d= 4.2c) gap=-0.1c: got=0.27355, flat_exact=0.21795 (+25.51%), rim_exact=0.26972 ( +1.42%)
+    flat=  20%R (d= 4.8c) gap=0    : got=0.28934, flat_exact=0.28274 ( +2.33%), rim_exact=0.30219 ( -4.25%)
+    flat=  20%R (d= 4.8c) gap=-0.1c: got=0.33735, flat_exact=0.28274 (+19.31%), rim_exact=0.33250 ( +1.46%)
+    flat=  30%R (d= 5.7c) gap=0    : got=0.40781, flat_exact=0.40055 ( +1.81%), rim_exact=0.41994 ( -2.89%)
+    flat=  30%R (d= 5.7c) gap=-0.1c: got=0.45395, flat_exact=0.40055 (+13.33%), rim_exact=0.44623 ( +1.73%)
+
+[A1-2] Two flattened SE spheres (R=0.5 um, 8c, engine spacing=0.7c, gap=-0.1c):
+  -- grid 6c (n_pts=231) --
+    flat=   3%R (d= 1.5c): got=0.06228, flat=0.04642 (+34.18%), rim=0.08440 (-26.20%)
+    flat=   5%R (d= 1.9c): got=0.08901, flat=0.07658 (+16.23%), rim=0.11403 (-21.94%)
+    flat=  10%R (d= 2.6c): got=0.15118, flat=0.14923 ( +1.31%), rim=0.18535 (-18.43%)
+    flat=  15%R (d= 3.2c): got=0.21483, flat=0.21795 ( -1.43%), rim=0.25274 (-15.00%)
+    flat=  20%R (d= 3.6c): got=0.26962, flat=0.28274 ( -4.64%), rim=0.31620 (-14.73%)
+    flat=  30%R (d= 4.3c): got=0.38402, flat=0.40055 ( -4.13%), rim=0.43133 (-10.97%)
+  -- grid 8c (n_pts=411) --
+    flat=   3%R (d= 1.9c): got=0.06120, flat=0.04642 (+31.84%), rim=0.07500 (-18.40%)
+    flat=   5%R (d= 2.5c): got=0.08802, flat=0.07658 (+14.94%), rim=0.10476 (-15.98%)
+    flat=  10%R (d= 3.5c): got=0.15144, flat=0.14923 ( +1.48%), rim=0.17642 (-14.16%)
+    flat=  15%R (d= 4.2c): got=0.21748, flat=0.21795 ( -0.21%), rim=0.24415 (-10.92%)
+    flat=  20%R (d= 4.8c): got=0.28352, flat=0.28274 ( +0.28%), rim=0.30794 ( -7.93%)
+    flat=  30%R (d= 5.7c): got=0.39011, flat=0.40055 ( -2.61%), rim=0.42375 ( -7.94%)
+  -- grid 12c (n_pts=924) --
+    flat=   3%R (d= 2.9c): got=0.05909, flat=0.04642 (+27.31%), rim=0.06553 ( -9.83%)
+    flat=   5%R (d= 3.7c): got=0.08579, flat=0.07658 (+12.03%), rim=0.09543 (-10.10%)
+    flat=  10%R (d= 5.2c): got=0.15654, flat=0.14923 ( +4.90%), rim=0.16742 ( -6.50%)
+    flat=  15%R (d= 6.3c): got=0.21580, flat=0.21795 ( -0.98%), rim=0.23548 ( -8.36%)
+    flat=  20%R (d= 7.2c): got=0.28300, flat=0.28274 ( +0.09%), rim=0.29962 ( -5.55%)
+    flat=  30%R (d= 8.6c): got=0.40266, flat=0.40055 ( +0.53%), rim=0.41610 ( -3.23%)
+
+[A1-3] Very shallow contacts (two SE spheres, 8c, gap=0 vs gap=-0.1c, touch=0 vs 0.05):
+    flat=  1%R (d=1.13c) gap=+0.0c: contacts=1, got=0.01098, flat=0.01563 (ratio=0.703)
+    flat=  1%R (d=1.13c) gap=-0.1c: contacts=1, got=0.03362, flat=0.01563 (ratio=2.151)
+    flat=  2%R (d=1.59c) gap=+0.0c: contacts=1, got=0.02233, flat=0.03110 (ratio=0.718)
+    flat=  2%R (d=1.59c) gap=-0.1c: contacts=1, got=0.04790, flat=0.03110 (ratio=1.540)
+    flat=  4%R (d=2.24c) gap=+0.0c: contacts=1, got=0.04525, flat=0.06158 (ratio=0.735)
+    flat=  4%R (d=2.24c) gap=-0.1c: contacts=1, got=0.07425, flat=0.06158 (ratio=1.206)
+    flat=  6%R (d=2.73c) gap=+0.0c: contacts=1, got=0.06646, flat=0.09142 (ratio=0.727)
+    flat=  6%R (d=2.73c) gap=-0.1c: contacts=1, got=0.10267, flat=0.09142 (ratio=1.123)
+    flat=  8%R (d=3.14c) gap=+0.0c: contacts=1, got=0.09550, flat=0.12064 (ratio=0.792)
+    flat=  8%R (d=3.14c) gap=-0.1c: contacts=1, got=0.12867, flat=0.12064 (ratio=1.067)
+
+[A1-4] 3-grain corner / triple junction (whole-triangle single-partner assignment test):
+  sp=0.7 symmetric (-0.1c all)             : A01=0.3043 (ex=0.3161,  -3.7%), A02=0.3075 (ex=0.3161,  -2.7%), A12=0.3110 (ex=0.3161,  -1.6%), mixed_tri_g0=31
+  sp=0.7 asymmetric (0-1:-0.2c, 0-2:+0.02c): A01=0.3332 (ex=0.2992, +11.4%), A02=0.2531 (ex=0.3345, -24.3%), A12=0.3151 (ex=0.3199,  -1.5%), mixed_tri_g0=30
+  sp=0.35 symmetric (-0.1c all)             : A01=0.3331 (ex=0.3161,  +5.4%), A02=0.3323 (ex=0.3161,  +5.1%), A12=0.3308 (ex=0.3161,  +4.7%), mixed_tri_g0=58
+  sp=0.35 asymmetric (0-1:-0.2c, 0-2:+0.02c): A01=0.3474 (ex=0.2992, +16.1%), A02=0.2974 (ex=0.3345, -11.1%), A12=0.3391 (ex=0.3199,  +6.0%), mixed_tri_g0=58
+
+[A1-5] Touch threshold sweep (0.00, 0.03, 0.04, 0.05, 0.07, 0.10 cells) on BOTH real small beds:
+  --- bed_held_300MPa.npz (lid=9.2898 um, cell=0.16667 um) ---
+    touch=0.00c (  0.0 nm): cov=13.428% (-18.43%), AM-SE=27.170 (-17.58%), SE-SE=17.832 (-16.69%), AM-AM=1.621, n_SESE=179
+    touch=0.03c (  5.0 nm): cov=15.268% ( -7.26%), AM-SE=30.708 ( -6.85%), SE-SE=19.990 ( -6.61%), AM-AM=2.053, n_SESE=183
+    touch=0.04c (  6.7 nm): cov=15.868% ( -3.61%), AM-SE=31.847 ( -3.40%), SE-SE=20.699 ( -3.30%), AM-AM=2.199, n_SESE=183
+    touch=0.05c (  8.3 nm): cov=16.462% ( +0.00%), AM-SE=32.967 ( +0.00%), SE-SE=21.404 ( +0.00%), AM-AM=2.343, n_SESE=183
+    touch=0.07c ( 11.7 nm): cov=17.642% ( +7.17%), AM-SE=35.172 ( +6.69%), SE-SE=22.819 ( +6.61%), AM-AM=2.632, n_SESE=184
+    touch=0.10c ( 16.7 nm): cov=19.394% (+17.81%), AM-SE=38.394 (+16.46%), SE-SE=24.930 (+16.47%), AM-AM=3.060, n_SESE=185
+  --- bed_opened_50MPa_nothing_tied.npz (lid=9.4967 um, cell=0.16667 um) ---
+    touch=0.00c (  0.0 nm): cov=11.235% (-20.87%), AM-SE=22.776 (-20.67%), SE-SE=15.739 (-18.13%), AM-AM=0.955, n_SESE=175
+    touch=0.03c (  5.0 nm): cov=13.017% ( -8.32%), AM-SE=26.373 ( -8.14%), SE-SE=17.833 ( -7.23%), AM-AM=1.290, n_SESE=180
+    touch=0.04c (  6.7 nm): cov=13.610% ( -4.14%), AM-SE=27.552 ( -4.03%), SE-SE=18.529 ( -3.61%), AM-AM=1.399, n_SESE=181
+    touch=0.05c (  8.3 nm): cov=14.199% ( +0.00%), AM-SE=28.710 ( +0.00%), SE-SE=19.223 ( +0.00%), AM-AM=1.511, n_SESE=181
+    touch=0.07c ( 11.7 nm): cov=15.373% ( +8.27%), AM-SE=31.012 ( +8.02%), SE-SE=20.595 ( +7.14%), AM-AM=1.749, n_SESE=184
+    touch=0.10c ( 16.7 nm): cov=17.103% (+20.45%), AM-SE=34.324 (+19.55%), SE-SE=22.647 (+17.81%), AM-AM=2.120, n_SESE=186
+
+========================================================================
+A2. brought_back (STRAY = 1.5 cells) ADVERSARIAL COUNTEREXAMPLES
+========================================================================
+
+[A2-1] Actual neighbour-median deviations on the two real small beds:
+  bed_held_300MPa.npz: n_pts=36729, p99=0.451c, p99.9=0.527c, max=0.956c, >1.5c count=0 (values: [])
+  bed_opened_50MPa_nothing_tied.npz: n_pts=36729, p99=0.454c, p99.9=0.578c, max=3.961c, >1.5c count=10 (values: [1.91 2.09 2.58 2.69 3.12 3.41 3.45 3.61 3.64 3.96])
+
+[A2-2] Counterexample 1: Legitimate extruded / sharply deformed SE grain triggers brought_back!
+  grid= 8c (cell=0.1250 um), bulge=0.40 um: max_dev=1.13c, moved=0 pts (legitimate smooth surface!)
+  grid=12c (cell=0.0833 um), bulge=0.40 um: max_dev=1.02c, moved=0 pts (legitimate smooth surface!)
+  grid=14c (cell=0.0714 um), bulge=0.40 um: max_dev=0.90c, moved=0 pts (legitimate smooth surface!)
+
+[A2-3] Counterexample 2: brought_back ERASES a real contact on an extruded tip touching a neighbour!
+  Protrusion contact (12c): WITHOUT brought_back -> contacts=1, area=0.00467 um2
+                            WITH    brought_back -> left_behind=0, contacts=1, area=0.00467 um2
+
+[A2-4] Counterexample 3: brought_back CREATES a FAKE contact (stray point on a concave dent pulled across chord into neighbour)!
+  Concave pocket (true gap=0.42c, NO contact): clean -> left_behind=0, AM-SE contacts=0, area=0.00000, cov=0.000%
+  After 15 pocket points stray & brought_back: stray -> left_behind=18, AM-SE contacts=1, area=0.36521, cov=0.000% (FAKE CONTACT CREATED!)
+
+[A2-5] Double-call check (suyoung_3d_stage4_areas.py calls A.surfaces() AND THEN A.read() calls A.surfaces() again!):
+  1st A.surfaces() left_behind=18, 2nd A.surfaces() on repaired points left_behind=14

@@ -1,0 +1,69 @@
+========================================================================
+A5 HOLD #3: CAN A CONVERGED `along()` SOLVE RETURN A SILENTLY WRONG f_x?
+========================================================================
+  Direct LU exact f_x = 0.00816993
+
+  [Test 1] Watching recursive `left` vs TRUE `b - A x` residual and `f_x` error:
+    b_d=1e-16 s0=0.0e+00: st=   44 rec_left=7.71e-09 true_left=7.71e-09 ACC=True  max|x|=4.69e-01 f_x=0.008170 (err=   -0.00%) f_E=0.008170
+    b_d=1e-16 s0=1.5e-09: st=20000 rec_left=1.52e-02 true_left=1.52e-02 ACC=False max|x|=5.22e+04 f_x=0.008830 (err=   +8.08%) f_E=0.008183
+    b_d=1e-16 s0=1.0e-08: st=20000 rec_left=6.80e-05 true_left=6.80e-05 ACC=False max|x|=8.77e+03 f_x=0.008173 (err=   +0.03%) f_E=0.008170
+    b_d=1e-15 s0=0.0e+00: st=   44 rec_left=7.72e-09 true_left=7.72e-09 ACC=True  max|x|=4.69e-01 f_x=0.008170 (err=   -0.00%) f_E=0.008170
+    b_d=1e-15 s0=1.5e-09: st=20000 rec_left=1.60e+00 true_left=1.60e+00 ACC=False max|x|=5.42e+06 f_x=0.000000 (err= -100.00%) f_E=0.050647
+    b_d=1e-15 s0=1.0e-08: st=20000 rec_left=2.91e-01 true_left=2.91e-01 ACC=False max|x|=1.95e+06 f_x=0.014574 (err=  +78.38%) f_E=0.012836
+    b_d=1e-15 s0=3.0e-07: st=20000 rec_left=1.77e+00 true_left=1.77e+00 ACC=False max|x|=1.65e+07 f_x=0.000000 (err= -100.00%) f_E=0.237582
+    b_d=5e-15 s0=0.0e+00: st=   44 rec_left=8.05e-09 true_left=8.05e-09 ACC=True  max|x|=4.69e-01 f_x=0.008170 (err=   -0.00%) f_E=0.008170
+    b_d=5e-15 s0=1.5e-09: st=20000 rec_left=4.36e+00 true_left=4.36e+00 ACC=False max|x|=3.00e+07 f_x=0.007321 (err=  -10.39%) f_E=0.561313
+    b_d=5e-15 s0=1.0e-08: st=20000 rec_left=1.61e-02 true_left=1.61e-02 ACC=False max|x|=3.77e+06 f_x=0.008170 (err=   -0.00%) f_E=0.008175
+    b_d=5e-15 s0=3.0e-07: st=20000 rec_left=2.06e+01 true_left=2.06e+01 ACC=False max|x|=3.04e+06 f_x=0.005957 (err=  -27.09%) f_E=2.708737
+    b_d=1e-14 s0=0.0e+00: st=   44 rec_left=9.32e-09 true_left=9.32e-09 ACC=True  max|x|=4.69e-01 f_x=0.008170 (err=   -0.00%) f_E=0.008170
+    b_d=1e-14 s0=1.5e-09: st=20000 rec_left=4.76e+01 true_left=4.76e+01 ACC=False max|x|=9.03e+07 f_x=0.007630 (err=   -6.61%) f_E=18.360408
+    b_d=1e-14 s0=1.0e-08: st=20000 rec_left=8.25e-01 true_left=8.25e-01 ACC=False max|x|=2.79e+06 f_x=0.056115 (err= +586.85%) f_E=0.030782
+    b_d=1e-14 s0=3.0e-07: st=20000 rec_left=9.73e+00 true_left=9.73e+00 ACC=False max|x|=4.22e+07 f_x=0.099362 (err=+1116.19%) f_E=1.669688
+    b_d=1e-13 s0=0.0e+00: st=20000 rec_left=6.90e+00 true_left=6.90e+00 ACC=False max|x|=4.57e+07 f_x=0.000000 (err= -100.00%) f_E=0.736413
+    b_d=1e-13 s0=1.5e-09: st=20000 rec_left=3.25e-01 true_left=3.25e-01 ACC=False max|x|=4.93e+07 f_x=0.000000 (err= -100.00%) f_E=0.014603
+    b_d=1e-13 s0=1.0e-08: st=20000 rec_left=5.56e+01 true_left=5.56e+01 ACC=False max|x|=2.68e+08 f_x=0.000000 (err= -100.00%) f_E=126.235139
+    b_d=1e-13 s0=3.0e-07: st=20000 rec_left=1.26e-01 true_left=1.26e-01 ACC=False max|x|=3.09e+07 f_x=0.050130 (err= +513.59%) f_E=0.015545
+
+  [Test 2] Measuring NATURAL float64 `sum(b)` and `small.sum(1)` on 200x200x100 (4M voxel) periodic mesh (ZERO synthetic noise!):
+    4M vox natural sum(b) = +0.000e+00, ||b||_2 = 1.499e+00, per-voxel avg drift = 0.000e+00
+
+  [Test 3] Triggering SILENT WRONG CONVERGENCE (`ACC=True`, `rec_left < 1e-8`, YET `f_x` OFF BY >10%!) via recursive residual drift:
+    s_piv=2.0e-09 b_d=1e-15: st=20000 rec_left=1.58e-02 true_left=1.58e-02 max|x|=3.60e+05 f_err=+30.44%
+    s_piv=2.0e-09 b_d=1e-14: st=20000 rec_left=7.76e+00 true_left=7.76e+00 max|x|=1.82e+07 f_err=-100.00%
+    s_piv=2.0e-09 b_d=1e-13: st=20000 rec_left=9.91e-02 true_left=9.91e-02 max|x|=2.61e+07 f_err=+76.23%
+
+  [Test 3B] Mixed-sign roundoff with sum > +1e-9*dmax (`FALSE_TIED=True`) AND near-zero eigenvalue in `small`!
+    c12=2.002815e-02, s_sum=7.504e-10, a_crit=sqrt(c12*s_sum)=3.877e-06 (smaller than Stage-4 roundoff 3e-7!!)
+    a=0.5000*a_crit (min_ev=+2.81e-10, tied=[True, True]): st=   44 rec_left=7.71e-09 true_left=7.71e-09 ACC=True  max|x|=4.69e-01 f_err=   -0.00%
+    a=0.9900*a_crit (min_ev=+7.54e-12, tied=[True, True]): st=20000 rec_left=8.35e-02 true_left=8.35e-02 ACC=False max|x|=3.29e+05 f_err=  +15.68%
+    a=0.9999*a_crit (min_ev=+1.47e-13, tied=[True, True]): st=20000 rec_left=1.76e-02 true_left=1.76e-02 ACC=False max|x|=5.54e+05 f_err=  +58.14%
+    a=1.0001*a_crit (min_ev=-2.96e-15, tied=[True, True]): st=20000 rec_left=5.13e-03 true_left=5.13e-03 ACC=False max|x|=2.18e+05 f_err=   -4.87%
+    a=1.0100*a_crit (min_ev=-7.47e-12, tied=[True, True]): st=20000 rec_left=3.00e-01 true_left=3.00e-01 ACC=False max|x|=7.57e+06 f_err= -100.00%
+    a=1.5000*a_crit (min_ev=-4.69e-10, tied=[True, True]): st=   49 rec_left=8.25e-09 true_left=8.25e-09 ACC=True  max|x|=4.69e-01 f_err=   -0.00%
+    a=3.0000*a_crit (min_ev=-3.00e-09, tied=[True, True]): st=   47 rec_left=7.50e-09 true_left=7.50e-09 ACC=True  max|x|=4.69e-01 f_err=   -0.00%
+
+========================================================================
+A3 REAL-BED `with_rims` ACTIVATION RATE (bed_held_300MPa & bed_opened_50MPa)
+========================================================================
+  bed_held_300 SE: open_inter=4315, shut_inter=1224, open_inter_with_rim>0=1290 (29.9%), all_open_with_rim>0=4160
+     f_z(RIM)=0.05295 vs f_z(noRIM)=0.04860 (+8.94%) | f_z_in(RIM)=0.05662 vs noRIM=0.05228 (+8.31%)
+  bed_held_300 AM: open_inter=511, shut_inter=312, open_inter_with_rim>0=206 (40.3%), all_open_with_rim>0=706
+     f_z(RIM)=0.03766 vs f_z(noRIM)=0.03310 (+13.78%) | f_z_in(RIM)=0.09229 vs noRIM=0.08434 (+9.43%)
+  bed_opened_5 SE: open_inter=3923, shut_inter=1261, open_inter_with_rim>0=1214 (30.9%), all_open_with_rim>0=3985
+     f_z(RIM)=0.04752 vs f_z(noRIM)=0.04237 (+12.13%) | f_z_in(RIM)=0.05498 vs noRIM=0.05069 (+8.45%)
+  bed_opened_5 AM: open_inter=342, shut_inter=292, open_inter_with_rim>0=151 (44.2%), all_open_with_rim>0=535
+     f_z(RIM)=0.00000 vs f_z(noRIM)=0.00000 (+0.00%) | f_z_in(RIM)=0.06519 vs noRIM=0.05693 (+14.50%)
+
+========================================================================
+A1 ISOLATION: PAIR (0, 2) WITH vs WITHOUT 3RD GRAIN AT TRIPLE JUNCTION
+========================================================================
+  sp=0.7 touch=0.00: A02(alone)=0.2267 -> A02(with g1)=0.2237 (PURE STEAL= -1.34%) | A01(alone)=0.3050 -> A01(with g2)=0.3176 ( +4.15%)
+  sp=0.7 touch=0.05: A02(alone)=0.2855 -> A02(with g1)=0.2671 (PURE STEAL= -6.45%) | A01(alone)=0.3222 -> A01(with g2)=0.3337 ( +3.57%)
+  sp=0.35 touch=0.00: A02(alone)=0.2935 -> A02(with g1)=0.2856 (PURE STEAL= -2.70%) | A01(alone)=0.3314 -> A01(with g2)=0.3357 ( +1.31%)
+  sp=0.35 touch=0.05: A02(alone)=0.3254 -> A02(with g1)=0.3084 (PURE STEAL= -5.21%) | A01(alone)=0.3451 -> A01(with g2)=0.3460 ( +0.24%)
+
+========================================================================
+A2 LEGITIMATE EXTRUSION / SHARP WEDGE CONTACT ERASURE (12c, STRAY=1.5c)
+========================================================================
+  Extruded SE tip (apex +1.7c above ring1): WITHOUT brought_back -> contacts=1, area=0.00044 um2
+                                            WITH    brought_back -> left_behind=1, contacts=0, area=0.00000 um2 (CONTACT ERASED!)

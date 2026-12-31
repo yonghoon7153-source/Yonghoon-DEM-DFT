@@ -1,0 +1,62 @@
+========================================================================
+A5 SURGICAL: EXACT REPRODUCTION OF 4e4 BLOW-UP & 2.5e-3 STALL + HOLD #3
+========================================================================
+  REAL bed_held SE gb=0.0: n_vox=82076, zero_d=0, vox_comp=1, gr_comp=1, split_grains=0, comp_sum_max=+9.22e-12 (thresh=9.21e-10), any_tied=False, steps=124, left=9.89e-09, f_x=0.067678
+  REAL bed_held SE gb=1.5: n_vox=82076, zero_d=0, vox_comp=1, gr_comp=1, split_grains=0, comp_sum_max=+2.94e-12 (thresh=5.12e-10), any_tied=False, steps=121, left=9.11e-09, f_x=0.012416
+  REAL bed_held AM gb=0.0: n_vox=113880, zero_d=0, vox_comp=1, gr_comp=1, split_grains=0, comp_sum_max=+2.88e-11 (thresh=8.29e-10), any_tied=False, steps=164, left=9.97e-09, f_x=0.028423
+  REAL bed_held AM gb=1.5: n_vox=113880, zero_d=0, vox_comp=1, gr_comp=1, split_grains=0, comp_sum_max=+4.49e-12 (thresh=5.12e-10), any_tied=False, steps=142, left=9.67e-09, f_x=0.004773
+
+[A5-S2] Testing REAL bed_held SE & AM `along()` matrices under Stage-4 `small` roundoff (tied=True & indefinite small):
+  REAL SE (95 gr) | tiny +2e-9*dmax (tied=True)           : tied=1/1 min_ev=+1.95e-11 min_rz=+3.23e-16 steps= 124 left=9.89e-09 max|x|=2.10e+00 f_err=-0.0000%
+  REAL SE (95 gr) | Stage-4 +3e-7*dmax/gr (tied=True)     : tied=1/1 min_ev=+2.76e-07 min_rz=+3.23e-16 steps= 124 left=9.89e-09 max|x|=2.10e+00 f_err=-0.0000%
+  REAL SE (95 gr) | mixed +-5e-7*dmax (tied=True)         : tied=1/1 min_ev=+4.85e-10 min_rz=+2.69e-16 steps= 166 left=8.97e-09 max|x|=1.91e+00 f_err=+0.0000%
+  REAL SE (95 gr) | indef -1e-6/+1.05e-6 (tied=True)      : tied=1/1 min_ev=+4.85e-10 min_rz=+2.41e-16 steps= 166 left=8.54e-09 max|x|=2.11e+00 f_err=-0.0000%
+  REAL SE (95 gr) | extreme tiny +1e-12 pivot (tied=True, simulated): tied=1/1 min_ev=+1.96e-11 min_rz=+3.09e-16 steps= 146 left=9.51e-09 max|x|=2.10e+00 f_err=-0.0000%
+  REAL AM (16 gr) | tiny +2e-9*dmax (tied=True)           : tied=1/1 min_ev=+1.05e-10 min_rz=+1.79e-16 steps= 165 left=8.50e-09 max|x|=3.80e+00 f_err=+0.0000%
+  REAL AM (16 gr) | Stage-4 +3e-7*dmax/gr (tied=True)     : tied=1/1 min_ev=+2.49e-07 min_rz=+1.83e-16 steps= 165 left=8.54e-09 max|x|=3.78e+00 f_err=+0.0000%
+  REAL AM (16 gr) | mixed +-5e-7*dmax (tied=True)         : tied=1/1 min_ev=+2.59e-09 min_rz=+2.29e-16 steps= 214 left=9.70e-09 max|x|=3.96e+00 f_err=-0.0000%
+  REAL AM (16 gr) | indef -1e-6/+1.05e-6 (tied=True)      : tied=1/1 min_ev=+2.59e-09 min_rz=+1.62e-16 steps= 215 left=8.31e-09 max|x|=3.44e+00 f_err=-0.0000%
+  REAL AM (16 gr) | extreme tiny +1e-12 pivot (tied=True, simulated): tied=1/1 min_ev=+1.09e-10 min_rz=+2.26e-16 steps= 165 left=9.52e-09 max|x|=3.75e+00 f_err=-0.0000%
+
+[A5-S3] Testing INDEFINITE `small` (negative eigenvalue on floating component, e.g. from mixed-sign cancellation or zero-pivot):
+  REAL SE small.diagonal() min=9.013e-01, p5=2.316e+00, median=8.603e+00, max=2.623e+01
+  REAL SE grains with own <= 1e-12: 0/95
+  REAL AM small.diagonal() min=1.993e+00, max=1.685e+01, count(<=1e-12)=0
+
+[A5-S4] TESTING ISOLATED AM GRAIN WITH `FALSE_TIED` (`small[g,g] = +2e-9..+3e-7`) + REALISTIC FLOAT64 `b` ROUNDOFF!
+  b_drift=0e+00, s00=+0e+00*dmax: tied=1/2, steps=   60, left=8.753e-09, max|x|=4.69e-01, f_x=0.010000 (ref=0.010000, err=-0.00%)
+  b_drift=0e+00, s00=+2e-09*dmax: tied=2/2, steps=   60, left=8.753e-09, max|x|=4.69e-01, f_x=0.010000 (ref=0.010000, err=-0.00%)
+  b_drift=0e+00, s00=+1e-07*dmax: tied=2/2, steps=   60, left=8.753e-09, max|x|=4.69e-01, f_x=0.010000 (ref=0.010000, err=-0.00%)
+  b_drift=0e+00, s00=-1e-06*dmax: tied=1/2, steps=   60, left=8.753e-09, max|x|=4.69e-01, f_x=0.010000 (ref=0.010000, err=-0.00%)
+  b_drift=1e-14, s00=+0e+00*dmax: tied=1/2, steps=20000, left=3.675e-03, max|x|=2.07e+06, f_x=0.010001 (ref=0.010000, err=+0.01%)
+  b_drift=1e-14, s00=+2e-09*dmax: tied=2/2, steps=20000, left=4.865e-01, max|x|=3.01e+06, f_x=0.020368 (ref=0.010000, err=+103.68%)
+  b_drift=1e-14, s00=+1e-07*dmax: tied=2/2, steps=20000, left=7.189e-01, max|x|=3.27e+06, f_x=0.009968 (ref=0.010000, err=-0.32%)
+  b_drift=1e-14, s00=-1e-06*dmax: tied=1/2, steps=  125, left=9.497e-09, max|x|=2.47e+03, f_x=0.010000 (ref=0.010000, err=-0.00%)
+  b_drift=1e-12, s00=+0e+00*dmax: tied=1/2, steps=20000, left=6.873e-01, max|x|=8.28e+06, f_x=0.014917 (ref=0.010000, err=+49.17%)
+  b_drift=1e-12, s00=+2e-09*dmax: tied=2/2, steps=20000, left=7.173e+02, max|x|=1.12e+09, f_x=0.000000 (ref=0.010000, err=-100.00%)
+  b_drift=1e-12, s00=+1e-07*dmax: tied=2/2, steps=20000, left=7.872e+00, max|x|=5.14e+08, f_x=1.225112 (ref=0.010000, err=+12151.12%)
+  b_drift=1e-12, s00=-1e-06*dmax: tied=1/2, steps=20000, left=7.927e-01, max|x|=3.83e+06, f_x=0.048853 (ref=0.010000, err=+388.53%)
+
+========================================================================
+A3 SURGICAL: WHY 2 PRESSED SE SPHERES (8c, d=6.27 vox) HAD -16% ERROR
+========================================================================
+  8c flat= 4%R (d= 4.48 vox): A_fl/ex=1.476, A_nk/ex=0.984, A_ld/ex=1.476
+     neck_open=16, neck_shut=0, neck_faces_with_rim>0=0 | G(RIM)=0.11081 (-14.47%), G(noRIM)=0.11081 (-14.47%), ref=0.12956
+  8c flat= 8%R (d= 6.27 vox): A_fl/ex=1.005, A_nk/ex=1.005, A_ld/ex=1.005
+     neck_open=32, neck_shut=0, neck_faces_with_rim>0=0 | G(RIM)=0.15500 (-15.57%), G(noRIM)=0.15500 (-15.57%), ref=0.18359
+  8c flat=16%R (d= 8.68 vox): A_fl/ex=1.114, A_nk/ex=0.983, A_ld/ex=1.114
+     neck_open=60, neck_shut=0, neck_faces_with_rim>0=0 | G(RIM)=0.24456 (-10.03%), G(noRIM)=0.24456 (-10.03%), ref=0.27181
+  8c flat=25%R (d=10.58 vox): A_fl/ex=0.981, A_nk/ex=0.970, A_ld/ex=0.970
+     neck_open=88, neck_shut=24, neck_faces_with_rim>0=28 | G(RIM)=0.34509 ( -5.58%), G(noRIM)=0.33824 ( -7.46%), ref=0.36549
+
+  Separating floor/lid constriction error vs sphere-sphere neck error (8c flat=8%R, d=6.27 vox):
+  SINGLE cut sphere (floor & lid ONLY, no grain-grain neck, d=6.27 vox): G_got=0.31939, ref=0.36718, err=-13.01%!
+
+[A3-S2] Clean stepped column (4 bricks per end slab so no periodic self-wrap) for f_z vs f_z_inside vs f_z_inner:
+  Clean stepped column (ends A=1.0, middle half A=0.25): f_z=0.3173, f_z_inside=0.2500 (exact 0.2500), f_z_inner=0.2194, part_inside=0.2500
+
+========================================================================
+A1 SURGICAL: PURE TRIPLE-JUNCTION PARTNER STEALING (EXACT GAP=0, TOUCH=0)
+========================================================================
+  sp=0.7 (touch=0.0, g01=-0.20c AM-AM, g02=-0.01c AM-SE): A02_mean=0.2237 (side0_on_AM=0.2249, side2_on_SE=0.2224), exact_flat=0.3308, err_mean=-32.4%, err_AM_side=-32.0%
+  sp=0.35 (touch=0.0, g01=-0.20c AM-AM, g02=-0.01c AM-SE): A02_mean=0.2856 (side0_on_AM=0.2871, side2_on_SE=0.2841), exact_flat=0.3308, err_mean=-13.7%, err_AM_side=-13.2%

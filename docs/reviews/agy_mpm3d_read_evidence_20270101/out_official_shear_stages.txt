@@ -1,0 +1,11 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+............[Taichi] Starting on arch=x64
+
+  [StagesOnDisk] block: 35 frames; stages A 80 steps, shear 0.0303, load 0.060 - 0.474 GPa; B 40 steps, shear 0.0099, load 0.267 - 0.372 GPa.[Taichi] Starting on arch=x64
+
+  [StagesOnDisk] two balls between plates: height 0.888 um, porosity 0.6854, load 197 MPa, AM carries 0.907 at the upper plate, 0.916 inside.
+----------------------------------------------------------------------
+Ran 14 tests in 77.600s
+
+OK
+seconds (first run: with compilation): StagesOnDisk.test_two_grains_between_plates 21.1, StagesOnDisk.test_a_block 19.5 ; all 41

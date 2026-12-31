@@ -1,0 +1,55 @@
+..........................s1_c8_x: 떨어져 남은 겉면 점 0 · 바닥 · 뚜껑 너머 -0.01 · -0.01 칸 · 피복 0.00 % · 넓이 AM-SE 0.0 · SE-SE 0.3 · AM-AM 0.00 um2 · 0 s
+s1_c8: ⛔ 읽지 못함 — SystemExit: FLOOR_OR_LID_ELSEWHERE: the bed reaches nan cells above the floor and nan above the lid; left behind: data must be finite, check for nan or inf values
+READ 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+s1_c8_x: 이온 0.0000 배 (수송 tortuosity 0.00) · 전자 0.0058 배 · 0 s
+FLOW 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+s1_c8: ⛔ 읽지 못함 — SystemExit: ANOTHER_BED: s1_c8.part1.state_end_hold.npz
+READ 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+FLOW 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+s1_c8: ⛔ 읽지 못함 — SystemExit: FLOOR_OR_LID_ELSEWHERE: the bed reaches nan cells above the floor and nan above the lid; left behind: data must be finite, check for nan or inf values
+READ 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+FLOW 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+s1_c8: ⛔ 읽지 못함 — BadZipFile: File is not a zip file
+READ 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+FLOW 1 of 2 · /tmp/tmpvr2jt0ts/areas.json
+s1_c8: 떨어져 남은 겉면 점 0 · 바닥 · 뚜껑 너머 -0.01 · -0.01 칸 · 피복 0.00 % · 넓이 AM-SE 0.0 · SE-SE 0.3 · AM-AM 0.00 um2 · 0 s
+READ 2 of 2 · /tmp/tmpvr2jt0ts/areas.json
+s1_c8: 이온 0.0000 배 (수송 tortuosity 0.00) · 전자 0.0058 배 · 0 s
+FLOW 2 of 2 · /tmp/tmpvr2jt0ts/areas.json
+.s1_c8_x: 떨어져 남은 겉면 점 0 · 바닥 · 뚜껑 너머 -0.01 · -0.01 칸 · 피복 0.00 % · 넓이 AM-SE 0.0 · SE-SE 0.3 · AM-AM 0.00 um2 · 0 s
+READ 1 of 1 · /tmp/tmppzhrgwpg/clean.json
+s1_c8_x: 이온 0.0000 배 (수송 tortuosity 0.00) · 전자 0.0058 배 · 0 s
+FLOW 1 of 1 · /tmp/tmppzhrgwpg/clean.json
+s1_c8_x: 떨어져 남은 겉면 점 2 · 바닥 · 뚜껑 너머 -0.01 · -0.01 칸 · 피복 0.00 % · 넓이 AM-SE 0.0 · SE-SE 0.3 · AM-AM 0.00 um2 · 0 s
+READ 1 of 1 · /tmp/tmppzhrgwpg/areas.json
+s1_c8_x: 이온 0.0000 배 (수송 tortuosity 0.00) · 전자 0.0058 배 · 0 s
+FLOW 1 of 1 · /tmp/tmppzhrgwpg/areas.json
+s1_c8_x: ⛔ 읽지 못함 — SystemExit: FLOOR_OR_LID_ELSEWHERE: the bed reaches 0.01 cells above the floor and -1.61 above the lid; left behind: 0
+READ 0 of 1 · /tmp/tmppzhrgwpg/lid1.6.json
+FLOW 0 of 1 · /tmp/tmppzhrgwpg/lid1.6.json
+s1_c8_x: ⛔ 읽지 못함 — SystemExit: FLOOR_OR_LID_ELSEWHERE: the bed reaches 0.01 cells above the floor and 1.59 above the lid; left behind: 0
+READ 0 of 1 · /tmp/tmppzhrgwpg/lid-1.6.json
+FLOW 0 of 1 · /tmp/tmppzhrgwpg/lid-1.6.json
+s1_c8_x: ⛔ 읽지 못함 — SystemExit: FLOOR_OR_LID_ELSEWHERE: the bed reaches 1.61 cells above the floor and 1.59 above the lid; left behind: 0
+READ 0 of 1 · /tmp/tmppzhrgwpg/floor1.6.json
+FLOW 0 of 1 · /tmp/tmppzhrgwpg/floor1.6.json
+s1_c8_x: ⛔ 읽지 못함 — SystemExit: FLOOR_OR_LID_ELSEWHERE: the bed reaches -1.59 cells above the floor and -1.61 above the lid; left behind: 0
+READ 0 of 1 · /tmp/tmppzhrgwpg/floor-1.6.json
+FLOW 0 of 1 · /tmp/tmppzhrgwpg/floor-1.6.json
+.s1_c8_x: 떨어져 남은 겉면 점 0 · 바닥 · 뚜껑 너머 -0.01 · -0.01 칸 · 피복 0.00 % · 넓이 AM-SE 0.0 · SE-SE 0.3 · AM-AM 0.00 um2 · 0 s
+READ 1 of 1 · /tmp/tmpzvm6k5pg/areas.json
+s1_c8_x: 이온 0.0000 배 (수송 tortuosity 0.00) · 전자 0.0058 배 · 0 s
+FLOW 1 of 1 · /tmp/tmpzvm6k5pg/areas.json
+s1_c8_x: 떨어져 남은 겉면 점 0 · 바닥 · 뚜껑 너머 -0.01 · -0.01 칸 · 피복 0.00 % · 넓이 AM-SE 0.0 · SE-SE 0.3 · AM-AM 0.00 um2 · 0 s
+READ 1 of 1 · /tmp/tmpzvm6k5pg/part0.json
+s1_c8_x: 이온 0.0000 배 (수송 tortuosity 0.00) · 전자 0.0058 배 · 0 s
+FLOW 1 of 1 · /tmp/tmpzvm6k5pg/part0.json
+READ 0 of 0 · /tmp/tmpzvm6k5pg/part1.json
+FLOW 0 of 0 · /tmp/tmpzvm6k5pg/part1.json
+READ 1 of 1 · /tmp/tmpzvm6k5pg/areas.json
+FLOW 1 of 1 · /tmp/tmpzvm6k5pg/areas.json
+.....
+----------------------------------------------------------------------
+Ran 33 tests in 12.255s
+
+OK

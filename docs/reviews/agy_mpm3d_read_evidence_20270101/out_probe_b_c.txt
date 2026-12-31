@@ -1,0 +1,107 @@
+========================================================================
+B. STAGE 4 (14 BEDS) RECOMPUTATION & STATISTICAL AUDIT
+========================================================================
+Loaded 14 beds: ['s101_c8', 's101_c8_xy', 's101_c12', 's101_c14', 's202_c8', 's202_c8_x', 's202_c8_y', 's202_c8_xy', 's202_c12', 's202_c12_xy', 's202_c14', 's202_c8_mu00', 's202_c8_am025', 's202_c8_slow']
+
+[B1] Exact recomputation of 8c vs 12c (same shift [0,0] AND shift-averaged):
+  s101 (c8 -> c12): cov=+5.10%, AM-SE=+3.94%, SE-SE=+8.37%, AM-AM=-12.77%
+  s202 (c8 -> c12): cov=+2.85%, AM-SE=+1.39%, SE-SE=-0.27%, AM-AM=-13.49%
+    SE (gb=0): f_z +10.73%, f_z_inside +10.76%, f_z_inner +11.57%, f_x +5.30%, f_y +2.06%
+    SE (gb=1.5): f_z +10.80%, f_z_inside +10.31%, f_z_inner +10.97%, f_x +3.81%, f_y -0.69%
+
+  Check s202_c8_xy -> s202_c12_xy (same xy shift!) and s202_c12 -> s202_c14:
+  s202_c8_xy   -> s202_c12_xy : cov=-2.75%, f_z(0)=-3.70%, f_z_in(0)=-7.16%, f_z(1.5)=-12.02%
+  s202_c8      -> s202_c14    : cov=+1.18%, f_z(0)=-1.54%, f_z_in(0)=+1.89%, f_z(1.5)=-6.24%
+  s202_c12     -> s202_c14    : cov=-1.63%, f_z(0)=-11.08%, f_z_in(0)=-8.01%, f_z(1.5)=-15.38%
+  s101_c8_xy   -> s101_c12    : cov=+3.88%, f_z(0)=+11.10%, f_z_in(0)=+11.88%, f_z(1.5)=+15.50%
+
+  Check left_behind jump across grids & friction ratios:
+    s101_c8       : left_behind= 114, height=10.2018 um, cov=16.04%
+    s101_c8_xy    : left_behind= 156, height=10.1945 um, cov=16.22%
+    s101_c12      : left_behind= 889, height=10.1762 um, cov=16.85%
+    s101_c14      : left_behind=1150, height=10.1640 um, cov=16.77%
+    s202_c8       : left_behind= 148, height=10.1309 um, cov=18.99%
+    s202_c12      : left_behind=1286, height=10.1515 um, cov=19.54%
+    s202_c14      : left_behind=1726, height=10.1960 um, cov=19.22%
+    s202_c8_mu00  : left_behind= 474, height=9.7995 um, cov=17.31%
+    s202_c8_am025 : left_behind= 141, height=9.9313 um, cov=16.82%
+    s202_c8_slow  : left_behind= 293, height=10.0925 um, cov=18.64%
+  s202_c8_mu00 / s202_c8: f_z(0)=1.178x, f_z_in(0)=1.067x, f_z(1.5)=0.971x, SE-SE=0.764x
+  s202_c8_am025 / s202_c8: f_z(0)=1.512x, f_z_in(0)=1.401x, f_z(1.5)=1.563x, SE-SE=1.032x
+  s202_c8_slow / s202_c8: f_z(0)=1.156x, f_z_in(0)=1.129x, f_z(1.5)=1.163x, SE-SE=0.970x
+
+  Check s101 vs s202 packing differences (same grid & shift):
+    s101_c8_xy / s202_c8_xy (gb=0): f_z=1.179x, f_z_in=1.012x, f_x=0.898x, f_y=0.948x, mean3=1.003x, SE-SE(202/101)=1.452x
+    s101_c8_xy / s202_c8_xy (gb=1.5): f_z=1.127x, f_z_in=0.936x, f_x=0.696x, f_y=0.772x, mean3=0.848x, SE-SE(202/101)=1.452x
+    s101_c12 / s202_c12 (gb=0): f_z=1.333x, f_z_in=1.203x, f_x=0.923x, f_y=1.041x, mean3=1.089x, SE-SE(202/101)=1.293x
+    s101_c12 / s202_c12 (gb=1.5): f_z=1.370x, f_z_in=1.233x, f_x=0.761x, f_y=0.894x, mean3=0.978x, SE-SE(202/101)=1.293x
+
+[B2] Statistical audit of 8c (4 shifts) vs 12c (2 shifts) on s202:
+  gb=0.0 f_z       : 8c mean=0.05514 (sd_n-1=6.79%, sd_n=5.88%), 12c mean=0.05769 (sd_n-1=1.39%)
+     mean diff=+4.62% +/- 14.26% (95% CI, df=4; p_pool=0.420), paired(00,xy)=(+10.73%, -3.70%), c14=0.05180 (-6.06%)
+  gb=0.0 f_z_inside: 8c mean=0.04948 (sd_n-1=7.68%, sd_n=6.65%), 12c mean=0.05114 (sd_n-1=0.99%)
+     mean diff=+3.35% +/- 16.04% (95% CI, df=4; p_pool=0.593), paired(00,xy)=(+10.76%, -7.16%), c14=0.04737 (-4.26%)
+  gb=0.0 f_x       : 8c mean=0.06381 (sd_n-1=1.74%, sd_n=1.51%), 12c mean=0.06842 (sd_n-1=2.46%)
+     mean diff=+7.22% +/- 4.82% (95% CI, df=4; p_pool=0.014), paired(00,xy)=(+5.30%, +8.25%), c14=0.06214 (-2.63%)
+  gb=0.0 f_y       : 8c mean=0.06512 (sd_n-1=2.13%, sd_n=1.85%), 12c mean=0.06655 (sd_n-1=1.69%)
+     mean diff=+2.20% +/- 4.90% (95% CI, df=4; p_pool=0.282), paired(00,xy)=(+2.06%, +3.60%), c14=0.06303 (-3.22%)
+  gb=0.0 mean3     : 8c mean=0.06136 (sd_n-1=3.11%, sd_n=2.70%), 12c mean=0.06422 (sd_n-1=1.04%)
+     mean diff=+4.66% +/- 6.61% (95% CI, df=4; p_pool=0.122), paired(00,xy)=(+5.73%, +2.89%), c14=0.05899 (-3.87%)
+  gb=1.5 f_z       : 8c mean=0.00917 (sd_n-1=9.07%, sd_n=7.85%), 12c mean=0.00911 (sd_n-1=5.48%)
+     mean diff=-0.65% +/- 19.99% (95% CI, df=4; p_pool=0.933), paired(00,xy)=(+10.80%, -12.02%), c14=0.00801 (-12.67%)
+  gb=1.5 f_z_inside: 8c mean=0.00856 (sd_n-1=10.72%, sd_n=9.29%), 12c mean=0.00829 (sd_n-1=3.56%)
+     mean diff=-3.17% +/- 22.71% (95% CI, df=4; p_pool=0.718), paired(00,xy)=(+10.31%, -16.23%), c14=0.00773 (-9.66%)
+  gb=1.5 f_x       : 8c mean=0.01209 (sd_n-1=3.82%, sd_n=3.31%), 12c mean=0.01267 (sd_n-1=1.85%)
+     mean diff=+4.79% +/- 8.30% (95% CI, df=4; p_pool=0.184), paired(00,xy)=(+3.81%, +3.34%), c14=0.01121 (-7.26%)
+  gb=1.5 f_y       : 8c mean=0.01196 (sd_n-1=3.45%, sd_n=2.99%), 12c mean=0.01182 (sd_n-1=1.59%)
+     mean diff=-1.15% +/- 7.43% (95% CI, df=4; p_pool=0.690), paired(00,xy)=(-0.69%, +1.02%), c14=0.01092 (-8.70%)
+  gb=1.5 mean3     : 8c mean=0.01107 (sd_n-1=4.71%, sd_n=4.07%), 12c mean=0.01120 (sd_n-1=0.23%)
+     mean diff=+1.15% +/- 9.80% (95% CI, df=4; p_pool=0.761), paired(00,xy)=(+4.02%, -1.93%), c14=0.01005 (-9.27%)
+
+[B3] Packing sample-size N needed for +/-10% precision on composition mean f_z (95% CI & 80% CI):
+  Ratio r = s101/s202 | CV_raw(ddof=1) | CV_unbiased(c4) | N(95% CI +/-10%) | N(90% CI +/-10%) | N(SE <= 5%) | N(SE <= 10%)
+  8c_xy f_z (gb=0)     1.179x |  11.59%        |  14.53%         |               11 |                8 |           9 |            3
+  12c   f_z (gb=0)     1.333x |  20.20%        |  25.32%         |               28 |               20 |          26 |            7
+  12c   f_z_in (gb=0)  1.203x |  13.01%        |  16.31%         |               13 |               10 |          11 |            3
+  12c   f_z (gb=1.5)   1.370x |  22.06%        |  27.65%         |               32 |               23 |          31 |            8
+  12c   mean3 (gb=0)   1.089x |   6.00%        |   7.52%         |                5 |                4 |           3 |            1
+  conservative CV=15%    —    |  15.00%        |  15.00%         |               12 |                9 |           9 |            3
+  conservative CV=20%    —    |  20.00%        |  20.00%         |               18 |               13 |          16 |            4
+
+  With Stage 4's N=8 packings (t_{0.975,7} = 2.365), 95% CI half-width:
+    CV = 12.0% -> 95% CI half-width at N=8 is +/-10.0% (1-SE = +/-4.2%)
+    CV = 15.0% -> 95% CI half-width at N=8 is +/-12.5% (1-SE = +/-5.3%)
+    CV = 18.0% -> 95% CI half-width at N=8 is +/-15.0% (1-SE = +/-6.4%)
+    CV = 20.0% -> 95% CI half-width at N=8 is +/-16.7% (1-SE = +/-7.1%)
+    CV = 25.0% -> 95% CI half-width at N=8 is +/-20.9% (1-SE = +/-8.8%)
+
+========================================================================
+C. RELEASE ADHESION SELECTION RULE (v0.4) & SCHUBERT 2026 MISMATCH AUDIT
+========================================================================
+
+[C1] Decision-surface audit of v0.4 rule:
+  Case A: All 3 pass 50 MPa (0.90..1.15); physical domain f3[se_only] in [0.95, 1.10], f3[all_tied] in [0.95, 1.05]:
+    If f3[se_only]=0.95 (d=0.09): `none` wins for ALL f3[none] in [0.39, 1.05]! (at 0.38 -> se_only, at 0.40 -> none)
+    If f3[se_only]=0.98 (d=0.12): `none` wins for ALL f3[none] in [0.36, 1.08]! (at 0.35 -> se_only, at 0.37 -> none)
+    If f3[se_only]=1.00 (d=0.14): `none` wins for ALL f3[none] in [0.34, 1.10]! (at 0.33 -> se_only, at 0.35 -> none)
+    If f3[se_only]=1.05 (d=0.19): `none` wins for ALL f3[none] in [0.29, 1.15]! (at 0.28 -> se_only, at 0.30 -> se_only)
+
+  Case B: Does the rule pick `none` REGARDLESS of outcome (HOLD #4 strict test)?
+    2-layer small-bed-like (none drops at 50 MPa)                                -> se_only
+    4.6-layer-like + moderate drop of none at 3 MPa                              -> none
+    4.6-layer-like + severe collapse of none at 3 MPa (0.30)                     -> se_only
+    4.6-layer-like + severe collapse of none at 3 MPa (0.40, BELOW exp 0.58 by 0.18!) -> none
+    4.6-layer-like + none stays high (1.05 > se_only 0.98)                       -> none
+    none=0.90, se_only=1.01, all=1.00; f3=(0.50, 0.95, 0.95)                     -> none
+    f3[se_only]=0.86 (in band!), f3[none]=0.50 (OUTSIDE band by 0.08!)           -> none
+
+  Summary of effective winning band for `none` (when f50[none] in [0.90, 1.15]):
+    - Even if se_only hits exp band (d=0): `none` wins for f3[none] in [0.48, 0.96] (width 0.48)
+    - For realistic unbreakable se_only (f3=0.98, d=0.12): `none` wins for f3[none] in [0.36, 1.08] (width 0.72!)
+    - Even when `none` is STRICTLY WORSE than `se_only` (e.g. f3[none]=0.40, d=0.18 > d[se_only]=0.12), `none` STILL wins!
+
+[C2] Quantifying Schubert 2026 constant-thickness bias on unloading ratio (375 -> 2 MPa):
+    If unloading springback L(2)/L(375) = + 2.0%: true conductivity band = [0.592, 0.877] (vs apparent [0.580, 0.860])
+    If unloading springback L(2)/L(375) = + 5.0%: true conductivity band = [0.609, 0.903] (vs apparent [0.580, 0.860])
+    If unloading springback L(2)/L(375) = +10.0%: true conductivity band = [0.638, 0.946] (vs apparent [0.580, 0.860])
+    If unloading springback L(2)/L(375) = +16.0%: true conductivity band = [0.673, 0.998] (vs apparent [0.580, 0.860])

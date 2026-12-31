@@ -1,0 +1,36 @@
+
+>>> Independent reading of bed_held_300MPa.npz (ZERO target-tool imports) ...
+  [Indep Contact] cov=18.423%, AM-SE=36.564, SE-SE=23.760, AM-AM=2.746, holm_SE=0.06755, holm_AM=0.04618
+  [Indep FV 0.5c NO-RIM DirectLU (48, 48, 111)] SE: f_z=0.04954, f_z_in=0.05326 | AM: f_z=0.03340, f_z_in=0.08552
+  [Indep FV 0.5c ALL-OPEN (TauFactor-like)] SE: f_z=0.06262, f_z_in=0.07267 | AM: f_z=0.05275, f_z_in=0.12001
+
+>>> Independent reading of bed_opened_50MPa_nothing_tied.npz (ZERO target-tool imports) ...
+  [Indep Contact] cov=16.060%, AM-SE=32.241, SE-SE=22.101, AM-AM=1.880, holm_SE=0.06046, holm_AM=0.02804
+  [Indep FV 0.5c NO-RIM DirectLU (48, 48, 114)] SE: f_z=0.04458, f_z_in=0.05141 | AM: f_z=0.00000, f_z_in=0.06096
+  [Indep FV 0.5c ALL-OPEN (TauFactor-like)] SE: f_z=0.05943, f_z_in=0.07084 | AM: f_z=0.04270, f_z_in=0.10629
+
+================================================================================================
+A4. SIDE-BY-SIDE COMPARISON TABLE (Tool vs Independent Methods; Ratio = Opened / Held)
+================================================================================================
+Metric                     | Tool_H   Tool_O   T_O/H   | Ind_H    Ind_O    I_O/H   | d(H)%   d(O/H)% 
+---------------------------------------------------------------------------------------------------------
+AM coverage (%)            |  16.4623  14.1987  0.8625 |  18.4235  16.0596  0.8717 | +11.91%   +1.07%
+AM-SE area (um2)           |  32.9666  28.7101  0.8709 |  36.5642  32.2408  0.8818 | +10.91%   +1.25%
+SE-SE area (um2)           |  21.4044  19.2233  0.8981 |  23.7601  22.1012  0.9302 | +11.01%   +3.57%
+AM-AM area (um2)           |   2.3434   1.5108  0.6447 |   2.7465   1.8801  0.6846 | +17.20%   +6.18%
+SE f_z (FV gap)            |   0.0529   0.0475  0.8974 |   0.0495   0.0446  0.9000 |  -6.44%   +0.29%
+SE f_z_inside (FV gap)     |   0.0566   0.0550  0.9710 |   0.0533   0.0514  0.9653 |  -5.94%   -0.58%
+SE f_z_inside (ALL-OPEN)   |   0.0566   0.0550  0.9710 |   0.0727   0.0708  0.9747 | +28.35%   +0.39%
+SE f_z (Holm network)      |   0.0615   0.0533  0.8665 |   0.0676   0.0605  0.8950 |  +9.87%   +3.28%
+AM f_z (FV gap)            |   0.0377   0.0000  0.0000 |   0.0334   0.0000  0.0000 | -11.30%    +nan%
+AM f_z_inside (FV gap)     |   0.0923   0.0652  0.7063 |   0.0855   0.0610  0.7128 |  -7.33%   +0.92%
+
+>>> Finer independent FV (0.333 cell = 0.0556 um, NO-RIM, DirectLU) check:
+  bed_held_300MPa.npz (72, 72, 167): SE f_z=0.05343, f_z_in=0.05768 | AM f_z=0.03524, f_z_in=0.08977
+  bed_opened_50MPa_nothing_tied.npz (72, 72, 171): SE f_z=0.04473, f_z_in=0.05326 | AM f_z=0.01757, f_z_in=0.06134
+  SE f_z (0.33c)        : Tool O/H=0.8974, Indep0.33 O/H=0.8372, ratio diff=-6.71% (H diff=+0.91%)
+  SE f_z_inside (0.33c) : Tool O/H=0.9710, Indep0.33 O/H=0.9233, ratio diff=-4.91% (H diff=+1.88%)
+  AM f_z (0.33c)        : Tool O/H=0.0000, Indep0.33 O/H=0.4986, ratio diff=+nan% (H diff=-6.41%)
+  AM f_z_inside (0.33c) : Tool O/H=0.7063, Indep0.33 O/H=0.6833, ratio diff=-3.26% (H diff=-2.73%)
+
+Elapsed: 208.5 s

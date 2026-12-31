@@ -1,0 +1,8 @@
+=== bed_held_300MPa.npz ===
+height 9.290 um · coverage of AM 16.46 % · areas (um2) AM-AM 2.34 (23 contacts) · AM-SE 32.97 (199 contacts) · SE-SE 21.40 (183 contacts) · points brought back 0
+SE: part of the volume 0.3319 · f_z 0.0529 (inside 0.0566) · f_x 0.0677 · f_y 0.0633
+AM: part of the volume 0.4495 · f_z 0.0377 (inside 0.0923) · f_x 0.0284 · f_y 0.0185
+=== bed_opened_50MPa_nothing_tied.npz ===
+height 9.497 um · coverage of AM 14.20 % · areas (um2) AM-AM 1.51 (22 contacts) · AM-SE 28.71 (197 contacts) · SE-SE 19.22 (181 contacts) · points brought back 10
+SE: part of the volume 0.3259 · f_z 0.0475 (inside 0.0550) · f_x 0.0649 · f_y 0.0548
+AM: part of the volume 0.4405 · f_z 0.0000 (inside 0.0652) · f_x 0.0217 · f_y 0.0099

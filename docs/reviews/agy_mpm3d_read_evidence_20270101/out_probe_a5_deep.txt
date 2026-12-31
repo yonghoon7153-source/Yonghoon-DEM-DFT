@@ -1,0 +1,60 @@
+========================================================================
+DEEP A5. EXACT REPRODUCTION OF 4e4 BLOW-UP & 2.5e-3 STALL + HOLD #3
+========================================================================
+
+[A5-D1] Per-grain rowsum distribution of `small` in realistic Stage-4 scale (4M vox):
+  16 grains (4M vox): thresh=5.483e-10, sum(rsum)=+5.043e-06, min(rsum)=+2.963e-07, max(rsum)=+3.321e-07
+  n_neg_rsum=0/16, smallest 3 eigenvalues of small: [3.15186750e-07 1.48808256e+01 2.54489893e+01]
+  FALSE_TIED = True
+
+[A5-D2] Testing T.solved() when `small` has realistic Stage-4 scale mixed-sign roundoff / negative eigenvalue!
+  Narrow-neck 6-grain periodic bar exact f_x = 0.00423341
+  Clean T.solved(): steps=27, left=7.68e-09, f_x=0.00423341 (err=+0.0000%)
+  tied=True (+2e-9*dmax uniform), exact b                 : tied=True  min_ev=+1.25e-10 steps=   27 left=7.68e-09 f_x=0.004233 (err=+0.00%)
+  tied=True (+2e-9*dmax uniform), +1e-15 b noise          : tied=True  min_ev=+1.25e-10 steps=   27 left=7.68e-09 f_x=0.004233 (err=+0.00%)
+  tied=True (+2e-7*dmax mixed +,-), +1e-15 b noise        : tied=True  min_ev=+6.25e-09 steps=   27 left=7.68e-09 f_x=0.004233 (err=+0.00%)
+  tied=True (+2e-9*dmax mixed +,- -> min_ev<0!)           : tied=True  min_ev=-1.94e-08 steps=   27 left=7.68e-09 f_x=0.004233 (err=+0.00%)
+  tied=False (neg sum -2e-7*dmax, hold pins 1 grain)      : tied=False min_ev=+1.58e-03 steps=   27 left=7.68e-09 f_x=0.004233 (err=+0.00%)
+  tied=True (+1e-6*dmax mixed, 1 grain -1e-5 -> neg ev!)  : tied=True  min_ev=+6.23e-08 steps=   27 left=7.68e-09 f_x=0.004233 (err=+0.00%)
+
+[A5-D3] LIVE UNMODIFIED T.solved() ON A 100% NATURAL (ZERO SYNTHETIC PERTURBATION!) 64x64x128 (524k vox) BED!
+  NATURAL 64x64x128 (2 gr, neck=False): comp_sum=-1.164e-09, FALSE_TIED=False, steps=400, left=2.765e-08, f_x=5.795891e-01
+  NATURAL 64x64x128 (2 gr, neck=True): comp_sum=-4.983e-11, FALSE_TIED=False, steps=400, left=1.744e-08, f_x=2.243825e-03
+  NATURAL 64x64x128 (8 gr, neck=True): comp_sum=-3.760e-11, FALSE_TIED=False, steps=340, left=9.822e-09, f_x=5.663841e-04
+
+[A5-D4] Testing NATURAL 1-grain isolated block (AM sphere scale: 64x64x64 = 262k vox, 100% isolated, NO faces to other grains!):
+  ISOLATED 32^3 ( 32768 vox, exact f=0): small[0,0]=+1.499e-13, FALSE_TIED=False, steps=122, left=9.212e-09, f_x=0.000e+00
+  ISOLATED 48^3 (110592 vox, exact f=0): small[0,0]=+3.524e-13, FALSE_TIED=False, steps=179, left=9.353e-09, f_x=0.000e+00
+  ISOLATED 64^3 (262144 vox, exact f=0): small[0,0]=+6.402e-13, FALSE_TIED=False, steps=232, left=9.665e-09, f_x=0.000e+00
+  ISOLATED 80^3 (512000 vox, exact f=0): small[0,0]=+1.013e-12, FALSE_TIED=False, steps=287, left=9.388e-09, f_x=0.000e+00
+
+========================================================================
+DEEP A3 & A1 DIAGNOSTICS
+========================================================================
+
+[A3-D1] Dissecting 2 pressed SE spheres at 8c across sub-voxel offsets & actual open neck faces:
+  8c flat= 4%R (d=4.48 vox, A_ex=0.0616):
+    off=(0.0, 0.0): G_err=-14.66%, n_open_z= 16, A_vox/A_ex=0.984
+    off=(0.25, 0.25): G_err=-16.32%, n_open_z= 16, A_vox/A_ex=0.984
+    off=(0.5, 0.5): G_err=-10.06%, n_open_z= 21, A_vox/A_ex=1.292
+    off=(0.31, 0.17): G_err=-17.24%, n_open_z= 16, A_vox/A_ex=0.984
+  8c flat= 8%R (d=6.27 vox, A_ex=0.1206):
+    off=(0.0, 0.0): G_err=-16.06%, n_open_z= 32, A_vox/A_ex=1.005
+    off=(0.25, 0.25): G_err=-15.19%, n_open_z= 30, A_vox/A_ex=0.942
+    off=(0.5, 0.5): G_err=-10.03%, n_open_z= 36, A_vox/A_ex=1.130
+    off=(0.31, 0.17): G_err=-15.04%, n_open_z= 30, A_vox/A_ex=0.942
+  8c flat=16%R (d=8.68 vox, A_ex=0.2312):
+    off=(0.0, 0.0): G_err=-10.05%, n_open_z= 60, A_vox/A_ex=0.983
+    off=(0.25, 0.25): G_err= -9.64%, n_open_z= 62, A_vox/A_ex=1.015
+    off=(0.5, 0.5): G_err= -8.69%, n_open_z= 61, A_vox/A_ex=0.999
+    off=(0.31, 0.17): G_err=-10.09%, n_open_z= 61, A_vox/A_ex=0.999
+  8c flat=25%R (d=10.58 vox, A_ex=0.3436):
+    off=(0.0, 0.0): G_err= -5.49%, n_open_z= 88, A_vox/A_ex=0.970
+    off=(0.25, 0.25): G_err= -5.36%, n_open_z= 94, A_vox/A_ex=1.036
+    off=(0.5, 0.5): G_err= -4.17%, n_open_z= 97, A_vox/A_ex=1.069
+    off=(0.31, 0.17): G_err= -5.11%, n_open_z= 93, A_vox/A_ex=1.025
+
+[A3-D2] Dissecting stepped column f_z_inside (0.4040 vs exact 0.250):
+  grid.n=(32, 32, 32), solid frac layers 6..10: [np.float64(0.787), np.float64(0.76), np.float64(0.549), np.float64(0.537), np.float64(0.543)], layers 21..26: [np.float64(0.555), np.float64(0.55), np.float64(0.57), np.float64(0.756), np.float64(0.77)]
+  brick 1 bbox x=[0.500,1.500], y=[0.500,1.500], z=[0.495,1.505]
+  brick 0 z=[-0.002,0.502], brick 2 z=[1.498,2.002]

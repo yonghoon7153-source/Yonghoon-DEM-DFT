@@ -1,0 +1,112 @@
+========================================================================
+A3. TRANSPORT PHYSICS: NECK CONSTRICTION (d = 1..12 vox), RIM, Z-WRAP, f_z_inside
+========================================================================
+
+[A3-1] Roess circular constriction resistance vs neck diameter in voxels (WITH RIM=1.554 vs WITHOUT RIM=1.0):
+  diam_req_vox | n_open | d_eff_vox | rims_max | R_neck_err(RIM) | R_tot_err(RIM) | R_neck_err(noRIM) | off
+      1.20     |      1 |    1.13   |     4    | +10.43% (req +17.83%) |  +9.75%        | +93.99%           | (0.31, 0.17)
+      2.00     |      4 |    2.26   |     2    |  -5.65% (req -17.42%) |  -4.92%        | +41.87%           | (0.0, 0.0)
+      2.00     |      3 |    1.95   |     3    |  -6.02% (req  -3.62%) |  -5.35%        | +46.36%           | (0.31, 0.17)
+      2.50     |      4 |    2.26   |     2    |  -5.65% (req  +5.78%) |  -4.92%        | +41.87%           | (0.0, 0.0)
+      2.50     |      5 |    2.52   |     3    |  -7.01% (req  -7.97%) |  -6.00%        | +34.67%           | (0.31, 0.17)
+      3.00     |      4 |    2.26   |     2    |  -5.65% (req +30.14%) |  -4.92%        | +41.87%           | (0.0, 0.0)
+      3.00     |      7 |    2.99   |     3    |  -6.52% (req  -6.00%) |  -5.42%        | +29.29%           | (0.31, 0.17)
+      4.00     |     12 |    3.91   |     2    |  -6.62% (req  -3.98%) |  -5.18%        | +22.52%           | (0.0, 0.0)
+      4.00     |     13 |    4.07   |     2    |  -5.70% (req  -7.63%) |  -4.41%        | +21.83%           | (0.31, 0.17)
+      5.00     |     16 |    4.51   |     2    |  -3.66% (req  +9.61%) |  -2.75%        | +20.13%           | (0.0, 0.0)
+      5.00     |     20 |    5.05   |     2    |  -5.30% (req  -6.41%) |  -3.83%        | +17.70%           | (0.31, 0.17)
+      6.00     |     32 |    6.38   |     2    |  -3.41% (req -11.24%) |  -2.24%        | +15.49%           | (0.0, 0.0)
+      6.00     |     29 |    6.08   |     2    |  -4.51% (req  -6.13%) |  -3.03%        | +15.48%           | (0.31, 0.17)
+      8.00     |     52 |    8.14   |     2    |  -3.44% (req  -5.91%) |  -1.97%        | +13.19%           | (0.0, 0.0)
+      8.00     |     51 |    8.06   |     2    |  -3.94% (req  -5.00%) |  -2.28%        | +12.83%           | (0.31, 0.17)
+     12.00     |    112 |   11.94   |     2    |  -3.01% (req  -2.07%) |  -1.23%        | +11.60%           | (0.0, 0.0)
+     12.00     |    112 |   11.94   |     2    |  -3.00% (req  -2.06%) |  -1.23%        | +11.60%           | (0.31, 0.17)
+
+[A3-2] Two pressed SE spheres (R=0.5 um) across contact diameters 2..6 voxels vs axisymmetric FD solver:
+     6c flat=   4%R (d=3.36 vox): got_G=0.09655, ref_G=0.12985, err=-25.65%
+     6c flat=   8%R (d=4.70 vox): got_G=0.18670, ref_G=0.18467, err= +1.10%
+     6c flat=  16%R (d=6.51 vox): got_G=0.25142, ref_G=0.27189, err= -7.53%
+     6c flat=  25%R (d=7.94 vox): got_G=0.33710, ref_G=0.36512, err= -7.67%
+     8c flat=   4%R (d=4.48 vox): got_G=0.11081, ref_G=0.12985, err=-14.66%
+     8c flat=   8%R (d=6.27 vox): got_G=0.15500, ref_G=0.18467, err=-16.06%
+     8c flat=  16%R (d=8.68 vox): got_G=0.24456, ref_G=0.27189, err=-10.05%
+     8c flat=  25%R (d=10.58 vox): got_G=0.34509, ref_G=0.36512, err= -5.49%
+    12c flat=   4%R (d=6.72 vox): got_G=0.12492, ref_G=0.12985, err= -3.80%
+    12c flat=   8%R (d=9.41 vox): got_G=0.17598, ref_G=0.18467, err= -4.71%
+    12c flat=  16%R (d=13.02 vox): got_G=0.26162, ref_G=0.27189, err= -3.78%
+    12c flat=  25%R (d=15.87 vox): got_G=0.34875, ref_G=0.36512, err= -4.48%
+
+[A3-3] Checking with_rims() np.roll along non-periodic z-axis:
+  Shut x-face at k=2 only -> x.rims at k=0 max=0 (0 = safe because state[2][:,:,nz-1]==0 blocks z-wrap)
+  x.rims at k=2 (col 1): [1, 1, 1, 1] (expected 0 on shut face, or 1 on z-neighbour)
+
+[A3-4] Checking filled() 'r > 0.8 * least' depth shortcut on strongly flattened grain:
+  Pancake grain (least=0.1508), point [0.08 0.   0.02] (r=0.0825 < 0.8*least=0.1207): d_approx=-0.0684, d_exact=-0.1300 (diff=+0.0616 um)
+
+[A3-5] Checking f_z vs f_z_inside vs f_z_inner on non-uniform layered column:
+  Stepped column (ends area=1.0, middle half area=0.25): f_z=0.3650, f_z_inside=0.4040 (exact 0.250), f_z_inner=0.3375
+
+========================================================================
+A5. SOLVER AUTOPSY: EXACT REPRODUCTION OF NOT_READ (4e4 & 2.5e-3) + HOLD #3 CHECK
+========================================================================
+
+[A5-1] Testing Hypothesis 1: roundoff in small.sum(1) > 1e-9 * d.max() in solved()!
+  2 grains, 128k vox (40x40x80): d.max=0.375176, thresh=3.752e-10, comp_sum=[-2.89509217e-09], tied=[False] (SHOULD BE False!)
+  2 grains, 524k vox (64x64x128): d.max=0.375176, thresh=3.752e-10, comp_sum=[7.28723535e-08], tied=[ True] (SHOULD BE False!)
+  4 grains, 1.02M vox (80x80x160): d.max=0.375176, thresh=3.752e-10, comp_sum=[1.50729875e-07], tied=[ True] (SHOULD BE False!)
+  4 grains, 2.00M vox (100x100x200): d.max=0.375176, thresh=3.752e-10, comp_sum=[4.48018e-07], tied=[ True] (SHOULD BE False!)
+
+[A5-2] Live reproduction of T.solved() failure when tied=True on floating component (non-dyadic weights / roundoff):
+
+  --- Mechanism 1: tied=True via small.sum(1) cancellation noise in large grain ---
+    N= 100000 (16 grains, mixed RIM+gb): comp_sum=-9.763e-12, thresh=4.445e-10, ratio=-0.022, tied=False
+    N= 500000 (16 grains, mixed RIM+gb): comp_sum=-5.053e-10, thresh=4.445e-10, ratio=-1.137, tied=False
+    N=1000000 (16 grains, mixed RIM+gb): comp_sum=-1.407e-09, thresh=4.445e-10, ratio=-3.164, tied=False
+
+  --- Mechanism 1B: What happens inside T.solved() when tied becomes True by roundoff (on a floating Laplacian)? ---
+    Clean small bar (tied=False): steps=10, left=1.37e-14, f_x=0.172414
+    eps_diag=+1e-12 (comp_sum=+2.00e-09, tied=True ): steps=  10, left=3.27e-14, f_x=0.172414 (err=+0.00%)
+    eps_diag=+1e-11 (comp_sum=+2.00e-08, tied=True ): steps=  10, left=2.98e-14, f_x=0.172414 (err=+0.00%)
+    eps_diag=-1e-11 (comp_sum=-2.00e-08, tied=False): steps=  10, left=2.72e-14, f_x=0.172414 (err=-0.00%)
+    eps_diag=+1e-10 (comp_sum=+2.00e-07, tied=True ): steps=  10, left=5.62e-14, f_x=0.172414 (err=+0.00%)
+
+  --- Mechanism 2: Non-percolating floating AM/SE clusters + disconnected grain islands ---
+    2 disconnected islands sharing 1 grain ID (no percolation, exact f=0): steps=25, left=2.49e-09, f_x=0.00e+00
+
+[A5-3] Testing REALISTIC Stage-4 scale (320x320x163 -> scaled 160x160x80 = 2M vox & exact Stage-4 5.5M vox!)
+  160x160x80 (2.05M vox,  16 gr, gb=0.0): comp_sum=+1.625e-06, thresh=5.138e-10, ratio=+3162.94, FALSE_TIED=True
+  160x160x80 (2.05M vox,  16 gr, gb=1.5): comp_sum=+2.001e-06, thresh=5.138e-10, ratio=+3894.86, FALSE_TIED=True
+  160x160x80 (2.05M vox, 500 gr, gb=0.0): comp_sum=+1.152e-07, thresh=5.138e-10, ratio=+224.23, FALSE_TIED=True
+  160x160x80 (2.05M vox, 500 gr, gb=1.5): comp_sum=-4.492e-09, thresh=3.928e-10, ratio=-11.43, FALSE_TIED=False
+  200x200x100 (4.00M vox,  16 gr, gb=0.0): comp_sum=+6.106e-06, thresh=5.483e-10, ratio=+11136.78, FALSE_TIED=True
+  200x200x100 (4.00M vox, 500 gr, gb=1.5): comp_sum=+2.139e-07, thresh=3.940e-10, ratio=+542.79, FALSE_TIED=True
+
+[A5-4] TESTING REAL-TIME CG BLOW-UP (4e4) & STALL (2.5e-3) ON SMALL REPRODUCER:
+  Direct LU reference: f_x = 0.14285714
+  small_roundoff=+0.0e+00*dmax (tied=False): steps=   12, left=6.545e-15, f_x=0.14285714, rel_err=+0.0000%
+  small_roundoff=+5.0e-10*dmax (tied=False): steps=   12, left=6.540e-15, f_x=0.14285714, rel_err=+0.0000%
+  small_roundoff=+1.5e-09*dmax (tied=True ): steps=   12, left=1.233e-14, f_x=0.14285714, rel_err=+0.0000%
+  small_roundoff=+3.0e-09*dmax (tied=True ): steps=   12, left=1.662e-14, f_x=0.14285714, rel_err=+0.0000%
+  small_roundoff=+1.0e-08*dmax (tied=True ): steps=   12, left=8.225e-15, f_x=0.14285714, rel_err=+0.0000%
+
+[A5-5] HOLD #3 CHECK: Can a CONVERGED solve (no RuntimeError!) return a WRONG conductivity?
+  Test A: High-contrast narrow-neck periodic bar in `along()` (no flux check, only left <= 1e-7):
+    neck=1e-02: steps=   39, left=9.81e-09, accepted=True , f_cg=1.857477e-03, f_ref=1.857477e-03, err=  -0.000%
+    neck=1e-04: steps=   33, left=8.14e-09, accepted=True , f_cg=1.874823e-05, f_ref=1.874823e-05, err=  -0.000%
+    neck=1e-06: steps=   28, left=9.50e-09, accepted=True , f_cg=1.874998e-07, f_ref=1.874998e-07, err=  -0.000%
+    neck=1e-08: steps=   27, left=5.13e-09, accepted=True , f_cg=1.875000e-09, f_ref=1.875002e-09, err=  -0.000%
+    neck=1e-10: steps=   26, left=5.87e-09, accepted=True , f_cg=1.874983e-11, f_ref=1.875244e-11, err=  -0.014%
+
+  Test B: Non-percolating huge grain + weak percolating path in `along()` (or 2-cluster mixture, like AM in Stage 4!):
+    Reference f_x = 6.94444444e-04
+    T.solved (clean): steps=84, left=8.55e-09, f_x=6.94444444e-04, rel_err=+0.0000%
+    T.solved (tied=True roundoff): steps=84, left=8.55e-09, f_x=6.94444444e-04, rel_err=+0.0000%
+
+  Test C: First-order flux error in `along()` vs second-order energy error (and `left <= 1e-7` convergence error!):
+    Non-percolating rod Lx=32 (exact f=0): steps=  33, left=9.78e-09, f_along_linear=-2.837e-16, f_energy=2.369e-18
+    Non-percolating rod Lx=64 (exact f=0): steps=  62, left=8.52e-09, f_along_linear=-5.341e-17, f_energy=5.884e-19
+    Non-percolating rod Lx=96 (exact f=0): steps=  90, left=9.68e-09, f_along_linear=+1.181e-16, f_energy=4.208e-19
+
+[A5-6] Verifying CLEAN FIX prototype: build `small` from inter-grain faces + explicit Dirichlet `extra` only!
+  solved_fixed on A4: steps=12, left=5.64e-15, f_x=0.14285714 (err=+0.00000%)
+  solved_fixed on Am: steps=84, left=8.55e-09, f_x=6.94444444e-04 (err=+0.00000%)
