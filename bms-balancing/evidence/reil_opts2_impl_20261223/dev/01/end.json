@@ -1,0 +1,84 @@
+{
+ "command_end_utc": "2026-12-31T08:48:12.293+00:00",
+ "descendants": [],
+ "elapsed_s": 36.778,
+ "end_utc": "2026-12-31T08:48:12.296+00:00",
+ "files": [
+  {
+   "bytes": 73482,
+   "path": "mpl/fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  },
+  {
+   "bytes": 0,
+   "path": "stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 182857,
+   "path": "stdout.log",
+   "sha256": "576b31c7427f46d572df6c8d3e83b0276199321b67ea632f4cec911c8e94a0e5"
+  }
+ ],
+ "gate": {
+  "argv": [
+   "/usr/bin/python3.11",
+   "-I",
+   "-B",
+   "bms-balancing/scripts/reil_c4a_env_gate.py",
+   "--out",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/gates/dev_01.json"
+  ],
+  "elapsed_s": 2.12,
+  "end_utc": "2026-12-31T08:47:35.514+00:00",
+  "rc": 0,
+  "report": {
+   "bytes": 3846,
+   "path": "gates/dev_01.json",
+   "sha256": "16a9bf6b30b6ef970803237d247a676eea13f2b86f961c387966fc62b65effd1"
+  },
+  "start_utc": "2026-12-31T08:47:33.394+00:00",
+  "stderr": {
+   "bytes": 0,
+   "path": "gates/dev_01.stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+   "bytes": 334,
+   "path": "gates/dev_01.stdout.log",
+   "sha256": "5977e8094e9f2657d2867a6913c99d19e16ea5efec6c5ff2d304f0141bde1960"
+  },
+  "timed_out": false,
+  "verdict": "pass",
+  "why": []
+ },
+ "killed_by": [],
+ "kind": "OPTS2_DEV_RUN_END",
+ "launch_utc": "2026-12-31T08:47:35.515+00:00",
+ "launched": true,
+ "made": {},
+ "mpl_after": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "ok": true,
+ "rc": 1,
+ "run": "dev_01",
+ "staged_after": [],
+ "stderr": {
+  "bytes": 0,
+  "path": "dev/01/stderr.log",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "stdout": {
+  "bytes": 182857,
+  "path": "dev/01/stdout.log",
+  "sha256": "576b31c7427f46d572df6c8d3e83b0276199321b67ea632f4cec911c8e94a0e5"
+ },
+ "timed_out": false,
+ "total_s": 38.961,
+ "trouble": []
+}

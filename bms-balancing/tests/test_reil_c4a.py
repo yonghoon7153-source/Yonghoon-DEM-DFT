@@ -56,6 +56,13 @@ APPROVAL_SECTION = "§151"
 REQUEST_REL = "docs/REIL_C4A_EXEC_REQUEST_FIXTURE.md"
 GIT_HEAD = "a" * 40
 PY = Path(sys.executable)
+NO_CALL = "fun 이 한 번도 불리지 않았다"                                                       # 옵션 v2 (구현 요청서 v6 §4-4) — 첫 인자를 보지 못한 까닭
+RECEIVED = {"disp": "False", "f_target": "-inf", "feasibility_tol": "1e-12", "final_tr_radius": "1e-06", "initial_tr_radius": "0.1", "maxfev": "2000",
+            "maxiter": "4000", "scale": "True"}                                                # 새 세대의 옵션을 행에 적는 꼴
+OPTIONS_META = {"generation": "cobyqa-opts-v2", "sealed_sha256": "c678341e71db1818379304dbc0fde9e517643f9e4dddf97ebd48f3188478acff",
+                "seal_manifest_sha256": "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473", "passed": RECEIVED}
+REGION_BOX = {"A0": ([0.6, 0.5, 0.005, 0.0], [1.1, 1.1, 0.5, 1.0]), "A1": ([0.3, 0.3, -0.5, -0.5], [1.5, 1.5, 1.5, 1.5]),
+              "A2": ([0.3, 0.3, -0.5, -0.5], [1.5, 1.5, 1.5, 1.5])}                             # 봉인 SOBOL_PHASE_A.json 의 상자
 
 
 # ======================================================================== 공통 준비 (기존 모듈 · 합성 값만 — 새 API 를 부르지 않는다)
@@ -72,9 +79,44 @@ def _tasks(names, arrays, start_id=0):
     return h.phase_a_tasks([_unit(n) for n in names], arrays, 4, start_id=start_id)
 
 
+def _start(x0, lo, hi, radius):
+    """COBYQA 가 처음 평가하는 점의 참조 계산 — SciPy 1.17.1 의 넘파이 줄을 옮겨 적었다 (`scipy/_lib/cobyqa/` 의 problem.py 689–701 · 703–710 · 728–760 · 1144–1148,
+    models.py 33–67 · 192, utils/math.py 28–33). 구현의 `h.predict_start` 를 부르지 않는다. → (행의 예측 다섯 칸, (정규화한 시작점, 옮긴 뒤, 고정 좌표) — 자유 좌표만)."""
+    x0, xl, xu = (np.array(v, dtype=float) for v in (x0, lo, hi))
+    tol = 10.0 * np.finfo(float).eps * max(xl.size, 1.0) * max(np.max(np.abs(a), initial=1.0) for a in (xl, xu))
+    fixed_idx = (xl <= xu) & (np.abs(xl - xu) < tol)
+    fixed_val = np.clip(0.5 * (xl[fixed_idx] + xu[fixed_idx]), xl[fixed_idx], xu[fixed_idx])
+    free_lo, free_hi = xl[~fixed_idx], xu[~fixed_idx]
+    given = np.clip(x0[~fixed_idx], free_lo, free_hi)
+    factor, shift = 0.5 * (free_hi - free_lo), 0.5 * (free_hi + free_lo)
+    low, high = -np.ones(given.size), np.ones(given.size)
+    z0 = (given - shift) / factor
+    rhobeg = min(radius, 0.5 * np.min(high - low))
+    z = np.copy(z0)
+    very_close_xl = z <= low + 0.5 * rhobeg
+    z[very_close_xl] = low[very_close_xl]
+    close_xl = (low + 0.5 * rhobeg < z) & (z <= low + rhobeg)
+    z[close_xl] = np.minimum(low[close_xl] + rhobeg, high[close_xl])
+    very_close_xu = z >= high - 0.5 * rhobeg
+    z[very_close_xu] = high[very_close_xu]
+    close_xu = (z < high - 0.5 * rhobeg) & (high - rhobeg <= z)
+    z[close_xu] = np.maximum(high[close_xu] - rhobeg, low[close_xu])
+    full = np.empty(x0.size)
+    full[fixed_idx] = fixed_val
+    full[~fixed_idx] = (z + np.zeros(z.size)) * factor + shift          # 첫 평가 = 중심 + 0 번째 보간점 (0)
+    full = np.clip(full, xl, xu)
+    moved = np.zeros(x0.size, dtype=bool)
+    at_bound = ((given == free_lo) & (z == -1.0)) | ((given == free_hi) & (z == 1.0))          # 원 단위로 정확히 경계인 시작점은 옮김이 아니다 (AD3)
+    moved[~fixed_idx] = (z != z0) & ~at_bound
+    fixed = [int(j) for j in np.flatnonzero(fixed_idx)]
+    cells = {"x_base": [float(v) for v in full], "start_moved": [bool(v) for v in moved], "start_moved_any": bool(moved.any()), "start_fixed": fixed,
+             "start_projected": [int(j) for j in np.flatnonzero((x0 < xl) | (x0 > xu))]}
+    return cells, ([float(v) for v in z0], [float(v) for v in z], fixed)
+
+
 def _done(task, t0, *, rel_start=1.0, wall=2.0, n_eval=10, **over):
-    """완료 행 (H 행의 필수 필드 · 경고 여섯 · 감시의 t_start_rel) — t_start = t0 + rel_start + 0.5 (start 사건이 H 의 t0 보다 먼저) ·
-    wall = t_end − t_start (같은 두 값을 뺀다 — h.py 877)."""
+    """완료 행 (H 행의 필수 필드 · 경고 여섯 · 감시의 t_start_rel · 시작점 일곱 칸과 받은 옵션) — t_start = t0 + rel_start + 0.5 (start 사건이 H 의 t0 보다
+    먼저) · wall = t_end − t_start (같은 두 값을 뺀다 — h.py 877)."""
     t_start = t0 + rel_start + 0.5
     t_end = t_start + wall
     v = 0.1 + 0.001 * task["run_id"]
@@ -82,6 +124,8 @@ def _done(task, t0, *, rel_start=1.0, wall=2.0, n_eval=10, **over):
     row.update(x0=[float(x) for x in task["x0"]], x=[float(x) for x in task["x0"]], value=v, witness="valid", termination="converged",
                n_eval=n_eval, t_start=t_start, t_end=t_end, wall=t_end - t_start, state="COMPLETED", t_start_rel=rel_start,
                **dict(NOWARN, warnings=[]))
+    row.update(_start(task["x0"], *REGION_BOX[task["region"]], 0.1)[0], x_first_note=None, options_received=dict(RECEIVED))
+    row["x_first"] = list(row["x_base"])
     if task["objective"] == "rho":
         row["components"] = {"J_V": v, "J_D": v}
     row.update(over)
@@ -187,7 +231,8 @@ def _prep(tmp, units, arrays, **over):
     out = ev / "run"
     out.mkdir(parents=True)
     prep = {"out": out, "evidence": ev, "ctx": _ctx(), "arrays": arrays, "units": list(units), "maxfev": 1024,
-            "header": {"fixture": "합성 — 가짜 감시 · 실자료 0"}, "pre": {"ok": True, "problems": []}, "id_start": {}, "rehash": lambda: {}}
+            "header": {"fixture": "합성 — 가짜 감시 · 실자료 0"}, "pre": {"ok": True, "problems": []}, "id_start": {}, "rehash": lambda: {},
+            "options_meta": copy.deepcopy(OPTIONS_META), "options_now": lambda: copy.deepcopy(OPTIONS_META)}
     prep.update(over)
     return prep
 
@@ -906,7 +951,7 @@ def _small_store():
 def test_t13_store_a_round_trips_and_is_published_exclusively(tmp_path):
     """[RED 골격 실패 — publish_store_a] 왕복 일치 · 배타 게시 (대상이 있으면 실패 · 덮어쓰지 않음) · 반환 sha = 게시한 바이트 (C1)."""
     store, integ = _small_store(), {"ok": True, "units": {}}
-    pub = c4a.publish_store_a(tmp_path, store, integrity=integ)
+    pub = c4a.publish_store_a(tmp_path, store, integrity=integ, options=OPTIONS_META)
     p = tmp_path / "STORE_A.json"
     b = p.read_bytes()
     assert pub["ok"] is True and pub["error"] is None and pub["sha256"] == _sha(b) and pub["bytes"] == len(b)
@@ -915,7 +960,7 @@ def test_t13_store_a_round_trips_and_is_published_exclusively(tmp_path):
     assert doc["row_integrity"] == integ
     with pytest.raises(c4a.C4AStop):
         c4a.load_store_a(p, "0" * 64)
-    pub2 = c4a.publish_store_a(tmp_path, dict(store, seq=999), integrity=integ)
+    pub2 = c4a.publish_store_a(tmp_path, dict(store, seq=999), integrity=integ, options=OPTIONS_META)
     assert pub2["ok"] is False and isinstance(pub2["error"], str) and p.read_bytes() == b
 
 
@@ -923,7 +968,7 @@ def test_t13_a_write_failure_is_not_retried_and_makes_the_run_invalid(tmp_path):
     """[RED 골격 실패 — publish_store_a] 쓰기 실패 → 예외 없이 실패 반환 (재시도 · 덮어쓰기 없음) · 유효성 false."""
     target = tmp_path / "not_a_folder"
     target.write_bytes(b"a file where the output folder should be")
-    pub = c4a.publish_store_a(target, _small_store(), integrity={"ok": True, "units": {}})
+    pub = c4a.publish_store_a(target, _small_store(), integrity={"ok": True, "units": {}}, options=OPTIONS_META)
     assert pub["ok"] is False and isinstance(pub["error"], str) and pub["sha256"] is None
     assert target.read_bytes() == b"a file where the output folder should be"
     v = c4a.validity_a(**_parts(store_publish=pub))
@@ -1459,7 +1504,7 @@ def test_t17_a_zero_evaluation_solver_error_row_is_not_a_row_error(tmp_path, arr
 
     def plan(k, tasks, kw):
         rows = [_done(t, kw["t0"]) for t in tasks]
-        rows[5].update(termination="solver_error", n_eval=0, witness="invalid:SOLVER_ERROR", value=None, x=None)
+        rows[5].update(termination="solver_error", n_eval=0, witness="invalid:SOLVER_ERROR", value=None, x=None, x_first=None, x_first_note=NO_CALL)
         return _sup(rows, measure=kw["limits"]["measure"])
     runner = _runner(tmp_path, FakeSupervise(plan), clk)
     U = "J_V|A0|0"

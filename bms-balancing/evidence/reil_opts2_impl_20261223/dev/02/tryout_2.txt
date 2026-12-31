@@ -1,0 +1,9 @@
+......................                                                   [100%]
+============================= slowest 6 durations ==============================
+112.78s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_c_refuses
+68.19s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_c_longer_fields
+34.08s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_c_accepts
+26.14s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_c_fields[STORE_A]
+11.52s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_c_facts[diverging]
+9.24s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_c_copies
+22 passed, 74 deselected in 300.63s (0:05:00)

@@ -1,0 +1,114 @@
+{
+ "command_end_utc": "2026-12-31T09:03:15.833+00:00",
+ "descendants": [],
+ "elapsed_s": 5.582,
+ "end_utc": "2026-12-31T09:03:15.836+00:00",
+ "files": [
+  {
+   "bytes": 73482,
+   "path": "mpl/fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  },
+  {
+   "bytes": 0,
+   "path": "stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 57,
+   "path": "stdout.log",
+   "sha256": "54b7741810188f55615877a03e5b958ebf164f2ab78478ed32268e3e3cee0c61"
+  },
+  {
+   "bytes": 605,
+   "path": "t2_points/differs.json",
+   "sha256": "e0c951c333994c83ec343f7d8ad6157b9d78e158ea789bdd1d6500b927a67efc"
+  },
+  {
+   "bytes": 1502,
+   "path": "t2_points/runner_COUNTS.json",
+   "sha256": "8dd03cd4f33dcd5637efe4b43c2c71e63f261beeb1073cfdcebd51713b91f80b"
+  },
+  {
+   "bytes": 5580,
+   "path": "t2_points/runner_END_RECORD.json",
+   "sha256": "f347796aae8af800a9c176b23ddf62a3611d0c9fe99ea34ee7c9c808156d9bc2"
+  },
+  {
+   "bytes": 1475,
+   "path": "t2_points/runner_ROW_INTEGRITY_A.json",
+   "sha256": "f301a75914e4c871c236738d8635a980800055eca2ce9543effb92461d6bb946"
+  },
+  {
+   "bytes": 2599,
+   "path": "t2_points/runner_RUN_A.json",
+   "sha256": "49d1259ea9942dd58497ca044e685e0be5aa99ea43e6986585d6872d6dbdb3fb"
+  },
+  {
+   "bytes": 1198,
+   "path": "tryout_0.txt",
+   "sha256": "d14f5ec973c76184c73fa5d1bb5e4a5a2b2d258cb105ac94415bcefa2f1897fa"
+  }
+ ],
+ "gate": {
+  "argv": [
+   "/usr/bin/python3.11",
+   "-I",
+   "-B",
+   "bms-balancing/scripts/reil_c4a_env_gate.py",
+   "--out",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/gates/dev_05.json"
+  ],
+  "elapsed_s": 0.917,
+  "end_utc": "2026-12-31T09:03:10.250+00:00",
+  "rc": 0,
+  "report": {
+   "bytes": 3846,
+   "path": "gates/dev_05.json",
+   "sha256": "f81da23f0cf66dea6fdae79a394a7a06a809d11c559bfacf24620414c868d872"
+  },
+  "start_utc": "2026-12-31T09:03:09.334+00:00",
+  "stderr": {
+   "bytes": 0,
+   "path": "gates/dev_05.stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+   "bytes": 334,
+   "path": "gates/dev_05.stdout.log",
+   "sha256": "0c30c15d789ceb622f9b68e3737c15c07896b5aba55bbb52fba7bee4f743a162"
+  },
+  "timed_out": false,
+  "verdict": "pass",
+  "why": []
+ },
+ "killed_by": [],
+ "kind": "OPTS2_DEV_RUN_END",
+ "launch_utc": "2026-12-31T09:03:10.251+00:00",
+ "launched": true,
+ "made": {},
+ "mpl_after": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "ok": true,
+ "rc": 1,
+ "run": "dev_05",
+ "staged_after": [],
+ "stderr": {
+  "bytes": 0,
+  "path": "dev/05/stderr.log",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "stdout": {
+  "bytes": 57,
+  "path": "dev/05/stdout.log",
+  "sha256": "54b7741810188f55615877a03e5b958ebf164f2ab78478ed32268e3e3cee0c61"
+ },
+ "timed_out": false,
+ "total_s": 6.561,
+ "trouble": []
+}

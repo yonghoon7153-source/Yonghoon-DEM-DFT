@@ -1,0 +1,81 @@
+{
+ "ok": false,
+ "units": {
+  "J_D|A0|0": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "J_D|A0|1": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "J_D|A0|2": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "J_V|A0|0": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "J_V|A0|1": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "J_V|A0|2": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "J_V|A1|0": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "rho|A0|0": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "rho|A0|1": {
+   "integrity_ok": true,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": []
+  },
+  "rho|A0|2": {
+   "integrity_ok": false,
+   "legit_incomplete": [],
+   "n_planned": 128,
+   "n_rows": 128,
+   "structural": [
+    {
+     "detail": "STARTED_INTERRUPTED 의 interrupt_reason None",
+     "kind": "field",
+     "task_id": 1192
+    }
+   ]
+  }
+ }
+}

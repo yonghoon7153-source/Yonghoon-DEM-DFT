@@ -105,7 +105,7 @@ def test_outside_collision_whose_disk_bytes_match_no_claimant_is_fatal():
 
 
 # check — 봉인 디렉터리를 같은 venv 의 새 emit 과 바이트 대조. emit 은 가짜로 바꾼다 (venv · 측정 없이 대조 규칙만 본다).
-def _fake_emit(out):
+def _fake_emit(out, gen=None):                                          # 옵션 v2 — 세대를 받는다 (이 가짜는 쓰지 않는다)
     out.mkdir(parents=True, exist_ok=True)
     (out / "A.txt").write_bytes(b"a")
     (out / "MANIFEST.json").write_text(prof._dump({"A.txt": prof._sha(b"a")}), encoding="utf-8")
@@ -148,7 +148,7 @@ def test_emit_leaves_no_manifest_when_cobyqa_is_not_accepted(tmp_path, monkeypat
     """COBYQA 대조 실패 (부속 A §3-1 fail-closed) 면 실패 기록은 남기되 MANIFEST 는 쓰지 않는다 — 완결된 봉인처럼 보이면 안 된다."""
     monkeypatch.setattr(prof, "lock_text", lambda: "lock\n")
     monkeypatch.setattr(prof, "profile", lambda: {})
-    monkeypatch.setattr(prof, "cobyqa_options", lambda: {"accepted": False})
+    monkeypatch.setattr(prof, "cobyqa_options", lambda gen=None: {"accepted": False})
     monkeypatch.setattr(prof, "sobol", lambda out: {})
     out = tmp_path / "seal"
     with pytest.raises(SystemExit):

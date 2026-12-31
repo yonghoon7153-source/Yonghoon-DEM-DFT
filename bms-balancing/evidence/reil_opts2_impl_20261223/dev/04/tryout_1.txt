@@ -1,0 +1,9 @@
+.................                                                        [100%]
+============================= slowest 6 durations ==============================
+0.11s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A0_their_box-0]
+0.11s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A0_their_box-1]
+0.10s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A1_A2_wide_box-1]
+0.10s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A1_A2_wide_box-0]
+0.09s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_branches[A0_their_box]
+0.07s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_branches[A1_A2_wide_box]
+17 passed, 111 deselected in 1.79s

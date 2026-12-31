@@ -1,0 +1,9 @@
+...............                                                          [100%]
+============================= slowest 6 durations ==============================
+3.04s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_f_broken[STORE_A]
+0.28s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_f_broken[WARNINGS]
+0.27s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_f_broken[HEADER]
+0.22s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_f_broken[COUNTS]
+0.22s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_f_broken[RESOURCES]
+0.22s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_f_broken[META]
+15 passed, 113 deselected in 7.29s

@@ -191,6 +191,8 @@ BASE = {"task_id": 0, "run_id": 0, "unit": "J_V|A0|3", "objective": "J_V", "regi
         "options_received": OPTS}
 RET = {"x": X0, "fun": 0.5, "status": 0, "message": "fake status", "nfev": 2, "nit": 1, "termination": "converged", "error": None}
 TIMES = ("t_start", "t_end", "wall", "cpu")
+START = {"x_first": X0, "x_first_note": None, "x_base": [0.9, 0.8, 0.3, 0.09999999999999998], "start_moved": [False] * 4, "start_moved_any": False,
+         "start_fixed": [], "start_projected": []}                       # 옵션 v2 — 가짜 호출은 준 시작점을 그대로 넘기고 (x_first), 예측은 정규화를 거쳐 끝자리가 다르다
 
 
 def _a_task():
@@ -202,7 +204,7 @@ def test_b0_1_phase_a_rows_are_unchanged_by_the_generalization(fake, monkeypatch
     """[RED 통과 — 회귀 대조 · 기준 행은 가짜 정의에서 손으로 적었다] 정상 · util 오류 · 경고 + 반환의 Phase A 행 / partial 전체 (시각 필드 제외)."""
     _fake_minimize(monkeypatch, n_calls=2)
     row = h.run_phase_a(_a_task(), fake.ctx)
-    want = {**BASE, "n_eval": 2, "n_nonfinite": 0, "warnings": [], **RET, "value": float(np.sqrt(1e-6)), "components": None,
+    want = {**BASE, **START, "n_eval": 2, "n_nonfinite": 0, "warnings": [], **RET, "value": float(np.sqrt(1e-6)), "components": None,
             "reeval_error": None, "witness": "valid", "feasibility_class": "exact_feasible",
             "residuals": {"box": "0", "box_by_coord": ["0", "0", "0", "0"], "g": "0"}, "active": {"bounds": [], "g": False},
             "n_out_PE": 0, "n_out_NE": 0, "state": "COMPLETED",
@@ -215,7 +217,7 @@ def test_b0_1_phase_a_rows_are_unchanged_by_the_generalization(fake, monkeypatch
                                                                   "type": "ValueError", "message": "fake util error"}
     nulls = dict.fromkeys(("x", "fun", "status", "message", "nfev", "nit", "value", "components", "reeval_error", "residuals",
                            "feasibility_class", "active", "n_out_PE", "n_out_NE"))
-    assert {k: v for k, v in row.items() if k not in TIMES} == {**BASE, "n_eval": 1, "n_nonfinite": 0, "warnings": [], **nulls,
+    assert {k: v for k, v in row.items() if k not in TIMES} == {**BASE, **START, "n_eval": 1, "n_nonfinite": 0, "warnings": [], **nulls,
                                                                  "termination": "solver_error", "witness": "invalid:SOLVER_ERROR",
                                                                  "state": "COMPLETED", "warnings_n_total": 0, "warnings_n_distinct": 0,
                                                                  "warnings_distinct_exact": True, "warnings_n_overflow": 0, "warnings_n_truncated": 0}
@@ -227,7 +229,7 @@ def test_b0_1_phase_a_rows_are_unchanged_by_the_generalization(fake, monkeypatch
     stop = {"kind": "structural", "origin": "optimizer", "stage": "optimize", "type": "OptimizeWarning",
             "message": "알 수 없는 옵션 경고 — fail-closed (부속 A §3-1)", "traceback": [msg]}
     part = {k: v for k, v in ei.value.partial.items() if k != "t_start"}
-    assert part == {**BASE, "n_eval": 2, "n_nonfinite": 0, "warnings": [msg], **RET, "stop_error": stop,
+    assert part == {**BASE, **START, "n_eval": 2, "n_nonfinite": 0, "warnings": [msg], **RET, "stop_error": stop,
                     "warnings_n_total": 1, "warnings_n_distinct": 1, "warnings_distinct_exact": True, "warnings_n_overflow": 0, "warnings_n_truncated": 0}
 
 

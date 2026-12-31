@@ -1,0 +1,9 @@
+.....................................................                    [100%]
+============================= slowest 6 durations ==============================
+4.50s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_b_normal[complete]
+4.21s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_b_normal[rho_precondition]
+3.63s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_b_start[unit_never_observed]
+3.42s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_b_normal[no_call_row]
+3.32s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_b_normal[stopped]
+3.27s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_b_normal[last_wave_not_started]
+53 passed, 43 deselected in 59.07s

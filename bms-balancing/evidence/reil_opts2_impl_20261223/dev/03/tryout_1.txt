@@ -1,0 +1,180 @@
+FFFFFFFFF.FFF.FFF                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_e_first_points[A0_their_box-0] ______________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:200: in test_e_first_points
+    T.test_t02_the_first_fun_argument_equals_the_prediction(_request(f"first_{box}_{seed}"), monkeypatch, lab, box, seed)
+tests/test_reil_c4a_opts2.py:240: in test_t02_the_first_fun_argument_equals_the_prediction
+    assert _points(request, monkeypatch, lab, tasks) == []
+E   AssertionError: assert [(0, [[0.8500...], ...}), ...] == []
+E     
+E     Left contains 64 more items, first extra item: (0, [[0.8500000000000001, 1.1, 0.5, 0.5]], {'x_first': [0.8500000000000001, 1.1, 0.5, 0.5], 'x_first_note': None, 'x_b...4594, 0.663762946613133], 'start_moved': [False, True, False, False], 'start_moved_any': True, 'start_fixed': [], ...})
+E     Use -v to get more diff
+_____________________ test_e_first_points[A0_their_box-1] ______________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:200: in test_e_first_points
+    T.test_t02_the_first_fun_argument_equals_the_prediction(_request(f"first_{box}_{seed}"), monkeypatch, lab, box, seed)
+tests/test_reil_c4a_opts2.py:240: in test_t02_the_first_fun_argument_equals_the_prediction
+    assert _points(request, monkeypatch, lab, tasks) == []
+E   AssertionError: assert [(0, [[0.8500...], ...}), ...] == []
+E     
+E     Left contains 64 more items, first extra item: (0, [[0.8500000000000001, 0.5, 0.2525, 0.5]], {'x_first': [0.8500000000000001, 0.5, 0.2525, 0.5], 'x_first_note': None...6, 0.2868441781029105], 'start_moved': [False, False, False, False], 'start_moved_any': False, 'start_fixed': [], ...})
+E     Use -v to get more diff
+____________________ test_e_first_points[A1_A2_wide_box-0] _____________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:200: in test_e_first_points
+    T.test_t02_the_first_fun_argument_equals_the_prediction(_request(f"first_{box}_{seed}"), monkeypatch, lab, box, seed)
+tests/test_reil_c4a_opts2.py:240: in test_t02_the_first_fun_argument_equals_the_prediction
+    assert _points(request, monkeypatch, lab, tasks) == []
+E   AssertionError: assert [(0, [[0.9, 1...], ...}), ...] == []
+E     
+E     Left contains 64 more items, first extra item: (0, [[0.9, 1.5, 1.5, 0.5]], {'x_first': [0.9, 1.5, 1.5, 0.5], 'x_first_note': None, 'x_base': [0.9, 1.5, 1.5, 0.5], 's...725, 0.8275258932262659], 'start_moved': [False, True, False, False], 'start_moved_any': True, 'start_fixed': [], ...})
+E     Use -v to get more diff
+____________________ test_e_first_points[A1_A2_wide_box-1] _____________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:200: in test_e_first_points
+    T.test_t02_the_first_fun_argument_equals_the_prediction(_request(f"first_{box}_{seed}"), monkeypatch, lab, box, seed)
+tests/test_reil_c4a_opts2.py:240: in test_t02_the_first_fun_argument_equals_the_prediction
+    assert _points(request, monkeypatch, lab, tasks) == []
+E   AssertionError: assert [(0, [[0.9, 0...], ...}), ...] == []
+E     
+E     Left contains 64 more items, first extra item: (0, [[0.9, 0.30000000000000004, 0.5, 0.5]], {'x_first': [0.9, 0.30000000000000004, 0.5, 0.5], 'x_first_note': None, 'x..., 0.07368835620582104], 'start_moved': [False, False, False, False], 'start_moved_any': False, 'start_fixed': [], ...})
+E     Use -v to get more diff
+________________________ test_e_branches[A0_their_box] _________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:205: in test_e_branches
+    T.test_t02_branch_values_and_their_neighbours(_request(f"branch_{box}"), monkeypatch, lab, box)
+tests/test_reil_c4a_opts2.py:255: in test_t02_branch_values_and_their_neighbours
+    assert _points(request, monkeypatch, lab, [_task(x0, region, i) for i, x0 in enumerate(starts)]) == []
+E   AssertionError: assert [(2, [[0.6000...], ...}), ...] == []
+E     
+E     Left contains 32 more items, first extra item: (2, [[0.6000000000000001, 0.8, 0.2525, 0.5]], {'x_first': [0.6000000000000001, 0.8, 0.2525, 0.5], 'x_first_note': None...0.625, 0.8, 0.2525, 0.5], 'start_moved': [True, False, False, False], 'start_moved_any': True, 'start_fixed': [], ...})
+E     Use -v to get more diff
+_______________________ test_e_branches[A1_A2_wide_box] ________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:205: in test_e_branches
+    T.test_t02_branch_values_and_their_neighbours(_request(f"branch_{box}"), monkeypatch, lab, box)
+tests/test_reil_c4a_opts2.py:255: in test_t02_branch_values_and_their_neighbours
+    assert _points(request, monkeypatch, lab, [_task(x0, region, i) for i, x0 in enumerate(starts)]) == []
+E   AssertionError: assert [(2, [[0.3000...], ...}), ...] == []
+E     
+E     Left contains 30 more items, first extra item: (2, [[0.30000000000000004, 0.9, 0.5, 0.5]], {'x_first': [0.30000000000000004, 0.9, 0.5, 0.5], 'x_first_note': None, 'x...': [0.36, 0.9, 0.5, 0.5], 'start_moved': [True, False, False, False], 'start_moved_any': True, 'start_fixed': [], ...})
+E     Use -v to get more diff
+_____________________________ test_e_dimensions[3] _____________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:210: in test_e_dimensions
+    T.test_t04_three_and_four_dimensions(monkeypatch, lab, n)
+tests/test_reil_c4a_opts2.py:335: in test_t04_three_and_four_dimensions
+    assert [r["x0_free"] for r in rows] == starts and [r["x_base"] for r in rows] == [want, want] and [r["run_id"] for r in rows] == [0, 1]
+E   assert ([[-0.99, -0.3... -0.37, 0.23]] == [[-0.99, -0.3... -0.37, 0.23]]
+E     
+E     Use -v to get more diff and [[-1.0, 0.0, ....0, 0.0, 0.0]] == [[-1.0, -0.37... -0.37, 0.23]]
+E     
+E     At index 0 diff: [-1.0, 0.0, 0.0] != [-1.0, -0.37, 0.23]
+E     Use -v to get more diff)
+_____________________________ test_e_dimensions[4] _____________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:210: in test_e_dimensions
+    T.test_t04_three_and_four_dimensions(monkeypatch, lab, n)
+tests/test_reil_c4a_opts2.py:335: in test_t04_three_and_four_dimensions
+    assert [r["x0_free"] for r in rows] == starts and [r["x_base"] for r in rows] == [want, want] and [r["run_id"] for r in rows] == [0, 1]
+E   assert ([[-0.99, -0.3... 0.23, -0.37]] == [[-0.99, -0.3... 0.23, -0.37]]
+E     
+E     Use -v to get more diff and [[-1.0, 0.0, ....0, 0.0, 0.0]] == [[-1.0, -0.37... 0.23, -0.37]]
+E     
+E     At index 0 diff: [-1.0, 0.0, 0.0, 0.0] != [-1.0, -0.37, 0.23, -0.37]
+E     Use -v to get more diff)
+_ test_e_one_run[test_t02_a_reused_buffer_and_later_calls_keep_the_first_point] _
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:271: in test_t02_a_reused_buffer_and_later_calls_keep_the_first_point
+    assert _same(row["x_base"], base._start(x0, *_box("A0"), 0.1)[0]["x_base"]) and row["x_base"] != A
+E   assert (False)
+E    +  where False = _same([0.8500000000000001, 0.8, 0.2525, 0.0], [0.9, 0.8, 0.3, 0.09999999999999998])
+___________ test_e_one_run[test_t07_first_call_error_keeps_x_first] ____________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:2384: in test_t07_first_call_error_keeps_x_first
+    assert (row["n_eval"], row["termination"], row["state"], row["error"]["origin"], row["start_moved"]) == (1, "solver_error", "COMPLETED", "util", [True, False, False, False])
+E   AssertionError: assert (1, 'solver_e..., True, True]) == (1, 'solver_e...False, False])
+E     
+E     At index 4 diff: [True, False, True, True] != [True, False, False, False]
+E     Use -v to get more diff
+__________ test_e_one_run[test_t07_no_call_is_recorded_as_unobserved] __________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:2393: in test_t07_no_call_is_recorded_as_unobserved
+    assert {k: row[k] for k in SEVEN[2:]} == base._start([0.9, 0.8, 0.3, 0.1], *_box("A0"), 0.1)[0]
+E   AssertionError: assert {'x_base': [0...xed': [], ...} == {'x_base': [0...xed': [], ...}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'start_moved': [True, False, True, True]} != {'start_moved': [False, False, False, False]}
+E     {'start_moved_any': True} != {'start_moved_any': False}
+E     {'x_base': [0.8500000000000001, 0.8, 0.2525, 0.0]} != {'x_base': [0.9, 0.8, 0.3, 0.09999999999999998]}
+E     Use -v to get more diff
+_________ test_e_one_run[test_t07_a_structural_error_before_any_call] __________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:2404: in test_t07_a_structural_error_before_any_call
+    assert {k: part[k] for k in SEVEN[2:]} == base._start([0.9, 0.8, 0.3, 0.1], *_box("A0"), 0.1)[0] and part["options_received"] == RECEIVED
+E   AssertionError: assert ({'x_base': [0...xed': [], ...} == {'x_base': [0...xed': [], ...}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'start_moved': [True, False, True, True]} != {'start_moved': [False, False, False, False]}
+E     {'start_moved_any': True} != {'start_moved_any': False}
+E     {'x_base': [0.8500000000000001, 0.8, 0.2525, 0.0]} != {'x_base': [0.9, 0.8, 0.3, 0.09999999999999998]}
+E     Use -v to get more diff)
+_________________ test_e_one_run[test_t07_a_partly_fixed_box] __________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:2426: in test_t07_a_partly_fixed_box
+    assert row["start_fixed"] == [2] and {k: row[k] for k in want} == want and row["start_projected"] == [2] and row["start_moved"] == [False, False, False, True]
+E   AssertionError: assert ([2] == [2]
+E     
+E     Use -v to get more diff and {'x_base': [0...ed': [2], ...} == {'x_base': [0...ed': [2], ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Differing items:
+E     {'start_moved': [True, True, False, True]} != {'start_moved': [False, False, False, True]}
+E     {'x_base': [0.9, 0.9, 0.3, 1.5]} != {'x_base': [0.62, 0.8, 0.3, 1.5]}
+E     Use -v to get more diff)
+______ test_e_one_run[test_t07_an_unsupported_input_stops_with_a_partial] ______
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:2452: in test_t07_an_unsupported_input_stops_with_a_partial
+    assert stop.partial["x0"] == [0.9, 0.8, 0.3, 0.1] and stop.partial["options_received"] == dict(RECEIVED, scale="False") and "x_base" not in stop.partial
+E   AssertionError: assert ([0.9, 0.8, 0.3, 0.1] == [0.9, 0.8, 0.3, 0.1]
+E     
+E     Use -v to get more diff and {'disp': 'Fal... '1e-06', ...} == {'disp': 'Fal... '1e-06', ...}
+E     
+E     Omitting 7 identical items, use -vv to show
+E     Differing items:
+E     {'initial_tr_radius': '1.0'} != {'initial_tr_radius': '0.1'}
+E     Use -v to get more diff)
+_______ test_e_one_run[test_t06_minimize_receives_the_recorded_options] ________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:217: in test_e_one_run
+    getattr(T, fn)(monkeypatch, lab)
+tests/test_reil_c4a_opts2.py:2312: in test_t06_minimize_receives_the_recorded_options
+    assert got == [NEW_OPTIONS] and row["options_received"] == RECEIVED
+E   AssertionError: assert ([{'maxfev': 2...: 1e-12, ...}] == [{'disp': Fal...: 1e-06, ...}]
+E     
+E     At index 0 diff: {'maxfev': 2000, 'maxiter': 4000, 'f_target': -inf, 'feasibility_tol': 1e-12, 'scale': True, 'initial_tr_radius': 1.0, 'final_tr_radius': 1e-06, 'disp': False} != {'disp': False, 'f_target': -inf, 'feasibility_tol': 1e-12, 'final_tr_radius': 1e-06, 'initial_tr_radius': 0.1, 'maxfev': 2000, 'maxiter': 4000, 'scale': True}
+E     Use -v to get more diff)
+============================= slowest 6 durations ==============================
+0.16s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A0_their_box-1]
+0.12s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A0_their_box-0]
+0.11s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A1_A2_wide_box-1]
+0.10s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A1_A2_wide_box-0]
+0.10s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_branches[A0_their_box]
+0.09s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_branches[A1_A2_wide_box]
+=========================== short test summary info ============================
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A0_their_box-0]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A0_their_box-1]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A1_A2_wide_box-0]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_first_points[A1_A2_wide_box-1]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_branches[A0_their_box]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_branches[A1_A2_wide_box]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_dimensions[3]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_dimensions[4]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t02_a_reused_buffer_and_later_calls_keep_the_first_point]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t07_first_call_error_keeps_x_first]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t07_no_call_is_recorded_as_unobserved]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t07_a_structural_error_before_any_call]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t07_a_partly_fixed_box]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t07_an_unsupported_input_stops_with_a_partial]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_e_one_run[test_t06_minimize_receives_the_recorded_options]
+15 failed, 2 passed, 111 deselected in 3.29s

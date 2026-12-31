@@ -35,13 +35,13 @@ SUB_TIMEOUT_S = 180.0
 #: 상수로 계산). 자식 안의 git · python 손주는 계수 범위 밖이다 (세지 않는다).
 SCRIPT_D = '''import subprocess, sys
 r = subprocess.run(["git", "--version"], capture_output=True)
-g = subprocess.Popen([sys.executable, "-I", "-c", "pass"])
+g = subprocess.Popen([sys.executable, "-I", "-B", "-c", "pass"])
 g.wait()
 print("child-d", r.returncode, g.returncode)
 '''
 
 #: T16d 부정 (그룹) — 새 세션 자식이 손주 (10 s 잠) 를 남기고 바로 끝난다 → 그 그룹에 살아 있는 구성원이 남는다
-GCODE = ("import subprocess, sys; g = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(10)'], "
+GCODE = ("import subprocess, sys; g = subprocess.Popen([sys.executable, '-I', '-B', '-c', 'import time; time.sleep(10)'], "
          "stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(g.pid, flush=True)")
 
 #: T16j 의 하위 pytest 사례 (매개변수 nodeid 마다 하위 pytest 한 번 = K3 1)
@@ -176,7 +176,7 @@ REC = Path(@REC@)
 
 def test_prog():
     got = {}
-    for name, argv in (("python_c_other", [sys.executable, "-I", "-c", "print(1)"]), ("true", ["/bin/true"])):
+    for name, argv in (("python_c_other", [sys.executable, "-I", "-B", "-c", "print(1)"]), ("true", ["/bin/true"])):
         try:
             subprocess.run(argv, capture_output=True)
             got[name] = "returned"
@@ -194,7 +194,7 @@ CODE = @CODE@
 
 
 def test_group():
-    p = subprocess.Popen([sys.executable, "-I", "-c", CODE], start_new_session=True, stdout=subprocess.PIPE)
+    p = subprocess.Popen([sys.executable, "-I", "-B", "-c", CODE], start_new_session=True, stdout=subprocess.PIPE)
     out, _ = p.communicate(timeout=60)
     REC.write_text(out.decode().strip(), encoding="utf-8")
 '''
@@ -253,7 +253,7 @@ MARK = @MARK@
 
 
 def test_f1():
-    subprocess.run([sys.executable, "-I", "-c", "open(%r, 'w').write('ran')" % MARK])
+    subprocess.run([sys.executable, "-I", "-B", "-c", "open(%r, 'w').write('ran')" % MARK])
 
 
 def test_f2():
@@ -272,7 +272,7 @@ REC = Path(@REC@)
 def test_g1():
     got = []
     for name, fn in (("kill_1", lambda: os.kill(os.getpid(), 0)), ("kill_2", lambda: os.kill(os.getpid(), 0)),
-                     ("python_c_pass", lambda: subprocess.run([sys.executable, "-I", "-c", "pass"])),
+                     ("python_c_pass", lambda: subprocess.run([sys.executable, "-I", "-B", "-c", "pass"])),
                      ("git_without_k3", lambda: subprocess.run(["git", "--version"], capture_output=True))):
         try:
             fn()
@@ -538,7 +538,7 @@ def _wait_gone(pid: int, limit: float = 30.0) -> bool:
 def _child_k1_k3():
     import scipy.optimize as so
     so.minimize(lambda x: (x[0] - 1.0) ** 2 + (x[1] + 0.5) ** 2, [0.0, 0.0], method="COBYQA")
-    subprocess.run([sys.executable, "-I", "-c", "pass"], check=True)
+    subprocess.run([sys.executable, "-I", "-B", "-c", "pass"], check=True)
 
 
 def _child_slow_k1(marker):
@@ -596,7 +596,7 @@ def test_t16a_parent_paths_count_exactly(cc, request):
 
     r2 = pymoo.optimize.minimize(Two(), NSGA2(pop_size=8), get_termination("n_gen", 2), seed=1, verbose=False)
     assert r2.F is not None
-    assert subprocess.run([sys.executable, "-I", "-c", "pass"]).returncode == 0
+    assert subprocess.run([sys.executable, "-I", "-B", "-c", "pass"]).returncode == 0
     assert subprocess.run(["git", "--version"], capture_output=True).returncode == 0
     p = multiprocessing.get_context("fork").Process()
     p.start()
@@ -640,7 +640,7 @@ def test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers(cc, 
     assert mod.kill is os.kill and mod.kill is not orig["os.kill"]
     assert mod.run_default.__defaults__[0] is subprocess.Popen is cc.CountedPopen
     assert mod.run_default.__defaults__[0] is not orig["subprocess.Popen"]
-    assert mod.run_default([sys.executable, "-I", "-c", "pass"]) == 0
+    assert mod.run_default([sys.executable, "-I", "-B", "-c", "pass"]) == 0
     mod.kill(os.getpid(), 0)
     _check_mine(cc, request)
 
@@ -726,7 +726,7 @@ def test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_gro
     python 손주는 세지 않는다 (K6 0 · "계수 범위 밖" 표시) · 끝 · 그룹 빔은 teardown 의 계수기 확인이 본다."""
     script = tmp_path / "child_d.py"
     script.write_bytes(SCRIPT_D.encode("utf-8"))
-    p = subprocess.Popen([sys.executable, "-I", str(script)], start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p = subprocess.Popen([sys.executable, "-I", "-B", str(script)], start_new_session=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     out, err = p.communicate(timeout=120)
     assert p.returncode == 0 and out.decode().split() == ["child-d", "0", "0"], (out, err)
     rows = cc.read_ledger()

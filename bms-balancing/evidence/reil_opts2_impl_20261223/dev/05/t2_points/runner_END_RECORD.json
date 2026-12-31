@@ -1,0 +1,224 @@
+{
+ "counts_for_validity": {
+  "plan_units_missing_from_store": [],
+  "row_count_mismatch": 0,
+  "unaccounted_runs": 0,
+  "unaccounted_units": []
+ },
+ "deadlines": {
+  "D_clean": 26932.013733093,
+  "D_meas": 26332.013733093,
+  "D_prep": 1417.162160588,
+  "D_rec": 27832.013733093,
+  "t_a0": 517.162160588,
+  "t_rec0": 758.3435152262335,
+  "t_run0": 532.013733093
+ },
+ "experiment": {
+  "executed_runs": 1279,
+  "global_stops": [],
+  "not_run": {
+   "J_Vs|A0|0": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   }
+  },
+  "note": "실험 결과 — 실행 유효성과 따로 (§5-1) · EXCEEDED_900 은 실험상 중지",
+  "persistent_stop": null,
+  "post_checks": 0,
+  "run_states": {
+   "COMPLETED": 1279,
+   "STARTED_INTERRUPTED": 1
+  },
+  "stage_a": {
+   "called": true,
+   "error": null,
+   "result": {
+    "planned": [
+     "J_V|A0|0",
+     "J_V|A1|0",
+     "J_D|A0|0",
+     "rho|A0|0",
+     "J_Vs|A0|0",
+     "J_V|A0|1",
+     "J_D|A0|1",
+     "rho|A0|1",
+     "J_V|A0|2",
+     "J_D|A0|2",
+     "rho|A0|2"
+    ],
+    "rho": [
+     {
+      "complete": true,
+      "denominators": [
+       1.0,
+       2.0
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       1.0,
+       2.0
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": false,
+      "denominators": [
+       1.0,
+       2.0
+      ],
+      "status": "DONE"
+     }
+    ],
+    "wave1": [
+     "J_V|A0|0",
+     "J_V|A1|0",
+     "J_D|A0|0",
+     "J_V|A0|1",
+     "J_D|A0|1",
+     "J_V|A0|2",
+     "J_D|A0|2"
+    ]
+   },
+   "stop": null
+  },
+  "unfit_units": 0,
+  "unit_classes": {
+   "미완 (기타)": 0,
+   "미착수": 0,
+   "완료": 9,
+   "착수 뒤 중단": 1
+  },
+  "unit_verdicts": {
+   "J_D|A0|0": "WITHIN_900",
+   "J_D|A0|1": "WITHIN_900",
+   "J_D|A0|2": "WITHIN_900",
+   "J_V|A0|0": "WITHIN_900",
+   "J_V|A0|1": "WITHIN_900",
+   "J_V|A0|2": "WITHIN_900",
+   "J_V|A1|0": "WITHIN_900",
+   "rho|A0|0": "WITHIN_900",
+   "rho|A0|1": "WITHIN_900",
+   "rho|A0|2": "INCOMPLETE"
+  }
+ },
+ "handoff": {
+  "excluded": {
+   "J_D|A0|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_D|A0|1": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_D|A0|2": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A0|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A0|1": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A0|2": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A1|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "rho|A0|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "rho|A0|1": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "rho|A0|2": [
+    "실행 유효성 false — 인계 0"
+   ]
+  },
+  "units": []
+ },
+ "kind": "REIL C4-A run-a END_RECORD (단계 안의 마지막 쓰기)",
+ "pre": {
+  "ok": true,
+  "problems": []
+ },
+ "prep_exceeded": false,
+ "records_before_end": {
+  "expected": [
+   "COUNTS.json",
+   "END_RECORD.json",
+   "HEADER.json",
+   "IDENTITY.json",
+   "OPERATION.json",
+   "RESOURCES.json",
+   "ROWS_A.json",
+   "ROW_INTEGRITY_A.json",
+   "RULE_A.json",
+   "STORE_A.json",
+   "SUPERVISOR_A.jsonl",
+   "WARNINGS.json"
+  ],
+  "file_set_ok": true,
+  "files": {
+   "COUNTS.json": "866be4d6275f745720ef4828ef60179f2e858395ccf9a94f9215066e4c3d4c2d",
+   "HEADER.json": "5631a5998f6a21b1ce10bfa8a92560033b93db97ce6fa8e5b8cdd996171f7876",
+   "IDENTITY.json": "be32407d7de39a2330e9f71137ce938a2e363d79653194fc00d8efd739a85bcc",
+   "OPERATION.json": "853a060cf7c08954e17f444ccbea5d3f2763786efb9e889c151260b3d96f2c29",
+   "RESOURCES.json": "a60a7f9d922f13c0ab7a43e56dae4a27769fdeaac447d4f40dc099be84bff55f",
+   "ROWS_A.json": "731f0cfbb6d0ee235466c033db6f4ed64311c9e1ff937776fb6047d340f0ab01",
+   "ROW_INTEGRITY_A.json": "ec563065c8928c5d961a45d76b74e998268c9970463a2767efad2ab1faa4fe73",
+   "RULE_A.json": "a8b1c479f69d3cc843ec5ee6c402383c9da6a275ce42e8062ef475062a1ec0f2",
+   "STORE_A.json": "76ecd9f79349cc2ed8291ed6aadcb120d23e8ec83902ee37851cf67bf8c69a10",
+   "WARNINGS.json": "d29a64de52cd1ba1c6735e8dce1a594639353e74ec4d8df98eff97692aa6d1b6"
+  },
+  "names": [
+   "COUNTS.json",
+   "HEADER.json",
+   "IDENTITY.json",
+   "OPERATION.json",
+   "RESOURCES.json",
+   "ROWS_A.json",
+   "ROW_INTEGRITY_A.json",
+   "RULE_A.json",
+   "STORE_A.json",
+   "SUPERVISOR_A.jsonl",
+   "WARNINGS.json"
+  ],
+  "record_state": "COMPLETE"
+ },
+ "row_integrity_ok": false,
+ "runner": {
+  "calls": 4,
+  "line_errors": [],
+  "ok": true,
+  "persistent_stop": null,
+  "problems": [],
+  "supervise_calls": 4,
+  "supervise_errors": [],
+  "supervisor_lines": 4
+ },
+ "schema": "reil-c4a-end-record-v1",
+ "stderr_bytes_at_end": {
+  "bytes": 2387365,
+  "note": "run-a 끝 기록 시점 (최종 아님) — 최종 크기는 launcher_a meta (확인 ④)",
+  "regular_file": true
+ },
+ "store_publish": {
+  "bytes": 2900990,
+  "error": null,
+  "ok": true,
+  "path": "/tmp/claude-0/s/949229781174/scratchpad/reil_opts2_run/tmp_dev_05/pytest-of-root/pytest-0/test_g_the_record_that_differs0/run/STORE_A.json",
+  "sha256": "76ecd9f79349cc2ed8291ed6aadcb120d23e8ec83902ee37851cf67bf8c69a10"
+ },
+ "validity": {
+  "reasons": [
+   "ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit ['rho|A0|2'] (전체 1)"
+  ],
+  "valid": false
+ },
+ "validity_scope": "끝 기록 직전 판정 — END_RECORD 자신의 쓰기 · 그 뒤 같은 루트 재측정 (확인 ③) 은 run-a 반환 (stdout) 의 최종 판정에 · 확인 ④ · ⑤ 는 launcher_a · 판정기",
+ "waves": 4
+}

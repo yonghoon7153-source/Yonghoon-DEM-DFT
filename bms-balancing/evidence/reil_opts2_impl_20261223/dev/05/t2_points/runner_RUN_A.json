@@ -1,0 +1,86 @@
+{
+ "ok": false,
+ "validity": {
+  "valid": false,
+  "reasons": [
+   "ROW_INTEGRITY_A — 구조적 행 오류가 있는 run unit ['rho|A0|2'] (전체 1)"
+  ]
+ },
+ "record": {
+  "state": "COMPLETE",
+  "files": {
+   "STORE_A.json": "76ecd9f79349cc2ed8291ed6aadcb120d23e8ec83902ee37851cf67bf8c69a10",
+   "HEADER.json": "5631a5998f6a21b1ce10bfa8a92560033b93db97ce6fa8e5b8cdd996171f7876",
+   "IDENTITY.json": "be32407d7de39a2330e9f71137ce938a2e363d79653194fc00d8efd739a85bcc",
+   "ROWS_A.json": "731f0cfbb6d0ee235466c033db6f4ed64311c9e1ff937776fb6047d340f0ab01",
+   "COUNTS.json": "866be4d6275f745720ef4828ef60179f2e858395ccf9a94f9215066e4c3d4c2d",
+   "ROW_INTEGRITY_A.json": "ec563065c8928c5d961a45d76b74e998268c9970463a2767efad2ab1faa4fe73",
+   "WARNINGS.json": "d29a64de52cd1ba1c6735e8dce1a594639353e74ec4d8df98eff97692aa6d1b6",
+   "RULE_A.json": "a8b1c479f69d3cc843ec5ee6c402383c9da6a275ce42e8062ef475062a1ec0f2",
+   "RESOURCES.json": "a60a7f9d922f13c0ab7a43e56dae4a27769fdeaac447d4f40dc099be84bff55f",
+   "OPERATION.json": "853a060cf7c08954e17f444ccbea5d3f2763786efb9e889c151260b3d96f2c29",
+   "END_RECORD.json": "a3c263565a73ad3a7899bafb50b623d57903d893bcfde86b189317f885fef0b7"
+  },
+  "problems": [],
+  "file_set_ok": true,
+  "names": [
+   "COUNTS.json",
+   "END_RECORD.json",
+   "HEADER.json",
+   "IDENTITY.json",
+   "OPERATION.json",
+   "RESOURCES.json",
+   "ROWS_A.json",
+   "ROW_INTEGRITY_A.json",
+   "RULE_A.json",
+   "STORE_A.json",
+   "SUPERVISOR_A.jsonl",
+   "WARNINGS.json"
+  ],
+  "output_bytes_after": 34733933,
+  "final_snapshot": 759.1572152262336,
+  "limit_violations": []
+ },
+ "store_publish": {
+  "ok": true,
+  "path": "/tmp/claude-0/s/949229781174/scratchpad/reil_opts2_run/tmp_dev_05/pytest-of-root/pytest-0/test_g_the_record_that_differs0/run/STORE_A.json",
+  "sha256": "76ecd9f79349cc2ed8291ed6aadcb120d23e8ec83902ee37851cf67bf8c69a10",
+  "bytes": 2900990,
+  "error": null
+ },
+ "handoff": {
+  "units": [],
+  "excluded": {
+   "J_V|A0|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A1|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_D|A0|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A0|1": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_D|A0|1": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_V|A0|2": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "J_D|A0|2": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "rho|A0|0": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "rho|A0|1": [
+    "실행 유효성 false — 인계 0"
+   ],
+   "rho|A0|2": [
+    "실행 유효성 false — 인계 0"
+   ]
+  }
+ }
+}

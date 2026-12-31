@@ -1,0 +1,8 @@
+...                                                                      [100%]
+============================= slowest 6 durations ==============================
+0.96s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[monitor]
+0.82s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[rule]
+0.70s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[runner]
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+3 passed, 125 deselected in 3.66s

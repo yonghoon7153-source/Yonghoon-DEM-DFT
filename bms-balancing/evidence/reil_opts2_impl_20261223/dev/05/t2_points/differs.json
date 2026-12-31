@@ -1,0 +1,19 @@
+{
+ "STORE_A": [
+  ".row_integrity.ok: True ≠ False"
+ ],
+ "ROW_INTEGRITY_A": [
+  ".ok: True ≠ False",
+  ".units.rho|A0|2.integrity_ok: True ≠ False"
+ ],
+ "END_RECORD": [
+  ".handoff.units: ['J_D|A0|0', 'J_D|A0|1', 'J_D|A0|2', 'J_V|A0|0', 'J_V|A0|1', 'J_V|A0|2', 'J_V|A1|0', 'rho|A0|0', 'rho|A0|1'] ≠ []",
+  ".row_integrity_ok: True ≠ False",
+  ".validity.valid: True ≠ False"
+ ],
+ "RUN_A": [
+  ".handoff.units: ['J_D|A0|0', 'J_D|A0|1', 'J_D|A0|2', 'J_V|A0|0', 'J_V|A0|1', 'J_V|A0|2', 'J_V|A1|0', 'rho|A0|0', 'rho|A0|1'] ≠ []",
+  ".ok: True ≠ False",
+  ".validity.valid: True ≠ False"
+ ]
+}

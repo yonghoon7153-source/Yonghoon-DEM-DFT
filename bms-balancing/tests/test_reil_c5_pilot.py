@@ -7,6 +7,7 @@ A1 (계산 없는 환경 식별) · A2 (상태 4 + 전체 RECORD_INCOMPLETE). �
 """
 import json
 import math
+import re
 import subprocess
 import sys
 import time
@@ -22,6 +23,7 @@ from scripts import reil_c5_pilot as pl
 BMS = Path(__file__).resolve().parents[1]
 
 FAKE_UTIL = '''
+import json
 import os
 import time
 import numpy as np
@@ -30,10 +32,31 @@ MODE = {"kind": "ok"}
 CALLS = {"n": 0}
 
 
+def before_the_stop(who):
+    """멈춤을 일으키는 쪽이 하던 일을 하기 직전 — 두 자식의 표지가 다 있을 때까지 많아야 10 s 기다리고 그때 본 것을 남긴다 (예외 없음).
+    임시 이름에 다 적은 뒤 옮긴다 — 적는 도중에 부모가 이 자식을 끝낼 수 있다."""
+    marks, t0 = MODE.get("marks"), time.monotonic()
+    if marks is None:
+        return
+    while True:
+        n, waited = sum(f.startswith("started_") for f in os.listdir(marks)), time.monotonic() - t0
+        if n >= 2 or waited >= 10.0:
+            break
+        time.sleep(0.01)
+    name = f"{who}_{os.getpid()}_{time.monotonic_ns()}"
+    with open(os.path.join(marks, "tmp_" + name), "w") as f:
+        json.dump({"marks": n, "waited_s": waited, "timed_out": waited >= 10.0}, f)
+    os.replace(os.path.join(marks, "tmp_" + name), os.path.join(marks, "stop_" + name + ".json"))
+
+
 def objective_fun(x, Model, halfcell):
     CALLS["n"] += 1
     Model["touched"] = CALLS["n"]                 # 그들 코드처럼 Model 에 키를 써 넣는다
     k = MODE["kind"]
+    if MODE.get("marks") is not None and CALLS["n"] == 1:
+        open(os.path.join(MODE["marks"], f"started_{os.getpid()}"), "x").close()      # 이 자식이 시작했다 — 갈래를 타거나 자기 전에
+    if k in ("exit", "raise_memory"):
+        before_the_stop("objective")
     if k == "raise_value" and CALLS["n"] >= MODE.get("at", 1):
         np.max(np.array([]))                     # 그들 205 행의 빈 배열 np.max 형태 (ValueError)
     if k == "raise_memory":
@@ -43,7 +66,7 @@ def objective_fun(x, Model, halfcell):
     if k == "raise_recursion":
         raise RecursionError("fake")
     if k == "exit":
-        os._exit(7)
+        os.kill(os.getpid(), 9)
     if k == "sleep":
         time.sleep(MODE.get("s", 0.2))
     if k == "bad_return":
@@ -273,8 +296,32 @@ def test_04_record_deadline_or_write_failure_is_record_incomplete_and_keeps_writ
 
 
 # ======================================================================== (5) 전역 중단 · 소유 작업자만 종료
+def _started_before_the_stop(records):
+    """멈추는 쪽이 멈추기 직전에 본 것 (`before_the_stop`) — 하나 이상이고, 모두 두 표지를 보았고, 기다리는 시간을 넘기지 않았어야 한다."""
+    assert records and all(r["marks"] == 2 and r["timed_out"] is False for r in records), f"멈추기 전에 두 자식의 시작을 확인하지 못함: {records}"
+
+
+def test_05_the_start_record_is_checked():
+    """위의 확인이 떨어뜨려야 할 것을 떨어뜨리는가 — 손으로 적은 기록 여섯 (자식 0)."""
+    both, late = {"marks": 2, "waited_s": 0.02, "timed_out": False}, {"marks": 2, "waited_s": 10.01, "timed_out": True}
+    _started_before_the_stop([both])
+    for records in ([dict(both, marks=1)], [dict(late, marks=1)], [late], [both, dict(late, marks=1)], []):      # 하나만 · 넘김 · 넘긴 뒤 둘 다 생김 · 여럿 가운데 하나 · 없음
+        with pytest.raises(AssertionError, match="멈추기 전에 두 자식의 시작을 확인하지 못함"):
+            _started_before_the_stop(records)
+
+
 @pytest.mark.parametrize("case", ["worker_exit", "structural", "rss_over", "monitor_fail", "rss_gap", "disk_new", "disk_free"])
-def test_05_global_stops_end_only_owned_workers(fake, case):
+def test_05_global_stops_end_only_owned_workers(fake, case, tmp_path):
+    marks = tmp_path / "marks"
+    marks.mkdir()
+    fake.mod.MODE["marks"] = str(marks)
+
+    def late(value):
+        """두 자식이 시작한 것을 본 뒤에 그 값을 내는 표본 함수."""
+        def sample(_):
+            fake.mod.before_the_stop("sample")
+            return value
+        return sample
     ext = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
     try:
         kw = {}
@@ -287,22 +334,27 @@ def test_05_global_stops_end_only_owned_workers(fake, case):
         else:
             fake.mod.MODE.update(kind="sleep", s=0.1)
             if case == "rss_over":
-                kw["rss_fn"], want = (lambda pids: 5 * 2 ** 30), "메모리"
+                kw["rss_fn"], want = late(5 * 2 ** 30), "메모리"
             elif case == "monitor_fail":
                 def boom(pids):
+                    fake.mod.before_the_stop("sample")
                     raise RuntimeError("proc unreadable")
                 kw["rss_fn"], want = boom, "감시 실패"
             elif case == "rss_gap":
-                kw["rss_fn"], kw["rss_gap"], want = (lambda pids: None), 0.3, "누락"
+                kw["rss_fn"], kw["rss_gap"], want = late(None), 0.3, "누락"
             elif case == "disk_new":
-                kw["disk_fn"], want = (lambda d: (2 ** 31, 100 * 2 ** 30)), "디스크"
+                kw["disk_fn"], want = late((2 ** 31, 100 * 2 ** 30)), "디스크"
             else:
-                kw["disk_fn"], want = (lambda d: (0, 2 ** 30)), "디스크"
+                kw["disk_fn"], want = late((0, 2 ** 30)), "디스크"
         o = _orch(fake, _runs(4, 2), **kw)
+        _started_before_the_stop([json.loads(p.read_text(encoding="utf-8")) for p in sorted(marks.glob("stop_*.json"))])
         assert o["global_stop"] and want in o["global_stop"], o["global_stop"]
         assert o["owned_alive_after"] == 0
         assert ext.poll() is None, "소유하지 않은 프로세스를 건드렸다"
         assert len(o["states"]) == 4 and all(s["state"] in pl.STATES for s in o["states"])
+        if case == "worker_exit":                                      # 스스로에게 보낸 SIGKILL — 끝 기록 없이 죽은 작업자가 사유에 적힌다
+            dead = int(re.search("작업자 ([0-9]+) 비정상 종료", o["global_stop"])[1])
+            assert "exitcode -9" in o["global_stop"] and dead not in o["worker_end"]
     finally:
         ext.kill()
         ext.wait()
@@ -316,7 +368,7 @@ def _sealed(tmp_path):
     (impl / "scipy/_lib/cobyqa").mkdir(parents=True)
     (impl / "scipy/_lib/cobyqa/main.py").write_text("main", encoding="utf-8")
     real = json.loads((pl.SEALED / "COBYQA_OPTIONS.json").read_text(encoding="utf-8"))
-    cob = {"options": real["options"],
+    cob = {"options": real["options"], "accepted": True, "all_documented": True,
            "implementation_files_sha256": {"scipy/_lib/cobyqa/main.py": pl._sha(b"main")}}
     (sealed / "COBYQA_OPTIONS.json").write_text(json.dumps(cob), encoding="utf-8")
     (sealed / "REIL_C6.lock.txt").write_text("LOCK\n", encoding="utf-8")
@@ -339,7 +391,7 @@ def no_compute(monkeypatch):
 
 def test_06_identity_passes_without_computation_and_leaves_the_full_check_not_run(tmp_path, no_compute):
     sealed, impl = _sealed(tmp_path)
-    r = pl.env_identity(venv=sys.prefix, sealed=sealed, impl_root=impl)
+    r = pl.env_identity(venv=sys.prefix, sealed=sealed, options=dict(pl.OPTIONS), impl_root=impl)
     assert r["ok"], r["problems"]
     assert r["full_c6_check"] == "NOT_RUN"
     assert r["record"]["executable"] and r["record"]["prefix"] == sys.prefix

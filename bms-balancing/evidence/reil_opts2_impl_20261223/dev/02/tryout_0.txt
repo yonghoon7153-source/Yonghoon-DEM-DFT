@@ -1,0 +1,35 @@
+F.F..                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_a_replay[valid] _____________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:31: in test_a_replay
+    T.test_t05_synthetic_records_match_the_runner(tmp_path, kind)
+tests/test_reil_c4a_opts2.py:928: in test_t05_synthetic_records_match_the_runner
+    assert wrong == []
+E   assert [('finished_n...A0|1'] ≠ []")] == []
+E     
+E     Left contains 4 more items, first extra item: ('finished_notice_lost_in_the_queue', 'STORE_A', '.row_integrity.ok: True ≠ False')
+E     Use -v to get more diff
+__________________________ test_a_stop_texts[monitor] __________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:36: in test_a_stop_texts
+    T.test_t05_judge_reads_the_real_stop_texts(tmp_path, fixed, who)
+tests/test_reil_c4a_opts2.py:2033: in test_t05_judge_reads_the_real_stop_texts
+    made = _ran(J, tmp_path / str(i), **how)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reil_c4a_opts2.py:1877: in _ran
+    cause = {**scene.base, **happens(scene)}
+                             ^^^^^^^^^^^^^^
+evidence/reil_opts2_impl_correction_v6_20261230/judge_model_v6.py:3167: in last_word_unread
+    raise AssertionError("그런 때가 없다")
+E   AssertionError: 그런 때가 없다
+============================= slowest 6 durations ==============================
+523.13s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_replay[valid]
+67.69s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_replay[invalid]
+0.95s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[monitor]
+0.89s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[rule]
+0.75s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[runner]
+
+(1 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_replay[valid]
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[monitor]
+2 failed, 3 passed, 91 deselected in 595.86s (0:09:55)

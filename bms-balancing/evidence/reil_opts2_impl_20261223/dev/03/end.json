@@ -1,0 +1,129 @@
+{
+ "command_end_utc": "2026-12-31T09:02:20.682+00:00",
+ "descendants": [],
+ "elapsed_s": 7.735,
+ "end_utc": "2026-12-31T09:02:20.685+00:00",
+ "files": [
+  {
+   "bytes": 73482,
+   "path": "mpl/fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  },
+  {
+   "bytes": 0,
+   "path": "stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 197,
+   "path": "stdout.log",
+   "sha256": "ac9de387647dae8689196d0f7f85fec1cc3873e5fac9acef883b2e214e44ef2c"
+  },
+  {
+   "bytes": 25580,
+   "path": "t2_points/branch_A0_their_box.json",
+   "sha256": "363498acd02ee981d85622ed752ffae9015ffe515fb8f9639007174372eabf33"
+  },
+  {
+   "bytes": 21719,
+   "path": "t2_points/branch_A1_A2_wide_box.json",
+   "sha256": "84b3f5597eda1b1e207facf5e22d386a5778bd3a40e32a1fa611281e046875de"
+  },
+  {
+   "bytes": 40686,
+   "path": "t2_points/first_A0_their_box_0.json",
+   "sha256": "ba0933b1849f686dbe1f52ce9eb89b3a294ea6e1042e2f90d1cd85c27b48e06b"
+  },
+  {
+   "bytes": 40658,
+   "path": "t2_points/first_A0_their_box_1.json",
+   "sha256": "e35a65bef2e8e4ffa967b3a93976509a71b59c198f3dc26bb6cf310f9903fe98"
+  },
+  {
+   "bytes": 38990,
+   "path": "t2_points/first_A1_A2_wide_box_0.json",
+   "sha256": "4112aa6489aee000683d27958c96e70088e1a6d263ae8f787c13a8abf080aaeb"
+  },
+  {
+   "bytes": 38935,
+   "path": "t2_points/first_A1_A2_wide_box_1.json",
+   "sha256": "dd3fd02bac96dce099e1ac0fd619f3d93af75b8d4b2e278d37250e8ef17b963d"
+  },
+  {
+   "bytes": 1493,
+   "path": "tryout_0.txt",
+   "sha256": "3637b89878b138f39417f23e504412e0a26d4ef3bb2e35b3cd5558b24d4935eb"
+  },
+  {
+   "bytes": 14645,
+   "path": "tryout_1.txt",
+   "sha256": "4c01408b88178adfe725ce7cda15e920a5fbdc56ea5686cc2aaba8af7b70b4f8"
+  },
+  {
+   "bytes": 782,
+   "path": "tryout_2.txt",
+   "sha256": "c802366553112d8ab9b37d84d9d88cfce1e40a6fb11c507180278fa3f3b435c1"
+  }
+ ],
+ "gate": {
+  "argv": [
+   "/usr/bin/python3.11",
+   "-I",
+   "-B",
+   "bms-balancing/scripts/reil_c4a_env_gate.py",
+   "--out",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_opts2_impl_20261223/gates/dev_03.json"
+  ],
+  "elapsed_s": 0.917,
+  "end_utc": "2026-12-31T09:02:12.947+00:00",
+  "rc": 0,
+  "report": {
+   "bytes": 3845,
+   "path": "gates/dev_03.json",
+   "sha256": "3b28bbbe86db709334a3eef76f3fef1b33b5a7633f09371e1b78e402e49afcb0"
+  },
+  "start_utc": "2026-12-31T09:02:12.030+00:00",
+  "stderr": {
+   "bytes": 0,
+   "path": "gates/dev_03.stderr.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+   "bytes": 334,
+   "path": "gates/dev_03.stdout.log",
+   "sha256": "3930762d1b834ce1517dad6325e0d1af23c0a6f62de6075ecaeaf21d37804696"
+  },
+  "timed_out": false,
+  "verdict": "pass",
+  "why": []
+ },
+ "killed_by": [],
+ "kind": "OPTS2_DEV_RUN_END",
+ "launch_utc": "2026-12-31T09:02:12.948+00:00",
+ "launched": true,
+ "made": {},
+ "mpl_after": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "35ab20d3e2e64bbdcce57428a991eff8d0aa81c742f058906f989b8aae1cd962"
+  }
+ ],
+ "ok": true,
+ "rc": 1,
+ "run": "dev_03",
+ "staged_after": [],
+ "stderr": {
+  "bytes": 0,
+  "path": "dev/03/stderr.log",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "stdout": {
+  "bytes": 197,
+  "path": "dev/03/stdout.log",
+  "sha256": "ac9de387647dae8689196d0f7f85fec1cc3873e5fac9acef883b2e214e44ef2c"
+ },
+ "timed_out": false,
+ "total_s": 8.713,
+ "trouble": []
+}

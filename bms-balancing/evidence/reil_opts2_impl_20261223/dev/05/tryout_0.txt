@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_g_the_record_that_differs ________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:251: in test_g_the_record_that_differs
+    assert sorted(changed) == ["COUNTS", "END_RECORD", "ROW_INTEGRITY_A", "RUN_A", "STORE_A"], sorted(changed)
+E   AssertionError: ['END_RECORD', 'ROW_INTEGRITY_A', 'RUN_A', 'STORE_A']
+E   assert ['END_RECORD'...A', 'STORE_A'] == ['COUNTS', 'E...A', 'STORE_A']
+E     
+E     At index 0 diff: 'END_RECORD' != 'COUNTS'
+E     Right contains one more item: 'STORE_A'
+E     Use -v to get more diff
+============================= slowest 6 durations ==============================
+3.86s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_g_the_record_that_differs
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_g_the_record_that_differs
+1 failed, 128 deselected in 5.00s

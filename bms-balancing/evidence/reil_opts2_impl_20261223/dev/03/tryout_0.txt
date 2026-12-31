@@ -1,0 +1,20 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_a_stop_texts[monitor] __________________________
+evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py:36: in test_a_stop_texts
+    T.test_t05_judge_reads_the_real_stop_texts(tmp_path, fixed, who)
+tests/test_reil_c4a_opts2.py:2049: in test_t05_judge_reads_the_real_stop_texts
+    assert wrong == []
+E   AssertionError: assert [('never_star...전에 시작하지 못했다')] == []
+E     
+E     Left contains one more item: ('never_started', None, ('거부', (13, 'loop_relation', '시작하지 못한 wave')), '단계 경계 — 측정 마감 (61.00819999999999 s) 전에 시작하지 못했다')
+E     Use -v to get more diff
+============================= slowest 6 durations ==============================
+1.05s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[monitor]
+0.90s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[rule]
+0.71s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[runner]
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_a_stop_texts[monitor]
+1 failed, 2 passed, 125 deselected in 4.07s

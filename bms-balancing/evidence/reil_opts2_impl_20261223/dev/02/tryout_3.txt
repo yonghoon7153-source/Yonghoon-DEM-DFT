@@ -1,0 +1,9 @@
+................                                                         [100%]
+============================= slowest 6 durations ==============================
+24.39s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_d_full[full_20261208]
+16.04s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_d_full_refused[a1-5-0]
+14.59s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_d_full[full_with_a_long_first_wave]
+12.59s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_d_full_refused[a2-50-5]
+9.87s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_d_full[full_complete]
+9.03s call     evidence/reil_opts2_impl_20261223/m1/tryout/test_tryout.py::test_d_full[full_without_the_rho_of_row_10]
+16 passed, 80 deselected in 101.73s (0:01:41)
