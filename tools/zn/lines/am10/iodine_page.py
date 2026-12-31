@@ -45,12 +45,16 @@ def ready(r):
     for (x, p), t in T.items():
         if I.word(t["결합"], p, x, r["G 가 똑같은 다른 구조"]) != {k: t[k] for k in ("말", "문턱", "까닭")}:
             stop(f"{x}_{p}: 적힌 말이 값과 안 맞는다")
+        if t["함께_적는_말"] != I.beside(x, t["말"], p):
+            stop(f"{x}_{p}: 함께 적을 말이 규칙과 다르다")
         n = t["결합"].get("수")
         if t["말"] == I.NONE and (not n or n["떨어진_것"] != n["본_것"] or not n["본_것"] or n["남은_것"] or n["다른_꼴"] or n["실패"]):
             stop(f"{x}_{p}: 떨어졌다는데 센 수가 안 맞는다 {n}")
     for (x, p, q), t in P.items():
         if I.pair(T[x, p]["결합"], T[x, q]["결합"], p, q, x, r["G 가 똑같은 다른 구조"]) != {k: t[k] for k in ("차", "폭", "문턱", "말", "까닭")}:
             stop(f"{x} · {p} ↔ {q}: 적힌 짝이 값과 안 맞는다")
+        if t["함께_적는_말"] != I.beside(x, t["말"], p, q):
+            stop(f"{x} · {p} ↔ {q}: 함께 적을 말이 규칙과 다르다")
     return T, P
 
 
@@ -83,6 +87,9 @@ def lost_(b):
     return f"이완해 본 모양 가운데 {', '.join(got)} 있어서 뺐다." if got else ""
 
 
+UNSURE = "음이온 둘이 맞닿은 쪽에서 물 모형이 얼마나 틀리는지는 따로 재지 않았다."
+
+
 def say(x, p, t):
     """토막 하나의 답 → (답, 뒤따르는 문장들, 갈래). 페이지에서는 '토막 — 답. 까닭' 으로 놓인다."""
     b, k, n = t["결합"], t["말"], t["결합"].get("수") or {}
@@ -95,7 +102,7 @@ def say(x, p, t):
     if k == I.GOOD:
         out = [both("내려간다")]
     elif k == I.BAD:
-        out = [both("올라간다"), "닿은 모양이 남기는 했다. 밀어내는 힘을 잰 것은 아니다."]
+        out = [both("올라간다"), "닿은 모양이 남기는 했다. 밀어내는 힘을 잰 것은 아니다."] + [UNSURE] * bool(t["함께_적는_말"])
     else:
         base = [both("내려간다" if b["E"] < 0 else "올라간다")] if any(s.startswith(("혼성", "Zn 반지름", "–COO⁻", "G 가 똑같은")) for s in t["까닭"]) else []
         out = base + [w if i == 0 or not w.startswith("그런데 ") else w[4:] for i, w in enumerate(why_one(s, b) for s in t["까닭"])]
@@ -139,9 +146,9 @@ def why_two(s, t):
 scope = lambda t: f"반복 단위 셋의 토막, 곁가지가 번갈아 놓인 PAA, 계산이 흔들리는 폭 {t['폭']:.2f} eV"      # 등록이 허락한 문장에 붙는 조건
 
 
-def compare(x, p, q, P, said):
-    """바인더 둘의 답 → 한 문단. 값이 없으면 까닭만."""
-    t = P[x, p, q]; w = low(t); tail = " 더 낮은 꼴 (더 안정한 모양) 이 남아 있을 수 있는 짝이다." * bool(t["표지"])
+def compare(x, p, q, P, said, beside=True):
+    """바인더 둘의 답 → 한 문단. 값이 없으면 까닭만. beside = 함께 적을 말을 여기서 붙이나 (요약에서는 끝에 한 번만 적는다)."""
+    t = P[x, p, q]; w = low(t); tail = (" " + UNSURE) * bool(beside and t["함께_적는_말"]) + " 더 낮은 꼴 (더 안정한 모양) 이 남아 있을 수 있는 짝이다." * bool(t["표지"])
     if t["말"] == I.HOLD:
         return f"{with_(NAME[p], '와')} {with_(NAME[q], '는')} {ION[x]} 로 견주지 않는다. {many([k for k in (p, q) if said[x, k][2] == I.HOLD], '에서')} 답을 미뤘기 때문이다."
     if t["말"] == I.SKIP:
@@ -195,7 +202,9 @@ def body(r, date, day):
             found.append(f"PVDF 와 PAA 는 {ION[x]} 와의 접촉으로 갈리지 않는다.")
     z = P[("i3", *ZN)]
     if low(z) and low(z)[0] == ZN[1]:
-        found.append(compare("i3", *ZN, P, said))
+        found.append(compare("i3", *ZN, P, said, beside=False))
+    if T["i3", I.ION]["함께_적는_말"] or any(P["i3", *k]["함께_적는_말"] for k in (("pvdf", I.ION), ZN)):      # 요약에 적힌 말 가운데 –COO⁻ 와 I₃⁻ 가 맞닿은 쪽이 불리하다 · 덜 유리하다는 것이 있다
+        found.append("–COO⁻ 와 I₃⁻ 처럼 " + UNSURE)
     if STAR:
         found.append("(* 더 낮은 꼴, 곧 더 안정한 모양이 남아 있을 수 있다.)")
     # 요오드종마다의 절
@@ -235,6 +244,7 @@ def body(r, date, day):
             "이완하는 동안 그 모양이 남지 않아 값을 내지 않았다." if d2 is None else f"따로 있을 때보다 에너지가 {mag(d2)} eV {'낮다' if d2 < 0 else '높다'}." + (f" 사슬 하나가 이미 닿아 있을 때 둘째 사슬이 더하는 몫은 {num(d1)} eV 다." if d1 is not None else "")
             + " 시작 모양을 하나만 보았고 사슬끼리의 수소 결합도 섞여 있어서, 이 값으로는 유리한지 말하지 않는다.") + "</p>\n"
     s6 = "오늘 나왔다"; W2 = [t["폭"] for t in P.values() if t["폭"] is not None]; flag = lambda L: note if any(t["표지"] for t in L) else ""
+    near_ = "\n<p>I₃⁻ 칸에서 –COO⁻ 꼴의 PAA 가 덜 유리하다고 적은 짝에서는, " + UNSURE + "</p>" if any(t["함께_적는_말"] for t in P.values()) else ""
     same_ = "\n<p>갈리지 않는다는 것은 두 값이 같다는 뜻이 아니다. 이 계산과 탐색 범위로는 어느 쪽의 접촉이 더 유리한지 구분할 수 없다는 뜻이다.</p>" if any(t["말"] == I.TIE for t in P.values()) else ""
     gap2 = f"\n<p>두 값을 뺄 때 거는 폭은 많아야 {max(W2):.2f} eV 다. 시작 모양을 두 번 따로 찾아 나온 어긋남을 모은 것이고, 이 폭이 문턱보다 넓은 짝에서는 이 폭을 문턱으로 썼다.</p>" if W2 else ""
     return f"""<body>
@@ -272,7 +282,7 @@ def body(r, date, day):
 <tbody>
 {pairs}
 </tbody>
-</table>{flag(P.values())}{same_}{gap2}{main}
+</table>{flag(P.values())}{near_}{same_}{gap2}{main}
 
 <h2 id="checks">조건을 바꿔도 같은 답인가</h2>
 <p>‘유리하다’ 와 ‘불리하다’ 는 아래의 확인을 모두 넘을 때만 적는다. 이 규칙은 값을 보기 전에 정했다. 값의 단위는 eV 이고, 음수면 닿아 있는 쪽이 낮다.</p>
@@ -363,9 +373,9 @@ def selftest():
                        "아래는 분자 덩어리와 연속 용매 (r2SCAN-3c · SMD18) 로 계산한 것이다.", "요오드가 갈라진 모양이 몇이었는지는 앞 단계에서 따로 재지 않았다.", "두 값이 같다는 뜻이 아니다", "A coloured dot marks a contact that passed every check. A grey dot marks", "가정한 이 흔들림을 덜어 내도 남을 때만 쓴다. 잰 오차의 한계가 아니라",
                        "PVDF" + UN + " 닿으면 에너지는 0.18 eV 내려가지만 자유 에너지는 +0.12 eV 다. 닿은 쪽이 유리하다고 할 만큼 내려가지 않는다.", "닿을 때의 에너지가 +0.03 eV 로, 말하기로 한 문턱 0.10 eV 안이다.",
                        "닿으면 에너지는 0.62 eV, 자유 에너지는 0.30 eV 내려간다. 그런데 –COO⁻ 쪽에서 0.38 eV 를 덜어 내 보면 자유 에너지가 +0.08 eV 가 된다.", "우리 방법은 −0.15 eV 를 냈다. 0.10 eV 안에서 맞아서", "따로 있을 때보다 에너지가 0.35 eV 낮다. 사슬 하나가 이미 닿아 있을 때 둘째 사슬이 더하는 몫은 −0.11 eV 다.",
-                       "두 답은 많아야 0.02 eV 어긋났다", "두 값을 뺄 때 거는 폭은 많아야 0.03 eV 다", "요오드에서 잰 어긋남은 아니다"], ["접촉이 불리하다. 닿으면", "떨어짐", "남아 있을 수", "서로 견주지 않는다", "미룬다", "*", "asterisk"]),
+                       "두 답은 많아야 0.02 eV 어긋났다", "두 값을 뺄 때 거는 폭은 많아야 0.03 eV 다", "요오드에서 잰 어긋남은 아니다", "계산이 흔들리는 폭 0.03 eV). –COO⁻ 와 I₃⁻ 처럼 " + UNSURE, "계산이 흔들리는 폭 0.03 eV). " + UNSURE, "I₃⁻ 칸에서 –COO⁻ 꼴의 PAA 가 덜 유리하다고 적은 짝에서는, " + UNSURE], ["접촉이 불리하다. 닿으면", "떨어짐", "남아 있을 수", "서로 견주지 않는다", "미룬다", "*", "asterisk"]),
             ("다 못 가름", dict(i3_zn_paa3rr_m=dict(g=-0.04)), ["I₃⁻ 와 바인더의 접촉이 유리한지 불리한지는 다섯 토막 어디에서도 가르지 못했다.", "Zn²⁺ 가 붙은 PAA" + UN + " 닿으면 에너지는 0.42 eV 내려가지만 자유 에너지는 −0.04 eV 다."], ["PAA 에서 유리하다.", "PAA — 접촉이"]),
-            ("불리함", dict(i3_paa3rr_m=dict(e=0.33, g=0.57)), ["I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. –COO⁻ 꼴의 PAA 에서는 불리하다. PVDF, –COOH 꼴의 PAA, 셀룰로스에서는", "–COO⁻ 꼴의 PAA — 접촉이 불리하다. 닿으면 에너지는 0.33 eV, 자유 에너지는 0.57 eV 올라간다. 닿은 모양이 남기는 했다. 밀어내는 힘을 잰 것은 아니다.", "결합 에너지가 0.75 eV 낮아진다"], []),
+            ("불리함", dict(i3_paa3rr_m=dict(e=0.33, g=0.57)), ["I₃⁻ 와 바인더의 접촉은 Zn²⁺ 가 붙은 PAA 에서 유리하다. –COO⁻ 꼴의 PAA 에서는 불리하다. PVDF, –COOH 꼴의 PAA, 셀룰로스에서는", "–COO⁻ 꼴의 PAA — 접촉이 불리하다. 닿으면 에너지는 0.33 eV, 자유 에너지는 0.57 eV 올라간다. 닿은 모양이 남기는 했다. 밀어내는 힘을 잰 것은 아니다. " + UNSURE, "결합 에너지가 0.75 eV 낮아진다"], []),
             ("비싼 방법이 막음", dict(i3_zn_paa3rr_m=dict(hy=0.05)), ["닿으면 에너지는 0.42 eV, 자유 에너지는 0.17 eV 내려간다. 그런데 더 비싼 방법으로 다시 셈하면 부호가 뒤집힌다.", "+0.05 막힘"], ["PAA 에서 유리하다."]),
             ("반지름이 막음", dict(i3_zn_paa3rr_m=dict(rz=-0.20)), ["그런데 물 모형에 넣는 Zn 의 반지름을 1.39 Å 으로 바꾸면 자유 에너지가 +0.05 eV 가 된다."], ["PAA 에서 유리하다."]),
             ("둘이 막음", dict(i3_zn_paa3rr_m=dict(rz=-0.20, hy=0.05)), ["그런데 더 비싼 방법으로 다시 셈하면 부호가 뒤집힌다. 물 모형에 넣는 Zn 의 반지름을"], ["부호가 뒤집힌다. 그런데"]),
@@ -373,15 +383,15 @@ def selftest():
             ("옮긴 뒤의 자유 에너지", dict(i3_paa3rr_m=dict(e=-1.0, g=-0.10), i3_zn_paa3rr_m=dict(e=-0.30, g=0.10)), ["–COO⁻ 쪽에서 0.38 eV 를 덜어 내 보면 자유 에너지가 가리키는 쪽이 바뀐다."], []),
             ("에너지만 올라감", dict(i3_paa3rr_m=dict(e=0.30, g=0.05)), ["닿으면 에너지는 0.30 eV 올라가는데 자유 에너지는 +0.05 eV 다. 두 값이 같은 답을 주지 않는다."], ["PAA 에서는 불리하다"]),
             ("맨 이온에 유리", dict(i2_paa3rr_m=dict(e=-0.95, g=-0.60)), ["I₂ 와 바인더의 접촉은 –COO⁻ 꼴의 PAA 에서 유리하다. PVDF"], []),
-            ("하나가 떨어짐", dict(gone=("i3_paa3rr_m",)), ["–COO⁻ 꼴의 PAA 에서는 찾지 못했다.", "–COO⁻ 꼴의 PAA — 이어지는 접촉을 찾지 못했다. 이완해 본 모양은 12개이고, 남은 것 0개, 5 Å 밖으로 떨어진 것 12개, 다른 모양이 된 것 0개, 계산이 실패한 것 0개다. 떨어졌다는 것만으로 서로 민다고 말할 수는 없다.", "PVDF 와 –COO⁻ 꼴의 PAA 는 I₃⁻ 로 견줄 값이 없다. –COO⁻ 꼴의 PAA 에서 I₃⁻ 와 이어지는 접촉을 찾지 못했기 때문이다.", "떨어짐"], ["결합 에너지가 0.45"]),
+            ("하나가 떨어짐", dict(gone=("i3_paa3rr_m",)), ["–COO⁻ 꼴의 PAA 에서는 찾지 못했다.", "–COO⁻ 꼴의 PAA — 이어지는 접촉을 찾지 못했다. 이완해 본 모양은 12개이고, 남은 것 0개, 5 Å 밖으로 떨어진 것 12개, 다른 모양이 된 것 0개, 계산이 실패한 것 0개다. 떨어졌다는 것만으로 서로 민다고 말할 수는 없다.", "PVDF 와 –COO⁻ 꼴의 PAA 는 I₃⁻ 로 견줄 값이 없다. –COO⁻ 꼴의 PAA 에서 I₃⁻ 와 이어지는 접촉을 찾지 못했기 때문이다.", "떨어짐"], ["결합 에너지가 0.45", UNSURE]),
             ("다 떨어짐", dict(gone=tuple(f"i2_{p}" for p in NAME)), ["I₂ 와 이어지는 접촉은 다섯 토막 어디에서도 찾지 못했다."], ["Figure 3"]),
             ("폭을 못 잼", dict(blind=("i3_zn_paa3rr_m",)), ["Zn²⁺ 가 붙은 PAA 에서는 답을 미룬다.", "PVDF 와 Zn²⁺ 가 붙은 PAA미룬다", "Zn²⁺ 가 붙은 PAA — 답을 미룬다. 시작 모양을 두 번 따로 찾았는데 한 번에서만 닿은 모양이 남아서, 이 값이 얼마나 확실한지 재지 못했다.", "PVDF 와 Zn²⁺ 가 붙은 PAA 는 I₃⁻ 로 견주지 않는다. Zn²⁺ 가 붙은 PAA 에서 답을 미뤘기 때문이다.", "미룸", "미룬다"], ["0.42", "결합 에너지가 0.45", "떨어짐"]),
             ("섞임", dict(mixed=("i3_pvdf",)), ["PVDF — 답을 미룬다. 이완해 본 모양 12개 가운데 10개는 5 Å 밖으로 떨어졌고, 다른 모양이 된 것이 2개 섞여 있다. 이완해 본 모양 가운데 요오드가 갈라진 것이 2개 있어서 뺐다."], ["PVDF 와 견주면 I₃⁻"]),
-            ("PVDF 와 안 갈림", dict(i3_pvdf=dict(e=-0.24), i3_paa3rr_m=dict(e=-0.20, g=0.1), i3_zn_paa3rr_m=dict(e=-0.30, g=0.0)), ["PVDF 와 PAA 는 I₃⁻ 와의 접촉으로 갈리지 않는다.", "PVDF 와 –COOH 꼴의 PAA 는 I₃⁻ 와의 접촉으로 갈리지 않는다. 차이가 0.00 eV 로, 말하기로 한 문턱 0.05 eV 를 넘지 않는다."], ["PVDF 와 견주면 I₃⁻"]),
+            ("PVDF 와 안 갈림", dict(i3_pvdf=dict(e=-0.24), i3_paa3rr_m=dict(e=-0.20, g=0.1), i3_zn_paa3rr_m=dict(e=-0.30, g=0.0)), ["PVDF 와 PAA 는 I₃⁻ 와의 접촉으로 갈리지 않는다.", "PVDF 와 –COOH 꼴의 PAA 는 I₃⁻ 와의 접촉으로 갈리지 않는다. 차이가 0.00 eV 로, 말하기로 한 문턱 0.05 eV 를 넘지 않는다."], ["PVDF 와 견주면 I₃⁻", UNSURE]),
             ("짝의 까닭", dict(i3_paa3rr_h=dict(e=-0.60, g=0.20, hy=-0.05), i3_zn_paa3rr_m=dict(rz=-0.10)), ["에너지와 자유 에너지가 서로 다른 쪽을 가리킨다. 더 비싼 방법으로 다시 셈하면 유리한 쪽이 바뀐다.", "물 모형에 넣는 Zn 의 반지름을 1.39 Å 으로 바꾸면 유리한 쪽이 바뀐다."], []),
             ("짝의 보정", dict(i3_paa3rr_m=dict(e=-0.60, g=-0.20)), ["–COO⁻ 쪽에서 0.38 eV 를 덜어 내 보면 차이가 0.04 eV 로 줄어 문턱을 넘지 못한다."], []),
             ("짝의 두 보정", dict(i3_paa3rr_m=dict(e=-1.0, g=-0.8), i3_zn_paa3rr_m=dict(rz=-0.65)), ["Zn 의 반지름을 1.39 Å 으로 바꾸고 –COO⁻ 쪽에서 0.30 eV 를 덜어 내 보면 차이가 0.05 eV 로 줄어 문턱을 넘지 못한다."], ["낮아진다"]),
-            ("Zn 이 높임", dict(i3_paa3rr_m=dict(e=-1.2, g=-0.9)), ["I₃⁻ 와의 접촉은 –COO⁻ 꼴의 PAA 가 Zn²⁺ 가 붙은 PAA 보다 0.78 eV 유리하다 (반복 단위 셋의 토막"], ["낮아진다"]),
+            ("Zn 이 높임", dict(i3_paa3rr_m=dict(e=-1.2, g=-0.9)), ["I₃⁻ 와의 접촉은 –COO⁻ 꼴의 PAA 가 Zn²⁺ 가 붙은 PAA 보다 0.78 eV 유리하다 (반복 단위 셋의 토막"], ["낮아진다", UNSURE]),
             ("잰 값과 어긋남", dict(tri=-0.40), ["우리 방법은 −0.40 eV 를 냈다. 0.10 eV 넘게 어긋나서, I₂ 의 값과 I₃⁻ 의 값은 서로 견주지 않는다."], ["나란히 놓고"]),
             ("표지", dict(mark=("i2_paa3rr_h",)), ["–COOH 꼴의 PAA" + UN + " 닿으면 에너지는 0.22 eV 내려가지만 자유 에너지는 +0.07 eV 다. 닿은 쪽이 유리하다고 할 만큼 내려가지 않는다. 더 낮은 꼴 (더 안정한 모양) 이 남아 있을 수 있다.", "I₂ 와 –COOH 꼴의 PAA*", "* 더 낮은 꼴 (더 안정한 모양) 이 남아 있을 수 있다.", "at one scale. An asterisk marks", "for any of these contacts. An asterisk marks"], ["(* 더 낮은", "I₃⁻ 와 –COOH 꼴의 PAA*"]),
             ("토막의 표지", dict(mark=("zn_paa3rr_m",)), ["I₃⁻ 와 Zn²⁺ 가 붙은 PAA*", "I₂ 와 Zn²⁺ 가 붙은 PAA*", "Zn²⁺ 가 붙은 PAA 가 0.24 eV 유리하다*", "계산이 흔들리는 폭 0.03 eV). 더 낮은 꼴 (더 안정한 모양) 이 남아 있을 수 있는 짝이다.", "Zn²⁺ 가 붙은 PAA 에서 0.24* eV 더 유리하다", "(* 더 낮은 꼴, 곧 더 안정한 모양이 남아 있을 수 있다.)"], []),
@@ -396,6 +406,7 @@ def selftest():
            and 0 < t.index("먼저 알아 둘 말") < t.index("왜 이 값을 보나") and "9일차 — 요오드와 바인더의 접촉은 유리한가" in t, f"　　 {name}: 자리와 표가 온전하다")
     t0 = page()[1]
     ok(t0.count("–COO⁻ 에 Zn²⁺ 가 붙으면 I₃⁻ 와의 결합 에너지가") == 2 and "I₃⁻ 와의 접촉은 –COOH 꼴의 PAA 가 PVDF 보다" not in t0, "Zn²⁺ 의 몫은 요약과 본문에 한 번씩 · 표에 있는 짝은 글로 되풀이하지 않는다")
+    ok([t0.count(UNSURE), page(i3_paa3rr_m=dict(e=0.33, g=0.57))[1].count(UNSURE), page(i2_paa3rr_m=dict(e=0.33, g=0.57), i3_paa3rr_m=dict(e=-1.2, g=-0.9))[1].count(UNSURE)] == [3, 4, 0] and t0.split("아직 모르는 것.")[0].count(UNSURE) == 1, "재지 않았다는 말: 요약에 한 번 · 표 아래 한 번 · 그 말 옆마다 · I₂ 와의 접촉에는 붙지 않는다")
     ok(page(i3_paa3rr_m=dict(e=-1.2, g=-0.9))[1].count("–COO⁻ 꼴의 PAA 가 Zn²⁺ 가 붙은 PAA 보다 0.78 eV 유리하다") == 1, "Zn²⁺ 가 붙어 오히려 높아졌으면 본문에만 적는다")
     t1 = page(gone=("i3_pvdf",))[1]; ok("I₃⁻ 와의 접촉으로 갈리지 않는다. 차이" not in t1 and "PVDF 와 PAA 는 I₃⁻" not in t1 and "PVDF 와 견주면 I₃⁻" not in t1 and t1.count("PVDF 에서 I₃⁻ 와 이어지는 접촉을 찾지 못했기 때문이다") == 3, "PVDF 에서 떨어지면 견줄 값이 없다고만 적는다")
     ok("Zn 의 반지름을 1.39 Å 으로 바꾸면 에너지가 +0.05 eV 가 된다." in page(i3_zn_paa3rr_m=dict(e=0.40, g=0.50, rz=0.05))[1], "올라간 결합은 두 값 가운데 낮은 쪽을 옮겨 본 것이라고 적는다")
@@ -404,7 +415,7 @@ def selftest():
     say_ = {k: "—" for k in ("NEXT", "S3", "S4", "T4", "S5", "T5")}; json.dump({**say_, "T3": "끝"}, open(w, "w")); a_ = page(); json.dump(say_, open(w, "w")); b_ = page(); json.dump({**say_, "T3": "—"}, open(w, "w"))
     ok(a_[3].count('class="state ready">끝<') == 4 and b_[0] == 1 and "글이 빈 자리: ['@@T3@@']" in b_[2] and not b_[3], "단계 표: 끝난 단계는 색을 달리 하고, 글이 빠진 자리가 있으면 짓지 않는다")
     for name, k, word in (("확정 기록이 아님", dict(seal=False), "확정 기록이 아니다"), ("못 낸 단일점", dict(broken=("cell",)), "고치거나 손으로 볼 것"), ("홀로인 요오드종이 달라짐", dict(change=lambda d: d["앞_단계와의_차_eV"].update(i2=0.0021)), "앞 단계의 것과 다르다"), ("못 쓰게 된 기록", dict(after=lambda d: d.update(무효={"까닭": "x"})), "못 쓰게 된"), ("손댄 기록", dict(after=lambda d: d["토막"][0].update(문턱=9.0)), "지문이 다르다"), ("앞 단계와의 차가 빈칸", dict(change=lambda d: d["앞_단계와의_차_eV"].update(i2=None)), "앞 단계의 것과 다르다"),
-                          ("고친 말", dict(change=lambda d: d["토막"][0].update(말=I.GOOD, 까닭=[])), "적힌 말이 값과"), ("고친 짝", dict(change=lambda d: d["짝"][0].update(말=I.FRONT)), "적힌 짝이 값과"), ("고친 폭", dict(change=lambda d: d["짝"][0].update(폭=0.0)), "적힌 짝이 값과"), ("안 맞는 수", dict(gone=("i3_cell",), change=lambda d: d["토막"][4]["결합"]["수"].update(남은_것=1, 떨어진_것=11)), "센 수가 안 맞는다"), ("다른 꼴이 섞인 수", dict(gone=("i3_cell",), change=lambda d: d["토막"][4]["결합"]["수"].update(실패=1)), "센 수가 안 맞는다"),
+                          ("고친 말", dict(change=lambda d: d["토막"][0].update(말=I.GOOD, 까닭=[])), "적힌 말이 값과"), ("고친 짝", dict(change=lambda d: d["짝"][0].update(말=I.FRONT)), "적힌 짝이 값과"), ("빠뜨린 말", dict(change=lambda d: next(t for t in d["짝"] if t["함께_적는_말"]).update(함께_적는_말=[])), "함께 적을 말이 규칙과"), ("줄에서 빠뜨린 말", dict(i3_paa3rr_m=dict(e=0.33, g=0.57), change=lambda d: next(t for t in d["토막"] if t["함께_적는_말"]).update(함께_적는_말=[])), "함께 적을 말이 규칙과"), ("엉뚱한 데 붙은 말", dict(change=lambda d: d["토막"][0].update(함께_적는_말=[I.TOUCH])), "함께 적을 말이 규칙과"), ("고친 폭", dict(change=lambda d: d["짝"][0].update(폭=0.0)), "적힌 짝이 값과"), ("안 맞는 수", dict(gone=("i3_cell",), change=lambda d: d["토막"][4]["결합"]["수"].update(남은_것=1, 떨어진_것=11)), "센 수가 안 맞는다"), ("다른 꼴이 섞인 수", dict(gone=("i3_cell",), change=lambda d: d["토막"][4]["결합"]["수"].update(실패=1)), "센 수가 안 맞는다"),
                           ("기준이 없음", dict(change=lambda d: d.update(기준=None)), "I₂ + I⁻"), ("빠진 토막", dict(change=lambda d: d["토막"].pop()), "빠졌다"), ("두 물 모형이 어긋남", dict(change=lambda d: d["SMD18_차_eV"].update(cell=-0.02)), "SMD18 로 바꾸니")):
         rc, _, e, raw = page(**k); ok(rc == 1 and word in e and not raw, f"⛔음성: {name} → 짓지 않는다")
     rc, _, e, raw = page(change=lambda d: d["SMD18_차_eV"].update(cell=0.004, pvdf=0.0004)); ok(rc == 0 and raw and "⚠ cell: SMD18 로 바꾸면 +0.0040 eV 다르다" in e and "⚠ pvdf" not in e, "두 물 모형이 0.001 eV 넘게 다르면 짓되 알린다")

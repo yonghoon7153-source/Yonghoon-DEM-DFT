@@ -32,12 +32,13 @@ import red_orca as R  # noqa: E402
 Z, Refuse, EV, KT, KTH = R.Z, R.Refuse, R.EV, R.KT, R.KTH
 FULL, PUSH, REF, GOOD, MOVED, OUT, NONE, UNKNOWN = J.FULL, J.PUSH, J.REF, J.GOOD, J.MOVED, J.OUT, J.NONE, J.UNKNOWN
 AMEND = "D-2026-12-30-sib-reduction-order-amend1"
+GATED = "D-2026-12-30-sib-reduction-order-amend2"                    # 기준 계산과의 확인을 양마다 따로 본다
 WRONG = {"g0_dfdmc", "g0_tfdmc"}                              # 1 단계의 것 — 논문의 분자가 아니라 다른 이성질체다 (HF P0-1). 보충 세트의 g0r_ 로 바꿔 읽는다
 G0 = {"fec": ("g0_fec", (0, 1)), "mfdmc": ("g0_mfdmc", (0, 1)), "dfdmc": ("g0r_dfdmc", (1, 1)), "tfdmc": ("g0r_tfdmc", (1, 2))}      # 종 · 두 끝 탄소에 붙은 F 의 수 (Zhang 2022 의 그림 S1 에서 직접 셌다)
 RULE2 = {"t1_eV": 0.05, "hf_same": 2e-4, "hf_qz": 0.08, "push": 0.20, "order": R.RULE["order_V"], "pairs": 6, "tol": 1e-6, "same_E": 1e-6}
 #   t1_eV (T) 와 (T1) 이 이만큼 다르면 다 (T1) 로 · hf_same 같은 기저의 하트리–폭이 같은 상태인가 (Eh) · hf_qz 사중 기저가 낮춰도 되는 폭 (Eh) · push 고비를 양쪽으로 미는 크기 (Å) · tol 문턱에 걸친 반올림 (V · eV) · same_E 같은 잡의 두 결과가 같은가 (Eh)
 Q = ("E1", "B", "점수")                                       # 짝을 견주는 양
-GATE = {"E1": ("b", "t"), "B": ("b", "t"), "점수": ("b", "t")}      # 양마다 보는 기준 계산의 짝 (b = 닫힌 꼴 셋 · t = 고비 셋)
+GATE = {"E1": ("b",), "B": ("b", "t"), "점수": ("b", "t")}      # 양마다 보는 기준 계산의 짝 (b = 닫힌 꼴 셋 · t = 고비 셋) — 개정 2: 전위의 식에는 고비가 안 들어가므로 닫힌 꼴만 본다
 KOQ = {"E1": "전자를_받는_전위", "B": "끊기는_장벽", "점수": "점수"}
 FUN, EPS = ("v", "m"), ("30", "10", "65")
 KOF = {"v": "ωB97X-V", "m": "M06-2X"}
@@ -663,14 +664,17 @@ def build(pool, out):
 
 
 def approved():
-    """카드와 개정 1 이 비준돼 있고, 원장의 수가 여기의 수와 같은가."""
+    """카드와 개정 1 · 2 가 비준돼 있고, 원장의 수가 여기의 수와 같은가."""
     import red_list as L
-    a = L.approved(); m = next(e for e in (R.load(Z.LEDGER) or {})["decisions"] if e.get("id") == AMEND).get("machine") or {}; t = m.get("ts") or {}
+    a = L.approved(); E = (R.load(Z.LEDGER) or {})["decisions"]; m = next(e for e in E if e.get("id") == AMEND).get("machine") or {}; t = m.get("ts") or {}
+    g = next((e for e in E if e.get("id") == GATED), {})
+    if g.get("decision_state") != "active" or (g.get("ratification") or {}).get("state") != "ratified":
+        raise Refuse("개정 2 (기준 계산과의 확인을 양마다) 가 아직 승인되지 않았다")
     same = {"lam_out_eV": R.RULE["lam_out"], "order_V": RULE2["order"], "t1_limit_eV": RULE2["t1_eV"], "combinations": len(CASES) // 2}; ts = {"imag_modes": 1, "na_spin_max": R.RULE["spin_a"], "molecule_spin_min": R.RULE["spin_b"], "stretch_share_min": J.LIM["share"]}
-    bad = [k for k, v in same.items() if m.get(k) != v] + [k for k, v in ts.items() if t.get(k) != v]
+    bad = [k for k, v in same.items() if m.get(k) != v] + [k for k, v in ts.items() if t.get(k) != v] + ["reference_pairs"] * ((g.get("machine") or {}).get("reference_pairs") != {"E1": list(GATE["E1"]), "B": list(GATE["B"]), "score": list(GATE["점수"])})
     if bad:
         raise Refuse(f"원장의 수와 판독기의 수가 다르다: {' · '.join(bad)}")
-    return a
+    return f"{a} · amend2"
 
 
 def main():

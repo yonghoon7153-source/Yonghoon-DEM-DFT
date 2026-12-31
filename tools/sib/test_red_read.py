@@ -107,8 +107,8 @@ class World:
             sp.append(tab(n + "_a", core=False, cc=False)); self.one(st, n + "_a", "a1", "a", None, -1.9)
         self.S2 = os.path.join(T, "set2"); put_set(self.S2, sp, st, self.seal1); self.save()
 
-    def led(self, amend="active"):
-        R.dump(Z.LEDGER, {"decisions": [{"id": R.DECISION, "decision_state": "active", "ratification": {"state": "ratified"}, "card_sha256": R.sha(R.CARD)}] + ([{"id": M.AMEND, "decision_state": amend, "ratification": {"state": "ratified"}, "machine": MACHINE}] if amend else [])})
+    def led(self, amend="active", amend2="active", pairs=None):
+        R.dump(Z.LEDGER, {"decisions": [{"id": R.DECISION, "decision_state": "active", "ratification": {"state": "ratified"}, "card_sha256": R.sha(R.CARD)}] + ([{"id": M.AMEND, "decision_state": amend, "ratification": {"state": "ratified"}, "machine": MACHINE}] if amend else []) + ([{"id": M.GATED, "decision_state": amend2, "ratification": {"state": "ratified"}, "machine": {"reference_pairs": pairs or {"E1": ["b"], "B": ["b", "t"], "score": ["b", "t"]}}}] if amend2 else [])})
 
     def save(self, **k):
         """k = 잡 이름 → 덧쓸 것 (한 번만)."""
@@ -187,7 +187,7 @@ def reading(w):
     e1, e2 = (os.path.join(w.T, k) for k in ("none1", "none2")); os.makedirs(e1); os.makedirs(e2); q = M.Pool([(BASE0, e1), (MORE0, e2)]); car = [n for n, s in q.sp.items() if s.get("carbonyl") and s.get("cation") and s.get("core", True)]
     chk(len(q.sp) == 22 and sum(map(len, q.starts.values())) == 196 and not set(q.sp) & M.WRONG and sorted(n for n, s in q.sp.items() if s["cc"]) == ["na_ec", "na_emc", "na_fec"] and q.sp["na_dmc"]["same"] == {"c2": "c1", "e2": "e1"} and q.sp["na_fec"]["same"] == {} == q.sp["na_emc"]["same"] == q.sp["na_pc"]["same"], "진짜 세트 둘: 종 스물둘 · 시작 백아흔여섯을 한데 읽는다 · 기준 계산은 세 종 · DMC 의 두 쪽은 같은 결합이다")
     chk(all({x["bond"] for x in q.starts[n] if x["kind"] == "t"} >= {k for k in q.sp[n]["bonds"] if k not in q.sp[n]["same"]} for n in car) and len(M.plan(q)[1]) == 16 and refuse(lambda: M.build(q, None), "덜 끝난 종"), "진짜 세트 둘: 카보네이트마다 다른 결합에는 고비의 시작이 다 하나는 있다 · 아직 안 끝났으면 목록을 짓지 않는다")
-    z = Z.LEDGER; led = json.load(open(z, encoding="utf-8")); bad = json.loads(json.dumps(led)); bad["decisions"][1]["machine"]["order_V"] = 0.10; R.dump(z, bad); a = refuse(M.approved, "order_V"); w.led("proposed"); b = refuse(M.approved, "개정 1"); R.dump(z, led); chk(a and b and M.approved(), "⛔음성: 원장의 수가 판독기의 수와 다르거나 개정 1 이 비준되지 않았으면 읽지 않는다")
+    z = Z.LEDGER; led = json.load(open(z, encoding="utf-8")); bad = json.loads(json.dumps(led)); bad["decisions"][1]["machine"]["order_V"] = 0.10; R.dump(z, bad); a = refuse(M.approved, "order_V"); w.led("proposed"); b = refuse(M.approved, "개정 1"); w.led(amend2=None); b2 = refuse(M.approved, "개정 2"); w.led(amend2="proposed"); b3 = refuse(M.approved, "개정 2"); w.led(pairs={"E1": ["b", "t"], "B": ["b", "t"], "score": ["b", "t"]}); b4 = refuse(M.approved, "reference_pairs"); R.dump(z, led); chk(a and b and b2 and b3 and b4 and M.approved(), "⛔음성: 원장의 수가 판독기의 수와 다르거나 개정 1 · 2 가 비준되지 않았으면 읽지 않는다")
     chk(refuse(lambda: M.Pool([w.P0[0], w.P0[0]]), "1 단계의 세트 하나") and refuse(lambda: M.Pool([w.P0[1]]), "1 단계의 세트 하나"), "⛔음성: 같은 세트를 두 번 주거나 보충 세트만 주면 거부한다")
     keep, M.G0 = M.G0, {**M.G0, "dfdmc": ("g0r_dfdmc", (0, 2))}
     try:
@@ -257,7 +257,7 @@ def move(k, d):
 
 
 def hurting(w):
-    base(w); X0 = getattr(w, "X", None) or M.analyse(M.Pool(w.P0, w.E0))[0]; K = "na_ec ↔ na_fec"; V = lambda X, k=K: {q: X["짝"][k][q]["판정"] for q in X["짝"][k]}; held = lambda X, k=K: set(V(X, k).values()) == {"보류"}; low = lambda X, n, f="v": X["종"][n]["가장_낮은_고비"][f]
+    base(w); X0 = getattr(w, "X", None) or M.analyse(M.Pool(w.P0, w.E0))[0]; K = "na_ec ↔ na_fec"; V = lambda X, k=K: {q: X["짝"][k][q]["판정"] for q in X["짝"][k]}; held = lambda X, k=K: set(V(X, k).values()) == {"보류"}; split = lambda X, k=K: V(X, k)[BQ] == V(X, k)[SQ] == "보류" and V(X, k)[E1Q] == V(X0, k)[E1Q] != "보류"; low = lambda X, n, f="v": X["종"][n]["가장_낮은_고비"][f]
     dE = lambda e: (lambda t: re.sub(r"(FINAL SINGLE POINT ENERGY\s+)(-?\d+\.\d+)", lambda m: f"{m[1]}{float(m[2]) + e / EV:.12f}", t)); echo = lambda t: re.sub(r"(\|\s*\d+> )%scf MaxIter 300 end", r"\1%scf MaxIter 110 end", t); G2 = lambda X: {f: v["ok"] for f, v in X["대조"]["기준 계산"]["방법"].items()}
     x_ = lambda p, i: next(x for v in p.starts.values() for x in v if x["id"] == i); onna = spin({0: 1.0}); T, P1 = "na_ec__t2_c1", "na_ec__p1"; other = "na_fec ↔ na_emc"
 
@@ -272,30 +272,30 @@ def hurting(w):
     # 밀기 — 증거 · 기술 · 자리가 온전할 때만 '잇는다'
     for name, job, F, w_ in (("이온이 떨어져 나감", T + ".fm", move(0, (-8, 0, 0)), "떨어져 있다"), ("열린 쪽의 전자가 Na 에", T + ".fp", onna, "분자에 있지 않다"), ("닫힌 쪽의 전자가 Na 에", T + ".fm", onna, "분자에 있지 않다"), ("출력에 실행이 둘", T + ".fm", lambda t: t + t, "실행이 둘"), ("C–H 하나가 더 끊김", T + ".fp", move(7, (3, 0, 0)), "표에 없는 결합"),
                              ("되울린 입력이 다름", T + ".fm", lambda t: t.replace("wB97X-D4", "PBE0"), "되울린 입력"), ("유전율이 다름", T + ".fm", lambda t: t.replace("30.0000", "80.4000"), "유전율이"), ("이완이 안 끝남", T + ".fm", lambda t: t.replace("THE OPTIMIZATION HAS CONVERGED", "x"), "이완이 안 끝났다")):
-        hit(f"밀기 · {name} → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)", lambda c: c.out(job, F), lambda p, X, O: p.linked(x_(p, T), "t:c1") is M.UNK and w_ in p.bad[job] and low(X, "na_ec") == ["c1", T] and G2(X)["v"]["t"] is None and held(X) and held(X, other))
+        hit(f"밀기 · {name} → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)", lambda c: c.out(job, F), lambda p, X, O: p.linked(x_(p, T), "t:c1") is M.UNK and w_ in p.bad[job] and low(X, "na_ec") == ["c1", T] and G2(X)["v"]["t"] is None and split(X) and split(X, other))
     xyz = lambda p: re.search(r"CARTESIAN COORDINATES \(ANGSTROEM\)\n-+\n(.*?)\n\n", open(p, encoding="utf-8").read(), re.S)[1]; put = lambda new: (lambda t: re.sub(r"(CARTESIAN COORDINATES \(ANGSTROEM\)\n-+\n).*?\n\n", lambda m: m[1] + new + "\n\n", t, flags=re.S))
     hit("밀기 · 열린 쪽에서 다른 결합이 끊김 → 이 고비가 그 두 꼴을 잇지 않는다", lambda c: c.out(T + ".fp", put("\n".join(f"  {e:<2s} {q[0]:12.6f} {q[1]:12.6f} {q[2]:12.6f}" for e, q in R.read_xyz(os.path.join(w.T, "o_Na.xyz"))))), lambda p, X, O: p.job(x_(p, T), "fp")["꼴"] == "o:e1" and p.linked(x_(p, T), "t:c1") is False and "잇지 않는다" in X["구조마다"]["na_ec"][T]["까닭"])
-    hit("밀기 · 닫힌 쪽의 카보닐이 평평하다 (전자를 붙잡은 꼴이 아니다) → 잇는지 모른다", lambda c: c.out(T + ".fm", put(xyz(os.path.join(c.where(P1 + ".g"), P1 + ".g.out")))), lambda p, X, O: p.linked(x_(p, T), "t:c1") is M.UNK and "꺾여 있지 않다" in p.bad[T + ".fm"] and held(X))
+    hit("밀기 · 닫힌 쪽의 카보닐이 평평하다 (전자를 붙잡은 꼴이 아니다) → 잇는지 모른다", lambda c: c.out(T + ".fm", put(xyz(os.path.join(c.where(P1 + ".g"), P1 + ".g.out")))), lambda p, X, O: p.linked(x_(p, T), "t:c1") is M.UNK and "꺾여 있지 않다" in p.bad[T + ".fm"] and split(X))
     hit("밀기 · 둘 다 열린 꼴로 감 → 잇지 않는다: 그 고비를 빼고 다음 고비를 밀라고 한다", lambda c: c.out(T + ".fm", lambda t: re.sub(r"(CARTESIAN COORDINATES \(ANGSTROEM\)\n-+\n).*?\n\n", lambda m: m[1] + re.search(r"CARTESIAN COORDINATES \(ANGSTROEM\)\n-+\n(.*?)\n\n", open(os.path.join(c.where(T + ".fp"), T + ".fp.out")).read(), re.S)[1] + "\n\n", t, flags=re.S)),
         lambda p, X, O: p.linked(x_(p, T), "t:c1") is False and "잇지 않는다" in X["구조마다"]["na_ec"][T]["까닭"] and low(X, "na_ec") == ["e1", "na_ec__t1_e1"] and {"na_ec__t1_e1.fp", "na_ec__t1_e1.fm", "na_ec__t1_e1.c3t"} <= set(X["모자란_잡"]["na_ec"]) and X["종"]["na_ec"]["결합"]["못_찾음"] == ["c1"])
-    hit("기준 분자의 밀기 하나가 없음 (EMC) → 기준 계산의 고비를 확인하지 못했다 · 다른 짝도 보류 · 그 잡을 달라고 한다", lambda c: shutil.rmtree(c.where("na_emc__t2_c1.fm")), lambda p, X, O: G2(X) == {f: {"b": True, "t": None} for f in "vm"} and held(X) and X["모자란_잡"]["na_emc"] == ["na_emc__t2_c1.fm"])
-    hit("그 밀기가 SCF 에서 실패 → 보류이고, 다시 달라고 하지 않고 사람이 볼 것으로 적는다", lambda c: c.fail("na_emc__t2_c1.fm"), lambda p, X, O: held(X) and X["모자란_잡"] == {} and "SCF" in p.bad["na_emc__t2_c1.fm"])
+    hit("기준 분자의 밀기 하나가 없음 (EMC) → 기준 계산의 고비를 확인하지 못했다 · 다른 짝도 보류 · 그 잡을 달라고 한다", lambda c: shutil.rmtree(c.where("na_emc__t2_c1.fm")), lambda p, X, O: G2(X) == {f: {"b": True, "t": None} for f in "vm"} and split(X) and X["모자란_잡"]["na_emc"] == ["na_emc__t2_c1.fm"])
+    hit("그 밀기가 SCF 에서 실패 → 보류이고, 다시 달라고 하지 않고 사람이 볼 것으로 적는다", lambda c: c.fail("na_emc__t2_c1.fm"), lambda p, X, O: split(X) and X["모자란_잡"] == {} and "SCF" in p.bad["na_emc__t2_c1.fm"])
     # 증거가 상태보다 먼저
     N1 = "na_fec__nt1_c1"
-    hit("가장 낮은 고비의 한 점 둘에 입력 오류 → 고르지 않고 보류", lambda c: [c.out(f"{N1}.{f}", echo) for f in "vm"], lambda p, X, O: low(X, "na_fec") is None and set(p.bad) == {N1 + ".v", N1 + ".m"} and held(X))
-    hit("⛔ 같은 입력 오류에 스핀까지 Na 로 → 그래도 보류다 (오류가 상태에 가려 사라지지 않는다)", lambda c: [c.out(f"{N1}.{f}", echo, onna) for f in "vm"], lambda p, X, O: low(X, "na_fec") is None and all("되울린 입력" in p.bad[f"{N1}.{f}"] for f in "vm") and held(X))
+    hit("가장 낮은 고비의 한 점 둘에 입력 오류 → 고르지 않고 보류", lambda c: [c.out(f"{N1}.{f}", echo) for f in "vm"], lambda p, X, O: low(X, "na_fec") is None and set(p.bad) == {N1 + ".v", N1 + ".m"} and split(X))
+    hit("⛔ 같은 입력 오류에 스핀까지 Na 로 → 그래도 보류다 (오류가 상태에 가려 사라지지 않는다)", lambda c: [c.out(f"{N1}.{f}", echo, onna) for f in "vm"], lambda p, X, O: low(X, "na_fec") is None and all("되울린 입력" in p.bad[f"{N1}.{f}"] for f in "vm") and split(X))
     hit("증거는 온전하고 스핀만 Na 로 → 그 후보를 빼고 다음 것에 필요한 잡을 달라고 한다", lambda c: [c.out(f"{N1}.{f}", onna) for f in "vm"], lambda p, X, O: low(X, "na_fec") == ["c1", "na_fec__t2_c1"] and p.bad == {} and {"na_fec__t2_c1.fp", "na_fec__t2_c1.c3t", "na_fec__t2_c1.mf"} <= set(X["모자란_잡"]["na_fec"]) and held(X))
     hit("한 방법에서만 전자가 옮겨 앉음 → 그 방법만 다음 구조로 간다 (막다른 곳이 없다)", lambda c: c.out("na_ec__b1.m", onna), lambda p, X, O: X["종"]["na_ec"]["구조"]["v"]["b"] == "na_ec__b1" and X["종"]["na_ec"]["구조"]["m"]["b"] == "모른다" and X["모자란_잡"]["na_ec"] == ["na_ec__b2.m"] and held(X))
-    hit("⛔ 가장 낮은 고비의 한 점이 SCF 에서 실패 → 더 높은 고비로 넘어가지 않는다", lambda c: c.fail(T + ".v"), lambda p, X, O: low(X, "na_ec") is None and low(X, "na_ec", "m") == ["c1", T] and G2(X)["v"]["t"] is None and held(X, other))
+    hit("⛔ 가장 낮은 고비의 한 점이 SCF 에서 실패 → 더 높은 고비로 넘어가지 않는다", lambda c: c.fail(T + ".v"), lambda p, X, O: low(X, "na_ec") is None and low(X, "na_ec", "m") == ["c1", T] and G2(X)["v"]["t"] is None and split(X, other))
     # 온전한 기저 · λ · 기준 계산이 같은 구조를 쓰나
-    hit("온전한 기저에서 다른 고비가 가장 낮아짐 → 밀기와 기준 계산을 그 구조에 달라고 한다", lambda c: [c.out(f"na_ec__t1_e1.{f}", dE(-0.4)) for f in ("vf", "mf")], lambda p, X, O: X["종"]["na_ec"]["기저"] == "온전한 기저" and low(X, "na_ec") == ["e1", "na_ec__t1_e1"] and {"na_ec__t1_e1." + v for v in ("fp", "fm", "vg", "mg", "x3", "x4", "c3", "c3t")} == set(X["모자란_잡"]["na_ec"]) and G2(X)["v"]["t"] is None and held(X))
+    hit("온전한 기저에서 다른 고비가 가장 낮아짐 → 밀기와 기준 계산을 그 구조에 달라고 한다", lambda c: [c.out(f"na_ec__t1_e1.{f}", dE(-0.4)) for f in ("vf", "mf")], lambda p, X, O: X["종"]["na_ec"]["기저"] == "온전한 기저" and low(X, "na_ec") == ["e1", "na_ec__t1_e1"] and {"na_ec__t1_e1." + v for v in ("fp", "fm", "vg", "mg", "x3", "x4", "c3", "c3t")} == set(X["모자란_잡"]["na_ec"]) and G2(X)["v"]["t"] is None and split(X))
     hit("바깥 함수의 몫이 M06-2X 에서만 0.05 eV 를 넘음 → 그래도 온전한 기저로 판정한다", lambda c: c.out("na_ec__b1.mf", dE(-0.2)), lambda p, X, O: X["종"]["na_ec"]["기저"] == "온전한 기저" and abs(X["종"]["na_ec"]["바깥_함수의_몫_eV"]["m b"] + 0.2) < 1e-6 and abs(X["종"]["na_ec"]["E1"]["m 30"] - X0["종"]["na_ec"]["E1"]["m 30"] - 0.2) < 1e-6 and abs(X["종"]["na_ec"]["E1"]["v 30"] - X0["종"]["na_ec"]["E1"]["v 30"]) < 1e-9 and X["모자란_잡"] == {})
     hit("온전한 기저의 에너지가 더 높음 → 다른 전자 상태다 (넘기지 않는다)", lambda c: c.out(T + ".vf", dE(0.3)), lambda p, X, O: "보다 높다" in p.bad[T + ".vf"] and held(X))
     hit("λ_안 은 방법마다 제 구조의 것이다", lambda c: c.out("na_ec__b1.lam", dE(0.3)), lambda p, X, O: abs(X["종"]["na_ec"]["λ_안"]["v"] - LAM - 0.3) < 1e-6 and M.One(p, p.sp["na_ec"]).pick["m"]["b"]["id"] == "na_ec__b1")
     hit("λ_안 이 음수 → 점수를 내지 않는다", lambda c: c.out("na_ec__b1.lam", dE(-1.5)), lambda p, X, O: any("λ_안 이 양수가 아니다" in m for m in X["종"]["na_ec"]["모자람"]["점수"]) and V(X)[SQ] == "보류" and V(X)[E1Q] == "뒤가 높다")
     for name, job, F, w_ in (("사중 기저의 하트리–폭이 다른 상태", T + ".x4", lambda t: re.sub(r"(Total Energy\s+:\s+)(-?\d+\.\d+)", lambda m: f"{m[1]}{float(m[2]) + 0.5:.14f}", t), "서로 다른 전자 상태"), ("삼중 기저끼리 다름", T + ".c3t", lambda t: re.sub(r"(Total Energy\s+:\s+)(-?\d+\.\d+)", lambda m: f"{m[1]}{float(m[2]) + 0.001:.14f}", t), "서로 다른 전자 상태"), ("스핀 절이 없음", T + ".x3", lambda t: t.replace("LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS", "x"), "스핀 절"), ("전자가 Na 에", T + ".c3", onna, "분자에 있지 않다")):
-        hit(f"기준 계산 · {name} → 확인하지 못했다", lambda c: c.out(job, F), lambda p, X, O: G2(X)["v"] == {"b": True, "t": None} and any(w_ in y for y in X["대조"]["기준 계산"]["방법"]["v"]["까닭"]["t"]) and held(X, other))
-    hit("기준 계산이 0.10 eV 넘게 어긋남 → 뺀다 · 순서를 말하지 않는다", lambda c: c.out(T + ".vg", dE(0.13)), lambda p, X, O: G2(X) == {"v": {"b": True, "t": False}, "m": {"b": True, "t": True}} and held(X, other) and any("어긋나 뺀다" in y for y in X["막는_까닭"][BQ]) and "살펴보는 데만" in X["방법의_자격"]["ωB97X-V"]["고비"] and "맞는다" in X["방법의_자격"]["ωB97X-V"]["닫힌 꼴"])
+        hit(f"기준 계산 · {name} → 확인하지 못했다", lambda c: c.out(job, F), lambda p, X, O: G2(X)["v"] == {"b": True, "t": None} and any(w_ in y for y in X["대조"]["기준 계산"]["방법"]["v"]["까닭"]["t"]) and split(X, other))
+    hit("기준 계산이 0.10 eV 넘게 어긋남 → 뺀다 · 순서를 말하지 않는다", lambda c: c.out(T + ".vg", dE(0.13)), lambda p, X, O: G2(X) == {"v": {"b": True, "t": False}, "m": {"b": True, "t": True}} and split(X, other) and any("어긋나 뺀다" in y for y in X["막는_까닭"][BQ]) and "살펴보는 데만" in X["방법의_자격"]["ωB97X-V"]["고비"] and "맞는다" in X["방법의_자격"]["ωB97X-V"]["닫힌 꼴"])
     hit("끊긴 꼴의 한 점이 없음 → 그 열만 비운다 (없는 것과 못 낸 것을 가른다)", lambda c: shutil.rmtree(c.where("na_ec__o1_e1.v")), lambda p, X, O: X["종"]["na_ec"]["끊긴_꼴"]["v"]["e1"]["에너지_eV"] is None and "모자라거나" in X["종"]["na_ec"]["끊긴_꼴의_형편"] and X0["종"]["na_ec"]["끊긴_꼴의_형편"] == "있다" and V(X) == V(X0))
     # 한 잡의 증거
     TH = "\nTHERMOCHEMISTRY AT 298.15K\nFinal Gibbs free energy         ...   -999.0 Eh\n"
@@ -322,7 +322,7 @@ def hurting(w):
     # 스핀
     for name, S_, w_ in (("Na 0.49 · 분자 0.51", {0: 0.49, 2: 0.51}, J.MOVED), ("부호가 반대라 지워지는 척 (Na −0.55 · C 1.55)", {0: -0.55, 2: 1.55}, J.MOVED), ("분자 0.7996", {0: 0.2004, 2: 0.7996}, J.MOVED), ("분자 0.8004", {0: 0.1996, 2: 0.8004}, J.GOOD)):
         hit(f"고비의 한 점 · {name}", lambda c: c.out(T + ".m65", spin(S_)), lambda p, X, O: p.job(x_(p, T), "m65")["상태"] == w_)
-    hit("<S²> 가 1.65 → 사람이 본다 (빼지 않는다)", lambda c: c.out(T + ".v", lambda t: t.replace("0.753000", "1.650000")), lambda p, X, O: "스핀이 섞였다" in p.bad[T + ".v"] and low(X, "na_ec") is None and held(X))
+    hit("<S²> 가 1.65 → 사람이 본다 (빼지 않는다)", lambda c: c.out(T + ".v", lambda t: t.replace("0.753000", "1.650000")), lambda p, X, O: "스핀이 섞였다" in p.bad[T + ".v"] and low(X, "na_ec") is None and split(X))
     hit("<S²> 의 줄이 없으면 그 수를 센다", lambda c: c.out(T + ".v", lambda t: t.replace("Expectation value of <S**2>", "x")), lambda p, X, O: X["<S²>_을_못_본_잡"] == 1 and X["짝"] == X0["짝"])
     # 못 찾은 것 · 못 낸 것 — 뒤집힐 수 있는 말만 막는다
     flat = lambda t: t.replace("    -420.00 cm", "      45.00 cm")

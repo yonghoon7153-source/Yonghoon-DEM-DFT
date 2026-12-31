@@ -445,6 +445,12 @@
    "state": "result",
    "by": "사용자 (1저자)",
    "note": "사용자 2026-12-31 18:30 KST *'둘 다 권고대로'* — 말의 범위를 정했다. 값은 그대로다"
+  },
+  {
+   "at": "2027-01-01",
+   "state": "result",
+   "by": "사용자 (1저자)",
+   "note": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 안 넣은 전해질과 견준 수를 본문에 싣는다 (자리 둘을 나란히). 값은 그대로다"
   }
  ],
  "⏩_덧_2026_12_29_산화가_시작되는_전압": {
@@ -928,5 +934,36 @@
   ],
   "화면_제목": "산소는 어느 금속과 넣어도 두 전극 쪽 반응을 줄인다. 조성을 어느 자리로 세느냐는 Li₂S 와 P₂S₅ 의 균형을 바꾼다",
   "화면_둘째_답": "논문에서는 결과로 쓰지 않고, 조성을 세는 방법의 주의로만 쓴다 (12-31)."
+ },
+ "⏩_결정_2027_01_01_안_넣은_것과_견준_수": {
+  "지위": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 안 넣은 전해질과 견준 수를 본문에 싣는다 (`D-2026-12-28-cascade-neutral-recalc-claims-amend1`). 값 · 센 수 · 문턱은 바꾸지 않는다. 12-31 의 둘째 줄 ('15/36 은 본문에서 뺀다') 은 우리 표의 자리로 센 수에만 그대로 걸린다",
+  "정한_것": [
+   "안 넣은 것과 견준 수는 금속을 세는 자리 둘 (다 Li 자리 · 다 P 자리) 을 늘 나란히 적는다",
+   "하나만 떼어 쓰지 않는다"
+  ],
+  "수 (덜 반응하는 산화물 · 36 가운데)": {
+   "다 Li 자리로": {
+    "양극 쪽": 30,
+    "Li 금속 쪽": 5
+   },
+   "다 P 자리로": {
+    "양극 쪽": 36,
+    "Li 금속 쪽": 36
+   }
+  },
+  "수 (미리 정한 29 가운데)": {
+   "다 Li 자리로": {
+    "양극 쪽": 24,
+    "Li 금속 쪽": 2
+   },
+   "다 P 자리로": {
+    "양극 쪽": 29,
+    "Li 금속 쪽": 29
+   }
+  },
+  "논문에_더하는_문장 (영어 · 이대로만)": {
+   "F": "Compared with the undoped electrolyte, the result depends on how the added metal is counted. At Li metal, the driving force decreases for 5 of 36 oxides when the metal is assigned to the Li site and for all 36 when it is assigned to the P site. At the charged cathode, the counts are 30 and 36.",
+   "G": "For 26 of the 29 pairs fixed before the calculation, the equilibrium assemblages before contact differ only by the exchange of Li₃PS₄ for Li₃PO₄. The pairs are therefore not 29 independent observations."
+  }
  }
 }

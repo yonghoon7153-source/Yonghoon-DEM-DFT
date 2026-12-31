@@ -32,7 +32,7 @@
   토막 둘 (같은 요오드종) 은 등록의 다섯 조건이 다 맞을 때만 '더 유리하다'. –COO⁻ 쪽이 더 유리하다는 말은 0.38 eV 를 덜어 내도, Zn 반지름을 1.39 Å 로 바꾸고 0.30 eV 를 덜어 내도 남아야 한다. 반지름을 바꾸거나 –COO⁻ 를 옮길 때마다 ΔE 의 문턱과 ΔG 의 부호를 함께 본다.
 
 ⛔ 이 도구가 못 하는 것
-  · 접촉이 불리하다는 말에서 밀어내는 힘을 끌어내지 못한다 · 막을 지나는 장벽 · 셔틀을 막는지를 말하지 않는다 (2 M 의 이온 세기와 막이 모형에 없다).  · 전역 최저를 찾지 않는다.
+  · –COO⁻ 와 I₃⁻ 처럼 음이온 둘이 맞닿은 모양에서 물 모형이 얼마나 틀리는지 모른다 (그쪽이 불리하다 · 덜 유리하다는 말에는 그렇다고 함께 적는다).  · 접촉이 불리하다는 말에서 밀어내는 힘을 끌어내지 못한다 · 막을 지나는 장벽 · 셔틀을 막는지를 말하지 않는다 (2 M 의 이온 세기와 막이 모형에 없다).  · 전역 최저를 찾지 않는다.
   · 문헌의 흡착 에너지 (기체 · 용매 없음) 와 한 축에 놓지 않는다 — 기체 칸은 물속 구조에서 낸 단일점이라 눈금으로만 본다.  · I₅⁻ 는 없다.
   · 두 배로 늘린 종을 앞의 것과 합쳐 읽는 길은 아직 없다 (폭이 0.05 eV 를 넘는 종이 나오면 멈추고 알린다).  · 2 단계에서 받은 I₃⁻ 둘에서 요오드가 갈라지거나 반응한 진 후보가 몇이었는지는 모른다 (그 기록이 따로 세지 않아서 '미측정' 이다).
 """
@@ -553,7 +553,7 @@ def adopt(order):
 K = ("E", "G", "반지름E", "혼성E", "기체E", "D4")
 KIND = "6 단계 — 요오드종과 토막의 접촉"
 GOOD, BAD, NONE, EVEN, HOLD = "접촉이 유리하다", "접촉이 불리하다", "이어지는 접촉을 찾지 못했다", "가르지 못했다", "보류"      # 말 넷 (규칙 17) 과 보류 (규칙 5 · 19)
-STARTS, SCHEMA = "zn_step6_reading_", "zn_iodine_read/v3"                 # 확정 기록의 파일 이름 앞 · 판독의 판 (v3 = 반박 HH 뒤)
+STARTS, SCHEMA = "zn_step6_reading_", "zn_iodine_read/v4"                 # 확정 기록의 파일 이름 앞 · 판독의 판 (v3 = 반박 HH 뒤 · v4 = 함께 적는 말)
 CHAINED = {"paa3rr_h": ("h", "토막"), "paa3rr_m": ("m", "토막"), "zn_paa3rr_m": ("m", "Zn"), "i3_paa3rr_h": ("h", "I3"), "i3_paa3rr_m": ("m", "I3")}      # 사슬 길이의 기록에서 받는 종 → (상태, 폭의 칸)
 THIRD = ("pvdf", "cell")                                                 # 3 단계의 기록에서 받는 종
 
@@ -736,6 +736,12 @@ def word(b, p, x, ties=None):
 
 
 FRONT, BACK, TIE, SKIP = "앞의 접촉이 더 유리하다", "뒤의 접촉이 더 유리하다", "갈리지 않는다", "셈하지 않는다"
+TOUCH = "음이온 둘이 맞닿은 쪽의 오차는 따로 재지 않았다"
+
+
+def beside(x, said, p, q=None):
+    """줄 (p) 이나 짝 (p ↔ q) 의 말 옆에 함께 적을 말 — –COO⁻ 와 I₃⁻ 가 맞닿은 쪽이 불리하다 · 덜 유리하다고 할 때만 [TOUCH]. 0.38 eV 는 홀로인 –COO⁻ 의 오차라 그 말을 약하게 하지 않아서 걸지 않고 (규칙 18), 맞닿은 둘의 오차는 재지 않았으므로 그렇다고 적는다 (사용자 2027-01-01)."""
+    return [TOUCH] if x == "i3" and (p if q is None and said == BAD else q if said == FRONT else p if said == BACK else None) == ION else []
 
 
 def pair(a, b, p, q, x="i3", ties=None):
@@ -770,8 +776,8 @@ def judge(v, low=None, ties=None):
     out, low = {"기준": tri(sane(v)), "토막": [], "짝": []}, low or {}; mark = lambda x, *ps: [n for p in ps for n in (f"{x}_{p}", p) if n in low]
     for x in X:
         got = {p: bind(v, x, p) for p in PIECE}; ps = list(PIECE)
-        out["토막"] += [{"X": x, "토막": p, "전하": parse(f"{x}_{p}")["q"], "결합": got[p], **word(got[p], p, x, ties), "표지": mark(x, p)} for p in ps]
-        out["짝"] += [{"X": x, "앞": p, "뒤": q, **pair(got[p], got[q], p, q, x, ties), "표지": mark(x, p, q)} for i, p in enumerate(ps) for q in ps[i + 1:]]
+        out["토막"] += [{"X": x, "토막": p, "전하": parse(f"{x}_{p}")["q"], "결합": got[p], **(y := word(got[p], p, x, ties)), "함께_적는_말": beside(x, y["말"], p), "표지": mark(x, p)} for p in ps]
+        out["짝"] += [{"X": x, "앞": p, "뒤": q, **(y := pair(got[p], got[q], p, q, x, ties)), "함께_적는_말": beside(x, y["말"], p, q), "표지": mark(x, p, q)} for i, p in enumerate(ps) for q in ps[i + 1:]]
     two, L = "i3_2paa3rr_h", "paa3rr_h"; ok = lambda *n: all("E" in (v.get(i) or {}) for i in n)
     out["사슬_둘"] = {"둘이_감쌀_때 (2 L + I₃⁻)": react(v, two, [L, L, "i3"])["E"] if ok(two, L, "i3") else None, "둘째_사슬을_더할_때": react(v, two, [f"i3_{L}", L])["E"] if ok(two, L, f"i3_{L}") else None,
                    "까닭": next((v[n]["없음"] for n in (two, L, "i3") if "없음" in (v.get(n) or {})), None)}
@@ -906,9 +912,9 @@ def show(r):
         b, i = x["결합"], x["결합"].get("요오드") or {}; lab = f"{X[x['X']]['ko']} · {PIECE[x['토막']][3]} ({x['전하']:+d})"
         L.append(f"  {lab:<28s} " + ("" if "없음" in b else "  ".join(f(b[k]) for k in K) + f"   {b['폭']:.3f} ({' · '.join(format(w, '.3f') for w in b['폭들'])})   " + "/".join(f"{d:.2f}" for d in i.get("I–I_Å", [])) + (f" · {i['I–I–I_°']:.0f}°" if "I–I–I_°" in i else "") + " · " + " · ".join(f"{k} {d:.2f}" for k, d in i["닿은_원자_Å"].items())))
         L.append(f"      → {x['말']}" + (f" (문턱 {x['문턱']:.2f} eV)" if x["문턱"] else "") + (" — " + " · ".join(x["까닭"]) if x["까닭"] else "") + (f" · {Q.told(b['수'])}" if b.get("수") and x["말"] != NONE else "") + (f" · 요오드가 갈라진 것 {b['갈라진_것']} · 토막과 결합한 것 {b['반응한_것']}" if b.get("갈라진_것") or b.get("반응한_것") else " · 요오드가 갈라진 것 미측정" if b.get("수") and b.get("갈라진_것") is None else ""))
-        L += [f"      ⚑ {n} — {Q.LOWER}" for n in x["표지"]]
+        L += [f"      · {y}" for y in x["함께_적는_말"]] + [f"      ⚑ {n} — {Q.LOWER}" for n in x["표지"]]
     L += ["  * 기체 칸은 물속에서 이완한 구조의 단일점이다 — 문헌의 용매 없는 값과 눈금을 볼 때만 쓴다", "", "토막 짝 (같은 요오드종 · 앞 − 뒤)"]
-    L += [f"  {X[x['X']]['ko']}: {PIECE[x['앞']][3]} ↔ {PIECE[x['뒤']][3]}: " + (f"ΔΔE {x['차']['E']:+.3f} eV (문턱 {x['문턱']:.2f}) → " if x["차"] else "") + x["말"] + (" (" + " · ".join(x["까닭"]) + ")" if x["까닭"] else "") + "  ⚑" * bool(x["표지"]) for x in r["짝"]]
+    L += [f"  {X[x['X']]['ko']}: {PIECE[x['앞']][3]} ↔ {PIECE[x['뒤']][3]}: " + (f"ΔΔE {x['차']['E']:+.3f} eV (문턱 {x['문턱']:.2f}) → " if x["차"] else "") + x["말"] + (" (" + " · ".join(x["까닭"]) + ")" if x["까닭"] else "") + "".join(" · " + y for y in x["함께_적는_말"]) + "  ⚑" * bool(x["표지"]) for x in r["짝"]]
     t, d = r["기준"], r["사슬_둘"]
     L += ["", "I₂ + I⁻ → I₃⁻: " + ("값이 없다 — 견주지 않는다" if t is None else f"{t['ΔG']:+.2f} eV · 잰 값 {t['잰_값']:+.2f} eV → 같은 토막에서 I₂ 와 I₃⁻ 를 견줘도 {'된다' if t['된다'] else '안 된다'}")]
     L += [f"⚠ {PIECE[n][3]}: SMD18 로 다시 낸 값이 SMD 와 {x:+.4f} eV 다르다 — SMD18 의 값을 썼다" for n, x in r["SMD18_차_eV"].items() if abs(x) > 0.001]
@@ -1237,6 +1243,8 @@ def selftest():
     chk("0.38" in y_(Y(-0.47), ION) and s_(Y(-0.47), ION) == EVEN and s_(Y(-0.49), ION) == GOOD and s_(Y(0.11), ION) == BAD and s_(Y(0.10), ION) == EVEN and s_(Y(0.3, 0.05), ION) == EVEN and "혼성" in y_(Y(0.3, H=-0.01), ION), "말 ④: 맨 –COO⁻ 와의 접촉이 유리하다는 말만 0.38 eV 를 견뎌야 한다 · 불리하다는 말에는 걸지 않는다 (규칙 18)")
     tw = lambda E, ns, p="cell": word(Y(E), p, "i3", {n: [(0, 1, "B7")] for n in ns}); chk([tw(-0.5, x)["말"] for x in ((), ("i3_pvdf", "i2_cell"), ("i3_cell",), ("cell",))] == [GOOD, GOOD, EVEN, EVEN] and "G 가 똑같은 다른 구조가 있다 (i3_cell · cell)" in tw(-0.5, ("cell", "i3_cell"))["까닭"][0] and tw(0.5, ("cell",))["말"] == EVEN and tw(-0.5, (ION,), ION)["말"] == EVEN, "말 ⑤: 복합체나 토막에 G 가 똑같은 다른 구조가 있으면 유리하다 · 불리하다를 말하지 않는다 (규칙 8) · 다른 종의 것은 상관없다")
     chk(s_(N_) == NONE and "떨어진 것 5" in y_(N_) and s_(H_) == HOLD and not any("밀려" in x for x in (GOOD, BAD, NONE, EVEN, HOLD)), "⛔음성: 닿은 구조가 없으면 불리하다고 하지 않는다 · '밀려난다' 는 말이 없다 (규칙 17)")
+    no_ = [[]]; chk([beside("i3", w, p) for w, p in ((BAD, ION), (GOOD, ION), (EVEN, ION), (NONE, ION), (HOLD, ION), (BAD, "cell"), (BAD, "zn_paa3rr_m"))] == [[TOUCH]] + no_ * 6 and beside("i2", BAD, ION) == [], "함께 적는 말 ①: 불리하다는 말에는 –COO⁻ 와 I₃⁻ 가 맞닿은 줄에만 '재지 않았다' 를 붙인다 (사용자 2027-01-01)")
+    chk([beside("i3", w, *k) for w, k in ((FRONT, ("pvdf", ION)), (BACK, (ION, "zn_paa3rr_m")), (BACK, ("pvdf", ION)), (FRONT, (ION, "zn_paa3rr_m")), (TIE, ("pvdf", ION)), (SKIP, ("pvdf", ION)), (HOLD, (ION, "cell")), (FRONT, ("pvdf", "cell")), (BACK, ("pvdf", "cell")))] == [[TOUCH]] * 2 + no_ * 7 and beside("i2", FRONT, "pvdf", ION) == beside("i2", BACK, ION, "cell") == [], "함께 적는 말 ②: 짝에서는 –COO⁻ 쪽이 덜 유리하다는 말에만 — 앞에 있든 뒤에 있든")
     # ⑫ 토막 짝
     t_ = lambda a, b, p="pvdf", q="paa3rr_h": pair(a, b, p, q); m_ = lambda *a: t_(*a)["말"]; w_ = lambda *a: " ".join(t_(*a)["까닭"])
     chk(m_(Y(-0.3), Y(-0.24)) == FRONT and m_(Y(-0.24), Y(-0.3)) == BACK and "문턱 0.05" in w_(Y(-0.29), Y(-0.24)) and "문턱 0.10" in w_(Y(-0.33), Y(-0.24), "pvdf", "zn_paa3rr_m"), "짝 ①: 결합 에너지의 차 · 전하가 같으면 0.05 · 다르면 0.10")
@@ -1252,6 +1260,7 @@ def selftest():
     chk(len(j["토막"]) == 10 and len(j["짝"]) == 20 and near(g["i3", "zn_paa3rr_m"]["결합"]["E"], -0.5) and near(g["i2", "pvdf"]["결합"]["E"], -0.2) and near(j["사슬_둘"]["둘이_감쌀_때 (2 L + I₃⁻)"], -0.9) and near(j["사슬_둘"]["둘째_사슬을_더할_때"], -0.6) and json.dumps(j, ensure_ascii=False) and j["말"].count("접촉이") == 2 and NONE + " 1" in j["말"], "모으기: 토막 다섯 × 요오드종 둘 · 짝 스물 · 사슬 둘의 두 식 · 한 줄 요약")
     chk("PAA –COO⁻ (-2)" in s_ and "PAA –COO⁻·Zn²⁺ (+1)" in s_ and "이완한 구조 3 개: 남은 것 0 · 떨어진 것 3" in s_ and NONE in s_ and SKIP in s_ and "G 가 똑같은 다른 구조 — cell: B7" in s_ and "견줘도 된다" in s_ and "I₃⁻: PVDF ↔ PAA –COOH" in s_ and "판정하지 않는다" in s_ and "문헌의 흡착 에너지와 한 축에 놓지 않는다" in s_, "화면: 떨어진 종은 센 수로 적고 · G 가 똑같은 다른 구조를 알리고 · 못 쓰는 말을 적는다")
     chk(g["i3", "paa3rr_h"]["표지"] == g["i2", "paa3rr_h"]["표지"] == ["paa3rr_h"] and sum(bool(x["표지"]) for x in j["토막"]) == 2 and sum(bool(x["표지"]) for x in j["짝"]) == 8 and s_.count("⚑ paa3rr_h") == 2 and [x["말"] for x in judge(full)["토막"]] == [x["말"] for x in j["토막"]], "표지: '더 낮은 꼴이 남아 있을 수 있다' 가 그 종이 든 줄과 짝에 다 따라가고, 말은 바꾸지 않는다 (규칙 8)")
+    kb_ = lambda q: {(t["X"], t.get("토막") or (t["앞"], t["뒤"])) for t in q["토막"] + q["짝"] if t["함께_적는_말"] == [TOUCH]}; bad_ = toy(i3_paa3rr_m={"e": 0.33, "g": 0.57}); chk(kb_(j) == {("i3", ("paa3rr_h", ION)), ("i3", (ION, "zn_paa3rr_m")), ("i3", (ION, "cell"))} and s_.count(TOUCH) == 3 and kb_(bad_) == {("i3", ION), ("i3", ("pvdf", ION)), ("i3", ("paa3rr_h", ION)), ("i3", (ION, "zn_paa3rr_m")), ("i3", (ION, "cell"))} and "\n".join(show(bad_)).count(TOUCH) == 5 and kb_(toy(gone=("i3_paa3rr_m",))) == kb_(toy(i3_paa3rr_m={"e": -1.2, "g": -0.9})) == set() and all(t["함께_적는_말"] in ([], [TOUCH]) for t in bad_["토막"] + bad_["짝"]), "함께 적는 말 ③: 판독의 줄과 화면에 그대로 나온다 · 떨어졌거나 그쪽이 더 유리하면 붙지 않는다")
     rk = lambda n, a, b, **k: lower([("zn_step6b_2027_01_01", [rec(n, rank=(a, b), **k)], {})], {"schema": "zn_shortlist/v1", "세트": {"zn_step6b_2027_01_01": [{"종": n, "합쳐서": 0.0, "표시": ""}]}}, {"표지": {Q.LOWER: {}}}, {"표지": {Q.LOWER: {}}}).get(n, "")
     said = P.load(os.path.join(P.REPO, "db", "properties", "zn_step6_iodine_prereg_2026_12_28.json"))["추가_기록_2026_12_30_I2_종의_점수를_고른_결과"]
     chk(rk("i3_cell", 1, 12) == "" and "A 13 등 · B 2 등" in rk("i3_cell", 13, 2) and "B — 등" in rk("i2_pvdf", 3, None) and "0.077 eV" in rk("i2_paa3rr_h", 1, 2) and "등 안에" not in rk("i2_paa3rr_h", 1, 2), "점수의 확인: 두 묶음 다 12 등 안일 때만 제 일을 한 것 · 점수를 고를 때 놓친 종은 등수가 좋아도 적는다")

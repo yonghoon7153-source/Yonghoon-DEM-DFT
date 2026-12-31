@@ -22412,6 +22412,199 @@
         "근거_발화": "사용자 2026-12-31 19:56 KST *'권고대로해'* — 본 세션의 물음 '소듐 카드의 다섯 칸(개정 1)과 아연의 기준값(더 낮은 쪽)을 둘 다 권고대로 확정할까요?' (12-31 19:45 KST) 에 답했다",
         "decision_digest": "sha256:8e8a99627824c7642546c0c33cd07d290401d9a740e0adfaaaa4788c5e8b8b3c"
       }
+    },
+    {
+      "id": "D-2026-12-30-sib-reduction-order-amend2",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "sib.reduction_order.carbonates_and_salt",
+      "slot": "sib_reduction_order_amend2_reference_check_per_quantity",
+      "amends": [
+        "D-2026-12-30-sib-reduction-order",
+        "D-2026-12-30-sib-reduction-order-amend1"
+      ],
+      "applies_to": {
+        "systems": [
+          "[Na(X)]⁺ · [Na(X)(EC)₃]⁺ (X = EC · PC · FEC · VC · DMC · EMC) · [Na₂PF₆]⁺ · [Li(EC)]⁺ · [Li(FEC)]⁺"
+        ],
+        "tasks": [
+          "reduction_onset_difference",
+          "bond_cleavage_barrier",
+          "reduction_products"
+        ],
+        "methods": [
+          "orca-6.1.1-wb97x-d4-def2svpd-cpcm-opt-freq",
+          "orca-6.1.1-wb97x-v-and-m06-2x-d3-def2tzvppd-cpcm",
+          "orca-6.1.1-dlpno-ccsd(t)-mp2-cbs-gas"
+        ],
+        "use_cases": [
+          "exploratory"
+        ]
+      },
+      "title": "SIB (1저자 = 진홍 · 계산 쪽 결정 = 사용자) — 소듐 카드의 개정 2 (결과를 열기 전): 기준 계산과의 확인을 재는 양마다 따로 본다",
+      "statement": "기준 계산 (기체 · DLPNO-CCSD(T)) 과 맞대는 짝은 닫힌 꼴 셋과 고비 셋이다. 개정 1 은 여섯이 다 맞아야 전위도 장벽도 말하게 했다. 이제 전자를 받는 전위 E₁ 은 닫힌 꼴의 짝 셋만 보고, 끊기는 장벽 B 와 조건부 점수는 여섯을 다 본다. 한계 0.10 eV · 기준 분자 넷 (0.08 V) · Li⁺ 의 대조 · 방법 하나만 남으면 순서를 말하지 않는다는 규칙은 그대로다.",
+      "rationale": "전위는 닫힌 꼴과 받기 전 꼴의 차라 고비가 식에 들어가지 않는다. 고비의 확인이 어긋나거나 빠져도 전위가 틀렸다는 뜻이 아니다. 두 검토가 갈린 칸이라 (agy ⚑보조 = 나누라 · Codex = 공통 확인은 그대로, 바꾸려면 결과 전에) 사용자가 정했다.",
+      "decision_state": "active",
+      "status": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "1 단계와 보충 세트는 돌고 있고 하나도 안 올라왔다. 값을 열지 않았다.",
+      "card": "db/properties/sib_reduction_order_estimand_2026_12_30.json",
+      "card_sha256": "d6759e3386863492be05c2fa1cbc18a9b9da25cbe54628d3002a55aef72db1ca",
+      "record": "kb/reviews/claude_HG_reconcile_sib_stage1_reader_2027_01_01.md",
+      "depends_on": [
+        "D-2026-12-30-sib-reduction-order",
+        "D-2026-12-30-sib-reduction-order-amend1"
+      ],
+      "supersedes": [],
+      "machine": {
+        "reference_pairs": {
+          "E1": [
+            "b"
+          ],
+          "B": [
+            "b",
+            "t"
+          ],
+          "score": [
+            "b",
+            "t"
+          ]
+        },
+        "limit_eV": 0.1
+      },
+      "evidence": [
+        "kb/reviews/claude_HG_reconcile_sib_stage1_reader_2027_01_01.md",
+        "kb/reviews/codex_HG_reply_sib_stage1_reader_2027_01_01.md",
+        "kb/reviews/agy_HG_reply_sib_stage1_reader_2027_01_01.md",
+        "kb/reviews/claude_HG_checks_2027_01_01/README.md"
+      ],
+      "reopen_criteria": [
+        "값을 본 뒤에 이 칸을 바꾸는 것은 재개 사유가 아니다"
+      ],
+      "enforcement": "판독 도구 (tools/sib/red_read.py) 의 GATE 가 이 결정의 machine.reference_pairs 와 같아야 읽는다.",
+      "track": {
+        "name": "SIB",
+        "first_author": "진홍 (실험 · 원고) — 사용자는 계산 담당 · 계산 쪽 결정은 '사용자' 로 적는다"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2027-01-01"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2027-01-01",
+          "state": "proposed",
+          "by": "claude",
+          "note": "반박 HG 의 두 회신이 갈린 칸 (대조표 3 절). 권고 = 따로 본다."
+        },
+        {
+          "at": "2027-01-01",
+          "state": "active",
+          "by": "사용자 (계산 담당 · 1저자 = 진홍)",
+          "note": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다"
+        }
+      ],
+      "_note": "active — 사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다. 카드 원문과 개정 1 은 봉인 그대로 둔다. 이 칸은 이 개정이 앞선다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-31T22:22:05Z",
+        "commit": "58cc7f90bb544f254e0f5f3ff87fb2a28d57ef02",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다",
+        "decision_digest": "sha256:11618e43d1fb53d0737581e45fd06193888c56264eeab96b180aa7dc380e64ac"
+      }
+    },
+    {
+      "id": "D-2026-12-28-cascade-neutral-recalc-claims-amend1",
+      "schema_version": 2,
+      "kind": "amendment",
+      "scope": "cascade.dopant_screening.neutral_recalc",
+      "slot": "cascade_neutral_recalc_claims_amend1_undoped_comparison_in_main_text",
+      "amends": [
+        "D-2026-12-28-cascade-neutral-recalc-claims"
+      ],
+      "applies_to": {
+        "systems": [
+          "lpscl_dopant_designs"
+        ],
+        "tasks": [
+          "interface_decomposition_screening"
+        ],
+        "methods": [
+          "mp_interfacial_reactivity"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "논문 2 의 재계산 — 말의 범위 개정 1: 안 넣은 전해질과 견준 수를 본문에 싣는다. 금속을 세는 자리 둘 (다 Li 자리 · 다 P 자리) 을 늘 나란히 적는다",
+      "statement": "12-31 의 ② (산화물 전체의 수는 SI 에만) 를 고친다. 안 넣은 전해질과 견준 결과를 본문에 싣는다. 금속을 다 Li 자리로 센 수와 다 P 자리로 센 수를 늘 나란히 적고, 하나만 떼어 쓰지 않는다. 우리 표의 자리로 센 15/36 은 그대로 SI 에만 둔다. 스물아홉 짝이 스물아홉 번의 따로 된 확인이 아니라는 것도 본문에 적는다. ① · ③ · ④ 와 쓸 문장 A – E 는 그대로다.",
+      "rules_text": "본문에 더하는 문장 둘 (이대로만).\n\n| 문장 | 영어 | 뜻 |\n|---|---|---|\n| F | *Compared with the undoped electrolyte, the result depends on how the added metal is counted. At Li metal, the driving force decreases for 5 of 36 oxides when the metal is assigned to the Li site and for all 36 when it is assigned to the P site. At the charged cathode, the counts are 30 and 36.* | 안 넣은 것과 견준 답은 금속을 어느 자리로 세느냐에 달렸다 |\n| G | *For 26 of the 29 pairs fixed before the calculation, the equilibrium assemblages before contact differ only by the exchange of Li₃PS₄ for Li₃PO₄. The pairs are therefore not 29 independent observations.* | 스물아홉 짝은 거의 같은 교환이라 따로 된 확인이 아니다 |\n\n세는 법: 조성마다 평형 상으로 센 반응의 크기 (혼합물의 원자당) 를 안 넣은 전해질의 것과 견줘 작아진 산화물의 수. 자료 = `db/raw/cascade_neutral_recalc_2026_12_28/values.json` (12-28 에 이미 센 값 · 새 계산 없음). 짝 스물아홉만 세면 Li 자리에서 양극 24 · Li 금속 2, P 자리에서 29 · 29 다.",
+      "rationale": "12-31 에 SI 로 뺀 까닭은 수가 세는 법에 따라 5 · 15 · 36 으로 달라져서였다. 자리 둘을 나란히 보이면 달라진다는 것 자체가 결과가 되고, 하나를 골라 쓰는 위험이 없다. 논문의 이야기를 본 반박의 두 회신도 본문에 싣는 쪽이다.",
+      "decision_state": "active",
+      "status": "active",
+      "record_kind": "amendment",
+      "results_seen": true,
+      "results_seen_note": "값은 하나도 바뀌지 않는다. 12-28 에 센 값을 본문에 어떻게 싣느냐만 정한다.",
+      "card": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+      "card_sha256": "08b3d934d5b86591465c69c3367b2a894b2d076fba27976ebd594f07cb8debaf",
+      "record": "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+      "depends_on": [
+        "D-2026-12-28-cascade-neutral-recalc",
+        "D-2026-12-28-cascade-neutral-recalc-claims"
+      ],
+      "supersedes": [],
+      "evidence": [
+        "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+        "kb/reviews/claude_HE_reconcile_cascade_neutral_recalc_claims_2026_12_31.md",
+        "db/raw/cascade_neutral_recalc_2026_12_28/values.json"
+      ],
+      "reopen_criteria": [
+        "금속 자리 계산의 Zn · Ge 가 끝나 자리를 정할 수 있게 된다 (그때는 정한 자리로 센 수를 더할지 다시 정한다)"
+      ],
+      "enforcement": "논문 2 의 글에서 안 넣은 전해질과 견준 수를 쓰는 곳마다 자리 둘의 수가 같은 문장이나 같은 그림에 있어야 한다.",
+      "track": {
+        "name": "cascade",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2027-01-01"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2027-01-01",
+          "state": "proposed",
+          "by": "claude",
+          "note": "논문의 이야기 줄기 4판 (비공개 · 저장소에 글 없음) 과 함께 여쭈었다."
+        },
+        {
+          "at": "2027-01-01",
+          "state": "active",
+          "by": "사용자 (1저자)",
+          "note": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다. 물음과 함께 보인 것: 안 넣은 것과 견준 그림을 본문에 싣는다는 것 · 12-31 에는 SI 에만 두기로 했었다는 것."
+        }
+      ],
+      "_note": "active — 사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-31T22:22:05Z",
+        "commit": "58cc7f90bb544f254e0f5f3ff87fb2a28d57ef02",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다",
+        "decision_digest": "sha256:29a1e6cc9dfac2ae6987e6195393e74170617337791f564e7ec1dff10a37fc9b"
+      }
     }
   ]
 }
