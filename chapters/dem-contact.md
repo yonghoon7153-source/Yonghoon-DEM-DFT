@@ -1,12 +1,12 @@
 # 접촉역학과 소성
 
-전극 미세구조 · 공정 · 장 `dem-contact` · 논문 106편 · 읽기 카드 105편
+전극 미세구조 · 공정 · 장 `dem-contact` · 논문 106편 · 읽기 카드 106편
 
 > 탄소성 접촉 모형, 점착, 분말 치밀화 이론.
 
 ## 장 서문 — 접촉 하나의 소성 법칙은 이웃 접촉이 간섭하는 고밀도에서 어긋난다
 
-*읽기 카드 105편을 엮어 쓴 글 · 항목 30개 중 29개 검증 통과 · 2026-12-28*
+*읽기 카드 106편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-31*
 
 입자 둘이 닿고 눌리고 떨어지는 법칙만으로 분말층이 치밀해지는 과정을 설명할 수 있는지가 이 장의 물음이다. [근거: Thornton · Ning 1998 (`thorntonning1998_adhesive_elastoplastic_contact`); Luding 2008 (`luding2008_cohesive_frictional_contact_models`); Arzt 1982 (`arzt1982_particle_coordination_densification_spheres`); Castellanos 2005 (`castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review`)]
 
@@ -28,9 +28,9 @@
 
 ### DEM이 어긋나는 곳
 
-독립 접촉 DEM이 조밀한 입자층에서 힘을 모자라게 내는지 남게 내는지는 논문마다 다르다. Brodu et al. 2015의 하이드로겔 압축에서는 접촉 독립 모형이 최대 압축 판 힘의 43 %만 냈고, Giannis et al. 2021의 그림에서도 고전 DEM은 실험보다 낮았다. Procopio · Zavaliangos 2005에서는 반대로 원판마다 유한요소로 푼 쪽이 접촉식 DEM보다 낮은 응력으로 같은 상대밀도에 이르렀다. 앞의 두 편에는 소성이 없고, 뒤의 탄소성 원판에서는 재배열과 접촉 자리의 이동이 응력을 낮췄다. 검토 측은 Procopio · Zavaliangos 2005가 견준 두 계산이 처음 밀도, 탄성, 마찰, 경계까지 함께 달라 방향만 말할 수 있다고 본다. [근거: Brodu et al. 2015 (`brodu2015_multiple_contact_dem_dense_granular`); Giannis et al. 2021 (`giannis2021_stress_based_multicontact_dem`); Procopio · Zavaliangos 2005 (`procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density`)]
+독립 접촉 DEM이 조밀한 입자층에서 힘을 모자라게 내는지 남게 내는지는 논문마다 다르다. Brodu et al. 2015의 하이드로겔 압축에서는 접촉 독립 모형이 최대 압축 판 힘의 43 %만 냈고, Giannis et al. 2021의 그림에서도 고전 DEM은 실험보다 낮았다. Procopio · Zavaliangos 2005에서는 반대로 원판마다 유한요소로 푼 쪽이 접촉식 DEM보다 낮은 응력으로 같은 상대밀도에 이르렀다. 앞의 두 편에는 소성이 없고, 뒤의 탄소성 원판에서는 재배열과 접촉 자리의 이동이 응력을 낮췄지만, 검토 측은 견준 두 계산이 처음 밀도, 탄성, 마찰, 경계까지 함께 달라 방향만 말할 수 있다고 본다. 변형 입자 DEM을 정리한 총설 Feng 2026은 누르는 힘이 맞아도 옆으로 퍼지는 양이 맞는지는 거의 알 수 없고, 처음 모양을 그대로 둔 독립 접촉식은 새 이웃에 언제 닿는지를 말해 주지 않는다고 적었다. [근거: Brodu et al. 2015 (`brodu2015_multiple_contact_dem_dense_granular`); Giannis et al. 2021 (`giannis2021_stress_based_multicontact_dem`); Procopio · Zavaliangos 2005 (`procopio2005_mpfem_2d_multiaxial_compaction_loose_to_high_density`); Feng 2026 (`feng2026_deformable_particle_dem_critical_review_kinematic_classification`)]
 
-입자 강성을 낮추는 관행이 결과를 바꾸는지는 무엇을 재느냐에 달려 있다. Lommen et al. 2014에서는 평균 법선 겹침이 반지름의 0.3 % 안쪽이면 안식각이 크게 바뀌지 않았지만, 벌크 강성은 입자 강성을 따라 바뀌었다. Paulick et al. 2015의 리뷰는 구속 압축에서 강성을 낮춰 벌크계수를 맞출 수 있으나 힘사슬과 수직력 분포가 달라진다고 적었다. 우리 DEM은 고체전해질 영률을 24 GPa에서 1.35 GPa로 낮춰 압밀 기공에 맞췄으므로, 이 값은 물성이 아니라 보정 손잡이다. Varkey et al. 2026은 같은 고밀도 문제를 다중접촉 구속항으로 다뤄 halide 분리막과 양극의 압밀 두께를 실험과 1 % 안쪽으로 맞췄다. [근거: Lommen et al. 2014 (`lommen2014_dem_speedup_contact_stiffness_reduction_bulk_behavior`); Paulick et al. 2015 (`paulick2015_elastic_particle_properties_dem_review`); Chung · Ooi 2008 (`chung2008_dem_parameters_bulk_behaviour_confined_compression`); Morrissey 2013 (`morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis`); Varkey et al. 2026 (`varkey2026_multicontact_elastoplastic_dem`)]
+입자 강성을 낮추는 관행이 결과를 바꾸는지는 무엇을 재느냐에 달려 있다. Lommen et al. 2014에서는 평균 법선 겹침이 반지름의 0.3 % 안쪽이면 안식각이 크게 바뀌지 않았지만, 벌크 강성은 입자 강성을 따라 바뀌었다. Paulick et al. 2015의 리뷰는 구속 압축에서 강성을 낮춰 벌크계수를 맞출 수 있으나 힘사슬과 수직력 분포가 달라진다고 적었다. 우리 DEM은 고체전해질 영률을 24 GPa에서 1.35 GPa로 낮춰 압밀 기공에 맞췄으므로 이 값은 물성이 아니라 보정 손잡이이고, 검토 측은 이렇게 맞춘 강성이 새 이웃이 옳은 밀도에서 생겼다는 근거도 아니라고 본다. Varkey et al. 2026은 같은 고밀도 문제를 다중접촉 구속항으로 다뤄 halide 분리막과 양극의 압밀 두께를 실험과 1 % 안쪽으로 맞췄다. [근거: Lommen et al. 2014 (`lommen2014_dem_speedup_contact_stiffness_reduction_bulk_behavior`); Paulick et al. 2015 (`paulick2015_elastic_particle_properties_dem_review`); Chung · Ooi 2008 (`chung2008_dem_parameters_bulk_behaviour_confined_compression`); Morrissey 2013 (`morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis`); Varkey et al. 2026 (`varkey2026_multicontact_elastoplastic_dem`); Feng 2026 (`feng2026_deformable_particle_dem_critical_review_kinematic_classification`)]
 
 ### 점착력은 무엇이 정하나
 
@@ -70,6 +70,7 @@
 2. Harthong et al. 2012 (`harthong2012_contact_impingement_elastic_plastic_spheres_high_density_dem_mpfem`) — 접촉 하나의 힘과 평균 벽 응력이 서로 다른 밀도에서 어긋나는 것을 보여, 압밀 곡선이 맞는다는 말의 한계를 알려 준다.
 3. Castellanos 2005 (`castellanos2005_interparticle_forces_bulk_behaviour_dry_fine_powders_review`) — 입자 하나를 떼는 힘에서 가루층의 압밀까지 한 총설로 이어 주어, 점착을 다룬 다른 논문을 읽을 틀이 된다.
 4. Var et al. 2026 (`var2026_sulfide_se_mechanical_properties_local_indentation_pellet`) — 황화물 입자에서 잰 값을 완전 소성 압밀식에 넣어, 앞의 이론이 전해질에서 어긋나는 크기를 보여 준다.
+5. Feng 2026 (`feng2026_deformable_particle_dem_critical_review_kinematic_classification`) — DEM에서 입자의 변형을 다루는 방법을 세 무리로 나누어, 접촉마다 따로 셈하는 힘 법칙이 무엇을 놓치는지 한 번에 보게 해 준다.
 
 ## 이 장의 논문 (106편)
 
@@ -174,7 +175,7 @@
 | `kim2025_halogen_rich_argyrodite_42_compositions_elastic_modulus_map` | Kim et al. 2025 | Comprehensive Analysis of Halogen-Rich Argyrodite Sulfides from a Multi-Level Perspective: Li-Ion Conduction and Elastic Modulus | 열처리 가루 펠릿의 초음파 E는 14.77–21.59 GPa다. Br 없는 조성은 Cl을 늘려도 거의 같고, Br이 섞이면 낮아진다. |
 | `lee2025_heckel_argyrodite_powder_densification_nanoindentation` | Lee et al. 2025 | Characterization of densification behavior and mechanical properties of solid electrolyte powders for all solid-state batteries | 펀치 탄성을 뺀 다이 압축 Heckel 곡선의 단계 II 기울기 K가 나노압입 H/E와 같은 소성 순위를 준다. |
 | `zunker2025_dem_large_deformation_compaction` | Zunker et al. 2025 | Experimentally validated DEM for large deformation powder compaction: Mechanically-derived contact model and screening of non-physical contacts | MDR 접촉모델을 다체로 확장한 LAMMPS DEM이 MPFEM과 정제 실험의 축응력, 반경응력, 잔류 반경응력을 재현했다. |
-| `guo2026_se_particle_size_cam_fraction_coupling_ncm90_lammps_packing` | Guo et al. 2026 | Particle Size and Composition Coupling Determine the Interfacial Stability in Sulfide All-Solid-State Battery Composite Cathodes | (카드 없음) |
+| `feng2026_deformable_particle_dem_critical_review_kinematic_classification` | Feng 2026 | Modelling deformable particles in the discrete element method: A critical review and perspectives | 변형 입자를 다루는 DEM이 누르는 힘을 맞혀도 옆으로 퍼지는 양까지 맞는지는 거의 알 수 없어, 새 이웃에 닿는 때를 재는 시험을 내놓았다. |
 | `palmer2026_soft_oxyhalide_garnet_hetero_electrolyte_contact_low_pressure_reservoir_free` | Palmer et al. 2026 | Conformal hetero-electrolyte interface between soft oxyhalides and garnet enables low-pressure lithium-reservoir-free solid-state batteries | 세 옥시할라이드 가운데 가장 무른 재료는 이온전도도가 가장 낮았지만 가넷과의 계면 저항도 가장 낮았다. |
 | `thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography` | Thompson et al. 2026 | High Pressure Densification Investigation of Li₃PS₄ and Li₆PS₅Cl Solid Electrolytes using Combine X‐Ray Diffraction, X‐Ray Absorption Tomography and Ionic Measurement | LPSCl은 GPa 압력에서 두 단계로 치밀해지고, 감압 때 격자는 돌아오지만 선폭과 전도도 변화는 남는다. |
 | `tovar2026_cold_spray_cathode_composite_dem_plastic_elastic_bond` | Gallegos Tovar et al. 2026 | Cold spray deposition of cathode composites modeled via a DEM plastic–elastic bond framework | 결합구 DEM에서 NMC622 복합 입자가 붙느냐는 기판의 소성 흡수, 주로 항복응력이 정하고 실험과는 서열로만 맞는다. |

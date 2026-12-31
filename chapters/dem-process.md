@@ -1,12 +1,12 @@
 # 전극 공정
 
-전극 미세구조 · 공정 · 장 `dem-process` · 논문 156편 · 읽기 카드 155편
+전극 미세구조 · 공정 · 장 `dem-process` · 논문 157편 · 읽기 카드 157편
 
 > 혼합, 캘린더링, 가압, 건식 전극 제조.
 
 ## 장 서문 — 조성이 같아도 섞고 누르는 방법이 전극의 전도와 용량을 가른다
 
-*읽기 카드 155편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-30*
+*읽기 카드 157편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-31*
 
 재료와 조성이 같을 때 섞고 누르고 막으로 만드는 방법이 전극을 어떻게 바꾸는지가 공통된 물음이다. [근거: Kim et al. 2013 (`kim2013_mixing_method_dry_wet_ball_mixer_lco_li2s_p2s5_composite_cathode`); Tao et al. 2023 (`tao2023_dry_mixing_degree_ptfe_fiberization_dry_nmc622_cathode`); Ben Hadj Ali et al. 2026 (`benhadjali2026_wip_vs_cup_pressing_assb_cathode_dem`)]
 
@@ -18,7 +18,7 @@ Puls et al. 2024에서는 같은 재료를 받은 스물한 연구 그룹이 만
 
 점착이 분리를 줄일지 키울지는 어느 쌍이 더 세게 붙느냐에 달려 있다. Li · McCarthy 2003은 다른 종 쌍의 Bond 수(점착력을 무게로 나눈 비)가 같은 종 쌍보다 크면 분리가 준다는 규칙을 세웠고, Li · McCarthy 2005는 젖은 구슬 열한 쌍의 실험에서 그 부호를 모두 맞혔다. Figueroa et al. 2009는 같은 꼴의 판정을 반데르발스 점착에서 유도했지만, 이산요소법(DEM)으로만 확인했고 정확하다고 한 범위도 크기비 0.5 초과에 한정된다. 두 입자가 색만 다른 Liu et al. 2013의 계산에서는 점착이 혼합을 대체로 늦췄고, 판으로 누르며 옆으로 끈 Yoshitomi et al. 2026의 계산에서는 전단이 나눠 깐 입자를 섞지도, 점착이 센 SE 덩어리를 충분히 깨지도 못했다. 우리 믹서 DEM의 고체전해질(SE)과 활물질(AM_P)은 크기비가 0.111로, Li · McCarthy 2005가 검증한 하한 0.25 밖에 있다. [근거: Li · McCarthy 2003 (`li2003_cohesive_mixing_segregation_pairwise_bond_hierarchy`); Li · McCarthy 2005 (`li2005_cohesive_mixing_phase_diagrams_bond_ratio_dem_validation`); Figueroa et al. 2009 (`figueroa2009_vdw_adhesion_mixing_segregation_bond_number_phase_diagram`); Liu et al. 2013 (`liu2013_wet_cohesive_particles_transverse_mixing_rotating_drum_circulation_period`); Yoshitomi et al. 2026 (`yoshitomi2026_dem_compression_shear_bimodal_se_agglomerate_disintegration`)]
 
-Thiel et al. 1981이 적었듯이, 고르게 섞였는지와 입자끼리 붙었는지는 서로 다른 문제다. Hersey 1975는 미분이 큰 입자 표면에 붙어 같은 단위체를 이루면 무작위 혼합물보다 균질한 경우가 흔하다고 보았다. Egermann 1980의 통계 계산에서는 미분이 무작위로 붙으면 균질도가 무작위 혼합과 같았다. 약물과 운반체를 같은 질량으로 섞은 Begat et al. 2004에서는 운반체에 더 세게 붙는 약물의 함량 상대표준편차(RSD)가 4.2 %였고, 자기끼리 뭉치는 약물은 28.1 %였다. 약물을 1.5 % w/w만 넣은 Jones et al. 2008에서는 약물과 담체를 네 종씩 바꿔도 함량 균일도가 응집과 접착의 비를 따르지 않았다. [근거: W. J. Thiel 외 1981 (`thiel1981_comment_ordered_random_mixture_nomenclature`); J.A. Hersey 1975 (`hersey1975_ordered_mixing_concept`); H. Egermann 1980 (`egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity`); Begat · Morton · Staniforth · Price 2004 (`begat2004_cohesive_adhesive_balance_partII_fine_particle_delivery`); Jones et al. 2008 (`jones2008_cohesive_adhesive_balance_carrier_dpi_performance_slightly_cohesive_optimum`)]
+Thiel et al. 1981이 적었듯이, 고르게 섞였는지와 입자끼리 붙었는지는 서로 다른 문제다. Hersey 1975는 미분이 큰 입자 표면에 붙어 같은 단위체를 이루면 무작위 혼합물보다 균질한 경우가 흔하다고 보았지만, Egermann 1980의 통계 계산에서는 미분이 무작위로 붙으면 균질도가 무작위 혼합과 같았다. 크기가 여럿인 자당 결정에 미분을 섞고 체로 가른 Yip · Hersey 1976에서는 남은 미분의 양이 결정의 겉넓이를 거의 따라갔지만, 검토 측은 무작위로 붙어도 구간의 평균은 그렇게 나온다고 본다. 약물과 운반체를 같은 질량으로 섞은 Begat et al. 2004에서는 운반체에 더 세게 붙는 약물의 함량 상대표준편차(RSD)가 4.2 %였고, 자기끼리 뭉치는 약물은 28.1 %였다. 약물을 1.5 % w/w만 넣은 Jones et al. 2008에서는 약물과 담체를 네 종씩 바꿔도 함량 균일도가 응집과 접착의 비를 따르지 않았다. [근거: W. J. Thiel 외 1981 (`thiel1981_comment_ordered_random_mixture_nomenclature`); J.A. Hersey 1975 (`hersey1975_ordered_mixing_concept`); H. Egermann 1980 (`egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity`); Yip · Hersey 1976 (`yip1976_ordered_powder_mixing_constant_fine_weight_per_surface_area`); Begat · Morton · Staniforth · Price 2004 (`begat2004_cohesive_adhesive_balance_partII_fine_particle_delivery`); Jones et al. 2008 (`jones2008_cohesive_adhesive_balance_carrier_dpi_performance_slightly_cohesive_optimum`)]
 
 ### 섞는 방법과 전도 경로
 
@@ -36,7 +36,7 @@ Thiel et al. 1981이 적었듯이, 고르게 섞였는지와 입자끼리 붙었
 
 Li₆PS₅Cl 펠릿의 전도도는 성형압만이 아니라 가압 온도로도 크게 달라진다. Doux et al. 2020에서는 성형압을 올릴수록 전도도가 올랐지만 높은 압력에서는 그 폭이 줄었고, Wang et al. 2024에서는 가압 온도를 올리자 밀도와 함께 전도도가 0.66에서 3.56 mS cm⁻¹로 올랐다. Larson et al. 2025에서는 열간 펠릿과 냉간 펠릿의 상대밀도가 거의 같은데도 열간 펠릿만 작동압에 둔감했다. 뒤의 두 논문은 상대밀도의 분모로 각각 1.64 g cm⁻³와 1.83 g/cm³를 썼고, 검토 측은 앞 값에는 근거가 없고 뒤 값은 근거가 맞지 않는다고 본다. 고무 바인더가 든 두 층 시트를 누른 Agrawal et al. 2026에서도 검토 측 셈으로는 100–300 MPa에서 등방이냐 단축이냐보다 온도가 밀도를 더 크게 움직였고, 원문은 그 까닭을 주로 바인더가 물러지는 데서 찾았다. [근거: Doux et al. 2020 (`doux2020_pressure_effects_sulfide_se_jmca`); Wang et al. 2024 (`wang2024_hot_pressed_lpscl_pressure_invariant_conductivity`); Larson et al. 2025 (`larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity`); Agrawal et al. 2026 (`agrawal2026_uniaxial_vs_isostatic_pressing_nmc811_lpscl_bilayer_densification`)]
 
-압력을 뺀 뒤 얼마나 되돌아오는지는 바인더에 크게 걸리지만, 그 방향은 논문마다 다르다. Kutsch et al. 2026의 Li₆PS₅Cl 시트는 바인더가 많을수록 전도도를 더 잃어, 누른 채 잰 값보다 16–66 % 낮아졌다. Meyer et al. 2026의 흑연 건식 시트도 PTFE가 많고 롤이 찰수록 두께가 더 되튀었다. Diener et al. 2022의 NMC622 양극에서는 반대로 PVDF가 많을수록 되돌아옴이 작았다. 세 연구는 압력을 뺀 뒤의 전도도, 한 시간쯤 뒤의 두께, 하중 중의 롤 간극을 각각 재어 크기를 나란히 놓을 수 없다. [근거: Kutsch et al. 2026 (`kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure`); Meyer et al. 2026 (`meyer2026_ptfe_dry_graphite_electrode_springback_viscoelastic_calendering`); Diener et al. 2022 (`diener2022_roll_gap_springback_calendering`)]
+압력을 뺀 뒤 얼마나 되돌아오는지는 바인더에 크게 걸리지만, 그 방향은 논문마다 다르다. Kutsch et al. 2026의 Li₆PS₅Cl 시트는 바인더가 많을수록 전도도를 더 잃어 누른 채 잰 값보다 16–66 % 낮아졌고, Meyer et al. 2026의 흑연 건식 시트도 PTFE가 많고 롤이 찰수록 두께가 더 되튀었다. Diener et al. 2022의 NMC622 양극에서는 반대로 PVDF가 많을수록 되돌아옴이 작았다. 세 연구는 압력을 뺀 뒤의 전도도, 한 시간쯤 뒤의 두께, 하중 중의 롤 간극을 각각 재어 크기를 나란히 놓을 수 없다. 실측 롤 간극을 넣은 Schreiner et al. 2023의 DEM은 NMC622 전극의 놓은 뒤 두께를 실험과 평균 ±2.88 μm 차이로 냈지만, 검토 측은 그 되돌아옴이 롤 계산에서 고른 소성비에 크게 기대는 것으로 읽는다. [근거: Kutsch et al. 2026 (`kutsch2026_springback_predensified_sulfide_se_binder_sheets_operation_pressure`); Meyer et al. 2026 (`meyer2026_ptfe_dry_graphite_electrode_springback_viscoelastic_calendering`); Diener et al. 2022 (`diener2022_roll_gap_springback_calendering`); Schreiner et al. 2023 (`schreiner2023_dem_roll_section_calendering_nmc622_roll_gap`)]
 
 ### 압연 계산은 얼마나 맞나
 
@@ -72,13 +72,14 @@ Li₆PS₅Cl 펠릿의 전도도는 성형압만이 아니라 가압 온도로�
 4. Stershic et al. 2015 (`stershic2015_fabric_tensor_calendering_nmc_xct_dem`) — 압연 전후의 접촉 방향을 X선 CT와 구 입자 DEM에서 함께 구해 계산이 어디서 어긋나는지 보여 준다.
 5. Li · McCarthy 2005 (`li2005_cohesive_mixing_phase_diagrams_bond_ratio_dem_validation`) — 쌍별 Bond 수의 비로 혼합과 분리를 가르는 규칙을 식, 드럼 실험, DEM으로 함께 확인한다.
 
-## 이 장의 논문 (156편)
+## 이 장의 논문 (157편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
 | `lacey1954_particle_mixing_theory_index` | Lacey 1954 | Developments in the theory of particle mixing | 혼합 상태는 두 기준 분산 사이의 지수 M으로 재되, 대류형 혼합이면 M이 표본 크기에 크게 걸리므로 여러 표본 크기로 분석해야 한다. |
 | `buslik1973_universal_homogeneity_mixing_index` | D. Buslik 1973 | A Proposed Universal Homogeneity and Mixing Index | 무작위 덩어리 모형에서는 작은 시료의 조성 분산이 비슷해도 표준편차 1%p에 필요한 시료 질량으로 편석 크기를 구별할 수 있다. |
 | `hersey1975_ordered_mixing_concept` | J.A. Hersey 1975 | Ordered Mixing: A New Concept in Powder Mixing Practice | 상호작용하는 미분이 운반체 표면에 붙어 같은 단위체를 이루면, 그 혼합물은 흔히 무작위 혼합물보다 더 균질하다. |
+| `yip1976_ordered_powder_mixing_constant_fine_weight_per_surface_area` | Yip · Hersey 1976 | Ordered powder mixing | 크기가 섞인 자당 결정에 살리실산을 1 : 1,000으로 섞어 체로 가르면, 구간마다 남은 살리실산의 평균 양이 결정의 겉넓이를 거의 따라간다. |
 | `egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity` | H. Egermann 1980 | Effects of Adhesion on Mixing Homogeneity — Part I: Ordered Adhesion–Random Adhesion | 점착 자체가 아니라 운반체마다 같은 수의 미분이 붙는 정렬 부착만이 무작위보다 고른 혼합을 만든다. |
 | `egermann1980_suggestions_nomenclature_powder_mixtures` | Egermann 1980 | Suggestions on the Nomenclature of Powder Mixtures | 표본 조성의 산포가 무작위 기준과 같아도 개별 입자 배열에 질서가 남으면 random이 아니라 pseudorandom으로 부르자는 제안이다. |
 | `thiel1981_comment_ordered_random_mixture_nomenclature` | W. J. Thiel 외 1981 | Comments on “Suggestions on the Nomenclature of Powder Mixtures | 미분이 운반 입자에 붙어 섞인 ordered 혼합물이라도 표본 간 조성 차이는 완전 무작위 혼합물보다 클 수 있다. |
@@ -151,7 +152,7 @@ Li₆PS₅Cl 펠릿의 전도도는 성형압만이 아니라 가압 온도로�
 | `lee2023_dry_processed_sse_film_ptfe_fibrillation_bilayer` | Lee et al. 2023 | Physio‐Electrochemically Durable Dry‐Processed Solid‐State Electrolyte Films for All‐Solid‐State Batteries | 압연으로 뽑힌 바인더 섬유는 분리막을 지탱하지만, 음극에서 환원되면 전자가 새는 길이 될 수 있다. |
 | `lippke2023_dem_drying_structure_formation_lib` | Lippke et al. 2023 | Simulation of Structure Formation during Drying of Lithium‐Ion Battery Electrodes using Discrete Element Method | 유체를 네 대리 힘으로 바꾼 DEM은 한 loading에서 보정한 뒤 나머지 세 loading의 건조 두께를 맞췄다 |
 | `nadeem2023_gnn_mixing_index` | Nadeem et al. 2023 | A particle scale mixing measurement method using a generalized nearest neighbor mixing index | Godlieb의 50:50 전용 이웃지표를 임의 조성과 다성분으로 일반화했고, CT로 본 분리 케이스에서 MGMMI와 달리 낮은 값을 냈다. |
-| `schreiner2023_dem_roll_section_calendering_nmc622_roll_gap` | Schreiner et al. 2023 | Simulation of the Calendering Process of NMC‐622 Cathodes for Lithium‐Ion Batteries | (카드 없음) |
+| `schreiner2023_dem_roll_section_calendering_nmc622_roll_gap` | Schreiner et al. 2023 | Simulation of the Calendering Process of NMC‐622 Cathodes for Lithium‐Ion Batteries | 실물 크기 롤 조각을 굴리는 계산에 잰 롤 간극을 넣으면 액체 전지용 NMC622 전극의 누르고 놓은 뒤 두께가 실험과 몇 µm 안에서 맞는다. |
 | `tao2023_dry_mixing_degree_ptfe_fiberization_dry_nmc622_cathode` | Tao et al. 2023 | Unraveling the impact of the degree of dry mixing on dry-processed lithium-ion battery electrodes | 볼밀 30분 혼합 전극이 접착, 전하 전달 저항, 중율 용량에서 가장 좋았고 자립 막 인장만 60분이 가장 높았다. |
 | `xu2023_dem_bonded_particle_fracture_calendering` | Xu et al. 2023 | Computational Model for Predicting Particle Fracture During Electrode Calendering | 1차 구 응집체에 끊어지는 결합을 건 DEM에서 결합은 압력에 비선형으로 끊겼고, 끊긴 결합 약 10 %를 2차 입자 균열 기준으로 추측했다. |
 | `xu2023_realistic_am_shape_cgmd_calendering` | Xu et al. 2023 | Lithium ion battery electrode manufacturing model accounting for 3D realistic shapes of active material particles | 실형상 2차입자 CGMD 모델은 압연 공극률을 실측과 맞췄지만 압력축이 없고 굴곡도 일치는 후처리 인자를 골라 얻은 값이다. |

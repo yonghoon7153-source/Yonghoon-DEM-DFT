@@ -1,12 +1,12 @@
 # 양극 계면과 코팅
 
-전해질 · 계면 · 장 `se-cathode` · 논문 58편 · 읽기 카드 58편
+전해질 · 계면 · 장 `se-cathode` · 논문 60편 · 읽기 카드 60편
 
 > 양극 활물질과 전해질 사이의 반응, 코팅 물질 선정, 고전압 구동.
 
 ## 장 서문 — 코팅은 계면 반응을 줄이지만 그 이득은 두께와 전압에 따라 달라진다
 
-*읽기 카드 58편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
+*읽기 카드 60편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-31*
 
 여기 모인 논문은 주로 황화물 전해질과 산화물 양극이 맞닿은 면에서 무엇이 반응하는지, 어떤 코팅이 이를 막는지, 충전 전압을 어디까지 올릴 수 있는지를 묻는다. [근거: Zhu et al. 2016 (`zhu2016_first_principles_interface_stability_assb`); Banerjee et al. 2019 (`banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd`); Xiao et al. 2019 (`xiao2019_cathode_coating_screening`); Wei et al. 2023 (`wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite`); Son et al. 2025 (`son2025_fivevolt_assb`)]
 
@@ -36,13 +36,13 @@
 
 코팅이 왜 듣는지를 두고 화학 반응, 공간전하층, 코팅의 이온 전도도를 드는 설명이 갈린다. Machida et al. 2012는 황화물과 양극이 반응해 생기는 고저항층을 ZrO₂가 막는다고 풀이했지만, 계면 산물은 확인되지 않았다. 충전한 NCA를 Li₆PS₅Cl과 섞은 Banerjee et al. 2019의 XRD 비교에서는 LiNbO₃가 이 반응을 크게 줄였다. Ohta et al. 2006, Haruyama et al. 2014, Chen et al. 2024는 공간전하층의 억제를 들었는데, 검토 측은 뒤의 두 편이 이 층의 두께와 전위를 재거나 계산하지 않았고 첫 편의 설명도 제안에 머문다고 본다. Ohta et al. 2007은 LiNbO₃가 Li₄Ti₅O₁₂보다 율속이 나은 까닭으로 이온 전도도를 들었지만, 검토 측은 이 까닭도 확인되지 않았다고 본다. [근거: Machida et al. 2012 (`machida2012_zro2_coated_nmc111_amorphous_li3ps4_cycling_impedance`); Banerjee et al. 2019 (`banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd`); Ohta et al. 2006 (`ohta2006_li4ti5o12_buffer_coated_licoo2_thickness_interfacial_resistance_rate`); Haruyama et al. 2014 (`haruyama2014_space_charge_layer_oxide_cathode_sulfide_se`); Chen et al. 2024 (`chen2024_space_charge_layer_ncm_linbo3_lpscl`); Ohta et al. 2007 (`ohta2007_linbo3_coated_licoo2_thickness_interfacial_resistance_rate`)]
 
-전해질이 덜 분해되는 쪽이 늘 더 나은 셀을 내지는 않는다. LiNbO₃를 부분만 덮은 Bong et al. 2023의 시료와 Li₆PS₅Cl을 건식 코팅한 Kang et al. 2025의 NCM811은 무코팅보다 전해질 쪽 반응이 많았는데도 수명이 길었다. 앞 논문은 까닭을 양극 쪽 열화층에서, 뒤 논문은 반응이 고르게 퍼져 SOC가 균일하게 낮아진 데서 찾았다. 할로겐을 늘린 아지로다이트도 산화에는 더 약하지만, Zuo et al. 2023의 정전압 홀드에서는 저항이 더디게 늘었고 Cl/Br 비를 바꾼 Lee et al. 2026의 건식 코팅에서는 셀 성능이 가장 좋았다. 우리 보호율 식은 피복 면적분율만 세는데, Bong et al. 2023은 전해질 분해 억제와 성능이 단조로 이어지지 않을 수 있음을 보인다. [근거: Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Kang et al. 2025 (`kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb`); Zuo et al. 2023 (`zuo2022_chlorination_cathode_interface`); Lee et al. 2026 (`lee2026_mechanical_halogen_argyrodite_drycoating`)]
+전해질이 덜 분해되는 쪽이 늘 더 나은 셀을 내지는 않는다. LiNbO₃를 부분만 덮은 Bong et al. 2023의 시료와 Li₆PS₅Cl을 건식 코팅한 Kang et al. 2025의 NCM811은 무코팅보다 전해질 쪽 반응이 많았는데도 수명이 길었고, 까닭을 앞 논문은 양극 쪽 열화층에서, 뒤 논문은 반응이 고르게 퍼져 SOC가 균일하게 낮아진 데서 찾았다. LiPO₂F₂를 입힌 Park et al. 2025의 NCM622도 첫 충방전에서 더 고르게 반응하고 오래 버텼지만, 원문은 까닭을 계면 분해가 준 데서 찾았고 형성 회차 뒤의 접촉 손실은 코팅 쪽이 더 컸다. 할로겐을 늘린 아지로다이트도 산화에는 더 약하지만, Zuo et al. 2023의 정전압 홀드에서는 저항이 더디게 늘었고 Cl/Br 비를 바꾼 Lee et al. 2026의 건식 코팅에서는 셀 성능이 가장 좋았다. 우리 보호율 식은 피복 면적분율만 세는데, Bong et al. 2023은 전해질 분해 억제와 성능이 단조로 이어지지 않을 수 있음을 보인다. [근거: Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`); Kang et al. 2025 (`kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb`); Park et al. 2025 (`park2025_lidfp_coating_reaction_heterogeneity_digital_twin_ncm622_lpscl`); Zuo et al. 2023 (`zuo2022_chlorination_cathode_interface`); Lee et al. 2026 (`lee2026_mechanical_halogen_argyrodite_drycoating`)]
 
 ### 코팅해도 무엇이 무너지나
 
 코팅을 해도 막지 못하는 열화가 전해질과 양극 양쪽에 남는다. Banerjee et al. 2019의 Li₆PS₅Cl은 LiNbO₃ 코팅이 있어도 첫 충전에서 산화됐고, 산화 신호가 사라진 Qian et al. 2025의 LiPO₂F₂ 코팅 셀에는 탄소 도전재가 없었다. 양극 쪽에서는 Wei et al. 2023의 LiNbO₃ 코팅이 4.2 V(vs Li-In)에서 LiCoO₂ 자체의 비가역 상전이를 막지 못해, 3.9 V에서 가장 크던 이득이 무너졌다. 비정질 LiNb₀.₅Ta₀.₅O₃를 입힌 LiCoO₂를 LGPS와 300회까지 돌린 Zhang et al. 2018에서는 입자 깨짐, 코팅층 안의 Co, 황의 산화가 함께 보였고, 원문은 그 몫을 가르지 않았다. 계산은 이런 층이 Co를 막는다고 보았지만, Ncube et al. 2026은 같은 조성을 2 ns 동안만 돌렸고 Haruyama et al. 2017은 결정질 LiNbO₃를 다뤘다. [근거: Banerjee et al. 2019 (`banerjee2019_nca_lpscl_interface_linbo3_coating_decoupled_reactions_dft_aimd`); Qian et al. 2025 (`qian2025_lipo2f2_coating_stable_cei`); Wei et al. 2023 (`wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite`); Zhang et al. 2018 (`zhang2018_lgps_lco_cathode_interface_degradation_lnto_coating_xps_stem`); Haruyama et al. 2017 (`haruyama2017_cation_mixing_co_diffusion_lco_lps`); Ncube et al. 2026 (`ncube2026_ionic_interdiffusion_lco_lgps_multiscale`)]
 
-무너지는 시점과 자리는 전해질과 충전 상한에 따라 다르고, 대책도 갈린다. Qi et al. 2025의 4.5 V 시험에서 Li₆PS₅Cl 셀은 첫 사이클에 크게 잃었고 Li₂ZrCl₆ 셀은 장기에 무너졌으며, LiZr₂(PO₄)₃ 코팅은 두 셀을 모두 회복시켰다. Merola et al. 2026에서는 황화물 분리막과 할라이드 복합 양극 사이에 할라이드 층을 넣은 셀이 바로 붙인 셀보다 여섯 조합 모두에서 용량을 더 잘 지켰다. Li₆PS₅Cl에 고분자 SBS를 입힌 Lee et al. 2026에서는 유지율의 이득이 Li 기준 4.5 V에서 나타났고 4.3 V에서는 나타나지 않았다. LiNbO₃가 버티지 못하는 5 V급 스피넬 양극 LNMO에서는 Son et al. 2025의 불소계 차폐층 LiCl–4Li₂TiF₆를 입힌 셀이 안정하게 돌았다. [근거: Qi et al. 2025 (`qi2025_high_voltage_limits_halide_sulfide_assb`); Merola et al. 2026 (`merola2026_triple_phase_boundary_sulfide_oxyhalide_dual_electrolyte`); Lee et al. 2026 (`lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm`); Son et al. 2025 (`son2025_fivevolt_assb`)]
+무너지는 시점과 자리는 전해질과 충전 상한에 따라 다르고, 대책도 갈린다. Qi et al. 2025의 4.5 V 시험에서 Li₆PS₅Cl 셀은 첫 사이클에 크게 잃었고 Li₂ZrCl₆ 셀은 장기에 무너졌으며, LiZr₂(PO₄)₃ 코팅은 두 셀을 모두 회복시켰다. Merola et al. 2026에서는 황화물 분리막과 할라이드 복합 양극 사이에 할라이드 층을 넣은 셀이 바로 붙인 셀보다 여섯 조합 모두에서 용량을 더 잘 지켰다. Li₆PS₅Cl에 고분자 SBS를 입힌 Lee et al. 2026에서는 유지율의 이득이 Li 기준 4.5 V에서 나타났고 4.3 V에서는 나타나지 않았으며, LiNbO₃가 버티지 못하는 5 V급 스피넬 양극 LNMO에서는 Son et al. 2025의 불소계 차폐층 LiCl–4Li₂TiF₆를 입힌 셀이 안정하게 돌았다. Truong et al. 2026이 4.1 V(vs In/InLi)로 늙힌 셀에서 에탄올로 회수한 Li₆PS₅Cl은 상온 전도도를 거의 지키고도 새 양극에서 네 시료 가운데 계면 저항이 가장 컸지만, 검토 측은 열화의 몫만 떼어 낼 대조가 없다고 본다. [근거: Qi et al. 2025 (`qi2025_high_voltage_limits_halide_sulfide_assb`); Merola et al. 2026 (`merola2026_triple_phase_boundary_sulfide_oxyhalide_dual_electrolyte`); Lee et al. 2026 (`lee2026_sbs_polymer_coated_lpscl_wet_milling_high_voltage_ncm`); Son et al. 2025 (`son2025_fivevolt_assb`); Truong et al. 2026 (`truong2026_ethanol_direct_recycling_calendar_aged_assb_li6ps5cl`)]
 
 ### 이 장의 값
 
@@ -72,7 +72,7 @@
 4. Bong et al. 2023 (`bong2023_linbo3_thickness_uniformity_ncm523`) — 두께, 전자전도도, 분해산물, 수명을 같은 시료 묶음에서 재어, 코팅의 효과가 한 지표로 읽히지 않는 까닭을 보여 준다.
 5. Wei et al. 2023 (`wei2023_linbo3_coating_cutoff_voltage_lco_argyrodite`) — 코팅 유무와 충전 상한을 함께 바꿔, 코팅으로 막을 수 있는 열화와 막지 못하는 열화를 나눠 보여 준다.
 
-## 이 장의 논문 (58편)
+## 이 장의 논문 (60편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -117,6 +117,7 @@
 | `kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb` | Kang et al. 2025 | High-voltage stability of sulfide-based all-solid-state batteries: benefit of the parasitic reaction | LPSCl 건식 코팅은 고전압 기생반응을 막지 않고 고르게 퍼뜨린다. 그 결과 NCM811의 SOC가 균일하게 낮아져 구조 붕괴가 늦춰진다. |
 | `karanth2025_pil_li_pil_ion_conductive_polymer_coated_nmc82_sulfide_assb` | Karanth et al. 2025 | Multifunctional ion-conductive polymer coatings for high-performance sulfide solid-state batteries with Ni-rich cathodes | 무코팅 양극보다 두 고분자 코팅 모두 용량 유지율이 높았지만, 형성 뒤 첫 방전 용량까지 큰 쪽은 리튬염을 넣은 코팅이었다. |
 | `kim2025_lto_pald_conformal_coating_nca` | Kim et al. 2025 | Effect of a conformal lithium titanate buffer layer deposited via powder atomic layer deposition on the performance of sulfide-based all-solid-state batteries | 분체 ALD로 입힌 비정질 LTO 막은 황화물 산화와 NCA 상전이를 함께 억제한다. 다만 두께가 늘면 초기 용량이 줄어든다. |
+| `park2025_lidfp_coating_reaction_heterogeneity_digital_twin_ncm622_lpscl` | Park et al. 2025 | Interfacial chemistry-driven reaction dynamics and resultant microstructural evolution in lithium-based all-solid-state batteries | LiPO₂F₂ 코팅은 첫 충방전에서 NCM 반응의 흩어짐을 줄였지만, 형성 회차 뒤의 접촉 손실은 코팅 쪽이 더 컸다. |
 | `qi2025_high_voltage_limits_halide_sulfide_assb` | Qi et al. 2025 | Deciphering and overcoming the high-voltage limitations of halide and sulfide-based all-solid-state lithium batteries | 4.5 V에서 LZC 셀은 장기 붕괴, LPSC 셀은 첫 사이클 손실이 크고, LZPO 코팅이 둘 다 개선하지만 DFT 해석은 약하다. |
 | `qian2025_lipo2f2_coating_stable_cei` | Qian et al. 2025 | Engineering Stable Decomposition Products on Cathode Surfaces to Enable High Voltage All‐Solid‐State Batteries | 분해산물이 안정한 LiPO₂F₂를 NCM85에 용액 코팅하면 LiF와 LiPₓOᵧF_z 계면층이 생겨 Li₆PS₅Cl 산화가 억제되고 수명이 는다. |
 | `son2025_fivevolt_assb` | Son et al. 2025 | Five-volt-class high-capacity all-solid-state lithium batteries | LiCl–4Li₂TiF₆ 불소계 차폐층은 황화물, 할라이드, LiNbO₃가 버티지 못하는 5 V급 LNMO 양극을 안정하게 구동시킨다. |
@@ -133,4 +134,5 @@
 | `merola2026_triple_phase_boundary_sulfide_oxyhalide_dual_electrolyte` | Merola et al. 2026 | Triple-phase boundary instability as a key degradation factor in sulfide\|(oxy)halide dual-electrolyte solid-state batteries | 황화물 분리막과 할라이드 복합 양극 사이에 할라이드 층을 넣자 여섯 조합 모두에서 100회째 용량 유지율이 높아졌다. |
 | `ncube2026_ionic_interdiffusion_lco_lgps_multiscale` | Ncube et al. 2026 | Ionic interdiffusion at cathode\|solid-electrolyte interface: A machine learning–assisted multiscale investigation and mitigation strategies | LCO\|LGPS는 상온에서 Co·O가 넘어가 interphase를 만들고, LNTO는 이를 막지만 단단해서 계면 박리를 부른다. |
 | `park2026_ml_framework_stable_interfaces_assb` | Park et al. 2026 | Machine‐Learning Framework for Designing Stable Interfaces in All‐Solid‐State Lithium‐Ion Batteries | 황화물 SE와 산화물 양극은 그대로 붙이면 강하게 반응하고, O 중심 폴리음이온 코팅이 양쪽 반응을 함께 낮춘다. |
+| `truong2026_ethanol_direct_recycling_calendar_aged_assb_li6ps5cl` | Truong et al. 2026 | Influence of solid-state battery degradation on direct recycling of Li₆PS₅Cl: structure, transport, and electrochemical properties | 에탄올로 회수한 Li₆PS₅Cl은 상온 전도도가 거의 지켜지지만, 4.1 V로 늙힌 셀에서 온 것은 양극 계면 저항이 크고 1C 용량이 낮다. |
 | `wang2026_lirich_mn_cathode_solid_state_review` | Wang et al. 2026 | Recent progress and perspectives of lithium-rich manganese-based cathodes for high-energy-density solid-state batteries | LRM의 고용량은 격자산소 활성화에 기대고, 그 산소 화학이 전해질 족마다 다른 열화 경로로 계면을 무너뜨린다고 정리했다. |

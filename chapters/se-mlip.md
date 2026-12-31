@@ -1,12 +1,12 @@
 # 원자간 퍼텐셜(MLIP) 방법론
 
-전해질 · 계면 · 장 `se-mlip` · 논문 33편 · 읽기 카드 33편
+전해질 · 계면 · 장 `se-mlip` · 논문 34편 · 읽기 카드 34편
 
 > 범용 MLIP의 정확도와 적용 범위, 미세조정, 불확실도 추정.
 
 ## 장 서문 — 범용 MLIP의 정적 오차는 수송 물성을 보증하지 않는다
 
-*읽기 카드 33편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-28*
+*읽기 카드 34편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-31*
 
 범용 MLIP은 벌크 평형 근처의 에너지와 힘을 잘 맞힌다. 그러나 장벽, 확산계수, 표면과 계면 에너지에서는 계통 오차를 낸다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Focassio et al. 2025 (`focassio2024_umlip_surfaces_assessment`); Agarwal et al. 2026 (`agarwal2026_umlip_applicability_domain_ssb_interfaces`)]
 
@@ -28,7 +28,7 @@
 
 ### 미세조정의 득실
 
-적은 DFT 자료로 미세조정하면 장벽과 확산계수 오차가 크게 준다. Zhang et al. 2026에서 수백 개 DFT로 미세조정한 MACE의 NEB RRMSE 평균은 7.10 %, 확산계수 RRMSE 평균은 13.22 %였다. Wang et al. 2025에서 훈련에 없던 Li₂B₂S₅의 에너지 MAE는 스무 프레임 미세조정 뒤 162.65에서 3.44 meV/atom으로 내려갔다. Alghamdi et al. 2026에서는 데이터 양보다 bulk와 침입형 구조의 비율이 확산계수를 갈랐다. Tompa·Varga-Umbrich 2026은 전략 선택보다 파운데이션 품질과 E₀ 초기화가 결과를 먼저 정한다고 적었다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`)]
+적은 DFT 자료로 미세조정하면 장벽과 확산계수 오차가 크게 준다. Zhang et al. 2026에서 수백 개 DFT로 미세조정한 MACE의 NEB RRMSE 평균은 7.10 %, 확산계수 RRMSE 평균은 13.22 %였다. Wang et al. 2025에서 훈련에 없던 Li₂B₂S₅의 에너지 MAE는 스무 프레임 미세조정 뒤 162.65에서 3.44 meV/atom으로 내려갔다. Alghamdi et al. 2026에서는 데이터 양보다 bulk와 침입형 구조의 비율이 확산계수를 갈랐고, Tompa·Varga-Umbrich 2026은 전략 선택보다 파운데이션 품질과 E₀ 초기화가 결과를 먼저 정한다고 적었다. 기반 모형은 얼려 둔 채 그 라벨만으로 작은 퍼텐셜을 새로 학습한 Zhou et al. 2026에서는 전해질의 Li⁺ 활성화 에너지가 DFT 라벨로 학습한 쪽과 평균 0.030 eV 달랐지만, 물의 성질과 상전이 온도는 어느 모형을 교사로 삼느냐에 따라 갈렸다. [근거: Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`); Wang et al. 2025 (`wang2025_pretrained_deep_potential_sulfide_sse`); Alghamdi et al. 2026 (`alghamdi2026_finetuning_strategies_li_diffusion_mace`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Zhou et al. 2026 (`zhou2026_fmkd_foundation_model_knowledge_distillation_nep_md`)]
 
 미세조정의 대가는 사전학습 영역의 망각과 단거리 반발벽의 붕괴로 나타난다. Mazitov et al. 2025에서 Li₃PS₄ LoRA 모델의 MAD 에너지 MAE는 129.4로 기저 15.1보다 나빠졌다. Kim et al. 2026과 Tompa·Varga-Umbrich 2026은 옛 자료를 복습하는 replay가 사전학습 성능을 지킨다고 보고했다. Tompa·Varga-Umbrich 2026에서 replay 없는 naive 미세조정은 NaCl의 PES 구멍 비율을 50 GPa에서 34.4%까지 올렸다. 반면 Zhang et al. 2026은 미세조정 모델이 사전학습 모델의 매끄러운 단거리 PES를 물려받아 from scratch 모델보다 MD가 안정하다고 적었다. [근거: Mazitov et al. 2025 (`petmad2026_lightweight_universal_interatomic_potential_mad`); Kim et al. 2026 (`kim2026_reewc_forgetting_aware_finetuning_sevennet_umlip_lpscl`); Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`); Zhang et al. 2026 (`zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill`)]
 
@@ -72,7 +72,7 @@
 4. Tompa & Varga-Umbrich 2026 (`tompa2026_finetuning_mlip_foundation_strategies`) — Li₆PS₅Cl을 포함해 미세조정 전략, 파운데이션 품질, 망각을 함께 비교한다.
 5. Grasselli et al. 2025 (`grasselli2025_uncertainty_era_ml_atomistic`) — 불확실도 공식을 하나로 묶고 수송계수 전파가 비어 있다는 판정선을 준다.
 
-## 이 장의 논문 (33편)
+## 이 장의 논문 (34편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -109,3 +109,4 @@
 | `yoo2026_jet_mlips_radial_tabulation_kernel_fusion_equivariant_md` | Jaekyun Yoo, Suyeon Ju 2026 | Accelerating Equivariant Interatomic Potentials for Molecular Dynamics through Radial Tabulation and Kernel Fusion | 거리별 가중치를 표에서 읽고 합성곱 연산을 묶자 기존 모델의 힘 오차 수준을 유지하면서 계산 시간과 메모리 사용량이 줄었다. |
 | `you2026_scenario_adaptive_training_set_mlip_li2zrcl6_deepmd` | You et al. 2026 | Scenario-Adaptive Learning Enables Generalizable Machine-Learning Potential across Complex Solid-State Electrolytes | 퍼텐셜이 크게 틀릴 구조를 예측해 200 라벨을 더하면, 다른 여섯 고르기로 더한 것보다 에너지, 힘, 비리얼 오차가 모두 작다. |
 | `zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill` | Zhang et al. 2026 | Constructing machine learning interatomic potentials with minimum amount of ab initio data | 범용 MLIP는 평균 오차가 작아도 장벽과 확산계수를 크게 틀리며, 약 200개 DFT 파인튜닝과 NEP 증류로 이를 고칠 수 있다. |
+| `zhou2026_fmkd_foundation_model_knowledge_distillation_nep_md` | Zhou et al. 2026 | Foundation-model knowledge distillation for high-throughput molecular dynamics across materials and interfaces | 교사로 삼은 기반 모형의 라벨만으로 학습한 퍼텐셜은 전해질의 Li⁺ 확산에서 DFT로 학습한 것에 가깝지만, 물과 상전이에서는 교사에 따라 답이 갈린다. |
