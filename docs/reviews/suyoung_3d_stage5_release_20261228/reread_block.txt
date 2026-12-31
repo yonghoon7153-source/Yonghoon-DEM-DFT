@@ -3,10 +3,10 @@ R5_REPO='<계정>/<저장소>'
 # 수영 3D 단계 ⑤ 놓기 — 다 놓은 침대의 접촉 넓이와 이온 · 전자의 길을 고친 도구로 다시 읽는다 · 카드 없이 코어 넷 · 놓기의 폴더는 읽기만 한다 · 개발 자료
 R5_FROM="$HOME/suyoung3d_stage5_release_20261231"
 R5_DIR="$HOME/suyoung3d_stage5_reread_20261231"
-R5_URL="https://raw.githubusercontent.com/$R5_REPO/0000000000000000000000000000000000000000/scripts"
-R5_SUMS='0000000000000000000000000000000000000000000000000000000000000000  suyoung_3d_contact_area.py
-0000000000000000000000000000000000000000000000000000000000000000  suyoung_3d_transport.py
-0000000000000000000000000000000000000000000000000000000000000000  suyoung_3d_stage5_reread.py'
+R5_URL="https://raw.githubusercontent.com/$R5_REPO/71c07a15e7a1d226efa7505cfeb50a5855a7eb36/scripts"
+R5_SUMS='12c9c3655e4f886d4a3d7daaa3e36b9c090533210c200dd69360119c2f88c269  suyoung_3d_contact_area.py
+9de722687c20a30feb34f93e5c7e58047297ff20e0fe539b1a686b4c59c79915  suyoung_3d_transport.py
+4e6539e53bcd5528d81c7de3684fde9f4d6d269a0ad43d669d7e7cbb448237cb  suyoung_3d_stage5_reread.py'
 r5_get(){ for f in suyoung_3d_contact_area.py suyoung_3d_transport.py suyoung_3d_stage5_reread.py; do curl -fsSL --retry 3 --max-time 120 -o "$R5_DIR/$f" "$R5_URL/$f" || return 1; done; }
 r5_right(){ (cd "$R5_DIR" 2> /dev/null && printf '%s\n' "$R5_SUMS" | sha256sum -c --quiet - > /dev/null 2>&1); }
 r5_go(){
