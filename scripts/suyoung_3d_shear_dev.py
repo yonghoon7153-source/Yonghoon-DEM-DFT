@@ -66,9 +66,12 @@ Programs of the lid
     it at the end of the stage), in the direction of the shear.
     Every load and stage leaves a state (.state_end_load_A, _stage_A, _load_B, _stage_B): arms can branch off there (resume, allow_change), and there the height is known.  A
     stage that is over cannot be changed.  may_change (--may-change) names what may differ from the state, as side.b_shear: anything else is refused (OTHER_CHANGES_THAN_SAID).
-    While loading between plates E's rules look at the floor too: slow as soon as either of lid and floor has slow_at x target, over when both have the target for three frames in
-    a row.  At full speed the lid runs into its hard plate, 100 to 700 MPa for three frames, and between two hits it feels nothing: in a toy bed such a hit ended the load to 100 MPa
-    while the floor had 19, the lid had never slowed down, and it took 400 frames of the stage until the load was there.  At the slow speed lid and floor go together.
+    While loading between plates, in both lid programs, E's rules look at the lid, at the floor and at the inside of the bed (p_inside_gpa of the same frame).  The load is over when all
+    three have had the target for three frames in a row.  Slow as soon as all three have slow_at x target, however little the bed has been closed; or as soon as lid or floor has it once the
+    bed has been closed by 5 % of its height (E's sign that the lid lies on it).  What the servo starts from is the load inside.  Why: at full speed the lid runs into its hard plate, 100 to
+    700 MPa for three frames, and between two hits it feels nothing: in a toy bed such a hit ended the load to 100 MPa while the floor had 19, the lid had never slowed down, and it took
+    400 frames of the stage until the load was there.  And lid and floor may both be hit by halves of a bed that do not touch each other, with nothing inside (two reviews, 1 January 2027).
+    At the slow speed the three go together: 102, 101 and 101 MPa at the end of the load to 100, 303, 303 and 304 at that to 300.  The receipt keeps them (load_end_gpa).
     What a sheared bed loses in height costs load: the servo is proportional, and the lid goes down no faster than the slow speed.  A toy bed of 21 grains at 0.1 GPa was short
     of 20, 9 and 4 % of its load on average with the lid going sideways at 8, 2 and 1 times the slow speed, of 1 % without shear.  So: sideways no faster than the slow speed, a
     firm servo over many frames, and a look at the mean, lowest and highest load of each stage, which the receipt tells.  While a bed gets lower the damping also carries 2 to
@@ -399,6 +402,7 @@ class ShearEngine(E.Engine):
         with names_in_engine(NodeSystem=functools.partial(WallNodes, mu_floor=self.mu_floor, mu_lid=self.mu_lid)):
             super().__init__(bed, *rules, **more)
         self.b_vz = ti.field(ti.f64, self.ns.cap[1])                               # vertical speed of the listed bodies before the solve
+        self.told_at = self.told = self.p_inside = None                            # readings of the last frame, and the load inside
         if self.plate:                                                             # surface points on the inner faces of the plates
             z, near = bed.mx[:, 2], 1e-3 * bed.dx
             self.on_faces = [np.flatnonzero((bed.mbody == self.n_grains + k) & (np.abs(z - at) < near)) for k, at in enumerate((bed.z_floor + self.plate, bed.z_lid0 - self.plate))]
@@ -581,7 +585,7 @@ class ShearEngine(E.Engine):
                    side_travel_um=self.side_travel * self.bed.lx_um, lid_shear=self.lid_shear.copy(), w_side=self.a_side[None], d_rub=self.a_rub[None],
                    bed_shear=self.bed_shear.copy(), layers_vx=layers[:, 0].tolist(), layers_vy=layers[:, 1].tolist())
         out["remainder"] += out["w_side"] - out["d_rub"]
-        self.p_floor = out["p_floor_gpa"]
+        self.p_floor, self.p_inside = out["p_floor_gpa"], None
         if self.stage is not None:
             out["stage"] = self.stage
         if self.plate:                                                             # the bed is what lies between the plates
@@ -589,10 +593,14 @@ class ShearEngine(E.Engine):
             out["lid_height_um"] = (high - low) * self.bed.lx_um
             for k in ("lid_by_body_gpa", "floor_by_body_gpa"):                     # there E has written what the walls give the plates
                 out[k][self.n_grains:] = 0.0
+            self.told_at, self.told = self.steps, self.readings_between(*self.faces())      # the lid program asks for the load inside before E writes the frame
+            self.p_inside = float(self.told["p_inside_gpa"])
         return out
 
     def readings(self):
-        return self.readings_between(*self.faces()) if self.plate else super().readings()
+        if not self.plate:
+            return super().readings()
+        return self.told if self.told_at == self.steps else self.readings_between(*self.faces())
 
     @ti.kernel
     def _read_bed(self, low: ti.f64, high: ti.f64):
@@ -669,7 +677,28 @@ def clock(bed, **k):
     return ENGINE_CLOCK(replace(bed, materials=tuple(replace(m, name="AM") if m.name == PLATE else m for m in bed.materials)), **k)
 
 
-class ShearSchedule(E.LidSchedule):
+class BetweenPlates(E.LidSchedule):
+    """E's lid program; while it loads a bed between thin hard plates it asks lid, floor and inside (head of the file, 'While loading between plates')."""
+    load_end = None
+
+    def pressed(self, z, p_lid, p_max):
+        """E's update of a frame of the phase 'load'."""
+        if not self.sim.plate:
+            return super().update(z, p_lid, p_max)
+        s, floor, inside = self.s, float(self.sim.p_floor), float(self.sim.p_inside)
+        least, enough = min(float(p_lid), floor, inside), self.p["slow_at"] * self.p["target_gpa"]
+        if not s["slow"] and self.porosity(z) <= self.porosity0 - 0.05 and max(float(p_lid), floor) >= enough:
+            s["slow"], s["slow_step"] = True, s["load"] + self.p["substeps"]
+        self.load_end = [float(p_lid), floor, inside]
+        was, self.porosity0 = self.porosity0, math.inf                                 # what all three bear is a load, to E's rules for slow and for over, whether the bed has been closed by 5 % or not
+        try:
+            super().update(z, least, p_max)
+        finally:
+            self.porosity0 = was
+        s["p_last"] = inside
+
+
+class ShearSchedule(BetweenPlates):
     """E's load -> hold -> unload.  The shear after the target is done at the beginning of the phase 'hold'; its steps do not count as hold."""
 
     def __init__(self, sim, **program):
@@ -700,6 +729,11 @@ class ShearSchedule(E.LidSchedule):
     def update(self, z, p_mean, p_max):
         if not self.shearing:
             self.s["z"] = float(z)
+            if self.phase == "load":
+                self.pressed(z, p_mean, p_max)
+                if self.phase != "load":
+                    self.s["load_end_gpa"] = self.load_end
+                return None
             return super().update(z, p_mean, p_max)
         way = self.plan()[0] * self.p["dt"] * self.v_side
         self.s.update(got=self.s["got"] + way / (0.5 * (self.s["z"] + z) - self.p["z_floor"]), z=float(z), p_last=float(p_mean), way=self.s["way"] + way)
@@ -718,10 +752,10 @@ class ShearSchedule(E.LidSchedule):
             self.s.update(phase="hold", ended="load", hold=0)
 
     def report(self):
-        return dict(super().report(), shear_after=self.s["got"], sheared=self.s["sheared"])
+        return dict(super().report(), shear_after=self.s["got"], sheared=self.s["sheared"], load_end_gpa=self.s.get("load_end_gpa"))
 
 
-class PathSchedule(E.LidSchedule):
+class PathSchedule(BetweenPlates):
     """Load, stage A, load, stage B (and the opening): E's program twice, with the numbers of the half at hand in self.p.  A stage is E's hold: as many steps, cut into the same
     frames, and the servo as often asked, whether the lid goes sideways in it or not.  The sideways motion starts with the stage and may end in the middle of a frame.
     a_steps: steps of the engine; unit: so many of them are one step of the option; fresh: not to be restored, so look at once whether the stages are long enough."""
@@ -795,19 +829,17 @@ class PathSchedule(E.LidSchedule):
             first, p = s["p_low"] is None, float(p_mean)
             s.update(p_sum=s["p_sum"] + n * p, p_low=p if first else min(p, s["p_low"]), p_high=p if first else max(p, s["p_high"]))
         s["z"] = float(z)
-        if self.sim.plate and not stay:                                                # loading between plates (head of the file)
-            floor = float(self.sim.p_floor)
-            if not s["slow"] and self.porosity(z) <= self.porosity0 - 0.05 and max(float(p_mean), floor) >= self.p["slow_at"] * self.p["target_gpa"]:
-                s["slow"], s["slow_step"] = True, s["load"] + self.p["substeps"]
-            p_mean = min(float(p_mean), floor)
-        super().update(z, p_mean, p_max)
+        if s["phase"] == "load":
+            self.pressed(z, p_mean, p_max)
+        else:
+            super().update(z, p_mean, p_max)
         if stay and self.side.servo_mean_frames > 1:                                   # what the servo sees next; after the last frame too: the stage may be asked to go on from its state
             s["p_last"] = seen + (float(p_mean) - seen) / self.side.servo_mean_frames
 
     def _end(self, phase):
         super()._end(phase)
         if phase == "load":
-            self.s["bed_from"] = self._bed_shear()
+            self.s["bed_from"], self.s["load_end_gpa"] = self._bed_shear(), self.load_end
         if phase == "hold":
             self.s["stages"].append(self._told())
             if len(self.s["stages"]) == 1:
@@ -815,7 +847,7 @@ class PathSchedule(E.LidSchedule):
 
     def _told(self):
         s = self.s
-        return dict(stage=STAGES[self.half], target_gpa=self.p["target_gpa"], load_steps=s["load"] - s["load_from"], steps=s["hold"], asked=self.shears[self.half],
+        return dict(stage=STAGES[self.half], target_gpa=self.p["target_gpa"], load_steps=s["load"] - s["load_from"], load_end_gpa=s.get("load_end_gpa"), steps=s["hold"], asked=self.shears[self.half],
                     shear=s["got"], done=bool(s["sheared"]), bed_shear_moving=s["bed_moving"], bed_shear=self._bed_shear() - s["bed_from"], p_mean_gpa=s["p_sum"] / max(1, s["hold"]), p_low_gpa=s["p_low"], p_high_gpa=s["p_high"])
 
     def restore(self, s):

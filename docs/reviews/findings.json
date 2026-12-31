@@ -34563,6 +34563,19 @@
    "evidence_tests": [
     "scripts/test_suyoung_3d_contact_area.py"
    ]
+  },
+  {
+   "id": "SELF-292",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "두 반박 창 (MPM3D-READ-0101 · Codex M3R-104 · agy MR01-P103 · P301)",
+   "opened_in": "docs/reviews/rebuttal_mpm3d_read_request_20270101.md",
+   "title": "전단 도구 — 뚜껑과 바닥만 보고 누르기를 끝내, 사이가 빈 침대에서도 (안쪽 −9 MPa) '100 MPa 에 닿음' 으로 읽었다 · 촘촘한 침대는 5 % 눌리기 전에 목표를 지나쳐도 느려지지 않았다 · 전단이 하나뿐인 프로그램에는 SELF-289 의 고침이 없었다",
+   "note": "뚜껑 · 바닥 · 안쪽 셋이 함께 목표를 세 장면 이어 넘어야 끝난다 · 두 뚜껑 프로그램이 같은 규칙 · 끝의 세 값을 영수증에 남긴다.  등록할 조건의 작은 침대에서는 셋이 1 % 안에서 같아 답이 달라지지 않는다.  배운 것 = '하중이 걸렸다' 는 바깥 두 면이 아니라 침대 안의 응력으로 말한다.",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_shear_dev.py"
+   ]
   }
  ]
 }

@@ -1,12 +1,12 @@
 set +H
 A4_REPO='<계정>/<저장소>'
-# 수영 3D 단계 ④ 의 눌린 침대에서 피복 · 접촉 넓이를 읽고, 이어서 이온과 전자의 길을 읽는다 · 카드 없이 코어 넷 · 상태 파일은 읽기만 한다 · 개발 자료
+# 수영 3D 단계 ④ 의 눌린 침대에서 피복 · 접촉 넓이와 이온 · 전자의 길을 고친 도구로 다시 읽는다 (1-1) · 카드 없이 코어 넷 · 상태 파일은 읽기만 한다 · 개발 자료
 A4_FROM="$HOME/suyoung3d_stage4_grid_20261224"
-A4_DIR="$HOME/suyoung3d_stage4_areas_20261231"
-A4_URL="https://raw.githubusercontent.com/$A4_REPO/b26e8e19d68dab00252d92cc6d06a41221509c40/scripts"
-A4_SUMS='8bc0d03cf25989678489365f1cfd657a4bd1893dcff0d7998ebfa93848e4a242  suyoung_3d_contact_area.py
-9de722687c20a30feb34f93e5c7e58047297ff20e0fe539b1a686b4c59c79915  suyoung_3d_transport.py
-713b3389e6513735e51568d1b004c039032029b11d0794917f25d4e0c1a9723e  suyoung_3d_stage4_areas.py'
+A4_DIR="$HOME/suyoung3d_stage4_areas_20270101"
+A4_URL="https://raw.githubusercontent.com/$A4_REPO/7aef5e82ce408c4ea8f69dca90035513ed58eb5d/scripts"
+A4_SUMS='aef952c7c174b91ce04bb6fe058a740847571d60d892983763b57df3fcd9f545  suyoung_3d_contact_area.py
+351d2eabdf46a0248e483aef35a5e17790adf8e88bf800b066fedc4a2050864b  suyoung_3d_transport.py
+d922e43f6da5b63461e6a9a17ff1949d1682b5524d2deaff953f925df7a9c9b6  suyoung_3d_stage4_areas.py'
 a4_get(){ for f in suyoung_3d_contact_area.py suyoung_3d_transport.py suyoung_3d_stage4_areas.py; do curl -fsSL --retry 3 --max-time 120 -o "$A4_DIR/$f" "$A4_URL/$f" || return 1; done; }
 a4_right(){ (cd "$A4_DIR" 2> /dev/null && printf '%s\n' "$A4_SUMS" | sha256sum -c --quiet - > /dev/null 2>&1); }
 a4_go(){
@@ -17,8 +17,8 @@ a4_go(){
   echo "✅ 읽을 수 있는 침대 $(ls "$A4_FROM/out/beds" 2> /dev/null | grep -c 'state_end_hold.npz$') 개 (다시 붙이면 못 읽은 것만 더 읽는다)"
   if [ -n "$(squeue -h -u "$USER" -n a4_areas -o %i 2> /dev/null)" ]; then echo "· 이미 읽는 잡이 있음 — 새로 내지 않음"; return; fi
   printf '%s\n' '#!/bin/bash' "for k in 0 1 2 3; do \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage4_areas.py \"$A4_FROM\" areas_\$k.json \$k/4 > part_\$k.txt 2>&1 & done; wait" \
-    'cat part_?.txt; tar czf areas_return.tgz areas_?.json part_?.txt && echo "✅ 묶음 = $PWD/areas_return.tgz"' > "$A4_DIR/read.sh"
-  cd "$A4_DIR" && sbatch --job-name=a4_areas --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=24G --time=12:00:00 --output=areas_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
+    'cat part_?.txt; tar czf areas_return_0101.tgz areas_?.json part_?.txt && echo "✅ 묶음 = $PWD/areas_return_0101.tgz"' > "$A4_DIR/read.sh"
+  cd "$A4_DIR" && sbatch --job-name=a4_areas --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=48G --time=24:00:00 --output=areas_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
   cd
 }
 a4_go

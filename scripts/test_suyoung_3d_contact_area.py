@@ -132,6 +132,33 @@ class Area(unittest.TestCase):
         finally:
             A.CUT = was
 
+    def test_a_disc_on_two_grains_at_once(self):
+        """A flattened ball that lies on two blocks side by side, points as far apart as in the engine: each block has the part of the disc that lies on it, triangles across the line in parts."""
+        global SPACING
+        off, was, SPACING = [], SPACING, 0.7
+        try:
+            for shift in (0.35, 0.9, 1.3, 1.7):
+                flat, line = 2.8 * CELL, 10 + shift * CELL
+                down, half = math.sqrt(SE ** 2 - flat ** 2), 0.55
+                turn = dots(2500)
+                blocks = [np.array([line + side * half, 10, 5 - half]) + turn * (half / np.abs(turn).max(1))[:, None] for side in (-1, 1)]
+                given = grains([cut((10, 10, 5 + down - 0.1 * CELL), SE, (0, 0, -1), down), *blocks], ["SE"] * 3)
+                given["radius_um"] = np.array([SE, *(half * (6 / math.pi) ** (1 / 3),) * 2])
+                got, (ball_, *other) = A.read(**given), A.surfaces(given["points_um"], given["body"], given["made"], SIDES, CELL)[0]
+                k = 24
+                i, j = (q.ravel() for q in np.meshgrid(np.arange(k), np.arange(k), indexing="ij"))
+                share = np.concatenate([np.column_stack([i + 1 / 3, j + 1 / 3])[i + j < k], np.column_stack([i + 2 / 3, j + 2 / 3])[i + j < k - 1]]) / k
+                share = np.column_stack([1 - share.sum(1), share])
+                near = np.flatnonzero(ball_.place[ball_.mesh.tri][:, :, 2].min(1) < 5 + CELL)
+                p = np.einsum("pc,tcx->tpx", share, ball_.place[ball_.mesh.tri[near]]).reshape(-1, 3)
+                far = np.array([q.distance(q.centre + A.folded(p - q.centre, SIDES), np.inf) for q in other]).reshape(2, len(near), -1)
+                for b in (0, 1):
+                    want = float((((far[b] <= A.TOUCH * CELL) & (far[b] < far[1 - b])).mean(1) * ball_.area[near]).sum())
+                    off.append(next(q["area_a_um2"] for q in got["pairs"] if (q["a"], q["b"]) == (0, b + 1)) / want - 1)
+        finally:
+            SPACING = was
+        self.assertLess(np.mean(np.abs(off)), 0.012, off)
+
     def test_no_contact_across_a_gap_of_one_cell(self):
         got = A.read(**grains(pressed_pair(0.4, gap=CELL), ["SE", "SE"]))
         self.assertEqual(got["pairs"], [])
