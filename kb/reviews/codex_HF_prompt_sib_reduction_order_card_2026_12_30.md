@@ -7,7 +7,7 @@ letter: HF
 track: SIB
 channel: codex
 kind: prompt
-status: 회신 둘 반입 (agy 12-31 17:25 보조 · Codex 18:05 · 둘 다 NO-GO) · 우리 확인 claude_HF_checks_2026_12_31/ · 대조표와 개정안을 쓰는 중 · 기준 커밋 7f405becf · 결과로 쓰는 계산 0 건 (설계하며 본 것은 본문 3 절) — 본문 sha256 e86b461f3cab1a503afdc2c72e8a2d46bdfba0b1e3681f3b889a401a8d63846d
+status: 회신 둘 반입 (agy 12-31 17:25 보조 · Codex 18:05 · 둘 다 NO-GO) · 대조표 claude_HF_reconcile_sib_reduction_order_card_2026_12_31.md · 사용자가 다섯 칸과 개정 1 을 정한다 · 기준 커밋 7f405becf · 결과로 쓰는 계산 0 건 (설계하며 본 것은 본문 3 절) — 본문 sha256 e86b461f3cab1a503afdc2c72e8a2d46bdfba0b1e3681f3b889a401a8d63846d
 confidence: medium
 verificationStatus: unverified
 explored: false

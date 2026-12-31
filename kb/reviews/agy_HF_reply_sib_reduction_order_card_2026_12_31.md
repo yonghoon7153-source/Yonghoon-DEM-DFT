@@ -7,7 +7,7 @@ letter: HF
 track: sib
 channel: agy
 kind: reply
-status: "수령 2026-12-31 17:25 (사용자가 붙여 넣음 · 증거 ZIP 22 파일 · SHA256SUMS 일치) · ⚑보조 · 우리 확인 kb/reviews/claude_HF_checks_2026_12_31/ · 대조표를 쓰는 중이다 · 계산 0 건"
+status: "수령 2026-12-31 17:25 (사용자가 붙여 넣음 · 증거 ZIP 22 파일 · SHA256SUMS 일치) · ⚑보조 · 우리 확인 kb/reviews/claude_HF_checks_2026_12_31/ · 대조표 kb/reviews/claude_HF_reconcile_sib_reduction_order_card_2026_12_31.md · 계산 0 건"
 confidence: medium
 verificationStatus: unverified
 explored: false

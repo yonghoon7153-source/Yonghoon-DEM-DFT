@@ -1,18 +1,19 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-31 · managed-files: 933
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-31 · managed-files: 934
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 724건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 725건)
 - 2026-12-31 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-31 · `kb/reviews/agy_HE_reply_cascade_neutral_recalc_claims_2026_12_31.md` — agy HE 회신 (⚑보조) — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 다섯 답과 다섯 문장 (eb3690640) — 문장 A · C · E 조건부 · B · D NO-GO (답 2 를 결과에서 거두라) · P0 셋 · P1 여섯 · P2 둘 · Q1–Q9 · 수령 2026-12-31 17:18 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/reviews/agy_HF_reply_sib_reduction_order_card_2026_12_31.md` — agy HF 회신 (⚑보조) — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 · 도구 · 시작 구조 (7f405becf) — 1 단계 · 2 단계 NO-GO · P0 여섯 · P1 넷 · P2 하나 · Q1–Q10 · 수령 2026-12-31 17:25 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/reviews/claude_HB_reconcile_cascade_metal_site_gauge_2026_12_31.md` — HB 대조표 — 논문 2 금속 자리의 눈금 (fc73cc0ab) · Codex (조건부 GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 우리 실수 하나 (늘어난 셀의 진동) · 정할 칸 셋 · 개정 2 초안 · 대조 끝 · 사용자가 3 절의 세 칸과 4 절 (개정 2) 을 정하면…
 - 2026-12-31 · `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문 · 대조 끝 · 사용자가 3 절의 다섯 칸을 권고대로 정하고 4 절 (개…
 - 2026-12-31 · `kb/reviews/claude_HE_reconcile_cascade_neutral_recalc_claims_2026_12_31.md` — HE 대조표 — 논문 2 재계산의 다섯 답과 다섯 문장 (eb3690640) · Codex (A · D NO-GO) · agy (⚑보조 · B · D NO-GO) 항목별 대조 — 다섯 수는 다 재현 · 말 셋을 거둔다 · 고친 문장 · 정할 칸 넷 · 대조 끝 · 사용자가 3 절의 네 칸을 정하면 4 절의 문장으로 바꾼…
+- 2026-12-31 · `kb/reviews/claude_HF_reconcile_sib_reduction_order_card_2026_12_31.md` — HF 대조표 — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 (7f405becf) · Codex · agy (⚑보조) · 둘 다 NO-GO · 항목별 대조 — 도는 1 단계는 살린다 · 기준 분자 둘을 다시 낸다 · 정할 칸 다섯 · 개정 1 초안 · 대조 끝 · 사용자가 3 절의 다섯 칸과 4 절 (개정 1) 을 정하…
 - 2026-12-31 · `kb/reviews/codex_HB_reply_cascade_metal_site_gauge_2026_12_31.md` — Codex HB 회신 — 논문 2 금속 자리의 눈금 (fc73cc0ab) — 조건부 GO (폭 W · E 를 그대로 두고 Zn · Ge 까지만 계산한 뒤 멈춘다) · P0 하나 · P1 다섯 · P2 다섯 · Q1–Q7 · 수령 2026-12-31 16:32 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/reviews/codex_HD_reply_zn_binder_cluster_rules_2026_12_31.md` — Codex HD 회신 — Zn 바인더 계산을 읽는 규칙 (b97844783) — NO-GO (필수 세트가 빠져도 사슬 3 을 굳힌다 · 첫 물은 C 로 멈춘다) · P0 셋 · P1 일곱 · P2 셋 · Q1–Q10 · 수령 2026-12-31 15:52 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-31 · `kb/reviews/codex_HE_reply_cascade_neutral_recalc_claims_2026_12_31.md` — Codex HE 회신 — 도핑한 Li₆PS₅Cl 의 전극 쪽 반응: 다섯 답과 다섯 문장 (eb3690640) — 다섯 수는 다 재현 · 문장 A · D NO-GO · B · C · E 조건부 · P0 셋 · P1 다섯 · P2 셋 · Q1–Q9 · 영어 대체 문장 다섯 · 수령 2026-12-31 17:24 (사용자가 붙여 넣음 · 증거 Z…
@@ -26,7 +27,6 @@
 - 2026-12-31 · `kb/projects/zn_battery_mof808_paa_track_2026_12_21.md` — Zn 배터리 (채정) — MOF-808 · PAA 바인더 코팅 셀룰로스 분리막 계산 지원 트랙 (2026-12-21 개설) · ⏩ 12-23 범위 확정 (채정 답 · §0) → 계산 카드 **사용…
 - 2026-12-31 · `kb/projects/zn_step2f_iodide_starts_2026_12_29.md` — Zn 배터리 2 단계 — I₃⁻ 가 붙은 네 종의 시작 구조를 다시 찾는다 (카드 개정 7 · 근거와 규칙) · ✅ 네 종이 다 끝나 올라왔다 (12-31 16:10) — 읽었다 (…
 - 2026-12-31 · `kb/projects/zn_step3_ibb_line_2026_12_29.md` — Zn 배터리 — 셀룰로스 두 종과 I₃⁻ 가 붙은 네 종을 ibb 의 CPU 에서 · ✅ 끝 — 셀룰로스 두 종 (12-30 09:07) 과 I₃⁻ 네 종…
-- 2026-12-31 · `kb/projects/zn_step3a_exchange_2026_12_28.md` — Zn 배터리 3 단계 앞부분 — 물 하나를 황산 이온 · –COO⁻ · 셀룰로스로 바꾸기 (kgy) · ✅ 끝 — kgy 의 일곱 종 (12-30 · 올라옴 0141481a…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -219,7 +219,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (504)
+## reviews/ (505)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-31 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -323,6 +323,7 @@
 - `kb/reviews/claude_HC_reconcile_li2s_cathode_doping_stage2_2026_12_30.md` — HC 처분표 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분  (2026-12-30 · 대조 끝 · 고친 2 단계는 비준됨 (사용자 2026-12-30 12…)
 - `kb/reviews/claude_HD_reconcile_zn_binder_cluster_rules_2026_12_31.md` — HD 대조표 — Zn 바인더 계산을 읽는 규칙 (b97844783) · Codex (NO-GO) · agy (⚑보조 · NO-GO) 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 개정 10 의 전문  (2026-12-31 · 대조 끝 · 사용자가 3 절의 다섯 칸을 권고대로 정하고 4 절 (개…)
 - `kb/reviews/claude_HE_reconcile_cascade_neutral_recalc_claims_2026_12_31.md` — HE 대조표 — 논문 2 재계산의 다섯 답과 다섯 문장 (eb3690640) · Codex (A · D NO-GO) · agy (⚑보조 · B · D NO-GO) 항목별 대조 — 다섯 수는 다 재현 · 말 셋을 거둔다 · 고친 문장 · 정할 칸 넷  (2026-12-31 · 대조 끝 · 사용자가 3 절의 네 칸을 정하면 4 절의 문장으로 바꾼…)
+- `kb/reviews/claude_HF_reconcile_sib_reduction_order_card_2026_12_31.md` — HF 대조표 — 소듐 음극에서 카보네이트와 PF₆⁻ 가 깨지는 차례의 카드 (7f405becf) · Codex · agy (⚑보조) · 둘 다 NO-GO · 항목별 대조 — 도는 1 단계는 살린다 · 기준 분자 둘을 다시 낸다 · 정할 칸 다섯 · 개정 1 초안  (2026-12-31 · 대조 끝 · 사용자가 3 절의 다섯 칸과 4 절 (개정 1) 을 정하…)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -996,4 +997,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 1055개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 1057개 (정본 목록: litdb/INDEX.md)
