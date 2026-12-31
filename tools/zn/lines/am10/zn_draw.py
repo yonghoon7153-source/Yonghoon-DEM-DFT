@@ -440,17 +440,24 @@ def fig_relaxed(starts=STARTS, raw=RAW):
 
 
 GROWN = [("zn_paa1_m", "One unit"), ("zn_paa2r_m", "Two units"), ("zn_paa3rr_m", "Three units")]
+GROWN4 = ("zn_paa4rrr_m", "Four units")                  # 사슬 4 까지 돌았으면 넷째 칸
 KEPT = os.path.join(REPO, "db", "structures")            # 고른 구조 (zn_chain.py keep) 가 놓이는 곳 — zn_step2_relaxed_<날짜>
 
 
 def fig_grown(starts=STARTS, where=KEPT):
-    """PAA 를 1 · 2 · 3 단위로 늘린 –COO⁻ 토막이 Zn²⁺ 에 붙은 구조 (물속에서 이완 · 종마다 자유 에너지가 가장 낮은 것). 모두 같은 눈금."""
+    """PAA 를 1 · 2 · 3 (사슬 4 까지 돌았으면 4) 단위로 늘린 –COO⁻ 토막이 Zn²⁺ 에 붙은 구조 (물속에서 이완 · 종마다 자유 에너지가 가장 낮은 것). 모두 같은 눈금 — 넷이면 가장 큰 것이 칸에 들어가는 눈금으로 줄인다."""
     d = sorted(n for n in os.listdir(where) if n.startswith("zn_step2_relaxed_"))
     if not d:
         raise Refuse("고른 구조가 아직 없다 (db/structures/zn_step2_relaxed_*)")
-    W, H, s, out = 300, 232, 23.0, []
-    for nm, title in GROWN:
-        at = load(nm, os.path.join(where, d[-1]))
+    W, H, s, out, four = 300, 232, 23.0, [], os.path.exists(os.path.join(where, d[-1], GROWN4[0] + ".xyz")); get = lambda nm: load(nm, os.path.join(where, d[-1]))
+    if four:
+        for nm, _ in GROWN + [GROWN4]:
+            at = get(nm); a, b, c, e = extent(place(at, VIEW.get(nm) or best_view(at))); s = min(s, (W - 8) / (b - a), (H - 8) / (e - c))
+        s = math.floor(s * 10) / 10
+        if s < 16:
+            raise Refuse(f"넷을 한 눈금으로 그리면 너무 작다 ({s:.1f} px/Å)")
+    for nm, title in GROWN + [GROWN4] * four:
+        at = get(nm)
         sh = S.shell(at)
         if (sh["cn"], sh["carboxyl_o"]) != (6, 1):
             raise Refuse(f"{nm}: 붙은 산소 {sh['cn']} · 카복실 {sh['carboxyl_o']} — 물 다섯과 카복실 산소 하나가 아니다")
@@ -463,7 +470,7 @@ def fig_grown(starts=STARTS, where=KEPT):
         sub = f"{S.dist(at[o1][1], zn):.2f} Å"
         out.append(f'<div class="mol">{svg(W, H, f"{title} of PAA on zinc with five waters, Zn–O(carboxylate) {sub}", centered(P, s, W / 2, H / 2))}'
                    f'<p class="mol-name">{title}</p><p class="mol-sub">Zn–O(–COO⁻) <span class="nb">{sub}</span></p></div>')
-    return '<div class="mol-grid three">\n' + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
+    return (f'<div class="mol-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">\n' if four else '<div class="mol-grid three">\n') + "\n".join(out) + "\n</div>\n" + legend(["Zn", "O", "C", "H"])
 
 
 GRID, BAND, REF = "#e5e7eb", "#e6f4f1", "#6b7280"        # 눈금 줄 · 맞다고 보는 범위 · 문헌 점
@@ -553,7 +560,7 @@ CHAINS = os.path.join(REPO, "db", "properties")         # 사슬 길이의 판�
 
 
 def fig_chain(starts=STARTS, where=CHAINS):
-    """PAA 사슬을 1 → 2 → 3 단위로 늘릴 때 다섯 값이 얼마나 움직이나, 그리고 결과 전에 정한 문턱. 판독에 적힌 2 → 3 의 변화와 여기서 셈한 것이 다르면 그리지 않는다."""
+    """PAA 사슬을 한 단위씩 늘릴 때 다섯 값이 얼마나 움직이나 (사슬 3 까지면 1 → 2 → 3 · 4 까지면 2 → 3 → 4), 그리고 결과 전에 정한 문턱. 판독에 적힌 마지막 변화와 여기서 셈한 것이 다르면 그리지 않는다."""
     import zn_chain as C
     import zn_rules as Q
     f = sorted(n for n in os.listdir(where) if n.startswith("zn_step2_chain_reading_"))
@@ -569,9 +576,9 @@ def fig_chain(starts=STARTS, where=CHAINS):
         g, i = ([T[f"사슬 {k} {s}"][c] for k in (n, n + 1) for s in (A, B)] for c in ("교환_ΔG", "I3_결합_E"))
         ex = [g[2] - g[0], g[3] - g[1]]
         return ex + [ex[1] - ex[0]] + [None if None in (i[k], i[k + 2]) else i[k + 2] - i[k] for k in (0, 1)]
-    a, b, said = moved(1), moved(2), list(d["변화_2→3_eV"].values())
+    n = 3 if "변화_3→4_eV" in d else 2; a, b, said = moved(n - 1), moved(n), list(d[f"변화_{n}→{n + 1}_eV"].values())
     if len(said) != 5 or any((y is None) != isinstance(x, str) or y is not None and abs(x - y) > 1e-9 for x, y in zip(said, b)):
-        raise Refuse("판독에 적힌 사슬 2 → 3 의 변화가 표의 값에서 셈한 것과 다르다")
+        raise Refuse(f"판독에 적힌 사슬 {n} → {n + 1} 의 변화가 표의 값에서 셈한 것과 다르다")
     v = [x for x in a + b if x is not None] + [-C.LIMIT, C.LIMIT]
     st = next(s for s in (0.05, 0.1, 0.2, 0.5, 1.0, 2.0) if (max(v) - min(v)) / s <= 5)
     lo, hi = st * math.floor(min(v) / st - 0.3), st * math.ceil(max(v) / st + 0.3)
@@ -597,8 +604,8 @@ def fig_chain(starts=STARTS, where=CHAINS):
         rows.append((name, sub + ("" if b[k] is not None else ", not bound" if "둘 다" in said[k] else ", one length only"),
                      ([("was", a[k], "", side)] if a[k] is not None else []) + ([("our", b[k], num(b[k]), side)] if b[k] is not None else [])))
     return dots(rows, lo, hi, [round(lo + st * i, 2) for i in range(round((hi - lo) / st) + 1)], "Change when the PAA chain grows (eV)",
-                "Change of five energies when the PAA chain grows from 2 to 3 units: " + "; ".join(f"{r[0]} {r[1]} {num(y) + ' eV' if y is not None else ''}".strip() for r, y in zip(rows, b))
-                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", "1 to 2 units"), ("our", "2 to 3 units")], halo=True)
+                f"Change of five energies when the PAA chain grows from {n} to {n + 1} units: " + "; ".join(f"{r[0]} {r[1]} {num(y) + ' eV' if y is not None else ''}".strip() for r, y in zip(rows, b))
+                + f". The threshold fixed before the calculation is ±{C.LIMIT:g} eV.", (-C.LIMIT, C.LIMIT, f"threshold ±{C.LIMIT:g} eV, fixed beforehand"), key=[("was", f"{n - 1} to {n} units"), ("our", f"{n} to {n + 1} units")], halo=True)
 
 
 def fig_cell(starts=STARTS):
@@ -1027,6 +1034,10 @@ def selftest():
         ok("not bound" in fig_chain(where=tmp), "사슬 그림: 둘 다 안 붙은 것도 글로 적는다")
         put_chain(d=0.01)
         ok(refused(lambda: fig_chain(where=tmp), "다르다"), "⛔음성: 판독에 적힌 변화가 표의 값과 다르면 그리지 않는다")
+        q4 = put_chain(); q4["표_eV"].update({f"사슬 4 {s}": {"교환_ΔG": (0.05, -0.40)[k], "I3_결합_E": (-0.27, None)[k]} for k, s in enumerate(("–COOH", "–COO⁻"))}); say4 = dict(zip("가나다라마", (0.02, 0.01, -0.01, 0.01, "둘 다 안 붙음")))
+        store({**q4, "변화_3→4_eV": say4}); c4 = fig_chain(where=tmp); z4 = [float(v) for v in re.search(rf'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="{BAND}"', c4).groups()]; at4 = lambda L_: [round((v - z4[0]) / z4[1] * 0.1 - 0.05, 2) for v in L_]
+        ok("2 to 3 units" in c4 and "3 to 4 units" in c4 and "1 to 2 units" not in c4 and "grows from 3 to 4 units" in c4 and "+0.020" in c4 and "−0.010" in c4 and "not bound" in c4 and "−0.140" not in c4 and at4(spots(c4, ACC)) == [0.02, 0.01, -0.01, 0.01] and at4(rings(c4)) == [-0.03, 0.03, 0.06, -0.14], f"사슬 그림: 넷까지 읽은 판독이면 점은 3 → 4 · 고리는 2 → 3 이고 제자리에 있다 ({at4(spots(c4, ACC))} · {at4(rings(c4))})")
+        store({**q4, "변화_3→4_eV": {**say4, "가": 0.03}}); ok(refused(lambda: fig_chain(where=tmp), "3 → 4 의 변화"), "⛔음성: 3 → 4 의 변화가 표의 값과 다르면 그리지 않는다")
     with tempfile.TemporaryDirectory() as tmp:                # 3 일차 — 길어지는 사슬 (봉인한 시작 구조를 끝난 것처럼 놓고)
         import shutil
         ok(refused(lambda: fig_grown(where=tmp), "아직 없다"), "⛔음성: 고른 구조가 없으면 그리지 않는다")
@@ -1044,6 +1055,10 @@ def selftest():
             t_ = S.read_xyz(os.path.join(put_in, nm + ".xyz")); z_ = next(p for e, p in t_ if e == "Zn")
             near.append(f"{min(S.dist(p, z_) for i, (e, p) in enumerate(t_) if e == 'O' and any(f == 'C' and S.bonded('O', p, 'C', q_) for f, q_ in t_)):.2f} Å")
         ok([re.search(r'class="nb">([^<]+)<', x)[1] for x in part] == near, "길어지는 사슬: 적은 거리는 Zn 에 가장 가까운 카복실 산소까지의 것이다")
+        shutil.copy(src(("zn_step2g_2026_12_31", "starts", "zn_paa4rrr_m__A13.xyz")), os.path.join(put_in, "zn_paa4rrr_m.xyz")); u4 = fig_grown(where=tmp); p4 = u4.split('class="mol"')[1:]; atoms_ = [len(re.findall(r'<circle[^>]*stroke-width="(?:0\.9|1)"/>', x)) for x in p4]
+        rad = lambda x: max(float(r_) for r_ in re.findall(r'<circle cx="[^"]+" cy="[^"]+" r="([\d.]+)"', x)); scale = [rad(x) / rad(y) for x, y in zip(p4, part)]
+        ok(atoms_ == [29, 38, 47, 56] and [re.search(r'mol-name">([^<]+)<', x)[1] for x in p4] == ["One unit", "Two units", "Three units", "Four units"] and 'class="mol-grid" style="grid-template-columns: repeat(2,' in u4 and 'class="mol-grid three">' in u and max(scale) - min(scale) < 0.02 and 0.7 < scale[0] < 1, f"길어지는 사슬: 사슬 4 의 구조가 있으면 네 칸 · 넷을 같은 눈금으로 줄여 칸에 넣는다 ({scale[0]:.2f} 배)")
+        os.remove(os.path.join(put_in, "zn_paa4rrr_m.xyz")); ok(fig_grown(where=tmp) == u, "길어지는 사슬: 넷째 구조가 없으면 세 칸 그대로다")
         old_ = os.path.join(tmp, "zn_step2_relaxed_2025_12_31")
         os.makedirs(old_)
         for nm, _ in GROWN:

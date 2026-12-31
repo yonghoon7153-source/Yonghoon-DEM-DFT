@@ -268,12 +268,13 @@ def readme4(rec, got):
 
 
 # ── 2 단계 (사슬 길이) 의 묶음 ─────────────────────────────────────────────────
-CHAIN2 = {1: "paa1", 2: "paa2r", 3: "paa3rr"}
+CHAIN2 = {1: "paa1", 2: "paa2r", 3: "paa3rr", 4: "paa4rrr"}         # 넷은 사슬 4 까지 읽은 판독에만 있다
 FORM2 = {"h": ("–COOH", "COOH"), "m": ("–COO⁻", "COO-")}
 KIND2 = [("", 0, "{F}", "PAA fragment, {u}, {f}"), ("zn_", 2, "Zn_5H2O_{F}", "Zn2+ with five water molecules and a PAA fragment, {u}, bound through {f}"), ("i3_", -1, "I3-_{F}", "I3- next to a PAA fragment, {u}, {f}")]
 QUANTITY2 = {"교환 ΔG –COOH": "exchange free energy, -COOH", "교환 ΔG –COO⁻": "exchange free energy, -COO-", "그 둘의 차 (–COO⁻ − –COOH)": "exchange free energy, -COO- minus -COOH",
              "I₃⁻ 결합 –COOH": "I3- binding energy, -COOH", "I₃⁻ 결합 –COO⁻": "I3- binding energy, -COO-"}
-U_WORD = {1: "one unit", 2: "two units", 3: "three units"}
+U_WORD = {1: "one unit", 2: "two units", 3: "three units", 4: "four units"}
+STEP2 = {"변화_2→3_eV": "two to three units", "변화_3→4_eV": "three to four units"}
 
 
 def step2(reading, kept, date, root=REPO):
@@ -284,12 +285,13 @@ def step2(reading, kept, date, root=REPO):
         d = Q.accept(os.path.join(root, reading), C.KIND)      # 개정 10 의 확정 기록만
     except Q.Refuse as x:
         raise Refuse(str(x))
-    if "변화_3→4_eV" in d or len(d["표_eV"]) != len(CHAIN2) * len(FORM2):
-        raise Refuse("사슬 1 · 2 · 3 의 판독이 아니다 — 이 묶음의 표는 길이 셋만 안다")
+    top = 4 if "변화_3→4_eV" in d else 3
+    if set(d["표_eV"]) != {f"사슬 {u} {ko}" for u in range(1, top + 1) for ko, _ in FORM2.values()}:
+        raise Refuse(f"사슬 1 – {top} 의 판독이 아니다 — 길이마다 두 꼴이 다 있어야 한다")
     ix = json.load(open(os.path.join(root, kept, "INDEX.json"), encoding="utf-8"))["종"]
     rows = []
     for pre, q0, nm, words2 in KIND2:
-        for u, c in CHAIN2.items():
+        for u, c in list(CHAIN2.items())[:top]:
             for s, (_, F) in FORM2.items():
                 sp = f"{pre}{c}_{s}"
                 if "없음" in ix[sp]:
@@ -299,37 +301,42 @@ def step2(reading, kept, date, root=REPO):
                     raise Refuse(f"{sp}: 전하 · 용매 · 구조 파일이 INDEX.json 과 다르다")
                 rows.append({"이름": f"{len(rows) + 1:02d}_" + nm.format(F=f"PAA{u}_{F}"), "종": sp, "구조": os.path.join(kept, sp + ".xyz"), "전하": want[0], "설명": words2.format(u=U_WORD[u], f="-" + F),
                              "방법": f"r2SCAN-3c, {'SMD18' if pre == 'i3_' else 'SMD'} water, ORCA 6.1.1", "상태": "final"})
-    return {"schema": "zn_pack/step2", "date": date, "title": "PAA 를 얼마나 길게 잡아야 하나 — 페이지와 함께 보내는 자료", "판독": reading, "자료": rows, "표_eV": d["표_eV"], "변화_2→3_eV": d["변화_2→3_eV"],
+    return {"schema": "zn_pack/step2", "date": date, "title": "PAA 를 얼마나 길게 잡아야 하나 — 페이지와 함께 보내는 자료", "판독": reading, "자료": rows, "표_eV": d["표_eV"], **{k: d[k] for k in STEP2 if k in d},
             "고르기": d["고르기"]["말"], "더_낮은_꼴이_남아_있을_수_있는_종": sorted(d["표지"][Q.LOWER])}
+
+
+CHANGE2 = {False: "2_change_from_two_to_three_units.csv", True: "2_change_when_one_unit_is_added.csv"}
 
 
 def tables2(rec, got):
     ev = lambda v: None if v is None else f"{v:.3f}"
     low = set(rec["더_낮은_꼴이_남아_있을_수_있는_종"])
     val = [(U_WORD[u], "-" + F, ev(r["교환_ΔE"]), ev(r["교환_ΔG"]), ev(r["I3_결합_E"]) if r["I3_결합_E"] is not None else "not bound", *[ev(r["폭"][k]) for k in ("토막", "Zn", "I3")], "; ".join(f"a lower shape may exist for the {w}" for w, k in (("PAA", ""), ("Zn complex", "zn_"), ("I3 pair", "i3_")) if f"{k}{CHAIN2[u]}_{s}" in low))
-           for u in CHAIN2 for s, (ko, F) in FORM2.items() for r in [rec["표_eV"][f"사슬 {u} {ko}"]]]
-    if set(rec["변화_2→3_eV"]) != set(QUANTITY2):
+           for u in CHAIN2 for s, (ko, F) in FORM2.items() if f"사슬 {u} {ko}" in rec["표_eV"] for r in [rec["표_eV"][f"사슬 {u} {ko}"]]]
+    steps = [k for k in STEP2 if k in rec]; four = len(steps) > 1
+    if any(set(rec[j]) != set(QUANTITY2) for j in steps):
         raise Refuse("변화의 줄이 다르다")
-    chg = [(QUANTITY2[k], {"둘 다 안 붙음": "not bound at either length", "하나만 붙음": "bound at one length only"}[v] if isinstance(v, str) else ev(v), "0.05", "no" if v == "하나만 붙음" or not isinstance(v, str) and abs(v) > 0.05 else "yes") for k, v in rec["변화_2→3_eV"].items()]
+    chg = [(*([STEP2[j]] * four), QUANTITY2[k], {"둘 다 안 붙음": "not bound at either length", "하나만 붙음": "bound at one length only"}[v] if isinstance(v, str) else ev(v), "0.05", "no" if v == "하나만 붙음" or not isinstance(v, str) and abs(v) > 0.05 else "yes") for j in steps for k, v in rec[j].items()]
     sh = [(r, around(at)) for r, at in got]
     return {
         "0_structures_list.csv": table(["file", "description", "net_charge", "atoms", "formula", "method", "state"], [(r["이름"], r["설명"], r["전하"], len(at), formula(at), r["방법"], r["상태"]) for r, at in got]),
         "1_values_by_length.csv": table(["PAA_length", "PAA_form", "exchange_dE_eV", "exchange_dG_eV", "I3_binding_dE_eV", "difference_between_two_searches_PAA_eV", "difference_between_two_searches_Zn_eV", "difference_between_two_searches_I3_eV", "note"], val),
-        "2_change_from_two_to_three_units.csv": table(["quantity", "change_eV", "threshold_eV", "within_threshold"], chg),
+        CHANGE2[four]: table([*(["growth"] * four), "quantity", "change_eV", "threshold_eV", "within_threshold"], chg),
         "3_Zn_O_distances.csv": table(["file", "Zn_O_PAA_Angstrom"] + [f"Zn_O_water{i}_Angstrom" for i in range(1, 7)], [(r["이름"], next((f"{d:.3f}" for d, w in s if not w), None), *([f"{d:.3f}" for d, w in s if w] + [None] * 6)[:6]) for r, s in sh if s]),
         "4_hydrogen_bonds.csv": table(["file", "donor", "acceptor", "H_O_distance_Angstrom"], [(r["이름"], a, b, f"{d:.2f}") for r, at in got for a, b, d in bonds(at)])}
 
 
 def readme2(rec, got):
+    four = "변화_3→4_eV" in rec
     return f"""Zn 분리막 바인더 계산 — PAA 의 길이를 정한 계산, 자료 묶음 ({rec['date']})
 
 함께 보낸 페이지에 나온 표와 그림의 숫자, 그리고 계산이 끝난 분자 구조가 들어 있다.
-앞서 보낸 3일차 묶음의 PAA 구조는 이것으로 바꿔 쓴다.
+{"앞서 보낸 5일차 묶음에 반복 단위 넷을 더한 것이다. 5일차 묶음 대신 이것을 쓴다." if four else "앞서 보낸 3일차 묶음의 PAA 구조는 이것으로 바꿔 쓴다."}
 
 [tables] 표 — CSV 파일. 엑셀이나 Origin 에서 바로 열린다. 글은 영어다.
   0_structures_list.csv                  구조 파일마다 무엇인지, 전하, 원자 수, 화학식, 계산 방법
   1_values_by_length.csv                 길이마다의 값. exchange 는 물 하나와 자리를 바꾸는 에너지, I3_binding 은 I3- 가 붙는 에너지
-  2_change_from_two_to_three_units.csv   둘에서 셋으로 늘릴 때의 변화와, 미리 정한 문턱
+  {CHANGE2[four]:<38} {"둘에서 셋, 셋에서 넷으로" if four else "둘에서 셋으로"} 늘릴 때의 변화와, 미리 정한 문턱
   3_Zn_O_distances.csv                   Zn 과 산소 사이의 거리. PAA 는 바인더의 산소, water 는 물의 산소
   4_hydrogen_bonds.csv                   PAA 가 만든 수소 결합
 
@@ -847,7 +854,7 @@ def selftest():
     # 2 단계 — 실제 이완한 구조 (3일차 것) 를 답처럼 놓고, 없는 종은 같은 꼴로 채운다
     k2, src2 = os.path.join(d, "kept2"), os.path.join(REPO, "db", "structures", "zn_step2_interim_2026_12_29")
     os.makedirs(k2)
-    sp2 = [f"{p}{c}_{s}" for p, *_ in KIND2 for c in CHAIN2.values() for s in FORM2]
+    sp2 = [f"{p}{c}_{s}" for p, *_ in KIND2 for c in list(CHAIN2.values())[:3] for s in FORM2]
     for sp in sp2:
         g = os.path.join(src2, sp + ".xyz")
         if not os.path.exists(g):
@@ -856,7 +863,7 @@ def selftest():
     I2 = {sp: {"없음": "x"} if sp == "i3_paa3rr_m" else {"전하": {"zn": 2, "i3": -1}.get(sp[:2], 0) - sp.endswith("_m"), "용매": "smd18" if sp[:2] == "i3" else "smd", "파일_sha256": hashlib.sha256(open(os.path.join(k2, sp + ".xyz"), "rb").read()).hexdigest()} for sp in sp2}
     seal2 = lambda **k: json.dump({"종": {**I2, **k}}, open(os.path.join(k2, "INDEX.json"), "w", encoding="utf-8"), ensure_ascii=False)
     seal2()
-    tab2 = {f"사슬 {u} {ko}": {"교환_ΔE": -0.1 * u, "교환_ΔG": 0.1 * u, "교환_ΔG_5+1": 0.0, "I3_결합_E": None if (u, s) == (3, "m") else -0.2, "폭": {"토막": 0.0, "Zn": 0.03, "I3": 0.01}} for u in CHAIN2 for s, (ko, _) in FORM2.items()}
+    tab2 = {f"사슬 {u} {ko}": {"교환_ΔE": -0.1 * u, "교환_ΔG": 0.1 * u, "교환_ΔG_5+1": 0.0, "I3_결합_E": None if (u, s) == (3, "m") else -0.2, "폭": {"토막": 0.0, "Zn": 0.03, "I3": 0.01}} for u in (1, 2, 3) for s, (ko, _) in FORM2.items()}
     D2 = {"말": "사슬 4 를 더한다 — x", "변화_2→3_eV": dict(zip(QUANTITY2, (0.1, 0.1, 0.0, -0.05, "하나만 붙음"))), "표_eV": tab2, "고르기": {"말": "고르기를 바꿔도 같다"}, "표지": {"더 낮은 꼴이 남아 있을 수 있다": {"i3_paa2r_h": "x", "paa1_m": "y", "zn_paa1_m": "z"}}}
     import zn_chain as C2
     import zn_rules as Q2
@@ -877,7 +884,14 @@ def selftest():
     seal2()
     put2("c2.json", D2, False); chk(refuses(lambda: step2("c2.json", "kept2", "2026-01-03", d), "확정 기록이 아니다"), "2 단계: 확정 기록이 아닌 판독")
     for more in ({"변화_3→4_eV": {}}, {"표_eV": {**tab2, "사슬 4 –COOH": tab2["사슬 3 –COOH"]}}):
-        put2("c3.json", {**D2, **more}); chk(refuses(lambda: step2("c3.json", "kept2", "2026-01-03", d), "길이 셋만"), "2 단계: 사슬 4 의 값까지 든 판독")
+        put2("c3.json", {**D2, **more}); chk(refuses(lambda: step2("c3.json", "kept2", "2026-01-03", d), "의 판독이 아니다"), "2 단계: 사슬 4 의 변화나 값이 하나만 든 판독")
+    D4 = {**D2, "말": "사슬 3 으로 굳힌다 — x", "변화_3→4_eV": dict(zip(QUANTITY2, (0.01, 0.02, 0.01, -0.05, "둘 다 안 붙음"))), "표_eV": {**tab2, **{f"사슬 4 {ko}": {**tab2["사슬 3 " + ko], "교환_ΔG": 0.44} for ko, _ in FORM2.values()}}}; more4 = {}
+    for sp in [f"{p}paa4rrr_{s}" for p, *_ in KIND2 for s in FORM2]:
+        open(os.path.join(k2, sp + ".xyz"), "w").write(open(os.path.join(k2, sp.replace("4rrr", "1") + ".xyz")).read()); more4[sp] = {"없음": "x"} if sp == "i3_paa4rrr_m" else {**I2[sp.replace("4rrr", "1")]}
+    seal2(**more4); put2("f.json", D4); r4 = step2("f.json", "kept2", "2026-01-04", d); F4 = files(r4, d); T4_ = {q: list(csv.reader(io.StringIO(v.decode()))) for q, v in F4.items() if q.endswith(".csv")}; rd4 = F4["README.txt"].decode("utf-8-sig"); g4 = T4_["tables/2_change_when_one_unit_is_added.csv"]
+    chk(len(F4) == 1 + 5 + 34 + 10 and [x["이름"] for x in r4["자료"]][6:9] == ["07_PAA4_COOH", "08_PAA4_COO-", "09_Zn_5H2O_PAA1_COOH"] and "tables/2_change_from_two_to_three_units.csv" not in F4 and [x[:2] for x in T4_["tables/1_values_by_length.csv"][7:]] == [["four units", "-COOH"], ["four units", "-COO-"]] and T4_["tables/1_values_by_length.csv"][7][3] == "0.440", f"2 단계 · 사슬 4: 파일 {len(F4)} · 넷째 길이의 구조와 값이 들어 있다")
+    chk(g4[0][0] == "growth" and [x[0] for x in g4[1:]] == ["two to three units"] * 5 + ["three to four units"] * 5 and [x[-1] for x in g4[6:]] == ["yes"] * 5 and g4[10][2] == "not bound at either length", "2 단계 · 사슬 4: 두 걸음의 변화가 한 표에")
+    chk("2_change_when_one_unit_is_added.csv" in rd4 and "셋에서 넷으로" in rd4 and "5일차 묶음 대신" in rd4 and "3일차" not in rd4 and "3일차" in F2["README.txt"].decode("utf-8-sig") and "5일차" not in F2["README.txt"].decode("utf-8-sig"), "2 단계 · 사슬 4: 읽는 법이 어느 묶음을 바꿔 쓰는지 말한다"); seal2()
     chk(refuses(lambda: tables2({**r2, "변화_2→3_eV": {**r2["변화_2→3_eV"], "x": 0.0}}, []), "줄이 다르다"), "2 단계: 모르는 변화의 줄")
     chk(refuses(lambda: files({**r2, "자료": [dict(x, 구조="kept2/paa1_h.xyz", 전하=0) if x["종"] == "i3_paa1_h" else x for x in r2["자료"]]}, d), "이름과 다른 구조 ['13_"), "2 단계: I 가 없는 구조를 I₃⁻ 라고 적음")
     open(os.path.join(k2, "zn_paa1_h.xyz"), "w").write(open(os.path.join(REPO, "db/inputs/zn_step4_2026_12_28/starts/coo_w4__A1.xyz")).read())

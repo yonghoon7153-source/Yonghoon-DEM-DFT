@@ -2,14 +2,14 @@
 # day_page.sh — 올라온 Zn 결과에서 그날의 페이지까지 한 번에: 판독 → 답이 된 구조 → 페이지 → 그림 → 자료 묶음 → 점검 → 화면. 글과 규칙은 여기 없다 (단계마다의 도구가 갖고 있다).
 #
 #   day_page.sh step4 <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step4_날짜>=<푼 폴더>
-#   day_page.sh chain <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step2a_날짜>=<푼 폴더[,폴더…]> <zn_step2d_…>=… <zn_step2e_…>=… <zn_step2f_…>=…
+#   day_page.sh chain <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step2a_날짜>=<푼 폴더[,폴더…]> <zn_step2d_…>=… <zn_step2e_…>=… <zn_step2f_…>=… [<zn_step2g_…>=… <zn_step2h_…>=…]
 #   day_page.sh order <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step3a_날짜>=<푼 폴더[,폴더…]> <zn_step3b_날짜>=<푼 폴더[,폴더…]> [<zn_step3c_날짜>=<푼 폴더[,폴더…]>]
 #   day_page.sh iodine <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step6a_날짜>=<푼 폴더[,폴더…]> <zn_step6b_날짜>=<푼 폴더[,폴더…]>
 #   day_page.sh esp <YYYY-MM-DD> <일차> <단계 표의 글 JSON> <zn_step5_이름>=<다 셈한 폴더[,폴더…]> [<zn_step5_이름>=…]
 #   day_page.sh --selftest
 #
-#   푼 폴더 = land_zn.sh 나 zn_collect.py --unpack 이 만든 것. zn_step2f_… (I₃⁻ 를 다시 찾은 세트 · 개정 7) 는 zn_again.py 로 읽는다.
-#   chain 은 세트 넷을 다 줘야 한다 (개정 10). 네 세트의 단일점으로 더 낮은 꼴이 남았을 종을 먼저 가려 (shortlist_check.py) 그 표지를 사슬 판독에 넘긴다.
+#   푼 폴더 = land_zn.sh 나 zn_collect.py --unpack 이 만든 것. zn_step2f_… 와 zn_step2h_… (I₃⁻ 를 다시 찾은 세트 · 개정 7) 는 zn_again.py 로 읽는다.
+#   chain 은 세트 넷을 다 줘야 한다 (개정 10). 사슬 4 를 읽을 때는 zn_step2g_… (맨 토막 · Zn) 와 zn_step2h_… (I₃⁻) 를 더해 여섯을 준다 — 둘 가운데 하나만 주면 멈춘다. 네 세트의 단일점으로 더 낮은 꼴이 남았을 종을 먼저 가려 (shortlist_check.py) 그 표지를 사슬 판독에 넘긴다.
 #   개정 10 의 규칙을 아직 안 쓰는 판독 도구로는 그 단계를 읽지 않는다 (도구에 zn_rules 가 없으면 멈춘다).
 #   order (3 단계 · 바인더끼리 견주기) 는 저장소에 있는 가장 새 4 단계 판독과 사슬 길이의 판독을 같이 읽는다. 둘 가운데 하나라도 없으면 시작하지 않는다. 앞부분 (3a) 도 그 사슬 판독으로 다시 읽어 새 날짜로 남긴다.
 #   zn_step3c_… (여섯째 확인) 를 같이 주면 3b 까지의 판독을 OUT 에 먼저 내고, 거기에 여섯째 확인을 더한 것이 저장소의 판독이 된다.
@@ -68,7 +68,11 @@ zn_pack.py check db/properties/zn_step4_pack_2099_01_02.json docs/collab/zn_day0
     : > "$T/calls"; go "$k" 2099-01-05 6 "$T/w.json" "${w[@]}"; r1=$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"$q.py 가 아직 개정 10"* ]] && echo 1); mv "$T/q.py" "$T/tools/zn/$q.py"; ck "$r1" "⛔음성: $q.py 가 개정 10 의 규칙을 안 쓰면 $k 를 읽지 않는다"; done
   : > "$T/calls"; go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"모자라다"* ]] && echo 1)" "⛔음성: 두 배 세트가 빠지면 아무것도 읽지 않는다"
   go chain 2099-01-05 6 "$T/w.json" zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/none" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"; ck "$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"폴더가 없다"* ]] && echo 1)" "⛔음성: 푼 폴더가 없으면 아무것도 읽지 않는다"
-  F="zn_strip.py read"; go step4 2099-01-06 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 1 ] && [[ $o == *"가짜 거부"* ]] && echo 1)" "⛔음성: 판독이 거부하면 거기서 멈추고 까닭을 보인다"
+  : > "$T/calls"; E4=(zn_step2a_2026_12_24="$T/w1" zn_step2d_2026_12_28="$T/w3" zn_step2e_2026_12_28="$T/w2" zn_step2f_2026_12_29="$T/w4"); go chain 2099-01-05 6 "$T/w.json" "${E4[@]}" zn_step2g_2026_12_31="$T/w1"; r1=$([ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"사슬 4 는 세트 둘"* ]] && echo 1); go chain 2099-01-05 6 "$T/w.json" "${E4[@]}" zn_step2h_2099_01_03="$T/w1"
+  ck "$([ "$r1" = 1 ] && [ $rc != 0 ] && [ ! -s "$T/calls" ] && [[ $o == *"사슬 4 는 세트 둘"* ]] && echo 1)" "⛔음성: 사슬 4 의 세트가 하나만 왔으면 (어느 쪽이든) 아무것도 읽지 않는다"
+  go chain 2099-01-05 6 "$T/w.json" "${E4[@]}" zn_step2g_2026_12_31="$T/w1,$T/w2" zn_step2h_2099_01_03="$T/w3"; ck "$([ $rc = 0 ] && [ "$(calls | sed -n 5p)" = "zn_funnel.py read db/inputs/zn_step2g_2026_12_31 --work T/w1 T/w2 --json T/out/zn_step2g_2026_12_31.json" ] && [ "$(calls | sed -n 6p)" = "zn_again.py read db/inputs/zn_step2h_2099_01_03 --work T/w3 --json T/out/zn_step2h_2099_01_03.json" ] && [[ "$(calls | sed -n 7p)" == "shortlist_check.py "*" db/inputs/zn_step2g_2026_12_31=T/w1,T/w2 db/inputs/zn_step2h_2099_01_03=T/w3 --json T/out/shortlist.json" ]] && [[ "$(calls | sed -n 8p)" == "zn_chain.py read "*" T/out/zn_step2g_2026_12_31.json T/out/zn_step2h_2099_01_03.json --shortlist "* ]] && [ "$(calls | wc -l)" = 15 ] && echo 1)" "사슬 4: 여섯 세트를 다 읽고 (I₃⁻ 의 세트는 zn_again.py 로) 표지와 판정에 여섯을 함께 넘긴다"
+  rm -rf "$T"/db/properties/*2099_01_05* "$T"/db/structures/*2099_01_05* "$T"/docs/collab/*2099_01_05*
+  F="zn_strip.py read"; : > "$T/calls"; go step4 2099-01-06 7 "$T/w.json" zn_step4_2026_12_28="$T/w1"; F=; ck "$([ $rc != 0 ] && [ "$(calls | wc -l)" = 1 ] && [[ $o == *"가짜 거부"* ]] && echo 1)" "⛔음성: 판독이 거부하면 거기서 멈추고 까닭을 보인다"
   : > "$T/calls"; go order 2099-01-07 6 "$T/w.json" zn_step3a_2026_12_28="$T/w1,$T/w2" zn_step3b_2026_12_31="$T/w3,$T/w4"
   R4=db/properties/zn_step4_reading_2099_01_02.json; RC=db/properties/zn_step2_chain_reading_2099_01_04.json; R3=db/properties/zn_step3a_reading_2099_01_07.json; R=db/properties/zn_step3_reading_2099_01_07.json; KK=db/structures/zn_step3_relaxed_2099_01_07; PG=docs/collab/zn_day06_2099_01_07.html; PK=db/properties/zn_step3_pack_2099_01_07.json
   want="shortlist_check.py db/inputs/zn_step3a_2026_12_28=T/w1,T/w2 db/inputs/zn_step3b_2026_12_31=T/w3,T/w4 --json T/out/shortlist.json
@@ -138,7 +142,8 @@ case $KIND in
          S4=$(ls db/properties/zn_step4_reading_*.json 2>/dev/null | tail -n 1 || true); CH=$(ls db/properties/zn_step2_chain_reading_*.json 2>/dev/null | tail -n 1 || true); [ -n "$S4" ] || { echo "⛔ 4 단계의 판독이 없다 (db/properties/zn_step4_reading_…)"; exit 1; }; [ -n "$CH" ] || { echo "⛔ 사슬 길이의 판독이 없다 (db/properties/zn_step2_chain_reading_…)"; exit 1; };;
   iodine) J=db/properties/zn_step6_reading_$U.json; K=db/structures/zn_step6_relaxed_$U; Q=db/properties/zn_step6_pack_$U.json; for x in 6a 6b; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_…"; exit 1; }; done;;
   esp) J=db/properties/zn_step5_reading_$U.json; K=db/structures/zn_step5_esp_$U; Q=db/properties/zn_step5_pack_$U.json; for x in "$@"; do [[ $x == zn_step5_*=* ]] || { echo "⛔ 5 단계의 폴더는 zn_step5_<이름>=<다 셈한 폴더> 로 적는다: $x"; exit 1; }; done;;
-  chain) J=db/properties/zn_step2_chain_reading_$U.json; K=db/structures/zn_step2_relaxed_$U; Q=db/properties/zn_step2_pack_$U.json; for x in 2a 2d 2e 2f; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_… (2 단계는 묶음이 다 온 뒤에만 읽는다)"; exit 1; }; done;;
+  chain) J=db/properties/zn_step2_chain_reading_$U.json; K=db/structures/zn_step2_relaxed_$U; Q=db/properties/zn_step2_pack_$U.json; for x in 2a 2d 2e 2f; do [[ " $*" == *" zn_step${x}_"* ]] || { echo "⛔ 세트가 모자라다: zn_step${x}_… (2 단계는 묶음이 다 온 뒤에만 읽는다)"; exit 1; }; done
+         n4=0; for x in 2g 2h; do [[ " $*" != *" zn_step${x}_"* ]] || n4=$((n4 + 1)); done; [ $n4 != 1 ] || { echo "⛔ 사슬 4 는 세트 둘 (zn_step2g_… · zn_step2h_…) 이 다 온 뒤에만 읽는다"; exit 1; };;
 esac
 if [ "$FROM" = page ]; then L="$P $Q"; else L="$J $J3 $K $P $Q"; fi
 for x in $L; do [ ! -e "$x" ] || { echo "⛔ 이미 있다: $x"; exit 1; }; done
@@ -147,7 +152,7 @@ for x in "$@"; do IFS=, read -ra d <<< "${x#*=}"; for y in "${d[@]}"; do [ -d "$
 read_one() { python3 -B "tools/zn/$1" read "${@:2}" > "$O/read.txt" 2>&1 || { echo "⛔ 판독 ($1)"; tail -n 5 "$O/read.txt"; exit 1; }; cat "$O/read.txt" >> "$O/reads.txt"; echo "판독 ✅ ${1%.py} · $(basename "$2" .json)"; }
 flags() { python3 -B tools/zn/lines/shortlist_check.py "${G[@]}" --json "$O/shortlist.json" >> "$O/reads.txt" || { echo "⛔ 표지의 근거 (shortlist_check.py)"; exit 1; }; }
 if [ "$FROM" != page ]; then : > "$O/reads.txt"; fi
-for x in "$@"; do s=${x%%=*}; IFS=, read -ra d <<< "${x#*=}"; W+=("${d[@]}"); f=$O/$s.json; F+=("$f"); G+=("db/inputs/$s=${x#*=}"); t=zn_funnel.py; case $s in zn_step2f_*) t=zn_again.py;; esac
+for x in "$@"; do s=${x%%=*}; IFS=, read -ra d <<< "${x#*=}"; W+=("${d[@]}"); f=$O/$s.json; F+=("$f"); G+=("db/inputs/$s=${x#*=}"); t=zn_funnel.py; case $s in zn_step2[fh]_*) t=zn_again.py;; esac
   [ "$KIND" = chain ] && [ "$FROM" != page ] && read_one $t "db/inputs/$s" --work "${d[@]}" --json "$f"; done
 if [ "$KIND" = step4 ]; then
   if [ "$FROM" != page ]; then read_one zn_strip.py "db/inputs/${1%%=*}" --work "${W[@]}" --json "$J"; python3 -B tools/zn/lines/strip_page.py keep "$J" "db/inputs/${1%%=*}" "${W[0]}" "$K" | tail -n 1; fi

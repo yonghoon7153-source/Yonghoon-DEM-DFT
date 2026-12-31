@@ -20,7 +20,7 @@ e|db/inputs/zn_step2f_2026_12_29|i3_paa2r_m|2|zn_again
 f|db/inputs/zn_step2f_2026_12_29|i3_paa2r_h|1|zn_again"
 PINS="552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b  tools/zn/zn_funnel.py
 cbaf6c5f1b7b538b29d5d49a058ef720729db2a61cf022ba559f2aecb6d76d2a  tools/zn/zn_bind.py
-447bcc8f05aef4a23345e79367fe9ecb79d9bc0e3b97a1b4832eed4f480bb533  tools/zn/zn_again.py
+3d80cd0f1490c7abc24bb33f8c3a39e53fc61570e9fb17dfc3a9d73b31f13728  tools/zn/zn_again.py
 f08616813e9d3574ae8b4cc882d6f9e00592ae1585b11cef961bbb1af27d9cdf  tools/zn/zn_strip.py
 9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93  tools/zn/zn_search.py
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py
@@ -95,6 +95,7 @@ exec "$PYX" "$W/tools/zn/zn3_ibb.py" status --root "$R" --width "\${COLUMNS:-150
 W2
 for x in $N; do
   d=; for y in $ALL; do [ "$(col $y 4)" = "$(col $x 4)" ] && read -r j st <<< "$(inq $y)" && [ -n "$j" ] && d=$d:$j; done      # 같은 줄의 잡이 큐에 있으면 그것이 끝난 뒤에
+  d=$d$(printf '%s\n' "$Q" | awk -v l="$(col $x 4)" '$1 ~ /^sib_/ && (index("abef", substr($1, 5)) ? 1 : index("cdgh", substr($1, 5)) ? 2 : l) == l { printf ":%s", $2 }')      # 같은 줄에 소듐의 잡 (a b 와 그 짝 e f = 1 · c d 와 g h = 2 · 모르는 이름은 어느 줄이든) 이 있으면 그것까지 — 두 묶음을 합쳐 마흔 칸을 넘지 않게
   raw=$(sbatch --parsable -J zn3_$x --no-requeue ${d:+--dependency=afterany$d} -t "${TL:-7-00:00:00}" "--output=$L/%x_%j.log" --export=REPO="$W",HOME="$HOME",PYX="$PYX",MPI="$P",ORCA="$O",SET="$(col $x 2)",TOOL="$(col $x 5)",WORK="$R/$x",SPECIES="$(col $x 3 | tr ' ' :)",RETRY="${RETRY:-0}" "$W/tools/zn/zn3_ibb.sbatch") || stop "sbatch 가 거절했다 (위 줄)"
   j=${raw%%;*}; printf '%s\n' "$j" | grep -qxE '[0-9]+' || stop "sbatch 응답이 이상하다 ('$raw') · 접수됐는지 모른다 — 다시 붙이지 말고 이 화면을 보내 주세요"
   { grep -v "^$x " "$R/JOBS"; echo "$x $j $(col $x 2) $(col $x 5)"; } > "$R/JOBS.new"; mv "$R/JOBS.new" "$R/JOBS"; Q="$Q

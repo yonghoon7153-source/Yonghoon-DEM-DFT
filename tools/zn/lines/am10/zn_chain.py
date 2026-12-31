@@ -44,6 +44,7 @@ RAW0 = os.path.join(REPO, "db/raw/zn_binder_cluster_2026_12_23/hit2_1224_090542"
 EV, W_STD, LIMIT = Q.EV, 0.1031, Q.LIMIT                                  # Eh → eV · 물 55.34 M (RT ln 55.34 · 카드 2 절 '표준 상태') · 문턱 0.05 eV (카드 4 절 · 개정 1 ③)
 CHAIN = {1: "paa1", 2: "paa2r", 3: "paa3rr"}
 STATE = {"h": "–COOH", "m": "–COO⁻"}
+TWICE = 240                                                                # I₃⁻ 종의 시작이 난수 120 + 씨앗 120 이면 '한 번 두 배' 를 벌써 한 것이다 (개정 7 ④ — 폭이 넓어도 더 늘리지 않고 값 옆에 적는다)
 FOUR = {4: "paa4rrr"}                                                     # 2 → 3 이 문턱을 넘었을 때만 더하는 사슬
 NEED, MORE = ([f"{p}{c}_{s}" for c in cs.values() for s in STATE for p in ("", "zn_", "i3_")] for cs in (CHAIN, FOUR)); NEED.insert(0, "i3")
 GAP = "그 둘의 차 (–COO⁻ − –COOH)"
@@ -114,7 +115,7 @@ def join(n, q):
     out = {"E": pick and pick[1], "G": pick and (None if n == "i3" else pick[0]), "폭": many["폭"], "K": many["K"], "세트": " + ".join(x["세트"] for x in q), "폭의_세트": many["세트"], "떨어짐": not rows, "수": {k: sum(x["수"][k] for x in q) for k in many["수"]},
            "고른_세트": pick and pick[3], "이름표": pick and pick[4], "잡": pick and pick[5], "봉인": pick and next(x["봉인"] for x in q if x["세트"] == pick[3]),
            "같은_값": [(g, e) for g, e, *_ in same], "바꿔_본_것": [(g, e) for g, e, _ in many["바꿔_본_것"]] + ([(pick[0], pick[1])] if pick else [])}
-    return {**out, "두배": True} if len(q) > 1 else out
+    return {**out, "두배": True} if len(q) > 1 or n.startswith("i3_") and many["K"] >= TWICE else out
 
 
 def unmeasured(v):
@@ -325,9 +326,9 @@ def selftest():
             return frag in str(x)
         return False
     w = {"h2o": (-76.0, -76.0), "w6": (-2236.0, -2235.0), "w5w1": (-2235.99, -2234.99)}; A = "away"
-    KN = {"zn_step2A": [n for n in NEED if "2r" not in n], "zn_step2B": [n for n in NEED if "2r" in n], "zn_step2E": ["zn_paa3rr_m"], "zn_step2F": ["i3_paa2r_h", "i3_paa2r_m", "i3_paa3rr_h", "i3_paa3rr_m"], "zn_step2G": MORE}
-    SEAL = {s: c * 64 for s, c in zip(KN, "abefg")}; known = {SEAL[s]: (s, {n: 1 if n == "i3" else {"E": 960, "F": 240}.get(s[-1], 480 if n.startswith("zn_") else 120) for n in q}) for s, q in KN.items()}
-    need = {s: q if s[-1] in "EF" else "all" for s, q in KN.items() if s[-1] != "G"}; short = {"schema": "zn_shortlist/v1", "세트": {s: [{"종": n, "합쳐서": 0.0, "표시": ""} for n in q if n != "i3"] for s, q in KN.items()}}
+    KN = {"zn_step2A": [n for n in NEED if "2r" not in n], "zn_step2B": [n for n in NEED if "2r" in n], "zn_step2E": ["zn_paa3rr_m"], "zn_step2F": ["i3_paa2r_h", "i3_paa2r_m", "i3_paa3rr_h", "i3_paa3rr_m"], "zn_step2G": [n for n in MORE if n[:3] != "i3_"], "zn_step2H": [n for n in MORE if n[:3] == "i3_"]}
+    SEAL = {s: c * 64 for s, c in zip(KN, "abefgh")}; known = {SEAL[s]: (s, {n: 1 if n == "i3" else {"E": 960, "F": 240, "H": 240}.get(s[-1], 480 if n.startswith("zn_") else 120) for n in q}) for s, q in KN.items()}
+    need = {s: q if s[-1] in "EF" else "all" for s, q in KN.items() if s[-1] not in "GH"}; short = {"schema": "zn_shortlist/v1", "세트": {s: [{"종": n, "합쳐서": 0.0, "표시": ""} for n in q if n != "i3"] for s, q in KN.items()}}
 
     def rec(n, e, g, wid=0.01, left=(), drop=None, also=(), raw=None):
         """종 하나의 판독 — 묶음 A 의 최저 (A1) 가 E e · G g (Eh) 이고 묶음 B 의 최저 (B1) 는 wid eV 위다. also = [(이름표, E 몇 eV 위, G 몇 eV 위)] 는 카드 고르기에만 더 든 구조. drop = {버린 잡: 까닭} 이면 남은 것이 없다."""
@@ -350,7 +351,7 @@ def selftest():
             c, L = f"{({**CHAIN, **FOUR})[n]}_{s}", -300.0 * n - (0.5 if s == "h" else 0.0); gL, b = L + 0.1 * n, bind[n, s]
             EG[c], EG["zn_" + c] = (L, gL, {}), (L + w["w6"][0] - w["h2o"][0] + (x - 0.2) / EV, gL + w["w6"][1] - w["h2o"][1] + (x - W_STD) / EV, {})
             EG["i3_" + c] = (0.0, 0.0, {"drop": {k: "꼴이 바뀜 (i3_away)" for k in ("opt A1", "opt A2", "opt B1")}}) if b == A else (L - 893.0 + b / EV, L - 893.0 + 0.3 / EV, {})
-        return [{"schema": "zn_funnel_read/v1", "seal_sha256": SEAL[s], "species": [rec(n, *EG[n][:2], **{**EG[n][2], **mod.get(n, {}), **mod.get(f"{s[-1]}:{n}", {})}) for n in q if n in EG]} for s, q in KN.items() if s[-1] not in skip and (four or s[-1] != "G")]
+        return [{"schema": "zn_funnel_read/v1", "seal_sha256": SEAL[s], "species": [rec(n, *EG[n][:2], **{**EG[n][2], **mod.get(n, {}), **mod.get(f"{s[-1]}:{n}", {})}) for n in q if n in EG]} for s, q in KN.items() if s[-1] not in skip and (four or s[-1] not in "GH")]
     go = lambda d, sh=short, nd=need, w_=w: read(d, known, w_, sh, nd); near = lambda x, y: abs(x - y) < 1e-6; calm = {(3, "h"): 0.05, (3, "m"): -0.43}
     held = lambda r, word: r["말"].startswith("아직") and any(word in x for x in [r["말"], *r["까닭"]]) and set(r) == {"말", "까닭"} and "eV]" not in "\n".join(show(r)) and "한꺼번에" in show(r)[-1]
 
@@ -367,8 +368,10 @@ def selftest():
     jump = {(2, "h"): 0.20, (3, "h"): 0.05, (3, "m"): -0.43, (4, "h"): 0.06, (4, "m"): -0.45}; y, y2, y3 = go(world(jump, four=True)), go(world({**jump, (4, "h"): 0.13}, four=True)), go(world(jump, {(4, "m"): A}, four=True))
     chk(y["말"] == "사슬 3 으로 굳힌다 — '사슬 3 → 4 의 변화가 문턱 (0.05 eV) 안이다' 로만 쓴다" and near(y["변화_3→4_eV"]["교환 ΔG –COOH"], 0.01) and near(y["변화_2→3_eV"]["교환 ΔG –COOH"], -0.15) and near(y["표_eV"]["사슬 4 –COO⁻"]["교환_ΔG"], -0.45) and any(x.startswith("사슬 3 → 4 의 변화") for x in show(y)) and "변화_3→4_eV" not in r, "사슬 4: 3 → 4 의 변화가 다 문턱 안이면 사슬 3 으로 굳힌다 (2 → 3 이 넘었어도)")
     chk(all(x["말"].startswith("사용자에게 묻는다") and "사슬 5 로 가지 않는다" in x["말"] for x in (y2, y3)) and y2["말"].endswith("교환 ΔG –COOH · " + GAP) and y3["말"].endswith("I₃⁻ 결합 –COO⁻"), "사슬 4: 3 → 4 도 넘으면 사슬 5 로 가지 않고 묻는다")
-    half = world(jump, four=True); half[-1]["species"] = [x for x in half[-1]["species"] if not x["종"].startswith("i3_")]; y4 = go(half); y5 = go(world(jump, four=True, mod={"i3_paa4rrr_h": {"wid": 0.07}}))
-    chk(held(y4, "모자란") and y4["까닭"] == ["i3_paa4rrr_h (판독 없음)", "i3_paa4rrr_m (판독 없음)"] and held(y5, "i3_paa4rrr_h (0.070 eV)"), "⛔음성: 사슬 4 의 종이 덜 왔거나 폭이 넓으면 까닭만 낸다")
+    y4, y5 = go(world(jump, four=True, skip="H")), go(world(jump, four=True, mod={"paa4rrr_h": {"wid": 0.07}}))
+    chk(held(y4, "모자란") and y4["까닭"] == ["i3_paa4rrr_h (판독 없음)", "i3_paa4rrr_m (판독 없음)"] and held(y5, "paa4rrr_h (0.070 eV)"), "⛔음성: 사슬 4 의 종이 덜 왔거나 폭이 넓으면 까닭만 낸다")
+    y6 = go(world(jump, four=True, mod={"i3_paa4rrr_h": {"wid": 0.07}})); y7 = go(world(jump, mod={"i3_paa1_h": {"wid": 0.07}}))
+    chk(y6["말"].startswith("사슬 3 으로 굳힌다") and y6["두_배로_늘린_종"]["i3_paa4rrr_h"]["폭_eV"] > LIMIT and any("i3_paa4rrr_h" in x and "아직 문턱을 넘는다" in x for x in show(y6)) and held(y7, "i3_paa1_h (0.070 eV)"), "씨앗 시작까지 든 I₃⁻ 종 (시작 240) 은 이미 두 배라 폭이 넓어도 폭만 적는다 · ⛔음성: 시작이 120 인 I₃⁻ 종은 늘리라고 한다")
     # 있어야 할 세트 (규칙 1)
     chk(all(held(go(world(calm, skip=k)), "모자란") for k in "ABEF") and go(world(calm, skip="F"))["까닭"] == [f"{n} (zn_step2F 의 판독 없음)" for n in KN["zn_step2F"]] and len(go(world(calm, skip="A"))["까닭"]) == 13, "⛔음성: 세트가 하나라도 빠지면 까닭만 낸다 (두 배로 늘린 것 · 다시 찾은 것도)")
     for s in "EF":

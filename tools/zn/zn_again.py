@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zn_again.py — I₃⁻ 가 붙은 사슬 2 · 3 네 종의 **둘째 훑기** 와 그 세트 (카드 개정 7). 표준 라이브러리와 zn_search.py 가 쓰는 것만 쓴다.
+"""zn_again.py — I₃⁻ 가 붙은 사슬 2 · 3 네 종 (카드 개정 7) 과 사슬 4 두 종 (개정 9 가 잇는다) 의 **둘째 훑기** 와 그 세트. 표준 라이브러리와 zn_search.py 가 쓰는 것만 쓴다.
 
   python3 tools/zn/zn_again.py seeds  --frag <맨 토막을 이완한 작업 폴더…>                                 어떤 구조에서 출발하는지만 본다
   python3 tools/zn/zn_again.py search --xtb /절대/xtb --old <첫 훑기의 --out 폴더> --frag <작업 폴더…> --out D [--species …] [--jobs 4]
@@ -7,6 +7,7 @@
   python3 tools/zn/zn_again.py check  <세트> [--approved]                                              봉인 · 규칙 대조 (--approved: 카드 · 개정 1 · 개정 7 의 비준까지)
   python3 tools/zn/zn_again.py run    <세트> --work … --orca … --species …    |   status <세트> --work …   |   read <세트> --work … [--json F]      차례 · 화면 · 판독 = zn_funnel.py
   python3 tools/zn/zn_again.py --selftest                                                             xtb · ORCA 없이 도는 검사 (음성 포함)
+  사슬 4: seeds · search 에 --species i3_paa4rrr_m i3_paa4rrr_h 를 주고, 세트 이름은 zn_step2h_<날짜> 로 한다. 종과 볼 결정은 세트의 이름으로 정해진다.
 
 왜 다시 하나: 첫 훑기 (zn_search.py) 는 시작 구조를 xTB 점수로 추려 묶음마다 24 개만 DFT 로 넘겼다. 그 점수 (물의 몫 = GFN2 의 CPCM-X) 는 Zn 종과 산에서만 확인했는데,
   I₃⁻ 가 붙은 사슬 2 · 3 의 네 종에서는 DFT 단일점의 차례와 맞지 않았다 (상관 −0.24 – −0.07 · 종마다 48 짝). 맨 토막의 가장 낮은 꼴 (–COOH 가 옆 –COO⁻ 에 수소 결합한 것) 에서 출발한 시작도 거의 없었다.
@@ -14,12 +15,13 @@
   ① 점수 — 물의 몫을 GFN2 의 ALPB 물로 낸다 (이완은 그대로 COSMO 물 — ALPB 로 이완하면 I₃⁻ 가 달라붙는다). 첫 훑기에서 이완해 둔 것도 이 점수로 다시 매긴다.
   ② 시작 — 묶음마다 난수 시작 K 개에 '씨앗 시작' K 개를 더한다 (카드의 두 배 규칙과 같은 수). 씨앗 = 같은 상태 · 같은 길이의 맨 토막을 DFT 로 이완한 구조 가운데
      가장 낮은 것에서 0.15 eV 안의 서로 다른 것, 낮은 것부터 많아야 여섯. 요오드는 첫 훑기와 똑같이 난수 방향에서 막 닿게 놓는다.
+  사슬 4 의 두 종도 처음부터 이렇게 한다 (사슬 2 · 3 과 같은 수). 세트는 저장소의 가장 새 사슬 길이 판독이 '사슬 4 를 더한다' 일 때만 짓고, 개정 7 · 9 · 10 이 다 비준돼 있어야 돈다.
   그 뒤 (겹침 지우기 · 묶음마다 24 개 · DFT 단일점 · 두 고르기로 이완 · 진동) 는 첫 훑기와 같고 zn_funnel.py 가 한다. 값은 첫 세트와 이 세트를 합쳐 가장 낮은 G 다 (zn_chain.py read 가 합친다).
 
 ⛔ 이 도구가 못 하는 것
   · 전역 최저를 찾지 않는다. 씨앗은 맨 토막의 찾기가 놓친 꼴을 모른다.
   · xTB 의 에너지를 SEARCH.json 에 적지 않는다 (순위만 남는다) · 결과를 판정하지 않는다.
-  · Zn 이 붙은 종 · 사슬 1 · 6 단계의 종은 다루지 않는다 (아래 SPECIES 넷만).
+  · Zn 이 붙은 종 · 사슬 1 · 6 단계의 종은 다루지 않는다 (아래 SPECIES 넷과 FOUR 둘만). 사슬 5 도 다루지 않는다 — 3 → 4 도 문턱을 넘으면 먼저 여쭙는다.
 """
 import argparse
 import contextlib
@@ -43,6 +45,9 @@ from zn_starts import oh_count, xyz_text  # noqa: E402
 
 SPECIES = ("i3_paa2r_m", "i3_paa2r_h", "i3_paa3rr_m", "i3_paa3rr_h")
 SET, AMEND = "zn_step2f_2026_12_29", "D-2026-12-29-zn-binder-cluster-amend7"
+FOUR, FOUR_SET = ("i3_paa4rrr_m", "i3_paa4rrr_h"), re.compile(r"zn_step2h_\d{4}_\d\d_\d\d")      # 사슬 4 의 두 종 · 그 세트의 이름
+FOUR_NEED = (AMEND, "D-2026-12-30-zn-binder-cluster-amend9", "D-2026-12-31-zn-binder-cluster-amend10")      # 시작과 점수 · 사슬 4 를 잇는다 · 읽는 규칙
+SAID = "사슬 4 를 더한다"                                                 # zn_chain.py 의 말 — 이것이 아니면 사슬 4 의 세트를 짓지 않는다
 SCORE = [(1, ["--gxtb"]), (1, ["--gfn", "2", "--alpb", "water"]), (-1, ["--gfn", "2"])]      # 부호 · 단일점 — 물의 몫만 zn_search.py 와 다르다
 WINDOW, MOST = 0.15, 6                                                   # 씨앗: 맨 토막의 최저에서 이 안 (eV) · 많아야 이만큼
 LIMIT = 12                                                               # 점수의 확인 (문서 3 절의 6): DFT 단일점의 최저가 두 묶음 다 점수로 이 등수 안이면 점수가 제 일을 한 것
@@ -220,33 +225,50 @@ def rule():
     return json.loads(json.dumps({"set": f"db/inputs/{SET}", "species": list(SPECIES), "score": SCORE, "seed_window_eV": WINDOW, "seed_max": MOST, "starts_per_batch": {"첫 훑기": F.RULE["starts"]["I3L"], "씨앗": F.RULE["starts"]["I3L"]}}))
 
 
-def ours(sps):
-    """세트의 종이 이 도구의 넷이고 다 두 고르기 · 두 배인가 (봉인 · 구조는 zn_funnel.py 가 본다)."""
-    if sorted(s["name"] for s in sps) != sorted(SPECIES) or any(s["mode"] != "both" or s["K"] != 2 * F.RULE["starts"]["I3L"] for s in sps):
-        raise Refuse("이 도구의 세트가 아니다 (종 넷 · 두 고르기 · 시작 두 배)")
+def names(root):
+    """세트의 이름 → 있어야 할 종. 모르는 이름이면 거부한다."""
+    n = os.path.basename(os.path.abspath(root))
+    if n != SET and not FOUR_SET.fullmatch(n):
+        raise Refuse(f"세트 이름은 {SET} 나 zn_step2h_<날짜> 다 — {n} 은 이 도구의 세트가 아니다")
+    return SPECIES if n == SET else FOUR
+
+
+def ours(sps, want=SPECIES):
+    """세트의 종이 있어야 할 그 종이고 다 두 고르기 · 두 배인가 (봉인 · 구조는 zn_funnel.py 가 본다)."""
+    if sorted(s["name"] for s in sps) != sorted(want) or any(s["mode"] != "both" or s["K"] != 2 * F.RULE["starts"]["I3L"] for s in sps):
+        raise Refuse(f"이 도구의 세트가 아니다 (종 {len(want)} · 두 고르기 · 시작 두 배)")
 
 
 def build(root, d):
-    if os.path.basename(os.path.abspath(root)) != SET:
-        raise Refuse(f"세트 이름은 {SET} 이다")
-    for n in SPECIES:
+    mine = names(root)
+    for n in mine:
         f = os.path.join(d, n, "SEARCH.json"); doc = F.load(f) if os.path.exists(f) else {}
         if doc.get("_도구") != "tools/zn/zn_again.py" or doc.get("순위의_뜻") != MEAN:
             raise Refuse(f"{n}: 이 도구의 훑기 결과가 없다")
-    if set(os.listdir(d)) - set(SPECIES):
-        raise Refuse(f"훑기 폴더에 다른 것이 있다: {sorted(set(os.listdir(d)) - set(SPECIES))[:3]}")
-    sps, h = F.build(root, [d], both=SPECIES); ours(sps)
+    if set(os.listdir(d)) - set(mine):
+        raise Refuse(f"훑기 폴더에 다른 것이 있다: {sorted(set(os.listdir(d)) - set(mine))[:3]}")
+    sps, h = F.build(root, [d], both=mine); ours(sps, mine)
     return sps, h
 
 
-def allowed():
-    """개정 7 이 비준돼 있고 그 규칙이 이 도구의 것인가 — 아니면 거부 (카드와 개정 1 은 zn_funnel.py 가 본다)."""
-    e = [x for x in F.load(F.Z.LEDGER)["decisions"] if x.get("id") == AMEND]
-    if len(e) != 1 or e[0].get("decision_state") != "active" or (e[0].get("ratification") or {}).get("state") != "ratified":
-        raise Refuse(f"결정 원장의 {AMEND} 이 아직 비준되지 않았다")
-    if e[0].get("machine") != rule():
-        raise Refuse("비준한 개정 7 의 규칙이 도구의 규칙과 다르다")
-    return AMEND
+def allowed(need=(AMEND,)):
+    """need 의 결정이 다 비준돼 있고 개정 7 의 규칙이 이 도구의 것인가 — 아니면 거부 (카드와 개정 1 은 zn_funnel.py 가 본다)."""
+    led = F.load(F.Z.LEDGER)["decisions"]
+    for i in need:
+        e = [x for x in led if x.get("id") == i]
+        if len(e) != 1 or e[0].get("decision_state") != "active" or (e[0].get("ratification") or {}).get("state") != "ratified":
+            raise Refuse(f"결정 원장의 {i} 이 아직 비준되지 않았다")
+        if i == AMEND and e[0].get("machine") != rule():
+            raise Refuse("비준한 개정 7 의 규칙이 도구의 규칙과 다르다")
+    return " · ".join(need)
+
+
+def verdict(folder=None):
+    """저장소의 가장 새 사슬 길이 판독 — '사슬 4 를 더한다' 가 아니면 거부. 3 → 4 까지 읽었으면 사슬 4 의 세트는 더 필요 없다."""
+    fs = sorted(glob.glob(os.path.join(folder or os.path.join(F.Z.REPO, "db/properties"), "zn_step2_chain_reading_*.json"))); d = F.load(fs[-1]) if fs else {}
+    if not d.get("말", "").startswith(SAID) or not d.get("확정") or "변화_3→4_eV" in d:
+        raise Refuse(f"사슬 길이의 판독이 '{SAID}' 가 아니다 ({os.path.basename(fs[-1]) + ': ' + d.get('말', '말이 없다') if fs else '판독이 없다'})")
+    return os.path.basename(fs[-1])
 
 
 def told(r):
@@ -261,13 +283,16 @@ def told(r):
 def on_set(argv):
     """세트를 다루는 명령 — 이 도구의 세트인지와 개정 7 의 비준을 본 뒤 zn_funnel.py 에 넘긴다."""
     cmd, root = argv[0], argv[1] if len(argv) > 1 else ""
+    four = names(root) == FOUR
     if cmd != "build":
-        ours(F.check(os.path.abspath(root))[0])
+        ours(F.check(os.path.abspath(root))[0], names(root))
         if cmd == "run" or "--approved" in argv:
-            print("비준 확인 · " + allowed())
+            print("비준 확인 · " + allowed(FOUR_NEED if four else (AMEND,)))
     elif len(argv) != 4 or argv[2] != "--search":
         raise Refuse("build <세트> --search <훑기 폴더>")
     else:
+        if four:
+            print("사슬 길이의 판독 · " + verdict())
         sps, h = build(root, argv[3]); print(f"세트 확인 · 종 {len(sps)} · 시작 구조 {len(F.files(os.path.abspath(root))) - 1} · 봉인 {h}"); return 0
     sys.argv = [os.path.join(HERE, "zn_funnel.py"), *argv]
     if cmd != "read":
@@ -452,6 +477,28 @@ if "--opt" in a:
                     chk(on_set(["read", R0, "--work", "w", "--json", js]) == 2, "⛔음성: 판독이 거부되면 그대로 거부한다"); F.main = lambda: seen.append(list(sys.argv)) or 0
                     other = os.path.join(F.Z.REPO, "db/inputs/zn_step2e_2026_12_28"); F.RULE["starts"].update(ruler); F.RULE["pass"] = passed
                     chk(refuses(lambda: on_set(["run", other, "--work", "w"]), "이 도구의 세트가 아니다"), "⛔음성: 다른 세트 (두 배로 늘린 Zn 종) 는 이 도구로 돌리지 않는다")
+                    # 사슬 4 — 종 둘 · 결정 셋 · 사슬 길이의 판독이 있어야 짓는다
+                    F.RULE["starts"]["I3L"], F.RULE["pass"] = 4, 3; O4, N4 = os.path.join(t, "old4"), os.path.join(t, "new4")
+                    for sp in FOUR:
+                        b0 = body(S.n_atoms(S.parse_name(bare(sp)))); os.makedirs(os.path.join(O4, sp)); rr = [{"batch": b, "k": k, "e": -10.0 - k * 0.01, "s": -5.0, "atoms": S.put_i3([(e, list(p)) for e, p in b0], random.Random(100 * (b == "B") + k)), "ver": "v", "state": "i3"} for b in "AB" for k in range(4)]
+                        open(os.path.join(O4, sp, "ROWS.jsonl"), "w").write("\n".join(json.dumps(z, ensure_ascii=False) for z in [{"종": sp, "이완": S.RELAX, "점수": S.SCORE, "xtb": sha}] + rr) + "\n")
+                    search(x, O4, [], N4, list(FOUR), 2); H = lambda k: os.path.join(t, k, "zn_step2h_2099_01_01"); P4 = os.path.join(t, "repo4", "db/properties"); os.makedirs(P4); keep_r, F.Z.REPO = F.Z.REPO, os.path.join(t, "repo4"); os.makedirs(os.path.join(t, "h")); buf = io.StringIO()
+                    rd = lambda n, **k: F.dump(os.path.join(P4, f"zn_step2_chain_reading_{n}.json"), k); go = lambda where: on_set(["build", H(where), "--search", N4]); no = [refuses(lambda: go("x0"), "판독이 없다")]
+                    rd("2099_01_01", 말="사슬 3 으로 굳힌다", 확정={"규칙": "x"}); no.append(refuses(lambda: go("x1"), "굳힌다")); rd("2099_01_02", 말=SAID + " — 문턱"); no.append(refuses(lambda: go("x2"), "2099_01_02")); rd("2099_01_03", 말=SAID, 확정={"규칙": "x"}, **{"변화_3→4_eV": {}}); no.append(refuses(lambda: go("x3"), "2099_01_03")); rd("2099_01_04", 말=SAID + " — 문턱", 확정={"규칙": "x"})
+                    chk(all(no) and not any(os.path.exists(H(f"x{i}")) for i in range(4)), f"⛔음성: 사슬 길이의 판독이 없거나 · 굳었거나 · 확정이 아니거나 · 3 → 4 까지 읽었으면 사슬 4 의 세트를 짓지 않는다 ({no})")
+                    with contextlib.redirect_stdout(buf):
+                        rc4 = go("h")
+                    s4 = F.check(H("h"))[0] if rc4 == 0 else []; chk(rc4 == 0 and [(z["name"], z["K"], z["mode"], z["env"]) for z in s4] == [(n, 8, "both", "smd18") for n in FOUR] and "2099_01_04.json" in buf.getvalue() and "봉인" in buf.getvalue(), "사슬 4: 가장 새 판독이 '사슬 4 를 더한다' 면 두 종 · 두 배 · 두 고르기 · 요오드 용매로 봉인하고, 어느 판독으로 지었는지 말한다")
+                    chk(refuses(lambda: build(H("y"), N2), "훑기 결과가 없다") and refuses(lambda: build(os.path.join(t, "y2", SET), N4), "훑기 결과가 없다") and refuses(lambda: names("zn_step2h_x"), "세트 이름") and refuses(lambda: names("x_zn_step2h_2099_01_01"), "세트 이름"), "⛔음성: 두 세트의 종을 서로 바꿔 짓지 않는다 · 이름의 꼴이 다르면 거부")
+                    ext = [{"id": i, "decision_state": "active", "ratification": {"state": "ratified"}} for i in FOUR_NEED[1:]]; led = {"decisions": [d for d in led["decisions"] if d.get("id") not in FOUR_NEED]}; seen.clear(); ledger(mine, *ext); F.main = lambda: seen.append(list(sys.argv)) or 0
+                    with contextlib.redirect_stdout(io.StringIO()) as b4:
+                        good4 = on_set(["run", H("h"), "--work", "w"]) == 0 and on_set(["check", H("h"), "--approved"]) == 0
+                    chk(good4 and [z[1] for z in seen] == ["run", "check"] and b4.getvalue().count("amend10") == 2, "사슬 4: 결정 셋이 다 비준돼 있으면 러너에 넘긴다"); seen.clear(); bads = []
+                    for e in ([mine, ext[0]], [mine, ext[1]], ext, [mine, ext[0], dict(ext[1], ratification={"state": "proposed"})], [mine, dict(ext[0], decision_state="proposed"), ext[1]], [dict(mine, machine=dict(rule(), seed_max=5)), *ext]):
+                        ledger(*e); bads.append(refuses(lambda: on_set(["run", H("h"), "--work", "w"]), "비준"))
+                    ledger(mine, *ext); shutil.copytree(R0, H("w")); shutil.copytree(H("h"), os.path.join(t, "w2", SET)); chk(refuses(lambda: on_set(["run", H("w"), "--work", "w"]), "이 도구의 세트가 아니다 (종 2") and refuses(lambda: on_set(["check", os.path.join(t, "w2", SET)]), "이 도구의 세트가 아니다 (종 4") and not seen, "⛔음성: 이름만 맞고 종이 다른 세트는 대조도 돌리기도 하지 않는다")
+                    ledger(mine); chk(all(bads) and not seen and on_set(["run", R0, "--work", "w"]) == 0, "⛔음성: 셋 가운데 하나라도 없거나 비준 전이거나 규칙이 다르면 사슬 4 를 돌리지 않는다 (사슬 2 · 3 은 개정 7 만 본다)")
+                    F.Z.REPO = keep_r
                 finally:
                     F.Z.LEDGER, F.main, sys.argv = keep_l, keep_m, keep_a
             finally:
@@ -473,7 +520,7 @@ def main():
         except Refuse as e:
             print(f"⛔ {e}", flush=True)
             return 2
-    ap = argparse.ArgumentParser(description="I₃⁻ 가 붙은 사슬 2 · 3 의 둘째 훑기 — 새 점수와 씨앗 시작")
+    ap = argparse.ArgumentParser(description="I₃⁻ 가 붙은 사슬 2 · 3 · 4 의 둘째 훑기 — 새 점수와 씨앗 시작")
     ap.add_argument("what", choices=("seeds", "search"))
     ap.add_argument("--xtb"); ap.add_argument("--old"); ap.add_argument("--out"); ap.add_argument("--frag", nargs="+", required=True); ap.add_argument("--species", nargs="+", default=list(SPECIES))
     ap.add_argument("--jobs", type=int, default=4)
