@@ -241,6 +241,16 @@ def test_checks_name_the_place_where_the_oxygen_sign_turns(sec):
     assert f"양극 쪽 P 자리에서 {' · '.join(o.translate(SUB) for *_, o in sorted(odd, key=lambda t: [w['oxide'] for w in CHF['oxides']].index(t[3])))} 의 산소의 몫이 음수가 된다" in text
 
 
+def test_the_published_oxygen_only_value_is_beside_ours(sec):
+    """산소만 넣은 다른 연구 (Yang 2026) 의 값을 읽은 표의 넷에서 다시 셈해 화면의 줄과 견준다. 맞는 것만 싣지 않는다 — 어긋나는 것 (속도) 도 같은 줄에 있다."""
+    x = next(v for k, v in REC.items() if k.startswith("⏩_문헌_2027_01_01"))
+    a, b = (list(x["읽은_값 (eV · 섞인 원자마다)"][k].values()) for k in ("Li6PS5Cl", "Li6PS4ClO"))
+    per = lambda v: v[1] * 21 - v[0] * 13      # noqa: E731
+    theirs, ours, text = per(b) - per(a), CHF["요약"]["oxygen_from_P_to_Li_eV_per_O"], _flat(sec[sec.index('id="nq-checks"'):sec.index('<div class="nq-figs">')])
+    assert f"{theirs:.2f} eV 가 든다. 우리 값은 {ours:.2f} eV 다" in text and "빠르기가 뚜렷이 바뀌지 않았다" in text and x["화면_한_줄"] in text
+    assert list(x["견줌"]["산소_하나를_인에서_Li_로_옮기는_값_eV"].values()) == [round(theirs, 2), round(ours, 2)] and round((per(b) - per(a)) / 21 * 1000) == x["견줌"]["산소의_몫_meV (섞인 원자마다)"]["그_논문 · 평형 상끼리"]
+
+
 def test_each_row_reads_its_own_place(client, tmp_path, monkeypatch):
     """줄마다 제 자리를 읽는다 — 지금은 넣는 양 셋의 수가 우연히 같아서, 서로 다른 수를 넣은 가짜 파일 (지문도 맞춰) 로 본다."""
     import hashlib

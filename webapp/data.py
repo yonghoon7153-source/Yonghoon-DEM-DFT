@@ -2823,6 +2823,8 @@ def cascade_neutral() -> dict:
     onset = {"status": x["지위"], "say": [re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d]*", lambda m: name(m.group()), s) for s in like(x, "말할")], "papers": x["문헌"], "table": x["표"],
              "abstracts": [{"who": p["논문"], "doi": p["DOI"], "what": re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d.]*", lambda m: name(m.group()), p["무엇"])} for p in like(x, "서랍에_없는") or []]} if same else None
     checks = _neutral_checks(like(rec, "⏩_덧_2027_01_01") or {}, names)
+    if checks and (seen := (like(rec, "⏩_문헌_2027_01_01") or {}).get("화면_한_줄")):      # 산소만 넣은 다른 연구의 값 — 맞는 것과 어긋나는 것을 한 줄에 같이
+        checks["say"].append(seen)
     return {"ok": True, "date": rec.get("date"), "title": said.get("화면_제목") or rec.get("제목"), "onset": onset, "checks": checks, "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
             "answers": [{"ask": a, "say": V[k]["문장"], "count": V[k]["수"], "beside": b} for a, (k, _), b in zip(asked, keys, beside)],
             "n": n_all, "n_seen": sum(bool(r["seen"]) for r in rows), "panels": panels,
