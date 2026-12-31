@@ -1,0 +1,104 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "2026-12-31 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
+  "footer_size": 13,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [131, 117],
+      "text": "야, 서울 전월세\n계약 70%가\n월세래!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [328, 150],
+      "text": "설마 전세가\n그렇게까지\n씨가 말랐어?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [516, 120],
+      "text": "사장님, 반전세 말고\n순수 전세로\n보여주세요!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [702, 143],
+      "text": "손님, 전세는\n요즘 멸종위기종\n취급이에요.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [131, 504],
+      "text": "올해 서울 아파트\n전셋값만 9.88%\n뛴 거 실화냐?!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [326, 514],
+      "text": "새 집 준공도\n줄어서 부르는 게\n값이네.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [514, 503],
+      "text": "이럴 바엔 대출\n끼고 차라리\n집 살까요?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [701, 522],
+      "text": "대출 한도 막혀서\n결국 월세로들\n가시더라고요.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [127, 882],
+      "text": "매달 월세 빼면\n내 집 마련 종잣돈이\n증발하잖아!",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [317, 923],
+      "text": "내년에도 전월세\n더 오른단 전망만\n수두룩해…",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [517, 887],
+      "text": "서울 집값 내렸다며,\n우리 내 집 마련\n조금 가까워졌나?",
+      "font_size": 17,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [707, 899],
+      "text": "응, 이번 달도\n집주인 노후 연금\n이체 완료했어.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    }
+  ]
+}
