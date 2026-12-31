@@ -57,7 +57,19 @@
  DOOR_EV = 0.002                                                  # 문 앞 확인 — 11 월 gabia 의 UMA 에너지와의 차
  
  
-@@ -562,11 +568,29 @@
+@@ -497,7 +503,10 @@
+         q.calc = at.calc
+         k, fm = optimize(q, FMAX)
+         n += k
+-        out.append(dict(E=float(q.get_potential_energy()), P=pressure(q), fmax=fm, steps=k, pos=np.round(q.get_positions(), 6).tolist()))
++        if closest(q) > TOUCH:                                   # 처음 구조와 마저 푼 구조도 본다 — 겹친 원자에서 모델이 내는 낮은 값에 속지 않게
++            out.append(dict(E=float(q.get_potential_energy()), P=pressure(q), fmax=fm, steps=k, pos=np.round(q.get_positions(), 6).tolist()))
++    if not out:
++        raise Stop('옮겨 찾기가 남긴 구조가 모두 원자가 겹친 꼴이다')
+     return out, acc, n, trace, x
+ 
+ 
+@@ -562,11 +571,29 @@
      return float((np.abs(s(a) - s(b)) / (2 * f)).max())
  
  
@@ -90,7 +102,7 @@
      push = []
      for r in range(PUSH_MAX + 1):
          x0 = at.get_positions()
-@@ -586,11 +610,18 @@
+@@ -586,11 +613,18 @@
          push.append({'imag_THz': round(float(-f[0]), 3), 'dE_eV': round(best[0] - e0, 4)})
          at.set_positions(best[1])
          fm = best[2]
@@ -110,7 +122,7 @@
  
  
  
-@@ -912,9 +943,13 @@
+@@ -912,9 +946,13 @@
          s = [r['P'] ** 2 * r['V'] / (2 * b) / 160.21766 for b in (B_GPA if B is None else (B,))]
          return e - sum(s) / len(s)
  
@@ -125,7 +137,7 @@
          if k not in self._F:
              self._F[k] = fvib(self.uma[k[0]]['freq_THz'], T, floor) / (1 if cell_info(c)[0] else 4)
          return self._F[k]
-@@ -981,8 +1016,11 @@
+@@ -981,8 +1019,11 @@
          stop.append(f'⑥ 눈금 맞춤이 {big:.2f} eV 로 {SHIFT_STOP} 을 넘는다')
      if abs(dv - DVIB_KAM) > DVIB_TOL:
          stop.append(f'⑥ 진동의 몫이 바뀌는 양이 {dv:+.3f} eV 로 {DVIB_KAM} 에서 {DVIB_TOL} 넘게 다르다')
@@ -138,7 +150,7 @@
  
  
  def claims(D, W, E, G):
-@@ -1073,7 +1111,8 @@
+@@ -1073,7 +1114,8 @@
  
  def shaky(run, cells):
      """진동의 기록 가운데 못 쓰는 것 → [(부호, 말)]. 찾기의 것 (r h x y) 은 pool 이, 셀 크기의 것 (t b) 은 size 가 거른다."""
@@ -148,7 +160,7 @@
  
  
  def step_bad(run, c):
-@@ -1096,7 +1135,7 @@
+@@ -1096,7 +1138,7 @@
  def step_cells(run, m=None, dense=False):
      """부피를 한 걸음 옮길 셀 — 압력이 2 GPa 를 넘는 것 · (금속이면) B 를 무엇으로 잡느냐에 줄이 갈릴 때는 두 셀 다."""
      if m is None:
@@ -157,7 +169,7 @@
      split = (any(c + '/w0' in run.dft and abs(run.final(c)['P']) <= P_MAX for c in pair(m))      # 줄이 갈려서 하나를 옮겼으면 다른 하나도 옮긴다 (어느 셀부터 했느냐에 달리지 않게)
               or len({metal(run, m, B=b, dense=dense)['line'] for b in itertools.product(B_GPA, repeat=2)}) > 1)
      return [c for c in pair(m) if split or abs(run.final(c)['P']) > P_MAX]
-@@ -1107,14 +1146,22 @@
+@@ -1107,14 +1149,22 @@
      return [('4:' + c, '④ ' + w) for c in cells if c + '/w0' in run.dft and (w := step_bad(run, c))]
  
  
@@ -182,7 +194,7 @@
                   '진동을 다루는 법에 달렸다' if r['line_floor2'] != r['line'] else '')
      return r, stop
  
-@@ -1298,6 +1345,11 @@
+@@ -1298,6 +1348,11 @@
      return any(all(c + '/kd' in run.dft for c in pair(m)) and abs(k_dD(run, m)) > K_EV for m in KCHK)
  
  
@@ -194,7 +206,7 @@
  def next_step(run):
      """→ (종류, 내용, 단계). 종류 = UMA (과제들) · DFT (잡) · STOP ([(부호, 말)]) · END (말).
      rules.json 의 allow 에 적힌 부호의 멈춤은 지나간다 (사용자가 정한 뒤에만 적는다)."""
-@@ -1334,6 +1386,9 @@
+@@ -1334,6 +1389,9 @@
          j = dft_open(run, c, dense)
          if j:
              return capped('DFT', j, 'G')
@@ -204,7 +216,18 @@
      w = step_cells(run)
      j = next((c + '/w0' for c in w if c + '/w0' not in run.dft), None)
      if j:
-@@ -1359,6 +1414,9 @@
+@@ -1343,8 +1401,8 @@
+         return 'STOP', s, 'G'
+     lines = {}
+     for st, ms in STAGES.items():
+-        if st == 'C' and (None in lines.values() or lines['Al'] == lines['La']):
+-            s = stop([('same_line', ('Al 과 La 가운데 판정하지 못한 것이 있다' if None in lines.values() else f"Al 과 La 가 같은 줄 (줄 {lines['Al']}) 에 들었다") + ' — 가운데 셋을 할지 묻는다')])
++        if st == 'C' and (None in (lines['Al'], lines['La']) or lines['Al'] == lines['La']):
++            s = stop([('same_line', ('Al 과 La 가운데 판정하지 못한 것이 있다' if None in (lines['Al'], lines['La']) else f"Al 과 La 가 같은 줄 (줄 {lines['Al']}) 에 들었다") + ' — 가운데 셋을 할지 묻는다')])
+             if s:
+                 return 'STOP', s, st
+         for m in ms:
+@@ -1359,6 +1417,9 @@
                  j = dft_open(run, c, dense)
                  if j:
                      return capped('DFT', j, st)
@@ -214,7 +237,7 @@
          bad = []
          for m in ms:
              j = next((c + '/w0' for c in step_cells(run, m, dense) if c + '/w0' not in run.dft), None)
-@@ -1423,6 +1481,12 @@
+@@ -1423,6 +1484,12 @@
              r = run.struct(src)
              J.update(sym=r['sym'], pos=r['pos'])
              J['out']['src'] = src
@@ -227,7 +250,7 @@
      elif j[0] == 'b':
          t0, c0 = run.size(c)['put'][k][1], np.asarray(inp['cells']['cell'], float)
          h = run.uma[t0]
-@@ -1449,8 +1513,8 @@
+@@ -1449,8 +1516,8 @@
      at = atoms(J['sym'], J['pos'], J['cell'])
      at.calc = calc
      pos = None
@@ -238,7 +261,7 @@
      elif j[0] in 'hyY':
          q, acc, n, tr, end = hop(at, seed_of(J['task']), J['voids'], J['frame'], J['moves'], J['T'])
          b = min(q, key=lambda x: x['E'])
-@@ -1887,7 +1951,7 @@
+@@ -1887,7 +1954,7 @@
          add_line(os.path.join(R, 'cost.jsonl'), dict(stage=st, what=r['task'], s=round(now - last, 1)))
          run.cost[st] = run.cost.get(st, 0) + (now - last) / 3600
          last = now
@@ -247,7 +270,7 @@
      ex, todo, bad = None, set(), True
      try:
          if workers > 1:
-@@ -1937,12 +2001,12 @@
+@@ -1937,12 +2004,12 @@
      """화면 — 값 (에너지) 은 찍지 않는다."""
      run, _ = load_run(R)
      kind, what, st = next_step(run)
@@ -262,7 +285,7 @@
      n = sum(r['state'] != 'ok' for r in run.uma.values())
      h = {s: run.cost.get(s, 0) for s in 'GABC'}
      L.append(f"GPU 시간 {sum(h.values()):.1f} / {CAP_ALL:.0f} (눈금과 대조 {h['G'] + h['A']:.1f} / {CAP_A:.0f})" + (f' · ⚠ 버린 UMA 이완 {n}' if n else ''))
-@@ -2104,6 +2168,8 @@
+@@ -2104,6 +2171,8 @@
          c, j = t.split('/')
          if j[0] in 'hyY' and r['src'] != run.source(t):
              raise Stop(f'{t}: 규칙이 정한 구조에서 출발하지 않았다')
@@ -271,7 +294,7 @@
      for c in ['Li7', 'host'] + [c for m in Q for c in pair(m)]:
          v = sorted(t for t in run.uma if t.startswith(c + '/v'))
          if v:
-@@ -2126,18 +2192,18 @@
+@@ -2126,18 +2195,18 @@
  
  def ready(run, m):
      """그 금속의 계산이 다 있나."""
@@ -294,7 +317,7 @@
                  lift_eV=fvib(v['freq_THz'], 823, FLOOR2) - fvib(v['freq_THz'], 823))
  
  
-@@ -2159,16 +2225,16 @@
+@@ -2159,16 +2228,16 @@
      kind, what, st = next_step(run)
      out = dict(state=dict(kind=kind, stage=st, what=what if kind != 'STOP' else [list(x) for x in what]) if kind != 'UMA' else dict(kind=kind, stage=st, what=f'{len(what)} 개'),
                 dense_k=dense, gpu_h={k: round(v, 2) for k, v in sorted(run.cost.items())}, rules={k: inp['rules'][k] for k in sorted(inp['rules'])})
@@ -314,7 +337,7 @@
      rows = {}
      for m in Q:
          if not ready(run, m):
-@@ -2183,9 +2249,9 @@
+@@ -2183,9 +2252,9 @@
          r['structures'] = {}
          for c in pair(m):
              f, v = run.final(c), run.vib(c)
@@ -326,7 +349,7 @@
          away = [f"{'P' if c.endswith('_P') else 'Li'} 자리에 넣은 것: {x['how']}" for c, x in r['structures'].items() if x['left']]      # 카드 3 절: 설계한 자리로 부르지 않는다
          r['text'] = ('값만 적는다 — 판정의 말을 쓰지 않는다' if stop else f"금속이 넣은 자리에 있지 않다 ({' / '.join(away)}) — 자리의 이름으로 말하지 않고 값만 적는다" if away else
                       f"값만 적는다 — {r['hold']}" if r['hold'] else say(r['line'], g['needs_host'], r['line_by_end']))
-@@ -2313,9 +2379,10 @@
+@@ -2313,9 +2382,10 @@
  class _World:
      """셀마다 에너지 · 압력 · 진동수를 정해 두고 과제와 잡의 답을 낸다. ex = {셀: DFT 에 더할 에너지 (eV/셀)}."""
  
@@ -338,7 +361,7 @@
          self.bad, self.jump, self.slip = bad or {}, set(jump), slip or {}      # jump = 416 원자에서 다른 배치로 넘어가 버리는 것 · slip = 부피를 옮길 때 원자 하나가 움직이는 거리
  
      def base(self, sym):
-@@ -2359,7 +2426,14 @@
+@@ -2359,7 +2429,14 @@
                  r['src'] = run.lowest(c, mine())[k]
                  s = run.struct(r['src'])
                  sym, pos, r['E'] = s['sym'], s['pos'], s['E']
@@ -354,7 +377,7 @@
          elif a == 't':
              r['src'] = unlike(run.pool(c, mine()))[k // NPAT][2]
              sym, pos = self.inp['cells']['host']['sym'], self.inp['cells']['host']['pos']
-@@ -2406,6 +2480,8 @@
+@@ -2406,6 +2483,8 @@
          x = np.array(D['pos'], float)
          if job.endswith('/w0') and job[:-3] in self.slip:
              x[-1] += [0, self.slip[job[:-3]], 0]
@@ -363,7 +386,7 @@
          return dict(job=job, E=e, P=p, V=float(abs(np.linalg.det(D['cell']))), fmax=0.01, ts=0.0, src=D['src'], sym=D['sym'], pos=np.round(x, 6).tolist(), n_scf=10, wall_s=3600.0, ram='', segs=[])
  
  
-@@ -2518,7 +2594,8 @@
+@@ -2518,7 +2597,8 @@
                  e, g = k['f'](x[1] - x[0])
                  f = np.zeros_like(x)
                  f[0], f[1] = g, -np.asarray(g)
@@ -373,7 +396,7 @@
      return _Pot()
  
  
-@@ -2568,7 +2645,7 @@
+@@ -2568,7 +2648,7 @@
  
  def _test_parts(t, stops, h, inp):
      """카드와 개정의 수 · 시작 배치 · 진동 · 이완 · 옮겨 찾기 · UMA 과제."""
@@ -382,7 +405,7 @@
      st = inp['starts']
      # ---- 카드 · 개정 1 과 같은 수인가
      card = open(os.path.join(REPO, CARD), encoding='utf-8').read()
-@@ -2685,7 +2762,7 @@
+@@ -2685,7 +2765,7 @@
      stops('파수 점이 하나뿐이면 멈춘다', lambda: fvib([[5.0] * 3], 823.0), '하나뿐')
      x = soft(dict(freq_THz=[[-0.7, -0.2, 0.25, 5.0], [-0.9, 0.4, 0.6, 5.0, 5.0, 5.0, 5.0]]))
      lift = lambda v: _f1(1.0, 823) - _f1(v, 823)
@@ -391,7 +414,7 @@
      x = np.linspace(.94, 1.06, 7)
      V0, B0 = 34.0, 30 / 160.21766
      E = [9 * V0 * B0 / 16 * (((1 / s) ** (2 / 3) - 1) ** 3 * 4.2 + ((1 / s) ** (2 / 3) - 1) ** 2 * (6 - 4 * (1 / s) ** (2 / 3))) for s in x]
-@@ -2724,6 +2801,37 @@
+@@ -2724,6 +2804,37 @@
      n, fm = optimize(well, 1e-4)
      t('뻣뻣함 어림: 어림과 같은 우물이면 두 걸음 안에 바닥에 닿는다 (ASE 의 처음 값이면 여러 걸음)', n <= 2 and fm < 1e-4 and np.abs(well.get_positions() - x0).max() < 1e-4)
  
@@ -429,7 +452,19 @@
      # ---- Li 을 하나씩 옮기는 찾기 — 답을 아는 우물 여덟 (깊이 0.30 – 0.51 eV) 에 Li 둘 · 금속 자리에는 들어가면 안 되는 깊은 우물
      pits = np.array(list(itertools.product((3.0, 7.0), repeat=3)) + [[5.0, 5.0, 5.0], [1.0, 1.0, 2.5]])      # 아홉째 = 금속 자리 · 열째 = S 에서 1.5 Å
      depth, fix = np.array([0.30 + 0.03 * i for i in range(8)] + [5.0, 5.0]), np.array([[1.0, 1, 1], [9, 9, 9], [5, 5, 5]])
-@@ -2872,6 +2980,16 @@
+@@ -2774,6 +2885,11 @@
+     tr = hop(one, 7, wells, fix[:2], 40, RUNGS[0])[3]
+     t('옮겨 찾기: 손으로 옮기는 것은 Li 뿐이다 (금속은 풀리는 동안에도 제자리 곁에 있다)', len(far) > 40 and max(far) < 0.3)
+     t('옮겨 찾기: 음이온에 겹치는 자리에는 넣지 않고, 풀다가 1.7 Å 안으로 붙은 구조는 버린다 (거기 깊은 우물이 있어도)', 1.4 < min(near) < 1.7 and min(tr) > -0.6)
++    bad = atoms(['S', 'Cl', 'Zn', 'Li'], np.vstack([fix, pits[9:]]), np.eye(3) * 10)   # Li 가 S 곁 (1.5 Å) 의 깊은 우물에서 시작한다
++    bad.calc = one.calc
++    q3 = hop(bad, 7, wells[:8], fix[:2], 40, 1e6)[0]
++    t('옮겨 찾기: 처음부터 원자가 겹친 구조는 가장 낮아도 남기지 않는다', len(q3) > 1 and all(np.linalg.norm(np.asarray(a['pos'])[3] - fix[0]) > 1.7 for a in q3))
++    stops('옮겨 찾기: 남은 구조가 다 겹친 꼴이면 멈춘다', lambda: hop(bad, 7, wells[:8], fix[:2], 0, RUNGS[0]), '겹친')
+     trail = []
+ 
+     def flat(y):                                                   # 어디나 같은 에너지 — 옮긴 것은 다 받아들여진다
+@@ -2872,6 +2988,16 @@
      a = [uma_job(run, inp, c + '/v0') for c in CRYST]
      t('기준 결정: 한 칸 (화학식 넷) 을 한 변 13 Å 넘게 키워서 힘을 받는다', [len(x['sym']) for x in a] == [12, 32, 8] and all(min(np.linalg.norm(np.asarray(x['cell']), axis=1) * x['reps']) > 12.9 for x in a))
      r = do_uma(run, inp, pot, 'LiCl/v0')
@@ -446,7 +481,7 @@
      t('기준 결정의 진동: 파수 점 27', [len(x) for x in r['freq_THz']] == [21] + [24] * 26 and r['state'] == 'ok')
      TOUCH = touch
  
-@@ -2918,9 +3036,9 @@
+@@ -2918,9 +3044,9 @@
      first = {s: min(i for i, x in enumerate(seq) if stage_of(x.split('/')[0]) == s and not x.startswith(('LiCl/p', 'Li2S/p'))) for s in 'GABC'}
      t('단계의 차례', first['G'] < first['A'] < first['B'] < first['C'] and seq[:8] == [f'LiCl/p{i}' for i in range(7)] + ['Li2S/p0'] and max(i for i, x in enumerate(seq) if stage_of(x.split('/')[0]) == 'A') < first['B'])
      n = lambda c: Counter(x.split('/')[1][0] for x in run.uma if x.startswith(c + '/'))
@@ -459,7 +494,7 @@
      i = {x: k for k, x in enumerate(seq)}
      t('차례: 앞 세대가 다 끝나야 다음 세대 · 찾기가 끝나야 진동 · 그다음 416 원자', all(max(i[f'Zn_P/h{100 * g + k:03d}'] for k in range(6)) < min(i[f'Zn_P/h{100 * g + 100 + k:03d}'] for k in range(6)) for g in (0, 1)) and i['Zn_P/h217'] < i['Zn_P/v0'] < i['Zn_P/t00'] < i['Zn_P/b0'])
      e = {k: run.uma[f'Zn_P/r{k:02d}']['E'] for k in range(24)}
-@@ -2935,6 +3053,13 @@
+@@ -2935,6 +3061,13 @@
          return [int(x[-1]) for x in r.ladder('Zn_P', 'h', 0, g)]
      t('바꾸기: 뜨거운 단이 더 낮으면 늘 바꾼다 · 세대마다 짝을 번갈아 짓는다', (lad([0, 5, 0, 5, 0, 5]), lad([9, 0, 5, 0, 5, 9], 2)) == ([1, 0, 3, 2, 5, 4], [0, 2, 1, 4, 3, 5]))
      t('바꾸기: 뜨거운 단이 한참 높으면 바꾸지 않는다', lad([5, 0, 5, 0, 5, 0]) == [0, 1, 2, 3, 4, 5])
@@ -473,7 +508,7 @@
      want = math.exp((1 / 624.0 - 1 / 823.0) / 8.617333262e-5 * -0.20)
      one = [Run({f'c{k}/h{i:03d}': dict(trace=[0.2 if i == 0 else 0.0]) for i in range(6)}, {}, rules).ladder(f'c{k}', 'h', 0, 1)[0][-1] == '1' for k in range(1500)]
      t(f'바꾸기: 0.20 eV 높은 것은 볼츠만 비만큼만 바꾼다 ({np.mean(one):.3f} · 셈 {want:.3f})', abs(np.mean(one) - want) < 0.04 and 0.2 < want < 0.6)
-@@ -3023,12 +3148,33 @@
+@@ -3023,12 +3156,33 @@
      r, _, what, *_ = _simulate(_World(inp, base, size={'La_P': -0.45, 'Al_P': 0.09}), rules)
      t('⑧ 0.10 을 넘으면 바뀐 만큼을 값에 넣는다 (La −0.45 는 넣고 Al +0.09 는 안 넣는다)', abs(metal(r, 'La')['at'][823]['D_star'][0] - _expect(r, inp, base, 'La', 823, size=-0.45)) < 1e-6 and abs(metal(r, 'Al')['at'][823]['D_star'][0] - _expect(r, inp, base, 'Al', 823)) < 1e-6)
      t('⑧ 판정이 셀 크기에 달린 금속을 끝에 알린다', 'La' in what and 'UMA 로만' in what and line_without_size(r, 'La', False) == 1 != metal(r, 'La')['line'])
@@ -507,7 +542,7 @@
      y = read_out(_quick(run, host=0.6), inp)['metals']
      t('read: 호스트가 평형이 아니면 말마다 조건이 붙는다', y['Zn']['text'].startswith(say(2, True)) and HOST_KO in y['La']['text'] and y['Al']['text'] == LINE_KO[3])
      json.dumps(plain(x))
-@@ -3092,16 +3238,18 @@
+@@ -3092,21 +3246,25 @@
      t('찾기: 다 풀리지 않았거나 원자가 겹친 구조는 세지 않는다', abs(un.pool('Zn_P', 24)[0][0] - run.pool('Zn_P', 24)[0][0]) < 1e-9)
      t("구조의 이름: '#1' 은 그 사슬이 남긴 둘째 구조 · '#end' 는 끝난 자리", run.struct('Zn_P/h002#1')['E'] > run.struct('Zn_P/h002#0')['E'] and run.struct('Zn_P/h002#end')['pos'] is run.uma['Zn_P/h002']['end'] and run.struct('Zn_P/h002#end')['E'] == run.uma['Zn_P/h002']['trace'][-1])
      v = [dict(sym=['Li'], pos=[[0.1 * i, 0, 0]], freq_THz=[[4.0 + i] * 3, [4.0 + i] * 6], n=2, E=0.0) for i in range(3)]
@@ -528,7 +563,14 @@
      ends('⑩ Ge 가 Li 자리 쪽 줄이면 멈춘다', _World(inp, dict(base, Ge_P=0.70, Zn_P=1.4)), '10', 'A')
      r = [_simulate(_World(inp, dict(base, Zn_P=base['Ge_P'] + x)), rules) for x in (0.86, 0.90)]
      t('⑩ 두 대조의 D* 가 0.30 넘게 벌어지지 않으면 멈춘다 (줄로는 걸리지 않아도 · 배치의 몫의 차 −0.58 을 넣고)', r[0][1] == 'STOP' and r[0][2][0][0] == '10' and '가를 힘이 없다' in r[0][2][0][1] and r[1][1] == 'END')
-@@ -3127,6 +3275,8 @@
+     ends('Al 과 La 가 같은 줄이면 가운데 셋 앞에서 멈춘다', _World(inp, dict(base, La_P=0.30)), 'same_line', 'C', also=lambda r, s: not any(x.startswith(('Ga', 'In', 'Y')) for x in s))
+     t('allow 에 적힌 멈춤만 지나간다', _simulate(_World(inp, dict(base, La_P=0.30)), dict(rules, allow=G + ['same_line']))[1] == 'END')
++    r, kind, *_ = _simulate(_World(inp, base, stray={'Zn_P': 1.3}), dict(rules, allow=G + ['10']))
++    t('판정하지 못한 대조를 지나가라고 적었으면 가운데 셋은 Al 과 La 의 줄만 보고 간다', kind == 'END' and bool(judge_metal(r, 'Zn')[0]['hold']) and 'Y_P/x0' in r.dft)
+     fr = {'Y_P': (5.0, 3, 0.6)}
+     r, kind, *_ = _simulate(_World(inp, dict(base, Y_P=1.15), freq=fr), rules)
+     x, y = read_out(r, inp)['metals']['Y'], [metal(r, 'Y', floor=f) for f in (0.5, 1.0)]
+@@ -3127,6 +3285,8 @@
      ends('④ 부피를 옮겨야 하는 셀이 넷을 넘으면 멈춘다 (눈금의 셀까지 세어 다섯째에서)', w5(), '4n', 'B', also=lambda r, s: sum(j.endswith('/w0') for j in r.dft) == 4)
      r, kind, *_ = _simulate(w5(), dict(rules, allow=G + ['4n']))
      t('… 지나가기로 정하면 다섯째도 옮긴다', kind == 'END' and sum(j.endswith('/w0') for j in r.dft) == 5)
@@ -537,7 +579,7 @@
      ends('④ 눈금의 셀도', _World(inp, base, P={'host': -2.3}, res={'host': -0.03}), '4:host', 'G')
      d = min(metal(run, 'La')['at'][T]['D_star'][0] - metal(run, 'La')['at'][T]['E'] - metal(run, 'La')['W'] for T in (723, 823))
      p = math.sqrt(d * 4 * 160.21766 / (V * (1 / 21.7 + 1 / 32.5)))      # 두 B 의 가운데 보정이 값을 ① 의 선에 갖다 놓는 압력
-@@ -3140,7 +3290,7 @@
+@@ -3140,7 +3300,7 @@
      r = _simulate(_World(inp, base, swap={'Al_P': 0.35}), dict(rules, allow=G + ['W:Al', 'W:Ga', 'W:In', 'W:Y']))[0]
      x = read_out(r, inp)['metals']
      t('… 지나가기로 정해도 그 금속은 값만 적고 판정의 말을 쓰지 않는다', x['Al']['line'] is None and x['Al']['W'] > 0.47 and x['Al']['text'].startswith('값만') and x['La']['line'] is not None)
@@ -546,7 +588,7 @@
      t('… 0.46 은 지나간다 (0.27 + 0.19)', _simulate(_World(inp, base, swap={'Zn_P': 0.29}), rules)[1] == 'END')
      ends('눈금과 대조가 50 시간에 닿으면 멈춘다', _World(inp, base), 'cap_A', 'G', hours=2.5)
      r, kind, what, st, _ = _simulate(_World(inp, base), dict(rules, allow=G + ['cap_A']), hours=1.6)
-@@ -3153,6 +3303,12 @@
+@@ -3153,6 +3313,12 @@
      a = [need_dense(_simulate(_World(inp, base, dk=d), rules)[0]) for d in (dict(Ge_Li=0.03), dict(Zn_P=0.05, Zn_Li=0.05))]
      t('⑤ 금속 하나만 넘어도 모든 셀을 촘촘하게 · 두 자리가 똑같이 움직이면 넘은 것이 아니다', a == [True, False])
      ends('진동을 낸 이완이 끝까지 가지 않았으면 멈춘다 (눈금)', _World(inp, base, bad={'Li7/v1': 'unconverged'}), 'state:Li7/v1', 'G', also=lambda r, s: not any(x.startswith('Li7/s') for x in s))
@@ -559,7 +601,7 @@
      r, kind, *_ = _simulate(_World(inp, base, bad={'Zn_Li/v0': 'unconverged'}), dict(rules, allow=G + ['state:Zn_Li/v0']))
      x = read_out(r, inp)['metals']
      t('… 지나가기로 정해도 그 금속은 값만 적는다', kind == 'END' and x['Zn']['line'] is None and x['Zn']['text'].startswith('값만') and '끝까지' in x['Zn']['checks']['stop'][0] and x['Ge']['line'] == 4)
-@@ -3167,6 +3323,10 @@
+@@ -3167,6 +3333,10 @@
      t('⑧ 셋 다 안 되면 재지 못했다고 적고 값을 고치지 않는다', size_dD(r, 'Zn') is None and x['Zn']['size'] is None and x['Zn']['size_text'].startswith('셀 크기의 몫은 재지 못했다') and x['Zn']['line'] == 2 and x['Zn']['checks']['size']['Zn_P']['moved_A'][0] > 1.1)
  
      # ---- 읽을 때 적는 것
@@ -570,7 +612,7 @@
      r = Run(run.uma, dict(run.dft), rules, None, inp['cells'])
      for k in ('Y_P/x0', 'Y_P/x1'):
          p = np.array(r.dft[k]['pos'])
-@@ -3174,14 +3334,14 @@
+@@ -3174,14 +3344,14 @@
          r.dft[k] = dict(r.dft[k], pos=p.tolist())
      x = read_out(r, inp)['metals']
      t('금속이 넣은 자리에서 1.0 Å 넘게 벗어났으면 자리의 이름으로 말하지 않는다', x['Y']['line'] is None and x['Y']['text'].startswith('금속이 넣은 자리에 있지 않다') and x['Al']['text'] == LINE_KO[3] and x['Y']['at'][823]['D_star'] == metal(r, 'Y')['at'][823]['D_star'])
@@ -587,7 +629,7 @@
        and y['shift_by_B'][21.7][823] > y['shift'][823] > y['shift_by_B'][32.5][823] and y['search']['Li7']['ok'] and y['k_change'] == {'shift': 0.0, 'eps': 0.0} and y['shaky'] == [] and abs(y['Li2S_vs_old_mesh']) < 1e-9)
      t('read: UMA 에서 DFT 로 가며 1 Å 넘게 움직인 원자가 있으면 적는다 · 작은 진동수의 수 (파수 점마다)', abs(z['Zn_P']['moved_A'] - 1.4) < 1e-5 and z['Zn_P']['moved_far'] and not z['Zn_Li']['moved_far'] and z['Zn_P']['soft']['below'] == [2] * 8 and z['Zn_Li']['soft']['below'] == [0] * 8)
      c = lambda **k: left_s(Run(run.uma, {j: d for j, d in run.dft.items() if not j.startswith(k.get('no', '-'))}, dict(rules, allow=G + k.get('allow', [])), dict(G=10.0, A=30.0, B=k.get('B', 5.0)), inp['cells']))
-@@ -3401,9 +3561,21 @@
+@@ -3401,9 +3571,21 @@
              stops('read: 사슬이 다른 구조에서 출발했으면 걸린다', odd('Zn_P/h114', src=run.uma['Zn_P/h113']['src']), '정한 구조에서 출발하지')
              stops('read: 진동을 낸 구조가 정한 셋이 아니면 걸린다', odd('Zn_P/v1', src=run.uma['Zn_P/v0']['src']), '가장 낮은 셋이 아니다')
              stops('read: 원자 수가 다르면 걸린다', odd('beta/v0', n=33), '원자 수')
