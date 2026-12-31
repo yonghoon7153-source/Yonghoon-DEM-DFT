@@ -22605,6 +22605,96 @@
         "근거_발화": "사용자 2027-01-01 07:22 KST *'셋 다 권고대로'* — 본 세션의 물음 '소듐의 확인은 양마다 따로 보고, 논문 2는 4판대로 지금 쓰기 시작하고, 요오드 규칙은 그대로 두는 것으로 셋 다 권고대로 할까요?' (01-01 06:24 KST) 에 답했다",
         "decision_digest": "sha256:29a1e6cc9dfac2ae6987e6195393e74170617337791f564e7ec1dff10a37fc9b"
       }
+    },
+    {
+      "id": "D-2026-12-28-cascade-neutral-recalc-claims-amend2",
+      "schema_version": 2,
+      "kind": "amendment",
+      "scope": "cascade.dopant_screening.neutral_recalc",
+      "slot": "cascade_neutral_recalc_claims_amend2_checks_in_main_text_and_SI",
+      "amends": [
+        "D-2026-12-28-cascade-neutral-recalc-claims",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend1"
+      ],
+      "applies_to": {
+        "systems": [
+          "lpscl_dopant_designs"
+        ],
+        "tasks": [
+          "interface_decomposition_screening"
+        ],
+        "methods": [
+          "mp_interfacial_reactivity"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "논문 2 의 재계산 — 말의 범위 개정 2: 조건을 바꿔 본 확인 (오차 · 세는 법 · 산화물의 양 · 다른 범함수 · 두 자리의 순위) 을 본문과 SI 에 싣는다",
+      "statement": "결과를 본 뒤에 더한 확인을 논문 2 의 본문과 SI 에 싣는다. 새 문장은 비공개 원고 1b판에 노란 바탕으로 표시해 보였고 사용자가 그대로 쓰기로 했다 (제목도 함께 정했다). 원고의 글은 저장소에 두지 않는다. 여기에는 그 문장들이 기대는 수와 쓰는 법만 적는다. 문장 A – G 와 앞선 규칙은 그대로다.",
+      "rules_text": "| 확인 | 덜 반응하는 산화물의 수 (36 가운데 · Li 자리로 센 것 · P 자리로 센 것) |\n|---|---|\n| 혼합물의 원자당 (재계산 그대로) | 양극 30 · 36, Li 금속 5 · 36 |\n| 전해질 화학식마다 · 전극이 넉넉할 때 | 양극 36 · 36, Li 금속 11 · 36 |\n| 전해질 원자당 · 전극이 넉넉할 때 | 양극 36 · 36, Li 금속 4 · 36 |\n| 전해질 원자당 · 같은 섞임 비율 | 양극 36 · 25, Li 금속 4 · 36 |\n| 산화물의 양 × 0.5 | 양극 27 · 36, Li 금속 5 · 36 |\n| 산화물의 양 × 0.25 | 양극 27 · 36, Li 금속 5 · 36 |\n| 산화물의 양 × 0.1 | 양극 27 · 36, Li 금속 5 · 36 |\n| 다른 범함수 (r2SCAN) | 양극 23/33 · 33/33, Li 금속 5/33 · 34/34 (자료가 다 있는 것 가운데) |\n\n오차 (상마다 24 meV/atom · 1,000 번) 에서 부호가 95 % 넘게 남는 것: Li 금속 쪽 Li 자리에서 줄어든 것 4 · 늘어난 것 26 · 가르지 못한 것 6, 양극 쪽 Li 자리에서 26 · 2 · 8. P 자리는 다 선다. 산소의 몫은 네 칸에서 모두 부호가 한 번도 안 바뀐다.\n두 자리의 순위 상관 (Spearman): 양극 0.76 · Li 금속 0.50. Li 금속 쪽 산소의 몫을 이루는 교환 (¼ Li3PO4 + Li2S → ¼ Li3PS4 + Li2O) 은 산소마다 1.47 eV 이고, 그것만으로 짝이 갈리는 산화물은 18 가지다.\n\n쓰는 법: ① 자리 둘의 수를 늘 나란히 적는다 (개정 1 그대로). ② 결과를 본 뒤에 더한 확인이라고 적는다. ③ 양극 쪽의 자리 차이는 세는 법에 따라 사라지므로 초록과 결론에서 자리를 말하는 문장은 Li 금속 쪽만 쓴다. ④ 같은 산화물을 다시 센 것이라 따로 된 확인으로 세지 않는다.",
+      "rationale": "심사자가 물을 만한 것 (오차가 크면? 다르게 세면? 조금만 넣으면? 다른 범함수면?) 에 미리 답한다. Li 금속 쪽의 결론은 네 가지를 다 바꿔도 그대로고, 양극 쪽의 자리 차이는 세는 법에 따라 사라진다는 것도 같이 드러난다.",
+      "decision_state": "active",
+      "status": "active",
+      "record_kind": "amendment",
+      "results_seen": true,
+      "results_seen_note": "확인 자체가 결과를 본 뒤의 것이다. 카드의 다섯 답 · 문턱 · 센 수는 바뀌지 않는다. 확인을 두 프로그램으로 따로 냈다. 요청할 때 보인 원고 1b판의 수 가운데 하나 (다른 범함수 · Li 금속 · P 자리 · 33 가운데 33) 는 34 가운데 34 로 고쳤다: 둘째 프로그램이 0 에 가까운 상 하나 때문에 Sm2O3 를 자료 없음으로 뺐던 것이다. 양극 쪽에서 확실히 늘어난 것은 3 에서 2 로 바뀐다: 흔드는 난수가 달라 경계에 있던 HfO2 (0.950 → 0.940) 가 '가르지 못함' 으로 옮겨 갔다.",
+      "card": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+      "card_sha256": "08b3d934d5b86591465c69c3367b2a894b2d076fba27976ebd594f07cb8debaf",
+      "record": "db/properties/cascade_neutral_recalc_checks_2027_01_01.json",
+      "depends_on": [
+        "D-2026-12-28-cascade-neutral-recalc",
+        "D-2026-12-28-cascade-neutral-recalc-claims",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend1"
+      ],
+      "supersedes": [],
+      "evidence": [
+        "db/properties/cascade_neutral_recalc_checks_2027_01_01.json",
+        "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+        "tools/cascade/neutral_report.py",
+        "kb/reviews/claude_HE_repro_2026_12_30/README.md"
+      ],
+      "reopen_criteria": [
+        "금속 자리 계산의 Zn · Ge 가 끝나 자리를 정할 수 있게 된다",
+        "평형 상의 자료 (Materials Project 의 판) 를 바꿔 다시 셈한다"
+      ],
+      "enforcement": "논문 2 의 글에서 이 확인의 수는 record 의 파일에서만 가져온다.",
+      "track": {
+        "name": "cascade",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2027-01-01"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2027-01-01",
+          "state": "proposed",
+          "by": "claude",
+          "note": "원고 1b판과 길잡이 (비공개) 에 새 문장마다 까닭을 적어 드리고 여쭈었다."
+        },
+        {
+          "at": "2027-01-01",
+          "state": "active",
+          "by": "사용자 (1저자)",
+          "note": "사용자 2027-01-01 08:12 KST *'둘 다 권고대로'* — 본 세션의 물음 '노란 문장을 그대로 쓰고, 제목을 위의 것으로 바꿀까요?' (01-01 08:06 KST) 에 답했다."
+        }
+      ],
+      "_note": "active — 사용자 2027-01-01 08:12 KST *'둘 다 권고대로'* — 본 세션의 물음 '노란 문장을 그대로 쓰고, 제목을 위의 것으로 바꿀까요?' (01-01 08:06 KST) 에 답했다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-31T23:12:28Z",
+        "commit": "219a2391d2fa89fcf36916f5c07faf969b74346e",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2027-01-01 08:12 KST *'둘 다 권고대로'* — 본 세션의 물음 '노란 문장을 그대로 쓰고, 제목을 위의 것으로 바꿀까요?' (01-01 08:06 KST) 에 답했다",
+        "decision_digest": "sha256:8c77789cc50d7ed2b35b4b732641a7b6279b3e15c0ffddeb2a7733a6be573293"
+      }
     }
   ]
 }

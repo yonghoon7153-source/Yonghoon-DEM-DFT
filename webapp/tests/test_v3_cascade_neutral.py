@@ -205,6 +205,73 @@ def test_onset_box_goes_away_when_the_table_was_changed(client, tmp_path, monkey
         assert ('id="nq-onset"' in s) is shown and 'id="nq-table"' in s and ">29/29<" in s, (shown, body is None)
 
 
+CHK = next(v for k, v in REC.items() if k.startswith("⏩_덧_2027_01_01"))
+CHF = json.loads((ROOT / CHK["파일"]).read_text(encoding="utf-8"))
+
+
+def test_undoped_comparison_shows_both_sites_side_by_side(sec):
+    """덧 (2027-01-01): 안 넣은 것과 견준 수 — 자리 둘이 늘 같은 줄에 나란히 있고 (결정 amend1), 수는 확인 파일과 같다. 첫 줄은 12-28 의 원자료에서도 다시 센다."""
+    box = sec[sec.index('id="nq-checks"'):sec.index('<div class="nq-figs">')]
+    rows = {_flat(m[0]).strip(): [_flat(c).strip() for c in re.findall(r'<td class="c">(.*?)</td>', m[1])] for m in re.findall(r'<tr><th scope="row">(.*?)</th>(.*?)</tr>', box, re.S)}
+    head = [_flat(x) for x in re.findall(r"<th>(.*?)</th>", box)]
+    assert head == ["조건", "양극 쪽 · Li 자리", "양극 쪽 · P 자리", "Li 금속 쪽 · Li 자리", "Li 금속 쪽 · P 자리"] and len(rows) == 8 and all(len(v) == 4 for v in rows.values())
+    val = json.loads((ROOT / REC["원자료"]["폴더"] / "values.json").read_text(encoding="utf-8"))
+    val = val.get("values", val)
+    ros = json.loads((ROOT / "db/properties/cascade_neutral_roster_2026_12_28.json").read_text(encoding="utf-8"))["rows"]
+    form = {r["name"]: r["formula"] for r in ros}
+    host = next(r["formula"] for r in ros if r["kind"] == "host")
+    ox = [(r["species"], r["site"]) for r in READ["pairs"]]
+    count = lambda lane, s: sum(val[form[n if own == s else f"{n}/{s}-site/oxide"]][lane][0] > val[host][lane][0] for n, own in ox)
+    assert rows["재계산 그대로 (섞인 원자마다)"] == [f"{count(lane, s)} / 36" for lane in ("half", "li") for s in ("Li", "P")] == ["30 / 36", "36 / 36", "5 / 36", "36 / 36"]
+    S = CHF["요약"]
+    for name, src in (("산화물을 10분의 1만 넣는다", S["smaller_amounts"]["0.1"]["less_than_undoped"]), ("전해질 화학식마다 (전극이 넉넉할 때)", S["less_than_undoped"]["electrolyte_formula_unit_electrode_in_excess"]),
+                      ("전해질 원자마다 (같은 섞임 비율에서)", S["less_than_undoped"]["electrolyte_atom_at_the_same_ratio"])):
+        assert rows[name] == [f"{src[k][s]} / 36" for k in ("cathode", "li_metal") for s in ("Li", "P")], name
+    assert rows["다른 범함수 (r²SCAN · 자료가 다 있는 것만)"] == ["{} / {}".format(*S["less_than_undoped_r2scan"][k][s]) for k in ("cathode", "li_metal") for s in ("Li", "P")]
+    text = _flat(box)
+    assert all(o.translate(SUB) in text for o in S["sign_resolved_less_than_undoped"]["not_resolved"]["li_metal"]["Li"]) and "결과를 본 뒤에 더한 확인이다. 판정이 아니고" in text
+
+
+def test_checks_name_the_place_where_the_oxygen_sign_turns(sec):
+    """⛔ 산소의 부호가 뒤집힌 곳을 숨기지 않는다 — 확인 파일에서 음수인 것을 모두 찾아 화면의 문장과 견준다."""
+    odd = {(m, k, s, w["oxide"]) for w in CHF["oxides"] for k in ("cathode", "li_metal") for s in ("Li", "P") for m, v in w[k][s]["oxygen_share_meV"].items() if v <= 0}
+    small = [1 for w in CHF["oxides"] for k in ("cathode", "li_metal") for s in ("Li", "P") for v in w[k][s]["smaller_amounts"].values() if v["oxygen_share_meV"] <= 0]
+    assert {x[:3] for x in odd} == {("electrolyte_atom_at_the_same_ratio", "cathode", "P")} and not small
+    text = _flat(sec[sec.index('id="nq-checks"'):])
+    assert f"양극 쪽 P 자리에서 {' · '.join(o.translate(SUB) for *_, o in sorted(odd, key=lambda t: [w['oxide'] for w in CHF['oxides']].index(t[3])))} 의 산소의 몫이 음수가 된다" in text
+
+
+def test_each_row_reads_its_own_place(client, tmp_path, monkeypatch):
+    """줄마다 제 자리를 읽는다 — 지금은 넣는 양 셋의 수가 우연히 같아서, 서로 다른 수를 넣은 가짜 파일 (지문도 맞춰) 로 본다."""
+    import hashlib
+    fake = json.loads(json.dumps(CHF, ensure_ascii=False))
+    for i, k in enumerate(("0.5", "0.25", "0.1")):
+        fake["요약"]["smaller_amounts"][k]["less_than_undoped"] = {"cathode": {"Li": 10 + i, "P": 13 + i}, "li_metal": {"Li": 16 + i, "P": 19 + i}}
+    body = json.dumps(fake, ensure_ascii=False)
+    rec = json.loads(json.dumps(REC, ensure_ascii=False))
+    next(v for k, v in rec.items() if k.startswith("⏩_덧_2027_01_01"))["파일_sha256"] = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    _fake(tmp_path, monkeypatch, rec=rec)
+    (tmp_path / CHK["파일"]).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / CHK["파일"]).write_text(body, encoding="utf-8")
+    s = _section(client.get("/cascade").get_data(as_text=True))
+    for i, w in enumerate(("절반", "4분의 1", "10분의 1")):
+        row = re.search(rf'<th scope="row">산화물을 {w}만 넣는다</th>(.*?)</tr>', s, re.S)[1]
+        assert [_flat(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row)] == [f"{n + i} / 36" for n in (10, 13, 16, 19)], w
+
+
+def test_checks_box_goes_away_when_the_file_was_changed(client, tmp_path, monkeypatch):
+    """음성: 확인 파일의 숫자 하나가 바뀌거나 파일이 없으면 이 칸만 사라지고, 다섯 답은 그대로 있다."""
+    _fake(tmp_path, monkeypatch)
+    t = tmp_path / CHK["파일"]
+    t.parent.mkdir(parents=True, exist_ok=True)
+    raw = (ROOT / CHK["파일"]).read_text(encoding="utf-8")
+    for body, shown in ((raw, True), (raw.replace('"Li": 5', '"Li": 6', 1), False), (None, False)):
+        assert body is None or shown or body != raw
+        t.unlink(missing_ok=True) if body is None else t.write_text(body, encoding="utf-8")
+        s = _section(client.get("/cascade").get_data(as_text=True))
+        assert ('id="nq-checks"' in s) is shown and 'id="nq-table"' in s and ">29/29<" in s, (shown, body is None)
+
+
 def test_ranking_note_says_why_it_moved(sec):
     """순위가 바뀐 까닭 둘 (빠진 축 · 고친 조성) 을 나눠 적는다."""
     text = _flat(sec)

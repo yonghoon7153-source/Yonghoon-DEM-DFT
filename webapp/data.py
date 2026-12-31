@@ -2701,6 +2701,44 @@ CASCADE_NEUTRAL_RESULT = DB / "properties" / "cascade_neutral_recalc_result_2026
 _SUBSCRIPT = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
 
+def _neutral_checks(x: dict, names) -> dict | None:
+    """재계산 패널의 한 칸 — 안 넣은 전해질과 견준 수 (자리 둘을 나란히) 와 조건을 바꿔 본 것 (2027-01-01 · 결과를 본 뒤의 확인).
+
+    숫자는 확인 파일의 '요약' 에서만 온다. 그 파일의 지문이 결과 기록과 같을 때만 싣고, 어긋나면 None (이 칸만 비운다).
+    ⛔ 못 하는 것: 다시 세지 않는다 (센 것은 tools/cascade/neutral_report.py checks) · 금속이 실제로 어느 자리에 드는지 모른다.
+    """
+    try:
+        raw = (ROOT / str(x.get("파일") or "-")).read_bytes()
+    except OSError:
+        return None
+    if hashlib.sha256(raw).hexdigest() != x.get("파일_sha256"):
+        return None
+    C = json.loads(raw.decode("utf-8"))
+    S, n, sides = C["요약"], len(C["oxides"]), (("cathode", "양극 쪽"), ("li_metal", "Li 금속 쪽"))
+    cell = lambda t: [t[k][s] for k, _ in sides for s in ("Li", "P")]      # noqa: E731
+    less, amount, r2, res = S["less_than_undoped"], S["smaller_amounts"], S["less_than_undoped_r2scan"], S["sign_resolved_less_than_undoped"]
+    rows = [("재계산 그대로 (섞인 원자마다)", [f"{v} / {n}" for v in cell(less["mixture_atom"])])]
+    rows += [(f"산화물을 {w}만 넣는다", [f"{v} / {n}" for v in cell(amount[k]["less_than_undoped"])]) for k, w in (("0.5", "절반"), ("0.25", "4분의 1"), ("0.1", "10분의 1"))]
+    rows += [("다른 범함수 (r²SCAN · 자료가 다 있는 것만)", ["{} / {}".format(*v) for v in cell(r2)])]
+    rows += [(w, [f"{v} / {n}" for v in cell(less[k])]) for k, w in (("electrolyte_formula_unit_electrode_in_excess", "전해질 화학식마다 (전극이 넉넉할 때)"), ("electrolyte_atom_electrode_in_excess", "전해질 원자마다 (전극이 넉넉할 때)"),
+                                                                       ("electrolyte_atom_at_the_same_ratio", "전해질 원자마다 (같은 섞임 비율에서)"))]
+    odd = {}                                                              # 산소의 몫이 음수로 나온 산화물 — 어느 세는 법 · 어느 칸에서인지까지 적는다
+    for w in C["oxides"]:
+        for k, t in sides:
+            for s in ("Li", "P"):
+                for m, v in w[k][s]["oxygen_share_meV"].items():
+                    if v <= 0:
+                        odd.setdefault((m, t, s), []).append(w["oxide"])
+    label = {"mixture_atom": "섞인 원자마다", "electrolyte_formula_unit_electrode_in_excess": "전해질 화학식마다", "electrolyte_atom_electrode_in_excess": "전해질 원자마다 (전극이 넉넉할 때)", "electrolyte_atom_at_the_same_ratio": "전해질 원자마다 (같은 섞임 비율에서)"}
+    un = res["not_resolved"]["li_metal"]["Li"]
+    say = [f"상마다의 에너지에 {C['sigma_eV'] * 1000:.0f} meV/atom 의 오차를 {C['draws']:,} 번 흔들면, Li 금속 쪽 Li 자리에서 확실히 주는 것이 {res['decrease']['li_metal']['Li']}, 확실히 느는 것이 {res['increase']['li_metal']['Li']} 가지다. "
+           f"나머지 {len(un)} 가지는 가르지 못한다 ({names(un)})."]
+    if S["smallest_share_of_draws_that_keep_the_oxygen_sign"] == 1:
+        say.append("같은 흔들기에서 산소의 몫 (같은 금속을 산소 없이 넣은 것과의 차이) 은 네 칸 어디서도 부호가 한 번도 안 바뀐다.")
+    say += [f"'{label[m]}' 로 세면 {t} {s} 자리에서 {names(v)} 의 산소의 몫이 음수가 된다. 세는 법과 양을 바꿔 부호가 달라진 것은 이것뿐이다." for (m, t, s), v in odd.items()] if len(odd) == 1 else []
+    return {"status": x["지위"], "rows": rows, "say": say, "file": x["파일"], "n": n}
+
+
 def cascade_neutral() -> dict:
     """`/cascade` 재계산 패널 — 산소의 몫과 금속의 몫 (사용자 승인 2026-12-28).
 
@@ -2784,7 +2822,8 @@ def cascade_neutral() -> dict:
         same = False
     onset = {"status": x["지위"], "say": [re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d]*", lambda m: name(m.group()), s) for s in like(x, "말할")], "papers": x["문헌"], "table": x["표"],
              "abstracts": [{"who": p["논문"], "doi": p["DOI"], "what": re.sub(r"[A-Z][A-Za-z]?\d[A-Za-z\d.]*", lambda m: name(m.group()), p["무엇"])} for p in like(x, "서랍에_없는") or []]} if same else None
-    return {"ok": True, "date": rec.get("date"), "title": said.get("화면_제목") or rec.get("제목"), "onset": onset, "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
+    checks = _neutral_checks(like(rec, "⏩_덧_2027_01_01") or {}, names)
+    return {"ok": True, "date": rec.get("date"), "title": said.get("화면_제목") or rec.get("제목"), "onset": onset, "checks": checks, "decision": CASCADE_NEUTRAL_DECISION, "record": f"db/properties/{CASCADE_NEUTRAL_RESULT.name}",
             "answers": [{"ask": a, "say": V[k]["문장"], "count": V[k]["수"], "beside": b} for a, (k, _), b in zip(asked, keys, beside)],
             "n": n_all, "n_seen": sum(bool(r["seen"]) for r in rows), "panels": panels,
             "table": [{"name": name(r["species"]), "site": r["site"], "seen": r["seen"], "half": r["half"], "li": r["li"], "o_in": names(r["oxygen_in"])} for r in rows],

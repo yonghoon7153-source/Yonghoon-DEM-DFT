@@ -1,0 +1,5846 @@
+{
+ "schema": "cascade_neutral_checks/v1",
+ "지위": "결과를 본 뒤에 더한 확인이다. 판정이 아니고 카드의 다섯 답 · 문턱 · 센 수를 바꾸지 않는다",
+ "단위": "meV · 양수 = 덜 반응한다. 세는 법의 첫째 (mixture_atom) 가 재계산의 정의다",
+ "draws": 1000,
+ "seed": 20261228,
+ "sigma_eV": 0.024,
+ "요약": {
+  "oxygen_share_positive": {
+   "mixture_atom": {
+    "cathode": {
+     "Li": 36,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 36,
+     "P": 36
+    }
+   },
+   "electrolyte_formula_unit_electrode_in_excess": {
+    "cathode": {
+     "Li": 36,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 36,
+     "P": 36
+    }
+   },
+   "electrolyte_atom_electrode_in_excess": {
+    "cathode": {
+     "Li": 36,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 36,
+     "P": 36
+    }
+   },
+   "electrolyte_atom_at_the_same_ratio": {
+    "cathode": {
+     "Li": 36,
+     "P": 34
+    },
+    "li_metal": {
+     "Li": 36,
+     "P": 36
+    }
+   }
+  },
+  "less_than_undoped": {
+   "mixture_atom": {
+    "cathode": {
+     "Li": 30,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 5,
+     "P": 36
+    }
+   },
+   "electrolyte_formula_unit_electrode_in_excess": {
+    "cathode": {
+     "Li": 36,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 11,
+     "P": 36
+    }
+   },
+   "electrolyte_atom_electrode_in_excess": {
+    "cathode": {
+     "Li": 36,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 4,
+     "P": 36
+    }
+   },
+   "electrolyte_atom_at_the_same_ratio": {
+    "cathode": {
+     "Li": 36,
+     "P": 25
+    },
+    "li_metal": {
+     "Li": 4,
+     "P": 36
+    }
+   }
+  },
+  "smaller_amounts": {
+   "0.5": {
+    "oxygen_share_positive": {
+     "cathode": {
+      "Li": 36,
+      "P": 36
+     },
+     "li_metal": {
+      "Li": 36,
+      "P": 36
+     }
+    },
+    "less_than_undoped": {
+     "cathode": {
+      "Li": 27,
+      "P": 36
+     },
+     "li_metal": {
+      "Li": 5,
+      "P": 36
+     }
+    }
+   },
+   "0.25": {
+    "oxygen_share_positive": {
+     "cathode": {
+      "Li": 36,
+      "P": 36
+     },
+     "li_metal": {
+      "Li": 36,
+      "P": 36
+     }
+    },
+    "less_than_undoped": {
+     "cathode": {
+      "Li": 27,
+      "P": 36
+     },
+     "li_metal": {
+      "Li": 5,
+      "P": 36
+     }
+    }
+   },
+   "0.1": {
+    "oxygen_share_positive": {
+     "cathode": {
+      "Li": 36,
+      "P": 36
+     },
+     "li_metal": {
+      "Li": 36,
+      "P": 36
+     }
+    },
+    "less_than_undoped": {
+     "cathode": {
+      "Li": 27,
+      "P": 36
+     },
+     "li_metal": {
+      "Li": 5,
+      "P": 36
+     }
+    }
+   }
+  },
+  "sign_resolved_less_than_undoped": {
+   "decrease": {
+    "cathode": {
+     "Li": 26,
+     "P": 36
+    },
+    "li_metal": {
+     "Li": 4,
+     "P": 36
+    }
+   },
+   "increase": {
+    "cathode": {
+     "Li": 2,
+     "P": 0
+    },
+    "li_metal": {
+     "Li": 26,
+     "P": 0
+    }
+   },
+   "not_resolved": {
+    "cathode": {
+     "Li": [
+      "Al2O3",
+      "Fe2O3",
+      "GeO2",
+      "HfO2",
+      "Sc2O3",
+      "Ta2O5",
+      "TiO2",
+      "ZrO2"
+     ],
+     "P": []
+    },
+    "li_metal": {
+     "Li": [
+      "Gd2O3",
+      "La2O3",
+      "Nd2O3",
+      "Sm2O3",
+      "Y2O3",
+      "ZnO"
+     ],
+     "P": []
+    }
+   }
+  },
+  "smallest_share_of_draws_that_keep_the_oxygen_sign": 1.0,
+  "less_than_undoped_r2scan": {
+   "cathode": {
+    "Li": [
+     23,
+     33
+    ],
+    "P": [
+     33,
+     33
+    ]
+   },
+   "li_metal": {
+    "Li": [
+     5,
+     33
+    ],
+    "P": [
+     34,
+     34
+    ]
+   }
+  },
+  "spearman_between_the_two_sites": {
+   "cathode": 0.7619,
+   "li_metal": 0.5019
+  },
+  "oxygen_from_P_to_Li_eV_per_O": 1.4685,
+  "only_Li2S_to_Li2O_at_li_metal": [
+   "Ag2O",
+   "BaO",
+   "CoO",
+   "Cu2O",
+   "Fe2O3",
+   "Ga2O3",
+   "GeO2",
+   "In2O3",
+   "La2O3",
+   "MnO",
+   "Na2O",
+   "Nd2O3",
+   "NiO",
+   "Sb2O5",
+   "SrO",
+   "V2O5",
+   "WO3",
+   "ZnO"
+  ],
+  "the_metal_keeps_the_oxygen_at_li_metal": [
+   "Al2O3",
+   "B2O3",
+   "CaO",
+   "Gd2O3",
+   "HfO2",
+   "MgO",
+   "Sc2O3",
+   "SiO2",
+   "Sm2O3",
+   "TiO2",
+   "Y2O3",
+   "ZrO2"
+  ]
+ },
+ "oxides": [
+  {
+   "oxide": "Ag2O",
+   "metal": "Ag",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.512,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 229.814,
+      "electrolyte_atom_at_the_same_ratio": 76.956
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.315,
+      "electrolyte_formula_unit_electrode_in_excess": 3349.199,
+      "electrolyte_atom_electrode_in_excess": 257.631,
+      "electrolyte_atom_at_the_same_ratio": 243.154
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0952,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.905,
+       "less_than_undoped_meV": 5.811
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.872,
+       "less_than_undoped_meV": 2.826
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.13,
+       "less_than_undoped_meV": 1.112
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 8.829
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.013,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 199.173,
+      "electrolyte_atom_at_the_same_ratio": 115.667
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 79.267,
+      "electrolyte_formula_unit_electrode_in_excess": 4605.786,
+      "electrolyte_atom_electrode_in_excess": 928.091,
+      "electrolyte_atom_at_the_same_ratio": 63.02
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0514,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 4.853,
+       "less_than_undoped_meV": 38.982
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.601,
+       "less_than_undoped_meV": 21.479
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.086,
+       "less_than_undoped_meV": 9.152
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 122.877
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.25
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 16.944,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.24,
+      "electrolyte_atom_at_the_same_ratio": 28.24
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -15.125,
+      "electrolyte_formula_unit_electrode_in_excess": -904.103,
+      "electrolyte_atom_electrode_in_excess": -69.546,
+      "electrolyte_atom_at_the_same_ratio": -52.977
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9692,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.604,
+       "less_than_undoped_meV": -7.681
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.336,
+       "less_than_undoped_meV": -3.871
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.743,
+       "less_than_undoped_meV": -1.556
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -15.733
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.356,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 24.475,
+      "electrolyte_atom_at_the_same_ratio": 24.475
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 216.618,
+      "electrolyte_formula_unit_electrode_in_excess": 4781.586,
+      "electrolyte_atom_electrode_in_excess": 435.402,
+      "electrolyte_atom_at_the_same_ratio": 441.554
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.05,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 9.027,
+       "less_than_undoped_meV": 105.123
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.441,
+       "less_than_undoped_meV": 51.714
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.759,
+       "less_than_undoped_meV": 20.487
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 249.877
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.24
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Al2O3",
+   "metal": "Al",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 44.158,
+      "electrolyte_formula_unit_electrode_in_excess": 8978.357,
+      "electrolyte_atom_electrode_in_excess": 748.196,
+      "electrolyte_atom_at_the_same_ratio": 259.277
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -8.133,
+      "electrolyte_formula_unit_electrode_in_excess": 8389.166,
+      "electrolyte_atom_electrode_in_excess": 310.948,
+      "electrolyte_atom_at_the_same_ratio": 496.237
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.925,
+     "oxygen_share_over_oxygen_alone": 1.2321,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.949,
+       "less_than_undoped_meV": -4.505
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.086,
+       "less_than_undoped_meV": -2.04
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.485,
+       "less_than_undoped_meV": -0.772
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -22.229
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 32.971,
+      "electrolyte_formula_unit_electrode_in_excess": 8978.357,
+      "electrolyte_atom_electrode_in_excess": 641.311,
+      "electrolyte_atom_at_the_same_ratio": 301.277
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 66.778,
+      "electrolyte_formula_unit_electrode_in_excess": 9645.753,
+      "electrolyte_atom_electrode_in_excess": 1021.682,
+      "electrolyte_atom_at_the_same_ratio": 58.784
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.92,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.854,
+       "less_than_undoped_meV": 34.837
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.199,
+       "less_than_undoped_meV": 18.312
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.347,
+       "less_than_undoped_meV": 7.558
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 106.734
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 102.54
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 27.184,
+      "electrolyte_formula_unit_electrode_in_excess": 1116.946,
+      "electrolyte_atom_electrode_in_excess": 93.079,
+      "electrolyte_atom_at_the_same_ratio": 45.307
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -33.142,
+      "electrolyte_formula_unit_electrode_in_excess": -575.827,
+      "electrolyte_atom_electrode_in_excess": -120.879,
+      "electrolyte_atom_at_the_same_ratio": -83.005
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.5183,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 13.261,
+       "less_than_undoped_meV": -16.167
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.55,
+       "less_than_undoped_meV": -7.986
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.601,
+       "less_than_undoped_meV": -3.171
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -37.498
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 39.226,
+      "electrolyte_formula_unit_electrode_in_excess": 1116.946,
+      "electrolyte_atom_electrode_in_excess": 79.782,
+      "electrolyte_atom_at_the_same_ratio": 82.343
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 214.614,
+      "electrolyte_formula_unit_electrode_in_excess": 5109.862,
+      "electrolyte_atom_electrode_in_excess": 427.47,
+      "electrolyte_atom_at_the_same_ratio": 442.773
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.7479,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.674,
+       "less_than_undoped_meV": 100.243
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.989,
+       "less_than_undoped_meV": 48.505
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.627,
+       "less_than_undoped_meV": 19.033
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 246.242
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 45.31
+   },
+   "exchanged_before_contact": {
+    "LiAl5O8": 0.04,
+    "LiAlS2": -0.05
+   },
+   "exchanged_at_li_metal": {
+    "AlP": -1.0,
+    "Li2S": -3.0,
+    "Li3P": 2.0,
+    "LiAlO2": 2.0
+   }
+  },
+  {
+   "oxide": "B2O3",
+   "metal": "B",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 51.105,
+      "electrolyte_formula_unit_electrode_in_excess": 9195.318,
+      "electrolyte_atom_electrode_in_excess": 766.276,
+      "electrolyte_atom_at_the_same_ratio": 277.401
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -9.723,
+      "electrolyte_formula_unit_electrode_in_excess": 8332.359,
+      "electrolyte_atom_electrode_in_excess": 306.214,
+      "electrolyte_atom_at_the_same_ratio": 492.545
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.957,
+     "oxygen_share_over_oxygen_alone": 1.426,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 24.037,
+       "less_than_undoped_meV": -8.729
+      },
+      "0.25": {
+       "oxygen_share_meV": 10.739,
+       "less_than_undoped_meV": -3.78
+      },
+      "0.1": {
+       "oxygen_share_meV": 4.037,
+       "less_than_undoped_meV": -1.399
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -29.679
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 35.196,
+      "electrolyte_formula_unit_electrode_in_excess": 9178.749,
+      "electrolyte_atom_electrode_in_excess": 655.625,
+      "electrolyte_atom_at_the_same_ratio": 89.002
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 63.42,
+      "electrolyte_formula_unit_electrode_in_excess": 9588.946,
+      "electrolyte_atom_electrode_in_excess": 1017.624,
+      "electrolyte_atom_at_the_same_ratio": 47.27
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9821,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.048,
+       "less_than_undoped_meV": 34.159
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.616,
+       "less_than_undoped_meV": 17.449
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.868,
+       "less_than_undoped_meV": 7.071
+      }
+     },
+     "r2scan_missing": [
+      "Li6B4O9"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 118.68
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 51.683,
+      "electrolyte_formula_unit_electrode_in_excess": 1333.907,
+      "electrolyte_atom_electrode_in_excess": 111.159,
+      "electrolyte_atom_at_the_same_ratio": 122.42
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -51.762,
+      "electrolyte_formula_unit_electrode_in_excess": -1228.357,
+      "electrolyte_atom_electrode_in_excess": -175.257,
+      "electrolyte_atom_at_the_same_ratio": -144.937
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9855,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 25.988,
+       "less_than_undoped_meV": -25.648
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.128,
+       "less_than_undoped_meV": -12.766
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.283,
+       "less_than_undoped_meV": -5.093
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -59.921
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 64.485,
+      "electrolyte_formula_unit_electrode_in_excess": 1317.338,
+      "electrolyte_atom_electrode_in_excess": 94.096,
+      "electrolyte_atom_at_the_same_ratio": 111.638
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 187.83,
+      "electrolyte_formula_unit_electrode_in_excess": 4457.332,
+      "electrolyte_atom_electrode_in_excess": 380.861,
+      "electrolyte_atom_at_the_same_ratio": 398.959
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2296,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 29.156,
+       "less_than_undoped_meV": 88.807
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.884,
+       "less_than_undoped_meV": 43.228
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.396,
+       "less_than_undoped_meV": 17.021
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 211.058
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 88.83
+   },
+   "exchanged_before_contact": {
+    "Li3B7O12": 0.04,
+    "Li5B7S13": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "B6P": -0.39,
+    "Li2S": -3.0,
+    "Li3BO3": 2.33,
+    "Li3P": 0.22
+   }
+  },
+  {
+   "oxide": "BaO",
+   "metal": "Ba",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 11.431,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 8.44,
+      "electrolyte_formula_unit_electrode_in_excess": 3079.424,
+      "electrolyte_atom_electrode_in_excess": 150.194,
+      "electrolyte_atom_at_the_same_ratio": 42.745
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0005,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.652,
+       "less_than_undoped_meV": 4.161
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.811,
+       "less_than_undoped_meV": 2.066
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.121,
+       "less_than_undoped_meV": 0.823
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 10.34
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 9.449,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 40.337,
+      "electrolyte_formula_unit_electrode_in_excess": 3707.718,
+      "electrolyte_atom_electrode_in_excess": 523.713,
+      "electrolyte_atom_at_the_same_ratio": -210.11
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8271,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.127,
+       "less_than_undoped_meV": 22.434
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.675,
+       "less_than_undoped_meV": 11.884
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.099,
+       "less_than_undoped_meV": 4.93
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 81.2
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.75
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.692,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 28.794
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.757,
+      "electrolyte_formula_unit_electrode_in_excess": 400.074,
+      "electrolyte_atom_electrode_in_excess": 14.227,
+      "electrolyte_atom_at_the_same_ratio": 14.227
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.012,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.793,
+       "less_than_undoped_meV": 6.34
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.384,
+       "less_than_undoped_meV": 3.161
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.75,
+       "less_than_undoped_meV": 1.262
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 14.464
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.588,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 26.7
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 129.927,
+      "electrolyte_formula_unit_electrode_in_excess": 3242.918,
+      "electrolyte_atom_electrode_in_excess": 283.561,
+      "electrolyte_atom_at_the_same_ratio": 283.561
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0633,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 9.009,
+       "less_than_undoped_meV": 62.971
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.436,
+       "less_than_undoped_meV": 31.01
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.759,
+       "less_than_undoped_meV": 12.292
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 147.745
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.79
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "CaO",
+   "metal": "Ca",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.245,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 9.582,
+      "electrolyte_formula_unit_electrode_in_excess": 3101.045,
+      "electrolyte_atom_electrode_in_excess": 151.89,
+      "electrolyte_atom_at_the_same_ratio": 171.873
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0717,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.844,
+       "less_than_undoped_meV": 4.562
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.857,
+       "less_than_undoped_meV": 2.227
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.128,
+       "less_than_undoped_meV": 0.879
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 8.437
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 9.473,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 41.767,
+      "electrolyte_formula_unit_electrode_in_excess": 3729.339,
+      "electrolyte_atom_electrode_in_excess": 525.286,
+      "electrolyte_atom_at_the_same_ratio": -204.765
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8292,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.196,
+       "less_than_undoped_meV": 23.229
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.717,
+       "less_than_undoped_meV": 12.185
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.106,
+       "less_than_undoped_meV": 5.009
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 78.984
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.77
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 16.314,
+      "electrolyte_formula_unit_electrode_in_excess": 338.509,
+      "electrolyte_atom_electrode_in_excess": 26.55,
+      "electrolyte_atom_at_the_same_ratio": 26.55
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 9.497,
+      "electrolyte_formula_unit_electrode_in_excess": 332.446,
+      "electrolyte_atom_electrode_in_excess": 8.923,
+      "electrolyte_atom_at_the_same_ratio": 8.923
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9332,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.108,
+       "less_than_undoped_meV": 4.72
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.042,
+       "less_than_undoped_meV": 2.353
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.614,
+       "less_than_undoped_meV": 0.94
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 11.101
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.14,
+      "electrolyte_formula_unit_electrode_in_excess": 338.509,
+      "electrolyte_atom_electrode_in_excess": 24.619,
+      "electrolyte_atom_at_the_same_ratio": 24.619
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 126.502,
+      "electrolyte_formula_unit_electrode_in_excess": 3175.291,
+      "electrolyte_atom_electrode_in_excess": 278.642,
+      "electrolyte_atom_at_the_same_ratio": 278.642
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9804,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.307,
+       "less_than_undoped_meV": 61.311
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.091,
+       "less_than_undoped_meV": 30.192
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.622,
+       "less_than_undoped_meV": 11.968
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 144.213
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 26.55
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "CaO": 2.0,
+    "Li2S": -3.0,
+    "Li3P": 4.0,
+    "LiCaP": -3.0
+   }
+  },
+  {
+   "oxide": "CoO",
+   "metal": "Co",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.607,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.77,
+      "electrolyte_formula_unit_electrode_in_excess": 3081.587,
+      "electrolyte_atom_electrode_in_excess": 150.364,
+      "electrolyte_atom_at_the_same_ratio": 222.818
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1034,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.926,
+       "less_than_undoped_meV": 6.003
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.877,
+       "less_than_undoped_meV": 2.915
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.131,
+       "less_than_undoped_meV": 1.146
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 9.018
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 10.229,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 45.958,
+      "electrolyte_formula_unit_electrode_in_excess": 3709.881,
+      "electrolyte_atom_electrode_in_excess": 523.871,
+      "electrolyte_atom_at_the_same_ratio": -43.133
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8953,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.349,
+       "less_than_undoped_meV": 24.757
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.735,
+       "less_than_undoped_meV": 12.876
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.108,
+       "less_than_undoped_meV": 5.278
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 77.753
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.97
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.604,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 28.794
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -16.969,
+      "electrolyte_formula_unit_electrode_in_excess": -401.174,
+      "electrolyte_atom_electrode_in_excess": -48.616,
+      "electrolyte_atom_at_the_same_ratio": -38.713
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.007,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.771,
+       "less_than_undoped_meV": -8.455
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.378,
+       "less_than_undoped_meV": -4.22
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.749,
+       "less_than_undoped_meV": -1.686
+      }
+     },
+     "r2scan_missing": [
+      "Li2Co12P7"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.491,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 26.7
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 98.089,
+      "electrolyte_formula_unit_electrode_in_excess": 2441.67,
+      "electrolyte_atom_electrode_in_excess": 225.288,
+      "electrolyte_atom_at_the_same_ratio": 234.471
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0577,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.986,
+       "less_than_undoped_meV": 47.669
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.431,
+       "less_than_undoped_meV": 23.505
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.758,
+       "less_than_undoped_meV": 9.325
+      }
+     },
+     "r2scan_missing": [
+      "Li2Co12P7"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.79
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Cr2O3",
+   "metal": "Cr",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 46.179,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 257.892
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 19.934,
+      "electrolyte_formula_unit_electrode_in_excess": 8494.985,
+      "electrolyte_atom_electrode_in_excess": 319.766,
+      "electrolyte_atom_at_the_same_ratio": 561.415
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2885,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.766,
+       "less_than_undoped_meV": 6.933
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.073,
+       "less_than_undoped_meV": 3.14
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.459,
+       "less_than_undoped_meV": 1.189
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 4.876
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 34.546,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 301.827
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 83.437,
+      "electrolyte_formula_unit_electrode_in_excess": 9751.572,
+      "electrolyte_atom_electrode_in_excess": 1029.24,
+      "electrolyte_atom_at_the_same_ratio": 115.9
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9639,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.927,
+       "less_than_undoped_meV": 43.379
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.178,
+       "less_than_undoped_meV": 22.803
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.322,
+       "less_than_undoped_meV": 9.411
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 122.992
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 107.24
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 52.902,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 91.78,
+      "electrolyte_atom_at_the_same_ratio": 40.403
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -31.699,
+      "electrolyte_formula_unit_electrode_in_excess": -903.644,
+      "electrolyte_atom_electrode_in_excess": -148.197,
+      "electrolyte_atom_at_the_same_ratio": -128.366
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0087,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.223,
+       "less_than_undoped_meV": -15.849
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.111,
+       "less_than_undoped_meV": -7.925
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.245,
+       "less_than_undoped_meV": -3.17
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -22.753
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 56.48,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 78.668,
+      "electrolyte_atom_at_the_same_ratio": 78.668
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 203.58,
+      "electrolyte_formula_unit_electrode_in_excess": 4782.045,
+      "electrolyte_atom_electrode_in_excess": 404.055,
+      "electrolyte_atom_at_the_same_ratio": 404.055
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0769,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 27.194,
+       "less_than_undoped_meV": 98.02
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.431,
+       "less_than_undoped_meV": 48.012
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.295,
+       "less_than_undoped_meV": 18.928
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 243.411
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 91.78
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Cr3P": 0.89,
+    "CrP": -1.33,
+    "Li2O": 3.0,
+    "Li2S": -3.0,
+    "Li3P": 1.78
+   }
+  },
+  {
+   "oxide": "CrO3",
+   "metal": "Cr",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 46.381,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 762.789,
+      "electrolyte_atom_at_the_same_ratio": 263.379
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.211,
+      "electrolyte_formula_unit_electrode_in_excess": 9725.704,
+      "electrolyte_atom_electrode_in_excess": 332.21,
+      "electrolyte_atom_at_the_same_ratio": 544.485
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.966,
+     "oxygen_share_over_oxygen_alone": 1.2942,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.731,
+       "less_than_undoped_meV": 4.111
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.065,
+       "less_than_undoped_meV": 1.858
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.458,
+       "less_than_undoped_meV": 0.703
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -0.044
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 37.153,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 702.962,
+      "electrolyte_atom_at_the_same_ratio": 235.395
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 52.82,
+      "electrolyte_formula_unit_electrode_in_excess": 10353.997,
+      "electrolyte_atom_electrode_in_excess": 720.749,
+      "electrolyte_atom_at_the_same_ratio": 259.311
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0367,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.641,
+       "less_than_undoped_meV": 25.451
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.599,
+       "less_than_undoped_meV": 12.498
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.388,
+       "less_than_undoped_meV": 4.946
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 68.677
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 107.63
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 53.506,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 93.732,
+      "electrolyte_atom_at_the_same_ratio": 67.498
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -66.058,
+      "electrolyte_formula_unit_electrode_in_excess": -1506.2,
+      "electrolyte_atom_electrode_in_excess": -221.243,
+      "electrolyte_atom_at_the_same_ratio": -211.116
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0202,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.223,
+       "less_than_undoped_meV": -33.029
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.111,
+       "less_than_undoped_meV": -16.514
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.245,
+       "less_than_undoped_meV": -6.606
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -63.87
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 55.068,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 86.381,
+      "electrolyte_atom_at_the_same_ratio": 86.381
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 45.707,
+      "electrolyte_formula_unit_electrode_in_excess": 1336.645,
+      "electrolyte_atom_electrode_in_excess": 87.683,
+      "electrolyte_atom_at_the_same_ratio": 97.016
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.05,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.862,
+       "less_than_undoped_meV": 22.296
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.269,
+       "less_than_undoped_meV": 11.014
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.27,
+       "less_than_undoped_meV": 4.374
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 62.252
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 93.73
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Cr3P": 0.44,
+    "CrP": -0.67,
+    "Li2O": 3.0,
+    "Li2S": -3.0,
+    "Li3P": 0.89
+   }
+  },
+  {
+   "oxide": "Cu2O",
+   "metal": "Cu",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.563,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 229.814,
+      "electrolyte_atom_at_the_same_ratio": 76.956
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 14.467,
+      "electrolyte_formula_unit_electrode_in_excess": 2763.853,
+      "electrolyte_atom_electrode_in_excess": 212.604,
+      "electrolyte_atom_at_the_same_ratio": 249.217
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0995,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.916,
+       "less_than_undoped_meV": 6.826
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.874,
+       "less_than_undoped_meV": 3.319
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.131,
+       "less_than_undoped_meV": 1.306
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 12.96
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.068,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 199.173,
+      "electrolyte_atom_at_the_same_ratio": 115.667
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 80.768,
+      "electrolyte_formula_unit_electrode_in_excess": 4020.44,
+      "electrolyte_atom_electrode_in_excess": 889.068,
+      "electrolyte_atom_at_the_same_ratio": 68.274
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0563,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 4.859,
+       "less_than_undoped_meV": 39.765
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.603,
+       "less_than_undoped_meV": 21.91
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.086,
+       "less_than_undoped_meV": 9.335
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 125.101
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.39
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.482,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.24,
+      "electrolyte_atom_at_the_same_ratio": 28.24
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -11.748,
+      "electrolyte_formula_unit_electrode_in_excess": -534.368,
+      "electrolyte_atom_electrode_in_excess": -41.105,
+      "electrolyte_atom_at_the_same_ratio": -18.977
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.999,
+     "oxygen_share_over_oxygen_alone": 1.0,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.741,
+       "less_than_undoped_meV": -5.874
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.37,
+       "less_than_undoped_meV": -2.937
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.748,
+       "less_than_undoped_meV": -1.175
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -10.301
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.827,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 24.475,
+      "electrolyte_atom_at_the_same_ratio": 24.475
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 223.703,
+      "electrolyte_formula_unit_electrode_in_excess": 5151.321,
+      "electrolyte_atom_electrode_in_excess": 460.051,
+      "electrolyte_atom_at_the_same_ratio": 461.592
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0769,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 9.065,
+       "less_than_undoped_meV": 107.709
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.45,
+       "less_than_undoped_meV": 52.875
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.761,
+       "less_than_undoped_meV": 20.922
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 257.139
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.24
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Fe2O3",
+   "metal": "Fe",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 56.101,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 245.497
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 11.657,
+      "electrolyte_formula_unit_electrode_in_excess": 9720.835,
+      "electrolyte_atom_electrode_in_excess": 421.921,
+      "electrolyte_atom_at_the_same_ratio": 681.4
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.787,
+     "oxygen_share_over_oxygen_alone": 1.5654,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.678,
+       "less_than_undoped_meV": -5.406
+      },
+      "0.25": {
+       "oxygen_share_meV": 12.899,
+       "less_than_undoped_meV": -11.652
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.406,
+       "less_than_undoped_meV": -6.869
+      }
+     },
+     "r2scan_missing": [
+      "FeNi35S32"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 36.218,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 304.261
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 95.37,
+      "electrolyte_formula_unit_electrode_in_excess": 10977.422,
+      "electrolyte_atom_electrode_in_excess": 1116.801,
+      "electrolyte_atom_at_the_same_ratio": 156.814
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0106,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.392,
+       "less_than_undoped_meV": 45.621
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.153,
+       "less_than_undoped_meV": 18.59
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.274,
+       "less_than_undoped_meV": 1.796
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 127.299
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 117.43
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 53.725,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 91.78,
+      "electrolyte_atom_at_the_same_ratio": 91.78
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -53.203,
+      "electrolyte_formula_unit_electrode_in_excess": -1234.026,
+      "electrolyte_atom_electrode_in_excess": -175.729,
+      "electrolyte_atom_at_the_same_ratio": -141.22
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0244,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.539,
+       "less_than_undoped_meV": -26.281
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.19,
+       "less_than_undoped_meV": -13.062
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.257,
+       "less_than_undoped_meV": -5.206
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -60.57
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 56.48,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 78.668,
+      "electrolyte_atom_at_the_same_ratio": 78.668
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 186.637,
+      "electrolyte_formula_unit_electrode_in_excess": 4451.663,
+      "electrolyte_atom_electrode_in_excess": 380.456,
+      "electrolyte_atom_at_the_same_ratio": 380.456
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0769,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 27.882,
+       "less_than_undoped_meV": 88.912
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.514,
+       "less_than_undoped_meV": 43.092
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.308,
+       "less_than_undoped_meV": 16.925
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 201.715
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 91.78
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Ga2O3",
+   "metal": "Ga",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 46.372,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 245.087
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 24.226,
+      "electrolyte_formula_unit_electrode_in_excess": 9273.38,
+      "electrolyte_atom_electrode_in_excess": 384.633,
+      "electrolyte_atom_at_the_same_ratio": 559.086
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2939,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.825,
+       "less_than_undoped_meV": 8.523
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.085,
+       "less_than_undoped_meV": 3.86
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.461,
+       "less_than_undoped_meV": 1.461
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 12.373
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 34.218,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 300.043
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 85.164,
+      "electrolyte_formula_unit_electrode_in_excess": 10529.966,
+      "electrolyte_atom_electrode_in_excess": 1084.84,
+      "electrolyte_atom_at_the_same_ratio": 121.822
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9548,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.96,
+       "less_than_undoped_meV": 44.567
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.187,
+       "less_than_undoped_meV": 23.427
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.323,
+       "less_than_undoped_meV": 9.669
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 126.653
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 107.97
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 50.888,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 91.78,
+      "electrolyte_atom_at_the_same_ratio": 91.78
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -29.067,
+      "electrolyte_formula_unit_electrode_in_excess": -1303.781,
+      "electrolyte_atom_electrode_in_excess": -181.542,
+      "electrolyte_atom_at_the_same_ratio": -154.327
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9703,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 25.827,
+       "less_than_undoped_meV": -14.753
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.012,
+       "less_than_undoped_meV": -7.432
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.229,
+       "less_than_undoped_meV": -2.987
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -34.709
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 54.726,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 78.668,
+      "electrolyte_atom_at_the_same_ratio": 78.668
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 198.109,
+      "electrolyte_formula_unit_electrode_in_excess": 4381.908,
+      "electrolyte_atom_electrode_in_excess": 375.474,
+      "electrolyte_atom_at_the_same_ratio": 381.106
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0435,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.862,
+       "less_than_undoped_meV": 96.92
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.269,
+       "less_than_undoped_meV": 47.876
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.27,
+       "less_than_undoped_meV": 19.013
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 223.752
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 91.78
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Gd2O3",
+   "metal": "Gd",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 44.048,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 171.321
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 15.084,
+      "electrolyte_formula_unit_electrode_in_excess": 9002.881,
+      "electrolyte_atom_electrode_in_excess": 362.091,
+      "electrolyte_atom_at_the_same_ratio": 467.894
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.229,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.034,
+       "less_than_undoped_meV": 6.312
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.915,
+       "less_than_undoped_meV": 2.918
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.436,
+       "less_than_undoped_meV": 1.117
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 6.641
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 36.823,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 371.288
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 84.483,
+      "electrolyte_formula_unit_electrode_in_excess": 10259.468,
+      "electrolyte_atom_electrode_in_excess": 1065.518,
+      "electrolyte_atom_at_the_same_ratio": 119.486
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0274,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.451,
+       "less_than_undoped_meV": 41.888
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.05,
+       "less_than_undoped_meV": 22.316
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.3,
+       "less_than_undoped_meV": 9.292
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 127.358
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 108.27
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 53.629,
+      "electrolyte_formula_unit_electrode_in_excess": 1072.578,
+      "electrolyte_atom_electrode_in_excess": 89.382,
+      "electrolyte_atom_at_the_same_ratio": 89.382
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -0.89,
+      "electrolyte_formula_unit_electrode_in_excess": 523.695,
+      "electrolyte_atom_electrode_in_excess": -29.252,
+      "electrolyte_atom_at_the_same_ratio": -29.252
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.744,
+     "oxygen_share_over_oxygen_alone": 1.0226,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.16,
+       "less_than_undoped_meV": -0.434
+      },
+      "0.25": {
+       "oxygen_share_meV": 12.923,
+       "less_than_undoped_meV": -0.214
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.132,
+       "less_than_undoped_meV": -0.085
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -0.58
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 59.588,
+      "electrolyte_formula_unit_electrode_in_excess": 1072.578,
+      "electrolyte_atom_electrode_in_excess": 76.613,
+      "electrolyte_atom_at_the_same_ratio": 76.613
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 254.717,
+      "electrolyte_formula_unit_electrode_in_excess": 6209.384,
+      "electrolyte_atom_electrode_in_excess": 506.008,
+      "electrolyte_atom_at_the_same_ratio": 506.008
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1362,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 27.502,
+       "less_than_undoped_meV": 117.562
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.242,
+       "less_than_undoped_meV": 56.604
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.182,
+       "less_than_undoped_meV": 22.149
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 290.228
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 89.38
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "GdP": -1.0,
+    "Li2S": -3.0,
+    "Li3P": 2.0,
+    "LiGdO2": 2.0
+   }
+  },
+  {
+   "oxide": "GeO2",
+   "metal": "Ge",
+   "site_counted": "P",
+   "n_oxygen": 2,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 30.035,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 487.77,
+      "electrolyte_atom_at_the_same_ratio": 169.043
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 7.521,
+      "electrolyte_formula_unit_electrode_in_excess": 6139.096,
+      "electrolyte_atom_electrode_in_excess": 215.98,
+      "electrolyte_atom_at_the_same_ratio": 502.481
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.78,
+     "oxygen_share_over_oxygen_alone": 1.2857,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 13.03,
+       "less_than_undoped_meV": 2.86
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.017,
+       "less_than_undoped_meV": 1.307
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.302,
+       "less_than_undoped_meV": 0.497
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 0.219
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 22.778,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 450.957,
+      "electrolyte_atom_at_the_same_ratio": 151.008
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 47.144,
+      "electrolyte_formula_unit_electrode_in_excess": 6767.389,
+      "electrolyte_atom_electrode_in_excess": 598.629,
+      "electrolyte_atom_at_the_same_ratio": 134.151
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9751,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 11.536,
+       "less_than_undoped_meV": 23.891
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.709,
+       "less_than_undoped_meV": 11.896
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.255,
+       "less_than_undoped_meV": 4.732
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 63.723
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 72.42
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 34.552,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 59.938,
+      "electrolyte_atom_at_the_same_ratio": 59.938
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -35.389,
+      "electrolyte_formula_unit_electrode_in_excess": -1276.505,
+      "electrolyte_atom_electrode_in_excess": -157.759,
+      "electrolyte_atom_at_the_same_ratio": -125.995
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9882,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.365,
+       "less_than_undoped_meV": -17.813
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.689,
+       "less_than_undoped_meV": -8.959
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.488,
+       "less_than_undoped_meV": -3.596
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -41.353
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 35.816,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 55.414,
+      "electrolyte_atom_at_the_same_ratio": 55.414
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 75.332,
+      "electrolyte_formula_unit_electrode_in_excess": 1566.34,
+      "electrolyte_atom_electrode_in_excess": 134.719,
+      "electrolyte_atom_at_the_same_ratio": 153.489
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0244,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.692,
+       "less_than_undoped_meV": 37.212
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.793,
+       "less_than_undoped_meV": 18.495
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.505,
+       "less_than_undoped_meV": 7.371
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 84.568
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 55.41
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "HfO2",
+   "metal": "Hf",
+   "site_counted": "Li",
+   "n_oxygen": 2,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 29.447,
+      "electrolyte_formula_unit_electrode_in_excess": 5984.789,
+      "electrolyte_atom_electrode_in_excess": 488.554,
+      "electrolyte_atom_at_the_same_ratio": 156.347
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -6.982,
+      "electrolyte_formula_unit_electrode_in_excess": 5661.03,
+      "electrolyte_atom_electrode_in_excess": 176.954,
+      "electrolyte_atom_at_the_same_ratio": 454.665
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.94,
+     "oxygen_share_over_oxygen_alone": 1.2606,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 12.732,
+       "less_than_undoped_meV": -2.965
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.96,
+       "less_than_undoped_meV": -1.382
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.306,
+       "less_than_undoped_meV": -0.531
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -11.179
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 22.559,
+      "electrolyte_formula_unit_electrode_in_excess": 5984.789,
+      "electrolyte_atom_electrode_in_excess": 451.682,
+      "electrolyte_atom_at_the_same_ratio": 151.734
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 36.163,
+      "electrolyte_formula_unit_electrode_in_excess": 6289.323,
+      "electrolyte_atom_electrode_in_excess": 562.549,
+      "electrolyte_atom_at_the_same_ratio": 99.239
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9657,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 11.294,
+       "less_than_undoped_meV": 18.326
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.649,
+       "less_than_undoped_meV": 9.226
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.26,
+       "less_than_undoped_meV": 3.705
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 53.886
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 70.4
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 26.259,
+      "electrolyte_formula_unit_electrode_in_excess": 674.473,
+      "electrolyte_atom_electrode_in_excess": 55.059,
+      "electrolyte_atom_at_the_same_ratio": 51.646
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -24.588,
+      "electrolyte_formula_unit_electrode_in_excess": -178.812,
+      "electrolyte_atom_electrode_in_excess": -68.151,
+      "electrolyte_atom_at_the_same_ratio": -64.898
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.751,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 13.022,
+       "less_than_undoped_meV": -12.096
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.484,
+       "less_than_undoped_meV": -5.999
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.587,
+       "less_than_undoped_meV": -2.388
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -21.604
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 28.612,
+      "electrolyte_formula_unit_electrode_in_excess": 674.473,
+      "electrolyte_atom_electrode_in_excess": 50.904,
+      "electrolyte_atom_at_the_same_ratio": 47.748
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 93.175,
+      "electrolyte_formula_unit_electrode_in_excess": 2664.032,
+      "electrolyte_atom_electrode_in_excess": 217.563,
+      "electrolyte_atom_at_the_same_ratio": 220.571
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8183,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 13.577,
+       "less_than_undoped_meV": 44.663
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.619,
+       "less_than_undoped_meV": 21.879
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.608,
+       "less_than_undoped_meV": 8.647
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 112.685
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 43.59
+   },
+   "exchanged_before_contact": {
+    "HfO2": 0.03,
+    "HfS2": -0.03
+   },
+   "exchanged_at_li_metal": {
+    "HfP": -0.67,
+    "Li2HfO3": 2.0,
+    "Li2S": -3.0,
+    "Li3P": 1.33
+   }
+  },
+  {
+   "oxide": "In2O3",
+   "metal": "In",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 46.089,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 174.641
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 34.603,
+      "electrolyte_formula_unit_electrode_in_excess": 9593.695,
+      "electrolyte_atom_electrode_in_excess": 411.325,
+      "electrolyte_atom_at_the_same_ratio": 515.88
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.286,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.45,
+       "less_than_undoped_meV": 14.479
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.992,
+       "less_than_undoped_meV": 6.694
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.445,
+       "less_than_undoped_meV": 2.562
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 24.758
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 37.231,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 368.361
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 94.985,
+      "electrolyte_formula_unit_electrode_in_excess": 10850.281,
+      "electrolyte_atom_electrode_in_excess": 1107.719,
+      "electrolyte_atom_at_the_same_ratio": 155.495
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0388,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.62,
+       "less_than_undoped_meV": 48.046
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.098,
+       "less_than_undoped_meV": 25.597
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.309,
+       "less_than_undoped_meV": 10.658
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 135.612
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 111.95
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 51.226,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 91.78,
+      "electrolyte_atom_at_the_same_ratio": 91.78
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -35.785,
+      "electrolyte_formula_unit_electrode_in_excess": -1589.601,
+      "electrolyte_atom_electrode_in_excess": -205.36,
+      "electrolyte_atom_at_the_same_ratio": -159.57
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9767,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 25.914,
+       "less_than_undoped_meV": -18.103
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.034,
+       "less_than_undoped_meV": -9.105
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.232,
+       "less_than_undoped_meV": -3.655
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -39.298
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 54.402,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 78.668,
+      "electrolyte_atom_at_the_same_ratio": 75.075
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 191.199,
+      "electrolyte_formula_unit_electrode_in_excess": 4096.088,
+      "electrolyte_atom_electrode_in_excess": 355.058,
+      "electrolyte_atom_at_the_same_ratio": 368.045
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0373,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.781,
+       "less_than_undoped_meV": 93.724
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.291,
+       "less_than_undoped_meV": 46.369
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.28,
+       "less_than_undoped_meV": 18.383
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 217.558
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 91.78
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "La2O3",
+   "metal": "La",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 44.336,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 250.108
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 18.657,
+      "electrolyte_formula_unit_electrode_in_excess": 9026.448,
+      "electrolyte_atom_electrode_in_excess": 364.055,
+      "electrolyte_atom_at_the_same_ratio": 476.679
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2371,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.088,
+       "less_than_undoped_meV": 7.807
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.927,
+       "less_than_undoped_meV": 3.609
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.438,
+       "less_than_undoped_meV": 1.381
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 10.102
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 37.224,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 371.787
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 86.934,
+      "electrolyte_formula_unit_electrode_in_excess": 10283.035,
+      "electrolyte_atom_electrode_in_excess": 1067.202,
+      "electrolyte_atom_at_the_same_ratio": 127.889
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0387,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.055,
+       "less_than_undoped_meV": 42.437
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.043,
+       "less_than_undoped_meV": 22.901
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.302,
+       "less_than_undoped_meV": 9.542
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 129.771
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 108.99
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 55.068,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 91.78,
+      "electrolyte_atom_at_the_same_ratio": 91.78
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 2.34,
+      "electrolyte_formula_unit_electrode_in_excess": 588.3,
+      "electrolyte_atom_electrode_in_excess": -23.868,
+      "electrolyte_atom_at_the_same_ratio": -23.868
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.636,
+     "oxygen_share_over_oxygen_alone": 1.05,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.862,
+       "less_than_undoped_meV": 1.142
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.269,
+       "less_than_undoped_meV": 0.564
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.27,
+       "less_than_undoped_meV": 0.224
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 2.839
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 57.707,
+      "electrolyte_formula_unit_electrode_in_excess": 1066.852,
+      "electrolyte_atom_electrode_in_excess": 76.204,
+      "electrolyte_atom_at_the_same_ratio": 74.195
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 258.85,
+      "electrolyte_formula_unit_electrode_in_excess": 6283.774,
+      "electrolyte_atom_electrode_in_excess": 511.321,
+      "electrolyte_atom_at_the_same_ratio": 511.321
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1003,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 28.24,
+       "less_than_undoped_meV": 119.218
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.597,
+       "less_than_undoped_meV": 57.401
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.321,
+       "less_than_undoped_meV": 22.461
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 296.022
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 91.78
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "MgO",
+   "metal": "Mg",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.1,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 3.277,
+      "electrolyte_formula_unit_electrode_in_excess": 2920.786,
+      "electrolyte_atom_electrode_in_excess": 137.752,
+      "electrolyte_atom_at_the_same_ratio": 153.451
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.996,
+     "oxygen_share_over_oxygen_alone": 1.059,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.811,
+       "less_than_undoped_meV": 1.56
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.849,
+       "less_than_undoped_meV": 0.762
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.127,
+       "less_than_undoped_meV": 0.3
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 0.364
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 9.91,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 38.109,
+      "electrolyte_formula_unit_electrode_in_excess": 3549.079,
+      "electrolyte_atom_electrode_in_excess": 512.176,
+      "electrolyte_atom_at_the_same_ratio": -107.455
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8674,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.259,
+       "less_than_undoped_meV": 20.7
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.711,
+       "less_than_undoped_meV": 10.817
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.104,
+       "less_than_undoped_meV": 4.447
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 68.862
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.35
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.607,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 20.518
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -1.822,
+      "electrolyte_formula_unit_electrode_in_excess": 44.218,
+      "electrolyte_atom_electrode_in_excess": -13.683,
+      "electrolyte_atom_at_the_same_ratio": -9.499
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.959,
+     "oxygen_share_over_oxygen_alone": 0.7212,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 6.266,
+       "less_than_undoped_meV": -0.906
+      },
+      "0.25": {
+       "oxygen_share_meV": 3.124,
+       "less_than_undoped_meV": -0.451
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.247,
+       "less_than_undoped_meV": -0.18
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -2.038
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 13.246,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 19.026
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 114.61,
+      "electrolyte_formula_unit_electrode_in_excess": 2887.062,
+      "electrolyte_atom_electrode_in_excess": 257.68,
+      "electrolyte_atom_at_the_same_ratio": 261.56
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.7577,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 6.42,
+       "less_than_undoped_meV": 55.547
+      },
+      "0.25": {
+       "oxygen_share_meV": 3.161,
+       "less_than_undoped_meV": 27.354
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.253,
+       "less_than_undoped_meV": 10.843
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 130.408
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 20.52
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li3P": 4.0,
+    "LiMgP": -3.0,
+    "MgO": 2.0
+   }
+  },
+  {
+   "oxide": "MnO",
+   "metal": "Mn",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.47,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 6.928,
+      "electrolyte_formula_unit_electrode_in_excess": 2566.29,
+      "electrolyte_atom_electrode_in_excess": 109.948,
+      "electrolyte_atom_at_the_same_ratio": 206.152
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.998,
+     "oxygen_share_over_oxygen_alone": 1.0914,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.895,
+       "less_than_undoped_meV": 3.257
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.869,
+       "less_than_undoped_meV": 1.581
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.13,
+       "less_than_undoped_meV": 0.622
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 0.205
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 9.961,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 40.999,
+      "electrolyte_formula_unit_electrode_in_excess": 3194.583,
+      "electrolyte_atom_electrode_in_excess": 486.395,
+      "electrolyte_atom_at_the_same_ratio": -97.209
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8718,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.274,
+       "less_than_undoped_meV": 22.27
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.728,
+       "less_than_undoped_meV": 11.633
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.107,
+       "less_than_undoped_meV": 4.768
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 66.186
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.58
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.587,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 28.794
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -11.03,
+      "electrolyte_formula_unit_electrode_in_excess": -318.152,
+      "electrolyte_atom_electrode_in_excess": -42.104,
+      "electrolyte_atom_at_the_same_ratio": -29.902
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.998,
+     "oxygen_share_over_oxygen_alone": 1.006,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.767,
+       "less_than_undoped_meV": -5.499
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.377,
+       "less_than_undoped_meV": -2.745
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.749,
+       "less_than_undoped_meV": -1.097
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -3.671
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.471,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 26.7
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 104.206,
+      "electrolyte_formula_unit_electrode_in_excess": 2524.692,
+      "electrolyte_atom_electrode_in_excess": 231.326,
+      "electrolyte_atom_at_the_same_ratio": 242.641
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0566,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.981,
+       "less_than_undoped_meV": 50.669
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.43,
+       "less_than_undoped_meV": 24.991
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.758,
+       "less_than_undoped_meV": 9.915
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 127.86
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.79
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "MoO3",
+   "metal": "Mo",
+   "site_counted": "P",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 49.246,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 762.789,
+      "electrolyte_atom_at_the_same_ratio": 210.475
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 29.349,
+      "electrolyte_formula_unit_electrode_in_excess": 9585.347,
+      "electrolyte_atom_electrode_in_excess": 320.265,
+      "electrolyte_atom_at_the_same_ratio": 572.537
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.3741,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 20.751,
+       "less_than_undoped_meV": 10.659
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.274,
+       "less_than_undoped_meV": 4.713
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.488,
+       "less_than_undoped_meV": 1.763
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 2.013
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 37.926,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 702.962,
+      "electrolyte_atom_at_the_same_ratio": 235.395
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 64.822,
+      "electrolyte_formula_unit_electrode_in_excess": 10213.64,
+      "electrolyte_atom_electrode_in_excess": 709.741,
+      "electrolyte_atom_at_the_same_ratio": 295.198
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0582,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.922,
+       "less_than_undoped_meV": 31.233
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.785,
+       "less_than_undoped_meV": 15.322
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.417,
+       "less_than_undoped_meV": 6.004
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 62.485
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 113.41
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 53.725,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 93.732,
+      "electrolyte_atom_at_the_same_ratio": 93.732
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -59.764,
+      "electrolyte_formula_unit_electrode_in_excess": -1323.169,
+      "electrolyte_atom_electrode_in_excess": -205.666,
+      "electrolyte_atom_at_the_same_ratio": -174.282
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0244,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.539,
+       "less_than_undoped_meV": -29.522
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.19,
+       "less_than_undoped_meV": -14.673
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.257,
+       "less_than_undoped_meV": -5.848
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -65.723
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 55.977,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 86.381,
+      "electrolyte_atom_at_the_same_ratio": 66.522
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 54.687,
+      "electrolyte_formula_unit_electrode_in_excess": 1519.675,
+      "electrolyte_atom_electrode_in_excess": 102.039,
+      "electrolyte_atom_at_the_same_ratio": 111.102
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0673,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 27.194,
+       "less_than_undoped_meV": 26.573
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.35,
+       "less_than_undoped_meV": 13.045
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.282,
+       "less_than_undoped_meV": 5.162
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 62.772
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 86.38
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0,
+    "Li3P": 0.89,
+    "Mo3P": 0.44,
+    "MoP": -0.67
+   }
+  },
+  {
+   "oxide": "Na2O",
+   "metal": "Na",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 11.425,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 229.814,
+      "electrolyte_atom_at_the_same_ratio": 76.956
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 11.425,
+      "electrolyte_formula_unit_electrode_in_excess": 2961.829,
+      "electrolyte_atom_electrode_in_excess": 227.833,
+      "electrolyte_atom_at_the_same_ratio": 76.956
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.651,
+       "less_than_undoped_meV": 5.651
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.81,
+       "less_than_undoped_meV": 2.81
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.121,
+       "less_than_undoped_meV": 1.121
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 13.546
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 11.951,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 199.173,
+      "electrolyte_atom_at_the_same_ratio": 115.667
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 80.557,
+      "electrolyte_formula_unit_electrode_in_excess": 4218.416,
+      "electrolyte_atom_electrode_in_excess": 902.266,
+      "electrolyte_atom_at_the_same_ratio": 49.573
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.046,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 4.681,
+       "less_than_undoped_meV": 37.743
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.55,
+       "less_than_undoped_meV": 21.115
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.077,
+       "less_than_undoped_meV": 9.094
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 126.106
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.26
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.482,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.24,
+      "electrolyte_atom_at_the_same_ratio": 28.24
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 17.482,
+      "electrolyte_formula_unit_electrode_in_excess": 339.81,
+      "electrolyte_atom_electrode_in_excess": 26.139,
+      "electrolyte_atom_at_the_same_ratio": 28.24
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.741,
+       "less_than_undoped_meV": 8.741
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.37,
+       "less_than_undoped_meV": 4.37
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.748,
+       "less_than_undoped_meV": 1.748
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 21.085
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 19.322,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 24.475,
+      "electrolyte_atom_at_the_same_ratio": 24.475
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 261.569,
+      "electrolyte_formula_unit_electrode_in_excess": 6025.499,
+      "electrolyte_atom_electrode_in_excess": 518.329,
+      "electrolyte_atom_at_the_same_ratio": 520.15
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1053,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 9.178,
+       "less_than_undoped_meV": 124.245
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.477,
+       "less_than_undoped_meV": 60.608
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.765,
+       "less_than_undoped_meV": 23.893
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 298.603
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.24
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Nb2O5",
+   "metal": "Nb",
+   "site_counted": "P",
+   "n_oxygen": 5,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 79.513,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1357.995,
+      "electrolyte_atom_at_the_same_ratio": 210.987
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 34.147,
+      "electrolyte_formula_unit_electrode_in_excess": 14613.411,
+      "electrolyte_atom_electrode_in_excess": 481.621,
+      "electrolyte_atom_at_the_same_ratio": 541.917
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2705,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 37.026,
+       "less_than_undoped_meV": -0.373
+      },
+      "0.25": {
+       "oxygen_share_meV": 16.403,
+       "less_than_undoped_meV": -1.154
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.918,
+       "less_than_undoped_meV": -0.412
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 0.451
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 62.524,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1149.072,
+      "electrolyte_atom_at_the_same_ratio": 53.967
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 87.442,
+      "electrolyte_formula_unit_electrode_in_excess": 15959.588,
+      "electrolyte_atom_electrode_in_excess": 1227.661,
+      "electrolyte_atom_at_the_same_ratio": 132.555
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.999,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 30.231,
+       "less_than_undoped_meV": 42.69
+      },
+      "0.25": {
+       "oxygen_share_meV": 14.531,
+       "less_than_undoped_meV": 20.76
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.678,
+       "less_than_undoped_meV": 8.17
+      }
+     },
+     "r2scan_missing": [
+      "Li5(NbS2)7"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 184.71
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 91.78,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 166.872,
+      "electrolyte_atom_at_the_same_ratio": 166.872
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -90.43,
+      "electrolyte_formula_unit_electrode_in_excess": -1670.499,
+      "electrolyte_atom_electrode_in_excess": -310.904,
+      "electrolyte_atom_at_the_same_ratio": -274.231
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.05,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 44.771,
+       "less_than_undoped_meV": -41.927
+      },
+      "0.25": {
+       "oxygen_share_meV": 22.116,
+       "less_than_undoped_meV": -20.711
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.783,
+       "less_than_undoped_meV": -8.225
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -103.359
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 99.954,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 141.199,
+      "electrolyte_atom_at_the_same_ratio": 119.442
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 158.182,
+      "electrolyte_formula_unit_electrode_in_excess": 4104.78,
+      "electrolyte_atom_electrode_in_excess": 315.752,
+      "electrolyte_atom_at_the_same_ratio": 325.026
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1435,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 47.066,
+       "less_than_undoped_meV": 73.941
+      },
+      "0.25": {
+       "oxygen_share_meV": 22.662,
+       "less_than_undoped_meV": 35.601
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.868,
+       "less_than_undoped_meV": 13.931
+      }
+     },
+     "r2scan_missing": [
+      "Li5(NbS2)7"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 141.2
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0,
+    "Li3P": 0.69,
+    "Nb7P4": 0.63,
+    "NbP": -0.8
+   }
+  },
+  {
+   "oxide": "Nd2O3",
+   "metal": "Nd",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 44.195,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 250.108
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 16.935,
+      "electrolyte_formula_unit_electrode_in_excess": 8975.993,
+      "electrolyte_atom_electrode_in_excess": 359.85,
+      "electrolyte_atom_at_the_same_ratio": 472.446
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2332,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.062,
+       "less_than_undoped_meV": 7.086
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.921,
+       "less_than_undoped_meV": 3.276
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.437,
+       "less_than_undoped_meV": 1.254
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 7.547
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 37.107,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 371.787
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 85.875,
+      "electrolyte_formula_unit_electrode_in_excess": 10232.58,
+      "electrolyte_atom_electrode_in_excess": 1063.598,
+      "electrolyte_atom_at_the_same_ratio": 124.26
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0354,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.436,
+       "less_than_undoped_meV": 42.44
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.055,
+       "less_than_undoped_meV": 22.627
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.301,
+       "less_than_undoped_meV": 9.421
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 128.962
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 108.65
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 55.068,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 91.78,
+      "electrolyte_atom_at_the_same_ratio": 91.78
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -0.573,
+      "electrolyte_formula_unit_electrode_in_excess": 530.044,
+      "electrolyte_atom_electrode_in_excess": -28.723,
+      "electrolyte_atom_at_the_same_ratio": -28.723
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.488,
+     "oxygen_share_over_oxygen_alone": 1.05,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.862,
+       "less_than_undoped_meV": -0.279
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.269,
+       "less_than_undoped_meV": -0.138
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.27,
+       "less_than_undoped_meV": -0.055
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -1.273
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 61.186,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 78.668,
+      "electrolyte_atom_at_the_same_ratio": 78.668
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 255.069,
+      "electrolyte_formula_unit_electrode_in_excess": 6215.733,
+      "electrolyte_atom_electrode_in_excess": 506.461,
+      "electrolyte_atom_at_the_same_ratio": 506.461
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1667,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 28.24,
+       "less_than_undoped_meV": 117.724
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.597,
+       "less_than_undoped_meV": 56.682
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.321,
+       "less_than_undoped_meV": 22.18
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 289.458
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 91.78
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "NiO",
+   "metal": "Ni",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.591,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.106,
+      "electrolyte_formula_unit_electrode_in_excess": 3321.755,
+      "electrolyte_atom_electrode_in_excess": 169.201,
+      "electrolyte_atom_at_the_same_ratio": 220.922
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1021,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.922,
+       "less_than_undoped_meV": 5.691
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.876,
+       "less_than_undoped_meV": 2.763
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.131,
+       "less_than_undoped_meV": 1.086
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 8.164
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 10.22,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 45.454,
+      "electrolyte_formula_unit_electrode_in_excess": 3950.048,
+      "electrolyte_atom_electrode_in_excess": 541.337,
+      "electrolyte_atom_at_the_same_ratio": -44.89
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8945,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.347,
+       "less_than_undoped_meV": 24.485
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.734,
+       "less_than_undoped_meV": 12.735
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.108,
+       "less_than_undoped_meV": 5.22
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 78.697
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.92
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.645,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 28.794
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -18.307,
+      "electrolyte_formula_unit_electrode_in_excess": -445.916,
+      "electrolyte_atom_electrode_in_excess": -52.125,
+      "electrolyte_atom_at_the_same_ratio": -38.768
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0093,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.782,
+       "less_than_undoped_meV": -9.111
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.381,
+       "less_than_undoped_meV": -4.545
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.75,
+       "less_than_undoped_meV": -1.815
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -19.21
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.536,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 26.7
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 96.965,
+      "electrolyte_formula_unit_electrode_in_excess": 2396.929,
+      "electrolyte_atom_electrode_in_excess": 222.034,
+      "electrolyte_atom_at_the_same_ratio": 234.42
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0603,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.997,
+       "less_than_undoped_meV": 47.064
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.433,
+       "less_than_undoped_meV": 23.192
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.758,
+       "less_than_undoped_meV": 9.197
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 110.693
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.79
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Sb2O5",
+   "metal": "Sb",
+   "site_counted": "P",
+   "n_oxygen": 5,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 84.224,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1357.995,
+      "electrolyte_atom_at_the_same_ratio": 360.376
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 55.568,
+      "electrolyte_formula_unit_electrode_in_excess": 15057.611,
+      "electrolyte_atom_electrode_in_excess": 522.003,
+      "electrolyte_atom_at_the_same_ratio": 593.583
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.3457,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 38.247,
+       "less_than_undoped_meV": 13.075
+      },
+      "0.25": {
+       "oxygen_share_meV": 16.61,
+       "less_than_undoped_meV": 4.758
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.942,
+       "less_than_undoped_meV": 1.699
+      }
+     },
+     "r2scan_missing": [
+      "SbPS4"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 57.629,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1149.072,
+      "electrolyte_atom_at_the_same_ratio": -81.809
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 101.129,
+      "electrolyte_formula_unit_electrode_in_excess": 16572.081,
+      "electrolyte_atom_electrode_in_excess": 1274.775,
+      "electrolyte_atom_at_the_same_ratio": -99.672
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9208,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 29.808,
+       "less_than_undoped_meV": 52.116
+      },
+      "0.25": {
+       "oxygen_share_meV": 14.666,
+       "less_than_undoped_meV": 25.82
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.699,
+       "less_than_undoped_meV": 10.161
+      }
+     },
+     "r2scan_missing": [
+      "Li3Ni2SbO6"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 190.96
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 79.808,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 166.872,
+      "electrolyte_atom_at_the_same_ratio": 166.872
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -144.409,
+      "electrolyte_formula_unit_electrode_in_excess": -4404.393,
+      "electrolyte_atom_electrode_in_excess": -559.44,
+      "electrolyte_atom_at_the_same_ratio": -559.44
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.913,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 41.718,
+       "less_than_undoped_meV": -69.625
+      },
+      "0.25": {
+       "oxygen_share_meV": 21.344,
+       "less_than_undoped_meV": -35.622
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.658,
+       "less_than_undoped_meV": -14.451
+      }
+     },
+     "r2scan_missing": [
+      "SbPS4"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 87.409,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 141.199,
+      "electrolyte_atom_at_the_same_ratio": 141.199
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 73.294,
+      "electrolyte_formula_unit_electrode_in_excess": 1539.18,
+      "electrolyte_atom_electrode_in_excess": 118.398,
+      "electrolyte_atom_at_the_same_ratio": 118.398
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 43.705,
+       "less_than_undoped_meV": 36.647
+      },
+      "0.25": {
+       "oxygen_share_meV": 21.852,
+       "less_than_undoped_meV": 18.324
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.741,
+       "less_than_undoped_meV": 7.329
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 85.719
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 141.2
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Sc2O3",
+   "metal": "Sc",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 45.201,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 258.618
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 6.112,
+      "electrolyte_formula_unit_electrode_in_excess": 8801.772,
+      "electrolyte_atom_electrode_in_excess": 345.332,
+      "electrolyte_atom_at_the_same_ratio": 529.317
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.686,
+     "oxygen_share_over_oxygen_alone": 1.2612,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.582,
+       "less_than_undoped_meV": 1.986
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.034,
+       "less_than_undoped_meV": 0.899
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.453,
+       "less_than_undoped_meV": 0.34
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -3.064
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 34.131,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 364.353
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 76.441,
+      "electrolyte_formula_unit_electrode_in_excess": 10058.359,
+      "electrolyte_atom_electrode_in_excess": 1051.153,
+      "electrolyte_atom_at_the_same_ratio": 91.914
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9523,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.716,
+       "less_than_undoped_meV": 39.576
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.149,
+       "less_than_undoped_meV": 20.861
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.317,
+       "less_than_undoped_meV": 8.609
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 118.546
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 104.97
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 39.816,
+      "electrolyte_formula_unit_electrode_in_excess": 826.843,
+      "electrolyte_atom_electrode_in_excess": 68.904,
+      "electrolyte_atom_at_the_same_ratio": 66.36
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -15.586,
+      "electrolyte_formula_unit_electrode_in_excess": 219.603,
+      "electrolyte_atom_electrode_in_excess": -54.593,
+      "electrolyte_atom_at_the_same_ratio": -53.745
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.7592,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.422,
+       "less_than_undoped_meV": -7.603
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.594,
+       "less_than_undoped_meV": -3.756
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.81,
+       "less_than_undoped_meV": -1.491
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -15.483
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 44.24,
+      "electrolyte_formula_unit_electrode_in_excess": 826.843,
+      "electrolyte_atom_electrode_in_excess": 59.06,
+      "electrolyte_atom_at_the_same_ratio": 56.88
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 238.388,
+      "electrolyte_formula_unit_electrode_in_excess": 5905.292,
+      "electrolyte_atom_electrode_in_excess": 484.287,
+      "electrolyte_atom_at_the_same_ratio": 485.014
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8435,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 20.418,
+       "less_than_undoped_meV": 110.025
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.831,
+       "less_than_undoped_meV": 52.975
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.847,
+       "less_than_undoped_meV": 20.729
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 273.669
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 66.36
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li3P": 2.0,
+    "LiScO2": 2.0,
+    "ScP": -1.0
+   }
+  },
+  {
+   "oxide": "SiO2",
+   "metal": "Si",
+   "site_counted": "P",
+   "n_oxygen": 2,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 30.283,
+      "electrolyte_formula_unit_electrode_in_excess": 6021.739,
+      "electrolyte_atom_electrode_in_excess": 491.571,
+      "electrolyte_atom_at_the_same_ratio": 172.818
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -13.133,
+      "electrolyte_formula_unit_electrode_in_excess": 5543.319,
+      "electrolyte_atom_electrode_in_excess": 167.345,
+      "electrolyte_atom_at_the_same_ratio": 453.499
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.98,
+     "oxygen_share_over_oxygen_alone": 1.2964,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 13.472,
+       "less_than_undoped_meV": -5.877
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.277,
+       "less_than_undoped_meV": -2.685
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.412,
+       "less_than_undoped_meV": -1.021
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -22.222
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 24.109,
+      "electrolyte_formula_unit_electrode_in_excess": 6021.739,
+      "electrolyte_atom_electrode_in_excess": 454.471,
+      "electrolyte_atom_at_the_same_ratio": 36.329
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 33.001,
+      "electrolyte_formula_unit_electrode_in_excess": 6171.612,
+      "electrolyte_atom_electrode_in_excess": 553.665,
+      "electrolyte_atom_at_the_same_ratio": 89.187
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.032,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 12.065,
+       "less_than_undoped_meV": 16.525
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.953,
+       "less_than_undoped_meV": 8.186
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.362,
+       "less_than_undoped_meV": 3.256
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 39.66
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 73.89
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 27.128,
+      "electrolyte_formula_unit_electrode_in_excess": 780.799,
+      "electrolyte_atom_electrode_in_excess": 63.739,
+      "electrolyte_atom_at_the_same_ratio": 70.527
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -33.457,
+      "electrolyte_formula_unit_electrode_in_excess": -912.45,
+      "electrolyte_atom_electrode_in_excess": -128.04,
+      "electrolyte_atom_at_the_same_ratio": -99.175
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.7759,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 13.844,
+       "less_than_undoped_meV": -16.628
+      },
+      "0.25": {
+       "oxygen_share_meV": 6.992,
+       "less_than_undoped_meV": -8.289
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.814,
+       "less_than_undoped_meV": -3.31
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -38.091
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 31.303,
+      "electrolyte_formula_unit_electrode_in_excess": 780.799,
+      "electrolyte_atom_electrode_in_excess": 58.928,
+      "electrolyte_atom_at_the_same_ratio": 65.204
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 81.373,
+      "electrolyte_formula_unit_electrode_in_excess": 1930.394,
+      "electrolyte_atom_electrode_in_excess": 162.194,
+      "electrolyte_atom_at_the_same_ratio": 188.881
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8953,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 14.859,
+       "less_than_undoped_meV": 39.439
+      },
+      "0.25": {
+       "oxygen_share_meV": 7.242,
+       "less_than_undoped_meV": 19.421
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.853,
+       "less_than_undoped_meV": 7.699
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 92.53
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 46.66
+   },
+   "exchanged_before_contact": {
+    "Li2S": 0.03,
+    "Li2SiS3": -0.06,
+    "SiO2": 0.03
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li4SiO4": 2.25,
+    "Si": -0.25
+   }
+  },
+  {
+   "oxide": "Sm2O3",
+   "metal": "Sm",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 43.996,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 250.108
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 14.497,
+      "electrolyte_formula_unit_electrode_in_excess": 8935.364,
+      "electrolyte_atom_electrode_in_excess": 356.465,
+      "electrolyte_atom_at_the_same_ratio": 466.451
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.2276,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.026,
+       "less_than_undoped_meV": 6.066
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.913,
+       "less_than_undoped_meV": 2.804
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.436,
+       "less_than_undoped_meV": 1.073
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 5.614
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 36.94,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 371.787
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 84.377,
+      "electrolyte_formula_unit_electrode_in_excess": 10191.951,
+      "electrolyte_atom_electrode_in_excess": 1060.696,
+      "electrolyte_atom_at_the_same_ratio": 119.122
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0307,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.446,
+       "less_than_undoped_meV": 41.702
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.048,
+       "less_than_undoped_meV": 22.218
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.3,
+       "less_than_undoped_meV": 9.251
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 127.018
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 108.16
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 54.28,
+      "electrolyte_formula_unit_electrode_in_excess": 1085.605,
+      "electrolyte_atom_electrode_in_excess": 90.467,
+      "electrolyte_atom_at_the_same_ratio": 90.467
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -1.624,
+      "electrolyte_formula_unit_electrode_in_excess": 509.01,
+      "electrolyte_atom_electrode_in_excess": -30.476,
+      "electrolyte_atom_at_the_same_ratio": -30.476
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.753,
+     "oxygen_share_over_oxygen_alone": 1.035,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.478,
+       "less_than_undoped_meV": -0.792
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.08,
+       "less_than_undoped_meV": -0.391
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.194,
+       "less_than_undoped_meV": -0.155
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -2.168
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 60.311,
+      "electrolyte_formula_unit_electrode_in_excess": 1085.605,
+      "electrolyte_atom_electrode_in_excess": 77.543,
+      "electrolyte_atom_at_the_same_ratio": 77.543
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 253.901,
+      "electrolyte_formula_unit_electrode_in_excess": 6194.699,
+      "electrolyte_atom_electrode_in_excess": 504.959,
+      "electrolyte_atom_at_the_same_ratio": 504.959
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.15,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 27.836,
+       "less_than_undoped_meV": 117.185
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.403,
+       "less_than_undoped_meV": 56.422
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.244,
+       "less_than_undoped_meV": 22.078
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 288.463
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 90.47
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li3P": 2.67,
+    "Sm2O3": 1.67,
+    "SmP": -1.33
+   }
+  },
+  {
+   "oxide": "SnO2",
+   "metal": "Sn",
+   "site_counted": "P",
+   "n_oxygen": 2,
+   "seen_before_the_card": true,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 28.982,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 487.77,
+      "electrolyte_atom_at_the_same_ratio": 163.336
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.229,
+      "electrolyte_formula_unit_electrode_in_excess": 6263.423,
+      "electrolyte_atom_electrode_in_excess": 226.129,
+      "electrolyte_atom_at_the_same_ratio": 435.578
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.993,
+     "oxygen_share_over_oxygen_alone": 1.2407,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 12.62,
+       "less_than_undoped_meV": 5.229
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.929,
+       "less_than_undoped_meV": 2.438
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.288,
+       "less_than_undoped_meV": 0.937
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 5.522
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 22.687,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 450.957,
+      "electrolyte_atom_at_the_same_ratio": 37.515
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 49.888,
+      "electrolyte_formula_unit_electrode_in_excess": 6891.716,
+      "electrolyte_atom_electrode_in_excess": 608.012,
+      "electrolyte_atom_at_the_same_ratio": 30.041
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9712,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 11.326,
+       "less_than_undoped_meV": 25.387
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.628,
+       "less_than_undoped_meV": 12.78
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.242,
+       "less_than_undoped_meV": 5.133
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 70.391
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 72.79
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 34.151,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 59.938,
+      "electrolyte_atom_at_the_same_ratio": 59.938
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -37.275,
+      "electrolyte_formula_unit_electrode_in_excess": -1369.66,
+      "electrolyte_atom_electrode_in_excess": -165.363,
+      "electrolyte_atom_at_the_same_ratio": -141.077
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9767,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.276,
+       "less_than_undoped_meV": -18.857
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.689,
+       "less_than_undoped_meV": -9.484
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.488,
+       "less_than_undoped_meV": -3.807
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -42.107
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 35.287,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 55.414,
+      "electrolyte_atom_at_the_same_ratio": 41.325
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 72.638,
+      "electrolyte_formula_unit_electrode_in_excess": 1473.185,
+      "electrolyte_atom_electrode_in_excess": 127.688,
+      "electrolyte_atom_at_the_same_ratio": 136.052
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0092,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 17.692,
+       "less_than_undoped_meV": 36.143
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.793,
+       "less_than_undoped_meV": 17.963
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.505,
+       "less_than_undoped_meV": 7.16
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 82.192
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 55.41
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0,
+    "Li5Sn2": 1.75,
+    "LiSn": -1.0
+   }
+  },
+  {
+   "oxide": "SrO",
+   "metal": "Sr",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 11.433,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 8.508,
+      "electrolyte_formula_unit_electrode_in_excess": 3077.33,
+      "electrolyte_atom_electrode_in_excess": 150.03,
+      "electrolyte_atom_at_the_same_ratio": 42.959
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0007,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.653,
+       "less_than_undoped_meV": 4.195
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.811,
+       "less_than_undoped_meV": 2.083
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.121,
+       "less_than_undoped_meV": 0.83
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 8.437
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 9.45,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 40.39,
+      "electrolyte_formula_unit_electrode_in_excess": 3705.624,
+      "electrolyte_atom_electrode_in_excess": 523.561,
+      "electrolyte_atom_at_the_same_ratio": -209.911
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8271,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.127,
+       "less_than_undoped_meV": 22.463
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.675,
+       "less_than_undoped_meV": 11.9
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.099,
+       "less_than_undoped_meV": 4.936
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 79.667
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.76
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.692,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 28.794
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 11.168,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 11.642,
+      "electrolyte_atom_at_the_same_ratio": 11.642
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.012,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.793,
+       "less_than_undoped_meV": 5.551
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.384,
+       "less_than_undoped_meV": 2.767
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.75,
+       "less_than_undoped_meV": 1.105
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 11.981
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.588,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 26.7
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 128.258,
+      "electrolyte_formula_unit_electrode_in_excess": 3209.963,
+      "electrolyte_atom_electrode_in_excess": 281.164,
+      "electrolyte_atom_at_the_same_ratio": 281.164
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0633,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 9.009,
+       "less_than_undoped_meV": 62.162
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.436,
+       "less_than_undoped_meV": 30.611
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.759,
+       "less_than_undoped_meV": 12.135
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 145.137
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.79
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Ta2O5",
+   "metal": "Ta",
+   "site_counted": "P",
+   "n_oxygen": 5,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 79.92,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1357.995,
+      "electrolyte_atom_at_the_same_ratio": 296.719
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 14.72,
+      "electrolyte_formula_unit_electrode_in_excess": 14106.055,
+      "electrolyte_atom_electrode_in_excess": 435.498,
+      "electrolyte_atom_at_the_same_ratio": 579.235
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.824,
+     "oxygen_share_over_oxygen_alone": 1.277,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 36.341,
+       "less_than_undoped_meV": -9.773
+      },
+      "0.25": {
+       "oxygen_share_meV": 16.367,
+       "less_than_undoped_meV": -4.959
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.903,
+       "less_than_undoped_meV": -1.771
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -28.603
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 62.078,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1149.072,
+      "electrolyte_atom_at_the_same_ratio": 159.095
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 74.318,
+      "electrolyte_formula_unit_electrode_in_excess": 15439.799,
+      "electrolyte_atom_electrode_in_excess": 1187.677,
+      "electrolyte_atom_at_the_same_ratio": 197.699
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9919,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 29.874,
+       "less_than_undoped_meV": 35.994
+      },
+      "0.25": {
+       "oxygen_share_meV": 14.444,
+       "less_than_undoped_meV": 17.504
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.664,
+       "less_than_undoped_meV": 6.888
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 87.119
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 180.44
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 86.174,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 166.872,
+      "electrolyte_atom_at_the_same_ratio": 185.478
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -92.047,
+      "electrolyte_formula_unit_electrode_in_excess": -1641.779,
+      "electrolyte_atom_electrode_in_excess": -308.293,
+      "electrolyte_atom_at_the_same_ratio": -248.375
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9859,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 42.642,
+       "less_than_undoped_meV": -42.414
+      },
+      "0.25": {
+       "oxygen_share_meV": 21.194,
+       "less_than_undoped_meV": -20.821
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.447,
+       "less_than_undoped_meV": -8.239
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -104.382
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 100.579,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 141.199,
+      "electrolyte_atom_at_the_same_ratio": 117.401
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 162.547,
+      "electrolyte_formula_unit_electrode_in_excess": 4121.067,
+      "electrolyte_atom_electrode_in_excess": 317.005,
+      "electrolyte_atom_at_the_same_ratio": 328.163
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1507,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 46.333,
+       "less_than_undoped_meV": 74.933
+      },
+      "0.25": {
+       "oxygen_share_meV": 22.067,
+       "less_than_undoped_meV": 35.838
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.582,
+       "less_than_undoped_meV": 13.971
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 182.349
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 138.5
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0,
+    "Li3P": 0.8,
+    "Ta2P": 0.6,
+    "TaP": -0.8
+   }
+  },
+  {
+   "oxide": "TiO2",
+   "metal": "Ti",
+   "site_counted": "P",
+   "n_oxygen": 2,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 29.338,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 487.77,
+      "electrolyte_atom_at_the_same_ratio": 88.907
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -4.802,
+      "electrolyte_formula_unit_electrode_in_excess": 5741.822,
+      "electrolyte_atom_electrode_in_excess": 183.549,
+      "electrolyte_atom_at_the_same_ratio": 392.998
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.871,
+     "oxygen_share_over_oxygen_alone": 1.2559,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 12.77,
+       "less_than_undoped_meV": -2.053
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.909,
+       "less_than_undoped_meV": -0.957
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.283,
+       "less_than_undoped_meV": -0.368
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -11.295
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 22.402,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 450.957,
+      "electrolyte_atom_at_the_same_ratio": 151.008
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 37.714,
+      "electrolyte_formula_unit_electrode_in_excess": 6370.115,
+      "electrolyte_atom_electrode_in_excess": 568.646,
+      "electrolyte_atom_at_the_same_ratio": 104.168
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.959,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 11.197,
+       "less_than_undoped_meV": 19.112
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.595,
+       "less_than_undoped_meV": 9.621
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.237,
+       "less_than_undoped_meV": 3.864
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 54.457
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 71.22
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 32.042,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 59.938,
+      "electrolyte_atom_at_the_same_ratio": 59.415
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -26.215,
+      "electrolyte_formula_unit_electrode_in_excess": -348.689,
+      "electrolyte_atom_electrode_in_excess": -82.019,
+      "electrolyte_atom_at_the_same_ratio": -69.529
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9164,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.868,
+       "less_than_undoped_meV": -12.909
+      },
+      "0.25": {
+       "oxygen_share_meV": 7.896,
+       "less_than_undoped_meV": -6.406
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.15,
+       "less_than_undoped_meV": -2.551
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -25.459
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 34.257,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 55.414,
+      "electrolyte_atom_at_the_same_ratio": 49.201
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 91.03,
+      "electrolyte_formula_unit_electrode_in_excess": 2494.156,
+      "electrolyte_atom_electrode_in_excess": 204.742,
+      "electrolyte_atom_at_the_same_ratio": 210.56
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9798,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 16.435,
+       "less_than_undoped_meV": 43.77
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.034,
+       "less_than_undoped_meV": 21.453
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.171,
+       "less_than_undoped_meV": 8.481
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 108.219
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 50.36
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li3P": 1.43,
+    "Li4TiO4": 2.25,
+    "Ti7P4": 0.39,
+    "TiP": -1.0
+   }
+  },
+  {
+   "oxide": "V2O5",
+   "metal": "V",
+   "site_counted": "P",
+   "n_oxygen": 5,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 84.336,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1357.995,
+      "electrolyte_atom_at_the_same_ratio": 400.26
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 60.4,
+      "electrolyte_formula_unit_electrode_in_excess": 15143.692,
+      "electrolyte_atom_electrode_in_excess": 529.829,
+      "electrolyte_atom_at_the_same_ratio": 645.999
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.3475,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 38.019,
+       "less_than_undoped_meV": 12.62
+      },
+      "0.25": {
+       "oxygen_share_meV": 16.379,
+       "less_than_undoped_meV": 3.926
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.939,
+       "less_than_undoped_meV": 1.402
+      }
+     },
+     "r2scan_missing": [
+      "V2PS10"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 60.867,
+      "electrolyte_formula_unit_electrode_in_excess": 14937.942,
+      "electrolyte_atom_electrode_in_excess": 1149.072,
+      "electrolyte_atom_at_the_same_ratio": -225.375
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 102.714,
+      "electrolyte_formula_unit_electrode_in_excess": 16653.669,
+      "electrolyte_atom_electrode_in_excess": 1281.051,
+      "electrolyte_atom_at_the_same_ratio": -93.396
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9725,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 30.708,
+       "less_than_undoped_meV": 51.632
+      },
+      "0.25": {
+       "oxygen_share_meV": 14.647,
+       "less_than_undoped_meV": 25.108
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.696,
+       "less_than_undoped_meV": 9.881
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 105.547
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 190.41
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 90.336,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 166.872,
+      "electrolyte_atom_at_the_same_ratio": 142.396
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -99.487,
+      "electrolyte_formula_unit_electrode_in_excess": -1997.624,
+      "electrolyte_atom_electrode_in_excess": -340.642,
+      "electrolyte_atom_at_the_same_ratio": -312.551
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0335,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 44.098,
+       "less_than_undoped_meV": -43.144
+      },
+      "0.25": {
+       "oxygen_share_meV": 21.95,
+       "less_than_undoped_meV": -21.475
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.757,
+       "less_than_undoped_meV": -8.567
+      }
+     },
+     "r2scan_missing": [
+      "V2PS10"
+     ],
+     "less_than_undoped_r2scan_meV": null
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 98.555,
+      "electrolyte_formula_unit_electrode_in_excess": 1835.591,
+      "electrolyte_atom_electrode_in_excess": 141.199,
+      "electrolyte_atom_at_the_same_ratio": 141.199
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 150.702,
+      "electrolyte_formula_unit_electrode_in_excess": 3941.455,
+      "electrolyte_atom_electrode_in_excess": 303.189,
+      "electrolyte_atom_at_the_same_ratio": 314.837
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1275,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 46.324,
+       "less_than_undoped_meV": 70.835
+      },
+      "0.25": {
+       "oxygen_share_meV": 22.488,
+       "less_than_undoped_meV": 34.387
+      },
+      "0.1": {
+       "oxygen_share_meV": 8.841,
+       "less_than_undoped_meV": 13.519
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 167.311
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 141.2
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "WO3",
+   "metal": "W",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 46.711,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 762.789,
+      "electrolyte_atom_at_the_same_ratio": 186.466
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 24.162,
+      "electrolyte_formula_unit_electrode_in_excess": 9357.116,
+      "electrolyte_atom_electrode_in_excess": 300.841,
+      "electrolyte_atom_at_the_same_ratio": 541.929
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.3034,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 20.568,
+       "less_than_undoped_meV": 5.928
+      },
+      "0.25": {
+       "oxygen_share_meV": 9.238,
+       "less_than_undoped_meV": 2.621
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.483,
+       "less_than_undoped_meV": 0.98
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -5.0
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 40.188,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 702.962,
+      "electrolyte_atom_at_the_same_ratio": 235.395
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 59.749,
+      "electrolyte_formula_unit_electrode_in_excess": 9985.409,
+      "electrolyte_atom_electrode_in_excess": 691.84,
+      "electrolyte_atom_at_the_same_ratio": 395.256
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.1213,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 18.301,
+       "less_than_undoped_meV": 27.727
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.754,
+       "less_than_undoped_meV": 13.382
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.412,
+       "less_than_undoped_meV": 5.244
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 54.792
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 110.04
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 51.828,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 93.732,
+      "electrolyte_atom_at_the_same_ratio": 93.732
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -57.576,
+      "electrolyte_formula_unit_electrode_in_excess": -1358.858,
+      "electrolyte_atom_electrode_in_excess": -208.703,
+      "electrolyte_atom_at_the_same_ratio": -208.703
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9882,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.068,
+       "less_than_undoped_meV": -28.958
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.072,
+       "less_than_undoped_meV": -14.522
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.238,
+       "less_than_undoped_meV": -5.819
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -66.288
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 54.388,
+      "electrolyte_formula_unit_electrode_in_excess": 1101.355,
+      "electrolyte_atom_electrode_in_excess": 86.381,
+      "electrolyte_atom_at_the_same_ratio": 86.381
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 53.228,
+      "electrolyte_formula_unit_electrode_in_excess": 1483.986,
+      "electrolyte_atom_electrode_in_excess": 99.24,
+      "electrolyte_atom_at_the_same_ratio": 99.24
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.037,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 26.7,
+       "less_than_undoped_meV": 26.13
+      },
+      "0.25": {
+       "oxygen_share_meV": 13.229,
+       "less_than_undoped_meV": 12.947
+      },
+      "0.1": {
+       "oxygen_share_meV": 5.263,
+       "less_than_undoped_meV": 5.151
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 59.715
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 93.73
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "Y2O3",
+   "metal": "Y",
+   "site_counted": "Li",
+   "n_oxygen": 3,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 43.871,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 746.897,
+      "electrolyte_atom_at_the_same_ratio": 250.108
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 12.965,
+      "electrolyte_formula_unit_electrode_in_excess": 8955.374,
+      "electrolyte_atom_electrode_in_excess": 358.132,
+      "electrolyte_atom_at_the_same_ratio": 462.686
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.984,
+     "oxygen_share_over_oxygen_alone": 1.2241,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 19.003,
+       "less_than_undoped_meV": 5.425
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.908,
+       "less_than_undoped_meV": 2.508
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.435,
+       "less_than_undoped_meV": 0.96
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 5.153
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 36.753,
+      "electrolyte_formula_unit_electrode_in_excess": 8962.765,
+      "electrolyte_atom_electrode_in_excess": 640.198,
+      "electrolyte_atom_at_the_same_ratio": 371.527
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 83.303,
+      "electrolyte_formula_unit_electrode_in_excess": 10211.961,
+      "electrolyte_atom_electrode_in_excess": 1062.125,
+      "electrolyte_atom_at_the_same_ratio": 115.439
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0255,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 15.433,
+       "less_than_undoped_meV": 41.219
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.045,
+       "less_than_undoped_meV": 21.96
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.299,
+       "less_than_undoped_meV": 9.144
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 125.644
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 107.85
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 50.438,
+      "electrolyte_formula_unit_electrode_in_excess": 1008.769,
+      "electrolyte_atom_electrode_in_excess": 84.064,
+      "electrolyte_atom_at_the_same_ratio": 84.064
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -3.883,
+      "electrolyte_formula_unit_electrode_in_excess": 463.829,
+      "electrolyte_atom_electrode_in_excess": -34.241,
+      "electrolyte_atom_at_the_same_ratio": -34.241
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.902,
+     "oxygen_share_over_oxygen_alone": 0.9617,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 24.604,
+       "less_than_undoped_meV": -1.894
+      },
+      "0.25": {
+       "oxygen_share_meV": 12.154,
+       "less_than_undoped_meV": -0.936
+      },
+      "0.1": {
+       "oxygen_share_meV": 4.827,
+       "less_than_undoped_meV": -0.372
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -3.472
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 56.043,
+      "electrolyte_formula_unit_electrode_in_excess": 1008.769,
+      "electrolyte_atom_electrode_in_excess": 72.055,
+      "electrolyte_atom_at_the_same_ratio": 72.055
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 251.391,
+      "electrolyte_formula_unit_electrode_in_excess": 6149.518,
+      "electrolyte_atom_electrode_in_excess": 501.731,
+      "electrolyte_atom_at_the_same_ratio": 501.731
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0686,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 25.866,
+       "less_than_undoped_meV": 116.027
+      },
+      "0.25": {
+       "oxygen_share_meV": 12.454,
+       "less_than_undoped_meV": 55.865
+      },
+      "0.1": {
+       "oxygen_share_meV": 4.873,
+       "less_than_undoped_meV": 21.86
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 287.014
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 84.06
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li3P": 2.67,
+    "Y2O3": 1.67,
+    "YP": -1.33
+   }
+  },
+  {
+   "oxide": "ZnO",
+   "metal": "Zn",
+   "site_counted": "Li",
+   "n_oxygen": 1,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 12.299,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 234.321,
+      "electrolyte_atom_at_the_same_ratio": 78.465
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 11.976,
+      "electrolyte_formula_unit_electrode_in_excess": 3234.323,
+      "electrolyte_atom_electrode_in_excess": 162.343,
+      "electrolyte_atom_at_the_same_ratio": 178.866
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0765,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.857,
+       "less_than_undoped_meV": 5.701
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.86,
+       "less_than_undoped_meV": 2.784
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.128,
+       "less_than_undoped_meV": 1.098
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 8.437
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 10.027,
+      "electrolyte_formula_unit_electrode_in_excess": 2987.588,
+      "electrolyte_atom_electrode_in_excess": 217.279,
+      "electrolyte_atom_at_the_same_ratio": 72.759
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 44.756,
+      "electrolyte_formula_unit_electrode_in_excess": 3862.617,
+      "electrolyte_atom_electrode_in_excess": 534.979,
+      "electrolyte_atom_at_the_same_ratio": -83.889
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.8776,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 5.293,
+       "less_than_undoped_meV": 24.31
+      },
+      "0.25": {
+       "oxygen_share_meV": 2.72,
+       "less_than_undoped_meV": 12.704
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.106,
+       "less_than_undoped_meV": 5.223
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 78.445
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 35.93
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 17.209,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 28.794,
+      "electrolyte_atom_at_the_same_ratio": 28.794
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -4.953,
+      "electrolyte_formula_unit_electrode_in_excess": -338.483,
+      "electrolyte_atom_electrode_in_excess": -43.699,
+      "electrolyte_atom_at_the_same_ratio": -39.595
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.883,
+     "oxygen_share_over_oxygen_alone": 0.9844,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.672,
+       "less_than_undoped_meV": -2.496
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.353,
+       "less_than_undoped_meV": -1.253
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.745,
+       "less_than_undoped_meV": -0.502
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -5.456
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 18.055,
+      "electrolyte_formula_unit_electrode_in_excess": 367.118,
+      "electrolyte_atom_electrode_in_excess": 26.7,
+      "electrolyte_atom_at_the_same_ratio": 26.7
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 107.985,
+      "electrolyte_formula_unit_electrode_in_excess": 2504.361,
+      "electrolyte_atom_electrode_in_excess": 229.847,
+      "electrolyte_atom_at_the_same_ratio": 233.653
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0328,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 8.882,
+       "less_than_undoped_meV": 53.122
+      },
+      "0.25": {
+       "oxygen_share_meV": 4.405,
+       "less_than_undoped_meV": 26.348
+      },
+      "0.1": {
+       "oxygen_share_meV": 1.754,
+       "less_than_undoped_meV": 10.489
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 123.262
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 28.79
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2O": 3.0,
+    "Li2S": -3.0
+   }
+  },
+  {
+   "oxide": "ZrO2",
+   "metal": "Zr",
+   "site_counted": "P",
+   "n_oxygen": 2,
+   "seen_before_the_card": false,
+   "cathode": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 29.329,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 487.77,
+      "electrolyte_atom_at_the_same_ratio": 96.579
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -2.425,
+      "electrolyte_formula_unit_electrode_in_excess": 5758.502,
+      "electrolyte_atom_electrode_in_excess": 184.911,
+      "electrolyte_atom_at_the_same_ratio": 398.942
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 0.804,
+     "oxygen_share_over_oxygen_alone": 1.2555,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 12.651,
+       "less_than_undoped_meV": -1.037
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.919,
+       "less_than_undoped_meV": -0.483
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.284,
+       "less_than_undoped_meV": -0.186
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -7.213
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 21.629,
+      "electrolyte_formula_unit_electrode_in_excess": 5975.177,
+      "electrolyte_atom_electrode_in_excess": 450.957,
+      "electrolyte_atom_at_the_same_ratio": 33.265
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 38.601,
+      "electrolyte_formula_unit_electrode_in_excess": 6386.795,
+      "electrolyte_atom_electrode_in_excess": 569.905,
+      "electrolyte_atom_at_the_same_ratio": -8.08
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9259,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 11.215,
+       "less_than_undoped_meV": 19.988
+      },
+      "0.25": {
+       "oxygen_share_meV": 5.6,
+       "less_than_undoped_meV": 10.062
+      },
+      "0.1": {
+       "oxygen_share_meV": 2.238,
+       "less_than_undoped_meV": 4.041
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 58.25
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 71.44
+   },
+   "li_metal": {
+    "Li": {
+     "oxygen_share_meV": {
+      "mixture_atom": 32.709,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 59.938,
+      "electrolyte_atom_at_the_same_ratio": 61.315
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": -22.421,
+      "electrolyte_formula_unit_electrode_in_excess": -195.476,
+      "electrolyte_atom_electrode_in_excess": -69.512,
+      "electrolyte_atom_at_the_same_ratio": -62.397
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 0.9355,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 16.197,
+       "less_than_undoped_meV": -11.036
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.059,
+       "less_than_undoped_meV": -5.476
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.214,
+       "less_than_undoped_meV": -2.18
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": -19.493
+    },
+    "P": {
+     "oxygen_share_meV": {
+      "mixture_atom": 35.249,
+      "electrolyte_formula_unit_electrode_in_excess": 734.236,
+      "electrolyte_atom_electrode_in_excess": 55.414,
+      "electrolyte_atom_at_the_same_ratio": 56.687
+     },
+     "less_than_undoped_meV": {
+      "mixture_atom": 95.31,
+      "electrolyte_formula_unit_electrode_in_excess": 2647.369,
+      "electrolyte_atom_electrode_in_excess": 216.306,
+      "electrolyte_atom_at_the_same_ratio": 222.883
+     },
+     "sign_kept_oxygen_share": 1.0,
+     "sign_kept_less_than_undoped": 1.0,
+     "oxygen_share_over_oxygen_alone": 1.0082,
+     "smaller_amounts": {
+      "0.5": {
+       "oxygen_share_meV": 16.797,
+       "less_than_undoped_meV": 45.715
+      },
+      "0.25": {
+       "oxygen_share_meV": 8.205,
+       "less_than_undoped_meV": 22.401
+      },
+      "0.1": {
+       "oxygen_share_meV": 3.237,
+       "less_than_undoped_meV": 8.855
+      }
+     },
+     "r2scan_missing": [],
+     "less_than_undoped_r2scan_meV": 114.739
+    },
+    "crystal_height_that_flips_the_sign_meV_per_atom": 51.5
+   },
+   "exchanged_before_contact": {
+    "Li3PO4": 0.04,
+    "Li3PS4": -0.04
+   },
+   "exchanged_at_li_metal": {
+    "Li2S": -3.0,
+    "Li3P": 1.14,
+    "Li6Zr2O7": 2.14,
+    "ZrP": -0.57
+   }
+  }
+ ]
+}

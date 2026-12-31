@@ -11,6 +11,7 @@
   table.nqt th,table.nqt td{border-bottom:1px solid var(--border);padding:7px 10px 7px 0;text-align:left;vertical-align:top;line-height:1.55}
   table.nqt th{color:var(--dim);font-weight:600;font-size:.8rem}
   table.nqt td.c{white-space:nowrap;font-weight:700}
+  table.nqt.nqc{width:auto} table.nqt.nqc tbody th{color:var(--text);font-weight:400;font-size:.86rem} table.nqt.nqc td.c{padding-right:18px}
   table.nqn td,table.nqn th{text-align:right;white-space:nowrap;padding:4px 10px}
   table.nqn td:first-child,table.nqn th:first-child,table.nqn td:last-child,table.nqn th:last-child{text-align:left}
   .nq-figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:10px 0 2px}
@@ -25,7 +26,9 @@
   .nq summary{cursor:pointer;font-weight:700;font-size:.88rem;padding:7px 0}
   .nq-key b.ko{color:var(--red)} .nq-key b.km{color:var(--accent)}
   @media(max-width:640px){table.nqt.ans,table.nqt.ans tbody,table.nqt.ans tr,table.nqt.ans td{display:block;width:auto} table.nqt.ans thead{display:none}
-    table.nqt.ans tr{border-bottom:1px solid var(--border);padding:8px 0} table.nqt.ans td{border:0;padding:1px 0}}
+    table.nqt.ans tr{border-bottom:1px solid var(--border);padding:8px 0} table.nqt.ans td{border:0;padding:1px 0}
+    table.nqt.nqc,table.nqt.nqc thead,table.nqt.nqc tbody{display:block;width:auto} table.nqt.nqc tr{display:grid;grid-template-columns:repeat(4,1fr);column-gap:8px;border-bottom:1px solid var(--border);padding:7px 0}
+    table.nqt.nqc th,table.nqt.nqc td.c{border:0;padding:1px 0} table.nqt.nqc thead th:first-child{display:none} table.nqt.nqc tbody th{grid-column:1/-1}}
 </style>
 <div class="card nq" id="neutral">
   <h3 style="margin-top:0">전하를 맞춘 재계산 — 산소의 몫과 금속의 몫</h3>
@@ -46,6 +49,16 @@
   <ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for p in nq.onset.papers %}<li><a href="/paper/{{ p['논문'] }}">{{ p['논문'].split('_')[0] }}</a>: {{ p['무엇'] }}. {{ p['견줌'] }}.</li>{% endfor %}</ul>
   {% if nq.onset.abstracts %}<p>우리 서랍에 없는 논문 {{ nq.onset.abstracts|length }} 편은 초록에서 반대쪽으로 말한다. 시작 전압이 올라간다는 말인지 전류가 준다는 말인지는 전문을 받아 가린다.</p>
   <ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for p in nq.onset.abstracts %}<li><a href="https://doi.org/{{ p.doi }}">{{ p.who }}</a>: {{ p.what }}.</li>{% endfor %}</ul>{% endif %}</details></div>
+  {% endif %}
+
+  {% if nq.checks %}
+  <div id="nq-checks"><h4 style="margin:14px 0 2px">안 넣은 전해질과 견주면, 답은 금속을 어느 자리로 세느냐에 달렸다</h4>
+  <p>안 넣은 Li₆PS₅Cl 보다 덜 반응하는 산화물의 수다. 금속을 모두 Li 자리로 셌을 때와 모두 P 자리로 셌을 때를 늘 나란히 적는다.</p>
+  <div class="tbl-scroll"><table class="nqt nqc"><thead><tr><th>조건</th><th>양극 쪽 · Li 자리</th><th>양극 쪽 · P 자리</th><th>Li 금속 쪽 · Li 자리</th><th>Li 금속 쪽 · P 자리</th></tr></thead><tbody>
+  {% for w, v in nq.checks.rows %}<tr><th scope="row">{{ w }}</th>{% for c in v %}<td class="c">{{ c }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table></div>
+  <ul style="margin:2px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6">{% for s in nq.checks.say %}<li>{{ s }}</li>{% endfor %}</ul>
+  <p class="nq-key">{{ nq.checks.status }}. 산화물마다의 값은 <span class="mono">{{ nq.checks.file }}</span> 에 있다.</p></div>
   {% endif %}
 
   <div class="nq-figs">
