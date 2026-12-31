@@ -51,7 +51,12 @@ LEV = {                                                       # 이름 → (낱�
     "v": (VX, 30.0, []), "m": (MX, 30.0, []), "vf": (VX, 30.0, []), "v10": (VX, 10.0, []), "v65": (VX, 65.0, []), "vg": (VX, None, []), "mg": (MX, None, []),
     "c3": (["DLPNO-CCSD(T)", "RIJCOSX", "aug-cc-pVTZ", "AutoAux", "TightPNO", "TightSCF"], None, []), "x3": (["RIMP2", "RIJCOSX", "aug-cc-pVTZ", "AutoAux", "TightSCF"], None, []), "x4": (["RIMP2", "RIJCOSX", "aug-cc-pVQZ", "AutoAux", "TightSCF"], None, []),
     "z": (["M062X", "6-311+G(2df,2p)", "TightSCF", "TightOpt", "DEFGRID3", "SMD(ACETONE)", "Freq"], None, [])}
-OPTS, REF = {"g", "t", "z"}, ("vg", "mg", "x3", "x4", "c3")      # REF = CCSD(T) 급과 맞대는 기체 한 점들 — 모든 종의 나머지가 끝난 뒤에 돈다
+# 해석적 진동의 식 (CP-SCF) 이 안 풀려 ORCA 가 꺼지는 시작이 있다 (12-31 ibb 에서 둘). 그 시작만 같은 수준의 수치 진동 (원자를 조금씩 옮겨 힘의 차로) 으로 처음부터 다시 낸다 — 범함수 · 기저 · 용매 · 시작 구조는 그대로다
+NUM = {k: k + "n" for k in "gtz"}
+for _k, _n in NUM.items():
+    LEV[_n] = ([w if w != "Freq" else "NumFreq" for w in LEV[_k][0]], LEV[_k][1], [b.replace("Calc_Hess true", "Calc_Hess true NumHess true") for b in LEV[_k][2]])
+CPSCF, ABORT = "error termination in SCF RESPONSE", re.compile(r"ORCA finished by error termination in ([^\n]+)")
+OPTS, REF = {"g", "t", "z", *NUM.values()}, ("vg", "mg", "x3", "x4", "c3")      # REF = CCSD(T) 급과 맞대는 기체 한 점들 — 모든 종의 나머지가 끝난 뒤에 돈다
 KO = {"g": "이완 + 진동", "t": "전이 상태 + 진동", "v": "ωB97X-V", "m": "M06-2X", "vf": "온전한 기저", "v10": "ε 10", "v65": "ε 65", "vg": "기체 ωB97X-V", "mg": "기체 M06-2X", "c3": "CCSD(T)", "x3": "MP2 삼중", "x4": "MP2 사중", "lam": "꺾인 꼴의 +1", "z": "G0 맨 분자"}
 # 금속 이온에는 속껍질의 함수만 준다 (def2-TZVPP 에서 바깥의 퍼진 함수를 뺀 것 · 숫자는 Basis Set Exchange 와 맞댔다) — 덤 전자가 이온에 앉아 '분자의 환원' 이 아닌 값이 나오는 것을 막는다. 뺀 영향은 vf (온전한 기저) 로 잰다
 CORE = {"Na": [("S", [(26041.109927, 0.000618063428), (3906.1268548, 0.004774860441), (888.97454993, 0.024471684829), (251.45497961, 0.094755394977), (81.65014351, 0.2686749692), (28.9041584, 0.4792547544), (10.62578293, 0.33248591469)]),
@@ -59,7 +64,8 @@ CORE = {"Na": [("S", [(26041.109927, 0.000618063428), (3906.1268548, 0.004774860
                ("P", [(138.07979989, 0.005795189193), (32.23270039, 0.041620846251), (9.98160754, 0.16281916885), (3.48220339, 0.36011784647), (1.22991346, 0.44858979889)]), ("P", [(0.41743959, 1.0)]), ("D", [(2.60900000, 1.0)]), ("D", [(0.43000000, 1.0)])],
         "Li": [("S", [(6269.262801, 0.000205409688), (940.31612431, 0.001591655409), (214.22107528, 0.008286982971), (60.75984018, 0.033856374249), (19.91515203, 0.11103225876), (7.31715098, 0.27449383329)]),
                ("S", [(2.97246742, 0.23792456411), (1.26398523, 0.30765411924)]), ("S", [(0.51427490, 1.0)]), ("P", [(3.32700000, 1.0)]), ("P", [(0.40000000, 1.0)])]}
-SOFT = {"scf", "noopt", "composition", "imag", "state"}       # 이 까닭이면 그 구조만 버린다. 나머지는 계산이 안 된 것이라 멈춘다
+SOFT = {"scf", "noopt", "composition", "imag", "state", "cpscf"}      # 이 까닭이면 그 구조만 버린다 (cpscf 는 수치 진동으로 다시 낸다). 나머지는 계산이 안 된 것이라 멈춘다
+TECH = {"abort"}                                              # ORCA 가 계산하다 스스로 꺼진 것 — 그 계산만 못 낸 것으로 적고 나머지를 잇는다 (다 끝난 뒤 멈춤으로 알린다 · 새로 잇달아 둘이면 거기서 멈춘다)
 
 
 def sha(p):
@@ -155,9 +161,9 @@ def input_text(name, lev, q, mult, atoms, core=True):
 
 
 # ── 판독 ────────────────────────────────────────────────────────────────────
-def spin_block(text):
-    """마지막 'LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS' 의 스핀 (없으면 None)."""
-    k = text.rfind("LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS")
+def spin_block(text, still=False):
+    """마지막 'LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS' 의 스핀 (없으면 None). still = 정류점 줄 바로 뒤의 것 — 수치 진동은 그 뒤에 옮긴 구조의 절이 이어질 수 있다."""
+    w = "LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS"; m = text.rfind("FINAL ENERGY EVALUATION AT THE STATIONARY POINT") if still else -1; k = text.find(w, m) if m >= 0 else -1 if still else text.rfind(w)
     if k < 0:
         return None
     out = []
@@ -233,8 +239,13 @@ class Run:
     def geom(self, x):
         n = self.gname(x); return read_xyz(os.path.join(self.work, n, n + "_final.xyz"))
 
+    def glev(self, x):
+        """그 시작의 구조를 내는 수준 — 해석적 진동이 CP-SCF 에서 꺼진 것만 수치 진동으로 넘어간다."""
+        k = x["kind"] if x["kind"] in ("z", "t") else "g"; r = self.row(x, k)
+        return NUM[k] if r and r["code"] == "cpscf" else k
+
     def gname(self, x):
-        return f"{x['id']}.{x['kind'] if x['kind'] in ('z', 't') else 'g'}"
+        return f"{x['id']}.{self.glev(x)}"
 
     def text(self, x, lev):
         n = f"{x['id']}.{lev}"
@@ -280,7 +291,10 @@ class Run:
         if p["version"] != Z.VERSION:
             bad.append(f"ORCA 판이 {p['version']} (봉인 {Z.VERSION})"); r["code"] = "version"
         if not p["normal"] or rec.get("rc", 0) != 0:
-            c, ko = Z.why_failed(t, p, rec.get("rc")); bad.append(ko); r["code"] = r["code"] or c
+            c, ko = Z.why_failed(t, p, rec.get("rc")); m = ABORT.search(t)
+            if m and c in ("unknown", "hessian"):
+                c, ko = ("cpscf", "진동을 구하는 식 (CP-SCF) 이 안 풀려 꺼졌다 — 수치 진동으로 다시 낸다") if CPSCF in t and lev in NUM else ("abort", f"ORCA 가 계산하다 스스로 꺼졌다 ({m[1].strip()[:40]})")
+            bad.append(ko); r["code"] = r["code"] or c
             return r
         r["E"] = p["E"] if lev in OPTS and p["E"] is not None else p["E_last"]
         if lev[0] in "cx":                                     # 하트리–폭 몫과 상관 몫을 가른다 (상관만 넓힌다)
@@ -298,7 +312,7 @@ class Run:
         if lev not in OPTS and lev != "lam" and x["mult"] > 1 and self.sp[x["species"]]["metal"]:      # 구조를 푼 때와 전자가 같은 자리에 있나 (온전한 기저에서는 이온으로 옮겨 앉을 수 있다)
             sp, s = spin_block(t), self.sp[x["species"]]
             if sp and len(sp) == len(s["atoms"]):
-                r["금속_스핀"], r["분자_스핀"] = (round(sum(sp[i] for i in s[k]), 3) for k in ("metal", "mol")); g = self.row(x, self.gname(x).rsplit(".", 1)[1]); k = g and g["state"]
+                r["금속_스핀"], r["분자_스핀"] = (round(sum(sp[i] for i in s[k]), 3) for k in ("metal", "mol")); g = self.row(x, self.glev(x)); k = g and g["state"]
                 if k != "a" and (r["금속_스핀"] >= RULE["spin_a"] or (k == "b" and r["분자_스핀"] < RULE["spin_b"])):
                     bad.append(f"한 점에서 전자가 옮겨 앉았다 (금속 {r['금속_스핀']:.2f} · 분자 {r['분자_스핀']:.2f})"); r["code"] = r["code"] or "state"
             elif lev not in ("c3", "x3", "x4"):
@@ -311,7 +325,7 @@ class Run:
                 bad.append("끝난 좌표를 못 읽었다"); r["code"] = r["code"] or "composition"; return r
             if not p["freq"] or len(p["freq"]) != 3 * len(a) or p["G"] is None or p["srot"] is None or p["srot1"] is None:
                 bad.append("진동 · 열화학 절을 못 읽었다"); r["code"] = r["code"] or "hessian"; return r
-            sp = spin_block(t) if x["mult"] > 1 else None
+            sp = spin_block(t, lev in NUM.values()) if x["mult"] > 1 else None
             if x["mult"] > 1 and (not sp or len(sp) != len(a)):
                 bad.append("스핀 절을 못 읽었다"); r["code"] = r["code"] or "spin"; return r
             r["G"] = p["G"] + p["srot"] - p["srot1"]; r["dG"] = r["G"] - r["E"] if r["E"] is not None else None; r["vmin"] = min(p["freq"])
@@ -329,7 +343,7 @@ class Run:
     def table(self, s):
         T = {}
         for x in self.starts.get(s["name"], []):
-            r = self.row(x, self.gname(x).rsplit(".", 1)[1])
+            r = self.row(x, self.glev(x))
             if r and r["ok"]:
                 T.setdefault(r["state"], []).append((r["G"], x["id"], x))
         return {k: sorted(v, key=lambda t: t[:2]) for k, v in T.items()}
@@ -342,18 +356,18 @@ class Run:
             out += [(k, t[2], i) for i, t in enumerate([v[0]] + near)]
         return out
 
-    def plan(self, s, ref=True):
-        """→ 다음에 할 잡들 [(시작, 수준)]. 비면 이 종은 끝. ref=False 면 기준 계산은 빼고 본다."""
+    def plan(self, s, ref=True, skip=()):
+        """→ 다음에 할 잡들 [(시작, 수준)]. 비면 이 종은 끝. ref=False 면 기준 계산은 빼고 본다. skip = 이번에는 못 낸 것으로 두고 건너뛸 잡의 이름들."""
         X = self.starts.get(s["name"], [])
-        todo = [(x, self.gname(x).rsplit(".", 1)[1]) for x in X if self.row(x, self.gname(x).rsplit(".", 1)[1]) is None]
+        todo = [(x, lv) for x, lv in ((x, self.glev(x)) for x in X) if self.row(x, lv) is None and f"{x['id']}.{lv}" not in skip]
         if todo:
             return todo
-        C = self.chosen(s); low = sorted((t for t in C if t[2] == 0 and t[0].startswith("t:")), key=lambda t: self.row(t[1], "t")["G"])[:1]; top = {(k, x["id"]) for k, x, i in C if i == 0 and k in ("p", "b")} | {(k, x["id"]) for k, x, i in low}
+        C = self.chosen(s); low = sorted((t for t in C if t[2] == 0 and t[0].startswith("t:")), key=lambda t: self.row(t[1], self.glev(t[1]))["G"])[:1]; top = {(k, x["id"]) for k, x, i in C if i == 0 and k in ("p", "b")} | {(k, x["id"]) for k, x, i in low}
         for k, x, i in C:
             L = [] if k in ("z", "zo") else ["v", "m"] if k.startswith("o") else ["v", "m"] + ((["vf"] if s.get("core", True) else []) + ["v10", "v65"] if i == 0 else []) + (["lam"] if k == "b" and i == 0 else [])
             if ref and s.get("cc") and (k, x["id"]) in top:
                 L += REF
-            todo += [(x, lv) for lv in L if self.row(x, lv) is None]
+            todo += [(x, lv) for lv in L if self.row(x, lv) is None and f"{x['id']}.{lv}" not in skip]
         return todo
 
 
@@ -446,6 +460,15 @@ class Runner(Run, Z.Runner):
             return "유전율이 안 먹었다 (기체 > 10 > 30 > 65 차례로 내려가야 한다)"
         return None
 
+    def again(self):
+        """앞서 다른 까닭으로 적힌 실패를 지금 규칙으로 다시 읽어 영수증의 까닭을 고친다 (출력은 안 건드린다) — 감시 화면은 영수증만 본다."""
+        for x in self.doc["starts"]:
+            k = x["kind"] if x["kind"] in ("z", "t") else "g"; f = os.path.join(self.work, f"{x['id']}.{k}", "receipt.json"); rec = load(f)
+            if rec and rec.get("state") == "failed" and rec.get("code") not in SOFT | TECH:
+                r = self.read(x, k, rec)
+                if r["code"] in ("cpscf", "abort"):
+                    rec.update(앞의_까닭=[rec.get("code"), rec.get("why")], code=r["code"], why=r["why"]); dump(f, rec); say(f"  {x['id']}.{k}: {r['why'][0]}")
+
     def go(self, names=(), cap_h=None):
         for z in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
             signal.signal(z, self.on_signal)
@@ -464,12 +487,13 @@ class Runner(Run, Z.Runner):
         say("══ 프로브 ══"); w = self.probe(budget)
         if w:
             return self.stop(4, w)
+        self.again(); skip, row_ = set(), 0
         for s, ref in [(s, False) for s in todo] + [(s, True) for s in todo if s.get("cc")]:
-            if ref and not self.plan(s):
+            if ref and not self.plan(s, True, skip):
                 continue
             say(f"══ {s['name']}{' · 기준 계산' if ref else ''} ══"); self.board(species=s["name"]); ran = set()
             while True:
-                nxt = self.plan(s, ref)
+                nxt = self.plan(s, ref, skip)
                 if not nxt:
                     break
                 if cap_h and spent >= cap_h:
@@ -479,11 +503,19 @@ class Runner(Run, Z.Runner):
                 x, lv = nxt[0]; n, t = self.text(x, lv)
                 if n in ran:
                     raise Refuse(f"{n}: 방금 끝난 잡이 안 읽힌다")
-                ran.add(n); rec = self.one(n, t, len(self.sp[x["species"]]["atoms"]), budget, big=lv[0] in "cx"); r = self.read(x, lv, rec)
-                self.after(n, rec, r); self.memo[n] = r; spent += (rec.get("wall_s") or 0) / 3600
+                ran.add(n); old = Z.job_state(self.work, n)[0] == "failed" and not self.retry; rec = self.one(n, t, len(self.sp[x["species"]]["atoms"]), budget, big=lv[0] in "cx"); r = self.read(x, lv, rec)
+                self.after(n, rec, r); spent += 0 if old else (rec.get("wall_s") or 0) / 3600
+                if r["code"] in TECH:
+                    skip.add(n); row_ += not old; say(f"  ⚠ {n}: {r['why'][0]} — 이 계산만 못 낸 것으로 두고 나머지를 잇는다")
+                    if row_ >= 2:
+                        return self.stop(4, f"ORCA 가 잇달아 둘에서 스스로 꺼졌다 ({' · '.join(sorted(skip))}) — 이 화면을 보내 주세요")
+                    continue
+                row_ = 0; self.memo[n] = r
                 if not r["ok"] and r["code"] not in SOFT:
                     return self.stop(4, f"{n}: {' · '.join(r['why'])}")
             T = self.table(s); ref or say(f"  {s['name']}: " + " · ".join(f"{k} {len(v)}" for k, v in sorted(T.items())))
+        if skip:
+            return self.stop(4, f"나머지는 다 끝났다. ORCA 가 스스로 꺼져 못 낸 계산 {len(skip)}: {' · '.join(sorted(skip))}")
         self.mark("END.txt", f"종 {len(todo)} 개 끝 · 쓴 시간 {spent:.1f} h"); say("══ 끝 ══")
         return 0
 
@@ -503,7 +535,7 @@ def energies(run, s):
     """종 하나 → {상태: [{id, dG, 수준마다 E}]} (낮은 것 먼저 · 한 점이 있는 것만)."""
     out = {}
     for k, x, i in run.chosen(s):
-        g = run.row(x, run.gname(x).rsplit(".", 1)[1]); d = {"id": x["id"], "dG": g["dG"], "G_g": g["G"], "꼴": g.get("꼴")}
+        g = run.row(x, run.glev(x)); d = {"id": x["id"], "dG": g["dG"], "G_g": g["G"], "꼴": g.get("꼴")}
         for lv in LEV:
             r = run.row(x, lv) if lv not in OPTS else None
             if r and r["ok"]:
@@ -576,7 +608,7 @@ def gates(run, res, tab):
     # G0
     v = {}
     for n, want in RULE["g0"].items():
-        s = run.sp.get("g0_" + n); R = [(r["G"], x["q"]) for x in run.starts.get("g0_" + n, []) for r in [run.row(x, "z")] if r and r["ok"] and r["state"] == "z"] if s else []
+        s = run.sp.get("g0_" + n); R = [(r["G"], x["q"]) for x in run.starts.get("g0_" + n, []) for r in [run.row(x, run.glev(x))] if r and r["ok"] and r["state"] == "z"] if s else []
         g = {q: min(e for e, k in R if k == q) for q in {k for _, k in R}}
         if 0 in g and -1 in g:
             v[n] = -(g[-1] - g[0]) * EV - RULE["g0_ref"]
@@ -656,7 +688,7 @@ def status(root, work, width=150):
     for s in F.doc["species"]:
         if s["name"] not in (b.get("todo") or []):
             continue
-        X = F.starts.get(s["name"], []); done = [F.row(x, F.gname(x).rsplit(".", 1)[1]) for x in X]; n1 = sum(r is not None for r in done); bad = sum(bool(r) and not r["ok"] for r in done); nxt = F.plan(s); nd += not nxt
+        X = F.starts.get(s["name"], []); done = [F.row(x, F.glev(x)) for x in X]; n1 = sum(r is not None for r in done); bad = sum(bool(r) and not r["ok"] for r in done); nxt = F.plan(s); nd += not nxt
         w = "끝" if not nxt else "진행" if run and b.get("species") == s["name"] else "멈춤" if n1 else "대기"
         T.append(f"  [{w}] {s['name']:<10s} 구조 {n1}/{len(X)}" + (f" (안 됨 {bad})" if bad else "") + (f" · 한 점 {len(nxt)} 남음" if n1 == len(X) and nxt else ""))
     L += [f"종       {nd}/{len(T)} 끝"] + T; n = b.get("job")
@@ -723,8 +755,11 @@ def selftest():
         chk("newgto" not in u and "newgto Na" in l_ and "UKS" not in l_ and "* xyz 1 1\n" in l_, "온전한 기저 (vf) 에는 속껍질 절이 없고, 꺾인 꼴의 +1 은 닫힌 껍질이다")
         chk("OptTS" in input_text("n", "t", 0, 2, A) and "Calc_Hess true" in input_text("n", "t", 0, 2, A) and "CPCM" not in input_text("n", "x4", 0, 2, A) and "UHF" in input_text("n", "x4", 0, 2, A), "전이 상태와 기체 기준 계산의 낱말")
         chk("SMD(ACETONE)" in input_text("n", "z", -1, 2, A) and "newgto" not in input_text("n", "z", -1, 2, [x for x in A if x[0] != "Na"]) and all(ord(c) < 127 for lv in LEV for c in input_text("n", lv, 0, 2, A)), "G0 의 낱말 · 입력은 ASCII 뿐")
+        same = lambda k, *w: input_text("n", NUM[k], 0, 2, A).replace("NumFreq", "Freq").replace(" NumHess true", "") == input_text("n", k, 0, 2, A) and all(x in input_text("n", NUM[k], 0, 2, A) for x in w)
+        chk(same("g", " NumFreq ") and same("z", " NumFreq\n") and same("t", " NumFreq ", "%geom Calc_Hess true NumHess true Recalc_Hess 10 MaxIter 150 end") and " Freq" not in input_text("n", "tn", 0, 2, A), "수치 진동의 입력은 진동을 내는 낱말만 다르다")
         # 판독
         tx = "LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS\n-----\n   0 Na:    0.9    0.10\n   1 C :   -0.2   -0.05\nSum"; chk(spin_block(tx) == [0.10, -0.05] and spin_block(tx + "\n" + tx.replace("0.10", "0.90")) == [0.90, -0.05] and spin_block("LOEWDIN ATOMIC CHARGES\n---\n 0 Na: 0.9") is None, "스핀 절을 읽는다 (없으면 없다고 한다)")
+        sp0 = "*** FINAL ENERGY EVALUATION AT THE STATIONARY POINT ***\n"; chk(spin_block(tx.replace("0.10", "0.30") + "\n" + sp0 + tx + "\n" + tx.replace("0.10", "9.00"), True) == [0.10, -0.05] and spin_block(tx, True) is None and spin_block(tx + sp0, True) is None, "수치 진동: 정류점 바로 뒤의 스핀 절을 읽는다 (옮긴 구조의 것도 · 그 앞의 것도 아니다)")
         s = d["species"][0]; n = len(A); on = lambda i: [1.0 if k == i else 0.0 for k in range(n)]; X = lambda k, b=None, m=2: {"kind": k, "bond": b, "mult": m}; hi = [50.0] * 3
         chk(state_of(s, X("p", m=1), shape(s, ECX["p"]), hi)[0] == "p" and state_of(s, X("b"), shape(s, ECX["b"], on(2)), hi)[0] == "b", "상태: 전자를 받기 전 · 카보닐에 앉은 닫힌 꼴")
         chk(state_of(s, X("b"), shape(s, ECX["p"], on(0)), hi)[0] == "a" and state_of(s, X("b"), shape(s, ECX["o"], on(4)), hi)[0] == "o:e1", "상태: 이온에 앉은 것 · 끊긴 것은 시작 이름과 상관없이 갈린다")
@@ -739,12 +774,13 @@ def selftest():
         chk(abs(cc_energy(r) - (-9.1 - 1.0 - 0.05)) < 1e-9 and cc_energy(dict(r, x4=None)) is None, "기준 에너지: 상관을 삼중 · 사중에서 넓히고 사중의 하트리–폭을 쓴다 · 하나라도 없으면 내지 않는다")
         # 게이트
         class Q:
-            row = staticmethod(lambda x, lv: x.get(lv))
+            row = staticmethod(lambda x, lv: x.get(lv)); glev = staticmethod(lambda x: "zn" if "zn" in x else "z")
 
         def g0(shift=0.0, only=None):
             q = Q(); q.sp = {"g0_" + n: {"name": n} for n in RULE["g0"] if n != only}; q.starts = {k: [{"q": 0, "z": {"ok": True, "state": "z", "G": 0.0}}, {"q": -1, "z": {"ok": True, "state": "z", "G": -(RULE["g0"][k[3:]] + RULE["g0_ref"] + (shift if k == "g0_fec" else 0)) / EV}}, {"q": -1, "z": {"ok": True, "state": "zo", "G": -9.0}}, {"q": -1, "z": {"ok": False, "state": "x", "G": -9.9}}] for k in q.sp}
             return gates(q, {}, {}).get("G0")
         chk(g0()["ok"] and g0(0.07)["ok"] and not g0(0.09)["ok"] and not g0(-0.09)["ok"] and g0(only="fec") is None, "G0: 문헌의 네 전위 · 0.08 V 를 벗어나면 잡는다 · 끊긴 음이온은 견주지 않는다 · 하나라도 없으면 말하지 않는다")
+        q = Q(); q.sp = {"g0_" + n: {"name": n} for n in RULE["g0"]}; no = {"ok": False, "code": "cpscf", "state": None, "G": None}; q.starts = {k: [{"q": 0, "z": no, "zn": {"ok": True, "state": "z", "G": 0.0}}, {"q": -1, "z": no, "zn": {"ok": True, "state": "z", "G": -(RULE["g0"][k[3:]] + RULE["g0_ref"]) / EV}}] for k in q.sp}; chk(gates(q, {}, {})["G0"]["ok"], "G0: 수치 진동으로 낸 분자도 센다")
         q = Q(); q.sp = {n: {"cation": n[:2].title(), "cc": True} for n in ("na_ec", "na_fec", "li_ec", "li_fec")}; q.starts = {}; U = lambda **k: {n: {c: {"U_on": v} for c in COMBO} for n, v in k.items()}
         g = gates(q, U(li_ec=0.2, li_fec=0.6, na_ec=-0.1), {}); chk(g["G3 FEC ↔ EC (Li)"]["ok"] and g["G3 EC (Na ↔ Li)"]["ok"], "G3: 잰 것과 맞는 부호와 이동은 넘는다")
         g = gates(q, U(li_ec=0.6, li_fec=0.2, na_ec=0.6), {}); chk(not g["G3 FEC ↔ EC (Li)"]["ok"] and not g["G3 EC (Na ↔ Li)"]["ok"] and "⛔" in g["G3 EC (Na ↔ Li)"]["말"], "G3: 거꾸로이거나 0.15 V 넘게 옮겨 가면 잡는다")
@@ -827,6 +863,26 @@ def selftest():
         A_ = analyse(Run(S, W, look="read")); chk(rc == 0 and "이완이 안 끝났다" in t or "이완 미수렴" in t and A_["전위"]["na_ec"][c0]["U2"] is None and A_["전위"]["na_ec"][c0]["U_on"] is None, "안 풀린 구조와 고비가 아닌 것은 버리고 이어 간다 · 고비가 없으면 시작 전위를 안 낸다")
         Q = world((-35, -45), (-28, -43), (-60, -62)); Q["na_ec__b1.v"] = {"모드": "mpi", "스핀": spin["b"]}; W = os.path.join(T, "w5"); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); chk(rc == 4 and "MPI" in t and "MPI" in open(os.path.join(W, "STOPPED.txt")).read(), "기계 탓의 실패는 조용히 버리지 않고 멈춘다")
         k0 = len(open(log_f).read().split()); (rc, t) = quiet(lambda: go(W, world((-35, -45), (-28, -43), (-60, -62)), retry=True, names=("na_ec",))); new = open(log_f).read().split()[k0:]; chk(rc == 0 and new[0] == "na_ec__b1.v" and "probe.g" not in new, "고친 뒤 --retry 로 멈춘 잡부터 잇는다 (끝난 것은 다시 안 돈다)")
+        # 해석적 진동의 식이 안 풀려 꺼지는 시작 → 같은 수준의 수치 진동으로
+        Q0 = world((-35, -45), (-28, -43), (-60, -62)); Q = json.loads(json.dumps(Q0)); [Q[k].update(모드="cpscf") for k in ("na_ec__b1", "na_ec__t1_e1")]; W = os.path.join(T, "w13"); k0 = len(open(log_f).read().split()); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); new = open(log_f).read().split()[k0:]
+        R = Run(S, W, look="read"); A_ = analyse(R); W0 = os.path.join(T, "w14"); quiet(lambda: go(W0, Q0, names=("na_ec",))); B_ = analyse(Run(S, W0, look="read")); same = lambda a, b: json.dumps(a["전위"], sort_keys=True) == json.dumps(b["전위"], sort_keys=True) and json.dumps(a["상태"], sort_keys=True) == json.dumps(b["상태"], sort_keys=True)
+        chk(rc == 0 and new.count("na_ec__b1.g") == new.count("na_ec__b1.gn") == new.count("na_ec__t1_e1.tn") == 1 and "na_ec__b2.gn" not in new and new.index("na_ec__b1.gn") == new.index("na_ec__b1.g") + 1 and os.path.exists(os.path.join(W, "END.txt")), "진동의 식이 안 풀려 꺼진 시작만 수치 진동으로 바로 다시 낸다 (멈추지 않는다)")
+        chk(same(A_, B_) and A_["상태"]["na_ec"]["b"][0]["id"] == "na_ec__b1" and R.gname(D["starts"][2]) == "na_ec__b1.gn", "수치 진동으로 낸 것도 같은 값으로 읽힌다 (뒤에 이어지는 옮긴 구조의 에너지 · 스핀을 집지 않는다)")
+        chk("구조 7/7 " not in status(S, W) and "구조 7/7" in status(S, W) and "안 됨" not in status(S, W), "감시 화면: 수치 진동으로 다시 낸 것은 '안 됨' 으로 세지 않는다")
+        # 옛 도구가 남긴 까닭 (hessian · unknown) 은 다시 읽어 고친다 — 다시 돌리지 않고 수치 진동으로 잇는다
+        W2 = os.path.join(T, "w15"); shutil.copytree(W, W2); [shutil.rmtree(os.path.join(W2, x)) for x in os.listdir(W2) if x.endswith((".gn", ".tn")) or x.rsplit(".", 1)[-1] in ("v", "m", "vf", "v10", "v65", "lam", *REF) and x.startswith("na_ec")]; os.remove(os.path.join(W2, "END.txt")); open(os.path.join(W2, "STOPPED.txt"), "w").write("x")
+        for j, c_, y_ in (("na_ec__b1.g", "hessian", "이완은 됐는데 진동수 절이 없다"), ("na_ec__t1_e1.t", "unknown", "정상 종료 줄이 없다")):
+            f = os.path.join(W2, j, "receipt.json"); r = load(f); r.update(code=c_, why=[y_]); dump(f, r)
+        st0 = status(S, W2); k0 = len(open(log_f).read().split()); (rc, t) = quiet(lambda: go(W2, Q, names=("na_ec",))); new = open(log_f).read().split()[k0:]; r = load(os.path.join(W2, "na_ec__b1.g", "receipt.json"))
+        chk("[멈춤] na_ec" in st0 and rc == 0 and sorted(new[:2]) == ["na_ec__b1.gn", "na_ec__t1_e1.tn"] and "na_ec__b1.g" not in new and r["code"] == "cpscf" and r["앞의_까닭"][0] == "hessian" and same(analyse(Run(S, W2, look="read")), B_), "옛 도구가 멈춘 자리: 그 까닭을 다시 읽어 고치고, 그 계산은 다시 안 돌리고 수치 진동부터 잇는다")
+        # 수치 진동에서도 꺼지면 · ORCA 가 다른 데서 스스로 꺼지면
+        Q = json.loads(json.dumps(Q0)); Q["na_ec__b2"].update(모드="abort"); W = os.path.join(T, "w16"); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); e_ = open(os.path.join(W, "STOPPED.txt")).read(); R = Run(S, W, look="read"); st_ = status(S, W)
+        chk(rc == 4 and "나머지는 다 끝났다" in e_ and "na_ec__b2.g" in e_ and os.path.exists(os.path.join(W, "na_ec__b1.lam")) and os.path.exists(os.path.join(W, "na_ec__p1.c3")) and [(x["id"], lv) for x, lv in R.plan(R.sp["na_ec"])] == [("na_ec__b2", "g")] and "GSTEP" in R.bad["na_ec__b2.g"] and "[멈춤] na_ec" in st_, "스스로 꺼진 계산 하나는 못 낸 것으로 두고 나머지를 끝까지 돈다 · 끝나면 '끝' 이 아니라 '멈춤' 이고 무엇이 남았는지 적는다")
+        k0 = len(open(log_f).read().split()); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); n0 = len(open(log_f).read().split()) - k0; (rc2, t) = quiet(lambda: go(W, Q0, retry=True, names=("na_ec",))); chk(rc == 4 and n0 == 0 and rc2 == 0 and same(analyse(Run(S, W, look="read")), B_), "못 낸 것은 그냥 다시 붙이면 안 돌고, --retry 면 그것만 다시 돌아 끝난다")
+        Q = json.loads(json.dumps(Q0)); [Q[k].update(모드="abort") for k in ("na_ec__p2", "na_ec__b1", "na_ec__b2")]; W = os.path.join(T, "w17"); (rc, t) = quiet(lambda: go(W, Q)); e_ = open(os.path.join(W, "STOPPED.txt")).read(); chk(rc == 4 and "잇달아 둘" in e_ and not os.path.exists(os.path.join(W, "na_ec__b2.g")), "⛔음성: 새로 잇달아 둘이 꺼지면 (기계 탓일 수 있다) 거기서 멈춘다")
+        Q = json.loads(json.dumps(Q0)); [Q[k].update(모드="abort") for k in ("na_ec__p1", "na_ec__b1")]; W = os.path.join(T, "w18"); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); e_ = open(os.path.join(W, "STOPPED.txt")).read(); chk(rc == 4 and "못 낸 계산 2" in e_ and "잇달아" not in e_, "사이에 된 것이 있으면 잇달은 것이 아니다")
+        k0 = len(open(log_f).read().split()); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); e_ = open(os.path.join(W, "STOPPED.txt")).read(); chk(rc == 4 and len(open(log_f).read().split()) == k0 and "못 낸 계산 2" in e_ and "잇달아" not in e_, "앞서 꺼져 있던 것은 다시 붙였을 때 '잇달아' 로 세지 않는다")
+        Q = json.loads(json.dumps(Q0)); Q["na_ec__b1.g"] = {**Q["na_ec__b1"], "모드": "cpscf"}; Q["na_ec__b1.gn"] = {"모드": "cpscf2"}; W = os.path.join(T, "w19"); (rc, t) = quiet(lambda: go(W, Q, names=("na_ec",))); chk(rc == 4 and "na_ec__b1.gn" in open(os.path.join(W, "STOPPED.txt")).read() and "SCF RESPONSE" in t, "⛔음성: 수치 진동인데도 같은 자리에서 꺼지면 끝없이 되풀이하지 않고 못 낸 것으로 적는다")
         for md, w in (("syntax", "입력 문법"), ("nospin", "스핀"), ("eps", "유전율"), ("nosolv", "용매 절"), ("oldver", "판이"), ("noend", "정상 종료"), ("noimag", None)):
             if w is None:
                 continue

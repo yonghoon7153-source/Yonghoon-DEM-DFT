@@ -28,7 +28,7 @@ evidenceScope: single-source
 ## 시작하는 줄
 
 ```bash
-set +H; M=$HOME/lldvar; F=$HOME/work/sib_red_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_start.sh > $F && echo "67f971651e48a04e5ebb7947753834e114942edd83a00946d853bfc7c74b34a2  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
+set +H; M=$HOME/lldvar; F=$HOME/work/sib_red_start.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_start.sh > $F && echo "a11d95d1576baeaf8f3a6a91b8b4d292d8ea399a9ab0878f45d0dc0292ee6347  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 계산은 그대로 있다)"
 ```
 
 ## 보는 줄
@@ -61,6 +61,14 @@ python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <�
 ```
 
 화면에는 말만 나오고 숫자는 JSON 에만 적혀요. 1 단계에서 나온 차례는 후보예요. 문장은 2 단계 (첫 껍질을 채운 덩어리) 까지 부호가 같을 때만 써요.
+
+## 진동이 안 풀리는 구조 (12-31 저녁에 고친 것)
+
+12-31 17:23 과 17:45 에 ibb 의 잡 둘 (sib_b · sib_c) 이 계산 하나씩에서 멈췄어요. 이완은 되는데, 진동을 한 번에 구하는 식 (CP-SCF) 이 그 두 구조에서만 안 풀려 ORCA 가 스스로 꺼진 거예요. 메모리나 기계 탓이 아니에요 (메모리는 40 GB 가운데 8 GB 를 썼어요).
+
+- 그런 구조는 **같은 범함수 · 기저 · 용매 · 시작 구조로, 진동만 수치로** 다시 내요 (원자를 조금씩 옮겨 힘이 바뀌는 만큼을 재요). 잡의 이름 끝이 `.gn` · `.tn` · `.zn` 이에요. 카드의 보고량과 규칙은 그대로예요.
+- ORCA 가 다른 데서 스스로 꺼지면 그 계산만 '못 냄' 으로 적고 나머지를 끝까지 돌아요. 다 끝난 뒤 화면에 '멈춤' 과 못 낸 것의 이름이 나와요. 새로 잇달아 둘이 꺼지면 기계 탓일 수 있으니 거기서 멈춰요.
+- 벌써 도는 잡은 앞의 도구로 그대로 돌아요. 같은 까닭으로 멈추면 시작하는 줄을 다시 붙이면 돼요. 끝난 계산은 다시 안 돌아요.
 
 ## 멈췄을 때
 

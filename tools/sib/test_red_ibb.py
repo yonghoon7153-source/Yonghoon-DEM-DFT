@@ -194,7 +194,16 @@ def t_missing(H):
     H.go(); H.idle(240); H.flag("nosinfo"); o = H.go(H.load); chk("계산 노드의 이름을 못 읽었다" in o and not H.clone()[0], "⛔음성: 노드의 이름을 못 읽으면 올리지 않는다")
 
 
-CASES = {"보통": t_normal, "기다림": t_zinc, "감시": t_watch, "한도": t_limit, "거두기": t_stop, "지문": t_pins, "승인": t_ledger, "제출": t_submit, "다시": t_retry, "없는것": t_missing}
+def t_abort(H):
+    a, b, c = L[:3]; g = lambda x: [f"{s['id']}.{'t' if s['kind'] == 't' else 'g'}" for n in K[x][0] for s in H.doc() if s["species"] == n]; one, two, pair = g(a)[0], g(b)[0], g(c)[:2]
+    H.fake(**{one.rsplit(".", 1)[0]: {"모드": "cpscf"}, two: {"모드": "abort"}, **{x: {"모드": "abort"} for x in pair}}); H.go(); H.idle(240); s = H.screen()
+    chk(H.end(a) and H.calls().count(one) == H.calls().count(one + "n") == 1, "진동의 식이 안 풀려 꺼진 구조는 수치 진동으로 바로 다시 내고, 그 잡은 끝까지 간다")
+    chk(not H.end(b) and H.ran(b) == set(K[b][0]) and two in H.text(f"{b}/STOPPED.txt") and "나머지는 다 끝났다" in s and "ORCA 가 스스로 꺼져 못 낸 계산 1" in s, "ORCA 가 다른 데서 꺼진 계산 하나는 두고 나머지를 끝까지 돈다 · 화면은 '멈춤' 과 그 이름을 보여 준다")
+    chk(not H.end(c) and "잇달아 둘에서 스스로 꺼졌다" in s and len(H.ran(c)) == 1, "⛔음성: 처음부터 잇달아 둘이 꺼지면 그 잡은 거기서 멈춘다")
+    n = len(H.calls()); H.fake(); H.go(H.line.replace("bash $F", "RETRY=1 bash $F")); chk(H.idle(240) and all(H.end(x) for x in K) and H.calls().count(two) == 2 and one not in H.calls()[n:], "RETRY=1 이면 못 낸 것만 다시 돌아 넷 다 끝난다")
+
+
+CASES = {"보통": t_normal, "기다림": t_zinc, "감시": t_watch, "한도": t_limit, "거두기": t_stop, "지문": t_pins, "승인": t_ledger, "제출": t_submit, "다시": t_retry, "꺼짐": t_abort, "없는것": t_missing}
 RO = "tools/sib/red_orca.py"
 MUT = {
     "이미 큐에": (SH, 'if [ -n "$j" ]; then echo "   sib_$x: 이미', 'if false; then echo "   sib_$x: 이미', "감시"), "끝난 잡": (SH, 'elif [ -e "$R/$x/END.txt" ]', "elif false", "보통"), "큐 조회": (SH, '|| stop "squeue 조회 실패', '|| echo "squeue 조회 실패', "거두기"),

@@ -16,7 +16,7 @@ T="a|na_fec na_vc bare_fec bare_vc|1
 b|na_pc bare_dmc|1
 c|na2_pf6 na3_pf6_2 li_ec bare_emc|2
 d|na_dmc li_fec bare_ec bare_pc|2"
-PINS="bdc758c6d70c04ff810df8e2f73aee42c71fc2feb15c0b9ba6d126382750e391  tools/sib/red_orca.py
+PINS="2a4062dcd868e8437ac321879d24219109b4c64d553588a53ad14eb85a0a7082  tools/sib/red_orca.py
 40d3d29f670bb80e049955b0a32689242e1b0a7997ebfadc08279e9ad3fcba34  tools/sib/red_ibb.py
 c198fb52a444a31ca0243818a5ba80ed2c3f8e595225e2922336ae60ad921cf9  tools/sib/red_ibb.sbatch
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py

@@ -3,7 +3,7 @@ title: "SIB — 카보네이트와 염이 깨지는 차례: 1 단계의 나머�
 date: 2026-12-31
 updated: 2026-12-31
 tags: [sib, sodium-ion, orca, ibb, slurm, cpu, reduction, runbook]
-status: 도는 중 (ibb · 잡 451293 – 451296 · 12-31 16:18 KST 시작) · 결과 0 건
+status: 도는 중 (ibb · 잡 451293 – 451296 · 12-31 16:18 KST 시작 · sib_b 와 sib_c 는 저녁에 멈춰서 고친 도구로 다시 낸다) · 결과 0 건
 kind: runbook
 system: SIB (소듐 이온전지 음극의 SEI)
 confidence: medium
@@ -34,7 +34,7 @@ kgy 한 대로 어림 3 – 5 일인 1 단계를 ibb 의 CPU 와 나눠서 1 –
 ## 시작하는 줄 (ibb 로그인 노드)
 
 ```bash
-set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/sib_red_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_ibb.sh > $F && echo "aa4247cb25bad798ccaa8e301b371322b42cb663b5e76357a67e9c8bac11b410  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 잡은 그대로 있다)"
+set +H; M=$HOME/work/Yonghoon-DEM-DFT; F=$HOME/work/sib_red_ibb.sh; git -C $M fetch -q origin claude/friendly-meitner-lldvar && git -C $M show FETCH_HEAD:tools/sib/red_ibb.sh > $F && echo "3ebf0a8290ad639f3b96b4cb6a6b9d3ee41e476bbe7b15016b94086cd28e4c9b  $F" | sha256sum -c --quiet - && bash $F || echo "⛔ 여기까지 화면을 그대로 보내 주세요 (도는 잡은 그대로 있다)"
 ```
 
 ## 보는 줄
@@ -68,6 +68,14 @@ python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <�
 
 기계가 달라도 ORCA 의 판과 입력이 같아서 한 표에 놓아요. 12-24 의 점검에서 같은 여섯 계산의 에너지가 hit2 와 1.3 × 10⁻⁷ Eh 안에서 같았어요 (`kb/projects/zn_step2_ibb_check_2026_12_24.md`). 어느 쪽이 돌았는지는 표의 몫 나누기에 있어요.
 
+## 진동이 안 풀리는 구조 (12-31 저녁에 고친 것)
+
+12-31 17:23 과 17:45 에 ibb 의 잡 둘 (sib_b · sib_c) 이 계산 하나씩에서 멈췄어요. 이완은 되는데, 진동을 한 번에 구하는 식 (CP-SCF) 이 그 두 구조에서만 안 풀려 ORCA 가 스스로 꺼진 거예요. 메모리나 기계 탓이 아니에요 (메모리는 40 GB 가운데 8 GB 를 썼어요).
+
+- 그런 구조는 **같은 범함수 · 기저 · 용매 · 시작 구조로, 진동만 수치로** 다시 내요 (원자를 조금씩 옮겨 힘이 바뀌는 만큼을 재요). 잡의 이름 끝이 `.gn` · `.tn` · `.zn` 이에요. 카드의 보고량과 규칙은 그대로예요.
+- ORCA 가 다른 데서 스스로 꺼지면 그 계산만 '못 냄' 으로 적고 나머지를 끝까지 돌아요. 다 끝난 뒤 화면에 '멈춤' 과 못 낸 것의 이름이 나와요. 새로 잇달아 둘이 꺼지면 기계 탓일 수 있으니 거기서 멈춰요.
+- 벌써 도는 잡은 앞의 도구로 그대로 돌아요. 같은 까닭으로 멈추면 시작하는 줄을 다시 붙이면 돼요. 끝난 계산은 다시 안 돌아요.
+
 ## 멈췄을 때
 
 | 화면에 나오는 글 | 뜻과 할 일 |
@@ -76,6 +84,8 @@ python3 tools/sib/red_orca.py read db/inputs/sib_reduction_2026_12_30 --work <�
 | `카드가 아직 승인되지 않았다` | 승인 기록이 저장소에 올라간 뒤에 같은 줄을 다시 붙여요 |
 | `또 내지 않는다` | 벌써 낸 잡이에요. 보는 줄을 붙여요 |
 | `다 끝난 뒤에 한 번에 올린다` | 아직 도는 잡이 있어요. 끝난 것만 먼저 올리려면 `PART=1` 을 붙여요 |
+| `ORCA 가 스스로 꺼져 못 낸 계산` | 나머지는 다 끝났어요. 화면을 보내 주시면 까닭을 보고 그것만 다시 도는 줄을 드려요 |
+| `잇달아 둘에서 스스로 꺼졌다` | 기계 탓일 수 있어요. 화면을 보내 주세요 |
 | `MPI (병렬 통신) 오류` | 기계 탓이에요. 화면을 보내 주시면 이어 돌리는 줄 (`RETRY=1`) 을 드려요 |
 | `시간 한도에 걸려 시작하지 않는다` | 화면을 보내 주세요. 한도를 줄여 다시 내요 |
 

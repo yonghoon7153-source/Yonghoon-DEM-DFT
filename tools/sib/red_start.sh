@@ -9,7 +9,7 @@
 set +H; set -o pipefail; export GIT_TERMINAL_PROMPT=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 T=sibred; W=sibredwait; B=claude/friendly-meitner-lldvar; CARD=db/properties/sib_reduction_order_estimand_2026_12_30.json; SET=db/inputs/sib_reduction_2026_12_30; CAP=192
 MINE="g0_fec g0_mfdmc g0_dfdmc g0_tfdmc na_ec na_emc"
-PINS="bdc758c6d70c04ff810df8e2f73aee42c71fc2feb15c0b9ba6d126382750e391  tools/sib/red_orca.py
+PINS="2a4062dcd868e8437ac321879d24219109b4c64d553588a53ad14eb85a0a7082  tools/sib/red_orca.py
 faf1a3cc4abce81c70e8bb8d20b3a01b156a513bc7fa3bfd6fac7af0f4bd1ea5  tools/zn/zn_orca.py
 552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b  tools/zn/zn_funnel.py
 9cc0104f790ee95e5e3b19158e2e7d19b59a07e40c505b25e2ef4b7a326bae93  tools/zn/zn_search.py
