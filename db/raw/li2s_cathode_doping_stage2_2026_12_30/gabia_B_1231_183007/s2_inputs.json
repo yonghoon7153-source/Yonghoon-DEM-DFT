@@ -1,0 +1,255 @@
+{
+ "plan_sha256": "dd2a76fde89333700c74354fb70ce95e7c4f6699bb123d807014d50eb3158b4c",
+ "jobs": {
+  "T1_GC": {
+   "nelec": 338,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "46cda0aed9c854273d20dfd1c27b7a06077cb5ada6f194db63a57f3fdfd3b14d"
+  },
+  "T1_GR": {
+   "nelec": 338,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "668200fd3e9b9fbdd17403ce4d86a878142d3e482f53fa1d79e0e97bd6895779"
+  },
+  "T2_GC": {
+   "nelec": 318,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "1b8e0142be7e1d6b172b16ababfb756571aafaba7e8ac76dfe55e9bf3540b307"
+  },
+  "T2_GR": {
+   "nelec": 318,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "67bdfbb82a5310657617465722f9f265bf6d735cb9934cd8a5987c418b06bd8b"
+  },
+  "T3_GC": {
+   "nelec": 334,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "70040c3ba1ab6473ec74b390f05b26cca3a7baf937b536914c300ac57edeeea0"
+  },
+  "T3_GR": {
+   "nelec": 334,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "61c464fab318deadb063bd6b6921c610cc21d3a16aeb43976c017f2ffada507b"
+  },
+  "T4_GC": {
+   "nelec": 328,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "60c91496d39c5f7095cbbcc0b2cc354c25815c46dfe382ab40c28df4b9772eb1"
+  },
+  "T4_GR": {
+   "nelec": 328,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "171fda59f491450ef2e433414df68b858e3767a6a5fd3fe79bb23836f30b4318"
+  },
+  "T5_GC": {
+   "nelec": 322,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "3c587108e8e5b93532aa3dd10f8ce7b60c71b9df66e7db72d213093c6be8a6ed"
+  },
+  "T5_GR": {
+   "nelec": 322,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "acda8def25649dc9b609af0a1745053116ae90a16b2b3d37cd7afdd75f9c4cc7"
+  },
+  "T6_GC": {
+   "nelec": 322,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "f4c94b5968b73a51daaa4252b6d69d298c3d280835b82ee0557b61d8332c1e16"
+  },
+  "T6_GR": {
+   "nelec": 322,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "7c7369e86c3ef27b33511d2c44fd67d16f1976779151e2ef91aeb1bc84936fec"
+  },
+  "HOST4": {
+   "nelec": 768,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "7cd42773a085a740b8ca93533c9c050070a23a1f27c3adb28181a07ec1344cf2"
+  },
+  "T1_BC": {
+   "nelec": 782,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "01de97c6e1044c44e30482d949c5d156e9bcaf501d8741efcc54220ef882b7b1"
+  },
+  "T1_BR": {
+   "nelec": 782,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "895172fd5bd60893af3835c157dac8a4b7de7a4e60148e46c9046575d2959319"
+  },
+  "T2_BC": {
+   "nelec": 762,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "87fad6ba2e136409ba391ba883661e84686051508fae7b7a4a2ec6f6499888b0"
+  },
+  "T2_BR": {
+   "nelec": 762,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "4b585004e416fc04d8840800addc7f3647c11bd00f4a61af710615c9354b8f86"
+  },
+  "T3_BC": {
+   "nelec": 778,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "6139590df0cad5d1ae49b3ff27e74a40b4a58af06650205869b56971b7bea55d"
+  },
+  "T3_BR": {
+   "nelec": 778,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "4ff0a15ac7b305b23d9bfbb40308f3c6cb9b2be2b1b4f6f37c5f0d1e27013921"
+  },
+  "T4_BC": {
+   "nelec": 772,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "43ebda24cd33d877685f97a21400d89f6a3bd1b8c3c38c090ca7e12434631c50"
+  },
+  "T4_BR": {
+   "nelec": 772,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "b6f2fa939cd6c39b5bf2e8e00aee89f16e2716aa3e8f706bc01e3e46153c8625"
+  },
+  "T5_BC": {
+   "nelec": 766,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "6b0b284041c8da1ddc48133de25c09a78e98dea6b47a95b2f9c0b01fd36ed3e7"
+  },
+  "T5_BR": {
+   "nelec": 766,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "6f1a2c305d2411c56a4b78d2b2bcd4485c1e91fbd42ebe72844ac33119b41c73"
+  },
+  "T6_BC": {
+   "nelec": 766,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "0bd7205c6d5c929b2bc36d8238db3b17773a59d4c32fc95945ead5692d71c2fd"
+  },
+  "T6_BR": {
+   "nelec": 766,
+   "kpts": [
+    1,
+    1,
+    1
+   ],
+   "nbnd": null,
+   "input_sha256": "8517f58124b4c524c625c889e57f542d1ea287648ae749fc77fe9e532ba9c668"
+  }
+ }
+}

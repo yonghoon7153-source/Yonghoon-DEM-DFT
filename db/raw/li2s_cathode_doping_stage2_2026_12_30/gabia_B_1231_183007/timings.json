@@ -1,0 +1,186 @@
+{
+ "jobs": [
+  {
+   "job": "T1_GC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 55.11,
+   "ram": "5.02 GB"
+  },
+  {
+   "job": "T1_GR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 60.0,
+   "ram": "5.03 GB"
+  },
+  {
+   "job": "T2_GC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 39.71,
+   "ram": "4.98 GB"
+  },
+  {
+   "job": "T2_GR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 37.31,
+   "ram": "4.97 GB"
+  },
+  {
+   "job": "T3_GC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 49.49,
+   "ram": "4.99 GB"
+  },
+  {
+   "job": "T3_GR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 46.89,
+   "ram": "4.98 GB"
+  },
+  {
+   "job": "T4_GC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 49.34,
+   "ram": "5.23 GB"
+  },
+  {
+   "job": "T4_GR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 46.55,
+   "ram": "5.24 GB"
+  },
+  {
+   "job": "T5_GC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 41.06,
+   "ram": "5.04 GB"
+  },
+  {
+   "job": "T5_GR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 42.63,
+   "ram": "5.04 GB"
+  },
+  {
+   "job": "T6_GC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 41.02,
+   "ram": "5.04 GB"
+  },
+  {
+   "job": "T6_GR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 44.51,
+   "ram": "5.04 GB"
+  },
+  {
+   "job": "HOST4",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 259.53,
+   "ram": "19.77 GB"
+  },
+  {
+   "job": "T1_BC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 358.03,
+   "ram": "19.68 GB"
+  },
+  {
+   "job": "T1_BR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 347.27,
+   "ram": "19.68 GB"
+  },
+  {
+   "job": "T2_BC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 278.71,
+   "ram": "19.56 GB"
+  },
+  {
+   "job": "T2_BR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 275.2,
+   "ram": "19.56 GB"
+  },
+  {
+   "job": "T3_BC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 304.31,
+   "ram": "19.58 GB"
+  },
+  {
+   "job": "T3_BR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 341.51,
+   "ram": "19.58 GB"
+  },
+  {
+   "job": "T4_BC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 301.71,
+   "ram": "20.18 GB"
+  },
+  {
+   "job": "T4_BR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 302.51,
+   "ram": "20.18 GB"
+  },
+  {
+   "job": "T5_BC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 281.07,
+   "ram": "19.74 GB"
+  },
+  {
+   "job": "T5_BR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 301.27,
+   "ram": "19.74 GB"
+  },
+  {
+   "job": "T6_BC",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 298.95,
+   "ram": "19.74 GB"
+  },
+  {
+   "job": "T6_BR",
+   "state": "ok",
+   "n_k": 1,
+   "wall_s": 306.39,
+   "ram": "19.74 GB"
+  }
+ ],
+ "dft_used_s": 4847,
+ "gpu": {
+  "mem_used_MiB_max": 35294,
+  "samples": 166,
+  "failed_samples": 0,
+  "failed_states": []
+ }
+}

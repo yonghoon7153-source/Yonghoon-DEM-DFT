@@ -1,0 +1,9 @@
+{
+ "mode": "S2",
+ "bundle": "B",
+ "jobs": 25,
+ "of": 25,
+ "outputs": 25,
+ "collect": true,
+ "verdict": "판정 2 단계 계산 끝 (묶음 B · 잡 25/25) — 판정은 회수 뒤 저장소에서"
+}

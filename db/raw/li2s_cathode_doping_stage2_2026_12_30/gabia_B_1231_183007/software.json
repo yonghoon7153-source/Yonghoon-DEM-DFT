@@ -1,0 +1,8 @@
+{
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "tool": "c5cdb3e969b53a9f",
+ "python": "3.11.15",
+ "numpy": "2.4.4",
+ "ase": "3.28.0",
+ "qe": "7.4.1"
+}

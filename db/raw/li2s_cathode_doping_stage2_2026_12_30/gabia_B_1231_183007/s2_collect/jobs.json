@@ -1,0 +1,33 @@
+{
+ "schema": "li2s_s2_collect/v2",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "dd2a76fde89333700c74354fb70ce95e7c4f6699bb123d807014d50eb3158b4c",
+ "tool": "c5cdb3e969b53a9f",
+ "states": {
+  "T1_GC": "ok",
+  "T1_GR": "ok",
+  "T2_GC": "ok",
+  "T2_GR": "ok",
+  "T3_GC": "ok",
+  "T3_GR": "ok",
+  "T4_GC": "ok",
+  "T4_GR": "ok",
+  "T5_GC": "ok",
+  "T5_GR": "ok",
+  "T6_GC": "ok",
+  "T6_GR": "ok",
+  "HOST4": "ok",
+  "T1_BC": "ok",
+  "T1_BR": "ok",
+  "T2_BC": "ok",
+  "T2_BR": "ok",
+  "T3_BC": "ok",
+  "T3_BR": "ok",
+  "T4_BC": "ok",
+  "T4_BR": "ok",
+  "T5_BC": "ok",
+  "T5_BR": "ok",
+  "T6_BC": "ok",
+  "T6_BR": "ok"
+ }
+}

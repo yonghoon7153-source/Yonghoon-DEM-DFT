@@ -1,0 +1,181 @@
+{
+ "schema": "li2s_s2_plan/v2",
+ "mode": "S2",
+ "bundle": "B",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "decision": "D-2026-12-28-li2s-stage2-dft-check",
+ "targets_sha256": "8578d27d0125ae024bad5ee2c1b591747c70c8005588f2079aaa9edb0a67979c",
+ "jobs": [
+  {
+   "job": "T1_GC",
+   "kind": "sp",
+   "dir": "t1_gc",
+   "deps": []
+  },
+  {
+   "job": "T1_GR",
+   "kind": "sp",
+   "dir": "t1_gr",
+   "deps": []
+  },
+  {
+   "job": "T2_GC",
+   "kind": "sp",
+   "dir": "t2_gc",
+   "deps": []
+  },
+  {
+   "job": "T2_GR",
+   "kind": "sp",
+   "dir": "t2_gr",
+   "deps": []
+  },
+  {
+   "job": "T3_GC",
+   "kind": "sp",
+   "dir": "t3_gc",
+   "deps": []
+  },
+  {
+   "job": "T3_GR",
+   "kind": "sp",
+   "dir": "t3_gr",
+   "deps": []
+  },
+  {
+   "job": "T4_GC",
+   "kind": "sp",
+   "dir": "t4_gc",
+   "deps": []
+  },
+  {
+   "job": "T4_GR",
+   "kind": "sp",
+   "dir": "t4_gr",
+   "deps": []
+  },
+  {
+   "job": "T5_GC",
+   "kind": "sp",
+   "dir": "t5_gc",
+   "deps": []
+  },
+  {
+   "job": "T5_GR",
+   "kind": "sp",
+   "dir": "t5_gr",
+   "deps": []
+  },
+  {
+   "job": "T6_GC",
+   "kind": "sp",
+   "dir": "t6_gc",
+   "deps": []
+  },
+  {
+   "job": "T6_GR",
+   "kind": "sp",
+   "dir": "t6_gr",
+   "deps": []
+  },
+  {
+   "job": "HOST4",
+   "kind": "sp",
+   "dir": "host4",
+   "deps": []
+  },
+  {
+   "job": "T1_BC",
+   "kind": "sp",
+   "dir": "t1_bc",
+   "deps": []
+  },
+  {
+   "job": "T1_BR",
+   "kind": "sp",
+   "dir": "t1_br",
+   "deps": []
+  },
+  {
+   "job": "T2_BC",
+   "kind": "sp",
+   "dir": "t2_bc",
+   "deps": []
+  },
+  {
+   "job": "T2_BR",
+   "kind": "sp",
+   "dir": "t2_br",
+   "deps": []
+  },
+  {
+   "job": "T3_BC",
+   "kind": "sp",
+   "dir": "t3_bc",
+   "deps": []
+  },
+  {
+   "job": "T3_BR",
+   "kind": "sp",
+   "dir": "t3_br",
+   "deps": []
+  },
+  {
+   "job": "T4_BC",
+   "kind": "sp",
+   "dir": "t4_bc",
+   "deps": []
+  },
+  {
+   "job": "T4_BR",
+   "kind": "sp",
+   "dir": "t4_br",
+   "deps": []
+  },
+  {
+   "job": "T5_BC",
+   "kind": "sp",
+   "dir": "t5_bc",
+   "deps": []
+  },
+  {
+   "job": "T5_BR",
+   "kind": "sp",
+   "dir": "t5_br",
+   "deps": []
+  },
+  {
+   "job": "T6_BC",
+   "kind": "sp",
+   "dir": "t6_bc",
+   "deps": []
+  },
+  {
+   "job": "T6_BR",
+   "kind": "sp",
+   "dir": "t6_br",
+   "deps": []
+  }
+ ],
+ "pp": {
+  "url": "https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz",
+  "sha256": "4ebfeaa4c9d916c1ac2da6e89ec888fdffce096714f1956db01fea5ec9c9e4f0",
+  "new": [
+   "Al",
+   "Br",
+   "Cl",
+   "Ga",
+   "Mg",
+   "Zn"
+  ]
+ },
+ "rules": {
+  "CAP_GPUH": 12,
+  "ARR_EV": "0.05",
+  "NEAR_EV": "0.1",
+  "ALT_EV": "0.05",
+  "MAX_NAT": 81,
+  "MAX_ELEC": 400,
+  "MAX_VC": 10
+ }
+}
