@@ -3,16 +3,20 @@
 DEVELOPMENT_DATA_ONLY.  Reads, never runs: NumPy and SciPy, no graphics card.
 
 surface     the surface points of a grain are joined to triangles once, on the ball as it was made; the triangles go with the points.
-left behind a surface point that has lost its grain stays where it was while the grain moves on (engine: _move_surface; at 300 MPa 6 to 28 in 100 000): above the lid, or inside another grain.
-            One that stands farther than STRAY from the median of its neighbours on the ball is put on the mean of those that did not stray; left_behind says how many.  In beds of SE alone
-            (stage 3) they are 0.4 to 1.1 % of all points: there the reading before 31 December 2026 is not to be used.
+left behind a surface point that has lost its grain stays where it was while the grain moves on (engine: _move_surface; at 300 MPa 9 to 12 in 100 000 with 8 cells per um, 44 to 47 with 12 and
+            14): above the lid, or inside another grain.  One that stands farther than STRAY from the median of its neighbours on the ball is put on the mean of those that did not stray; left_behind
+            says how many, left_behind_touching how many of them touch where they were put.  A distance alone cannot tell a lost point from a sharp fold of the surface: that is why both numbers
+            stand there.  Places that have been mended once are read with stray=inf.  In beds of SE alone (stage 3) they are 0.4 to 1.1 % of all points: there the reading before 31 December
+            2026 is not to be used.
 distance    from a surface point to the surface of another grain (um), below 0 inside it; the nearest grain or wall takes the point.
-touching    distance <= TOUCH: the surfaces meet or lie in one another.  In the engine pressed surfaces come to rest 0.1 to 0.2 cells inside each other.
-            The limit was set by finite elements of a yielding ball: it gives their contact area at 6, 8 and 12 cells per um alike, once a side is flattened by
-            0.15 R (docs/data/suyoung_3d_contact_area_20261230/README.md); a limit of 0.25 cells gives a third too much.  Contacts narrower than
-            about two cells are not resolved: too small, or missed.  Points deeper than REACH in another grain touch it too: deep_points
-            says how many there are (the engine's beds have none, or single ones that went astray).
-area        of a contact = the mean of its two sides.  Inside a triangle the distance runs straight from corner to corner: the part below the limit counts.
+touching    distance <= TOUCH: the surfaces meet or lie in one another, or stand at most that far apart.  In the engine pressed surfaces come to rest 0.1 to 0.2 cells inside each other.  It is an
+            area by shape: whether force goes through it is not asked.
+            The limit was set by finite elements of a yielding ball: with it balls pressed by the engine have their contact area, 1.05 +- 0.04 of it between SE and 0.95 +- 0.03 at AM, once
+            a side is flattened by 0.15 R, and 0.9 between 0.05 and 0.1 R (docs/data/suyoung_3d_contact_area_20261230/README.md); a limit of 0.25 cells gives a third too much.  Contacts
+            narrower than about two cells are not resolved: too small, or missed.  Points deeper than REACH in another grain touch it too: deep_points says how many there are (the
+            engine's beds have none, or single ones that went astray).
+area        of a contact = the mean of its two sides.  A triangle through which the limit runs, or whose corners lie nearest to different grains, is cut into CUT x CUT; inside a part the
+            distance runs straight from corner to corner, and what lies below the limit counts.  (Until 31 December 2026 the triangles were not cut: narrow contacts read up to 11 % less.)
 coverage    touched by SE / free surface of the AM grain = its surface - what other AM grains touch - what floor and lid touch
             (docs/reviews/mpm_coverage_interface_design_memo_20261103.md 4-1, Q1 and Q2).  In x and y the box repeats, in z it does not.
 direction   normals: sum of area x n n / sum of area over the touching triangles;  centres: mean of l l over the contacts, l from
@@ -29,6 +33,7 @@ LABEL = "DEVELOPMENT_DATA_ONLY"
 TOUCH = 0.05                    # cells
 STRAY = 1.5                     # cells.  In pressed beds of the engine the farthest good point stands 0.9 from that median, the points left behind 3 and more
 REACH = 2.0                     # cells: surface points farther than this from every point of the other grain are not looked at
+CUT, NEAR_THE_LIMIT = 4, 0.15       # parts along a side of a triangle; cells: how much nearer than its corners the inside of a triangle can come to another grain
 KINDS = ("AM-AM", "AM-SE", "SE-SE")
 FLOOR, LID, NOBODY = -2, -3, -1
 
@@ -107,16 +112,18 @@ def brought_back(place, ring, much):
             left[at] = False
 
 
-def surfaces(points_um, body, made, sides_um, cell_um):
-    """([Skin of every grain], how many surface points had been left behind)"""
+def surfaces(points_um, body, made, sides_um, cell_um, stray=STRAY, which=None):
+    """([Skin of every grain], how many surface points had been left behind).  which: a list that takes their numbers.  stray=inf: they have been put back before."""
     first, meshes, out, many = np.append(np.flatnonzero(np.diff(body, prepend=-1)), len(body)), {}, [], 0
     for a, b in zip(first[:-1], first[1:]):
         key = made[a:b].tobytes()
         if key not in meshes:
             meshes[key] = Mesh(made[a:b])
         place, centre = in_one_piece(points_um[a:b], sides_um)
-        back, gone = brought_back(place, meshes[key].ring, STRAY * cell_um)
+        back, gone = brought_back(place, meshes[key].ring, stray * cell_um)
         if gone.any():
+            if which is not None:
+                which.extend((a + np.flatnonzero(gone)).tolist())
             place, centre, many = back, back.mean(0), many + int(gone.sum())
         out.append(Skin(place, centre, meshes[key]))
     return out, many
@@ -197,12 +204,20 @@ def part_below(d):
     return np.select([c <= 0.0, b <= 0.0, a < 0.0], [np.ones_like(a), 1.0 - over(c * c, (c - a) * (c - b)), over(a * a, (b - a) * (c - a))], 0.0)
 
 
+def cut_corners(k):
+    """The k x k parts of a triangle: (the places of all their corners in shares of its three corners, the corners of every part)."""
+    at = {q: n for n, q in enumerate((i, j) for i in range(k + 1) for j in range(k + 1 - i))}
+    parts = [(at[i, j], at[i + 1, j], at[i, j + 1]) for i in range(k) for j in range(k - i)] + [(at[i + 1, j], at[i + 1, j + 1], at[i, j + 1]) for i in range(k) for j in range(k - i - 1)]
+    share = np.array(list(at), float) / k
+    return np.column_stack([1.0 - share.sum(1), share]), np.array(parts)
+
+
 def tensor(n, weight):
     """Sum of weight x n n / sum of weight; None without weight."""
     return ((weight[:, None, None] * n[:, :, None] * n[:, None, :]).sum(0) / weight.sum()).tolist() if len(n) and weight.sum() > 0 else None
 
 
-def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=None, lid_um=None, touch=TOUCH, also=()):
+def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=None, lid_um=None, touch=TOUCH, also=(), stray=STRAY):
     """points_um: places of the surface points (x and y in the box); body: grain of every point, 0 1 2 .., the points of a grain together; is_am: per grain; made: direction of every
     point on the ball as it was made; radius_um: of that ball.  floor_um, lid_um: heights of the walls, None = no wall.  also: other limits (cells) for which the areas are given as well."""
     points, body, is_am, made, radius = np.asarray(points_um, float), np.asarray(body), np.asarray(is_am, bool), np.asarray(made, float), np.asarray(radius_um, float)
@@ -210,7 +225,8 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
     if not (points.shape == made.shape == (len(body), 3) and np.isfinite(points).all() and len(radius) == n and np.array_equal(np.unique(body), np.arange(n)) and (np.diff(body) >= 0).all()):
         raise ValueError("NOT_READ: places, grains and directions do not belong together, or a place is no number")
     first = np.append(np.flatnonzero(np.diff(body, prepend=-1)), len(body))
-    skins, left_behind = surfaces(points, body, made, sides_um, cell_um)
+    mended = []
+    skins, left_behind = surfaces(points, body, made, sides_um, cell_um, stray, mended)
     of_ball = np.array([q.volume for q in skins]) / (4.0 / 3.0 * math.pi * radius ** 3)
     if not ((of_ball > 0.7) & (of_ball < 1.3)).all():
         raise ValueError(f"NOT_READ: the surface of grain {int(np.abs(of_ball - 1).argmax())} encloses {of_ball[np.abs(of_ball - 1).argmax()]:.2f} of its volume")
@@ -245,16 +261,39 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
                 at = first[a] + mine[closer]
                 near[at], who[at], through[at] = far[closer], b, image
 
-    # a triangle belongs to what its nearest corner is nearest to
+    # what touches is counted by triangles, or by parts of them: each belongs to what its nearest corner is nearest to
     lowest = corner[np.arange(len(corner)), near[corner].argmin(1)]
-    partner, image_of = who[lowest], through[lowest]
-    below = lambda limit: part_below(np.minimum(near[corner], 1e3 * cell_um) - limit * cell_um) * area               # um2 of every triangle that touch
+    reached, last = near[corner], max([touch, *(q for q in also if q <= 0.25)]) * cell_um
+    split = np.flatnonzero((reached.min(1) < last + NEAR_THE_LIMIT * cell_um) & ((reached.max(1) > min([touch, *also]) * cell_um) | (who[corner] != who[lowest][:, None]).any(1)))
+    share, parts = cut_corners(CUT)
+    inner, inner_who, inner_through = np.full((len(split), len(share)), np.inf), np.full((len(split), len(share)), NOBODY), np.zeros((len(split), len(share)), int)
+    place = np.vstack([q.place for q in skins])
+    sites = np.einsum("pc,tcx->tpx", share, place[corner[split]])                                             # the corners of all parts
+    told = np.column_stack([np.repeat(np.arange(len(split)), 3), who[corner[split]].ravel(), through[corner[split]].ravel()])
+    told = np.unique(told[told[:, 1] != NOBODY], axis=0)                                                       # triangle, what one of its corners is nearest to
+    order = np.lexsort((told[:, 2], told[:, 1]))
+    told = told[order]
+    for at in np.split(np.arange(len(told)), np.flatnonzero((np.diff(told[:, 1:], axis=0) != 0).any(1)) + 1) if len(told) else []:
+        b, image, t = told[at[0], 1], told[at[0], 2], told[at, 0]
+        q = sites[t].reshape(-1, 3)
+        far = (q[:, 2] - floor_um if b == FLOOR else lid_um - q[:, 2] if b == LID else skins[b].distance(q - images[image], np.inf)).reshape(len(t), -1)
+        closer = far < inner[t]
+        inner[t], inner_who[t], inner_through[t] = np.where(closer, far, inner[t]), np.where(closer, b, inner_who[t]), np.where(closer, image, inner_through[t])
+    whole_ones = np.setdiff1d(np.arange(len(corner)), split)
+    first_of, small = inner[:, parts].reshape(-1, 3), np.repeat(np.arange(len(split)), len(parts))
+    at = parts[np.tile(np.arange(len(parts)), len(split)), first_of.argmin(1)]
+    of_triangle = np.concatenate([whole_ones, split[small]])                                                 # of every bit: the triangle that it is, or is a part of
+    reached = np.vstack([reached[whole_ones], first_of])
+    partner, image_of = np.concatenate([who[lowest[whole_ones]], inner_who[small, at]]), np.concatenate([through[lowest[whole_ones]], inner_through[small, at]])
+    size = np.concatenate([area[whole_ones], area[split[small]] / len(parts)])
+    of_bit = of_grain[of_triangle]
+    below = lambda limit: part_below(np.minimum(reached, 1e3 * cell_um) - limit * cell_um) * size                # um2 of every bit that touch
 
     def areas(much):
-        """{(a, b, image): [triangles on the side of a, triangles on the side of b]}, a < b"""
+        """{(a, b, image): [bits on the side of a, bits on the side of b]}, a < b"""
         table = {}
         at = np.flatnonzero((much > 0.0) & (partner >= 0))
-        key = np.column_stack([of_grain[at], partner[at], image_of[at]])
+        key = np.column_stack([of_bit[at], partner[at], image_of[at]])
         for (a, b, image), back in zip(*rows(key)):
             name = (a, b, image) if a < b else (b, a, len(images) - 1 - image)
             table.setdefault(name, [np.zeros(0, int), np.zeros(0, int)])[0 if a < b else 1] = at[back]
@@ -274,7 +313,7 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
         normals[k].append(np.concatenate(sides))
         centres[k].append(line / np.linalg.norm(line))
     grain, is_grain = partner >= 0, is_am[np.maximum(partner, 0)]
-    per_grain = lambda which: np.bincount(of_grain[which], much[which], n)
+    per_grain = lambda which: np.bincount(of_bit[which], much[which], n)
     whole, by_am, by_se, by_floor, by_lid = np.bincount(of_grain, area, n), per_grain(grain & is_grain), per_grain(grain & ~is_grain), per_grain(partner == FLOOR), per_grain(partner == LID)
     grains = []
     for g in range(n):
@@ -287,15 +326,15 @@ def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um=No
 
     def of(k):
         at = np.concatenate(normals[k]) if normals[k] else np.zeros(0, int)
-        return tensor(normal[at], weight=much[at])
+        return tensor(normal[of_triangle[at]], weight=much[at])
 
     def total(limit):
         some = below(limit)
         return {k: sum(0.5 * float(some[q[0]].sum() + some[q[1]].sum()) for name, q in areas(some).items() if kind(*name[:2]) == k) for k in KINDS}
-    return dict(label=LABEL, physics_result=False, touch_cells=touch, cell_um=float(cell_um), left_behind=left_behind, deep_points=deep, grains=grains, pairs=pairs, contacts=count, area_um2=summed,
+    return dict(label=LABEL, physics_result=False, touch_cells=touch, cell_um=float(cell_um), left_behind=left_behind, left_behind_touching=int((near[mended] <= touch * cell_um).sum()), deep_points=deep, grains=grains, pairs=pairs, contacts=count, area_um2=summed,
                 area_at_um2={f"{q:g}": total(q) for q in also}, surface_um2={k: sum(q["surface_um2"] for q in grains if q["kind"] == k) if any(q["kind"] == k for q in grains) else None for k in ("AM", "SE")},
                 coverage=sum(q["touches_SE_um2"] for q in ams) / open_um2 if open_um2 > 0 else None, normals={k: of(k) for k in KINDS},
-                centres={k: tensor(np.array(centres[k]), np.ones(count[k])) if count[k] else None for k in KINDS}, points=dict(distance_um=near, partner=who, corner=corner, area_um2=area, touching_um2=much))
+                centres={k: tensor(np.array(centres[k]), np.ones(count[k])) if count[k] else None for k in KINDS}, points=dict(distance_um=near, partner=who, corner=corner, area_um2=area, touching_um2=np.bincount(of_triangle, much, len(corner))))
 
 
 def of_engine(bed, mx, z_lid, **more):

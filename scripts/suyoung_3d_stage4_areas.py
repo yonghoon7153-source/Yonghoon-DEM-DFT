@@ -76,7 +76,7 @@ def opened(run, spec, file, plan):
         low, high, left_behind = math.nan, math.nan, str(why)
     if not (-WALLS[1] < low < WALLS[0] and -WALLS[0] < high < WALLS[1]):
         raise SystemExit(f"FLOOR_OR_LID_ELSEWHERE: the bed reaches {low:.2f} cells above the floor and {high:.2f} above the lid; left behind: {left_behind}")
-    return (dict(points_um=points, body=body, is_am=is_am, made=made, radius_um=radius, sides_um=sides, cell_um=1.0 / cells, floor_um=0.0, lid_um=lid),
+    return (dict(points_um=points, body=body, is_am=is_am, made=made, radius_um=radius, sides_um=sides, cell_um=1.0 / cells, floor_um=0.0, lid_um=lid, stray=math.inf),            # mended here, once
             dict(left_behind=left_behind, walls_cells=[low, high], ends_cells=ends))
 
 
@@ -96,6 +96,11 @@ def flow(run, spec, file, plan):
     t, (given, _) = time.time(), opened(run, spec, file, plan)
     q = T.read(**given, voxel=VOXEL_UM / given["cell_um"], boundaries_um=BOUNDARIES_UM, axes="xyz", contacts=A.read(**given))
     return dict(q, state=file.name, seconds=round(time.time() - t, 1))
+
+
+def unread(flow):
+    """What of a flow gave no answer."""
+    return [f"{kind} · 경계 {a['boundary_um']:g} um · {axis}: {why}" for kind, q in flow["carriers"].items() for a in q["answers"] for axis, why in a.get("not_read", {}).items()]
 
 
 def main(run, target, part="0/1"):
@@ -123,7 +128,7 @@ def main(run, target, part="0/1"):
         print(f"{name}: 떨어져 남은 겉면 점 {q['left_behind']} · 바닥 · 뚜껑 너머 {-q['walls_cells'][0]:.2f} · {q['walls_cells'][1]:.2f} 칸 · 피복 {100 * q['coverage']:.2f} % · 넓이 AM-SE {k['AM-SE']:.1f} · SE-SE {k['SE-SE']:.1f} · AM-AM {k['AM-AM']:.2f} um2 · {q['seconds']:.0f} s", flush=True)
     print(f"READ {sum('not_read' not in q for q in done.values())} of {len(done)} · {target}", flush=True)
     for name, (spec, file) in there.items():
-        if "not_read" in done[name] or done[name].get("flow", {}).get("state") == file.name:
+        if "not_read" in done[name] or done[name].get("flow", {}).get("state") == file.name and not unread(done[name]["flow"]):
             continue
         try:
             q = flow(run, spec, file, plan)
@@ -133,7 +138,7 @@ def main(run, target, part="0/1"):
         done[name]["flow"] = q
         kept()
         ion, electron = (q["carriers"][k]["answers"][0] if q["carriers"][k]["answers"] else {} for k in ("SE", "AM"))
-        print(f"{name}: 이온 {ion.get('f_z', 0):.4f} 배 (수송 tortuosity {ion.get('tortuosity_z') or 0:.2f}) · 전자 {electron.get('f_z', 0):.4f} 배 · {q['seconds']:.0f} s", flush=True)
+        print(f"{name}: 이온 {ion.get('f_z') or 0:.4f} 배 (수송 tortuosity {ion.get('tortuosity_z') or 0:.2f}) · 전자 {electron.get('f_z') or 0:.4f} 배 · {q['seconds']:.0f} s" + "".join(f"\n    ⛔ {q}" for q in unread(q)), flush=True)
     print(f"FLOW {sum('flow' in q for q in done.values())} of {len(done)} · {target}", flush=True)
 
 

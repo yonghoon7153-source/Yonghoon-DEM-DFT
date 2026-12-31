@@ -3,6 +3,7 @@
     python3 -B scripts/test_suyoung_3d_contact_area.py --selftest       # NumPy + SciPy, seconds
     python3 -B scripts/test_suyoung_3d_contact_area.py --mutants        # break the reader on purpose: every fault must turn a test red
 """
+from concurrent.futures import ThreadPoolExecutor
 import math
 import os
 import subprocess
@@ -101,6 +102,35 @@ class Area(unittest.TestCase):
                 self.assertEqual(len(got["pairs"]), 1)
                 self.assertAlmostEqual(got["pairs"][0]["area_um2"] / disc(at), 1.0, delta=0.08)
                 self.assertAlmostEqual(got["area_um2"]["SE-SE"], got["pairs"][0]["area_um2"], delta=1e-9)
+
+    def test_the_edge_of_a_contact_runs_through_the_triangles(self):
+        """A flattened AM ball on a flattened SE ball, points as far apart as in the engine, flat for 4.8 cells: the reader against the same triangles with 400 places asked in each (M3R-101)."""
+        global SPACING
+        was, SPACING = SPACING, 0.7
+        try:
+            flat, big = 2.4 * CELL, 12 * CELL
+            up, down = math.sqrt(big ** 2 - flat ** 2), math.sqrt(SE ** 2 - flat ** 2)
+            given = grains([cut((10, 10, 5 - up), big, (0, 0, 1), up), cut((10, 10, 5 + down), SE, (0, 0, -1), down)], ["AM", "SE"])
+        finally:
+            SPACING = was
+        given["radius_um"] = np.array([big, SE])
+        got, skins = A.read(**given), A.surfaces(given["points_um"], given["body"], given["made"], SIDES, CELL)[0]
+        k = 20
+        i, j = (q.ravel() for q in np.meshgrid(np.arange(k), np.arange(k), indexing="ij"))
+        share = np.concatenate([np.column_stack([i + 1 / 3, j + 1 / 3])[i + j < k], np.column_stack([i + 2 / 3, j + 2 / 3])[i + j < k - 1]]) / k
+        share = np.column_stack([1 - share.sum(1), share])
+        counted = []
+        for mine, other in (skins, skins[::-1]):
+            near = np.flatnonzero((mine.place[mine.mesh.tri][:, :, 2].min(1) < 5 + CELL) & (mine.place[mine.mesh.tri][:, :, 2].max(1) > 5 - CELL))
+            far = other.distance(np.einsum("pc,tcx->tpx", share, mine.place[mine.mesh.tri[near]]).reshape(-1, 3), np.inf).reshape(len(near), -1)
+            counted.append(float(((far <= A.TOUCH * CELL).mean(1) * mine.area[near]).sum()))
+        for side, want in zip(("area_a_um2", "area_b_um2"), counted):
+            self.assertAlmostEqual(got["pairs"][0][side] / want, 1.0, delta=0.02)
+        was, A.CUT = A.CUT, 1
+        try:
+            self.assertLess(A.read(**given)["pairs"][0]["area_a_um2"] / counted[0], 0.93)          # what the reader said before
+        finally:
+            A.CUT = was
 
     def test_no_contact_across_a_gap_of_one_cell(self):
         got = A.read(**grains(pressed_pair(0.4, gap=CELL), ["SE", "SE"]))
@@ -540,6 +570,18 @@ class LeftBehind(unittest.TestCase):
         self.assertLess(np.linalg.norm(A.folded(got[1].place[at] - clean[1].place[at], SIDES)), 0.3 * CELL)
         self.assertTrue(np.array_equal(np.delete(np.round(got[1].place, 9), at, 0), np.delete(np.round(clean[1].place, 9), at, 0)))
 
+    def test_places_that_have_been_mended_are_not_mended_again(self):
+        good = self.bed()
+        clean = A.read(**good)
+        touching, free = (int(np.flatnonzero((good["body"] == 1) & m)[0]) for m in (clean["points"]["distance_um"] <= A.TOUCH * CELL, clean["points"]["distance_um"] > 4 * CELL))
+        for lost, touch in ((touching, 1), (free, 0)):
+            bad = self.some_lost(good, [lost], (15, 14, 6))
+            first = A.read(**bad)
+            again = A.read(**dict(bad, points_um=np.vstack([q.place for q in A.surfaces(bad["points_um"], bad["body"], bad["made"], SIDES, CELL)[0]])), stray=math.inf)
+            self.assertEqual((first["left_behind"], first["left_behind_touching"], again["left_behind"], again["left_behind_touching"]), (1, touch, 0, 0))
+            for k in ("AM-SE", "SE-SE", "AM-AM"):
+                self.assertAlmostEqual(first["area_um2"][k], again["area_um2"][k], delta=1e-9)
+
     def test_where_none_is_lost_nothing_is_moved(self):
         """Two balls that the engine pressed until they yielded, and shapes with sharp rims."""
         folder = Path(os.environ.get("AREA_REPO", HERE.parent)) / "docs" / "data" / "suyoung_3d_contact_area_20261230"
@@ -591,7 +633,12 @@ FAULTS = {                                                    # what is broken -
     "the lid is that of the engine, not the plate": ("lid = float(np.median(z[z <= middle]))", "pass"),
     "what lies deep in a grain passes for free": ("if len(lost):", "if False:"),
     "what lies beside a grain passes for deep in it": ("far[lost[far[lost] > 0.0]] = np.inf", "far[lost] = -np.abs(far[lost])"),
-    "points left behind stay where they are": ("ring, STRAY * cell_um)", "ring, 1e9)"),
+    "points left behind stay where they are": ("ring, stray * cell_um)", "ring, 1e9)"),
+    "mended although it was said not to": ("stray=STRAY, which=None):", "stray=STRAY, which=None):\n    stray = min(stray, 0.3)"),
+    "triangles are not cut": ("CUT, NEAR_THE_LIMIT = 4, 0.15", "CUT, NEAR_THE_LIMIT = 1, 0.15"),
+    "a part counts as much as its triangle": ("area[split[small]] / len(parts)", "area[split[small]]"),
+    "cut triangles count twice": ("whole_ones = np.setdiff1d(np.arange(len(corner)), split)", "whole_ones = np.arange(len(corner))"),
+    "the parts of a triangle belong to its nearest corner": ("inner_who[small, at]]), np", "who[lowest[split[small]]]]), np"),
     "good points are moved": ("STRAY = 1.5 ", "STRAY = 0.2 "),
     "the mean of the neighbours, lost ones too": ("told = (ring[at] >= 0) & ~left[ring[at]]", "told = ring[at] >= 0"),
     "the middle of the neighbours is their mean": ("return 0.5 * (q[at, (many - 1) // 2] + q[at, many // 2])", "return np.where(np.isinf(q), 0.0, q).sum(1) / many[:, None]"),
@@ -601,20 +648,25 @@ FAULTS = {                                                    # what is broken -
 }
 
 
-def mutants():
+def red(name):
+    was, now = {"(none)": ("TOUCH", "TOUCH"), **FAULTS}[name]
+    source = (HERE / "suyoung_3d_contact_area.py").read_text()
+    if source.count(was) < 1:
+        raise SystemExit(f"the text for the fault '{name}' is not in the reader: {was}")
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "suyoung_3d_contact_area.py").write_text(source.replace(was, now))
+        for beside in (Path(__file__).name, "suyoung_3d_stage4_areas.py", "suyoung_3d_transport.py"):
+            (Path(d) / beside).write_text((HERE / beside).read_text())
+        return subprocess.run([sys.executable, "-B", str(Path(d) / Path(__file__).name), "-f"], capture_output=True, text=True, env={**os.environ, "AREA_REPO": str(HERE.parent), "OPENBLAS_NUM_THREADS": "1"}).returncode != 0
+
+
+def mutants(at_once=3):
     """Every fault in a copy of the reader, the tests against that copy; first a copy without a fault: it must pass."""
-    source, missed = (HERE / "suyoung_3d_contact_area.py").read_text(), []
-    for name, (was, now) in {"(none)": ("TOUCH", "TOUCH"), **FAULTS}.items():
-        if source.count(was) < 1:
-            raise SystemExit(f"the text for the fault '{name}' is not in the reader: {was}")
-        with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "suyoung_3d_contact_area.py").write_text(source.replace(was, now))
-            for beside in (Path(__file__).name, "suyoung_3d_stage4_areas.py", "suyoung_3d_transport.py"):
-                (Path(d) / beside).write_text((HERE / beside).read_text())
-            out = subprocess.run([sys.executable, "-B", str(Path(d) / Path(__file__).name)], capture_output=True, text=True, env={**os.environ, "AREA_REPO": str(HERE.parent)})
-        red = out.returncode != 0
-        print(f"{'red  ' if red else 'GREEN'} {name}", flush=True)
-        missed += [] if red != (name == "(none)") else [name]
+    names, missed = ["(none)", *FAULTS], []
+    with ThreadPoolExecutor(at_once) as pool:
+        for name, seen in zip(names, pool.map(red, names)):
+            print(f"{'red  ' if seen else 'GREEN'} {name}", flush=True)
+            missed += [] if seen != (name == "(none)") else [name]
     raise SystemExit(f"{len(missed)} faults not noticed: {missed}" if missed else 0)
 
 

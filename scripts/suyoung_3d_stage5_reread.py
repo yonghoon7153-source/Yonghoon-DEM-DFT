@@ -36,7 +36,7 @@ def on_the_way(folder):
 def state_of_contacts(A, given):
     """What the runner keeps of one state, and how many points had been left behind."""
     q = A.read(**given)
-    return dict({k: q[k] for k in ("contacts", "area_um2", "surface_um2", "coverage", "normals", "centres", "deep_points", "left_behind")}, floor_um=given["floor_um"], lid_um=given["lid_um"])
+    return dict({k: q[k] for k in ("contacts", "area_um2", "surface_um2", "coverage", "normals", "centres", "deep_points", "left_behind", "left_behind_touching")}, floor_um=given["floor_um"], lid_um=given["lid_um"])
 
 
 def flow_of(T, p, given):
@@ -44,7 +44,7 @@ def flow_of(T, p, given):
     for kind, voxel in p["flow"]["voxel_um"].items():
         r = T.read(**given, voxel=voxel / given["cell_um"], axes="xyz", carriers=(kind,))["carriers"][kind]
         if r["answers"]:
-            out[kind] = dict({k: r["answers"][0][k] for k in ("f_z_inside", "f_z", "f_z_inner", "f_x", "f_y")}, part=r["part"], part_inside=r["part_inside"], connected=r["connected"])
+            out[kind] = dict({k: r["answers"][0][k] for k in ("f_z_inside", "f_z", "f_z_inner", "f_x", "f_y")}, part=r["part"], part_inside=r["part_inside"], connected=r["connected"], **{k: r["answers"][0][k] for k in ("not_read",) if k in r["answers"][0]})
     return out
 
 
@@ -91,6 +91,10 @@ def main(argv):
             print(f"{run}: ⛔ 읽지 못함 — {type(why).__name__}: {why}", flush=True)
             continue
         got.update(read_again=s3.now(), readers=tool)
+        for q in [got["start"], *got["stops"]]:
+            for kind, f in q.get("flow", {}).items():
+                for axis, why in f.get("not_read", {}).items():
+                    print(f"{run}: ⛔ {q.get('stop', 'start')} · {kind} · {axis}: {why}", flush=True)
         s3.write(target, got)
         done += 1
         left = [q.get("left_behind") for q in [got["start"], *got["stops"]]]

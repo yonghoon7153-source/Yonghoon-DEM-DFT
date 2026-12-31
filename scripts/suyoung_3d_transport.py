@@ -2,26 +2,33 @@
 
 DEVELOPMENT_DATA_ONLY, physics_result false.  Reads, never runs: NumPy and SciPy, no graphics card.
 
-shape       a grain is what its surface encloses (the surfaces of scripts/suyoung_3d_contact_area.py).  A voxel belongs to the grain in which its middle lies deepest, else it is pore.
-            The sides of a voxel are chosen so that whole ones fit between the sides of the box and between floor and lid.
+shape       a grain is what its surface encloses (the surfaces of scripts/suyoung_3d_contact_area.py).  It has an unknown of its own in every voxel that it reaches into; two of them that
+            lie side by side conduct with the part of the face between them that lies inside the grain (cut cells; within a voxel the surface is a plane).  Grains that lie in each other
+            share what both claim: each goes as far as the middle between the two surfaces.  Whole voxels fit between the sides of the box and between floor and lid.
 carrier     ions go through SE, electrons through AM.  Inside a grain the conductivity is 1; pores and the other kind of grain carry nothing.
-touching    a face between voxels of two grains of the carrier is open only where the two surfaces lie at most TOUCH apart, the limit of the contact area reader.  The necks between the
-            grains are then as wide as the contacts, and what they cost (constriction) is in the answer.
-rim         at the edge of a contact the flow crowds as 1 / sqrt(distance).  Two voxel middles beside such an edge show only 0.644 of the flow through the face between them: the open faces
-            that meet at the end of a shut one conduct RIM times as much.  RIM comes from the field at the end of a slit, nothing is fitted; for a disc of 3 voxels radius in a round bar
-            the resistance is then 5 % too low instead of 20 % too high.
+touching    two grains of the carrier are one in a voxel at whose middle their surfaces stand at most TOUCH apart, the limit of the contact area reader.  The necks between the grains are then
+            as wide as the contacts, and what they cost (constriction) is in the answer.
+edge        the flow crowds at the edge of a contact, as in the field at the end of a slit: potential sqrt(r) sin(angle / 2).  A voxel whose middle lies outside, but the edge less than half a
+            voxel from it, lets through what that field sends through its touching part, per difference of the two unknowns; the same field stands at the edge of what touches floor and lid.
+            The edge is searched for along the slope of the gap, not taken from that slope: pressed surfaces part slowly.  Nothing is fitted.  Pressed balls whose conductance is known, at any
+            place and in any direction in the voxels: 0.3 to 0.7 % too little on average, a single contact within 3 % from 5 voxels of width on and within 7 % from 3 on.
 boundary    what a boundary between two grains resists by itself, given as a length of the same material (um) = resistance (Ohm cm2) x conductivity (S/cm) x 1e4: 0.05 Ohm cm2 at 3 mS/cm
-            are 1.5 um.  0 unless asked for.  A slanted boundary has more faces than area: every face counts with its share.
+            are 1.5 um.  0 unless asked for.  It counts with the area of the boundary.
 across      z: from the floor (1) to the lid (0), which touch a grain by the same limit.  x, y: a mean fall of 1 per um, the box repeats; nothing passes floor and lid.
 f           conductivity of the bed / of the grains (no unit).  f_z_inner: the same flow with the fall between 1/4 and 3/4 of the height, without the two ends.  level_z: mean potential of
             the carrier in every layer of voxels, floor 1, lid 0.
-f_z_inside  z once more, with plates that do not press but cut: every voxel of the carrier in the layers at 1/4 and 3/4 of the height is held.  Nothing in it depends on how floor and lid touch
-            the grains: for beds that are being opened, where the lid still stands on AM and has left the SE.
+f_z_inside  z once more, with plates that do not press but cut: the bed is held where the planes at 1/4 and 3/4 of the height (the nearest between two layers) cut the carrier.  Nothing in it
+            depends on how floor and lid touch the grains: for beds that are being opened, where the lid still stands on AM and has left the SE.
 transport tortuosity   volume part of the carrier / f, no square root (CLAUDE.md: tau2 of the literature).  Volume part: from the surfaces, not from the voxels.
 network     beside it, from the contact areas alone: every contact 2 sqrt(area / pi), floor and lid 4 sqrt(area / pi), grains that resist nothing.
 
-An answer is given only if the flow into the bed, the flow out of it and what the grains burn (sum of conductance x fall^2, whose error is of second order) agree within FLOW.
-No way through: f = 0, tortuosity None."""
+An answer is given only if the search came to its end, by the residual taken once more from the equations themselves, and if what flows in, what flows out and what the grains burn (sum of
+conductance x fall^2, whose error is of second order) agree within FLOW.  An axis that gives no answer is None and says why in not_read; the others stand.
+No way through: f = 0, tortuosity None.
+
+The reader of 31 December 2026 gave every voxel to one grain: narrow contacts read 3 to 7 % too low (up to 17 % where the contact ran through the middles of a layer of voxels), and two grains
+that met just there were not joined at all (docs/data/suyoung_3d_transport_20261231/README.md).
+"""
 import math
 
 import numpy as np
@@ -35,8 +42,9 @@ LABEL = "DEVELOPMENT_DATA_ONLY"
 VOXEL = 0.5                     # cells of the engine
 TOUCH = A.TOUCH
 BAND = (0.25, 0.75)             # of the height
-RIM = 2 ** 0.25 / (2 * math.sin(math.pi / 8))          # field sqrt(r) sin(angle / 2) around the end of a slit: flow through one voxel side / what the two middles beside it say, across and along
-RESIDUAL, FLOW = 1e-8, 1e-4
+LEAST = 0.01                    # faces of which a smaller part lies inside the grain are left out
+TILT = 1e-3                     # no plane is flatter against the voxels: one that lies just between two layers belongs to both by halves, whichever way its last digits fall
+RESIDUAL, FLOW, MOST = 1e-8, 1e-4, 20_000
 AXES = "xyz"
 
 
@@ -57,231 +65,351 @@ def near(skin, p, chunk=40_000):
     return np.concatenate([q[0] for q in parts]), np.concatenate([q[1] for q in parts])
 
 
-def filled(skins, grid):
-    """Grain of every voxel, -1 = pore."""
-    label, depth = np.full(math.prod(grid.n), -1, np.int32), np.zeros(math.prod(grid.n))
-    for g, s in enumerate(skins):
-        low, high = np.floor((s.centre - s.far - grid.from_um) / grid.h).astype(int), np.ceil((s.centre + s.far - grid.from_um) / grid.h).astype(int)
-        low[2], high[2] = max(low[2], 0), min(high[2], grid.n[2])
-        at = np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(low, high)], indexing="ij"), -1).reshape(-1, 3)
-        p = grid.middles(at)
-        r, least = np.linalg.norm(p - s.centre, axis=1), float(np.linalg.norm(s.place - s.centre, axis=1).min())
-        at, p, r = at[r <= s.far], p[r <= s.far], r[r <= s.far]
-        d, shell = r - least, r > 0.8 * least                                                 # far inside: no need to ask the surface
-        d[shell] = near(s, p[shell])[0]
-        k = np.ravel_multi_index((at[:, 0] % grid.n[0], at[:, 1] % grid.n[1], at[:, 2]), grid.n)
-        take = d < depth[k]
-        label[k[take]], depth[k[take]] = g, d[take]
-    return label.reshape(grid.n)
-
-
-class Faces:
-    """Faces between neighbouring voxels of the carrier along one axis: voxel below, voxel above, grains differ, faces per area of a slanted boundary, open."""
-
-    def __init__(self, below, above, differ=None, slant=None, open_=None):
-        self.below, self.above, self.differ, self.slant, self.open, self.rims = below, above, differ, slant, open_, None
-
-    def only(self, m, new):
-        out = Faces(new[self.below[m]], new[self.above[m]], self.differ[m], self.slant[m])
-        out.rims = self.rims[m]
-        return out
-
-
-class Net:
-    """The voxels of the carrier, numbered one after another: grain and layer of each, the open faces between them, those that touch the floor and the lid."""
-
-    def __init__(self, faces, grain, layer, floor, lid):
-        self.faces, self.grain, self.layer, self.floor, self.lid = faces, grain, layer, floor, lid
-
-    def only(self, m):
-        new = np.full(len(m), -1)
-        new[m] = np.arange(int(m.sum()))
-        return Net([f.only(m[f.below] & m[f.above], new) for f in self.faces], self.grain[m], self.layer[m], new[self.floor[m[self.floor]]], new[self.lid[m[self.lid]]])
-
-
-def neighbours(label, carrier, skins, grid, sides_um, touch_um):
-    """Faces between voxels of the carrier, per axis."""
-    number, out = np.arange(label.size).reshape(label.shape), []
-    good = np.append(carrier, False)                                                             # -1: pore
-    for axis in range(3):
-        if axis < 2:
-            a, b, i, j = label, np.roll(label, -1, axis), number, np.roll(number, -1, axis)
-        else:
-            a, b, i, j = label[:, :, :-1], label[:, :, 1:], number[:, :, :-1], number[:, :, 1:]
-        both = good[a] & good[b]
-        a, b, i, j = a[both], b[both], i[both], j[both]
-        differ, slant, open_ = a != b, np.ones(len(a)), np.ones(len(a), bool)
-        at = np.flatnonzero(differ)
-        if len(at):
-            middle = grid.middles(np.column_stack(np.unravel_index(i[at], label.shape)))
-            middle[:, axis] += 0.5 * grid.h[axis]
-            gap, normal = np.zeros(len(at)), np.zeros((len(at), 3))
-            for grain, sign in ((a[at], 1.0), (b[at], -1.0)):
-                order = np.argsort(grain, kind="stable")
-                for part in np.split(order, np.flatnonzero(np.diff(grain[order])) + 1):
-                    s = skins[grain[part[0]]]
-                    d, n = near(s, s.centre + A.folded(middle[part] - s.centre, sides_um))
-                    gap[part] += d
-                    normal[part] += sign * n
-            size = np.linalg.norm(normal, axis=1)
-            slant[at] = np.where(size > 1e-9, np.abs(normal).sum(1) / np.maximum(size, 1e-9), 1.0)
-            open_[at] = gap <= touch_um
-        out.append(Faces(i, j, differ, slant, open_))
+def from_grains(skins, grain, p, grid):
+    """Signed distance of every place from the surface of the grain that is named for it."""
+    out, order = np.empty(len(p)), np.argsort(grain, kind="stable")
+    for at in np.split(order, np.flatnonzero(np.diff(grain[order])) + 1) if len(order) else []:
+        s = skins[grain[at[0]]]
+        out[at] = near(s, s.centre + A.folded(p[at] - s.centre, grid.size[:2]))[0]
     return out
 
 
-def with_rims(three, shape):
-    """Counts for every face the voxel edges at which it meets the end of a shut one: four voxels of the carrier around an edge, one of the four faces between them shut."""
-    state, count = [np.zeros(shape, np.int8) for _ in range(3)], [np.zeros(shape, np.int8) for _ in range(3)]
-    for axis, f in enumerate(three):
-        state[axis].reshape(-1)[f.below] = np.where(f.open, 1, 2)
-    for u, v in ((0, 1), (0, 2), (1, 2)):
-        around = [state[u], np.roll(state[u], -1, v), state[v], np.roll(state[v], -1, u)]
-        end = np.logical_and.reduce([q > 0 for q in around]) & (sum((q == 2).astype(np.int8) for q in around) == 1)
-        for axis, other in ((u, v), (v, u)):
-            count[axis] += end
-            count[axis] += np.roll(end, 1, other)
-    for axis, f in enumerate(three):
-        f.rims = count[axis].reshape(-1)[f.below]
-    return three
-
-
-def plate(label, carrier, skins, grid, sides_um, touch_um, wall):
-    """Voxels of the first (wall 0) or last layer that touch the floor or the lid."""
-    layer = label[:, :, 0 if wall == 0 else -1]
-    at = np.argwhere(np.append(carrier, False)[layer])
-    if not len(at):
-        return np.zeros(0, int)
-    grain, k = layer[at[:, 0], at[:, 1]], 0 if wall == 0 else grid.n[2] - 1
-    p = grid.middles(np.column_stack([at, np.full(len(at), k)]))
-    p[:, 2] = grid.from_um[2] + (0.0 if wall == 0 else grid.size[2])
-    d = np.empty(len(at))
-    for g in np.unique(grain):
-        s, m = skins[g], grain == g
-        d[m] = near(s, s.centre + A.folded(p[m] - s.centre, sides_um))[0]
-    keep = d <= touch_um
-    return np.ravel_multi_index((at[keep, 0], at[keep, 1], np.full(int(keep.sum()), k)), label.shape)
-
-
-def joined(three, label, floor, lid):
-    """The open faces as a net of the voxels that have one, or touch a plate."""
-    used = np.zeros(label.size, bool)
-    for f in three:
-        used[f.below[f.open]] = used[f.above[f.open]] = True
-    used[floor] = used[lid] = True
-    at, new = np.flatnonzero(used), np.full(label.size, -1)
-    new[at] = np.arange(len(at))
-    return Net([f.only(f.open, new) for f in three], label.reshape(-1)[at], at % label.shape[2], new[floor], new[lid])
-
-
-def solved(a, b, start, residual, group, most=20_000):
-    """a x = b by conjugate gradients, helped by the diagonal and by a small system in which every grain is one unknown (what resists are the necks between them); a may leave a constant
-    open.  (x, steps, what is left of |b|)"""
-    d = a.diagonal()
-    inverse = np.divide(1.0, d, out=np.zeros_like(d), where=d > 0)
-    entries = a.tocoo()
-    names, of = np.unique(group, return_inverse=True)
-    small = coo_matrix((entries.data, (of[entries.row], of[entries.col])), shape=(len(names), len(names))).tocsr()
-    own, piece = small.diagonal(), connected_components(small, directed=False)[1]
-    tied = np.bincount(piece, np.asarray(small.sum(1)).ravel()) > 1e-9 * d.max()                          # to a plate; a piece that floats is held at its stiffest grain
-    hold = np.zeros(len(names))
-    for q in np.flatnonzero(~tied):
-        g = np.flatnonzero(piece == q)
-        g = g[own[g].argmax()]
-        hold[g] = max(own[g], 1e-3 * d.max())
-    small = splu((small + diags(hold)).tocsc())
-    help_ = lambda r: inverse * r + small.solve(np.bincount(of, r, len(names)))[of]
-    size = lambda q: math.sqrt(float((q * q * inverse).sum()))
-    x, first = start.copy(), size(b)
-    if first == 0.0:
-        return np.zeros_like(b), 0, 0.0
-    r = b - a @ x
-    z = help_(r)
-    p, rz, steps = z.copy(), float(r @ z), 0
-    while size(r) > residual * first and steps < most:
-        q = a @ p
-        s = rz / float(p @ q)
-        x += s * p
-        r -= s * q
-        z = help_(r)
-        rz, before = float(r @ z), rz
-        p = z + rz / before * p
-        steps += 1
-    return x, steps, size(r) / first
-
-
-def weights(open_faces, grid, boundary_um):
-    """Conductance of every open face (um): way through the voxels, and through the boundary where there is one.  A boundary that resists more than a voxel does keeps the flow from crowding at
-    the rim."""
-    out = []
-    for f, area, h in zip(open_faces, grid.face, grid.h):
-        crowded = 1.0 + (RIM ** np.minimum(f.rims, 2) - 1.0) / (1.0 + boundary_um / h)
-        out.append(area / (h / crowded + boundary_um * f.differ * f.slant))
+def to_the_edge(p, way, gap, touch_um, most):
+    """How far it is from places beside a contact, along way, to where the gap is no wider than touch_um; inf where that is farther than most.  gap(places, which of them)."""
+    out, way = np.full(len(p), np.inf), way / np.maximum(np.linalg.norm(way, axis=1), 1e-30)[:, None]
+    k = np.arange(len(p))
+    k = k[gap(p + most * way, k) <= touch_um]
+    low, high = np.zeros(len(k)), np.full(len(k), most)
+    for _ in range(5):
+        middle = 0.5 * (low + high)
+        closed = gap(p[k] + middle[:, None] * way[k], k) <= touch_um
+        low, high = np.where(closed, low, middle), np.where(closed, middle, high)
+    out[k] = 0.5 * (low + high)
     return out
-
-
-def laplace(open_faces, g, n, extra=None):
-    i, j, w = (np.concatenate(q) for q in ([f.below for f in open_faces], [f.above for f in open_faces], g))
-    d = np.bincount(i, w, n) + np.bincount(j, w, n) + (0.0 if extra is None else extra)
-    k = np.arange(n)
-    return csr_matrix(coo_matrix((np.concatenate([d, -w, -w]), (np.concatenate([k, i, j]), np.concatenate([k, j, i]))), shape=(n, n)))
 
 
 def pieces(i, j, n):
     return connected_components(coo_matrix((np.ones(len(i), np.int8), (i, j)), shape=(n, n)), directed=False)[1]
 
 
-def live(net):
-    """Voxels from which there is a way to the floor and to the lid."""
-    piece = pieces(np.concatenate([f.below for f in net.faces]), np.concatenate([f.above for f in net.faces]), len(net.grain))
-    return np.isin(piece, np.intersect1d(piece[net.floor], piece[net.lid]))
+# ---------------------------------------------------------------------------
+# 1. Planes in squares and voxels, and the field at the edge of a contact
+# ---------------------------------------------------------------------------
+
+def part_of_square(e, normal, h):
+    """Part of the side of a voxel (sides h [2]) in which e + normal . u is below 0, u from its middle."""
+    (a, b), t = np.moveaxis(np.maximum(np.abs(normal), TILT) * h, -1, 0), np.abs(e)
+    most, least = 0.5 * (a + b), 0.5 * np.abs(a - b)
+    away = np.where(t >= most, 0.0, np.where(t <= least, 0.5 - t / np.maximum(a, b), (most - t) ** 2 / (2.0 * a * b)))
+    return np.where(e > 0.0, away, 1.0 - away)
 
 
-def through(net, grid, boundary_um=0.0):
-    """z: what flows from the floor (1) to the lid (0), as a part of what the full box would carry.  net: only voxels that lie on a way."""
-    n, half, g = len(net.grain), grid.face[2] / (0.5 * grid.h[2]), weights(net.faces, grid, boundary_um)
-    floor, lid = np.bincount(net.floor, minlength=n) * half, np.bincount(net.lid, minlength=n) * half
-    phi, steps, residual, matrix = 1.0 - (net.layer + 0.5) / grid.n[2], 0, RESIDUAL, laplace(net.faces, g, n, floor + lid)
+def in_a_voxel(e, normal, h):
+    """(part of a voxel in which e + normal . x is below 0, x from its middle; area of the plane inside the voxel).  e is a distance, normal has length 1."""
+    m = np.maximum(np.abs(normal), TILT) * h
+    a, total = -np.asarray(e, float) + 0.5 * m.sum(-1), m.sum(-1)
+    over = lambda q, k: np.maximum(q, 0.0) ** k
+    one, two = [a - m[..., k] for k in range(3)], [a - total + m[..., k] for k in range(3)]
+    by = lambda k: over(a, k) - sum(over(q, k) for q in one) + sum(over(q, k) for q in two) - over(a - total, k)
+    return np.clip(by(3) / (6.0 * m.prod(-1)), 0.0, 1.0), np.maximum(by(2) / (2.0 * m.prod(-1)), 0.0) * math.prod(h)
+
+
+def beside_an_edge(out, up):
+    """What the touching part of a voxel lets through per difference of the two potentials in its middle, in voxel sides: the middle lies out (0 to 1/2) beyond the edge of the contact and up from its
+    plane, the voxel is touched from there on.  Field sqrt(r) sin(angle / 2) on one side of the plane, the same with the other sign on the other."""
+    r = np.maximum(np.hypot(out, up), 1e-9)
+    return np.sqrt(np.maximum(0.5 - out, 0.0)) / (2.0 * np.sqrt(r) * np.sqrt(np.maximum(0.5 * (1.0 + out / r), 1e-12)))
+
+
+# ---------------------------------------------------------------------------
+# 2. The grains in the voxels
+# ---------------------------------------------------------------------------
+
+def reached(skins, grid, carrier, touch_um):
+    """One line for every grain in every voxel into which it may reach, in the order of the voxels: voxel, grain, signed distance of the middle from its surface (-inf: far inside), direction outwards.  Of the other
+    kind of grain only the voxels near its surface."""
+    half, lines = 0.5 * float(np.linalg.norm(grid.h)), []
+    for g, s in enumerate(skins):
+        reach = s.far + half + touch_um
+        low, high = np.floor((s.centre - reach - grid.from_um) / grid.h).astype(int), np.ceil((s.centre + reach - grid.from_um) / grid.h).astype(int)
+        low[2], high[2] = max(low[2], 0), min(high[2], grid.n[2])
+        at = np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(low, high)], indexing="ij"), -1).reshape(-1, 3)
+        p = grid.middles(at)
+        r, least = np.linalg.norm(p - s.centre, axis=1), float(np.linalg.norm(s.place - s.centre, axis=1).min())
+        shell = r > least - 2.0 * half                                                       # the others lie farther inside than any face of theirs reaches out
+        keep = r <= reach if carrier[g] else (r <= reach) & shell
+        at, p, shell = at[keep], p[keep], shell[keep]
+        d, out = np.full(len(p), -np.inf), np.zeros((len(p), 3), np.float32)
+        if shell.any():
+            d[shell], out[shell] = near(s, p[shell])
+        keep = d < half + touch_um
+        at = at[keep]
+        lines.append((np.ravel_multi_index((at[:, 0] % grid.n[0], at[:, 1] % grid.n[1], at[:, 2]), grid.n), np.full(len(at), g, np.int32), d[keep], out[keep]))
+    voxel, grain, d, out = (np.concatenate(q) for q in zip(*lines))
+    order = np.argsort(voxel, kind="stable")
+    return voxel[order], grain[order], d[order], out[order]
+
+
+def between_two(i, j, voxel, d, out):
+    """Whether the plane between two grains is theirs alone: at its place nearest to the middle of the voxel no third grain lies deeper than they do."""
+    alone, most = np.ones(len(i), bool), int(np.bincount(np.cumsum(np.diff(voxel, prepend=-1) != 0)).max()) if len(voxel) else 0
+    with np.errstate(invalid="ignore"):
+        off, half, way = 0.5 * (d[i] - d[j]), 0.5 * (d[i] + d[j]), out[i] - out[j]
+        way = way / np.maximum(np.linalg.norm(way, axis=1), 1e-30)[:, None]
+        for step in range(1 - most, most):
+            k = np.clip(i + step, 0, len(voxel) - 1)
+            other = (k == i + step) & (voxel[k] == voxel[i]) & (k != i) & (k != j)
+            alone &= ~other | (d[k] - off * (way * out[k]).sum(1) >= half - 1e-9)
+    return alone
+
+
+class Net:
+    """The unknowns of one kind of carrier (one line of reached() each) and what joins them: faces per axis (line below, line above, part of the face inside the grain), meet (two grains that touch at the middle
+    of a voxel: lines, area of the contact in it), edge (beside a contact: lines, touching area, what the field at the edge lets through), floor and lid (lines, um)."""
+
+    def __init__(self, skins, grid, carrier, touch_um):
+        self.grid = grid
+        voxel, grain, d, out = reached(skins, grid, carrier, touch_um)
+        mine, h = carrier[grain], grid.h
+        e, plane, shared = d.copy(), out.copy(), np.zeros(len(d), bool)                       # the end of a grain: its surface, or the middle between it and one that it touches
+        side, meet, edge = float(h.mean()), [], []
+        for k in range(1, len(skins)):
+            i = np.flatnonzero(voxel[k:] == voxel[:-k])
+            if not len(i):
+                break
+            j = i + k
+            some = mine[i] | mine[j]
+            i, j = i[some], j[some]
+            gap, both = d[i] + d[j], mine[i] & mine[j]
+            touch = gap <= np.where(both, touch_um, 0.0)
+            for a, b in ((i[touch], j[touch]), (j[touch], i[touch])):
+                with np.errstate(invalid="ignore"):
+                    middle = np.nan_to_num(0.5 * (d[a] - d[b]), nan=0.0, posinf=np.inf, neginf=-np.inf)
+                m = ~shared[a] | (middle > e[a])
+                a, b, middle = a[m], b[m], middle[m]
+                q = out[a] - out[b]
+                e[a], plane[a], shared[a] = middle, q / np.maximum(np.linalg.norm(q, axis=1), 1e-30)[:, None], True
+            m = touch & both
+            meet.append((i[m], j[m]))
+            m = both & ~touch & np.isfinite(gap)
+            i, j, gap = i[m], j[m], gap[m]
+            m = gap - touch_um < 0.5 * side * np.linalg.norm(out[i] + out[j], axis=1)            # between convex surfaces the gap closes later than its slope says, not sooner
+            edge.append((i[m], j[m]))
+        self.grain, self.layer = grain, voxel % grid.n[2]
+        finite = np.isfinite(e)
+        self.full, area = np.ones(len(e)), np.zeros(len(e))
+        self.full[finite], area[finite] = in_a_voxel(e[finite], plane[finite], h)
+        self.full[~mine] = 0.0
+        i, j = (np.concatenate([q[k] for q in meet]) if meet else np.zeros(0, int) for k in (0, 1))
+        self.meet = i, j, area[i] * between_two(i, j, voxel, d, out)
+        i, j = (np.concatenate([q[k] for q in edge]) if edge else np.zeros(0, int) for k in (0, 1))
+        place = grid.middles(np.column_stack(np.unravel_index(voxel[i], grid.n)))
+        beyond = to_the_edge(place, -(out[i] + out[j]), lambda q, k: from_grains(skins, grain[i[k]], q, grid) + from_grains(skins, grain[j[k]], q, grid), touch_um, 0.5 * side) / side
+        m = np.isfinite(beyond)
+        i, j, beyond = i[m], j[m], beyond[m]
+        middle = 0.5 * (d[i] - d[j])
+        turned = out[i] - out[j]
+        turned /= np.maximum(np.linalg.norm(turned, axis=1), 1e-30)[:, None]
+        self.edge = i, j, (0.5 - beyond) * in_a_voxel(middle, turned, h)[1] * between_two(i, j, voxel, d, out), side * beside_an_edge(beyond, np.abs(middle) / side)
+        self.faces = self._faces(voxel, grain, e, plane, finite, mine)
+        self.floor, self.lid = (self._plate(s, voxel, grain, d, out, mine, skins, touch_um) for s in (0, 1))
+
+    def _faces(self, voxel, grain, e, plane, finite, mine):
+        n, h, faces, own = self.grid.n, self.grid.h, [], np.flatnonzero(mine)
+        many = math.prod(n)
+        key = grain[own].astype(np.int64) * many + voxel[own]
+        order = np.argsort(key, kind="stable")
+        key, lines = key[order], own[order]
+        for axis, step in enumerate((n[1] * n[2], n[2], 1)):
+            place = (voxel[lines] // step) % n[axis]
+            last = place == n[axis] - 1
+            want = key + np.where(last, step * (1 - n[axis]), step)
+            at = np.minimum(np.searchsorted(key, want), len(key) - 1)
+            hit = key[at] == want
+            if axis == 2:
+                hit &= ~last
+            i, j = lines[hit], lines[at[hit]]
+            u, v = (q for q in range(3) if q != axis)
+            fi, fj = finite[i].astype(float), finite[j].astype(float)
+            by = fi + fj
+            cut = by > 0
+            part = np.ones(len(i))
+            i_, j_, fi, fj, by = i[cut], j[cut], fi[cut], fj[cut], by[cut]
+            # the plane at the middle of the face, as each of its two voxels sees it
+            low, high = (np.where(f > 0, np.where(f > 0, e[q], 0.0) + s * 0.5 * h[axis] * plane[q, axis], 0.0) for f, q, s in ((fi, i_, 1.0), (fj, j_, -1.0)))
+            normal = (plane[i_] * fi[:, None] + plane[j_] * fj[:, None]) / by[:, None]
+            part[cut] = part_of_square((low + high) / by, normal[:, [u, v]], h[[u, v]])
+            m = part > LEAST
+            faces.append((i[m], j[m], part[m]))
+        return faces
+
+    def _plate(self, wall, voxel, grain, d, out, mine, skins, touch_um):
+        """(lines, um) of what touches the floor (0) or the lid (1)."""
+        h, z = self.grid.h, self.grid.from_um[2] + wall * self.grid.size[2]
+        i, side = np.flatnonzero(mine & (self.layer == wall * (self.grid.n[2] - 1))), float(h[:2].mean())
+        p = self.grid.middles(np.column_stack(np.unravel_index(voxel[i], self.grid.n)))
+        p[:, 2] = z
+        off, slope = np.full(len(i), -np.inf), np.zeros((len(i), 3))
+        for g in np.unique(grain[i]):
+            m = np.flatnonzero((grain[i] == g) & np.isfinite(d[i]))
+            if len(m):
+                off[m], slope[m] = near(skins[g], skins[g].centre + A.folded(p[m] - skins[g].centre, self.grid.size[:2]))
+        slope[:, 2] = 0.0
+        let = (off <= touch_um).astype(float)                                                # the face touches; or, half a voxel from the middle, what the field at the edge lets through
+        k = np.flatnonzero((off > touch_um) & (off - touch_um < 0.5 * side * np.linalg.norm(slope, axis=1)))
+        beyond = to_the_edge(p[k], -slope[k], lambda q, m: from_grains(skins, grain[i[k[m]]], q, self.grid), touch_um, 0.5 * side) / side
+        m = np.isfinite(beyond)
+        let[k[m]] = beside_an_edge(beyond[m], 0.5)
+        return i[let > 0.0], let[let > 0.0] * self.grid.face[2] / (0.5 * h[2])
+
+    def system(self, boundary_um=0.0):
+        """The equations: with a boundary that resists nothing the unknowns of two grains that meet in a voxel are one."""
+        n, h, (a, b, area), (c, d, some, through_) = len(self.grain), self.grid.h, self.meet, self.edge
+        if boundary_um > 0.0:
+            number, join = np.arange(n), [(a, b, area / boundary_um), (c, d, some * through_ / np.maximum(some + boundary_um * through_, 1e-30))]
+        else:
+            number, join = pieces(a, b, n), [(c, d, through_)]
+        edges = [(i, j, part * self.grid.face[k] / h[k], np.full(len(i), k, np.int8)) for k, (i, j, part) in enumerate(self.faces)] + [(i, j, w, np.full(len(i), 3, np.int8)) for i, j, w in join]
+        i, j, w, axis = (np.concatenate(q) for q in zip(*edges))
+        i, j = number[i], number[j]
+        m = (i != j) & (w > 1e-9 * h.min())
+        s, many = System(), int(number.max()) + 1 if n else 0
+        s.grid, s.i, s.j, s.w, s.axis = self.grid, i[m], j[m], w[m], axis[m]
+        s.floor, s.lid = (np.bincount(number[q], g, many) for q, g in (self.floor, self.lid))
+        s.grain, s.layer = np.zeros(many, int), np.zeros(many, int)
+        s.grain[number], s.layer[number], s.full = self.grain, self.layer, np.bincount(number, self.full, many)
+        return s.only((np.bincount(s.i, minlength=many) + np.bincount(s.j, minlength=many) > 0) | (s.floor + s.lid > 0))
+
+
+class System:
+    """grain, layer, volume part of every unknown; joints (i, j, conductance in um, axis of the face or 3); what holds the unknowns to floor and lid (um)."""
+
+    def only(self, m):
+        out, new = System(), np.cumsum(m) - 1
+        e = m[self.i] & m[self.j]
+        out.grid, out.i, out.j, out.w, out.axis = self.grid, new[self.i[e]], new[self.j[e]], self.w[e], self.axis[e]
+        out.grain, out.layer, out.full, out.floor, out.lid = (q[m] for q in (self.grain, self.layer, self.full, self.floor, self.lid))
+        return out
+
+    def way(self):
+        """Unknowns from which there is a way to the floor and to the lid."""
+        piece = pieces(self.i, self.j, len(self.grain))
+        return np.isin(piece, np.intersect1d(piece[self.floor > 0], piece[self.lid > 0]))
+
+    def between(self, low, high):
+        """The layers from low to high (without high), held where the planes below and above them cut the carrier."""
+        out, z = System(), self.axis == 2
+        out.__dict__.update(self.__dict__)
+        n, down, up = len(self.grain), z & (self.layer[self.j] == low) & (self.layer[self.i] == low - 1), z & (self.layer[self.i] == high - 1) & (self.layer[self.j] == high)
+        out.floor, out.lid = np.bincount(self.j[down], 2.0 * self.w[down], n), np.bincount(self.i[up], 2.0 * self.w[up], n)
+        out = out.only((self.layer >= low) & (self.layer < high))
+        out.layer = out.layer - low
+        return out
+
+
+# ---------------------------------------------------------------------------
+# 3. The flow
+# ---------------------------------------------------------------------------
+
+class Search:
+    """The equations of a net of joints, some unknowns held (held: um to a given potential), solved by conjugate gradients with the help of the diagonal and of a small system in which every grain is
+    one unknown (what resists are the necks between them).  In a piece that nothing holds the potential is open by a constant."""
+
+    def __init__(self, i, j, w, held, grain):
+        n = len(held)
+        self.d = np.bincount(i, w, n) + np.bincount(j, w, n) + held
+        k = np.arange(n)
+        self.a = csr_matrix(coo_matrix((np.concatenate([self.d, -w, -w]), (np.concatenate([k, i, j]), np.concatenate([k, j, i]))), shape=(n, n)))
+        self.inverse = np.divide(1.0, self.d, out=np.zeros(n), where=self.d > 0)
+        self.piece = pieces(i, j, n)
+        self.many, self.loose = np.bincount(self.piece), np.bincount(self.piece, held) == 0.0
+        # the small system, from what joins different grains and what holds them: summed over all voxels of a grain the rest would leave its rounding, and that must not look like a hold
+        names, self.of = np.unique(grain, return_inverse=True)
+        m, x = len(names), self.of[i] != self.of[j]
+        a, b, g, hold = self.of[i][x], self.of[j][x], w[x], np.bincount(self.of, held, len(names))
+        own, piece = np.bincount(a, g, m) + np.bincount(b, g, m) + hold, pieces(a, b, m)
+        for q in np.flatnonzero(np.bincount(piece, hold) == 0.0):                              # held at its stiffest grain
+            at = np.flatnonzero(piece == q)
+            at = at[own[at].argmax()]
+            hold[at] = max(own[at], 1e-3 * self.d.max())
+        own, k = np.bincount(a, g, m) + np.bincount(b, g, m) + hold, np.arange(m)
+        self.small = splu(coo_matrix((np.concatenate([own, -g, -g]), (np.concatenate([k, a, b]), np.concatenate([k, b, a]))), shape=(m, m)).tocsc())
+
+    def even(self, r):
+        """In a loose piece as much has to come in as goes out."""
+        return r - np.where(self.loose, np.bincount(self.piece, r) / self.many, 0.0)[self.piece] if self.loose.any() else r
+
+    def size(self, r):
+        return math.sqrt(float((r * r * self.inverse).sum()))
+
+    def solve(self, b, start, residual):
+        """(x, steps); refuses an answer that is none."""
+        b = self.even(b)
+        x, first, steps = start.copy(), self.size(b), 0
+        if first == 0.0:
+            return np.zeros_like(b), 0
+        help_ = lambda r: self.inverse * r + self.small.solve(np.bincount(self.of, r, self.small.shape[0]))[self.of]
+        r = self.even(b - self.a @ x)
+        z = help_(r)
+        p, rz = z.copy(), float(r @ z)
+        while self.size(r) > residual * first and steps < MOST:
+            q = self.a @ p
+            s = rz / float(p @ q)
+            if not (math.isfinite(s) and s > 0.0):
+                break
+            x += s * p
+            r -= s * q
+            steps += 1
+            if steps % 50 == 0:
+                r = self.even(r)
+            z = help_(r)
+            rz, before = float(r @ z), rz
+            p = z + rz / before * p
+        left = self.size(self.even(b - self.a @ x)) / first
+        if not left <= 10.0 * residual:
+            raise RuntimeError(f"NOT_READ: {left:.1e} left after {steps} steps")
+        return x, steps
+
+
+def through(s, layers):
+    """z: what flows from the floor (1) to the lid (0), as a part of what the full box of so many layers would carry.  s: only unknowns that lie on a way."""
+    search, phi, steps, residual = Search(s.i, s.j, s.w, s.floor + s.lid, s.grain), 1.0 - (s.layer + 0.5) / layers, 0, RESIDUAL
     while True:
-        phi, more, left = solved(matrix, floor, phi, residual, net.grain)
+        phi, more = search.solve(s.floor, phi, residual)
         steps += more
-        into, out = float((floor * (1.0 - phi)).sum()), float((lid * phi).sum())
-        flow = float((floor * (1.0 - phi) ** 2 + lid * phi ** 2).sum()) + sum(float((w * (phi[f.below] - phi[f.above]) ** 2).sum()) for f, w in zip(net.faces, g))
+        into, out = float((s.floor * (1.0 - phi)).sum()), float((s.lid * phi).sum())
+        flow = float((s.floor * (1.0 - phi) ** 2 + s.lid * phi ** 2).sum()) + float((s.w * (phi[s.i] - phi[s.j]) ** 2).sum())
         if max(abs(into - flow), abs(out - flow)) <= FLOW * flow:
             break
-        if residual < 1e-13:
-            raise RuntimeError(f"NOT_READ: {into:.6g} flows in, {out:.6g} out, {flow:.6g} is burnt ({steps} steps, {left:.1e} left)")
+        if residual < 1e-12:
+            raise RuntimeError(f"NOT_READ: {into:.6g} flows in, {out:.6g} out, {flow:.6g} is burnt ({steps} steps)")
         residual *= 1e-2
-    f, many = flow / (grid.size[0] * grid.size[1] / grid.size[2]), np.bincount(net.layer, minlength=grid.n[2])
-    mean, at = np.bincount(net.layer, phi, grid.n[2]) / np.maximum(many, 1), (np.arange(grid.n[2]) + 0.5) / grid.n[2]
-    fall = float(np.interp(BAND[0], at[many > 0], mean[many > 0]) - np.interp(BAND[1], at[many > 0], mean[many > 0]))
-    return dict(f=f, f_inner=f * (BAND[1] - BAND[0]) / fall if fall > 0 else None, steps=steps, unknowns=n, level=[float(q) if k else None for q, k in zip(mean, many)])
+    g = s.grid
+    f, many = flow / (g.size[0] * g.size[1] / (layers * g.h[2])), np.bincount(s.layer, s.full, layers)
+    there, at = many > 0, (np.arange(layers) + 0.5) / layers
+    mean = np.bincount(s.layer, s.full * phi, layers) / np.where(there, many, 1.0)
+    fall = float(np.interp(BAND[0], at[there], mean[there]) - np.interp(BAND[1], at[there], mean[there]))
+    return dict(f=f, f_inner=f * (BAND[1] - BAND[0]) / fall if fall > 0 else None, steps=steps, unknowns=len(phi), level=[float(q) if k else None for q, k in zip(mean, there)])
 
 
-def inside(net, grid, boundary_um=0.0, band=BAND):
-    """(z between two cuts through the bed, volume part of the carrier there)"""
-    low, high = (int(round(q * grid.n[2])) for q in band)
-    m = (net.layer >= low) & (net.layer < high)
-    cut, less = net.only(m), Grid((grid.size[0], grid.size[1]), 0.0, (high - low) * grid.h[2], 1.0)
-    less.n = (grid.n[0], grid.n[1], high - low)
-    less.h, less.face = grid.h, grid.face
-    cut.layer = cut.layer - low
-    cut.floor, cut.lid = np.flatnonzero(cut.layer == 0), np.flatnonzero(cut.layer == high - low - 1)
-    way, part = live(cut), len(cut.layer) / math.prod(less.n)
-    return (through(cut.only(way), less, boundary_um)["f"] if way.any() else 0.0), part
+def across(s, layers):
+    """through(), or nothing where nothing leads across."""
+    way = s.way()
+    return through(s.only(way), layers) if way.any() else dict(f=0.0, f_inner=0.0, steps=0, unknowns=0, level=None)
 
 
-def along(axis, net, grid, boundary_um=0.0):
+def along(axis, s):
     """x or y: the mean flow for a mean fall of 1 per um in a box that repeats, as a part of what the full box would carry."""
-    n, g = len(net.grain), weights(net.faces, grid, boundary_um)
+    n, drop = len(s.grain), np.where(s.axis == axis, s.grid.h[axis], 0.0)
     if not n:
         return dict(f=0.0, steps=0, unknowns=0)
-    i, j, w, h = net.faces[axis].below, net.faces[axis].above, g[axis], grid.h[axis]
-    b = np.bincount(j, w * h, n) - np.bincount(i, w * h, n)                                        # the mean fall drives h per face from i to j
-    psi, steps, left = solved(laplace(net.faces, g, n), b, np.zeros(n), RESIDUAL, net.grain)
-    if left > 10 * RESIDUAL:
-        raise RuntimeError(f"NOT_READ: {left:.1e} left after {steps} steps")
-    return dict(f=max(0.0, float((w * (psi[i] - psi[j] + h) * h).sum())) / math.prod(grid.size), steps=steps, unknowns=n)
+    b = np.bincount(s.j, s.w * drop, n) - np.bincount(s.i, s.w * drop, n)                        # the mean fall drives h per face from i to j
+    psi, steps = Search(s.i, s.j, s.w, np.zeros(n), s.grain).solve(b, np.zeros(n), RESIDUAL)
+    fall = psi[s.i] - psi[s.j] + drop
+    flow, burnt, most = float((s.w * fall * drop).sum()), float((s.w * fall ** 2).sum()), float((s.w * drop ** 2).sum())
+    if abs(flow - burnt) > FLOW * max(burnt, FLOW * most):
+        raise RuntimeError(f"NOT_READ: {flow:.6g} flows, {burnt:.6g} is burnt ({steps} steps)")
+    return dict(f=max(0.0, flow) / math.prod(s.grid.size), steps=steps, unknowns=n)
 
 
 def network(contacts, carrier):
@@ -293,46 +421,47 @@ def network(contacts, carrier):
     way = np.isin(piece, np.intersect1d(piece[to[:, 0] > 0], piece[to[:, 1] > 0]))
     if not way.any():
         return None
-    new, m = np.cumsum(way) - 1, way[i]
-    k = laplace([Faces(new[i[m]], new[j[m]])], [g[m]], int(way.sum()), to[way].sum(1))
-    phi = np.atleast_1d(spsolve(k.tocsc(), to[way, 0]))
+    new, m, many = np.cumsum(way) - 1, way[i], int(way.sum())
+    i, j, g, k = new[i[m]], new[j[m]], g[m], np.arange(many)
+    d = np.bincount(i, g, many) + np.bincount(j, g, many) + to[way].sum(1)
+    phi = np.atleast_1d(spsolve(coo_matrix((np.concatenate([d, -g, -g]), (np.concatenate([k, i, j]), np.concatenate([k, j, i]))), shape=(many, many)).tocsc(), to[way, 0]))
     return float((to[way, 0] * (1.0 - phi)).sum())
 
 
-def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um, lid_um, voxel=VOXEL, touch=TOUCH, boundaries_um=(0.0,), carriers=("SE", "AM"), axes="z", contacts=None):
-    """The bed as scripts/suyoung_3d_contact_area.read takes it (floor and lid are needed here).  contacts: its answer, for the network beside it."""
+def read(points_um, body, is_am, made, radius_um, sides_um, cell_um, floor_um, lid_um, voxel=VOXEL, touch=TOUCH, boundaries_um=(0.0,), carriers=("SE", "AM"), axes="z", contacts=None, stray=A.STRAY):
+    """The bed as scripts/suyoung_3d_contact_area.read takes it (floor and lid are needed here; stray as there).  contacts: its answer, for the network beside it."""
     points, body, is_am = np.asarray(points_um, float), np.asarray(body), np.asarray(is_am, bool)
     if not (points.shape == np.shape(made) == (len(body), 3) and np.isfinite(points).all() and np.array_equal(np.unique(body), np.arange(len(is_am))) and (np.diff(body) >= 0).all() and lid_um > floor_um):
         raise ValueError("NOT_READ: places, grains and directions do not belong together, or a place is no number")
-    skins, left_behind = A.surfaces(points, body, np.asarray(made, float), sides_um, cell_um)
-    grid = Grid(sides_um, floor_um, lid_um, voxel * cell_um)
-    label, touch_um, box = filled(skins, grid), touch * cell_um, sides_um[0] * sides_um[1] * (lid_um - floor_um)
-    volume = np.array([q.volume for q in skins])
-    out = dict(label=LABEL, physics_result=False, voxels=list(grid.n), voxel_um=grid.h.tolist(), touch_cells=touch, cell_um=float(cell_um), left_behind=left_behind, solid_part=float(volume.sum() / box), solid_part_of_voxels=float((label >= 0).mean()), carriers={})
+    skins, left_behind = A.surfaces(points, body, np.asarray(made, float), sides_um, cell_um, stray)
+    grid, touch_um, box = Grid(sides_um, floor_um, lid_um, voxel * cell_um), touch * cell_um, sides_um[0] * sides_um[1] * (lid_um - floor_um)
+    volume, layers = np.array([q.volume for q in skins]), grid.n[2]
+    low, high = (int(round(q * layers)) for q in BAND)
+    out = dict(label=LABEL, physics_result=False, voxels=list(grid.n), voxel_um=grid.h.tolist(), touch_cells=touch, cell_um=float(cell_um), left_behind=left_behind, solid_part=float(volume.sum() / box), carriers={})
     for kind in carriers:
         carrier = is_am == (kind == "AM")
-        part, voxels = float(volume[carrier].sum() / box), np.append(carrier, False)[label]
-        q = dict(part=part, part_of_voxels=float(voxels.mean()), answers=[])
+        part = float(volume[carrier].sum() / box)
+        q = dict(part=part, answers=[])
         if carrier.any():
-            floor, lid = (plate(label, carrier, skins, grid, sides_um, touch_um, w) for w in (0, 1))
-            three = with_rims(neighbours(label, carrier, skins, grid, sides_um, touch_um), label.shape)
-            q["faces_shut"], net = sum(int((~f.open).sum()) for f in three), joined(three, label, floor, lid)
-            way = live(net)
-            q["connected"], ways = float(way.sum() / max(1, voxels.sum())), net.only(way)
+            net = Net(skins, grid, carrier, touch_um)
+            q["part_of_voxels"], q["part_inside"] = float(net.full.sum() / math.prod(grid.n)), float(net.full[(net.layer >= low) & (net.layer < high)].sum() / (grid.n[0] * grid.n[1] * (high - low)))
             for boundary in boundaries_um:
-                a = dict(boundary_um=float(boundary))
+                s, a = net.system(boundary), dict(boundary_um=float(boundary))
+                q.setdefault("connected", float(s.full[s.way()].sum() / max(s.full.sum(), 1e-300)))
                 for axis in axes:
-                    if axis != "z":
-                        s = along(AXES.index(axis), net, grid, boundary)
-                    elif way.any():
-                        s = through(ways, grid, boundary)
-                        a["f_z_inner"], a["level_z"] = s["f_inner"], s["level"]
-                    else:
-                        s = dict(f=0.0, steps=0, unknowns=0)
-                        a["f_z_inner"], a["level_z"] = 0.0, None
-                    a[f"f_{axis}"], a[f"steps_{axis}"], a[f"unknowns_{axis}"] = s["f"], s["steps"], s["unknowns"]
+                    try:
+                        got = along(AXES.index(axis), s) if axis != "z" else across(s, layers)
+                    except RuntimeError as why:
+                        got = dict(f=None, f_inner=None, level=None, steps=None, unknowns=None)
+                        a.setdefault("not_read", {})[axis] = str(why)
+                    a[f"f_{axis}"], a[f"steps_{axis}"], a[f"unknowns_{axis}"] = got["f"], got["steps"], got["unknowns"]
                     if axis == "z":
-                        a["f_z_inside"], q["part_inside"] = inside(net, grid, boundary)
+                        a["f_z_inner"], a["level_z"] = got["f_inner"], got["level"]
+                        try:
+                            a["f_z_inside"] = across(s.between(low, high), high - low)["f"]
+                        except RuntimeError as why:
+                            a["f_z_inside"] = None
+                            a.setdefault("not_read", {})["z_inside"] = str(why)
                     for k in (axis, "z_inner") if axis == "z" else (axis,):
                         a[f"tortuosity_{k}"] = part / a[f"f_{k}"] if (a[f"f_{k}"] or 0.0) > 1e-9 else None
                 q["answers"].append(a)
@@ -347,6 +476,8 @@ def resistance(reading, kind, low_um, high_um, k=0):
     """What the bed resists between two heights above its floor (1 / um; times the conductivity of the grains it is a resistance), from the fall of the mean potential of the carrier; inf if
     nothing flows.  Parts of a bed that were pressed on their own are put in series with it, each read away from the ends it was cut at: f = sum of heights / (area x sum of these)."""
     a, (nx, ny, nz), (hx, hy, hz) = reading["carriers"][kind]["answers"][k], reading["voxels"], reading["voxel_um"]
+    if a["f_z"] is None:
+        raise ValueError("NOT_READ: " + a["not_read"]["z"])
     if not a["f_z"]:
         return math.inf
     there = [(q, v) for q, v in enumerate(a["level_z"]) if v is not None]
