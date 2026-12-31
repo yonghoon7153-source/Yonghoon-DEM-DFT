@@ -1,0 +1,178 @@
+state,quantity,unit,value,condition,kind,source,note
+LEC model,1H OCH2,ppm,3.70,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+LEC model,1H CH3,ppm,1.04,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+SEC model,1H OCH2,ppm,3.65,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+SEC model,1H CH3,ppm,1.02,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.0 Hz
+PEC model,1H OCH2,ppm,3.62,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+PEC model,1H CH3,ppm,1.00,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+LCSEC-1 model,1H CH2-OCO2M,ppm,3.74,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.4 Hz
+LCSEC-2 model,1H CH2-OCO2M,ppm,3.76,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.4 Hz
+LCPEC-1 model,1H CH2-OCO2M,ppm,3.72,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.4 Hz
+LCPEC-2 model,1H CH2-OCO2M,ppm,3.72,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.4 Hz
+O1 model,1H CH2-OCO2 (ethylene),ppm,4.29,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,s
+O1 model,1H OCH2 (ethyl),ppm,4.14,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+O1 model,1H CH3,ppm,1.22,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+O2 model,1H CH2-OCO2 (ethylene),ppm,4.23-4.16,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O2 model,1H OCH2 (ethyl),ppm,4.12,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.0 Hz
+O2 model,1H CH2-O (ether next),ppm,3.67-3.62,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O2 model,1H CH3,ppm,1.21,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+O3 model,1H CH2-OCO2 (ethylene),ppm,4.22-4.15,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O3 model,1H OCH2 (ethyl),ppm,4.12,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+O3 model,1H CH2-O (ether next),ppm,3.64-3.58,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O3 model,1H CH2-O (inner),ppm,3.54,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,s
+O3 model,1H CH3,ppm,1.21,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+O4 model,1H CH2-OCO2 (ethylene),ppm,4.21-4.15,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O4 model,1H OCH2 (ethyl),ppm,4.12,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+O4 model,1H CH2-O (ether next),ppm,3.65-3.58,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O4 model,1H CH2-O (inner),ppm,3.53,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,s
+O4 model,1H CH3,ppm,1.21,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+O5 model,1H CH2-OCO2 (ethylene),ppm,4.23-4.16,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O5 model,1H OCH2 (ethyl),ppm,4.12,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,q · J 7.1 Hz
+O5 model,1H CH2-O (ether next),ppm,3.66-3.59,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,m
+O5 model,1H CH2-O (inner),ppm,3.53,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,s
+O5 model,1H CH2-O (inner),ppm,3.52,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,s
+O5 model,1H CH3,ppm,1.21,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.4,t · J 7.1 Hz
+THF,1H OCH2,ppm,3.65-3.57,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,m
+THF,1H CH2,ppm,1.80-1.74,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,m
+DEG,1H OH,ppm,4.56,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.4 Hz
+DEG,1H HOCH2,ppm,3.50,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,"dd · J 10.4, 5.1 Hz"
+DEG,1H CH2O,ppm,3.42,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.2 Hz
+EE,1H OH,ppm,4.57,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.5 Hz
+EE,1H HOCH2,ppm,3.48,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,"dd · J 10.8, 5.4 Hz"
+EE,1H CH2O,ppm,3.46-3.39,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,m
+EE,1H CH2O,ppm,3.37,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 5.2 Hz
+EE,1H CH3,ppm,1.10,DMSO-d6 · 25 C · 400 MHz · TMS 0 ppm · 32 scans,인쇄,SI p.5,t · J 7.0 Hz
+Na SEI (SEC),1H OCH2,ppm,3.70,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,q
+Na SEI (SEC),1H CH3,ppm,1.05,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,t
+Na SEI (LCSEC),1H CH2-OCO2M,ppm,3.80,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,t
+K SEI (PEC),1H OCH2,ppm,3.63,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,q
+K SEI (PEC),1H CH3,ppm,1.01,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,t
+K SEI (LCPEC),1H CH2-OCO2M,ppm,3.74,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,t
+Na and K SEI (On),1H OCH2 (ethyl),ppm,4.12,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,q · 원문은 ~4.12
+Na and K SEI (On),1H CH3,ppm,1.22,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,t
+Na and K SEI (O1),1H CH2-OCO2 (ethylene),ppm,4.29,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,s
+Na and K SEI (On>=2),1H CH2-OCO2 (ethylene),ppm,4.23-4.15,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,m
+Na and K SEI (On>=2),1H CH2-O (ether next),ppm,3.67-3.58,DMSO-d6 로 뽑은 액 · 128 scans · 온도와 기준은 모델의 것만 적힘,인쇄,p.2,m
+HOCH2CH2OCO2M,1H OH,ppm,~5.01,Na · K SEI 에 없다고 든 자리,인쇄,p.2,t
+HOCH2CH2OCO2M,1H HOCH2,ppm,~3.44,Na · K SEI 에 없다고 든 자리,인쇄,p.2,t
+Na SEI,1H SEC OCH2 line 1,ppm,3.725,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H SEC OCH2 line 2,ppm,3.708,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H SEC OCH2 line 3,ppm,3.690,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H SEC OCH2 line 4,ppm,3.672,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H SEC CH3 line 1,ppm,1.065,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H SEC CH3 line 2,ppm,1.048,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H SEC CH3 line 3,ppm,1.030,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H LCSEC line 1,ppm,3.816,그림의 선 하나,판독,그림 1c,3.791 에 어깨 · 3.764 에 낮은 넷째 선 · figure-read ≈ ±0.002
+Na SEI,1H LCSEC line 2,ppm,3.798,그림의 선 하나,판독,그림 1c,3.791 에 어깨 · 3.764 에 낮은 넷째 선 · figure-read ≈ ±0.002
+Na SEI,1H LCSEC line 3,ppm,3.780,그림의 선 하나,판독,그림 1c,3.791 에 어깨 · 3.764 에 낮은 넷째 선 · figure-read ≈ ±0.002
+Na SEI,1H LCSEC 곁의 어깨,ppm,3.791,그림의 선 하나,판독,그림 1c,봉우리가 아니라 비탈의 꺾임 · figure-read ≈ ±0.002
+Na SEI,1H LCSEC 곁의 낮은 넷째 선,ppm,3.764,그림의 선 하나,판독,그림 1c,어깨와의 사이 ≈ 10.8 Hz (±1) · figure-read ≈ ±0.002
+Na SEI,1H O1 + EC (J_CH2) line 1,ppm,4.310,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H O1 + EC (J_CH2) line 2,ppm,4.288,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H O1 + EC (J_CH2) line 3,ppm,4.271,그림의 선 하나,판독,그림 1c,figure-read ≈ ±0.002
+Na SEI,1H 이름표 없는 봉우리 line 1,ppm,4.233,그림의 선 하나,판독,그림 1c,만든 On (그림 1a) 에 없는 선 · 저자의 On>=2 범위 4.23-4.15 안 · figure-read ≈ ±0.002
+Na SEI,1H 이름표 없는 봉우리 line 2,ppm,4.217,그림의 선 하나,판독,그림 1c,만든 On (그림 1a) 에 없는 선 · 저자의 On>=2 범위 4.23-4.15 안 · figure-read ≈ ±0.002
+K SEI,1H PEC OCH2 line 1,ppm,3.657,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H PEC OCH2 line 2,ppm,3.640,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H PEC OCH2 line 3,ppm,3.622,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H PEC OCH2 line 4,ppm,3.605,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H PEC CH3 line 1,ppm,1.027,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H PEC CH3 line 2,ppm,1.010,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H PEC CH3 line 3,ppm,0.992,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H LCPEC line 1,ppm,3.756,그림의 선 하나,판독,그림 1d,3.731 에 어깨 · 3.704 에 낮은 선 · figure-read ≈ ±0.002
+K SEI,1H LCPEC line 2,ppm,3.739,그림의 선 하나,판독,그림 1d,3.731 에 어깨 · 3.704 에 낮은 선 · figure-read ≈ ±0.002
+K SEI,1H LCPEC line 3,ppm,3.720,그림의 선 하나,판독,그림 1d,3.731 에 어깨 · 3.704 에 낮은 선 · figure-read ≈ ±0.002
+K SEI,1H LCPEC 곁의 어깨,ppm,3.731,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H LCPEC 곁의 낮은 선,ppm,3.704,그림의 선 하나,판독,그림 1d,어깨와의 사이 ≈ 10.8 Hz (±1) · figure-read ≈ ±0.002
+K SEI,1H O1 + EC (J_CH2) line 1,ppm,4.308,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H O1 + EC (J_CH2) line 2,ppm,4.286,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H O1 + EC (J_CH2) line 3,ppm,4.269,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H 이름표 없는 봉우리 line 1,ppm,4.229,그림의 선 하나,판독,그림 1d,만든 On (그림 1a) 에 없는 선 · 저자의 On>=2 범위 4.23-4.15 안 · figure-read ≈ ±0.002
+K SEI,1H 이름표 없는 봉우리 line 2,ppm,4.213,그림의 선 하나,판독,그림 1d,만든 On (그림 1a) 에 없는 선 · 저자의 On>=2 범위 4.23-4.15 안 · figure-read ≈ ±0.002
+K SEI,1H Ethanol CH3 line 1,ppm,1.077,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H Ethanol CH3 line 2,ppm,1.059,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+K SEI,1H Ethanol CH3 line 3,ppm,1.042,그림의 선 하나,판독,그림 1d,figure-read ≈ ±0.002
+Li SEI,1H LEMC OH line 1,ppm,5.020,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEMC OH line 2,ppm,5.007,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEMC OH line 3,ppm,4.994,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEMC CH2-OCO2Li line 1,ppm,3.714,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEMC CH2-OCO2Li line 2,ppm,3.700,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEMC CH2-OCO2Li line 3,ppm,3.687,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEDC line 1,ppm,3.674,그림의 선 하나,판독,그림 1e,LEC 의 선 하나가 겹침 · figure-read ≈ ±0.002
+Li SEI,1H LEC OCH2 (보이는 선) line 1,ppm,3.658,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEC OCH2 (보이는 선) line 2,ppm,3.640,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H LEC CH3 line 1,ppm,1.045,그림의 선 하나,판독,그림 1e,첫 선은 Ethanol 과 겹침 · figure-read ≈ ±0.002
+Li SEI,1H LEC CH3 line 2,ppm,1.027,그림의 선 하나,판독,그림 1e,첫 선은 Ethanol 과 겹침 · figure-read ≈ ±0.002
+Li SEI,1H LEC CH3 line 3,ppm,1.010,그림의 선 하나,판독,그림 1e,첫 선은 Ethanol 과 겹침 · figure-read ≈ ±0.002
+Li SEI,1H EC (J_CH2) line 1,ppm,4.308,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H EC (J_CH2) line 2,ppm,4.288,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H EC (J_CH2) line 3,ppm,4.269,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H EG line 1,ppm,3.388,그림의 선 하나,판독,그림 1e,figure-read ≈ ±0.002
+Li SEI,1H 이름표 없는 봉우리 line 1,ppm,3.785,그림의 선 하나,판독,그림 1e,셋째는 둘로 갈라져 보임 · figure-read ≈ ±0.002
+Li SEI,1H 이름표 없는 봉우리 line 2,ppm,3.767,그림의 선 하나,판독,그림 1e,셋째는 둘로 갈라져 보임 · figure-read ≈ ±0.002
+Li SEI,1H 이름표 없는 봉우리 line 3,ppm,3.749,그림의 선 하나,판독,그림 1e,셋째는 둘로 갈라져 보임 · figure-read ≈ ±0.002
+Li SEI,1H 이름표 없는 봉우리 line 4,ppm,3.737,그림의 선 하나,판독,그림 1e,셋째는 둘로 갈라져 보임 · figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC OCH2 line 1,ppm,3.677,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC OCH2 line 2,ppm,3.659,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC OCH2 line 3,ppm,3.642,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC OCH2 line 4,ppm,3.624,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC CH3 line 1,ppm,1.035,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC CH3 line 2,ppm,1.017,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H LEC CH3 line 3,ppm,1.000,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtOLi,1H O1 line 1,ppm,4.289,그림의 선 하나,판독,그림 2a,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H SEC OCH2 (보이는 선) line 1,ppm,3.694,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H SEC OCH2 (보이는 선) line 2,ppm,3.677,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H SEC OCH2 (보이는 선) line 3,ppm,3.659,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H SEC CH3 line 1,ppm,1.046,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H SEC CH3 line 2,ppm,1.028,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H SEC CH3 line 3,ppm,1.010,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H O1 line 1,ppm,4.292,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtONa,1H On>=3 line 1,ppm,3.546,그림의 선 하나,판독,그림 2b,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H PEC OCH2 (보이는 선) line 1,ppm,3.628,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H PEC OCH2 (보이는 선) line 2,ppm,3.610,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H PEC CH3 line 1,ppm,1.019,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H PEC CH3 line 2,ppm,1.001,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H PEC CH3 line 3,ppm,0.983,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H O1 line 1,ppm,4.288,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H On>=3 line 1,ppm,3.541,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H On>=5 line 1,ppm,3.505,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H 이름표 없는 봉우리 line 1,ppm,3.762,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H 이름표 없는 봉우리 line 2,ppm,3.749,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H 이름표 없는 봉우리 line 3,ppm,3.737,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H 이름표 없는 봉우리 line 4,ppm,3.722,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+EC/DEC + EtOK,1H 이름표 없는 봉우리 line 5,ppm,3.708,그림의 선 하나,판독,그림 2c,figure-read ≈ ±0.002
+LCSEC-2 model,1H CH2-OCO2M line 1,ppm,3.777,그림의 선 하나,판독,그림 1b,그림 1b 에 그려진 것은 자리로 보아 LCSEC-2 · figure-read ≈ ±0.002
+LCSEC-2 model,1H CH2-OCO2M line 2,ppm,3.764,그림의 선 하나,판독,그림 1b,그림 1b 에 그려진 것은 자리로 보아 LCSEC-2 · figure-read ≈ ±0.002
+LCSEC-2 model,1H CH2-OCO2M line 3,ppm,3.750,그림의 선 하나,판독,그림 1b,그림 1b 에 그려진 것은 자리로 보아 LCSEC-2 · figure-read ≈ ±0.002
+LCPEC model,1H CH2-OCO2M line 1,ppm,3.734,그림의 선 하나,판독,그림 1b,figure-read ≈ ±0.002
+LCPEC model,1H CH2-OCO2M line 2,ppm,3.720,그림의 선 하나,판독,그림 1b,figure-read ≈ ±0.002
+LCPEC model,1H CH2-OCO2M line 3,ppm,3.707,그림의 선 하나,판독,그림 1b,figure-read ≈ ±0.002
+MEC models,1H DMSO 잔류선,ppm,2.51,그림 S2 a-c,판독,그림 S2,figure-read ≈ ±0.01
+Na SEI · SEC OCH2,줄 사이 간격,Hz,7.1,선 자리의 차 × 400 MHz,판독,그림 1c,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+Na SEI · LCSEC,줄 사이 간격,Hz,7.1 · 7.2,선 자리의 차 × 400 MHz,판독,그림 1c,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+K SEI · PEC OCH2,줄 사이 간격,Hz,7.0,선 자리의 차 × 400 MHz,판독,그림 1d,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+K SEI · LCPEC,줄 사이 간격,Hz,7.1 · 7.6,선 자리의 차 × 400 MHz,판독,그림 1d,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+Li SEI · LEMC,줄 사이 간격,Hz,5.2 · 5.4,선 자리의 차 × 400 MHz,판독,그림 1e,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+LCSEC-2 model,줄 사이 간격,Hz,5.4 · 5.5,선 자리의 차 × 400 MHz,판독,그림 1b,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+LCPEC model,줄 사이 간격,Hz,5.4 · 5.4,선 자리의 차 × 400 MHz,판독,그림 1b,figure-read ≈ ±0.4 · 인쇄된 모델의 J 는 SEC 7.1 · LCMEC 5.4
+EC,탄소 전하 C1 (C=O),원문에 단위 없음,2.03,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+EC,탄소 전하 C2 · C3 (CH2),원문에 단위 없음,-0.07,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+DEC,탄소 전하 C1 · C5 (CH3),원문에 단위 없음,-0.31,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+DEC,탄소 전하 C2 · C4 (OCH2),원문에 단위 없음,0.13,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+DEC,탄소 전하 C3 (C=O),원문에 단위 없음,1.71,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+O1,탄소 전하 C1 · C8 (CH3),원문에 단위 없음,-0.28,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+O1,탄소 전하 C2 · C7 (OCH2 ethyl),원문에 단위 없음,0.15,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+O1,탄소 전하 C3 · C6 (C=O),원문에 단위 없음,1.56,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+O1,탄소 전하 C4 · C5 (OCH2 ethylene),원문에 단위 없음,0.23,GPAW · B3LYP · PAW · 450 eV · 25 Å 상자 · 분자 하나 · 전하를 나눈 법 미기재,인쇄,표 1 · SI p.6,
+0.8 M KPF6 EC/DEC + K 금속,분자량 (GC-CI-MS),원문에 단위 없음,206,재인용 (참고 17),인쇄,p.2,O1 과 맞음
+0.8 M KPF6 EC/DEC + K 금속,분자량 (GC-CI-MS),원문에 단위 없음,250,재인용 (참고 17),인쇄,p.2,O2 와 맞음
+0.8 M KPF6 EC/DEC + K 금속,분자량 (GC-CI-MS),원문에 단위 없음,294,재인용 (참고 17),인쇄,p.2,O3 와 맞음
+Li (graphite),첫 방전,mAh/g,267,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1a,figure-read ≈ ±2
+Li (graphite),충전 1-10회 범위,mAh/g,229-262,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1a,figure-read ≈ ±2
+Na (soft carbon),첫 방전,mAh/g,139,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1b,figure-read ≈ ±2
+Na (soft carbon),첫 충전,mAh/g,120,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1b,figure-read ≈ ±2
+Na (soft carbon),충전 2-10회 범위,mAh/g,43-51,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1b,figure-read ≈ ±2
+K (graphite),첫 방전,mAh/g,163,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1c,figure-read ≈ ±2
+K (graphite),첫 충전,mAh/g,97,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1c,figure-read ≈ ±2
+K (graphite),둘째 충전,mAh/g,56,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1c,figure-read ≈ ±2
+K (graphite),뒤쪽 충전 (가장 낮은 것들),mAh/g,1-3,0.5 mA · 0.01-2 V · 알칼리 금속 상대 두 극,판독,그림 S1c,figure-read ≈ ±2
