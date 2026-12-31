@@ -7,10 +7,10 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 715건)
+- 2026-12-31 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-31 · `kb/projects/sib_dft_mlip_track_2026_12_30.md` — SIB 트랙 허브 — 소듐 이온전지 음극의 SEI 를 다루는 DFT · MLIP 계산 (1저자 = 진홍) · 첫 카드 (환원 차례) 초안 · 승인 대기 (12-30 밤) · 받을…
 - 2026-12-31 · `kb/projects/sib_reduction_ibb_line_2026_12_31.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계의 나머지 종을 ibb 의 CPU 에서 나눠 도는 줄 · 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 ·…
 - 2026-12-31 · `kb/projects/sib_reduction_line_2026_12_30.md` — SIB — 카보네이트와 염이 깨지는 차례: 1 단계 (작은 분자 덩어리) 를 kgy 에서 도는 줄 · 카드 승인 전 — 승인되기 전에는 이 줄이 스스로 시작을 거부한다 ·…
-- 2026-12-30 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-30 · `kb/reviews/agy_HB_reply_cascade_metal_site_gauge_2026_12_30.md` — agy (⚑보조) HB 회신 — 도펀트 금속의 자리의 눈금 (fc73cc0ab) — NO-GO · P0 셋 (늘어난 Li₇PS₆ 의 진동 · 부분합 A 는 상한이 아니다 · 격자 모형 B 기각) · P1 다섯 · P2 셋 · Q1–Q7 · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/agy_HC_reply_li2s_cathode_doping_stage2_2026_12_30.md` — agy (⚑보조) HC 회신 — Li₂S 양극 도핑 2 단계의 규칙 (623032829) — NO-GO · P0 다섯 (큰 셀의 배치 · 정전기 · 열쇠의 뜻 · R6 의 셀 · 동점 자르기) · P1 다섯 · P2 셋 · Q1–Q10 · 수령 2026-12-30 10:23 (사용자가 붙여 넣음 · 증거 Z…
 - 2026-12-30 · `kb/reviews/agy_HD_reply_zn_binder_cluster_rules_2026_12_30.md` — agy (⚑보조) HD 회신 — Zn–I₂ 분리막 바인더의 규칙 (b97844783) — NO-GO · P0 아홉 (사슬 길이 규칙 · 못 잰 폭 · 수가 아닌 값 · 떨어짐의 까닭 · 6 단계의 밀어냄 …) · P1 여섯 · P2 셋 · 첫 물 떼기는 C (여기서 멈춤) · 수령 2026-12-30 17:00 (사용자가 붙여 넣음 · 증거 Z…
@@ -221,7 +221,7 @@
 
 ## reviews/ (495)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
-- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-30 · 자동생성)
+- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-31 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
 - `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …)
 - `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수)  (2026-12-01 · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…)
