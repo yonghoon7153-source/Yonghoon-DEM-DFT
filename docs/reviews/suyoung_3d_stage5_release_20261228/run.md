@@ -2,7 +2,7 @@
 
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `docs/reviews/suyoung_3d_stage5_release_20261228/registration_draft.md`.  **단계 ④ 가 끝나고 1저자가 GO 한 뒤에 낸다.**
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
-> 지문 (저장소 이름을 채우기 전) — `block5r.txt` md5 `109be31e3fd8d05498f66759b8089d04` · `plan.json` sha256 `b624b73d45d8b302bea7cef89e3ed27ba9cf8bd0709253ce9d33bf31c954c283` · 코드를 받는 커밋 `9caf12756d23ac3e9568b842ab0d31147e09bd7b`
+> 지문 (저장소 이름을 채우기 전) — `block5r.txt` md5 `cc0a73aab1636ac8816a809c370c3bff` · `plan.json` sha256 `81d131d6a86cc2f838eb5e352362a69fa2c90feb5a8e796bbf595052abd413f2` · 코드를 받는 커밋 `dd720e4623ed383dbeb0d2a6ad77f4fa7951b73b`
 
 1. 블록을 통째로 붙인다 (둘째 줄에 저장소 이름).  붙이면 점검만 한다 → **✅ 점검 모두 통과**.  점검은 단계 ③ · ④ 의 폴더에 시작할 상태가 다 있는지도 본다 (⛔ 이면 그 줄이 까닭이다).
 2. 낸다: `bash ~/suyoung3d_stage5_release_20261231/s5r_tool.sh start` (카드 하나) 또는 `… start 2` (둘).

@@ -21,11 +21,11 @@ CPU_EACH=20
 QOS_GPU_MAX=5
 TIME_S=86400
 DISK_GB=60
-SAID='단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 50 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 열일곱'
+SAID='단계 ③ · ④ 에서 300 MPa 로 누른 침대에서 압력을 뺀다 (100 · 50 · 30 · 10 · 3 MPa 에서 쉬고 → 뚜껑이 떨어질 때까지).  새로 누르지 않는다 · 옛 폴더는 읽기만 한다 · 런 스물하나'
 END_ON_PAPER='2027-01-02 00:00:00 +0900'
-COMMIT=9caf12756d23ac3e9568b842ab0d31147e09bd7b
+COMMIT=dd720e4623ed383dbeb0d2a6ad77f4fa7951b73b
 CODE_TGZ=stage5r_code.tgz
-CODE_TGZ_SHA256=b6a6c41a0b161a2a558f1dba6ac63d8f8456273bf448c2863a366b61a686ce8e
+CODE_TGZ_SHA256=0e1b1f78a0036dcd9a73cca6f39ee5018125115815e45a535a349caad3e84806
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
 BAD=0
 ok(){ echo "  ✅ $*"; }
@@ -44,7 +44,7 @@ c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a  scripts/suyoun
 e66f5a450fdc173200d895ed5867770f9ee3569655b95728639c96b0eb2fba98  scripts/suyoung_3d_release_dev.py
 c62233bf6b7598ab52c960e2d3daa156a5c554fa7786c93a616772a956a4cc88  scripts/suyoung_3d_contact_area.py
 87a9f79e2061552b12e8e7f7ef3043c4857ba8c4a6c2eccba4ea1d6c8e20c42f  scripts/suyoung_3d_transport.py
-f587b8087af452a8e93e1456f95021480f21a2e67b101147339afb575d5183b1  scripts/suyoung_3d_stage5_release_run.py
+e43c3c9325d7d2371d6ab20ebdb1d0199eb7558a47c0c55de357d28312c81fb0  scripts/suyoung_3d_stage5_release_run.py
 fbc51d8ebd40019f7e28478d69c7f58ac208ab4297b41ce36667cd726f33d461  scripts/test_suyoung_3d_release_dev.py
 eec76be33936901eed43e8869ceea96ef236d670e98ea77aaf4cc1efffd1999b  docs/data/suyoung_3d_release_dev_20261231/on_card.py
 CODE_PINS
@@ -324,7 +324,7 @@ cat > "$S5R_DIR/plan.json" <<'S5R_PLAN_JSON_END'
  "lost_share": 0.03,
  "cut_um": 2.0,
  "disk_gb": 20,
- "code": {"commit": "9caf12756d23ac3e9568b842ab0d31147e09bd7b", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_shear_dev.py": "c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a", "scripts/suyoung_3d_release_dev.py": "e66f5a450fdc173200d895ed5867770f9ee3569655b95728639c96b0eb2fba98", "scripts/suyoung_3d_contact_area.py": "c62233bf6b7598ab52c960e2d3daa156a5c554fa7786c93a616772a956a4cc88", "scripts/suyoung_3d_transport.py": "87a9f79e2061552b12e8e7f7ef3043c4857ba8c4a6c2eccba4ea1d6c8e20c42f", "scripts/suyoung_3d_stage5_release_run.py": "f587b8087af452a8e93e1456f95021480f21a2e67b101147339afb575d5183b1", "scripts/test_suyoung_3d_release_dev.py": "fbc51d8ebd40019f7e28478d69c7f58ac208ab4297b41ce36667cd726f33d461", "docs/data/suyoung_3d_release_dev_20261231/on_card.py": "eec76be33936901eed43e8869ceea96ef236d670e98ea77aaf4cc1efffd1999b"}},
+ "code": {"commit": "dd720e4623ed383dbeb0d2a6ad77f4fa7951b73b", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_shear_dev.py": "c770ac6322f979f8ae964f727310c3debf0da67ee54c5d3ca6bfce5504aff78a", "scripts/suyoung_3d_release_dev.py": "e66f5a450fdc173200d895ed5867770f9ee3569655b95728639c96b0eb2fba98", "scripts/suyoung_3d_contact_area.py": "c62233bf6b7598ab52c960e2d3daa156a5c554fa7786c93a616772a956a4cc88", "scripts/suyoung_3d_transport.py": "87a9f79e2061552b12e8e7f7ef3043c4857ba8c4a6c2eccba4ea1d6c8e20c42f", "scripts/suyoung_3d_stage5_release_run.py": "e43c3c9325d7d2371d6ab20ebdb1d0199eb7558a47c0c55de357d28312c81fb0", "scripts/test_suyoung_3d_release_dev.py": "fbc51d8ebd40019f7e28478d69c7f58ac208ab4297b41ce36667cd726f33d461", "docs/data/suyoung_3d_release_dev_20261231/on_card.py": "eec76be33936901eed43e8869ceea96ef236d670e98ea77aaf4cc1efffd1999b"}},
  "pool_gb": 21,
  "state_every_steps": 10000,
  "list_fraction": 0.7,
@@ -349,6 +349,10 @@ cat > "$S5R_DIR/plan.json" <<'S5R_PLAN_JSON_END'
    {"run": "am_s202_c8_none", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.05},
    {"run": "am_s202_c8_se", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "se", "slower": 1, "damp": 0.05},
    {"run": "am_s202_c8_never", "from": [4, "s202_c8"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "never", "slower": 1, "damp": 0.05},
+   {"run": "am_s202_c8_mu00_se", "from": [4, "s202_c8_mu00"], "expect": {"pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.556, "shift": [0.0, 0.0], "lid": "main"}, "arm": "se", "slower": 1, "damp": 0.05},
+   {"run": "am_s202_c8_am025_se", "from": [4, "s202_c8_am025"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "se", "slower": 1, "damp": 0.05},
+   {"run": "am_s202_c8_mu00_none", "from": [4, "s202_c8_mu00"], "expect": {"pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.556, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.05},
+   {"run": "am_s202_c8_am025_none", "from": [4, "s202_c8_am025"], "expect": {"pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.426, "shift": [0.0, 0.0], "lid": "main"}, "arm": "none", "slower": 1, "damp": 0.05},
    {"run": "se_p2_none", "from": [3, "confirm_p2"], "expect": {"pack": "p2", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "none", "slower": 1, "damp": 0.05},
    {"run": "se_p2_never", "from": [3, "confirm_p2"], "expect": {"pack": "p2", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "never", "slower": 1, "damp": 0.05},
    {"run": "se_p3_none", "from": [3, "confirm_p3"], "expect": {"pack": "p3", "cells": 12, "mu": 0.5, "sy": 0.426}, "arm": "none", "slower": 1, "damp": 0.05},
@@ -362,8 +366,8 @@ cat > "$S5R_DIR/plan.json" <<'S5R_PLAN_JSON_END'
  }
 }
 S5R_PLAN_JSON_END
-S5R_SUMS='f63a99334afb00431354531cd72b4264  s5r_tool.sh
+S5R_SUMS='13d5df82646e75e0dd6e568d2f882ad2  s5r_tool.sh
 343900d2ecff0d57f2d419c45270377c  s5r_job.sh
 0e4e55bbf665e02f6d16b605912ce0e9  s3_run.py
-0d37f30f60800173c7852c095add8b32  plan.json'
+b393d5ce240c25f034843f50e11f1e6a  plan.json'
 if (cd "$S5R_DIR" && printf '%s\n' "$S5R_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S5R_REPO" > "$S5R_DIR/code_source.txt"; bash "$S5R_DIR/s5r_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi
