@@ -1,0 +1,21 @@
+{
+ "pid": 529188,
+ "start": 383505013,
+ "started": "12-30 20:11:00",
+ "t0": 1798629060.30138,
+ "budget": 10,
+ "cores": 10,
+ "seal": "eaefcb26b6283a6fbe456bbe3cd87b108b842f189bc99f32bb505a45c7302f89",
+ "tool_sha256": "552d9f23a1632d5c2bc38e2565c43219b5c1ac7912d2dc1ba1f1bc5ba7d0122b",
+ "todo": [
+  "i3_paa2r_h"
+ ],
+ "cap_h": null,
+ "species": "i3_paa2r_h",
+ "job": null,
+ "job_sid": null,
+ "job_start": null,
+ "job_t0": 1798655939.5983152,
+ "np": 10,
+ "maxcore_mb": 2500
+}
