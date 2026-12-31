@@ -1,3 +1,4 @@
+# 첫 번 (시험을 채우기 전)
 잡힘     두 실행                        0 s  red_job.py --selftest · ⛔ ⛔음성: 실행이 둘 (앞의 것이 중간에 끊겼어도)
 잡힘     끝 뒤의 셈                      0 s  red_job.py --selftest · IndexError: list index out of range
 잡힘     덜 풀린 꼬리표                   31 s  run_test.py hurt · ⛔ 증거 · SCF 가 덜 풀렸다는 꼬리표
@@ -67,3 +68,111 @@
 잡힘     못 읽은 밀기 (거짓)               26 s  run_test.py hurt · ⛔ 밀기 · 이온이 떨어져 나감 → 잇는지 모른다 (그 고비를 빼지도, 넘기지도 않는다)
 잡힘     닫힌 쪽 하나                    26 s  run_test.py hurt · ⛔ 밀기 · 둘 다 열린 꼴로 감 → 잇지 않는다: 그 고비를 빼고 다음 고비를 밀라고 한다
 ⛔ 안 잡힘 끊긴 결합의 이름                  73 s  
+⛔ 안 잡힘 이성질체의 확인                   70 s  
+잡힘     못 낸 시작                      1 s  red_read.py --selftest · ⛔ 못 낸 시작은 모자란 것이 아니라 '남아 있을 수 있는 것' 이다
+잡힘     덜 끝난 구조                     1 s  red_read.py --selftest · ⛔ 아직 안 끝난 시작이 있으면 고르지 않는다
+잡힘     옮겨 앉은 후보                    1 s  red_read.py --selftest · ⛔ 고르기: 한 방법에서만 전자가 옮겨 앉으면 그 방법만 다음 것으로 간다
+잡힘     둘째 후보                       1 s  red_read.py --selftest · ⛔ 고르기: 가장 낮은 것과 1 kcal/mol 안의 둘째까지만 본다 · 그 한 점이 없으면 아직 고르지 않는다
+잡힘     이어받아 다시                     1 s  red_read.py --selftest · ⛔ 온전한 기저에서 전자가 옮겨 앉으면 궤도를 이어받아 다시 내라고 한다
+잡힘     기저를 바꾸면 다시 고른다              1 s  red_read.py --selftest · ⛔ 온전한 기저로 판정하면 가장 낮은 고비도 그 기저에서 고른다
+잡힘     잇지 않는 고비                    1 s  red_read.py --selftest · ⛔ 잇지 않는 고비는 빼고 다음으로 낮은 것을 고른다 · 그 결합은 못 찾은 것이 된다
+잡힘     모르는 후보                      1 s  red_read.py --selftest · ⛔ 고르기: 가장 낮은 것과 1 kcal/mol 안의 둘째까지만 본다 · 그 한 점이 없으면 아직 고르지 않는다
+잡힘     모르는 결합                      1 s  red_read.py --selftest · ⛔ ⛔음성: 가장 낮은 고비의 한 점이 '기술' 이면 더 높은 고비로 넘어가지 않는다
+잡힘     두 방법의 기저                    1 s  red_read.py --selftest · ⛔ 바깥 함수의 몫은 두 방법에서 다 본다
+잡힘     받기 전이 없음                    1 s  red_read.py --selftest · ⛔ 닫힌 꼴을 못 찾았으면 그렇다고 적는다 (저절로 끊긴다고 하지 않는다)
+⛔ 안 잡힘 고비가 없음                     66 s  
+⛔ 안 잡힘 후보가 다 옮겨 앉음                60 s  
+잡힘     유전율을 달라                    24 s  run_test.py hurt · TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'
+⛔ 안 잡힘 λ 를 달라                     58 s  
+잡힘     밀기를 달라                      0 s  red_read.py --selftest · ⛔ 아직 안 밀었으면 밀라고 하고 장벽만 막는다
+잡힘     못 읽은 밀기를 적나                 0 s  red_read.py --selftest · ⛔ 밀었는데 못 읽었으면 다시 달라고 하지 않고 사람이 볼 것으로 적는다
+잡힘     기준을 달라                     16 s  run_test.py hurt · ⛔ 밀기 · 둘 다 열린 꼴로 감 → 잇지 않는다: 그 고비를 빼고 다음 고비를 밀라고 한다
+잡힘     못 찾은 결합                     0 s  red_read.py --selftest · ⛔ 잇지 않는 고비는 빼고 다음으로 낮은 것을 고른다 · 그 결합은 못 찾은 것이 된다
+⛔ 안 잡힘 유전율의 몫                     58 s  
+⛔ 안 잡힘 방법마다의 λ                    58 s  
+잡힘     λ 가 양수                     20 s  run_test.py hurt · zn_orca.Refuse: 점수를 낼 수 없는 수다 (λ 는 양수 · 나머지는 유한한 수여야 한다)
+잡힘     못 찾은 결합의 의심                28 s  run_test.py hurt · ⛔ EC 의 쉬운 결합을 못 찾음 (고비가 아니었다) → EC 가 높다 · 낮다고 할 말만 보류
+잡힘     빠르기의 꼴                      0 s  red_read.py --selftest · ⛔ 점수: 찾은 전위에서 빠르기가 딱 k₀ 이고, 더 높으면 모자란다 (따로 푼 식)
+잡힘     음수 장벽 (점수)                  0 s  red_read.py --selftest · ⛔ 점수: 음수 장벽은 0 으로 · 길이 많거나 낮으면 높아진다
+잡힘     수가 아닌 것                     0 s  red_read.py --selftest · ZeroDivisionError: float division by zero
+잡힘     닿나                          0 s  red_read.py --selftest · ⛔ 점수: 끊기는 빠르기가 모자라면 어떤 전위에서도 닿지 않는다 (장벽이 아주 높아도 멈추지 않는다)
+잡힘     문턱의 반올림                     0 s  red_read.py --selftest · ⛔ 문턱: 0.15 와 똑같으면 (반올림으로 조금 넘어도) 가르지 못한다
+잡힘     부호 (전위)                     0 s  red_read.py --selftest · ⛔ ⛔음성: 여섯 조합 가운데 하나만 부호가 달라도 말하지 않는다
+잡힘     문턱 (전위)                     0 s  red_read.py --selftest · ⛔ 문턱: 0.15 와 똑같으면 (반올림으로 조금 넘어도) 가르지 못한다
+잡힘     의심 전위 p                     0 s  red_read.py --selftest · ⛔ 더 낮은 구조가 남아 있을 수 있으면, 그것이 뒤집을 수 있는 말만 보류다
+잡힘     의심 전위 b                     0 s  red_read.py --selftest · ⛔ 더 낮은 구조가 남아 있을 수 있으면, 그것이 뒤집을 수 있는 말만 보류다
+잡힘     의심 장벽 t                     0 s  red_read.py --selftest · ⛔ 더 낮은 구조가 남아 있을 수 있으면, 그것이 뒤집을 수 있는 말만 보류다
+잡힘     의심 장벽 b                     0 s  red_read.py --selftest · ⛔ 더 낮은 구조가 남아 있을 수 있으면, 그것이 뒤집을 수 있는 말만 보류다
+잡힘     의심 점수 t                     0 s  red_read.py --selftest · ⛔ 더 낮은 구조가 남아 있을 수 있으면, 그것이 뒤집을 수 있는 말만 보류다
+잡힘     모자란 것이 막나                   0 s  red_read.py --selftest · ⛔ 모자란 것도 그 양만 막는다
+잡힘     음수 장벽 (짝)                   0 s  red_read.py --selftest · ⛔ ⛔음성: 걸림이 없는 (음수) 장벽 둘의 앞뒤를 말하지 않는다
+잡힘     안 닿는 조합                     0 s  red_read.py --selftest · KeyError: ('v', '30', 0.5, 0.5, 1.0)
+잡힘     평균 여덟                       0 s  red_read.py --selftest · ⛔ ⛔음성: λ_밖 을 서로 다르게 준 평균이 문턱을 못 넘으면 점수를 가르지 않는다 (여덟 칸을 다 본다)
+⛔ 안 잡힘 평균의 빠르기                    57 s  
+잡힘     같은 하트리–폭                   21 s  run_test.py hurt · ⛔ 기준 계산 · 삼중 기저끼리 다름 → 확인하지 못했다
+잡힘     사중 기저                      19 s  run_test.py hurt · ⛔ 기준 계산 · 사중 기저의 하트리–폭이 다른 상태 → 확인하지 못했다
+잡힘     기준의 고비를 확인했나                0 s  red_read.py --selftest · ⛔ ⛔음성: 고비가 두 꼴을 잇는지 모르면 넘기지 않는다
+⛔ 안 잡힘 기준의 기저                     61 s  
+잡힘     T1 로 바꾸기                    0 s  red_read.py --selftest · ⛔ (T1) 로 0.05 eV 넘게 달라지면 다 (T1) 로 본다
+잡힘     여섯 짝                        0 s  red_read.py --selftest · ⛔ ⛔음성: 기준 계산 하나를 못 내면 그 짝은 모른다
+잡힘     짝의 0.10                     0 s  red_read.py --selftest · ⛔ ⛔음성: 고비 하나가 0.11 eV 어긋나면 그 방법의 고비 짝만 어긋난다
+잡힘     기준 분자가 모자람                  0 s  red_read.py --selftest · ⛔ 기준 분자: 0.08 V 까지 · 모자라거나 못 낸 시작이 있으면 모른다
+잡힘     기준 분자 0.08                  0 s  red_read.py --selftest · ⛔ 기준 분자: 0.08 V 까지 · 모자라거나 못 낸 시작이 있으면 모른다
+⛔ 안 잡힘 Li 의 고비                    61 s  
+잡힘     Li 의 의심                     0 s  red_read.py --selftest · ⛔ ⛔음성: Li⁺ 의 대조 — 못 찾은 길이 부호를 뒤집을 수 있으면 모른다
+잡힘     Li 의 부호                     0 s  red_read.py --selftest · ⛔ Li⁺ 의 대조: 부호만 본다
+잡힘     막는 양                        0 s  red_read.py --selftest · IndexError: list index out of range
+잡힘     Li 대조가 막나                  33 s  run_test.py hurt · ⛔ ⛔ Li⁺ 의 대조에서 EC 의 쉬운 결합을 못 찾음 → 넘기지 않는다
+잡힘     점수를 말하나                    42 s  run_test.py read · ⛔ 화면: 개정 1 의 두 문장만 나오고, 점수의 앞뒤와 숫자는 안 나온다
+잡힘     낮은 쪽을 말하나                  42 s  run_test.py read · ⛔ 화면: 개정 1 의 두 문장만 나오고, 점수의 앞뒤와 숫자는 안 나온다
+잡힘     맨 분자를 기다리나                 43 s  run_test.py read · ⛔ 진짜 세트 둘: 카보네이트마다 다른 결합에는 고비의 시작이 다 하나는 있다 · 아직 안 끝났으면 목록을 짓지 않는다
+잡힘     다 붙이나                       0 s  red_read.py --selftest · ⛔ 목록: 새 후보에는 필요해질 한 점을 한 번에 다 붙인다
+잡힘     기준은 맨 뒤                    41 s  run_test.py read · ⛔ 목록: 기준 계산은 맨 뒤 · 에너지를 적지 않는다 · 판독 코드의 지문을 적는다
+잡힘     덜 끝나면 안 짓나                 28 s  run_test.py hurt · ⛔ 구조 하나가 아직 안 끝남 → 그 분자는 다 보류이고 목록도 짓지 않는다
+잡힘     원장의 수                      43 s  run_test.py read · ⛔ ⛔음성: 원장의 수가 판독기의 수와 다르거나 개정 1 이 비준되지 않았으면 읽지 않는다
+잡힘     need 의 이름                  42 s  run_test.py read · ⛔ 명령: need 는 수만 찍는다 — 어느 고비가 가장 낮은지는 --자세히 에만 있다
+잡힘     숫자를 쓸 곳                    42 s  run_test.py read · ⛔ 명령: read · ⛔음성: 숫자를 쓸 곳이 없으면 거부
+⛔ 안 잡힘 염의 곁                       56 s  
+잡힘     금속에 앉은 꼴의 값                41 s  run_test.py read · ⛔ 곁: 전자가 Na 에 앉은 꼴의 전위와 고비까지의 높이
+잡힘     끊긴 꼴의 형편                   20 s  run_test.py hurt · ⛔ 끊긴 꼴의 한 점이 없음 → 그 열만 비운다 (없는 것과 못 낸 것을 가른다)
+잡힘     방법의 자격                     21 s  run_test.py hurt · ⛔ 기준 계산이 0.10 eV 넘게 어긋남 → 뺀다 · 순서를 말하지 않는다
+잡힘     S2 를 못 본 잡                 27 s  run_test.py hurt · ⛔ <S²> 의 줄이 없으면 그 수를 센다
+잡힘     러너의 증거                     59 s  run_test.py list · ⛔ ⛔음성: 판독기와 같은 자로 증거를 본다 — 유전율이 안 먹었으면 멈춘다
+⛔ 안 잡힘 러너의 스핀                     61 s  
+잡힘     앞 궤도의 지문                   47 s  run_test.py read · ⛔ 이어받은 한 점: 앞 계산을 먼저 돌고 궤도를 물려준 뒤 지운다 · 두 영수증에 궤도 파일의 지문이 남는다 · 읽으면 판정이 그대로 선다
+잡힘     궤도를 남기나                    46 s  run_test.py read · ⛔ 이어받은 한 점: 앞 계산을 먼저 돌고 궤도를 물려준 뒤 지운다 · 두 영수증에 궤도 파일의 지문이 남는다 · 읽으면 판정이 그대로 선다
+잡힘     꼬리의 에너지                    57 s  run_test.py list · ⛔ ⛔음성: 실패한 출력의 꼬리를 보여 줄 때 에너지를 가린다
+잡힘     못 낸 것을 잇나                  57 s  run_test.py list · FileNotFoundError: [Errno 2] No such file or directory: '/tmp/sib_read_e2e_jrv3smkm/q6/END
+잡힘     승인                         46 s  run_test.py read · ⛔ ⛔음성: 원장의 수가 판독기의 수와 다르거나 개정 1 이 비준되지 않았으면 읽지 않는다
+고장 145 · 안 잡힌 것 25
+
+# 놓친 스물다섯을 잡는 시험을 더한 뒤 — 그 스물다섯과 새 규칙 (못 낸 시작을 한 번 더 낸 것) 의 셋을 다시
+잡힘     새 결합                        0 s  red_job.py --selftest · ⛔ ⛔음성: 없던 결합이 생기면 (수소가 옮겨 붙음) 다른 분자다
+잡힘     용매 절                       40 s  run_test.py hurt · ⛔ 증거 · 용매 절이 없음
+잡힘     유전율 줄                      40 s  run_test.py hurt · ⛔ 증거 · 유전율의 줄이 없음
+잡힘     원소                         45 s  run_test.py hurt · KeyError: 'na_ec__p1.v'
+잡힘     없는 잡                       42 s  run_test.py hurt · KeyError: 'na_ec'
+잡힘     이어받은 자취                    60 s  run_test.py hurt · KeyError: 'na_ec__b1.vr'
+잡힘     고비의 허수                     52 s  run_test.py hurt · ⛔ 허수가 −60 cm⁻¹ 하나뿐인 고비 → 고비로 치지 않는다 (−100 보다 작아야 한다)
+잡힘     고비의 전자                     55 s  run_test.py hurt · ⛔ 푼 고비에서 전자가 Na 에 앉음 → 탈락
+잡힘     좌표가 없음                     57 s  run_test.py hurt · KeyError: 'na_fec__t2_c1.t'
+잡힘     닫힌 쪽의 각                    26 s  run_test.py hurt · ⛔ 밀기 · 닫힌 쪽의 카보닐이 평평하다 (전자를 붙잡은 꼴이 아니다) → 잇는지 모른다
+잡힘     앞 계산의 자격                   53 s  run_test.py hurt · KeyError: 'na_ec__b1.vr'
+잡힘     앞 계산의 에너지                  51 s  run_test.py hurt · KeyError: 'na_ec__b1.vr'
+잡힘     앞 계산의 지문                   52 s  run_test.py hurt · KeyError: 'na_ec__b1.vr'
+잡힘     끊긴 결합의 이름                  25 s  run_test.py hurt · ⛔ 밀기 · 열린 쪽에서 다른 결합이 끊김 → 이 고비가 그 두 꼴을 잇지 않는다
+잡힘     이성질체의 확인                   80 s  run_test.py read · ⛔ ⛔음성: 기준 분자의 플루오린 자리가 논문의 것과 다르면 그 분자는 쓰지 않는다
+잡힘     고비가 없음                      1 s  red_read.py --selftest · ⛔ 고비를 하나도 못 찾았으면 장벽만 모자란다
+잡힘     후보가 다 옮겨 앉음                 1 s  red_read.py --selftest · ⛔ 한 방법에서 후보가 다 옮겨 앉으면 그렇게 적는다
+잡힘     λ 를 달라                      1 s  red_read.py --selftest · ⛔ λ_안 이 없으면 그것만 달라고 하고 점수만 막는다
+잡힘     유전율의 몫                      1 s  red_read.py --selftest · ⛔ 유전율 10 · 65 는 그 한 점의 차를 더한다
+잡힘     방법마다의 λ                     0 s  red_read.py --selftest · ⛔ 두 방법이 다른 구조를 고르면 λ_안 도 저마다의 것이다
+잡힘     평균의 빠르기                     1 s  red_read.py --selftest · ⛔ ⛔음성: 빠르기 1 s⁻¹ 에서는 문턱을 넘고 0.01 에서는 못 넘으면 점수를 가르지 않는다
+잡힘     기준의 기저                      1 s  red_read.py --selftest · ⛔ 기준 계산: 온전한 기저로 판정하는 분자는 바깥 함수의 몫까지 더해 견준다
+잡힘     Li 의 고비                     1 s  red_read.py --selftest · ⛔ ⛔음성: Li⁺ 의 대조 — 가장 낮은 고비가 두 꼴을 잇는지 모르면 모른다
+잡힘     염의 곁                        0 s  red_read.py --selftest · KeyError: 'na2_pf6'
+잡힘     다시 낸 시작                     1 s  red_read.py --selftest · ⛔ 못 낸 시작을 한 번 더 냈으면 앞의 실패는 지운다 · ⛔음성: 증거가 깨진 것은 다시 냈다고 지우지 않는다
+잡힘     다시 낸 시작 (증거)                0 s  red_read.py --selftest · ⛔ 못 낸 시작을 한 번 더 냈으면 앞의 실패는 지운다 · ⛔음성: 증거가 깨진 것은 다시 냈다고 지우지 않는다
+잡힘     다시 낸 것이 같은가                77 s  run_test.py read · ⛔ ⛔음성: 다른 결합의 시작을 다시 냈다고 적은 세트는 거부한다
+잡힘     러너의 스핀                     89 s  run_test.py list · ⛔ ⛔음성: 스핀 절이 없는 출력이면 멈춘다
+다시 본 것 28 · 안 잡힌 것 0
