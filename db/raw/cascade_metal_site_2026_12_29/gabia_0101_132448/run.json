@@ -1,0 +1,92 @@
+{
+ "schema": "metal_site_run/v1",
+ "inp": "bd7fb18e63f6c5d74778b44c3c2f69edc89332c945738095eac0d8fd7120cf8c",
+ "decision": "D-2026-12-29-cascade-metal-site-dft",
+ "card_sha256": "55d33af04603b555a2a0582f493d864182c6412e03176daba95a2b1cb88e1ccf",
+ "pp": {
+  "Li": {
+   "file": "li_pbe_v1.4.uspp.F.UPF",
+   "sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+   "md5": "e912e257baa3777c20ea3d68f190483c",
+   "z": 3.0
+  },
+  "S": {
+   "file": "s_pbe_v1.4.uspp.F.UPF",
+   "sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+   "md5": "88d86576ff6df21479756cfb9bdac1df",
+   "z": 6.0
+  },
+  "Cl": {
+   "file": "cl_pbe_v1.4.uspp.F.UPF",
+   "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+   "md5": "fc6f6913ecf08c9257cb748ef0700058",
+   "z": 7.0
+  },
+  "P": {
+   "file": "P.pbe-n-rrkjus_psl.1.0.0.UPF",
+   "sha256": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+   "md5": "8b930f418f0a4573dca56cd030ffe088",
+   "z": 5.0
+  },
+  "Zn": {
+   "file": "zn_pbe_v1.uspp.F.UPF",
+   "sha256": "7710c776159022cdfa14188f04942712811d9a24ad0e74db5ce7c3bdfb95dbbf",
+   "md5": "df62231357ef9e81f77b2b3087fa5675",
+   "z": 20.0
+  },
+  "Al": {
+   "file": "al_pbe_v1.uspp.F.UPF",
+   "sha256": "0fdd0d7cf85ffb2b872041de4a9626c1f70646c4b81181b7dba92beb61f5811d",
+   "md5": "0a6289f5291fc8f409219462bc851e1f",
+   "z": 3.0
+  },
+  "Ga": {
+   "file": "ga_pbe_v1.4.uspp.F.UPF",
+   "sha256": "fad177bcfecf1afc8eed2c76d4b865882da32e895874cf2156aea4ce100d33d1",
+   "md5": "ccd671392a58a050fbb373893b4fcd66",
+   "z": 19.0
+  },
+  "In": {
+   "file": "in_pbe_v1.4.uspp.F.UPF",
+   "sha256": "1d4189c96b7cdd5fc832f6d95ddd4ed8e6b3d54cd525185e18884d52a1bd391e",
+   "md5": "90777abd96fbb83f2e67db2a40c566b9",
+   "z": 13.0
+  },
+  "Y": {
+   "file": "y_pbe_v1.4.uspp.F.UPF",
+   "sha256": "b762ae484e6d84e502a025453005181d6a4512982b0f65b8ec34aa9512b9eef1",
+   "md5": "d034151ed7554c50b6e82763ed42c788",
+   "z": 11.0
+  },
+  "La": {
+   "file": "la_pbe_v1.uspp.F.UPF",
+   "sha256": "9b616892b1e73cb3a8611ee076157655fc12e4bca3c88eddef0e3fba2f97d604",
+   "md5": "5937b0c7494ba0601a847275249473aa",
+   "z": 11.0
+  },
+  "Ge": {
+   "file": "ge_pbe_v1.4.uspp.F.UPF",
+   "sha256": "1b95046ab0f3228e0404719ca66d0309af5a62313be0b22171b963566c90430b",
+   "md5": "9c9eaa91e581c3f09632fb3098b2c6b2",
+   "z": 14.0
+  }
+ },
+ "tools": [
+  {
+   "sha256": "0e1d8865ea83641788cfef73e5137d59698bcf81b626e07b5570a5e056df8839",
+   "uma": 0,
+   "dft": 0
+  },
+  {
+   "sha256": "ce8857d2d4ac6a4cd326907e050f502648c4b5bce954cda71d7f12836860bc02",
+   "uma": 0,
+   "dft": 0
+  },
+  {
+   "sha256": "705d19aa1bf3dc00234c5bcdb05d3584998ae7559d7312b6a53d828fe687f9e7",
+   "uma": 249,
+   "dft": 22
+  }
+ ],
+ "made": "2026-12-29T20:38:15+09:00"
+}
