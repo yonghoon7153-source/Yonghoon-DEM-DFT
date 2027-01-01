@@ -1,0 +1,104 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "footer": "2027-01-01 수도권 부동산 데스크 · 투자 권유가 아닙니다.",
+  "footer_size": 13,
+  "footer_rgba": [76, 82, 92, 255],
+  "bubbles": [
+    {
+      "seed": [128, 88],
+      "text": "야, 잠실 아파트\n주담대 한도가\n두 배로 늘었대!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [310, 106],
+      "text": "진짜? 정부가\n대출 규제를 확\n풀어준 거야?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [524, 92],
+      "text": "사장님, 한도 뛴\n그 잠실 단지\n어디예요?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [708, 101],
+      "text": "25억 밑으로\n내려와서 구간이\n바뀐 거예요.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [125, 499],
+      "text": "그럼 저희도 최대\n4억까지는 빌릴 수\n있겠네요?",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [312, 499],
+      "text": "원래 2억이던 게\n집값 빠져서\n올라간 거죠.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [519, 488],
+      "text": "잠깐, 그래도\n내 현금이 택도 없이\n부족하잖아!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [715, 506],
+      "text": "집값이 내렸는데\n내 계산기는 왜\n연기가 나냐…",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [125, 905],
+      "text": "결국 현금 많은\n사람들만 부담이\n줄어든 거네.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [315, 910],
+      "text": "우린 강 건너\n잠실 아파트 구경만\n실컷 하네.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [518, 896],
+      "text": "집값이 내려야\n대출을 더 준다니\n참 묘한 규칙이야.",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    },
+    {
+      "seed": [717, 904],
+      "text": "내 통장도 매일\n줄어드는데 왜\n한도는 그대로냐!",
+      "font_size": 18,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "spacing": 4
+    }
+  ]
+}

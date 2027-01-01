@@ -6,9 +6,9 @@
     "name": "양주시",
     "zone": "경기 북부",
     "sale_eok": 5.0,
-    "jeonse_eok": 3.32,
-    "jeonse_ratio": 66.4,
-    "gap_eok": 1.68,
+    "jeonse_eok": 3.31,
+    "jeonse_ratio": 66.2,
+    "gap_eok": 1.69,
     "pyeong_man": 1493,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
@@ -17,11 +17,11 @@
     ],
     "complex_min_eok": 5.4,
     "complex_max_eok": 5.4,
-    "sale_idx": 100.42,
-    "jeonse_idx": 110.26,
-    "wow_sale_pct": 0.02,
-    "wow_jeonse_pct": 0.06,
-    "m1_sale_pct": 0.01,
+    "sale_idx": 100.4,
+    "jeonse_idx": 110.42,
+    "wow_sale_pct": -0.03,
+    "wow_jeonse_pct": 0.15,
+    "m1_sale_pct": -0.02,
     "y1_sale_pct": 0.34,
     "dd_2y_pct": -1.67,
     "signal_score": 3,
@@ -43,20 +43,19 @@
     "complex_count": 1,
     "top_dong": "옥정동·덕정동",
     "top_complex": "양주 옥정 대방노블랜드",
-    "m1_jeonse_pct": 0.47,
-    "y1_jeonse_pct": 10.79,
+    "m1_jeonse_pct": 0.35,
+    "y1_jeonse_pct": 10.69,
     "highways": [
       "세종포천고속도로"
     ],
     "bridges": [],
     "beginner_tip": "옥정신도시(7호선 연장 공사 중)와 덕정역 GTX-C 시발역 호재가 핵심입니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.06%)",
-      "단지·지역 참고 전세가율 하방 지지 (66.4%)",
+      "주간 전세 동반 강세 (+0.15%)",
+      "단지·지역 참고 전세가율 하방 지지 (66.2%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -107,10 +106,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      100.08,
       100.05,
       100.04,
       100.0,
@@ -161,10 +160,10 @@
       100.42,
       100.42,
       100.4,
-      100.42
+      100.42,
+      100.4
     ],
     "jeonse_series_52w": [
-      99.52,
       99.76,
       99.84,
       100.0,
@@ -215,7 +214,8 @@
       110.04,
       110.16,
       110.19,
-      110.26
+      110.26,
+      110.42
     ],
     "admin_dong_map": {
       "옥정2동": "옥정동·덕정동",
@@ -225,9 +225,9 @@
       {
         "name": "옥정동·덕정동",
         "sale_eok": 5.2,
-        "jeonse_eok": 3.42,
-        "jeonse_ratio": 65.8,
-        "gap_eok": 1.78,
+        "jeonse_eok": 3.41,
+        "jeonse_ratio": 65.6,
+        "gap_eok": 1.79,
         "commute": "의정부 15분 · 강남(GTX-C 예정)",
         "summary": "양주 옥정신도시 쾌적 신축 대단지",
         "complexes": [
@@ -239,20 +239,20 @@
             "year": 2021,
             "pre_completion": false,
             "sale_eok": 5.4,
-            "jeonse_eok": 3.52,
-            "jeonse_ratio": 65.2,
+            "jeonse_eok": 3.51,
+            "jeonse_ratio": 65.0,
             "station": "7호선 옥정중앙(예정)",
             "tag": "옥정 신축",
             "note": "호수공원·5억대 신도시 신축",
-            "gap_eok": 1.88
+            "gap_eok": 1.89
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8087,127.0012,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=양주시+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   },
   "4167000000": {
     "kb_code": "4167000000",
@@ -264,7 +264,7 @@
     "jeonse_eok": 2.41,
     "jeonse_ratio": 69.1,
     "gap_eok": 1.08,
-    "pyeong_man": 1042,
+    "pyeong_man": 1043,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
@@ -272,13 +272,13 @@
     ],
     "complex_min_eok": 4.19,
     "complex_max_eok": 4.19,
-    "sale_idx": 98.25,
+    "sale_idx": 98.23,
     "jeonse_idx": 100.69,
-    "wow_sale_pct": -0.03,
+    "wow_sale_pct": -0.02,
     "wow_jeonse_pct": 0.0,
-    "m1_sale_pct": -0.26,
-    "y1_sale_pct": -1.67,
-    "dd_2y_pct": -2.23,
+    "m1_sale_pct": -0.21,
+    "y1_sale_pct": -1.71,
+    "dd_2y_pct": -2.22,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "non_regulated",
@@ -299,7 +299,7 @@
     "top_dong": "교동(여주역)",
     "top_complex": "여주역 푸르지오 클라테르",
     "m1_jeonse_pct": 0.21,
-    "y1_jeonse_pct": 0.76,
+    "y1_jeonse_pct": 0.62,
     "highways": [
       "영동고속도로",
       "중부내륙고속도로"
@@ -311,7 +311,6 @@
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -362,10 +361,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      99.92,
       99.94,
       99.98,
       100.0,
@@ -416,10 +415,10 @@
       98.43,
       98.27,
       98.27,
-      98.25
+      98.25,
+      98.23
     ],
     "jeonse_series_52w": [
-      99.93,
       100.07,
       100.0,
       100.0,
@@ -470,6 +469,7 @@
       100.48,
       100.48,
       100.69,
+      100.69,
       100.69
     ],
     "admin_dong_map": {
@@ -505,8 +505,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.3024,127.6158,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=여주시+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   },
   "4182000000": {
     "kb_code": "4182000000",
@@ -529,12 +529,12 @@
     "sale_idx": 100.59,
     "jeonse_idx": 101.21,
     "wow_sale_pct": 0.0,
-    "wow_jeonse_pct": 0.1,
+    "wow_jeonse_pct": 0.0,
     "m1_sale_pct": 0.0,
-    "y1_sale_pct": 0.55,
+    "y1_sale_pct": 0.51,
     "dd_2y_pct": -0.22,
-    "signal_score": 3,
-    "signal_label": "회복·실수요",
+    "signal_score": 2,
+    "signal_label": "보합·관망",
     "reg_status": "non_regulated",
     "speculative_zone": false,
     "adjusted_zone": false,
@@ -561,12 +561,10 @@
     "bridges": [],
     "beginner_tip": "ITX 청춘 열차(가평역)와 북한강 자연환경 기반 실거주·휴양지입니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.10%)",
       "단지·지역 참고 전세가율 하방 지지 (64.7%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -617,10 +615,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      100.04,
       100.08,
       100.08,
       100.0,
@@ -671,10 +669,10 @@
       100.59,
       100.59,
       100.59,
+      100.59,
       100.59
     ],
     "jeonse_series_52w": [
-      100.06,
       100.06,
       100.06,
       100.0,
@@ -725,6 +723,7 @@
       101.1,
       101.1,
       101.1,
+      101.21,
       101.21
     ],
     "admin_dong_map": {
@@ -760,8 +759,8 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.8186,127.4503,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=가평군+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   },
   "4180000000": {
     "kb_code": "4180000000",
@@ -769,27 +768,27 @@
     "sido": "경기",
     "name": "연천군",
     "zone": "경기 북부",
-    "sale_eok": 2.8,
-    "jeonse_eok": 1.82,
-    "jeonse_ratio": 65.0,
+    "sale_eok": 2.79,
+    "jeonse_eok": 1.81,
+    "jeonse_ratio": 64.9,
     "gap_eok": 0.98,
-    "pyeong_man": 836,
+    "pyeong_man": 834,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      3.2
+      3.19
     ],
-    "complex_min_eok": 3.2,
-    "complex_max_eok": 3.2,
-    "sale_idx": 100.32,
+    "complex_min_eok": 3.19,
+    "complex_max_eok": 3.19,
+    "sale_idx": 100.05,
     "jeonse_idx": 105.27,
-    "wow_sale_pct": 0.0,
-    "wow_jeonse_pct": 0.54,
-    "m1_sale_pct": 0.0,
-    "y1_sale_pct": 0.32,
-    "dd_2y_pct": -3.95,
-    "signal_score": 2,
-    "signal_label": "보합·관망",
+    "wow_sale_pct": -0.26,
+    "wow_jeonse_pct": 0.0,
+    "m1_sale_pct": -0.26,
+    "y1_sale_pct": 0.05,
+    "dd_2y_pct": -4.2,
+    "signal_score": 1,
+    "signal_label": "조정·눌림",
     "reg_status": "non_regulated",
     "speculative_zone": false,
     "adjusted_zone": false,
@@ -807,17 +806,15 @@
     "complex_count": 1,
     "top_dong": "전곡읍",
     "top_complex": "e편한세상 연천 웰스하임",
-    "m1_jeonse_pct": 1.02,
+    "m1_jeonse_pct": 0.54,
     "y1_jeonse_pct": 5.27,
     "highways": [],
     "bridges": [],
     "beginner_tip": "1호선 전곡·연천역 개통으로 수도권 전철 직결이 완성된 경기 최북단입니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.54%)",
-      "단지·지역 참고 전세가율 하방 지지 (65.0%)"
+      "단지·지역 참고 전세가율 하방 지지 (64.9%)"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -868,10 +865,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      100.0,
       100.0,
       100.0,
       100.0,
@@ -922,10 +919,10 @@
       100.32,
       100.32,
       100.32,
-      100.32
+      100.32,
+      100.05
     ],
     "jeonse_series_52w": [
-      100.0,
       100.0,
       100.0,
       100.0,
@@ -976,6 +973,7 @@
       104.71,
       104.71,
       104.71,
+      105.27,
       105.27
     ],
     "admin_dong_map": {
@@ -984,9 +982,9 @@
     "dongs": [
       {
         "name": "전곡읍",
-        "sale_eok": 3.0,
-        "jeonse_eok": 1.92,
-        "jeonse_ratio": 64.0,
+        "sale_eok": 2.99,
+        "jeonse_eok": 1.91,
+        "jeonse_ratio": 63.9,
         "gap_eok": 1.08,
         "commute": "의정부 35분(1호선)",
         "summary": "1호선 전곡역 생활권",
@@ -998,9 +996,9 @@
             "households": 499,
             "year": 2023,
             "pre_completion": false,
-            "sale_eok": 3.2,
-            "jeonse_eok": 2.12,
-            "jeonse_ratio": 66.2,
+            "sale_eok": 3.19,
+            "jeonse_eok": 2.11,
+            "jeonse_ratio": 66.1,
             "station": "1호선 연천역 8분",
             "tag": "연천 신축",
             "note": "1호선 연장 개통 수혜 신축",
@@ -1011,7 +1009,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=38.0983,127.0248,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=연천군+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   }
 }

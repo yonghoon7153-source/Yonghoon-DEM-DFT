@@ -5,37 +5,37 @@
     "sido": "서울",
     "name": "강남구",
     "zone": "동남권",
-    "sale_eok": 28.21,
-    "jeonse_eok": 12.21,
-    "jeonse_ratio": 43.3,
-    "gap_eok": 16.0,
-    "pyeong_man": 8363,
+    "sale_eok": 28.1,
+    "jeonse_eok": 12.23,
+    "jeonse_ratio": 43.5,
+    "gap_eok": 15.87,
+    "pyeong_man": 8331,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      28.5,
-      30.19,
-      30.48,
-      30.88,
-      31.67,
-      32.17,
-      33.15,
-      33.45,
-      34.14,
-      36.12,
-      42.56,
-      46.02,
-      47.51
+      28.39,
+      30.07,
+      30.37,
+      30.76,
+      31.55,
+      32.04,
+      33.03,
+      33.32,
+      34.01,
+      35.99,
+      42.39,
+      45.84,
+      47.32
     ],
-    "complex_min_eok": 28.5,
-    "complex_max_eok": 47.51,
-    "sale_idx": 97.99,
-    "jeonse_idx": 103.4,
-    "wow_sale_pct": -0.32,
-    "wow_jeonse_pct": 0.22,
-    "m1_sale_pct": -1.03,
-    "y1_sale_pct": -1.31,
-    "dd_2y_pct": -2.67,
+    "complex_min_eok": 28.39,
+    "complex_max_eok": 47.32,
+    "sale_idx": 97.54,
+    "jeonse_idx": 103.67,
+    "wow_sale_pct": -0.46,
+    "wow_jeonse_pct": 0.26,
+    "m1_sale_pct": -1.41,
+    "y1_sale_pct": -1.96,
+    "dd_2y_pct": -3.12,
     "signal_score": 1,
     "signal_label": "조정·눌림",
     "reg_status": "regulated",
@@ -60,8 +60,8 @@
     "complex_count": 13,
     "top_dong": "압구정동",
     "top_complex": "압구정 현대(1~7차)",
-    "m1_jeonse_pct": 0.93,
-    "y1_jeonse_pct": 3.71,
+    "m1_jeonse_pct": 1.04,
+    "y1_jeonse_pct": 3.93,
     "highways": [
       "경부고속도로",
       "올림픽대로",
@@ -76,10 +76,9 @@
     ],
     "beginner_tip": "대한민국 대표 최상급지·GBD 직주근접 1번지. 압구정·대치 등 토지거래허가구역은 실거주 의무(2년)와 자금조달계획서를 반드시 확인하세요.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.22%)"
+      "주간 전세 동반 강세 (+0.26%)"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -130,10 +129,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      99.29,
       99.49,
       99.69,
       100.0,
@@ -184,10 +183,10 @@
       98.94,
       98.58,
       98.31,
-      97.99
+      97.99,
+      97.54
     ],
     "jeonse_series_52w": [
-      99.7,
       99.75,
       99.9,
       100.0,
@@ -238,7 +237,8 @@
       102.61,
       102.93,
       103.17,
-      103.4
+      103.4,
+      103.67
     ],
     "admin_dong_map": {
       "삼성1동": "삼성동",
@@ -258,10 +258,10 @@
     "dongs": [
       {
         "name": "압구정동",
-        "sale_eok": 45.53,
-        "jeonse_eok": 14.63,
-        "jeonse_ratio": 32.1,
-        "gap_eok": 30.9,
+        "sale_eok": 45.35,
+        "jeonse_eok": 14.65,
+        "jeonse_ratio": 32.3,
+        "gap_eok": 30.7,
         "commute": "강남 12분 · 광화문 25분",
         "summary": "한강변 초고가 재건축(2~5구역) 핵심축",
         "complexes": [
@@ -272,13 +272,13 @@
             "households": 2900,
             "year": 1976,
             "pre_completion": false,
-            "sale_eok": 47.51,
-            "jeonse_eok": 14.13,
-            "jeonse_ratio": 29.7,
+            "sale_eok": 47.32,
+            "jeonse_eok": 14.15,
+            "jeonse_ratio": 29.9,
             "station": "3호선 압구정역 5분",
             "tag": "초고가 재건축",
             "note": "한강변 압구정3구역 대장 재건축",
-            "gap_eok": 33.38
+            "gap_eok": 33.17
           },
           {
             "name": "압구정 신현대",
@@ -287,13 +287,13 @@
             "households": 1924,
             "year": 1982,
             "pre_completion": false,
-            "sale_eok": 46.02,
-            "jeonse_eok": 13.93,
-            "jeonse_ratio": 30.3,
+            "sale_eok": 45.84,
+            "jeonse_eok": 13.94,
+            "jeonse_ratio": 30.4,
             "station": "3호선 압구정역 3분",
             "tag": "한강·초역세권",
             "note": "압구정2구역 시공사 선정·속도 선두",
-            "gap_eok": 32.09
+            "gap_eok": 31.9
           },
           {
             "name": "압구정 한양(1~8차)",
@@ -302,22 +302,22 @@
             "households": 2246,
             "year": 1978,
             "pre_completion": false,
-            "sale_eok": 42.56,
-            "jeonse_eok": 13.12,
-            "jeonse_ratio": 30.8,
+            "sale_eok": 42.39,
+            "jeonse_eok": 13.14,
+            "jeonse_ratio": 31.0,
             "station": "수인분당 압구정로데오 4분",
             "tag": "한강변 재건축",
             "note": "갤러리아·서울숲 조망권 핵심 입지",
-            "gap_eok": 29.44
+            "gap_eok": 29.25
           }
         ]
       },
       {
         "name": "대치동",
-        "sale_eok": 32.86,
-        "jeonse_eok": 14.94,
-        "jeonse_ratio": 45.5,
-        "gap_eok": 17.92,
+        "sale_eok": 32.73,
+        "jeonse_eok": 14.95,
+        "jeonse_ratio": 45.7,
+        "gap_eok": 17.78,
         "commute": "강남 10분 · 선릉 6분",
         "summary": "대한민국 1번 학원가·학군 수요 부동의 1위",
         "complexes": [
@@ -328,13 +328,13 @@
             "households": 1608,
             "year": 2015,
             "pre_completion": false,
-            "sale_eok": 36.12,
-            "jeonse_eok": 16.65,
-            "jeonse_ratio": 46.1,
+            "sale_eok": 35.99,
+            "jeonse_eok": 16.67,
+            "jeonse_ratio": 46.3,
             "station": "3호선 대치역 6분",
             "tag": "대치 대장 신축",
             "note": "대치 학원가 도보권·압도적 선호 대단지",
-            "gap_eok": 19.47
+            "gap_eok": 19.32
           },
           {
             "name": "은마아파트",
@@ -343,13 +343,13 @@
             "households": 4424,
             "year": 1979,
             "pre_completion": false,
-            "sale_eok": 28.5,
-            "jeonse_eok": 9.29,
-            "jeonse_ratio": 32.6,
+            "sale_eok": 28.39,
+            "jeonse_eok": 9.3,
+            "jeonse_ratio": 32.8,
             "station": "3호선 대치역 3분",
             "tag": "대표 재건축",
             "note": "4,424세대 상징적 대치 재건축 단지",
-            "gap_eok": 19.21
+            "gap_eok": 19.09
           },
           {
             "name": "대치 아이파크",
@@ -358,22 +358,22 @@
             "households": 768,
             "year": 2007,
             "pre_completion": false,
-            "sale_eok": 32.17,
-            "jeonse_eok": 15.14,
-            "jeonse_ratio": 47.1,
+            "sale_eok": 32.04,
+            "jeonse_eok": 15.16,
+            "jeonse_ratio": 47.3,
             "station": "수인분당 한티역 4분",
             "tag": "학군·역세권",
             "note": "한티역·도성초·역삼중 학군 최강",
-            "gap_eok": 17.03
+            "gap_eok": 16.88
           }
         ]
       },
       {
         "name": "개포동",
-        "sale_eok": 30.68,
-        "jeonse_eok": 13.93,
-        "jeonse_ratio": 45.4,
-        "gap_eok": 16.75,
+        "sale_eok": 30.56,
+        "jeonse_eok": 13.94,
+        "jeonse_ratio": 45.6,
+        "gap_eok": 16.62,
         "commute": "강남 14분 · 수서 8분",
         "summary": "강남 최대 미니 신축 천지·대모산·양재천 숲세권",
         "complexes": [
@@ -384,13 +384,13 @@
             "households": 6702,
             "year": 2023,
             "pre_completion": false,
-            "sale_eok": 33.15,
-            "jeonse_eok": 15.14,
-            "jeonse_ratio": 45.7,
+            "sale_eok": 33.03,
+            "jeonse_eok": 15.16,
+            "jeonse_ratio": 45.9,
             "station": "수인분당 구룡역 6분",
             "tag": "6,700세대 대장",
             "note": "강남 최대 매머드 신축·커뮤니티 최상급",
-            "gap_eok": 18.01
+            "gap_eok": 17.87
           },
           {
             "name": "개포 래미안 포레스트",
@@ -399,13 +399,13 @@
             "households": 2296,
             "year": 2020,
             "pre_completion": false,
-            "sale_eok": 30.48,
-            "jeonse_eok": 13.93,
-            "jeonse_ratio": 45.7,
+            "sale_eok": 30.37,
+            "jeonse_eok": 13.94,
+            "jeonse_ratio": 45.9,
             "station": "수인분당 구룡역 8분",
             "tag": "숲세권 신축",
             "note": "달터공원 인접·쾌적한 주거 환경",
-            "gap_eok": 16.55
+            "gap_eok": 16.43
           },
           {
             "name": "래미안 블레스티지",
@@ -414,22 +414,22 @@
             "households": 1957,
             "year": 2019,
             "pre_completion": false,
-            "sale_eok": 30.88,
-            "jeonse_eok": 14.33,
-            "jeonse_ratio": 46.4,
+            "sale_eok": 30.76,
+            "jeonse_eok": 14.35,
+            "jeonse_ratio": 46.7,
             "station": "수인분당 개포동역 7분",
             "tag": "신축·학군",
             "note": "개원초·개포공원 품은 고급 신축",
-            "gap_eok": 16.55
+            "gap_eok": 16.41
           }
         ]
       },
       {
         "name": "도곡동",
-        "sale_eok": 30.48,
-        "jeonse_eok": 14.13,
-        "jeonse_ratio": 46.4,
-        "gap_eok": 16.35,
+        "sale_eok": 30.37,
+        "jeonse_eok": 14.15,
+        "jeonse_ratio": 46.6,
+        "gap_eok": 16.22,
         "commute": "강남 8분 · 양재 5분",
         "summary": "양재천·강남세브란스·우수 학군 밸런스",
         "complexes": [
@@ -440,13 +440,13 @@
             "households": 3002,
             "year": 2006,
             "pre_completion": false,
-            "sale_eok": 31.67,
-            "jeonse_eok": 14.63,
-            "jeonse_ratio": 46.2,
+            "sale_eok": 31.55,
+            "jeonse_eok": 14.65,
+            "jeonse_ratio": 46.4,
             "station": "수인분당 한티역 5분",
             "tag": "3,000세대 대장",
             "note": "도곡동 대표 대단지·학군과 교통 균형",
-            "gap_eok": 17.04
+            "gap_eok": 16.9
           },
           {
             "name": "타워팰리스",
@@ -455,22 +455,22 @@
             "households": 2592,
             "year": 2002,
             "pre_completion": false,
-            "sale_eok": 34.14,
-            "jeonse_eok": 16.15,
-            "jeonse_ratio": 47.3,
+            "sale_eok": 34.01,
+            "jeonse_eok": 16.17,
+            "jeonse_ratio": 47.5,
             "station": "3호선 도곡역 3분",
             "tag": "하이엔드 주상복합",
             "note": "양재천 조망·강남 주상복합의 상징",
-            "gap_eok": 17.99
+            "gap_eok": 17.84
           }
         ]
       },
       {
         "name": "삼성동",
-        "sale_eok": 30.19,
-        "jeonse_eok": 13.32,
-        "jeonse_ratio": 44.1,
-        "gap_eok": 16.87,
+        "sale_eok": 30.07,
+        "jeonse_eok": 13.34,
+        "jeonse_ratio": 44.4,
+        "gap_eok": 16.73,
         "commute": "강남 7분 · 코엑스 5분",
         "summary": "GBC·영동대로 복합환승센터(GTX-A/C) 초대형 호재",
         "complexes": [
@@ -481,13 +481,13 @@
             "households": 1144,
             "year": 2008,
             "pre_completion": false,
-            "sale_eok": 30.19,
-            "jeonse_eok": 13.63,
-            "jeonse_ratio": 45.1,
+            "sale_eok": 30.07,
+            "jeonse_eok": 13.64,
+            "jeonse_ratio": 45.4,
             "station": "7호선 청담역 5분",
             "tag": "초역세권 대단지",
             "note": "강남구청·청담역 더블역세권",
-            "gap_eok": 16.56
+            "gap_eok": 16.43
           },
           {
             "name": "래미안 라클래시",
@@ -496,21 +496,21 @@
             "households": 679,
             "year": 2021,
             "pre_completion": false,
-            "sale_eok": 33.45,
-            "jeonse_eok": 15.34,
-            "jeonse_ratio": 45.9,
+            "sale_eok": 33.32,
+            "jeonse_eok": 15.36,
+            "jeonse_ratio": 46.1,
             "station": "7호선 청담역 4분",
             "tag": "삼성 신축 대장",
             "note": "봉은초·봉은중 학군과 신축 희소성",
-            "gap_eok": 18.11
+            "gap_eok": 17.96
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.4972,127.0625,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=강남구+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   },
   "1144000000": {
     "kb_code": "1144000000",
@@ -518,30 +518,30 @@
     "sido": "서울",
     "name": "마포구",
     "zone": "서북권",
-    "sale_eok": 17.59,
-    "jeonse_eok": 8.92,
+    "sale_eok": 17.58,
+    "jeonse_eok": 8.91,
     "jeonse_ratio": 50.7,
     "gap_eok": 8.67,
-    "pyeong_man": 5276,
+    "pyeong_man": 5273,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      13.79,
-      14.19,
-      20.38,
-      20.48,
-      21.48,
-      21.98
+      13.78,
+      14.18,
+      20.37,
+      20.47,
+      21.47,
+      21.97
     ],
-    "complex_min_eok": 13.79,
-    "complex_max_eok": 21.98,
-    "sale_idx": 108.91,
-    "jeonse_idx": 105.94,
-    "wow_sale_pct": -0.04,
-    "wow_jeonse_pct": 0.04,
-    "m1_sale_pct": -0.08,
-    "y1_sale_pct": 9.98,
-    "dd_2y_pct": -0.11,
+    "complex_min_eok": 13.78,
+    "complex_max_eok": 21.97,
+    "sale_idx": 108.88,
+    "jeonse_idx": 106.03,
+    "wow_sale_pct": -0.02,
+    "wow_jeonse_pct": 0.08,
+    "m1_sale_pct": -0.13,
+    "y1_sale_pct": 9.7,
+    "dd_2y_pct": -0.13,
     "signal_score": 2,
     "signal_label": "보합·관망",
     "reg_status": "regulated",
@@ -565,8 +565,8 @@
     "complex_count": 6,
     "top_dong": "아현동·염리동",
     "top_complex": "마포 래미안 푸르지오",
-    "m1_jeonse_pct": 0.18,
-    "y1_jeonse_pct": 6.42,
+    "m1_jeonse_pct": 0.16,
+    "y1_jeonse_pct": 6.5,
     "highways": [
       "강변북로",
       "내부순환로"
@@ -581,11 +581,10 @@
     ],
     "beginner_tip": "광화문(CBD)과 여의도(YBD) 양쪽 출퇴근 직장인의 최애 주거지입니다. 아현·염리·대흥 신축 벨트는 전세 수요가 탄탄해 하방 경직성이 높습니다.",
     "signal_reasons": [
-      "주간 전세 동반 강세 (+0.04%)",
+      "주간 전세 동반 강세 (+0.08%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -636,10 +635,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      99.03,
       99.26,
       99.65,
       100.0,
@@ -690,10 +689,10 @@
       109.02,
       109.02,
       108.95,
-      108.91
+      108.91,
+      108.88
     ],
     "jeonse_series_52w": [
-      99.55,
       99.56,
       99.78,
       100.0,
@@ -744,7 +743,8 @@
       105.86,
       105.86,
       105.91,
-      105.94
+      105.94,
+      106.03
     ],
     "admin_dong_map": {
       "용강동": "대흥동·용강동",
@@ -758,10 +758,10 @@
     "dongs": [
       {
         "name": "아현동·염리동",
-        "sale_eok": 19.58,
+        "sale_eok": 19.57,
         "jeonse_eok": 9.82,
         "jeonse_ratio": 50.2,
-        "gap_eok": 9.76,
+        "gap_eok": 9.75,
         "commute": "광화문 10분 · 여의도 12분",
         "summary": "마포래미안푸르지오(마래푸) 중심의 강북 신축 표준",
         "complexes": [
@@ -772,13 +772,13 @@
             "households": 3885,
             "year": 2014,
             "pre_completion": false,
-            "sale_eok": 20.38,
+            "sale_eok": 20.37,
             "jeonse_eok": 10.22,
-            "jeonse_ratio": 50.1,
+            "jeonse_ratio": 50.2,
             "station": "2호선 아현역 4분",
             "tag": "강북 시세 풍향계",
             "note": "3,885세대 '마래푸'·초품아·직주근접 최강",
-            "gap_eok": 10.16
+            "gap_eok": 10.15
           },
           {
             "name": "마포 프레스티지자이",
@@ -787,13 +787,13 @@
             "households": 1694,
             "year": 2021,
             "pre_completion": false,
-            "sale_eok": 21.98,
+            "sale_eok": 21.97,
             "jeonse_eok": 11.02,
-            "jeonse_ratio": 50.1,
+            "jeonse_ratio": 50.2,
             "station": "2호선 이대역 3분",
             "tag": "마포 신축 대장",
             "note": "수영장 커뮤니티·마포 대표 준신축",
-            "gap_eok": 10.96
+            "gap_eok": 10.95
           }
         ]
       },
@@ -813,13 +813,13 @@
             "households": 1248,
             "year": 2020,
             "pre_completion": false,
-            "sale_eok": 21.48,
+            "sale_eok": 21.47,
             "jeonse_eok": 10.62,
-            "jeonse_ratio": 49.4,
+            "jeonse_ratio": 49.5,
             "station": "6호선 대흥역 3분",
             "tag": "경의선숲길 신축",
             "note": "대흥역·이대역 도보권·신혼부부 최선호",
-            "gap_eok": 10.86
+            "gap_eok": 10.85
           },
           {
             "name": "래미안 마포 리버웰",
@@ -828,22 +828,22 @@
             "households": 563,
             "year": 2014,
             "pre_completion": false,
-            "sale_eok": 20.48,
+            "sale_eok": 20.47,
             "jeonse_eok": 9.82,
-            "jeonse_ratio": 47.9,
+            "jeonse_ratio": 48.0,
             "station": "5호선 마포역 6분",
             "tag": "한강변 도보권",
             "note": "마포대교 북단·여의도 출퇴근 10분 컷",
-            "gap_eok": 10.66
+            "gap_eok": 10.65
           }
         ]
       },
       {
         "name": "성산동·상암동",
-        "sale_eok": 14.49,
+        "sale_eok": 14.48,
         "jeonse_eok": 7.21,
         "jeonse_ratio": 49.8,
-        "gap_eok": 7.28,
+        "gap_eok": 7.27,
         "commute": "DMC 5분 · 여의도 18분",
         "summary": "성산시영 대규모 재건축 + 상암 DMC 일자리",
         "complexes": [
@@ -854,13 +854,13 @@
             "households": 3710,
             "year": 1986,
             "pre_completion": false,
-            "sale_eok": 13.79,
+            "sale_eok": 13.78,
             "jeonse_eok": 4.91,
             "jeonse_ratio": 35.6,
             "station": "6호선 월드컵경기장 5분",
             "tag": "강북 대표 재건축",
             "note": "3,710세대 대단지 재건축 추진 핵심",
-            "gap_eok": 8.88
+            "gap_eok": 8.87
           },
           {
             "name": "상암 월드컵파크 4단지",
@@ -869,21 +869,21 @@
             "households": 761,
             "year": 2006,
             "pre_completion": false,
-            "sale_eok": 14.19,
+            "sale_eok": 14.18,
             "jeonse_eok": 7.61,
-            "jeonse_ratio": 53.6,
+            "jeonse_ratio": 53.7,
             "station": "6·경의·공항 DMC역",
             "tag": "DMC 직주근접",
             "note": "하늘공원·난지천공원 쾌적한 택지",
-            "gap_eok": 6.58
+            "gap_eok": 6.57
           }
         ]
       }
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.5594,126.9085,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=마포구+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   },
   "1135000000": {
     "kb_code": "1135000000",
@@ -891,28 +891,28 @@
     "sido": "서울",
     "name": "노원구",
     "zone": "동북권",
-    "sale_eok": 9.27,
-    "jeonse_eok": 5.34,
+    "sale_eok": 9.26,
+    "jeonse_eok": 5.33,
     "jeonse_ratio": 57.6,
     "gap_eok": 3.93,
-    "pyeong_man": 2882,
+    "pyeong_man": 2878,
     "price_ref_date": "2026-12",
     "price_basis": "지역 추정 참고가(KB 4주 지수 연동)",
     "complex_prices_eok": [
-      8.26,
-      11.59,
-      12.29,
-      12.7,
-      13.9
+      8.25,
+      11.57,
+      12.28,
+      12.68,
+      13.89
     ],
-    "complex_min_eok": 8.26,
-    "complex_max_eok": 13.9,
-    "sale_idx": 117.42,
-    "jeonse_idx": 117.39,
-    "wow_sale_pct": 0.18,
-    "wow_jeonse_pct": 0.09,
-    "m1_sale_pct": 0.76,
-    "y1_sale_pct": 18.01,
+    "complex_min_eok": 8.25,
+    "complex_max_eok": 13.89,
+    "sale_idx": 117.6,
+    "jeonse_idx": 117.57,
+    "wow_sale_pct": 0.16,
+    "wow_jeonse_pct": 0.15,
+    "m1_sale_pct": 0.62,
+    "y1_sale_pct": 18.08,
     "dd_2y_pct": 0.0,
     "signal_score": 5,
     "signal_label": "상승·강세",
@@ -936,8 +936,8 @@
     "complex_count": 5,
     "top_dong": "중계동",
     "top_complex": "중계 청구3차",
-    "m1_jeonse_pct": 0.76,
-    "y1_jeonse_pct": 18.06,
+    "m1_jeonse_pct": 0.57,
+    "y1_jeonse_pct": 18.18,
     "highways": [
       "동부간선도로",
       "수도권제1순환고속도로"
@@ -945,14 +945,13 @@
     "bridges": [],
     "beginner_tip": "중계동 은행사거리(서울 3대 학군) + 상계주공 재건축 + 광운대역세권 개발(서울원) + GTX-C 창동역까지 장기 모멘텀이 많으며, 실수요 2030 진입 비중이 높습니다.",
     "signal_reasons": [
-      "주간 매매 상승 (+0.18%)",
-      "최근 4주 매매 상승 (+0.76%)",
-      "주간 전세 동반 강세 (+0.09%)",
+      "주간 매매 상승 (+0.16%)",
+      "최근 4주 매매 상승 (+0.62%)",
+      "주간 전세 동반 강세 (+0.15%)",
       "단지·지역 참고 전세가율 하방 지지 (57.6%)",
       "2년 고점 근접·강세 유지"
     ],
     "dates_52w": [
-      "2025-12-22",
       "2025-12-29",
       "2026-01-05",
       "2026-01-12",
@@ -1003,10 +1002,10 @@
       "2026-11-30",
       "2026-12-07",
       "2026-12-14",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-28"
     ],
     "sale_series_52w": [
-      99.5,
       99.6,
       99.78,
       100.0,
@@ -1057,10 +1056,10 @@
       116.87,
       117.13,
       117.21,
-      117.42
+      117.42,
+      117.6
     ],
     "jeonse_series_52w": [
-      99.43,
       99.49,
       99.81,
       100.0,
@@ -1111,7 +1110,8 @@
       116.9,
       117.12,
       117.28,
-      117.39
+      117.39,
+      117.57
     ],
     "admin_dong_map": {
       "월계1동": "월계동·상계동",
@@ -1133,10 +1133,10 @@
     "dongs": [
       {
         "name": "중계동",
-        "sale_eok": 11.49,
-        "jeonse_eok": 6.45,
+        "sale_eok": 11.47,
+        "jeonse_eok": 6.44,
         "jeonse_ratio": 56.1,
-        "gap_eok": 5.04,
+        "gap_eok": 5.03,
         "commute": "강남 34분 · 광화문 28분",
         "summary": "강북 1번 학군 은행사거리 학원가 중심",
         "complexes": [
@@ -1147,13 +1147,13 @@
             "households": 780,
             "year": 1996,
             "pre_completion": false,
-            "sale_eok": 12.7,
-            "jeonse_eok": 7.25,
+            "sale_eok": 12.68,
+            "jeonse_eok": 7.24,
             "jeonse_ratio": 57.1,
             "station": "7호선 중계역 9분",
             "tag": "은행사거리 대장",
             "note": "을지초·을지중·은행사거리 최인접 학군",
-            "gap_eok": 5.45
+            "gap_eok": 5.44
           },
           {
             "name": "중계 건영3차",
@@ -1162,9 +1162,9 @@
             "households": 720,
             "year": 1995,
             "pre_completion": false,
-            "sale_eok": 12.29,
-            "jeonse_eok": 7.05,
-            "jeonse_ratio": 57.4,
+            "sale_eok": 12.28,
+            "jeonse_eok": 7.04,
+            "jeonse_ratio": 57.3,
             "station": "7호선 중계역 9분",
             "tag": "핵심 학군 단지",
             "note": "중계동 학군 실거주 수요 부동",
@@ -1174,9 +1174,9 @@
       },
       {
         "name": "월계동·상계동",
-        "sale_eok": 9.67,
-        "jeonse_eok": 5.24,
-        "jeonse_ratio": 54.2,
+        "sale_eok": 9.66,
+        "jeonse_eok": 5.23,
+        "jeonse_ratio": 54.1,
         "gap_eok": 4.43,
         "commute": "광화문 24분 · 청량리 12분",
         "summary": "광운대역세권 개발(서울원) + 상계주공 재건축·동북선",
@@ -1188,8 +1188,8 @@
             "households": 1856,
             "year": 2028,
             "pre_completion": true,
-            "sale_eok": 13.9,
-            "jeonse_eok": 7.05,
+            "sale_eok": 13.89,
+            "jeonse_eok": 7.04,
             "jeonse_ratio": 50.7,
             "station": "1호선 광운대역 3분",
             "tag": "노원 신흥 랜드마크",
@@ -1203,13 +1203,13 @@
             "households": 1062,
             "year": 2020,
             "pre_completion": false,
-            "sale_eok": 11.59,
-            "jeonse_eok": 6.45,
+            "sale_eok": 11.57,
+            "jeonse_eok": 6.44,
             "jeonse_ratio": 55.7,
             "station": "4·7호선 노원역 4분",
             "tag": "상계 신축 대장",
             "note": "노원역 더블역세권·평지 브랜드 신축",
-            "gap_eok": 5.14
+            "gap_eok": 5.13
           },
           {
             "name": "상계 주공6단지",
@@ -1218,9 +1218,9 @@
             "households": 2646,
             "year": 1988,
             "pre_completion": false,
-            "sale_eok": 8.26,
-            "jeonse_eok": 4.13,
-            "jeonse_ratio": 50.0,
+            "sale_eok": 8.25,
+            "jeonse_eok": 4.12,
+            "jeonse_ratio": 49.9,
             "station": "4·7호선 노원역 5분",
             "tag": "대단지 재건축",
             "note": "상계동 대표 대단지 재건축 추진",
@@ -1231,7 +1231,7 @@
     ],
     "naver_land_url": "https://new.land.naver.com/complexes?ms=37.6519,127.0752,14&a=APT&e=RETAIL",
     "naver_search_url": "https://search.naver.com/search.naver?query=노원구+아파트+시세+실거래가",
-    "run_id": 377,
-    "release_tag": "re_run_0377_20261231"
+    "run_id": 384,
+    "release_tag": "re_run_0384_20270101"
   }
 }
