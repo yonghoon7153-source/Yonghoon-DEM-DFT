@@ -2735,6 +2735,11 @@ def _neutral_checks(x: dict, names) -> dict | None:
            f"나머지 {len(un)} 가지는 가르지 못한다 ({names(un)})."]
     if S["smallest_share_of_draws_that_keep_the_oxygen_sign"] == 1:
         say.append("같은 흔들기에서 산소의 몫 (같은 금속을 산소 없이 넣은 것과의 차이) 은 네 칸 어디서도 부호가 한 번도 안 바뀐다.")
+    two, volt = S["not_resolved_at_twice_the_error"]["li_metal"]["Li"], S["oxygen_share_positive_at_potential"]
+    low = S["smallest_share_at_twice_the_error_that_keeps_the_oxygen_sign"]
+    say.append(f"오차를 두 배로 잡아 {C['draws_at_twice_the_error']:,} 번 흔들어도 산소의 몫은 네 칸 모두 " + ("부호가 한 번도 안 바뀐다" if low == 1 else f"{100 * low:.1f} % 넘게 부호가 남는다") + f". Li 금속 쪽 Li 자리에서 가르지 못하는 것은 {len(two)} 가지가 된다.")
+    say.append(f"전압 여덟 점 (2.50 – 4.25 V) 에서도 산소의 몫은 Li 자리 {volt['Li'][0]} / {volt['Li'][1]}, P 자리 {volt['P'][0]} / {volt['P'][1]} 칸이 양수다.")
+    say.append("셈에 들어가는 것은 원소의 양뿐이라, 금속이 실제로 어느 자리에 있는지는 이 셈이 모른다. 안 넣은 것과 견주려면 시료의 Li 와 P 의 양을 밝혀야 한다.")
     say += [f"'{label[m]}' 로 세면 {t} {s} 자리에서 {names(v)} 의 산소의 몫이 음수가 된다. 세는 법과 양을 바꿔 부호가 달라진 것은 이것뿐이다." for (m, t, s), v in odd.items()] if len(odd) == 1 else []
     return {"status": x["지위"], "rows": rows, "say": say, "file": x["파일"], "n": n}
 

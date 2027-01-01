@@ -232,6 +232,19 @@ def test_undoped_comparison_shows_both_sites_side_by_side(sec):
     assert all(o.translate(SUB) in text for o in S["sign_resolved_less_than_undoped"]["not_resolved"]["li_metal"]["Li"]) and "결과를 본 뒤에 더한 확인이다. 판정이 아니고" in text
 
 
+def test_the_wider_checks_are_told_with_their_counts(sec):
+    """반박 HJ 뒤에 넓힌 확인 — 두 배 오차 · 두 자리의 전압 여덟 · '조성이지 자리가 아니다' 가 화면에 있고, 수는 산화물마다의 값에서 다시 센 것과 같다. 앞판 파일도 기록에 남아 있다."""
+    box, O = _flat(sec[sec.index('id="nq-checks"'):sec.index('<div class="nq-figs">')]), CHF["oxides"]
+    two = [w["oxide"] for w in O if w["li_metal"]["Li"]["sign_kept_at_twice_the_error"]["less_than_undoped"] < 0.95]
+    low = min(w[k][s]["sign_kept_at_twice_the_error"]["oxygen_share"] for w in O for k in ("cathode", "li_metal") for s in ("Li", "P"))
+    assert f"오차를 두 배로 잡아 {CHF['draws_at_twice_the_error']:,} 번 흔들어도 산소의 몫은 네 칸 모두 부호가 한 번도 안 바뀐다" in box and low == 1 and f"가르지 못하는 것은 {len(two)} 가지가 된다" in box
+    v = {s: [x for w in O for x in w["cathode"][s]["oxygen_share_at_potential_meV"].values()] for s in ("Li", "P")}
+    assert "Li 자리 {} / {}, P 자리 {} / {} 칸이 양수다".format(*(n for s in ("Li", "P") for n in (sum(x > 0 for x in v[s]), len(v[s])))) in box and len(v["Li"]) == len(v["P"]) == 288
+    assert "시료의 Li 와 P 의 양을 밝혀야 한다" in box and f"{CHF['draws']:,} 번 흔들면" in box and CHF["draws"] == 5000
+    old = json.loads((ROOT / CHK["앞판"]["파일"]).read_text(encoding="utf-8"))["요약"]      # 흔든 것 말고는 앞판과 같다
+    assert all(old[k] == CHF["요약"][k] for k in ("oxygen_share_positive", "less_than_undoped", "smaller_amounts", "less_than_undoped_r2scan"))
+
+
 def test_checks_name_the_place_where_the_oxygen_sign_turns(sec):
     """⛔ 산소의 부호가 뒤집힌 곳을 숨기지 않는다 — 확인 파일에서 음수인 것을 모두 찾아 화면의 문장과 견준다."""
     odd = {(m, k, s, w["oxide"]) for w in CHF["oxides"] for k in ("cathode", "li_metal") for s in ("Li", "P") for m, v in w[k][s]["oxygen_share_meV"].items() if v <= 0}
@@ -252,11 +265,14 @@ def test_the_published_oxygen_only_value_is_beside_ours(sec):
 
 
 def test_each_row_reads_its_own_place(client, tmp_path, monkeypatch):
-    """줄마다 제 자리를 읽는다 — 지금은 넣는 양 셋의 수가 우연히 같아서, 서로 다른 수를 넣은 가짜 파일 (지문도 맞춰) 로 본다."""
+    """줄마다 제 자리를 읽는다 — 지금은 넣는 양 셋의 수도, 두 자리의 전압 수도 우연히 같아서, 서로 다른 수를 넣은 가짜 파일 (지문도 맞춰) 로 본다."""
     import hashlib
     fake = json.loads(json.dumps(CHF, ensure_ascii=False))
     for i, k in enumerate(("0.5", "0.25", "0.1")):
         fake["요약"]["smaller_amounts"][k]["less_than_undoped"] = {"cathode": {"Li": 10 + i, "P": 13 + i}, "li_metal": {"Li": 16 + i, "P": 19 + i}}
+    fake["요약"]["oxygen_share_positive_at_potential"] = {"Li": [201, 287], "P": [202, 286]}
+    fake["요약"]["not_resolved_at_twice_the_error"] = {"cathode": {"Li": ["a"], "P": ["a"] * 2}, "li_metal": {"Li": ["a"] * 3, "P": ["a"] * 4}}
+    fake["요약"]["smallest_share_at_twice_the_error_that_keeps_the_oxygen_sign"] = 0.973
     body = json.dumps(fake, ensure_ascii=False)
     rec = json.loads(json.dumps(REC, ensure_ascii=False))
     next(v for k, v in rec.items() if k.startswith("⏩_덧_2027_01_01"))["파일_sha256"] = hashlib.sha256(body.encode("utf-8")).hexdigest()
@@ -267,6 +283,8 @@ def test_each_row_reads_its_own_place(client, tmp_path, monkeypatch):
     for i, w in enumerate(("절반", "4분의 1", "10분의 1")):
         row = re.search(rf'<th scope="row">산화물을 {w}만 넣는다</th>(.*?)</tr>', s, re.S)[1]
         assert [_flat(c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row)] == [f"{n + i} / 36" for n in (10, 13, 16, 19)], w
+    text = _flat(s)
+    assert "Li 자리 201 / 287, P 자리 202 / 286 칸이 양수다" in text and "97.3 % 넘게 부호가 남는다. Li 금속 쪽 Li 자리에서 가르지 못하는 것은 3 가지가 된다" in text
 
 
 def test_checks_box_goes_away_when_the_file_was_changed(client, tmp_path, monkeypatch):

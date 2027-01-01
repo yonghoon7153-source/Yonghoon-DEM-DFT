@@ -7,7 +7,7 @@
          양극 없이 조성 하나만 두고 전압을 올릴 때 Li 가 처음 빠져나가는 전압이다. LiS4 를 뺀 자료의 값도 곁에 적는다 (근거 지도 value.ox_onset 의 규칙)
   checks --mp DIR --out FILE [--draws 1000 --jobs 3]
          → 조건을 바꿔도 같은가 (2027-01-01 · 결과를 본 뒤에 더한 확인이라 판정이 아니다): 산화물 36 × 자리 둘 × 전극 둘에서 산소의 몫과 '안 넣은 것과의 차이', 그 부호가 오차를 흔들어도 남는 몫 ·
-         세는 법 넷 · 산화물의 양 넷 · 다른 범함수 · 두 자리의 순위 상관 · 산소가 머무는 상 · 산소를 넣은 결정이 얼마나 더 높으면 부호가 뒤집히나
+         세는 법 넷 · 산화물의 양 넷 · 전압 여덟 · 다른 범함수 · 두 배의 오차 · 두 자리의 순위 상관 · 산소가 머무는 상과 산소 하나의 값 · 산소를 넣은 결정이 얼마나 더 높으면 부호가 뒤집히나
   --selftest
 표는 Origin 에 그대로 넣는 CSV 다 (열 이름에 단위). 에너지는 모두 meV/atom 이고 양수 = 덜 반응한다. '자리' 는 호스트의 어느 원자를 줄이는지의 셈이다.
 
@@ -220,6 +220,18 @@ def flip(h, ox, no, b):
     return 1e3 * lo
 
 
+def at_contact(h, ox, no, b, k):
+    """짝이 전극과 가장 세게 반응할 때 산소 하나가 줄이는 에너지 (eV) · 섞인 것의 원자 수와 전극의 화학식 수 (셀 하나 · 산소 없이 → 산소를 넣고)."""
+    R = [(h.react(c, b), sum(c.values())) for c in (no, ox)]; E, n = [-e * m / x for (e, x, _), m in R], [m / x for (_, x, _), m in R]
+    return {"energy_per_O_eV": round((E[0] - E[1]) / k, 4), "atoms_in_the_mixture": [round(x, 3) for x in n], "electrode_formula_units": [round(m * (1 - x) / x / sum(b.values()), 3) for (_, x, _), m in R]}
+
+
+def per_cell(h, c, b, parse):
+    """셀 하나가 가장 세게 반응할 때의 전극과 산물의 화학식 수."""
+    (_, x, p), n = h.react(c, b), sum(c.values())
+    return {"electrode": round(n * (1 - x) / x / sum(b.values()), 3), **{f: round(v * n / x / sum(parse(f).values()), 3) for f, v in sorted(p)}}
+
+
 def exchange(a, b, k):
     """상 목록 둘의 차이 (b − a · 원자 수) 를 바꾼 황 하나마다로."""
     d = {}
@@ -233,7 +245,7 @@ def checks(h, r2, rows, N, draws=1000, jobs=1):
     from scipy.stats import spearmanr
     P, B, host = N.pairs(rows), {l: N.parse(N.CLOSED[l]) for l, _ in SIDES}, dict(N.HOST); hf = next(r["formula"] for r in rows if r["kind"] == "host")
     F = {p["species"]: {p["site"]: (p["oxide"], p["metal_only"]), ("Li" if p["site"] == "P" else "P"): (p["swap_oxide"], p["swap_metal"])} for p in P}
-    need = {f: [l for l, _ in SIDES] for f in sorted({hf} | {f for d in F.values() for t in d.values() for f in t})}; D = N.bands(h, need, draws, jobs); names = {p[2] for p in r2.p}; out = []
+    need = {f: [l for l, _ in SIDES] for f in sorted({hf} | {f for d in F.values() for t in d.values() for f in t})}; D, D2 = N.bands(h, need, draws, jobs), N.bands(h, need, max(1, draws // 5), jobs, 2.0); names = {p[2] for p in r2.p}; out = []
     H = {l: forces(h, host, b) for l, b in B.items()}; one = {(k, l): forces(h, N.make(None, 0, 0, None, "O", k), b)["mixture_atom"] for k in {p["k"] for p in P} for l, b in B.items()}
     for p in P:
         w = {"oxide": p["species"], "metal": p["metal"], "site_counted": p["site"], "n_oxygen": p["k"], "seen_before_the_card": p["seen"]}
@@ -244,13 +256,21 @@ def checks(h, r2, rows, N, draws=1000, jobs=1):
                 q["oxygen_share_meV"] = {m: round(1e3 * (G["no"][m] - G["ox"][m]), 3) for m in WAYS}; q["less_than_undoped_meV"] = {m: round(1e3 * (H[l][m] - G["ox"][m]), 3) for m in WAYS}
                 d = lambda f: [-x for x in D[f][l]]      # noqa: E731
                 q["sign_kept_oxygen_share"] = kept(G["no"]["mixture_atom"], G["ox"]["mixture_atom"], d(F[p["species"]][s][1]), d(F[p["species"]][s][0])); q["sign_kept_less_than_undoped"] = kept(H[l]["mixture_atom"], G["ox"]["mixture_atom"], d(hf), d(F[p["species"]][s][0]))
+                d2 = lambda f: [-x for x in D2[f][l]]      # noqa: E731
+                q["sign_kept_at_twice_the_error"] = {"oxygen_share": kept(G["no"]["mixture_atom"], G["ox"]["mixture_atom"], d2(F[p["species"]][s][1]), d2(F[p["species"]][s][0])), "less_than_undoped": kept(H[l]["mixture_atom"], G["ox"]["mixture_atom"], d2(hf), d2(F[p["species"]][s][0]))}
+                q["at_contact"] = at_contact(h, ox, no, B[l], p["k"])
                 q["oxygen_share_over_oxygen_alone"] = round((G["no"]["mixture_atom"] - G["ox"]["mixture_atom"]) / (H[l]["mixture_atom"] - one[p["k"], l]), 4); q["smaller_amounts"] = {}
                 for part in PARTS[1:]:
                     a, z = (-h.react(mixed(host, c, part), B[l])[0] for c in (ox, no)); q["smaller_amounts"][str(part)] = {"oxygen_share_meV": round(1e3 * (z - a), 3), "less_than_undoped_meV": round(1e3 * (H[l]["mixture_atom"] - a), 3)}
                 use = {x for c in (ox, host) for x, _ in h.energy(c)[1] + h.react(c, B[l])[2]}; q["r2scan_missing"] = sorted(use - names)
                 q["less_than_undoped_r2scan_meV"] = None if q["r2scan_missing"] else round(1e3 * (r2.react(ox, B[l])[0] - r2.react(host, B[l])[0]), 3)
+                use = {x for c in (ox, no) for x, _ in h.energy(c)[1] + h.react(c, B[l])[2]}; q["r2scan_missing_pair"] = sorted(use - names)
+                q["oxygen_share_r2scan_meV"] = None if q["r2scan_missing_pair"] else round(1e3 * (r2.react(ox, B[l])[0] - r2.react(no, B[l])[0]), 3)
+                if l == "half":                                            # 전압은 LiNiO2 쪽 열린계 (Li 를 뺀 원자마다)
+                    q["oxygen_share_at_potential_meV"] = {f"{v:.2f}": round(1e3 * (h.react(ox, N.parse(N.OPEN["ni"]), v)[0] - h.react(no, N.parse(N.OPEN["ni"]), v)[0]), 3) for v in N.VOLTS}
                 w[n][s] = q
             ox, no = (N.parse(f) for f in F[p["species"]][p["site"]]); w[n]["crystal_height_that_flips_the_sign_meV_per_atom"] = None if (z := flip(h, ox, no, B[l])) is None else round(z, 2)
+            w[n]["crystal_height_that_flips_the_sign_r2scan_meV_per_atom"] = None if w[n][p["site"]]["r2scan_missing_pair"] or (z := flip(r2, ox, no, B[l])) is None else round(z, 2)
         ox, no = (N.parse(f) for f in F[p["species"]][p["site"]]); per = lambda c: [(x, v * sum(c.values()) / r[1]) for r in [h.react(c, B["li"])] for x, v in r[2]]      # noqa: E731
         w["exchanged_before_contact"], w["exchanged_at_li_metal"] = exchange(h.energy(no)[1], h.energy(ox)[1], p["k"]), exchange(per(no), per(ox), p["k"]); out.append(w)
     g = lambda f: next(e * sum(N.parse(f).values()) for _, e, n, _ in h.p if n == f); cnt = lambda fn: {n: {s: sum(bool(fn(w[n][s])) for w in out) for s in ("Li", "P")} for _, n in SIDES}      # noqa: E731
@@ -259,19 +279,24 @@ def checks(h, r2, rows, N, draws=1000, jobs=1):
          "smaller_amounts": {str(x): {"oxygen_share_positive": cnt(lambda q: q["smaller_amounts"][str(x)]["oxygen_share_meV"] > 0), "less_than_undoped": cnt(lambda q: q["smaller_amounts"][str(x)]["less_than_undoped_meV"] > 0)} for x in PARTS[1:]},
          "sign_resolved_less_than_undoped": {"decrease": cnt(lambda q: q["less_than_undoped_meV"]["mixture_atom"] > 0 and q["sign_kept_less_than_undoped"] >= N.HOLD), "increase": cnt(lambda q: q["less_than_undoped_meV"]["mixture_atom"] < 0 and q["sign_kept_less_than_undoped"] >= N.HOLD),
                                              "not_resolved": {n: {s: [w["oxide"] for w in out if w[n][s]["sign_kept_less_than_undoped"] < N.HOLD] for s in ("Li", "P")} for _, n in SIDES}},
+         "not_resolved_at_twice_the_error": {n: {s: [w["oxide"] for w in out if w[n][s]["sign_kept_at_twice_the_error"]["less_than_undoped"] < N.HOLD] for s in ("Li", "P")} for _, n in SIDES},
+         "smallest_share_at_twice_the_error_that_keeps_the_oxygen_sign": min(w[n][s]["sign_kept_at_twice_the_error"]["oxygen_share"] for w in out for _, n in SIDES for s in ("Li", "P")),
+         "oxygen_share_positive_at_potential": {s: [sum(bool(v > 0) for w in out for v in w["cathode"][s]["oxygen_share_at_potential_meV"].values()), sum(len(w["cathode"][s]["oxygen_share_at_potential_meV"]) for w in out)] for s in ("Li", "P")},
+         "oxygen_share_positive_r2scan": {n: {s: [sum(bool(x > 0) for x in z), len(z)] for s in ("Li", "P") for z in [[w[n][s]["oxygen_share_r2scan_meV"] for w in out if w[n][s]["oxygen_share_r2scan_meV"] is not None]]} for _, n in SIDES},
+         "reaction_of_one_cell": {t: {n: {"undoped": u, "change_when_one_S_becomes_O": {f: round(z.get(f, 0) - u.get(f, 0), 3) for f in sorted(set(u) | set(z)) if abs(z.get(f, 0) - u.get(f, 0)) > 2e-3}} for l, n in SIDES for u, z in [(per_cell(q, host, B[l], N.parse), per_cell(q, N.make(None, 0, 0, None, "O", 1), B[l], N.parse))]} for t, q in (("GGA_GGA+U", h), ("r2SCAN", r2))},
          "smallest_share_of_draws_that_keep_the_oxygen_sign": min(w[n][s]["sign_kept_oxygen_share"] for w in out for _, n in SIDES for s in ("Li", "P")),
          "less_than_undoped_r2scan": {n: {s: [sum(x > 0 for x in r2n(n, s)), len(r2n(n, s))] for s in ("Li", "P")} for _, n in SIDES},
          "spearman_between_the_two_sites": {n: round(float(spearmanr(*[[w[n][s]["less_than_undoped_meV"]["mixture_atom"] for w in out] for s in ("Li", "P")])[0]), 4) for _, n in SIDES},
          "oxygen_from_P_to_Li_eV_per_O": round(g("Li3PS4") / 4 + g("Li2O") - g("Li3PO4") / 4 - g("Li2S"), 4), "only_Li2S_to_Li2O_at_li_metal": [w["oxide"] for w in out if set(w["exchanged_at_li_metal"]) == {"Li2S", "Li2O"}],
          "the_metal_keeps_the_oxygen_at_li_metal": [w["oxide"] for w in out if abs(w["exchanged_at_li_metal"].get("Li2O", 0) - 3) > 0.05]}
-    return {"schema": "cascade_neutral_checks/v1", "지위": "결과를 본 뒤에 더한 확인이다. 판정이 아니고 카드의 다섯 답 · 문턱 · 센 수를 바꾸지 않는다", "단위": "meV · 양수 = 덜 반응한다. 세는 법의 첫째 (mixture_atom) 가 재계산의 정의다", "draws": draws, "seed": N.SEED, "sigma_eV": N.SIGMA, "요약": S, "oxides": out}
+    return {"schema": "cascade_neutral_checks/v2", "지위": "결과를 본 뒤에 더한 확인이다. 판정이 아니고 카드의 다섯 답 · 문턱 · 센 수를 바꾸지 않는다", "단위": "meV · 양수 = 덜 반응한다. 세는 법의 첫째 (mixture_atom) 가 재계산의 정의다", "draws": draws, "draws_at_twice_the_error": max(1, draws // 5), "draws_in_the_card": N.DRAWS, "phases_in_the_error_model_within_eV_of_the_hull": N.NEAR, "seed": N.SEED, "sigma_eV": N.SIGMA, "요약": S, "oxides": out}
 
 
 def cmd_checks(a):
     sys.path.insert(0, os.path.join(ROOT, "tools", "cascade"))
     import neutral_recalc as N
     R = checks(N.snapshot(a.mp, "GGA_GGA+U"), N.snapshot(a.mp, "r2SCAN"), json.load(open(os.path.join(ROOT, N.ROSTER), encoding="utf-8"))["rows"], N, a.draws, a.jobs)
-    open(a.out, "w", encoding="utf-8").write(json.dumps(R, ensure_ascii=False, indent=1) + "\n"); print(json.dumps(R["요약"], ensure_ascii=False, indent=1)); return 0
+    body = json.dumps(R, ensure_ascii=False, indent=1) + "\n"; open(a.out, "w", encoding="utf-8").write(body); print(json.dumps(R["요약"], ensure_ascii=False, indent=1)); return 0
 
 
 def write(a):
@@ -350,6 +375,9 @@ def selftest():
     ck(abs(flip(h2, O_, A, L) - 100.0) < 1e-3 and flip(h, O_, A, L) is None and flip(h, A, O_, L) == 0.0, "부호가 뒤집히는 높이가 손으로 낸 100 meV 와 같다 · 0.5 eV 까지 안 뒤집히면 없다고 적는다 · 이미 더 반응하면 0")
     c2 = mixed(N.HOST, N.make("Zn", 2, 1, "Li", "O", 1), .1); ck(abs(N.charge(c2, "Zn", 2)) < 1e-9 and near(c2["Zn"], .1) and near(c2["S"], 19.9) and near(c2["Li"], 23.8) and mixed(N.HOST, N.make("Zn", 2, 1, "Li", "O", 1), 1.0) == {k: float(v) for k, v in N.make("Zn", 2, 1, "Li", "O", 1).items()}, "10 분의 1 만 섞은 조성도 전하가 맞는다")
     ck(kept(2.0, 1.0, [2, 2, 1, 2], [1, 1, 2, 1]) == .75 and kept(1.0, 2.0, [1, 1, 3, 1], [2, 2, 2, 2]) == .75 and kept(2.0, 1.0, [1, 2], [1, 1]) == .5 and kept(1.0, 1.0, [1], [2]) == 0.0, "부호가 남는 몫 · 차이가 0 이면 남는 부호가 없다")
+    z = at_contact(h, N.parse("M2SO"), N.parse("M2S2"), L, 1); ck(near(z["energy_per_O_eV"], 2.5) and z["atoms_in_the_mixture"] == [8.0, 6.0] and z["electrode_formula_units"] == [4.0, 2.0], "MS 둘 가운데 하나가 MO 가 되면 Li 둘을 덜 쓰고 2.5 eV 를 덜 내놓는다")
+    ck(per_cell(h, N.parse("M2SO"), L, N.parse) == {"electrode": 2.0, "Li2S": 1.0, "M": 1.0, "MO": 1.0}, "셀 하나의 산물은 화학식 수로 센다")
+    K2 = N.parse("Li2O"); z = at_contact(h, N.parse("M2SO"), N.parse("M2S2"), K2, 2); ck(near(z["energy_per_O_eV"], 2.75) and z["atoms_in_the_mixture"] == [10.0, 7.0] and z["electrode_formula_units"] == [2.0, 1.0] and per_cell(h, N.parse("M2SO"), K2, N.parse) == {"electrode": 1.0, "Li2S": 1.0, "MO": 2.0}, "전극이 여러 원자여도 화학식 수로 세고 · 바꾼 황의 수로 나눈다 (MS + Li2O → MO + Li2S = −5.5 eV)")
     ck(exchange([("A", 4.0), ("B", 1.0)], [("A", 2.0), ("B", 1.0), ("C", 2.0)], 2) == {"A": -1.0, "C": 1.0}, "바뀐 상만 · 바꾼 황 하나마다")
     print(f"neutral_report 셀프테스트: {'✅ PASS' if not bad else '⛔ ' + str(len(bad)) + ' 건 실패'}")
     return 1 if bad else 0

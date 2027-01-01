@@ -22783,6 +22783,97 @@
         "근거_발화": "사용자 2027-01-01 08:59 KST *'그대로 쓰기'* — 본 세션의 물음 '3판의 노란 문장 넷을 그대로 쓸까요?' (01-01 08:48 KST) 에 답했다",
         "decision_digest": "sha256:800ff13cd91c88d3df81b3d7829d22729d44749d12704abf21be507f758d39f0"
       }
+    },
+    {
+      "id": "D-2026-12-28-cascade-neutral-recalc-claims-amend4",
+      "schema_version": 2,
+      "kind": "amendment",
+      "scope": "cascade.dopant_screening.neutral_recalc",
+      "slot": "cascade_neutral_recalc_claims_amend4_composition_not_site",
+      "amends": [
+        "D-2026-12-28-cascade-neutral-recalc-claims",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend1",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend2"
+      ],
+      "applies_to": {
+        "systems": [
+          "lpscl_dopant_designs"
+        ],
+        "tasks": [
+          "interface_decomposition_screening"
+        ],
+        "methods": [
+          "mp_interfacial_reactivity"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "논문 2 의 재계산 — 말의 범위 개정 4: 안 넣은 전해질과 견주는 조건은 '금속의 자리' 가 아니라 '시료의 Li 와 P 의 양' 이다",
+      "statement": "안 넣은 전해질과 견주거나 산화물끼리 차례를 매기는 조건을 '금속이 어느 자리에 드는지를 먼저 알아야 한다' 로 쓰지 않는다. '시료의 Li 와 P 의 양 (조성) 을 밝혀야 한다' 로 쓴다. 셈에 들어가는 것은 원소의 양뿐이라 이 셈은 자리를 가르지 못하고, 자리를 알아도 빈자리 · 남은 원료 · 다른 상 때문에 조성은 하나로 정해지지 않는다. 비공개 원고의 결론 문장과 제목도 이에 맞춰 바꿨다 (글은 저장소에 두지 않는다). 센 수와 앞선 문장은 그대로다.",
+      "rules_text": "| 말 | 쓰는 법 |\n|---|---|\n| Li 자리 · P 자리 | 조성을 만드는 규칙 둘의 이름으로만 쓴다. 금속이 거기 있다는 뜻이 아니다 |\n| 두 규칙의 차이 | 금속 하나마다 Li 다섯이 늘고 P 하나가 준다 |\n| 안 넣은 것과 견주는 조건 | 시료의 Li 와 P 의 양, 그리고 들어 있는 상을 밝힌다 |\n| '계면' | 계면을 계산한 것처럼 쓰지 않는다. 평형 반응이라고 쓴다 |\n\n오차를 5,000 번으로 늘려 흔든 수 (95 % 문턱은 그대로 · 개정 2 의 1,000 번을 갈음한다): Li 금속 쪽 Li 자리에서 줄어든 것 4 · 늘어난 것 26 · 가르지 못한 것 6, 양극 쪽 Li 자리에서 26 · 2 · 8. P 자리는 다 선다.",
+      "rationale": "두 검토자가 저마다 짚었다: 원소의 양만 받는 셈에서 실제 자리를 알아야 한다는 결론은 나오지 않는다. 두 규칙의 차이를 조성의 차이로 말하면 센 수는 그대로 두고 말이 셈의 범위 안에 든다.",
+      "decision_state": "active",
+      "status": "active",
+      "record_kind": "amendment",
+      "results_seen": true,
+      "results_seen_note": "센 수 (36 · 36, 30 · 36, 5 · 36) 는 바뀌지 않는다. 말의 범위만 좁힌다.",
+      "card": "db/properties/cascade_neutral_recalc_estimand_2026_12_28.json",
+      "card_sha256": "08b3d934d5b86591465c69c3367b2a894b2d076fba27976ebd594f07cb8debaf",
+      "record": "db/properties/cascade_neutral_recalc_checks_v2_2027_01_01.json",
+      "depends_on": [
+        "D-2026-12-28-cascade-neutral-recalc",
+        "D-2026-12-28-cascade-neutral-recalc-claims",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend1",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend2",
+        "D-2026-12-28-cascade-neutral-recalc-claims-amend3"
+      ],
+      "supersedes": [],
+      "evidence": [
+        "db/properties/cascade_neutral_recalc_checks_v2_2027_01_01.json",
+        "db/properties/cascade_neutral_recalc_result_2026_12_28.json",
+        "tools/cascade/neutral_report.py"
+      ],
+      "reopen_criteria": [
+        "도핑한 결정의 에너지를 계산해 같은 조성에서 두 자리를 견줄 수 있게 된다"
+      ],
+      "enforcement": "논문 2 의 글과 /cascade 화면에서 안 넣은 전해질과 견준 수를 쓰는 곳에는 '조성으로 센 것' 이라는 말이 같은 절에 있어야 한다.",
+      "track": {
+        "name": "cascade",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2027-01-01"
+        }
+      ],
+      "status_history": [
+        {
+          "at": "2027-01-01",
+          "state": "proposed",
+          "by": "claude",
+          "note": "두 검토자의 회신 (비공개) 을 맞춰 본 뒤 결론의 말과 제목을 함께 여쭈었다."
+        },
+        {
+          "at": "2027-01-01",
+          "state": "active",
+          "by": "사용자 (1저자)",
+          "note": "사용자 2027-01-01 09:26 KST *'둘 다 권고대로'* — 본 세션의 물음 '원고의 제목과 결론 문장을 둘 다 권고대로 바꿀까요?' (01-01 09:25 KST) 에 답했다."
+        }
+      ],
+      "_note": "active — 사용자 2027-01-01 09:26 KST *'둘 다 권고대로'* — 본 세션의 물음 '원고의 제목과 결론 문장을 둘 다 권고대로 바꿀까요?' (01-01 09:25 KST) 에 답했다.",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2027-01-01T00:26:19Z",
+        "commit": "d9a59cdc04691f2ae3afe4219d32bd89954f511a",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2027-01-01 09:26 KST *'둘 다 권고대로'* — 본 세션의 물음 '원고의 제목과 결론 문장을 둘 다 권고대로 바꿀까요?' (01-01 09:25 KST) 에 답했다",
+        "decision_digest": "sha256:a4861652d371c2b180d39b789d9b763add20cb2b74eb3d4c5571600c4360e327"
+      }
     }
   ]
 }
