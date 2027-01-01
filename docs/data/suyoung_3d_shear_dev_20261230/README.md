@@ -74,7 +74,7 @@
 
 ## ⑤ 의 네 팔을 돌리는 줄 (초안 · 등록 전)
 
-`COMMON` = `RUN --out OUT --arch cuda --cells 8 --seed 101 --sigma-y-se 0.426 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap --transfer double --list-fraction 0.5 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 10 --servo-mean-frames 40 --damp-hold 0.05 --stage-a-gpa 0.1 --stage-a-steps 140000 --target-gpa 0.3 --hold-steps 14000 --stage-speed 0.25`
+`COMMON` = `RUN --out OUT --arch cuda --cells 8 --seed 101 --sigma-y-se 0.426 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap --transfer double --list-fraction 0.5 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 40 --servo-mean-frames 160 --damp-hold 0.02 --stage-a-gpa 0.1 --stage-a-steps 150000 --target-gpa 0.3 --hold-steps 14000 --stage-speed 0.25`
 
 | 팔 | 더하는 말 |
 |---|---|
@@ -83,7 +83,7 @@
 | ③ 거친 판 · 밀지 않음 (먼저 돌린다) | `--name rough --mu-plate 1` |
 | ④ 거친 판 · 300 MPa 에서 전단 0.1 | `--name high --mu-plate 1 --stage-b-shear 0.1 --resume OUT/rough.part1.state_end_load_B.npz --allow-change "arm 4" --may-change side.b_shear` |
 
-속도 · 제어 · 길이는 고른 값이다 (잰 근거 없음).  머묾의 길이는 8 칸에서 침대 높이 11.666 µm 까지만 넉넉하다 (갈라질 때마다 도구가 남은 거리와 걸음 수를 세어, 모자라면 시작하지 않는다).  머묾 A 는 8 칸에서 약 234,000 걸음 = ④ 의 걸음당 0.1 초로 6.5 시간쯤이다.  장난감 침대 (알갱이 21 개) 에서 네 팔이 이 꼴로 끝까지 돌았다 (`toy_arms_output.txt` · 읽는 값 아님).
+속도와 길이는 고른 값이다 (잰 근거 없음).  **제어와 감쇠는 1-1 아침에 작은 침대에서 재어 정했다** (미는 동안의 처짐 −6.1 → −1.8 % · 표 = `docs/reviews/suyoung_3d_stage5_shear_20261230/registration_draft.md` §3 아래 · 그 전 값 = 세기 10 · 평균 40 장면 · 감쇠 0.05).  머묾의 길이는 8 칸에서 침대 높이 12.5 µm 까지 넉넉하다 (갈라질 때마다 도구가 남은 거리와 걸음 수를 세어, 모자라면 시작하지 않는다).  머묾 A 는 8 칸에서 약 251,000 걸음 = ④ 의 걸음당 0.1 초로 7 시간쯤이다 (앞의 234,000 걸음 · 11.67 µm 에서 7 % 늘림 [셈]).  장난감 침대 (알갱이 21 개) 에서 네 팔이 이 꼴로 끝까지 돌았다 (`toy_arms_output.txt` · 읽는 값 아님).
 
 ## 작은 침대 — 읽지 않는다 (`small_bed_output.txt`)
 

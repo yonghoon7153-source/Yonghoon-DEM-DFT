@@ -23,8 +23,8 @@ grep '^ON \|^FAIL\|^ERROR' tests.txt
 if [ "$WHERE" = cuda ]; then ARCH="--arch cuda --gpu-mem-gb 22"; else ARCH="--arch cpu --threads 2"; fi
 BED="--seed 101 --d-am 4 --n-am 54 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mu-plate 1 --transfer double --list-fraction ${A5_LISTS:-0.5}"
 MAT="--sigma-y-se 0.426 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap"
-LID="--mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 10 --servo-mean-frames 40 --damp-hold 0.05 --target-gpa 0.3 --hold-steps 14000"
-WAY="--stage-a-gpa 0.1 --stage-a-steps 140000 --stage-speed 0.25 --state-every-steps 0"
+LID="--mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 40 --servo-mean-frames 160 --damp-hold 0.02 --target-gpa 0.3 --hold-steps 14000"
+WAY="--stage-a-gpa 0.1 --stage-a-steps 150000 --stage-speed 0.25 --state-every-steps 0"
 for c in ${A5_CELLS:-8 12}; do
   if grep -q '"status": "MAX_FRAMES"' "fit$c.txt" 2> /dev/null; then echo "(2) $c 칸 이미 돌았음"; continue; fi
   rm -rf "out/fit$c"
@@ -44,7 +44,7 @@ e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a  code/scripts/a
 48aabf5b127e41ec77ce7e452796a77b862fd84af93aeab70e86196ad9f0dbea  code/scripts/test_suyoung_3d_shear_dev.py
 0f5369890d423d8a39971ccee534393484cc1c37f6351ad39a77da94c36bae8b  code/scripts/test_suyoung_3d_engine_v2.py
 b0e2bbb926a64f9a92ddb319f651dbfd04a0efd40986d6dc0af3a4bd1e8bca21  code/docs/data/suyoung_3d_shear_dev_20261230/on_card.py
-162f943837561f4dcda6f774bef8262f8a252fb75380d4546af5fc408ef32286  check.sh
+80f9bd9adbb080b65bbfb795e4141a53229c5ef39497e2a36711a3713834757b  check.sh
 A5_SUMS_END
 a5_right(){ (cd "$A5_DIR" && sha256sum -c --quiet sums > /dev/null 2>&1); }
 a5_get(){
