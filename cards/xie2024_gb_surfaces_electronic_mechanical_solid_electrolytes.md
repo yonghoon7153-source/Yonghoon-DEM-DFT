@@ -4,6 +4,7 @@
 
 - Xie et al. · Advanced Energy Materials 14, 2304230 (2024) · doi:10.1002/aenm.202304230 · digest `xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
+- 같은 논문의 다른 글: DEM 쪽에서 읽은 digest `xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes`. 세거나 값을 모을 때는 한 편으로 친다.
 
 ## 고체전해질 입계는 벌크보다 떼기 쉬워 균열 시작점이 될 수 있다
 

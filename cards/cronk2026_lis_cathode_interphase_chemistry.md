@@ -4,6 +4,7 @@
 
 - Cronk et al. · Nat Commun 17, 3298 (2026) · doi:10.1038/s41467-026-69750-0 · digest `cronk2026_lis_cathode_interphase_chemistry`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
+- 같은 논문의 다른 글: DEM 쪽에서 읽은 digest `cronk2026_lis_positive_electrode_geometry_fem`. 세거나 값을 모을 때는 한 편으로 친다.
 
 ## 1-step 밀링은 Li₂S 양극의 LPSCl을 비정질 LPS로 분해한다
 

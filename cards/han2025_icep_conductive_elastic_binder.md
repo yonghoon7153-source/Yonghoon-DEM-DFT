@@ -4,6 +4,7 @@
 
 - Han et al. · Advanced Materials 37, 2506266 (2025) · doi:10.1002/adma.202506266 · digest `han2025_icep_conductive_elastic_binder`
 - 읽기 카드: digest를 풀어 쓰고 기계로 검증한 것. 괄호 안의 L 번호는 digest의 줄이다. 인용은 digest와 원문에서 확인한다.
+- 같은 논문의 다른 글: DFT 쪽에서 읽은 digest `han2025_icep_binder_ultrahigh_loading_ncm811`. 세거나 값을 모을 때는 한 편으로 친다.
 
 ## 탄성·이온전도 바인더가 초고로딩 NCM811 전극의 균열을 막는다
 

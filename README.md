@@ -4,7 +4,7 @@
 **읽기 카드 · 뽑은 수치 · 장 서문**을 매일 밤 텍스트로 올린다. 사람이 보는 화면(논문 그림 포함)은 연구실 PC 에만 있다.
 **이 브랜치에 커밋하지 않는다** — 다음 밤에 통째로 다시 덮인다. 다른 브랜치에 합치지도 않는다.
 
-마지막 갱신 2027-01-01 04:16 · 논문 1,187편 · 읽기 카드 1,179편 · 수치 268,056건 · 장 38개
+마지막 갱신 2027-01-02 04:17 · 논문 1,187편 · 읽기 카드 1,179편 · 수치 268,056건 · 장 38개
 
 ## 다른 브랜치의 세션에서 쓰는 법
 
@@ -25,7 +25,7 @@ git worktree add ../lit-reader origin/lit-reader                  # 많이 읽�
 
 | 파일 | 내용 |
 |---|---|
-| `papers.csv` | 논문마다 한 줄: slug · 제목 · 저자 · 연도 · 축(dft/dem/zn/sib/bms) · 장 · 카드의 한 줄 결론 · 카드 유무 · 수치 수 · DOI · digest 경로 · 우주배터리 표지 (`space` yes/no · `space_tags` = digest 의 `space:` 주석 그대로). bms 축은 `claude/14-gate-code-review-9qkx05` 브랜치의 `wiki/raw/papers/` 가 그 경로이고, 아직 카드와 수치가 없다 |
+| `papers.csv` | 논문마다 한 줄: slug · 제목 · 저자 · 연도 · 축(dft/dem/zn/sib/bms) · 장 · 카드의 한 줄 결론 · 카드 유무 · 수치 수 · DOI · digest 경로 · 우주배터리 표지 (`space` yes/no · `space_tags` = digest 의 `space:` 주석 그대로) · `same_paper` = 같은 논문을 다른 축에서 읽은 글의 slug (논문을 세거나 값을 모을 때는 한 편으로 친다). bms 축은 `claude/14-gate-code-review-9qkx05` 브랜치의 `wiki/raw/papers/` 가 그 경로이고, 아직 카드와 수치가 없다 |
 | `chapters/<장 id>.md` | 장 서문(문장마다 근거 논문의 slug) · 이 장의 값 · 아직 열린 문제 · 먼저 읽을 논문 · 이 장의 논문 목록. 우주배터리 장 (`space-mission` · `space-thermal` · `space-heritage`) 은 덧붙인 장이라, 목록에 논문마다 제 축의 장(주 장)과 우주 표지가 같이 적힌다 |
 | `cards/<slug>.md` | 읽기 카드: 결론 · 요점 · 본문 · 용어 · 우리 연구에 주는 뜻 · 핵심 수치 · 조심할 것. `(L61–63)` 은 digest 의 줄 번호 |
 | `values/<slug>.csv` | 그 논문의 핵심 수치 절과 결과 표에서 뽑은 값: 물성 · 계 · 값 · 단위 · 조건 · 근거(basis) · 검증(status) · 줄 · 인용문 |
