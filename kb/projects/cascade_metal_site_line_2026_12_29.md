@@ -105,5 +105,5 @@ pw.x 출력에서 값을 다시 읽어 기록과 견주고, 규칙을 처음부�
 - 2026-12-30 08:59 — 끝난 것을 올렸다 (`d704a40fd` · `db/raw/cascade_metal_site_2026_12_29/gabia_1230_085901`). UMA 249 · DFT 22 · GPU 3.9 시간. 멈출 사유 없이 눈금 단계의 끝에서 멈췄다.
 - 2026-12-31 18:30 — 사용자가 개정 2 를 승인했다 (*'둘 다 권고대로'* · `D-2026-12-29-cascade-metal-site-dft-amend2`). 눈금의 진동을 다시 내고 Zn · Ge 까지만 한다.
 - 2027-01-01 12:00 — Zn 과 Ge 까지 돌고 멈췄다 (GPU 20.4 시간). 13:24 에 올렸다 (`6482f34e6` · `db/raw/cascade_metal_site_2026_12_29/gabia_0101_132448`). 15:34 에 개정 3 을 정하고 읽었다: 두 금속 다 판정이 서지 않는다.
-- 2027-01-01 16:26 — 사용자가 섞은 셀 여덟의 DFT 를 승인했다 (*'DFT로 확인'* · `D-2026-12-29-cascade-metal-site-dft-amend4`).
+- 2027-01-01 16:26 — 사용자가 섞은 셀 여덟의 DFT 를 승인했다 (*'DFT로 확인'* · `D-2026-12-29-cascade-metal-site-dft-amend4`). 16:58 에 시작했다.
 - 판독 `db/properties/cascade_metal_site_gauge_reading_2026_12_30.json` · 따로 짠 판독기로 다시 셈한 것 `kb/reviews/claude_HB_repro_2026_12_30/`.
