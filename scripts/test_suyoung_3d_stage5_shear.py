@@ -155,7 +155,8 @@ class Plan(unittest.TestCase):
                 "--plate-cells": plates["plate_cells"], "--mu-floor": plates["mu_floor"], "--mu-lid": plates["mu_lid"],
                 "--mach": lid["platen_mach"], "--slow-at": lid["slow_at"], "--slow-factor": lid["slow_factor"], "--servo-kp": lid["servo_kp"], "--damp-hold": lid["damp_hold"],
                 "--target-gpa": lid["target_gpa"], "--hold-steps": lid["hold_steps"],
-                "--stage-a-gpa": path["a_gpa"], "--stage-a-steps": path["a_steps"], "--stage-speed": path["speed"], "--servo-mean-frames": path["servo_mean_frames"]}
+                "--stage-a-gpa": path["a_gpa"], "--stage-a-steps": path["a_steps"], "--stage-speed": path["speed"], "--servo-mean-frames": path["servo_mean_frames"],
+                "--d-am": p["box"]["d_am_um"], "--n-am": p["box"]["n_am_target"]}                                # without them the tool would take the grains of stage 4
         self.assertEqual({k: float(o.pop(k)) for k in want}, want)
         self.assertEqual([o.pop(k) for k in ("--touch", "--wall-touch", "--transfer", "--arch")], [rules["touch_rule"], rules["wall_touch_rule"], rules["transfer"], p["arch"]])
         self.assertEqual(o, {"--out": "OUT"})

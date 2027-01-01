@@ -23,7 +23,7 @@ TIME_S=86400
 DISK_GB=60
 SAID='활물질 4 µm 54 알과 전해질 1 µm 2555 알의 침대를 얇은 판 사이에서 100 MPa 까지 누르고 머문 뒤 300 MPa 까지 눌러 머문다.  팔 넷 (③ 거친 판 · ② 100 MPa 에서 전단 1 · ④ 300 MPa 에서 전단 0.1 · ① 미끄러운 판) × 충전 셋 + 마찰을 바꾼 짝 둘 = 런 열여섯'
 END_ON_PAPER='2027-01-02 00:00:00 +0900'
-COMMIT=849d83c2c541f6a00ad79e993ad3875b7ebd21f7
+COMMIT=bbbe5988747068fa7e0febfa48e05cc084ef409e
 CODE_TGZ=stage5s_code.tgz
 CODE_TGZ_SHA256=6d6329f77d059e9e88167bc264474cede0d6937eaf8041d2052cb576b75eabd7
 export TI_SKIP_VERSION_CHECK=ON PYTHONDONTWRITEBYTECODE=1
@@ -321,7 +321,7 @@ cat > "$S5S_DIR/plan.json" <<'S5S_PLAN_JSON_END'
  "lost_share": 0.03,
  "memory_mib": 23000,
  "disk_gb": 25,
- "code": {"commit": "849d83c2c541f6a00ad79e993ad3875b7ebd21f7", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_stage5_release_run.py": "e43c3c9325d7d2371d6ab20ebdb1d0199eb7558a47c0c55de357d28312c81fb0", "scripts/suyoung_3d_shear_dev.py": "7acc2833825d1f7cd1bb5dd1f0e74ec4963eeac4c86e2adba2026343e00b465f", "scripts/suyoung_3d_shear_read.py": "228dcdf8b645c4f3e8065921aed920f496b2b67bf8435ec9d3feddf5ccaadbe8", "scripts/suyoung_3d_contact_area.py": "aef952c7c174b91ce04bb6fe058a740847571d60d892983763b57df3fcd9f545", "scripts/suyoung_3d_transport.py": "351d2eabdf46a0248e483aef35a5e17790adf8e88bf800b066fedc4a2050864b", "scripts/suyoung_3d_stage5_shear_run.py": "841f737412668061de4adcc49c912d9a04f3b227beefc03b75f71945733567f0", "scripts/test_suyoung_3d_shear_dev.py": "48aabf5b127e41ec77ce7e452796a77b862fd84af93aeab70e86196ad9f0dbea", "scripts/test_suyoung_3d_engine_v2.py": "0f5369890d423d8a39971ccee534393484cc1c37f6351ad39a77da94c36bae8b", "docs/data/suyoung_3d_shear_dev_20261230/on_card.py": "b0e2bbb926a64f9a92ddb319f651dbfd04a0efd40986d6dc0af3a4bd1e8bca21"}},
+ "code": {"commit": "bbbe5988747068fa7e0febfa48e05cc084ef409e", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_stage5_release_run.py": "e43c3c9325d7d2371d6ab20ebdb1d0199eb7558a47c0c55de357d28312c81fb0", "scripts/suyoung_3d_shear_dev.py": "7acc2833825d1f7cd1bb5dd1f0e74ec4963eeac4c86e2adba2026343e00b465f", "scripts/suyoung_3d_shear_read.py": "228dcdf8b645c4f3e8065921aed920f496b2b67bf8435ec9d3feddf5ccaadbe8", "scripts/suyoung_3d_contact_area.py": "aef952c7c174b91ce04bb6fe058a740847571d60d892983763b57df3fcd9f545", "scripts/suyoung_3d_transport.py": "351d2eabdf46a0248e483aef35a5e17790adf8e88bf800b066fedc4a2050864b", "scripts/suyoung_3d_stage5_shear_run.py": "841f737412668061de4adcc49c912d9a04f3b227beefc03b75f71945733567f0", "scripts/test_suyoung_3d_shear_dev.py": "48aabf5b127e41ec77ce7e452796a77b862fd84af93aeab70e86196ad9f0dbea", "scripts/test_suyoung_3d_engine_v2.py": "0f5369890d423d8a39971ccee534393484cc1c37f6351ad39a77da94c36bae8b", "docs/data/suyoung_3d_shear_dev_20261230/on_card.py": "b0e2bbb926a64f9a92ddb319f651dbfd04a0efd40986d6dc0af3a4bd1e8bca21"}},
  "pool_gb": 22,
  "state_every_steps": 10000,
  "list_fraction": 0.5,
@@ -363,8 +363,8 @@ cat > "$S5S_DIR/plan.json" <<'S5S_PLAN_JSON_END'
  }
 }
 S5S_PLAN_JSON_END
-S5S_SUMS='3219e42610ec6ae922e6550e302fe82e  s5s_tool.sh
+S5S_SUMS='d09ac9e8cb2a37db7f47a5dccfd98cee  s5s_tool.sh
 561106d7ec6bf3531a7c99ce6b6ad888  s5s_job.sh
 66372f80a83609325f330b6a8e710e83  s3_run.py
-08bd404959ed7e5da01239f1542aa7f9  plan.json'
+0eee41ff2b237334934dbb4c6e29d589  plan.json'
 if (cd "$S5S_DIR" && printf '%s\n' "$S5S_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S5S_REPO" > "$S5S_DIR/code_source.txt"; bash "$S5S_DIR/s5s_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi
