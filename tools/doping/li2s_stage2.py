@@ -5,9 +5,10 @@
 
   python3 tools/doping/li2s_stage2.py --selftest
   python3 tools/doping/li2s_stage2.py targets  --expect-seal <봉인> --out F                               (저장소 · 1 단계와 큰 셀 다시 찾기를 읽은 뒤)
+  python3 tools/doping/li2s_stage2.py barriers --expect-seal <봉인> --targets F --read <A · B 의 판독> --out F2   (저장소 · A · B 를 읽은 뒤 → 묶음 C 의 대상)
   python3 tools/doping/li2s_stage2.py check    --expect-seal <봉인> [--qe-out F] [--write-sw F]            (봉인 · pw.x 의 판 — UMA 는 안 쓰므로 그 판은 보지 않고 적기만 한다)
-  python3 tools/doping/li2s_stage2.py dft-plan --expect-seal <봉인> --targets F --bundle A|B [--expect-plan H]            (검사 · CPU · 몇 초)
-  python3 tools/doping/li2s_stage2.py dft-init --expect-seal <봉인> --targets F --bundle A|B --run R [--pp-tar T] [--expect-plan H]
+  python3 tools/doping/li2s_stage2.py dft-plan --expect-seal <봉인> --targets F --bundle A|B|C [--expect-plan H]          (검사 · CPU · 몇 초)
+  python3 tools/doping/li2s_stage2.py dft-init --expect-seal <봉인> --targets F --bundle A|B|C --run R [--pp-tar T] [--expect-plan H]
   python3 tools/doping/li2s_stage2.py dft-next | dft-check --job J | dft-cost | dft-collect | status | export --out D       (러너가 부른다)
   python3 tools/doping/li2s_stage2.py upload   --expect-seal <봉인> --run R --repo <저장소 폴더> --label kgy|gabia        (묶어서 커밋 하나로 올린다 · GitHub 아이디와 토큰을 묻는다)
 
@@ -15,7 +16,9 @@
   A  작은 셀 (3×3×3 · kgy): 도펀트마다 가장 낮은 배치의 이온 이완 (큰 셀에서 다시 찾아 배치가 바뀐 도펀트는 앞의 것과 새것을 둘 다) · 공공을 풀어낸 상태의 이온 이완 ·
      두 셀 가운데 하나에서라도 0.10 eV 안에 든 다른 배치의 단일점 (없으면 둘째 하나) · 그 단일점이 0.05 eV 넘게 낮을 때만 그 배치의 이온 이완 (규칙 R4) · 부피 보정의 B 일곱 점 · 기준상 아홉의 vc-relax
   B  큰 셀 (4×4×4 · Γ 한 점 · gabia): 도펀트마다 가장 낮은 배치와 풀어낸 상태를 UMA 가 이완한 좌표 그대로 단일점 · 무도핑 하나 · 작은 셀의 같은 두 상태를 Γ 한 점으로
-  장벽 (견줌 둘 · 먼 홉 · 탈출 홉) 은 A · B 를 읽은 뒤의 줄이다 — 보류되지 않은 도펀트만 하기 때문이다. 띠틈은 이번 차수에 없다.
+  C  장벽 (3×3×3 · kgy · A 와 B 를 읽은 뒤 · 보류되지 않은 도펀트만): 견줌 둘 (0 단계에서 DFT 로 끝까지 푼 Zr · Cu/I 홉의 UMA 안장점 단일점) 이 맨 먼저 — 규칙 R1 을 못 지나면 거기서 멈춘다 →
+     도펀트마다 먼 홉의 끝점 이온 이완 · 먼 홉의 안장점 단일점 · 탈출 홉의 안장점 단일점 (UMA 에서 가장 낮은 홉과 그 0.05 eV 안의 홉). 안장점은 UMA 가 찾은 것이고 DFT 로는 한 번씩만 센다.
+  띠틈은 이번 차수에 없다.
 
 하는 일:
   · targets: 1 단계 원자료와 큰 셀 다시 찾기의 원자료 (지문 고정) 에서 구조를 모아 DFT 셀로 옮긴 파일을 만든다. 견줄 UMA 값도 같이 적는다 — 그 뒤로는 앞 자료를 다시 열지 않는다.
@@ -65,7 +68,7 @@ mask = G.mask
 # ---------------------------------------------------------------- 박아 둔 것 (결정의 글과 수 — 시험이 견준다)
 RULE = 'D-2026-12-28-li2s-stage2-dft-check'
 CAP_GPUH, TOP_K, MAX_VC = 60, S.K_STAGE2, 10
-CAP = {'A': 30, 'B': 12}            # 묶음마다의 몫 (GPU-h) — UMA 다시 찾기 4 + A 30 + B 12 + 장벽 14 = 60
+CAP = {'A': 30, 'B': 12, 'C': 14}   # 묶음마다의 몫 (GPU-h) — UMA 다시 찾기 4 + A 30 + B 12 + 장벽 C 14 = 60
 KEYS = ('Zn_8c', 'Al_8c', 'Ga_8c', 'Mg_8c', 'Cl_4a', 'Br_4a')      # 순위에 든 여섯 (다섯 + 다섯째와 비긴 채 잘린 Br)
 ARR_EV, NEAR_EV, ALT_EV = 0.05, 0.10, 0.05      # R4 이만큼 넘게 낮으면 그 배치도 이완 (eV/셀) · 함께 볼 배치의 창 (eV/셀) · 기준상의 다른 꼴 (eV/묶음)
 MAX_NAT, MAX_ELEC = 81, 400         # 기준상 vc-relax 의 크기 상한
@@ -78,15 +81,19 @@ PP_TAR = {'url': 'https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz',
 RAW07 = ('db/raw/li2s_cathode_doping_stage0_2026_12_24/kgy_s07', '32dee26b4dfa9b786749ea209ca6da95be05cb3af6dec15c2e8924a35989c4c1')      # 0 단계 기준상 DFT (refs_collect/refs_dft.json)
 OUTS = 'db/raw/li2s_cathode_doping_stage2_2026_12_30'      # 결과가 올라갈 자리 (안에 <기계>_<묶음>_<날짜_시각>)
 RAWB = ('db/raw/li2s_cathode_doping_bigcell_2026_12_30/kgy_END_0', '663fa5b11f3f7a44211a34b987ea054f1714af8c47e5b9f41a657d03cbf0136c')      # 큰 셀 다시 찾기 (1 단계 원자료의 지문은 li2s_bigcell.RAW1)
-SCHEMA = {'targets': 'li2s_s2_targets/v2', 'plan': 'li2s_s2_plan/v2', 'meta': 'li2s_s2_run/v2', 'job': 'li2s_s2_job/v2', 'out': 'li2s_s2_collect/v2'}
+SCHEMA = {'targets': 'li2s_s2_targets/v2', 'barriers': 'li2s_s2_barriers/v1', 'read': 'li2s_s2_read/v1', 'plan': 'li2s_s2_plan/v2', 'meta': 'li2s_s2_run/v2', 'job': 'li2s_s2_job/v2', 'out': 'li2s_s2_collect/v2'}
 IO = {k: {'input': i + '.in', 'out': i + '.out'} for k, i in (('sp', 'scf'), ('relax', 'relax'), ('vcrelax', 'vcrelax'))}
 RUN_FILES = ('run_meta.json', 'neb_meta.json', 'dft_meta.json', 'refs_meta.json', 'gap_meta.json', 'stage1_meta.json', 'bigcell_meta.json')
+RAW03 = ('db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s03', 'dea09f578c2b0362de7c2ab61afc040f690ccc383322983b9ee532a3a59a2778')      # 0 단계 UMA 경로 (견줌 둘의 안장점)
+RAW05 = ('db/raw/li2s_cathode_doping_stage0_2026_12_17/kgy_s05', '696d351db8179af3f27b91138d08219c856de568107f11ff132cb901c3a35d1c')      # 0 단계 DFT NEB (견줌 둘의 끝난 장벽)
+CAL, ESC_EV, ESC_MAX = ('Zr', 'CuI'), 0.05, 3      # 견줌 둘 · 가장 낮은 탈출 홉에서 이만큼 (eV) 안의 홉도 함께 센다 · 도펀트의 배치 하나에 많아야 셋
+R1_EV = LEDGER['saddle_calibration_eV']            # 규칙 R1 — UMA 안장점으로 낸 DFT 장벽과 끝난 DFT 장벽의 차
 GAMMA, K_AUTO = [1, 1, 1], 'K_POINTS automatic\n  1 1 1 0 0 0'
 
 
 # ---------------------------------------------------------------- 대상 파일 (1 단계 · 큰 셀 다시 찾기 → 구조와 견줄 값)
-def pinned_json(root, pin, rel):
-    """회수 폴더의 파일 하나 — 폴더의 SHA256SUMS 지문 · 파일 지문을 보고 연다."""
+def pinned_file(root, pin, rel):
+    """회수 폴더의 파일 하나 — 폴더의 SHA256SUMS 지문 · 파일 지문이 맞을 때만 그 자리를 준다."""
     base, want = pin
     p = os.path.join(root, base, 'SHA256SUMS')
     if not os.path.isfile(p) or S._sha256_file(p) != want:
@@ -95,7 +102,11 @@ def pinned_json(root, pin, rel):
     f = os.path.join(root, base, rel)
     if sums.get(rel) is None or not os.path.isfile(f) or S._sha256_file(f) != sums[rel]:
         raise Stop(f'{base}/{rel} 가 SHA256SUMS 와 다르다 (또는 없다)')
-    return D._read_json(f)
+    return f
+
+
+def pinned_json(root, pin, rel):
+    return D._read_json(pinned_file(root, pin, rel))
 
 
 def _val(tv, what):
@@ -253,9 +264,122 @@ def open_sources(seal, root=None):
     return old.ctx, old, big, res, F.Sources(old.ctx), (B.RAW1, RAWB)
 
 
+# ---------------------------------------------------------------- 장벽 묶음 C 의 대상 (A · B 를 읽은 뒤)
+def saddle(ctx, neb, syms, smap, k, hop, what):
+    """UMA 의 NEB 하나 → DFT 셀로 옮긴 안장점 줄 (가장 높은 상). 끝점이 가장 높거나, 덜 풀렸거나, 뛰는 Li 말고 다른 원자가 제자리를 벗어났으면 Stop."""
+    E = [float(e) for e in neb['energies_eV']]
+    i = int(np.argmax(E))
+    if not (neb['converged'] and neb['ci_ran'] and 0 < i < len(E) - 1):
+        raise Stop(f'{what}: UMA 경로가 끝까지 풀리지 않았거나 끝점이 가장 높다 — 사용자 결정')
+    Q = to_dft(ctx, neb['positions_A'][i], 3)
+    if len(Q) != len(syms):
+        raise Stop(f'{what}: 좌표 수가 원자 수와 다르다')
+    if smap is not None:
+        on = [j for j in range(len(syms)) if j != k]
+        s2 = [syms[j] for j in on]
+        if S.site_check(np.asarray(Q, float)[on], S._cell(3), D.dft_host(ctx)['a_conv_A'], [smap[j] for j in on], [a for a, s in enumerate(s2) if s not in ('Li', 'S')], symbols=s2, cell_A=cell_dft(ctx, 3))['reconstructed']:
+            raise Stop(f'{what}: 뛰는 Li 말고 다른 원자가 제자리를 벗어났다')
+    if syms[k] != 'Li':
+        raise Stop(f'{what}: 뛰는 원자가 Li 이 아니다')
+    return {'n': 3, 'symbols': list(syms), 'smap': None, 'positions_A': Q, 'orbit': hop, 'moving': int(k)}
+
+
+def calibrations(ctx, root=None):
+    """견줌 둘 (규칙 R1) — 0 단계에서 DFT NEB 로 끝까지 푼 두 홉의 UMA 안장점과, 그 DFT 의 떠나는 끝점 에너지 · 탈출 장벽."""
+    root, out = root or S.ROOT, []
+    recs = {r['path_id']: r for r in map(json.loads, gzip.open(pinned_file(root, RAW03, 'neb/records.jsonl.gz'), 'rt', encoding='utf-8'))}
+    plan, e3 = pinned_json(root, RAW05, 'dft_plan.json'), pinned_json(root, RAW05, 'dft_collect/e3_dft.json')
+    for name in CAL:
+        p, d = plan['paths'][name], e3['paths'][name]
+        r = recs[p['s03_path_id']]
+        if r['state'] != 'ok' or d['state'] != 'ok' or r['symbols'] != d['symbols'] or r['moving_atom'] != p['moving_atom'] or p['near'] != 'initial' or d['hop_id'] != p['hop_id'] \
+                or not np.allclose(plan['dft_cell_A'], cell_dft(ctx, 3), atol=1e-6) or not np.allclose(r['cell_A'], S._cell(3).L * (ctx['a_uma'] / 4.0), atol=1e-6):
+            raise Stop(f'견줌 {name}: 0 단계의 두 기록이 서로 안 맞는다')
+        out.append(dict(saddle(ctx, r['neb'], r['symbols'], None, p['moving_atom'], p['hop_id'], f'견줌 {name}'), name=name,
+                        E_near_eV=_val(d['initial']['energy'], f'견줌 {name} 의 끝점'), escape_eV=_val(d['dft']['escape'], f'견줌 {name} 의 장벽')))
+    return out
+
+
+def hops(ctx, run, t, arr):
+    """도펀트 하나 · 배치 하나 (arr = 대상 파일의 C 번호) 의 UMA 경로 (3×3×3) → {'E': 탈출 홉의 안장점들, 'SF': 먼 홉의 안장점, 'F': 먼 홉의 끝점, 'R': 먼 홉이 떠나는 풀어낸 상태의 번호}."""
+    key, sy, a = t['key'], run.sys(t['key']), ctx['a_uma']
+    b = run.base(key)
+    if b is None or b['orbit'] != t['C'][arr]['orbit']:
+        raise Stop(f'{key}: UMA 경로가 대상 파일의 배치에서 나온 것이 아니다')
+    ps = [p for p in run.paths(key) if p['kind'] != 'first_shell']
+    rec = {p['task']: run.rec[p['task']] for p in ps}
+    bad = [p['hop_id'] for p in ps if rec[p['task']]['state'] != 'ok']
+    if bad or sum(p['kind'] == 'far' for p in ps) != 1:
+        raise Stop(f"{key}: UMA 경로가 성하지 않다 ({', '.join(bad) or '먼 홉이 하나가 아니다'}) — 사용자 결정")
+
+    def one(p):
+        r, w = rec[p['task']], run.rec[f"rel:{key}@3:{p['w']}"] if p['w'] is not None else None
+        x, v = (b['x'], b['v']) if w is None else (tuple(w['X']), tuple(w['V']))
+        at, smap = sy.build(x, v)
+        at.positions = np.asarray(r['initial']['positions_A'], float)
+        _, s_f, k = O.hop_endpoint(at, smap, sy.fam, p['from'], p['to'], a)
+        if k != r['moving']:
+            raise Stop(f"{key} {p['hop_id']}: 뛰는 원자가 기록과 다르다")
+        syms, e = at.get_chemical_symbols(), {q: _val(r[q]['energy'], f"{key} {p['hop_id']}") for q in ('initial', 'final')}
+        s = dict(saddle(ctx, r['neb'], syms, smap, k, p['hop_id'], f"{key} {p['hop_id']}"), arr=arr, uma={'escape_eV': _val(r['profile']['escape'], 'UMA 탈출'), 'KRA_eV': _val(r['profile']['KRA'], 'UMA KRA'), 'end_eV': e['final'] - e['initial']})
+        return s, (syms, s_f, r['final']['positions_A']), w
+    esc = sorted((p for p in ps if p['kind'] == 'escape'), key=lambda p: (_val(rec[p['task']]['profile']['escape'], 'UMA 탈출'), p['hop_id']))
+    E = [one(p)[0] for p in esc]
+    E = [s for s in E if s['uma']['escape_eV'] - E[0]['uma']['escape_eV'] <= ESC_EV][:ESC_MAX]
+    far = next(p for p in ps if p['kind'] == 'far')
+    SF, (syms, s_f, pos), w = one(far)
+    Q = to_dft(ctx, pos, 3)
+    if S.site_check(np.asarray(Q, float), S._cell(3), D.dft_host(ctx)['a_conv_A'], s_f, [i for i, s in enumerate(syms) if s not in ('Li', 'S')], symbols=syms, cell_A=cell_dft(ctx, 3))['reconstructed']:
+        raise Stop(f'{key}: 먼 홉의 끝점이 DFT 셀로 옮기면 자리 검사에서 바뀐다')
+    j = next((j for j in t['C'][arr]['R'] if t['R'][j]['orbit'] == w['orbit']), None)
+    if j is None:
+        raise Stop(f'{key}: 먼 홉이 떠나는 상태가 A 에서 이완한 풀어낸 상태에 없다')
+    return {'E': E, 'SF': SF, 'F': {'n': 3, 'symbols': syms, 'smap': [list(s) for s in s_f], 'positions_A': Q, 'orbit': far['hop_id'].split('->', 1)[1].split('|', 1)[1]}, 'R': j}
+
+
+def make_barriers(ctx, old, big, T, rd, pins, root=None):
+    """A · B 의 판독 (rd) → 묶음 C 의 대상. 보류된 도펀트는 뺀다. 배치는 DFT 가 작은 셀에서 가장 낮다고 한 것 (큰 셀에서 센 첫째 배치가 그것과 다르면 둘 다 — 큰 셀의 탈출 항에 쓴다)."""
+    if rd.get('schema') != SCHEMA['read'] or rd.get('manifest_sha256') != ctx['seal'] or rd.get('큰_셀') is None:
+        raise Stop('A · B 를 다 읽은 판독이 아니다 — 장벽은 그 뒤에 센다')
+    if rd.get('멈추고_묻는다'):
+        raise Stop('보류가 둘을 넘는다 — 멈추고 묻는 자리다 (사용자 결정)')
+    out, held = [], []
+    for t in T['targets']:
+        key, g, s = t['key'], t['tag'].upper(), rd['작은_셀'][t['key']]
+        if s['보류']:
+            held.append(key)
+            continue
+        low = s['가장_낮은_배치']['잡']
+        runs = [big, old] if t['changed'] else [old]          # C 의 첫째 = 새 배치 (큰 셀 다시 찾기의 기록) · 둘째 = 앞의 배치 (1 단계의 기록)
+        m = re.fullmatch(rf'{g}_([CX])(\d+)', low)
+        if not m or m[1] == 'C' and int(m[2]) > len(t['C']):
+            raise Stop(f'{key}: 판독의 배치 {low!r} 가 대상 파일에 없다')
+        use = sorted({0, int(m[2]) - 1}) if m[1] == 'C' else [0]
+        H = {i: hops(ctx, runs[i], t, i) for i in use}
+        u4 = runs[0].e3(key, 4)
+        big4 = {'KRA_eV': _val(u4['E3_far_KRA'], f'{key} 큰 셀 KRA'), 'escape_eV': _val(u4['E3_escape_min'], f'{key} 큰 셀 탈출') if u4['escape_present'] else None}
+        out.append({'tag': t['tag'], 'key': key, 'rank': t['rank'], 'element': t['element'], 'low': low, 'C': [f'{g}_C{i + 1}' for i in use], 'R': f"{g}_R{H[0]['R'] + 1}",
+                    'F': H[0]['F'], 'SF': H[0]['SF'], 'E': [e for i in use for e in H[i]['E']], 'uma4': big4, 'uma_dE': {'C': [t['C'][i]['uma_dE'] for i in use], 'R': t['R'][H[0]['R']]['uma_dE']},
+                    'note': None if m[1] == 'C' else 'DFT 가 고른 배치에서는 UMA 가 탈출 홉을 찾은 적이 없다 — 작은 셀의 탈출 항은 확인 못 함'})
+    if not out:
+        raise Stop('장벽을 셀 도펀트가 없다')
+    return {'schema': SCHEMA['barriers'], 'manifest_sha256': ctx['seal'], 'decision': RULE, 'src': [list(p) for p in pins], 'cells_A': {'3': T['cells_A']['3']}, 'cal': calibrations(ctx, root), 'targets': out, 'held': held}
+
+
+def r1(T, done):
+    """견줌 (규칙 R1) → 못 지난 까닭 (지났으면 None). 두 대조가 다 있고, UMA 안장점으로 낸 DFT 탈출 장벽이 끝난 DFT 장벽과 둘 다 0.05 eV 안이어야 한다."""
+    for c in T['cal']:
+        q = done.get('CAL_' + c['name'].upper())
+        if not q or q['state'] != 'ok':
+            return f"견줌 {c['name']} 을 못 쟀다"
+        if not abs(q['result']['energy_eV'] - c['E_near_eV'] - c['escape_eV']) <= R1_EV:
+            return f"견줌 {c['name']} 이 끝난 DFT 장벽과 문턱 넘게 다르다"
+    return None
+
+
 def load_targets(ctx, path):
     T = D._read_json(path)
-    if T.get('schema') != SCHEMA['targets'] or T.get('manifest_sha256') != ctx['seal'] or T.get('decision') != RULE:
+    if T.get('schema') not in (SCHEMA['targets'], SCHEMA['barriers']) or T.get('manifest_sha256') != ctx['seal'] or T.get('decision') != RULE:
         raise Stop('대상 파일이 이번 봉인 · 결정의 것이 아니다')
     return T
 
@@ -269,6 +393,8 @@ def jobs_of(T, bundle):
         d = name.lower()
         J.append(dict({'job': name, 'kind': kind, 'tag': tag, 'dir': d, 'prefix': 's2_' + d, 'bin': 'pw', 'deps': list(deps), 'what': what}, **IO[kind], **kw))
 
+    if bundle in CAP and ('cal' in T) != (bundle == 'C'):
+        raise Stop(f'대상 파일이 묶음 {bundle} 의 것이 아니다')
     if bundle == 'A':
         for i, t in enumerate(T['targets']):          # 비용이 먼저 — 배치와 풀어낸 상태
             g = t['tag'].upper()
@@ -294,6 +420,15 @@ def jobs_of(T, bundle):
         for i, t in enumerate(T['targets']):
             for s in 'CR':
                 add(f"{t['tag'].upper()}_B{s}", 'sp', t['tag'], ['targets', i, 'big', s], k=GAMMA)
+    elif bundle == 'C':
+        for i, c in enumerate(T['cal']):          # 견줌이 맨 먼저 — 못 지나면 나머지를 돌리지 않는다 (next_job)
+            add(f"CAL_{c['name'].upper()}", 'sp', 'cal', ['cal', i])
+        for i, t in enumerate(T['targets']):
+            g = t['tag'].upper()
+            add(f'{g}_F', 'relax', t['tag'], ['targets', i, 'F'])
+            add(f'{g}_SF', 'sp', t['tag'], ['targets', i, 'SF'])
+            for j in range(len(t['E'])):
+                add(f'{g}_SE{j + 1}', 'sp', t['tag'], ['targets', i, 'E', j])
     else:
         raise Stop(f'모르는 묶음 {bundle!r}')
     if len({j['job'] for j in J}) != len(J):
@@ -342,7 +477,8 @@ def make_plan(ctx, T, bundle):
     els = sorted({s for j in J for s in struct(T, j)['symbols']})
     return {'schema': SCHEMA['plan'], 'mode': 'S2', 'bundle': bundle, 'manifest_sha256': ctx['seal'], 'decision': RULE, 'targets_sha256': F.canon_sha(T),
             'jobs': [{k: j[k] for k in ('job', 'kind', 'dir', 'deps')} | ({'when': j['when']} if 'when' in j else {}) for j in J], 'pp': dict(PP_TAR, new=[e for e in els if e not in ctx['pool']]),
-            'rules': {'CAP_GPUH': CAP[bundle], 'ARR_EV': str(ARR_EV), 'NEAR_EV': str(NEAR_EV), 'ALT_EV': str(ALT_EV), 'MAX_NAT': MAX_NAT, 'MAX_ELEC': MAX_ELEC, 'MAX_VC': MAX_VC}}
+            'rules': {'CAP_GPUH': CAP[bundle], 'R1_EV': str(R1_EV), 'ESC_EV': str(ESC_EV), 'ESC_MAX': ESC_MAX} if bundle == 'C' else
+            {'CAP_GPUH': CAP[bundle], 'ARR_EV': str(ARR_EV), 'NEAR_EV': str(NEAR_EV), 'ALT_EV': str(ALT_EV), 'MAX_NAT': MAX_NAT, 'MAX_ELEC': MAX_ELEC, 'MAX_VC': MAX_VC}}
 
 
 def plan_line(T, plan):
@@ -350,7 +486,7 @@ def plan_line(T, plan):
     for j in plan['jobs']:
         k = 'when' if 'when' in j else j['kind']
         n[k] = n.get(k, 0) + 1
-    name = {'A': '작은 셀 (이완 · 배치 · 기준상 · B)', 'B': '큰 셀 (Γ 한 점)'}[plan['bundle']]
+    name = {'A': '작은 셀 (이완 · 배치 · 기준상 · B)', 'B': '큰 셀 (Γ 한 점)', 'C': '장벽 (견줌 둘 · 먼 홉 · 탈출 홉)'}[plan['bundle']]
     return (f"2 단계 {plan['bundle']} — {name} · 도펀트 {len(T['targets'])} ({' · '.join(t['element'] for t in T['targets'])}) · 잡 {sum(v for k, v in n.items() if k != 'when')} "
             f"(이온 이완 {n.get('relax', 0)} · 단일점 {n.get('sp', 0)} · 기준상 {n.get('vcrelax', 0)})" + (f" + R4 가 걸릴 때만 {n['when']}" if n.get('when') else '')
             + f" · 새 원소의 PP {len(plan['pp']['new'])} · 상한 {plan['rules']['CAP_GPUH']} GPU-h · 계획 {F.canon_sha(plan)[:12]}…")
@@ -450,8 +586,8 @@ def load_jobs(ctx, T, meta, R):
 
 
 # ---------------------------------------------------------------- 출력 판독
-def judge_sp(ctx, s, segs):
-    """단일점 조각들 → (코드, 상태, 이유, 잰 것). 구조가 입력 그대로인지 · 수렴 · 에너지 하나 · 힘 전부를 본다."""
+def judge_sp(ctx, s, segs, l2=False):
+    """단일점 조각들 → (코드, 상태, 이유, 잰 것). 구조가 입력 그대로인지 · 수렴 · 에너지 하나 · 힘 전부를 본다. l2 = 모든 원자의 힘을 제곱해 더한 것의 제곱근도 적는다 (안장점 · 규칙 R2)."""
     p = G.read_out(segs[-1][1])
     info = {'n_segments': len(segs), 'n_k': p['n_k'], 'n_iter': p['n_iter_conv'], 'ram': p['ram'], 'wall_s': p['wall_s']}
     e = G._early(segs)
@@ -476,6 +612,8 @@ def judge_sp(ctx, s, segs):
         return 0, 'failed', ' · '.join(bad), info
     fo = np.linalg.norm(np.asarray(p['forces_Ry_bohr'], float) * D.RYB_EVA, axis=1)
     info.update(energy_eV=p['energy_Ry'] * D.RY_EV, max_force_eV_A=round(float(fo.max()), 6), max_force_atom=int(fo.argmax()))
+    if l2:
+        info['force_l2_eV_A'] = round(float(np.sqrt((fo ** 2).sum())), 6)
     return 0, 'ok', None, info
 
 
@@ -504,7 +642,7 @@ def judge_job(ctx, T, job, segs, d):
     """잡 하나의 출력 → (코드, 상태, 표지, 이유, 잰 것)."""
     s = struct(T, job)
     if job['kind'] == 'sp':
-        code, st, why, info = judge_sp(ctx, s, segs)
+        code, st, why, info = judge_sp(ctx, s, segs, l2='cal' in T)
         return code, st, [], why, info
     if job['kind'] == 'relax':
         return judge_relax(T, ctx, s, segs, d)
@@ -552,6 +690,8 @@ def next_job(ctx, T, meta, R, log=print):
         done = load_jobs(ctx, T, meta, R)
         if job['job'] in done:
             continue
+        if meta['bundle'] == 'C' and job['tag'] != 'cal' and r1(T, done):
+            return {'STOP_WHY': f'규칙 R1 — {r1(T, done)}. 나머지 장벽을 돌리지 않는다 (사용자 결정)'}
         late = [x for x in job['deps'] if (done.get(x) or {}).get('state') not in ('ok', 'flagged')]
         if late:
             put(job, 'skipped', [], '앞 잡이 ok 가 아니다: ' + ', '.join(late), {})
@@ -821,17 +961,20 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--selftest', action='store_true')
     sub = ap.add_subparsers(dest='cmd')
-    for name in ('targets', 'check', 'dft-plan', 'dft-init', 'dft-next', 'dft-check', 'dft-cost', 'dft-collect', 'status', 'export', 'upload'):
+    for name in ('targets', 'barriers', 'check', 'dft-plan', 'dft-init', 'dft-next', 'dft-check', 'dft-cost', 'dft-collect', 'status', 'export', 'upload'):
         p = sub.add_parser(name)
         p.add_argument('--expect-seal', required=True)
         if name in ('dft-init', 'dft-next', 'dft-check', 'dft-cost', 'dft-collect', 'status', 'export', 'upload'):
             p.add_argument('--run', required=True)
-        if name in ('dft-plan', 'dft-init'):
+        if name in ('barriers', 'dft-plan', 'dft-init'):
             p.add_argument('--targets', required=True)
+        if name in ('dft-plan', 'dft-init'):
             p.add_argument('--bundle', required=True, choices=sorted(CAP))
+        if name == 'barriers':
+            p.add_argument('--read', required=True)
         if name in ('dft-plan', 'dft-init', 'dft-next', 'dft-check', 'dft-collect'):
             p.add_argument('--expect-plan')
-        if name in ('targets', 'export'):
+        if name in ('targets', 'barriers', 'export'):
             p.add_argument('--out', required=True)
         if name == 'dft-init':
             p.add_argument('--pp-tar')
@@ -860,7 +1003,7 @@ def main(argv=None):
             ctx, old, big, res, src0, pins = open_sources(a.expect_seal)
             T = make_targets(ctx, old, big, res, src0, pins)
             D._write_json(a.out, T)
-            for b in sorted(CAP):
+            for b in 'AB':
                 plan = make_plan(ctx, T, b)
                 print(f'  {plan_line(T, plan)}\n  PLAN_SHA_{b}={F.canon_sha(plan)}')
             for t in T['targets']:
@@ -868,6 +1011,21 @@ def main(argv=None):
                 print(f"    {t['element']}: 배치 {' · '.join(map(n, t['C']))}{' (바뀜 — 앞의 것도 본다)' if t['changed'] else ''} · 풀어낸 상태 {' · '.join(map(n, t['R']))} · 다른 배치 {' · '.join(map(n, t['N']))}"
                       + (f" · ⚠ 작은 셀에 같은 꼴이 없는 것 {len(t['no_small_twin'])}" if t['no_small_twin'] else ''))
             print(f"    기준상 {' · '.join(p['name'] for p in T['phases'])} · 돌리지 않는 꼴 {' · '.join(q['formula'] + ' ' + str(q['n']) for q in T['other_forms']) or '없음'}\n  대상 파일 {a.out} · 지문 {S._sha256_file(a.out)}")
+            return 0
+        if a.cmd == 'barriers':
+            if os.path.exists(a.out):
+                raise Stop(f'{D._rel(a.out)} 이 이미 있다 — 덮어쓰지 않는다')
+            ctx, old, big, res, src0, pins = open_sources(a.expect_seal)
+            T, rd = load_targets(ctx, a.targets), D._read_json(a.read)
+            if F.canon_sha(T) != F.canon_sha(json.loads(json.dumps(make_targets(ctx, old, big, res, src0, pins)))):
+                raise Stop('대상 파일이 원자료에서 다시 만든 것과 다르다')
+            C = make_barriers(ctx, old, big, T, rd, [*pins, RAW03, RAW05, ('targets', S._sha256_file(a.targets)), ('read', S._sha256_file(a.read))])
+            D._write_json(a.out, C)
+            plan = make_plan(ctx, C, 'C')
+            print(f"  {plan_line(C, plan)}\n  PLAN_SHA_C={F.canon_sha(plan)}")
+            for t in C['targets']:
+                print(f"    {t['element']}: 배치 {t['low']} · 탈출 홉 {' · '.join(e['orbit'].split('|')[0] + ' (배치 ' + str(e['arr'] + 1) + ')' for e in t['E']) or '없음'} · 먼 홉 {t['SF']['orbit'].split('|')[0]}" + (f" · ⚠ {t['note']}" if t['note'] else ''))
+            print(f"    보류돼서 뺀 것 {' · '.join(k.split('_')[0] for k in C['held']) or '없음'}\n  대상 파일 {a.out} · 지문 {S._sha256_file(a.out)}")
             return 0
         ctx = D.load_context(a.expect_seal)
         if a.cmd == 'check':
@@ -960,6 +1118,13 @@ def _fake_tar(path, z, extra=()):
 def fake_E(T, bundle, shift=None):
     """UMA 의 차가 그대로 나오는 가짜 DFT 에너지 → {잡: eV} (이완은 마지막 값 · 기준상은 화학식 하나). shift = {잡: 더할 값}."""
     E, first = {}, RY_LAST * D.RY_EV
+    if bundle == 'C':
+        E = {'CAL_' + c['name'].upper(): c['E_near_eV'] + c['escape_eV'] for c in T['cal']}
+        for t in T['targets']:
+            g, b, u, r = t['tag'].upper(), -15000.0 - 100 * (t['rank'] - 1), t['SF']['uma'], t['uma_dE']['R']
+            E.update({f'{g}_F': b + r + u['end_eV'], f'{g}_SF': b + r + u['KRA_eV'] + u['end_eV'] / 2})
+            E.update({f'{g}_SE{j + 1}': b + t['uma_dE']['C'][t['C'].index(f"{g}_C{e['arr'] + 1}")] + e['uma']['escape_eV'] for j, e in enumerate(t['E'])})
+        return {k: v + (shift or {}).get(k, 0.0) for k, v in E.items()}
     for i, t in enumerate(T['targets']):
         g, b = t['tag'].upper(), -15000.0 - 100 * i
         if bundle == 'A':
@@ -1089,7 +1254,7 @@ def _selftest():
             and 'new' in ledger(lambda e: e['machine'].update(new=1))[1] and ledger(drop=True)[0] is False, '① 음성: 비준 전 · 다른 수 · 빠진 수 · 모르는 수 · 없는 결정')
         rt = ent['rules_text']
         chk(all(x in rt for x in ('(Zn · Al · Ga · Mg · Cl · Br)', 'MgS mp-1185942 · LiCl mp-22905', '원자라 등록한 상한 (81)', '0.10 eV 안에 든 다른 배치의 단일점 전부 (없으면 둘째 하나)', 'Al · Ga 는 두 공공 다', 'k 는 Γ 한 점',
-                                 '0.05 eV 넘게 낮으면 그 배치도 이온 이완한다', '많아야 10')) and sum(CAP.values()) + 4 + 14 == CAP_GPUH, '① 도구가 하는 일이 비준된 글에 있다 · 묶음의 몫을 더하면 상한 60')
+                                 '0.05 eV 넘게 낮으면 그 배치도 이온 이완한다', '많아야 10')) and sum(CAP.values()) + 4 == CAP_GPUH, '① 도구가 하는 일이 비준된 글에 있다 · 묶음의 몫을 더하면 상한 60')
         # ② 대상 파일 — 진짜 원자료에서
         ctx, old, big, rs, src0, pins = open_sources(seal)
         mk = lambda o=old, b=big, r=rs: make_targets(ctx, o, b, r, src0, pins)
@@ -1150,7 +1315,7 @@ def _selftest():
             '③ 차례 — 비용 (배치 · 풀어낸 상태) 이 먼저, 기준상이 맨 뒤 · 큰 셀 묶음은 작은 셀의 Γ 한 점이 먼저')
         sha = {b: F.canon_sha(plan[b]) for b in 'AB'}
         chk(all(sha[b] == F.canon_sha(json.loads(json.dumps(plan[b]))) == F.canon_sha(make_plan(ctx, json.loads(json.dumps(mk())), b)) for b in 'AB') and sha['A'] != sha['B'] and not re.search(r'\d\.\d{4,}', json.dumps(plan))
-            and all(plan[b]['pp']['new'] == ['Al', 'Br', 'Cl', 'Ga', 'Mg', 'Zn'] for b in 'AB') and stops(lambda: F.check_expect(plan['A'], '0' * 64), '블록이 박은') and stops(lambda: jobs_of(T, 'C'), '모르는 묶음'),
+            and all(plan[b]['pp']['new'] == ['Al', 'Br', 'Cl', 'Ga', 'Mg', 'Zn'] for b in 'AB') and stops(lambda: F.check_expect(plan['A'], '0' * 64), '블록이 박은') and stops(lambda: jobs_of(T, 'D'), '모르는 묶음') and stops(lambda: jobs_of(T, 'C'), '묶음 C 의 것이 아니다'),
             '③ 계획 — 다시 만들어도 · JSON 을 거쳐도 같은 해시 · 새 원소 여섯 · 음성: 다른 해시 · 모르는 묶음')
         # ④ PP
         tar = os.path.join(tmp, 'gbrv.tar.gz')
@@ -1163,7 +1328,7 @@ def _selftest():
             and stops(lambda: pp_from_tar(None, ['Al'], tmp), '묶음이 없거나') and stops(lambda: pp_from_tar(tar, ['Sr'], tmp, tsha), '(0 개)') and stops(lambda: pp_from_tar(t2, ['Al'], tmp, s2), '(2 개)')
             and stops(lambda: pp_from_tar(t2, ['Sr'], tmp, s2), 'z_valence'), '④ PP — 원소마다 하나 · 음성: 지문 · 묶음 없음 · 없는 원소 · 두 판 · 전자 수를 못 읽는 파일')
         # ⑤ 실행 폴더
-        ini = lambda R_, b='A', plan_=None, t_=tar, s_=tsha: init_run(ctx, T, plan_ or plan[b], R_, t_, s_, quiet)
+        ini = lambda R_, b='A', plan_=None, t_=tar, s_=tsha, T_=None: init_run(ctx, T_ or T, plan_ or plan[b], R_, t_, s_, quiet)
         R = {b: os.path.join(tmp, 'run' + b) for b in 'AB'}
         chk(all(ini(R[b], b) == 'new' and ini(R[b], b) == 'exists' and load_run(ctx, R[b], sha[b])[1] == plan[b] for b in 'AB') and open(os.path.join(R['A'], 'plan.txt')).read().startswith(f"MODE=S2\nBUNDLE=A\nJOBS={len(nm['A'])}\nJOB_LIST=T1_C1 T1_C2 ")
             and 'NAME_T1=Zn\n' in open(os.path.join(R['A'], 'plan.txt')).read(), '⑤ init — 처음 · 다시 붙이면 이어서')
@@ -1185,11 +1350,12 @@ def _selftest():
         # ⑥ 처음부터 끝까지 (가짜 출력)
         shown = []
 
-        def drive(R_, b='A', modes=None, limit=999, E_=None, hook=None):
-            c, (_, _, meta), E = with_pp(ctx, R_), load_run(ctx, R_), E_ or fake_E(T, b)
+        def drive(R_, b='A', modes=None, limit=999, E_=None, hook=None, T_=None, force=None):
+            t_ = T_ or T
+            c, (_, _, meta), E = with_pp(ctx, R_), load_run(ctx, R_), E_ or fake_E(t_, b)
             nx = None
             for _ in range(limit):
-                nx = next_job(c, T, meta, R_, shown.append)
+                nx = next_job(c, t_, meta, R_, shown.append)
                 if not nx.get('JOB'):
                     return nx
                 if hook:
@@ -1201,16 +1367,16 @@ def _selftest():
                 if nx['MODE'] == 'restart':
                     out = D._fake_relax_text(D.parse_scf_in(txt), e_first_Ry=E[nx['JOB']] / D.RY_EV + RY_LAST, start=2, restart=True)
                 else:
-                    out = _fake_out(txt, j['kind'], E[nx['JOB']], mode)
+                    out = _fake_out(txt, j['kind'], E[nx['JOB']], mode, **({'force': force[nx['JOB']]} if (force or {}).get(nx['JOB']) else {}))
                 with open(os.path.join(sv, G.XML), 'w') as fh:
                     fh.write(f"<{j['kind']}/>\n")
                 with open(os.path.join(d, nx['OUT']), 'w', encoding='utf-8') as fh:
                     fh.write(out)
-                code, msg = finalize(c, T, meta, R_, j, shown.append)
+                code, msg = finalize(c, t_, meta, R_, j, shown.append)
                 if code:
                     return dict(nx, code=code, msg=msg)
             return nx
-        jobs = lambda R_: load_jobs(ctx, T, load_run(ctx, R_)[2], R_)
+        jobs = lambda R_, T_=None: load_jobs(ctx, T_ or T, load_run(ctx, R_)[2], R_)
         order = []
         end = drive(R['A'], hook=lambda nx: order.append(nx['JOB']))
         rec = jobs(R['A'])
@@ -1365,6 +1531,106 @@ def _selftest():
         c5, c6, c7, c8 = cli('dft-check', '--run', R['A'], '--job', 'T9_X'), cli('dft-check', '--run', R['A'], '--job', 'T1_N1'), cli('status', '--run', R['A'], '--write-verdict'), cli('dft-next', '--run', R['A'])
         chk(c1[0] == 2 and '비준' in c1[1] and c2[0] == 0 and f"PLAN_SHA={sha['A']}" in c2[1] and c3[0] == 2 and c5[0] == 2 and c6[0] == 0 and '이미 기록됨' in c6[1] and c7[0] == 0 and os.path.isfile(os.path.join(R['A'], 'verdict.txt')) and c8 == (0, 'JOB=\n')
             and cli('targets', '--out', tp)[0] == 2, '⑪ 명령줄 — 비준 전에는 시작하지 않는다 · 계획 해시 · 다른 묶음의 해시 · 모르는 잡 · 있는 대상 파일이면 멈춤')
+        # ⑫ 장벽 묶음 C — 대상
+        def rdg(low=None, held=(), **kw):          # A · B 의 판독 (장벽이 쓰는 칸만)
+            return dict({'schema': SCHEMA['read'], 'manifest_sha256': seal, '큰_셀': {}, '멈추고_묻는다': False,
+                         '작은_셀': {t['key']: {'보류': ['x'] if t['element'] in held else [], '가장_낮은_배치': {'잡': (low or {}).get(t['element'], t['tag'].upper() + '_C1')}} for t in T['targets']}}, **kw)
+        mb = lambda r=None, o=old, b=big, t_=T: json.loads(json.dumps(make_barriers(ctx, o, b, t_, r or rdg(), pins)))
+        C = mb()
+        cb = {t['element']: t for t in C['targets']}
+        e3 = pinned_json(S.ROOT, RAW05, 'dft_collect/e3_dft.json')['paths']
+        chk([t['key'] for t in C['targets']] == list(KEYS) and C['held'] == [] and [[e['orbit'].split('|')[0] for e in t['E']] for t in C['targets']] == [['28->6']] * 4 + [['0->31']] * 2 and {t['R'] for t in C['targets']} == {f'T{i}_R1' for i in range(1, 7)}
+            and all(t['F']['orbit'] == t['SF']['orbit'].split('->')[1].split('|', 1)[1] for t in C['targets']), '⑫ 장벽의 대상 — 여섯 도펀트마다 탈출 홉 하나 · 먼 홉 하나 · 먼 홉의 끝점')
+        chk([c['name'] for c in C['cal']] == list(CAL) and all(c['E_near_eV'] == e3[c['name']]['initial']['energy']['value'] and c['escape_eV'] == e3[c['name']]['dft']['escape']['value'] and c['orbit'] == e3[c['name']]['hop_id'] and c['symbols'] == e3[c['name']]['symbols'] for c in C['cal']),
+            '⑫ 견줌 둘 — 0 단계에서 DFT 로 끝까지 푼 두 홉의 값')
+        fin3 = lambda k: (lambda q: q['initial']['energy']['value'] + q['dft']['escape']['value'])(e3[k])
+        dist = lambda q, P: (lambda d: np.linalg.norm(d - d.mean(0), axis=1))((lambda d: d - np.rint(d @ np.linalg.inv(T['cells_A']['3'])) @ np.asarray(T['cells_A']['3']))(np.asarray(q['positions_A']) - np.asarray(P)))
+        mid = {k: (np.asarray(e3[k]['initial']['positions_A']) + np.asarray(e3[k]['final']['positions_A'])) / 2 for k in CAL}
+        chk(all(near(q) > 1.9 for t in C['targets'] for q in [t['F'], t['SF'], *t['E']]) and all(near(c) > 1.9 and np.delete(dist(c, mid[c['name']]), c['moving']).max() < 0.35 and c['symbols'][c['moving']] == 'Li' for c in C['cal'])
+            and all(D.composition(q['symbols']) == by[t['element']]['comp'] for t in C['targets'] for q in [t['F'], t['SF'], *t['E']]), '⑫ 안장점과 끝점의 구조 — 가장 가까운 두 원자가 1.9 Å 보다 멀고 조성이 맞다 · 견줌의 안장점은 두 끝점 사이다')
+        t4 = lambda k: B.terms(big if by[k]['changed'] else old, by[k]['key'], 4)
+        t3 = lambda k: B.terms(big if by[k]['changed'] else old, by[k]['key'], 3)
+        def peak(el, q):          # 그 도펀트의 기록에서 가장 높은 상 (같은 홉이 두 기록에 다 있다)
+            m = next(r['neb'] for r in (big if by[el]['changed'] else old).rec.values() if r['state'] == 'ok' and 'neb' in r and abs(r['profile']['KRA']['value'] - q['uma']['KRA_eV']) < 1e-9)
+            return np.asarray(m['positions_A'][int(np.argmax(m['energies_eV']))], float)
+        pz = pinned_json(S.ROOT, RAW05, 'dft_plan.json')['paths']['Zr']; rz = next(r for r in map(json.loads, gzip.open(pinned_file(S.ROOT, RAW03, 'neb/records.jsonl.gz'), 'rt', encoding='utf-8')) if r['path_id'] == pz['s03_path_id'])
+        at_ = lambda f: np.asarray(saddle({**ctx, 'a_uma': ctx['a_uma'] * f}, rz['neb'], rz['symbols'], None, pz['moving_atom'], 'x', 'x')['positions_A'], float)
+        chk(all(np.allclose(np.asarray(q['positions_A'], float), peak(t['element'], q), atol=1e-5) for t in C['targets'] for q in [t['SF'], *t['E']]) and np.allclose(at_(1.01) * 1.01, at_(1.0), atol=2e-5),
+            '⑫ 안장점은 길에서 가장 높은 상이고, 분율 좌표 그대로 DFT 의 셀로 옮긴다 (UMA 이완이 DFT 격자에서 한 걸음도 안 움직여 두 셀이 같다 — 1 % 다른 격자를 만들어 본다)')
+        chk(stops(lambda: calibrations({**ctx, 'a_uma': ctx['a_uma'] * 1.001}), '서로 안 맞는다'), '⑫ 음성: 견줌의 UMA 셀이 지금 것과 다르면 멈춘다')
+
+        def turned(f):          # Al 의 풀어낸 상태 둘의 차례를 뒤집거나 이름을 바꾼 대상 (만든 것)
+            T_ = json.loads(json.dumps(T)); q = next(x for x in T_['targets'] if x['element'] == 'Al'); f(q)
+            return T_
+
+        def flip(q):
+            q['R'] = q['R'][::-1]
+            for c in q['C']:
+                c['R'] = [len(q['R']) - 1 - j for j in c['R']]
+        chk(len(by['Al']['R']) == 2 and next(t['R'] for t in mb(t_=turned(flip))['targets'] if t['element'] == 'Al') == 'T2_R2' and stops(lambda: mb(t_=turned(lambda q: [r.update(orbit='?') for r in q['R']])), '풀어낸 상태에 없다'),
+            '⑫ 먼 홉이 떠나는 상태는 자리의 이름으로 찾는다 (차례가 아니라) · 음성: A 에 없으면 멈춘다')
+        ends = [q['uma'] for m in (C, mb(rdg({'Al': 'T2_C2', 'Ga': 'T3_C2'}))) for t in m['targets'] for q in [t['SF'], *t['E']]]
+        path = {round(r['profile']['KRA']['value'], 9): r['neb']['energies_eV'] for u_ in (old, big) for r in u_.rec.values() if r['state'] == 'ok' and 'neb' in r}
+        chk(len(ends) >= 26 and all(abs(u['end_eV'] - (path[round(u['KRA_eV'], 9)][-1] - path[round(u['KRA_eV'], 9)][0])) < 1e-4 for u in ends) and any(abs(u['end_eV']) > .02 for u in ends), '⑫ 다른 끝점의 높이 = 길의 마지막 상 − 첫 상 (부호까지 · 안장점이 두 끝점보다 높은지 볼 때 쓴다)')
+        chk(all(abs(cb[k]['SF']['uma']['KRA_eV'] - t3(k)[1]) < 1e-9 and abs(cb[k]['E'][0]['uma']['escape_eV'] - t3(k)[2]) < 1e-9 and abs(cb[k]['uma4']['KRA_eV'] - t4(k)[1]) < 1e-9 and cb[k]['uma4']['escape_eV'] == t4(k)[2] for k in cb), '⑫ 견줄 UMA 의 장벽이 1 단계 · 큰 셀 판독기의 값과 같다')
+        C2 = mb(rdg({'Zn': 'T1_C2', 'Al': 'T2_C2', 'Mg': 'T4_X1'}, held=('Ga',)))
+        c2 = {t['element']: t for t in C2['targets']}
+        chk(C2['held'] == ['Ga_8c'] and [(e['arr'], e['orbit'].split('|')[0]) for e in c2['Al']['E']] == [(0, '28->6'), (1, '31->19')] and c2['Zn']['C'] == ['T1_C1', 'T1_C2'] and len(c2['Zn']['E']) == 1 and c2['Mg']['C'] == ['T4_C1'] and '확인 못 함' in c2['Mg']['note'] and c2['Al']['note'] is None,
+            '⑫ DFT 가 앞의 배치를 고르면 두 배치의 탈출 홉을 다 본다 · 보류된 도펀트는 뺀다 · 다른 배치 (R4) 로 바뀌면 그 까닭을 적는다')
+        ptask = next(p['task'] for p in old.paths('Mg_8c') if p['kind'] == 'escape')
+        pr = old.rec[ptask]
+        nb = lambda **kw: dict(copy.deepcopy(pr['neb']), **kw)
+        up_ = [float(i) for i in range(len(pr['neb']['energies_eV']))]
+        off_ = copy.deepcopy(pr['neb'])
+        k_ = int(np.argmax(off_['energies_eV']))
+        off_['positions_A'][k_][0 if pr['moving'] else 1][0] += 1.6
+        chk(stops(lambda: mb(rdg(manifest_sha256='0' * 64)), '다 읽은 판독이 아니다') and stops(lambda: mb(rdg(큰_셀=None)), '다 읽은 판독이 아니다') and stops(lambda: mb(rdg(멈추고_묻는다=True)), '보류가 둘을 넘는다') and stops(lambda: mb(rdg({'Zn': 'T2_C1'})), '대상 파일에 없다')
+            and stops(lambda: mb(rdg({'Mg': 'T4_C2'})), '대상 파일에 없다') and stops(lambda: mb(rdg(held=('Zn', 'Al', 'Ga', 'Mg', 'Cl', 'Br'))), '장벽을 셀 도펀트가 없다'), '⑫ 음성: 다른 봉인 · 큰 셀을 안 읽은 판독 · 보류가 너무 많은 판독 · 모르는 배치 · 다 보류')
+        chk(stops(lambda: mb(o=but(old, ptask, state='flagged')), '성하지 않다') and stops(lambda: mb(o=but(old, ptask, neb=nb(converged=False))), '끝까지 풀리지') and stops(lambda: mb(o=but(old, ptask, neb=nb(energies_eV=up_))), '끝점이 가장 높다')
+            and stops(lambda: mb(o=but(old, ptask, neb=off_)), '제자리를 벗어났다') and stops(lambda: mb(o=but(old, ptask, moving=pr['moving'] + 1)), '기록과 다르다'), '⑫ 음성: 표지가 붙은 경로 · 덜 풀린 경로 · 끝점이 가장 높은 경로 · 벗어난 원자 · 다른 뛰는 원자')
+        with const(RAW03=(RAW03[0], '0' * 64)):
+            a_ = stops(mb, '박아 둔 지문과 다르다')
+        with const(ESC_EV=9.0):
+            n9 = [len(t['E']) for t in mb(rdg({'Al': 'T2_C2'}))['targets']]
+        chk(a_ and n9 == [1, 3, 1, 1, 1, 1], '⑫ 음성: 견줌 자료의 지문 · 창을 넓히면 둘째 탈출 홉이 든다')
+        # ⑬ 장벽 묶음의 계획 · 끝까지
+        plan['C'] = make_plan(ctx, C, 'C')
+        J['C'] = {j['job']: j for j in jobs_of(C, 'C')}
+        nm['C'], sha['C'] = [j['job'] for j in plan['C']['jobs']], F.canon_sha(plan['C'])
+        chk(nm['C'][:5] == ['CAL_ZR', 'CAL_CUI', 'T1_F', 'T1_SF', 'T1_SE1'] and len(nm['C']) == 20 and sum(j['kind'] == 'relax' for j in plan['C']['jobs']) == 6 and plan['C']['rules'] == {'CAP_GPUH': 14, 'R1_EV': '0.05', 'ESC_EV': '0.05', 'ESC_MAX': 3}
+            and stops(lambda: jobs_of(C, 'A'), '묶음 A 의 것이 아니다') and stops(lambda: jobs_of(C, 'B'), '묶음 B 의 것이 아니다') and sha['C'] == F.canon_sha(make_plan(ctx, json.loads(json.dumps(mb())), 'C')), '⑬ 계획 — 견줌이 맨 먼저 · 잡 스물 · 음성: 다른 묶음의 대상 파일')
+        line = {b: re.search(r'PLAN=([0-9a-f]{64})', open(os.path.join(S.ROOT, 'tools/doping', f), encoding='utf-8').read())[1] for b, f in (('A', 'li2s_stage2a_kgy.sh'), ('B', 'li2s_stage2b_gabia.sh'))}
+        chk(all(line[b] == sha[b] for b in 'AB'), '⑬ 앞의 두 묶음의 계획은 돌고 있는 줄이 박은 해시 그대로다')
+        RC = os.path.join(tmp, 'runC')
+        chk(ini(RC, 'C', T_=C) == 'new' and ini(RC, 'C', T_=C) == 'exists' and load_run(ctx, RC, sha['C'])[0] == C, '⑬ init — 처음 · 다시 붙이면 이어서')
+        order = []
+        end = drive(RC, 'C', hook=lambda nx: order.append(nx['JOB']), T_=C)
+        qc = jobs(RC, C)
+        collect(ctx, C, load_run(ctx, RC)[2], RC, shown.append)
+        export(ctx, RC, os.path.join(tmp, 'rawC'), shown.append)
+        rr = reread(ctx, *load_run(ctx, os.path.join(tmp, 'rawC')), os.path.join(tmp, 'rawC'), tsha)
+        chk(end == {'JOB': ''} and order == nm['C'] and all(r['state'] == 'ok' for r in qc.values()) and '계산 끝 (묶음 C · 잡 20/20)' in verdict(RC) and {k: r['result'] for k, r in rr.items()} == {k: r['result'] for k, r in qc.items()}, '⑬ 장벽 묶음이 차례로 다 돌고, 다시 읽은 기록이 같다')
+        n_ = len(C['targets'][0]['SF']['symbols'])
+        chk(all(('force_l2_eV_A' in r['result']) == (r['kind'] == 'sp') for r in qc.values()) and abs(qc['T1_SF']['result']['force_l2_eV_A'] ** 2 - (0.01 ** 2 + (n_ - 1) * 3 * (1e-5 * D.RYB_EVA) ** 2)) < 1e-7 and not any('force_l2_eV_A' in r['result'] for r in rec.values()),
+            '⑬ 안장점에는 모든 원자의 힘을 더한 길이를 함께 적는다 (앞의 두 묶음의 기록 꼴은 그대로다)')
+
+        def calib(k, shift=None, modes=None):
+            r_ = os.path.join(tmp, k)
+            ini(r_, 'C', T_=C)
+            return drive(r_, 'C', E_=fake_E(C, 'C', shift), modes=modes, T_=C, limit=4), jobs(r_, C)
+        g1, g2 = calib('cal1', {'CAL_ZR': 0.049, 'CAL_CUI': -0.049}), calib('cal2', {'CAL_CUI': -0.051})
+        g3, g4 = calib('cal3', modes={'CAL_ZR': 'noconv'}), calib('cal4', {'CAL_ZR': 0.051})
+        chk('STOP_WHY' not in g1[0] and len(g1[1]) == 4 and all('규칙 R1' in g[0].get('STOP_WHY', '') and list(g[1]) == ['CAL_ZR', 'CAL_CUI'] for g in (g2, g3, g4)) and 'CuI' in g2[0]['STOP_WHY'] and '못 쟀다' in g3[0]['STOP_WHY'] and not re.search(r'\d\.\d', g2[0]['STOP_WHY']),
+            '⑬ 규칙 R1 — 두 견줌이 다 있고 0.05 eV 안일 때만 나머지를 돈다 (하나라도 아니면 멈춘다 · 값은 안 찍는다)')
+        tq, tr_ = os.path.join(tmp, 'TC.json'), os.path.join(tmp, 'read.json')
+        D._write_json(tr_, rdg())
+        c1, c2 = cli('barriers', '--targets', tp, '--read', tr_, '--out', tq), cli('barriers', '--targets', tp, '--read', tr_, '--out', tq)
+        D._write_json(os.path.join(tmp, 'Tx.json'), dict(T, cells_A=dict(T['cells_A'], extra=[])))
+        c3, c4 = cli('dft-plan', '--targets', tq, '--bundle', 'C'), cli('dft-plan', '--targets', tq, '--bundle', 'A')
+        c5 = cli('barriers', '--targets', os.path.join(tmp, 'Tx.json'), '--read', tr_, '--out', tq + '2')
+        cq = D._read_json(tq)
+        chk(c1[0] == 0 and '잡 20' in c1[1] and c2[0] == 2 and '덮어쓰지' in c2[1] and c3[0] == 0 and c4[0] == 2 and c5[0] == 2 and {k: v for k, v in cq.items() if k != 'src'} == {k: v for k, v in C.items() if k != 'src'} and [x[0] for x in cq['src'][-2:]] == ['targets', 'read'] and not re.search(r'\d\.\d{3}', c1[1]),
+            '⑬ 명령줄 — 판독에서 장벽의 대상을 만든다 · 음성: 있는 파일 · 다른 묶음 · 원자료와 다른 대상 파일')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f'selftest: {res[1]}/{res[0]} · {time.monotonic() - t_start:.0f} s')

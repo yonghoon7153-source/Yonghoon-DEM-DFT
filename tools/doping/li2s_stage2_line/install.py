@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """2 단계의 시작 줄을 저장소 (또는 사본) 에 앉힌다 — 틀의 빈칸 (기계 · 묶음 · 계획 · 대상 · 지문) 을 채우고 문서의 지문까지 적는다.
-   쓰는 법: install.py <나무> <대상 파일 (나무 안 경로)> <A|B> <계획 해시> <YYYY-MM-DD>"""
+   쓰는 법: install.py <나무> <대상 파일 (나무 안 경로)> <A|B|C> <계획 해시> <YYYY-MM-DD>
+   C (장벽) 의 대상 파일은 A · B 를 읽은 뒤에 만든다 (li2s_stage2.py barriers)."""
 import hashlib, os, re, sys
 L = os.path.dirname(os.path.abspath(__file__))
 PIN = [f"tools/doping/{x}" for x in ("li2s_stage2.py", "li2s_stage1.py", "li2s_stage0_gap.py", "li2s_stage0_refs.py", "li2s_stage0_run.py", "run_li2s_stage0_kgy.sh", "watch_li2s_stage0.sh", "li2s_screen.py", "li2s_orbits.py")] + \
@@ -18,6 +19,11 @@ MACH = {
                      "PY=$A/miniforge3/envs/uma/bin/python; PWX=$A/qe-7.4.1-gpu/bin/pw.x; TAR=$K/pseudo_gbrv/all_pbe_UPF_v1.5.tar.gz\n"
                      "OTHERS=metal; WAIT_FOR=ocheck      # 살아 있으면 시작하지 않는 것 · 끝나기를 기다릴 것 (B2O3 산소 자리의 확인 — GPU 를 비웠다 채웠다 해서 틈에 끼어들면 안 된다)",
           "PASTE": ("/data/work/repo", "/data/work")},
+    "C": {"MACH": "kgy", "NAME": "li2s_stage2c_kgy.sh", "WHAT": "장벽", "TMUX": "li2s_s2c", "RUN": "li2s_s2c_kgy", "CAP": "14", "FREE": "30", "HOURS": "4 – 12",
+          "MACHINE": "M=$HOME/lldvar; K=$HOME/work; A=$HOME/apps        # kgy 의 저장소 · 작업 자리 · 프로그램 자리\n"
+                     "PY=$A/miniforge3/envs/uma/bin/python; PWX=$A/qe-7.4.1-gpu/bin/pw.x; TAR=$K/gbrv/all_pbe_UPF_v1.5.tar.gz\n"
+                     "OTHERS=\"li2s_big li2s_s1 li2s_s2 li2s_s2a\"; WAIT_FOR=      # 살아 있으면 시작하지 않는 것 (같은 GPU 를 쓰던 우리 줄) · 끝나기를 기다릴 것",
+          "PASTE": ("$HOME/lldvar", "$HOME/work")},
 }
 
 

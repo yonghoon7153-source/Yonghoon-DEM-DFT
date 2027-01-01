@@ -1,7 +1,7 @@
 ---
 title: "Li₂S 양극 도핑 2 단계 — 순위에 든 도펀트를 DFT 로 확인하는 계획 (12-30 에 고침 · 승인됨)"
 date: 2026-12-28
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [li2s-cathode, Li₂S 양극 도핑, qe, kgy, gpu, neb, plan]
 status: 승인됨 (사용자 2026-12-30 12:04 KST '권고대로해') · 처음 안은 1 단계 순위를 보기 전에 적었고, 두 곳의 반박 (HC) 뒤 12-30 에 고쳤다 (0 절) · 계산 0 건
 kind: plan
@@ -39,6 +39,8 @@ evidenceScope: single-source
 - 모두 14 – 46 시간쯤이고, 상한은 60 시간 그대로예요. 기준 결정의 셀 이완 (vc-relax) 은 여덟, 많아야 열이에요.
 - 차례 1 은 끝났어요 (12-30 오후 · GPU 1.2 시간). 차례 2 의 줄 둘은 준비됐어요 (12-30 저녁): 작은 셀은 kgy `kb/projects/li2s_stage2a_kgy_line_2026_12_30.md`, 큰 셀은 gabia `kb/projects/li2s_stage2b_gabia_line_2026_12_30.md`. 차례 3 의 줄은 두 줄을 읽은 뒤에 드려요.
 - **차례 1 의 결과** (`db/properties/li2s_cathode_doping_bigcell_reading_2026_12_30.json`): Zn · Al · Ga 는 큰 셀에서 빈자리가 도펀트 바로 옆에 있는 것이 가장 낮아요. 세는 법 셋과 두 셀에서 다 남는 말은 'Zn 은 Al · Ga · Br · Cl 보다 앞이고, Zn 과 Mg 는 가르지 못한다' 예요.
+- **차례 2 의 결과** (01-01 · `db/properties/li2s_cathode_doping_stage2_ab_reading_2027_01_01.json`): 여섯 모두 DFT 가 UMA 와 문턱 안에서 맞아요 (비용 0.02 eV 안 · 녹이는 에너지 0.05 eV 안). 'Zn 은 Al · Ga · Br · Cl 보다 앞' 이 DFT 의 두 셀에서도 남았고, Zn 과 Mg 는 여전히 가르지 못해요.
+- **차례 3 의 줄** (01-01): kgy `kb/projects/li2s_stage2c_kgy_line_2027_01_01.md` · 22 잡 · 어림 4 – 12 시간.
 - 기준 결정은 여덟이 아니라 아홉을 돌아요. 다른 꼴을 셀 때 화학식마다 하나씩만 본 우리 실수예요 (등록의 추가 기록 · 승인받은 열 안).
 - 끝나면 'Zn 이 Al · Ga · Br · Cl 보다 앞' 이 DFT 에서도 남는지, 나머지가 서로 갈리는지 비기는지를 말할 수 있어요. 순서가 '유지된다' 같은 말은 쓰지 않아요.
 

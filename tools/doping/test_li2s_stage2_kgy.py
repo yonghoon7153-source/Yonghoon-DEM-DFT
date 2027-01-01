@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_li2s_stage2_kgy.py — Li₂S 2 단계의 붙이는 두 줄 (작은 셀 · kgy / 큰 셀 · gabia) 을 노트에서 뽑아 가짜 기계에서 끝까지 돌려 본다. 스크립트 · 러너 · 구동기 · 감시 · 올리기가 한 줄에서 이어지는지 보는 시험이다.
+"""test_li2s_stage2_kgy.py — Li₂S 2 단계의 붙이는 줄 (작은 셀 · kgy / 큰 셀 · gabia / 장벽 · kgy — 장벽 줄은 A · B 를 읽은 뒤에 생긴다) 을 노트에서 뽑아 가짜 기계에서 끝까지 돌려 본다. 스크립트 · 러너 · 구동기 · 감시 · 올리기가 한 줄에서 이어지는지 보는 시험이다.
 
   python3 tools/doping/test_li2s_stage2_kgy.py [이름 …]      python3 … --show 이름 (화면 그대로)      python3 … --mutate [이름 …] (지킴 줄을 하나씩 깨 보고 빨강이 되는지)
   GITBIN=<git 2.25.1 의 bin> python3 …  (kgy 의 옛 git 으로)
@@ -24,13 +24,16 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 rd = lambda p: open(p, encoding='utf-8').read()
 sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 DRV, RUN, WATCH = (f'tools/doping/{x}' for x in ('li2s_stage2.py', 'run_li2s_stage0_kgy.sh', 'watch_li2s_stage0.sh'))
-SHS = {'A': 'tools/doping/li2s_stage2a_kgy.sh', 'B': 'tools/doping/li2s_stage2b_gabia.sh'}
+SHS = {'A': 'tools/doping/li2s_stage2a_kgy.sh', 'B': 'tools/doping/li2s_stage2b_gabia.sh', 'C': 'tools/doping/li2s_stage2c_kgy.sh'}
+if not os.path.exists(os.path.join(REPO, SHS['C'])):
+    SHS.pop('C')
 if not all(os.path.exists(os.path.join(REPO, p)) for p in SHS.values()):
     sys.exit('시작 줄이 저장소에 없다 — 앉히는 법 = tools/doping/li2s_stage2_line/README.md')
 S0 = {b: rd(os.path.join(REPO, p)) for b, p in SHS.items()}
 DOC = {b: re.search(r'붙이는 줄 = (\S+\.md)', s).group(1) for b, s in S0.items()}
 var = lambda b, k: re.search(rf'^(?:.*; )?{k}=([^\s;]+)', S0[b], re.M).group(1)
-TARGETS, SEAL, TAR_SHA = var('A', 'TARGETS'), var('A', 'SEAL'), var('A', 'TAR_SHA')
+TARGETS, SEAL, TAR_SHA = {b: var(b, 'TARGETS') for b in SHS}, var('A', 'SEAL'), var('A', 'TAR_SHA')
+NAMES = {'A': ('li2s_s2a', 'li2s_s2a_kgy'), 'B': ('li2s_s2b', 'li2s_s2b_gabia'), 'C': ('li2s_s2c', 'li2s_s2c_kgy')}
 PINNED = {b: [ln.split('  ')[1].rstrip('"') for ln in re.search(r'PINS="(.*?)"', s, re.S).group(1).split('\n')] for b, s in S0.items()}
 LEDGER, BR = 'db/governance/decisions.json', 'claude/friendly-meitner-lldvar'
 RULE, CARDID = 'D-2026-12-28-li2s-stage2-dft-check', 'D-2026-12-08-li2s-cathode-doping-screen'
@@ -55,8 +58,8 @@ import json, os, sys
 D, T = sys.argv[1:3]
 sys.path.insert(0, D + '/tools/doping')
 import li2s_stage2 as Z
-t = json.load(open(sys.argv[3], encoding='utf-8'))
-for b in 'AB':
+for b, f in json.loads(sys.argv[3]).items():
+    t = json.load(open(D + '/' + f, encoding='utf-8'))
     J, E = Z.jobs_of(t, b), Z.fake_E(t, b)
     json.dump({j['prefix']: E[j['job']] + (Z.RY_LAST * Z.D.RY_EV if j['kind'] == 'relax' else 0.0) for j in J}, open(f'{T}/sp{b}.json', 'w'))
     json.dump([[j['job'], j['prefix'], 'when' in j] for j in J], open(f'{T}/jobs{b}.json', 'w'))
@@ -67,7 +70,7 @@ print('TAR', Z._fake_tar(T + '/gbrv.tar.gz', Z.FAKE_Z))
 def seed(T, patch=()):
     """필요한 파일만 베낀 저장소 → (폴더 · {묶음: 스크립트 지문}). PP 묶음의 지문을 가짜 묶음 것으로 바꾸고 계획과 지문을 다시 낸다."""
     D = os.path.join(T, 'seed')
-    rel = {p for b in 'AB' for p in PINNED[b]} | {LEDGER, SHELL, *SHS.values(), *DOC.values()} | {os.path.relpath(os.path.join(r, f), REPO) for r, _, fs in os.walk(os.path.join(REPO, IN)) for f in fs}
+    rel = {p for b in SHS for p in PINNED[b]} | {LEDGER, SHELL, *SHS.values(), *DOC.values()} | {os.path.relpath(os.path.join(r, f), REPO) for r, _, fs in os.walk(os.path.join(REPO, IN)) for f in fs}
     for p in sorted(rel):
         os.makedirs(os.path.dirname(os.path.join(D, p)), exist_ok=True)
         shutil.copyfile(os.path.join(REPO, p), os.path.join(D, p))
@@ -77,13 +80,13 @@ def seed(T, patch=()):
         assert s.count(a) == 1, (p, s.count(a), a)
         put(p, s.replace(a, b))
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
-    r = sh([sys.executable, '-B', '-c', MK, D, T, os.path.join(D, TARGETS)], env=env)
+    r = sh([sys.executable, '-B', '-c', MK, D, T, json.dumps(TARGETS)], env=env)
     assert 'TAR ' in r.stdout, r.stdout[-400:] + r.stderr[-1200:]
     tar, out = r.stdout.split('TAR ')[1].split()[0], {}
     for p in (DRV, *SHS.values()):
         s = rd(os.path.join(D, p)); assert s.count(TAR_SHA) == 1, p; put(p, s.replace(TAR_SHA, tar))
     for b, p in SHS.items():
-        r = sh([sys.executable, '-B', os.path.join(D, DRV), 'dft-plan', '--expect-seal', SEAL, '--targets', os.path.join(D, TARGETS), '--bundle', b], env=env)
+        r = sh([sys.executable, '-B', os.path.join(D, DRV), 'dft-plan', '--expect-seal', SEAL, '--targets', os.path.join(D, TARGETS[b]), '--bundle', b], env=env)
         assert 'PLAN_SHA=' in r.stdout, r.stdout[-400:] + r.stderr[-800:]
         s = rd(os.path.join(D, p))
         for x in PINNED[b]:
@@ -103,17 +106,17 @@ class Box:
         self.T, self.name, self.b = T, name, bundle
         self.C, self.H, self.B = os.path.join(T, name), os.path.join(T, name, 'home'), os.path.join(T, name, 'bin')
         self.data = os.path.join(self.C, 'data')
-        self.K, A = (self.H + '/work', self.H + '/apps') if bundle == 'A' else (self.data + '/work', self.data + '/apps')
-        self.M = self.H + '/lldvar' if bundle == 'A' else self.K + '/repo'
-        self.tm, self.run = ('li2s_s2a', 'li2s_s2a_kgy') if bundle == 'A' else ('li2s_s2b', 'li2s_s2b_gabia')
+        self.K, A = (self.H + '/work', self.H + '/apps') if bundle != 'B' else (self.data + '/work', self.data + '/apps')
+        self.M = self.H + '/lldvar' if bundle != 'B' else self.K + '/repo'
+        self.tm, self.run = NAMES[bundle]
         self.R, self.G = f'{self.K}/runs/{self.run}', f'{self.K}/runs/{self.run}.log'
         for d in (A + '/miniforge3/envs/uma/bin', A + '/qe-7.4.1-gpu/bin', A + '/mpi/bin', A + '/mpi/lib', A + '/cuda/lib', self.K + '/runs', self.B, self.C + '/tm', self.C + '/tmp', self.H):
             os.makedirs(d, exist_ok=True)
         os.chmod(self.C + '/tm', 0o700)
         self.gpu, self.mode, self.web = (os.path.join(self.C, x) for x in ('gpu', 'mode', 'web'))
-        self.set(self.gpu, '3803' if bundle == 'A' else '1'); self.set(self.mode, ''); self.set(self.web, 'good')
+        self.set(self.gpu, '3803' if bundle != 'B' else '1'); self.set(self.mode, ''); self.set(self.web, 'good')
         self.set(A + '/mpi/lib/libmpi.so.40', ''); self.set(A + '/cuda/lib/libcufft.so.11', '')
-        apps = 'echo "Process-level GPU information is restricted."; exit 1' if bundle == 'A' else 'exit 0'
+        apps = 'echo "Process-level GPU information is restricted."; exit 1' if bundle != 'B' else 'exit 0'
         self.exe(self.B + '/nvidia-smi', f'u=$(cat {self.gpu})\ncase "$*" in *memory.used,memory.total*) echo "$u, 24576";; *memory.used,utilization.gpu*) echo "$u, 12";; *query-gpu=memory.used*) echo "$u";;\n  *query-compute-apps*) {apps};; *) echo fake;; esac')
         self.exe(self.B + '/hostname', f'case "${{1:-}}" in -I) echo "192.0.2.40 ";; *) echo {FHOST};; esac')
         self.exe(self.B + '/ldd', f"printf '\\tlibmpi.so.40 => {A}/mpi/lib/libmpi.so.40 (0x1)\\n\\tlibcufft.so.11 => {A}/cuda/lib/libcufft.so.11 (0x2)\\n'")
@@ -121,7 +124,7 @@ class Box:
                  f'case "$(cat {self.web})" in good) cp {T}/gbrv.tar.gz "$o";; bad) echo x > "$o";; *) exit 22;; esac')
         need = '[ "${OMPI_ALLOW_RUN_AS_ROOT:-}${OMPI_ALLOW_RUN_AS_ROOT_CONFIRM:-}" = 11 ] || { echo "mpirun has detected an attempt to run as root." >&2; exit 1; }\n' if bundle == 'B' else ''
         self.exe(A + '/mpi/bin/mpirun', need + 'a=("$@"); i=0; while [ $i -lt ${#a[@]} ]; do case "${a[$i]}" in --oversubscribe) i=$((i + 1));; -np) i=$((i + 2));; *) break;; esac; done; exec "${a[@]:$i}"')
-        if os.environ.get('GITBIN') and bundle == 'A':
+        if os.environ.get('GITBIN') and bundle != 'B':
             os.symlink(os.path.join(os.environ['GITBIN'], 'git'), self.B + '/git')
         self.exe(A + '/miniforge3/envs/uma/bin/python', f'export PYTHONDONTWRITEBYTECODE=1\nexec {sys.executable} -B "$@"')
         self.exe(A + '/qe-7.4.1-gpu/bin/pw.x', '[ "${OMP_NUM_THREADS:-}" = 1 ] || { echo "libgomp: TODO"; exit 1; }\n'
@@ -130,7 +133,7 @@ class Box:
         self.jobs = json.loads(rd(f'{T}/jobs{bundle}.json'))
         shutil.copy(f'{T}/sp{bundle}.json', self.C + '/sp.json')
         self.set(self.H + '/.gitconfig', '[user]\n\tname = t\n\temail = t@t\n[commit]\n\tgpgsign = false\n[protocol "file"]\n\tallow = always\n')
-        keep = {k: v for k, v in os.environ.items() if k in ('GIT_EXEC_PATH',) and bundle == 'A' and os.environ.get('GITBIN')}
+        keep = {k: v for k, v in os.environ.items() if k in ('GIT_EXEC_PATH',) and bundle != 'B' and os.environ.get('GITBIN')}
         self.env = {'HOME': self.H, 'PATH': f'{self.B}:/usr/local/bin:/usr/bin:/bin', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'GIT_CONFIG_NOSYSTEM': '1', 'TMPDIR': self.C + '/tmp', 'TMUX_TMPDIR': self.C + '/tm', 'USER': 'tester',
                     'LOGNAME': 'tester', 'OPENBLAS_NUM_THREADS': '1', 'MIN_FREE_GB': '0', 'GPU_POLL': '1', 'GPU_WAIT_MAX': '60', 'QE_POLL': '1', 'EXIT_WAIT': '20', 'SIG_WAIT': '15', 'GPU_UTIL_GAP': '0', 'GPU_SAMPLE_EVERY': '1', 'WAIT_POLL': '1', **keep}
         self.O, src = os.path.join(self.C, 'origin.git'), os.path.join(self.C, 'seed')
@@ -142,7 +145,7 @@ class Box:
             change(src)
         g = 'git -c user.name=t -c user.email=t@t -c commit.gpgsign=false'
         r = self.sh(f'cd {src} && git init -q . && git checkout -q -b {BR} && git add -A && {g} commit -q -m base && git clone -q --bare . {self.O} && cd / && mkdir -p {self.K} '
-                    + (f'&& git clone -q --no-checkout {self.O} {self.H}/Yonghoon-DEM-DFT && git -C {self.H}/Yonghoon-DEM-DFT worktree add -q --detach {self.M} HEAD' if bundle == 'A' else f'&& git clone -q --no-checkout {self.O} {self.M}'))
+                    + (f'&& git clone -q --no-checkout {self.O} {self.H}/Yonghoon-DEM-DFT && git -C {self.H}/Yonghoon-DEM-DFT worktree add -q --detach {self.M} HEAD' if bundle != 'B' else f'&& git clone -q --no-checkout {self.O} {self.M}'))
         assert r.returncode == 0, r.stderr
         self.src = src
         self.line = {k: v.replace(sha(S0[bundle]), self.sha).replace('/data/', self.data + '/') for k, v in fences(bundle).items()}
@@ -357,6 +360,37 @@ def case_big(k):
     chk(n, '✅ 올렸다' in o and re.search(rf'{OUTS}/gabia_B_\d{{4}}_\d{{6}}/SHA256SUMS', '\n'.join(t)), '큰 셀 묶음도 새 폴더 하나로 올라간다', o)
 
 
+def case_bar(k):
+    """kgy — 장벽 묶음: 견줌 둘 → 도펀트마다 먼 홉 · 탈출 홉."""
+    n, L = k.name, len(k.jobs)
+    o = k.go('시작')
+    chk(n, '✅ 시작했다' in o and f'지문 {len(PINNED[k.b])} 개 맞음' in o and '⛔' not in o and "watch -n 30 'bash $HOME/work/li2s_stage2c_kgy.sh watch'" in o, '시작 줄 — 지문 · 비준 · 첫 잡', o)
+    w = k.watch()
+    chk(n, 'Li₂S 2 단계 · DFT · 장벽 · kgy' in w and '견줌' in w and '1 Zn' in w and quiet(w), '도는 중의 화면 — 견줌과 도펀트마다의 진행 · 에너지는 안 찍는다', w)
+    chk(n, k.done() and k.has('END.txt') and len(k.calls()) == L and all(x['state'] == 'ok' for x in k.recs()) and [x['job'] for x in k.recs()][:2] == ['CAL_ZR', 'CAL_CUI'], f'끝까지 저절로 간다 ({L} 잡 · 견줌이 맨 먼저)', k.log()[-900:] + k.get('STOPPED.txt'))
+    o, t = k.go('올리기'), k.tree()
+    d = sorted({x[len(OUTS) + 1:].split('/')[0] for x in t})
+    chk(n, '✅ 올렸다' in o and len(d) == 1 and re.fullmatch(r'kgy_C_\d{4}_\d{6}', d[0]), '장벽 묶음도 새 폴더 하나로 올라간다', o)
+    X = k.C + '/x'
+    os.makedirs(X); k.sh(f'git --git-dir={k.O} archive {BR} {OUTS} | tar -x -C {X}')
+    py = ("import sys; sys.path.insert(0, sys.argv[1] + '/tools/doping'); import li2s_stage2 as Z; ctx = Z.D.load_context(sys.argv[3]); raw = sys.argv[2]; T, p, m = Z.load_run(ctx, raw); r = Z.reread(ctx, T, p, m, raw); "
+          "print('읽음', sum(x['state'] == 'ok' for x in r.values()), Z.r1(T, r))")
+    q = sh([sys.executable, '-B', '-c', py, k.T + '/seed', f'{X}/{OUTS}/{d[0]}' if d else X, SEAL])
+    chk(n, f'읽음 {L} None' in q.stdout, '올라온 묶음을 다시 읽어도 같고 견줌을 지난다', q.stdout + q.stderr)
+
+
+def case_bar_r1(k):
+    n = k.name
+    sp = json.loads(rd(k.C + '/sp.json')); sp[k.prefix('CAL_CUI')] += 0.06
+    k.set(k.C + '/sp.json', json.dumps(sp))
+    o = k.go('시작')
+    chk(n, k.done(120) and k.has('STOPPED.txt') and '규칙 R1' in k.get('STOPPED.txt') and len(k.calls()) == 2, '⛔음성: 견줌 하나가 0.05 eV 넘게 다르면 나머지를 돌리지 않고 멈춘다', o + k.log()[-400:])
+    chk(n, '규칙 R1' in k.watch() and quiet(k.out), '멈춘 까닭이 화면에 나온다 (값은 안 찍는다)', k.out)
+    o = k.go('시작')
+    chk(n, k.done(60) and len(k.calls()) == 2 and '화면을 그대로' in o, '⛔음성: 다시 붙여도 장벽을 돌리지 않는다', o)
+    chk(n, '✅ 올렸다' in k.go('올리기') and len(k.recs()) == 2, '멈춘 런은 그대로 올릴 수 있다', k.out)
+
+
 def edit(rel, f):
     def g(src):
         p = os.path.join(src, rel); s = rd(p); t = f(s); assert t != s; open(p, 'w', encoding='utf-8').write(t)
@@ -375,7 +409,7 @@ def led(i, f):
 
 REFUSE = {
     'r_pin': (edit(DRV, lambda s: s + '\n'), '도구나 카드가 이 스크립트가 아는 것과 다르다', '구동기가 바뀌었다'),
-    'r_target': (edit(TARGETS, lambda s: s + '\n'), '도구나 카드가 이 스크립트가 아는 것과 다르다', '대상 파일이 바뀌었다'),
+    'r_target': (edit(TARGETS['A'], lambda s: s + '\n'), '도구나 카드가 이 스크립트가 아는 것과 다르다', '대상 파일이 바뀌었다'),
     'r_prop': (led(RULE, lambda x: x.update(decision_state='proposed', status='proposed')), '원장에 비준된 것으로 없다', '2 단계 결정이 비준 전이다'),
     'r_rat': (led(RULE, lambda x: x.update(ratification={'state': 'pending'})), '원장에 비준된 것으로 없다', '2 단계 결정에 비준 기록이 없다'),
     'r_card': (led(CARDID, lambda x: x.update(decision_state='superseded', status='superseded')), '원장에 비준된 것으로 없다', '카드 결정이 살아 있지 않다'),
@@ -408,8 +442,8 @@ def case_misc(k):
     chk(n, k.sh('bash $HOME/work/li2s_stage2a_kgy.sh x').returncode == 2, '쓰는 법')
 
 
-CASES = {'full': case_full, 'pause': case_pause, 'big': case_big, 'r4': case_r4, 'crash': case_crash, 'cap': case_cap, 'gpu': case_gpu, 'tar': case_tar, 'misc': case_misc, **{r: case_refuse for r in REFUSE}}
-BOX = {'big': 'B'}
+CASES = {'full': case_full, 'pause': case_pause, 'big': case_big, 'r4': case_r4, 'crash': case_crash, 'cap': case_cap, 'gpu': case_gpu, 'tar': case_tar, 'misc': case_misc, **{r: case_refuse for r in REFUSE}, **({'bar': case_bar, 'bar_r1': case_bar_r1} if 'C' in SHS else {})}
+BOX = {'big': 'B', 'bar': 'C', 'bar_r1': 'C'}
 A_ = SHS['A']
 # (파일 · 있는 글 · 바꿀 글 · 빨강이 되어야 하는 경우)
 MUT = [(A_, '    pinned "$D" || stop "도구나 카드가', '    true || stop "도구나 카드가', 'r_pin'), (A_, '    pinned "$D" || stop "도구나 카드가', '    true || stop "도구나 카드가', 'r_target'), (A_, '    pinned "$D" || stop "도구나 카드가', '    true || stop "도구나 카드가', 'r_seal'),

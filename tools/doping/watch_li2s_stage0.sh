@@ -3,7 +3,7 @@
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s0_kgy_run1'
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s03_kgy_run1'   (S0-3 — 폴더를 보고 알아서 S0-3 화면)
 #   watch -n 30 'bash $HOME/work/wt_li2s_s0/tools/doping/watch_li2s_stage0.sh $HOME/work/runs/li2s_s04_kgy_run1'   (S0-4 · S0-5 · S0-6 도 폴더를 보고 알아서)
-#   (S0-8 띠틈 도 같은 줄 — 폴더 이름만 다르다 · 2 단계 (S2) 는 그 줄의 스크립트가 부른다: li2s_stage2a_kgy.sh · li2s_stage2b_gabia.sh 의 watch)
+#   (S0-8 띠틈 도 같은 줄 — 폴더 이름만 다르다 · 2 단계 (S2) 는 그 줄의 스크립트가 부른다: li2s_stage2a_kgy.sh · li2s_stage2b_gabia.sh · li2s_stage2c_kgy.sh 의 watch)
 #   bash tools/doping/watch_li2s_stage0.sh --selftest        (가짜 실행 폴더 · 음성 포함)
 #   환경: TMUX_SESSION (기본 S0-1 li2s_s0 · S0-3 li2s_s03) · COLS (줄 자르기 · 기본 150)
 # 보는 것: tmux · 러너 PID (kill -0 — pgrep 로 세지 않는다) · 단계 표 [대기|진행|끝|멈춤] (UMA 묶음 다섯 · 고르기 · 풀어낸 · QE 1–11 · 회수) ·
@@ -19,7 +19,7 @@
 #          문턱 · 지금 상 · CI 켬/끔) · 비용 (끝난 조각 합 + 지금 잡 경과 / CAP_GPUH) · GPU 표본 실패 셈 · 잠깐 멈춤 (PAUSED.txt) 은 멈춤과 따로.
 #          S0-6 · S0-7 (run.mode = S06 · refs_meta.json): S0-4 화면 + UMA · 고르기 칸 · UMA 과제 셈 (역방향 · 기준상 · 미수렴) · 조각마다 지금 과제 · 이긴 분해 (이름만).
 #          S0-8 (run.mode = S08 · gap_meta.json): S0-4 화면 · 지금 잡 (SCF 반복 · 남은 오차 / nscf 몇 번째 k 점) — 에너지 · 띠틈 · 띠가 겹쳤는지는 안 찍는다.
-#          2 단계 (run.mode = S2 · s2_meta.json): S0-4 화면 · 잡이 많아 한데 모아 센다 (도펀트마다 · 기준상 · B₀ · 무도핑 — 끝난 수/전체) · 에너지는 안 찍는다.
+#          2 단계 (run.mode = S2 · s2_meta.json): S0-4 화면 · 잡이 많아 한데 모아 센다 (도펀트마다 · 기준상 · B₀ · 무도핑 · 장벽의 견줌 — 끝난 수/전체) · 에너지는 안 찍는다.
 # ⛔ 이 도구가 못 하는 것: 판정하지 않는다 (판정 줄은 구동기가 쓴 verdict.txt 를 옮길 뿐) · 아무것도 고치거나 끄지 않는다 ·
 #    남은 시간은 최근 배치 (경로) 중간값 × 남은 수 ÷ 조각 수 어림이다 (QE 는 어림 없음) · 경고 문자열 목록 밖의 고장은 못 잡는다 ·
 #    S0-3 의 걸음 · fmax · CI 표시는 조각 상태 파일 (FIRE 로그 줄을 읽은 것) 이라 판정 값이 아니다 ·
@@ -133,7 +133,7 @@ show_s03() {   # $1 = S0-3 실행 폴더 (run.mode = S03 · neb_meta.json)
 s2_groups() {   # 2 단계의 잡을 묶음마다 한 칸으로 — $1 잡 명단 · $2 지금 단계 · $3 멈춘 단계 · $4 지금 잡 · $5 plan.txt (NAME_T1= …). JS 는 부르는 쪽의 표다.
   local j g k name line="" n=0 e p s; local -a GO=(); local -A GN GD GP
   for j in $1; do
-    case "$j" in VC_*) g=기준상;; B0_*) g=B₀;; HOST4) g=무도핑;; *) g=${j%%_*};; esac
+    case "$j" in VC_*) g=기준상;; B0_*) g=B₀;; HOST4) g=무도핑;; CAL_*) g=견줌;; *) g=${j%%_*};; esac
     [ -n "${GN[$g]:-}" ] || { GO+=("$g"); GN[$g]=0; GD[$g]=0; GP[$g]=0; }
     GN[$g]=$(( ${GN[$g]} + 1 )); [ -n "${JS[$j]:-}" ] && GD[$g]=$(( ${GD[$g]} + 1 )); [ "$j" = "$4" ] && GP[$g]=1
   done
@@ -152,7 +152,7 @@ show_s045() {   # $1 = S0-4 · S0-5 · S0-6 · S0-8 · 2 단계 실행 폴더 (r
   mode=$(cat "$R/run.mode" 2>/dev/null); case "$mode" in S04|S05|S06|S08|S2) ;; *) mode=$(sed -n 's/.*"stage": "\(S0[45]\)".*/\1/p' "$R/dft_meta.json" 2>/dev/null | head -1);; esac
   S="${TMUX_SESSION:-li2s_$(printf '%s' "${mode:-S04}" | tr 'S' 's')}"; name="S0-${mode#S0}"
   now=$(date '+%F %T')
-  if [ "$mode" = S2 ]; then echo "══ Li₂S 2 단계 · DFT · $(case "$(sed -n 's/^BUNDLE=//p' "$R/plan.txt" 2>/dev/null)" in A) echo '작은 셀 · kgy';; B) echo '큰 셀 · gabia';; *) echo '?';; esac) · $now ══"
+  if [ "$mode" = S2 ]; then echo "══ Li₂S 2 단계 · DFT · $(case "$(sed -n 's/^BUNDLE=//p' "$R/plan.txt" 2>/dev/null)" in A) echo '작은 셀 · kgy';; B) echo '큰 셀 · gabia';; C) echo '장벽 · kgy';; *) echo '?';; esac) · $now ══"
   elif [ "$mode" = S08 ]; then echo "══ Li₂S 0 단계 S0-8 · 띠틈 (SCF → 고정 점유 nscf) · kgy · $now ══"
   elif [ "$mode" = S06 ]; then echo "══ Li₂S 0 단계 S0-6 · S0-7 · UMA 역방향 · 기준상 → DFT vc-relax · kgy · $now ══"
   elif [ "$mode" = S05 ]; then echo "══ Li₂S 0 단계 S0-5 · DFT NEB 두 경로 · kgy · $now ══"; else echo "══ Li₂S 0 단계 S0-4 · DFT 이온 이완 (E4) · kgy · $now ══"; fi
@@ -695,6 +695,15 @@ EOF
   rm -f "$RA/STOPPED.txt"; echo "2026-12-31 08:00:00" > "$RA/END.txt"
   OUT=$(HOME="$T" bash "$SELF" "$RA")
   t = "끝      2026-12-31 08:00:00 — 올리기 줄을 붙인다" "2 단계 — 끝나면 노트의 말 (올리기) 로 안내한다"
+  # 2 단계의 장벽 묶음 — 견줌이 문턱을 넘어 멈춘 런
+  RA="$T/run11"; mkdir -p "$RA/logs"; echo S2 > "$RA/run.mode"; : > "$RA/s2_meta.json"; echo CAP_GPUH=14 > "$RA/cap.txt"
+  printf 'MODE=S2\nBUNDLE=C\nJOBS=5\nJOB_LIST=CAL_ZR CAL_CUI T1_F T1_SF T1_SE1\nNAME_T1=Zn\n' > "$RA/plan.txt"
+  { jrec CAL_ZR ok; jrec CAL_CUI ok; } > "$RA/jobs.jsonl"
+  printf 'PHASE=J\n규칙 R1 — 견줌 CuI 이 끝난 DFT 장벽과 문턱 넘게 다르다\n' > "$RA/STOPPED.txt"; printf 'PHASE=STOP\nSINCE=x\nMSG=멈춤\n' > "$RA/state.txt"
+  OUT=$(HOME="$T" bash "$SELF" "$RA")
+  t = "══ Li₂S 2 단계 · DFT · 장벽 · kgy ·" "2 단계 장벽 묶음의 화면"
+  t = "견줌 2/2 [끝] · 1 Zn 0/3 [대기]" "2 단계 장벽 — 견줌 둘은 한 칸으로 센다"
+  t = "규칙 R1 — 견줌 CuI" "2 단계 장벽 — 견줌에서 멈춘 까닭이 보인다"
   PG="pg""rep"; n=$((n + 1)); if grep -v '^\s*#' "$SELF" | grep -q "$PG"; then echo "  ✗ 음성: 감시가 프로세스 이름 검색으로 센다 (자기 자신을 센다)"; else ok=$((ok + 1)); echo "  ✓ 프로세스 이름 검색을 안 쓴다 (PID 파일 · kill -0)"; fi
   echo "selftest: $ok/$n"; [ "$ok" = "$n" ]; exit $?
 fi

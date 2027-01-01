@@ -21,7 +21,7 @@
 #     bash tools/doping/run_li2s_stage0_kgy.sh <W> <R6>                                  (tmux 안에서 · 원자료 경로 · 지문은 구동기에 있다)
 #   MODE=S08 PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인> EXPECT_PLAN=<계획 해시> CAP_GPUH=<GPU-h> \
 #     bash tools/doping/run_li2s_stage0_kgy.sh <W> <R8>                                  (tmux 안에서 · UMA 안 씀)
-#   MODE=S2 BUNDLE=A|B PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인> TARGETS=<대상 파일 (저장소 경로)> PP_TAR=<GBRV 묶음 (절대경로)> EXPECT_PLAN=<계획 해시> CAP_GPUH=<GPU-h> \
+#   MODE=S2 BUNDLE=A|B|C PY=<uma python> PWX=<GPU pw.x> SEAL=<봉인> TARGETS=<대상 파일 (저장소 경로)> PP_TAR=<GBRV 묶음 (절대경로)> EXPECT_PLAN=<계획 해시> CAP_GPUH=<GPU-h> \
 #     bash tools/doping/run_li2s_stage0_kgy.sh <W> <R2>                                  (2 단계 · tmux 안에서 · UMA 안 씀 · 구동기 li2s_stage2.py)
 #   bash tools/doping/run_li2s_stage0_kgy.sh --selftest
 #
@@ -35,7 +35,7 @@
 #
 # S0-8 단계: S0-4 와 같은 고리 (CHECK → J → C) — 셀마다 SCF 다음에 그 밀도를 읽는 nscf · 기록된 잡의 파동함수만 지운다 (밀도는 둔다).
 #
-# 2 단계 (S2): S0-8 과 같은 고리 (CHECK → J → C) — BUNDLE A = 작은 셀 (kgy) · B = 큰 셀 (gabia) · 새 원소의 PP 는 dft-init 이 PP_TAR 에서 꺼낸다.
+# 2 단계 (S2): S0-8 과 같은 고리 (CHECK → J → C) — BUNDLE A = 작은 셀 (kgy) · B = 큰 셀 (gabia) · C = 장벽 (kgy · A · B 를 읽은 뒤) · 새 원소의 PP 는 dft-init 이 PP_TAR 에서 꺼낸다.
 #
 # S0-3 단계: CHECK (봉인 · fairchem/ase 판 · UMA 체크포인트 해시 · 단일점 1 · 원자료 지문 · 경로 계획 = EXPECT_PLAN) →
 #   N (NEB 조각 NSHARD 개 · 배경 · 조각마다 로그 · rc — 실패 경로 (끝점 이완 미수렴 · NEB 미수렴 · 판독 실패) 는 failed 로 적고 다음 경로로 간다 ·
@@ -206,8 +206,8 @@ _s06_env_ok() {   # MODE=S06 환경 (0 = 맞음) — 계획 해시 64 자리 · 
   [[ ${UMA_CAP_H:-6} =~ ^([1-9]|1[0-9]|2[0-4])$ ]] || { echo "⛔ UMA_CAP_H 는 1–24 (시간)"; return 1; }
 }
 
-_s2_env_ok() {   # MODE=S2 환경 (0 = 맞음) — 잡 묶음 (A 작은 셀 · B 큰 셀) · 대상 파일 (저장소 상대 경로) · GBRV 묶음 (절대경로 · 처음 시작할 때만 연다) · 계획 해시 · 비용 상한
-  [[ ${BUNDLE:-} =~ ^[AB]$ ]] || { echo "⛔ BUNDLE 은 A 나 B (${BUNDLE:-없음})"; return 1; }
+_s2_env_ok() {   # MODE=S2 환경 (0 = 맞음) — 잡 묶음 (A 작은 셀 · B 큰 셀 · C 장벽) · 대상 파일 (저장소 상대 경로) · GBRV 묶음 (절대경로 · 처음 시작할 때만 연다) · 계획 해시 · 비용 상한
+  [[ ${BUNDLE:-} =~ ^[ABC]$ ]] || { echo "⛔ BUNDLE 은 A · B · C 가운데 하나 (${BUNDLE:-없음})"; return 1; }
   _relrepo "${TARGETS:-}" || { echo "⛔ TARGETS 는 저장소 안 상대 경로 (${TARGETS:-없음})"; return 1; }
   [[ ${PP_TAR:-} == /* ]] || { echo "⛔ PP_TAR 는 GBRV 묶음의 절대경로 (${PP_TAR:-없음})"; return 1; }
   _plan_cap_ok
@@ -347,7 +347,9 @@ EOS
   s2env PP_TAR=gbrv.tar.gz; [ $? -ne 0 ]; _t $? "음성: 2 단계 묶음이 절대 경로가 아니면 거부"
   s2env EXPECT_PLAN=; [ $? -ne 0 ]; _t $? "음성: 2 단계 계획 해시가 없으면 거부"
   s2env CAP_GPUH=0; [ $? -ne 0 ]; _t $? "음성: 2 단계 CAP_GPUH 0 → 거부"
-  s2env BUNDLE=C; [ $? -ne 0 ]; _t $? "음성: 2 단계의 모르는 잡 묶음 → 거부"
+  s2env BUNDLE=C; _t $? "2 단계의 장벽 묶음 C → 맞음"
+  s2env BUNDLE=D; [ $? -ne 0 ]; _t $? "음성: 2 단계의 모르는 잡 묶음 → 거부"
+  s2env BUNDLE=AB; [ $? -ne 0 ]; _t $? "음성: 2 단계의 묶음을 둘 적으면 거부"
   mkdir -p "$T/j/tmp/neb_zr_2" "$T/j/tmp/neb_zr_3"
   printf 'x\n number of k points=   14\n' > "$T/j/relax.out"; _no_gpu_line "$T/j" relax.out pw; _t $? "GPU 줄 검사 (pw): k 점 줄 + GPU 줄 없음 → 끊을 자리"
   printf 'GPU acceleration is ACTIVE.\n number of k points=   14\n' > "$T/j/relax.out"; _no_gpu_line "$T/j" relax.out pw; [ $? -ne 0 ]; _t $? "GPU 줄 검사 (pw): GPU 줄 있으면 아님"

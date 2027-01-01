@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""li2s_stage2_read.py — Li₂S 양극 도핑 2 단계의 판독: 작은 셀 (A · kgy) 과 큰 셀 (B · gabia) 의 DFT 로, UMA 가 말한 것 가운데 무엇이 남는지 센다.
+"""li2s_stage2_read.py — Li₂S 양극 도핑 2 단계의 판독: 작은 셀 (A · kgy) · 큰 셀 (B · gabia) · 장벽 (C · kgy) 의 DFT 로, UMA 가 말한 것 가운데 무엇이 남는지 센다.
 
-규칙 = 비준된 글 (원장 D-2026-12-28-li2s-stage2-dft-check 의 rules_text ㄹ · ㅁ · ㅂ) + 등록의 추가 기록 (db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json · 12-30). 결과가 올라오기 전에 썼다.
+규칙 = 비준된 글 (원장 D-2026-12-28-li2s-stage2-dft-check 의 rules_text ㄹ · ㅁ · ㅂ) + 등록의 추가 기록 (db/properties/li2s_cathode_doping_stage2_prereg_2026_12_28.json). 비용 · 녹이는 에너지의 셈은 A · B 가, 장벽의 셈은 C 가 올라오기 전에 썼다.
 
-  python3 tools/doping/li2s_stage2_read.py --expect-seal <봉인> --a <A 묶음> [--b <B 묶음>] --out <판독 JSON>
+  python3 tools/doping/li2s_stage2_read.py --expect-seal <봉인> --a <A 묶음> [--b <B 묶음> [--c <C 묶음>]] --out <판독 JSON>
   python3 tools/doping/li2s_stage2_read.py --selftest
 
 화면에는 에너지를 찍지 않는다 (크기의 갈래만). 값은 --out 에 적고, 그 파일은 원자료 옆 (db/raw/…/read/) 에만 둔다.
 
-못 하는 것: 장벽은 안 읽는다 — 세는 법 셋 가운데 장벽이 드는 둘은 장벽 묶음이 올라온 뒤에 센다 (그 전에는 '장벽 전' 이라고 적는다).
+못 하는 것: 장벽은 UMA 가 찾은 안장점에서 DFT 로 한 번 센 값이다 — DFT 에 더 낮은 다른 길이 있어도 모른다. 장벽 묶음이 없으면 세는 법 셋 가운데 비용만 말하고 '장벽 전' 이라고 적는다.
+  큰 셀의 장벽은 안 셌다 — 작은 셀의 DFT 장벽에 UMA 가 본 셀 크기의 차를 더해 쓴다.
   큰 셀은 UMA 가 고른 배치 하나만 셌다 — DFT 가 다른 배치를 고르면 그 도펀트의 큰 셀은 말하지 않는다. 계산하지 않은 배치가 더 낮은지는 모른다.
   겨루는 상은 UMA 가 고른 것뿐이다 — 다른 상이 이기면 녹이는 에너지는 이보다 크다."""
 import argparse
@@ -26,6 +27,7 @@ import li2s_stage2 as Z  # noqa: E402
 S, D, F, Stop = Z.S, Z.D, Z.F, Z.Stop
 UMA = ('db/raw/li2s_cathode_doping_bigcell_2026_12_30/read/read.json', 'e06b351ae367a95ca526b9c9fd33640ae8bfa3170a5a87dbe73a948768e23a60')      # 큰 셀까지 읽은 UMA 값 (세는 법 셋 · 바뀐 배치가 낮아진 폭)
 TIE, R3_E1, R3_COST, SIGN_MIN, HOLD_MAX = 0.05, 0.15, 0.10, 0.05, 2      # eV — 갈렸다고 보는 차 · R3 의 두 폭 · 부호를 보는 선 · 이보다 많이 보류되면 멈추고 묻는다
+R3_BAR, R2_MAX, R2_L2, FREE, R2_STOP = 0.10, Z.LEDGER['saddle_force_eV_per_A'], Z.LEDGER['saddle_force_l2_eV_per_A'], Z.LEDGER['nonbinding_escape_eV'], 2      # 장벽: R3 의 폭 · R2 의 두 문턱 (eV/Å) · 탈출 항이 이만큼 넘게 낮으면 열쇠를 정하지 않는다 · 열쇠를 정하는 항이 이만큼 걸리면 멈추고 묻는다
 WAYS = ('등록한 열쇠', '떼어 내는 비용만', '비용의 절반 + 먼 홉')
 SCHEMA = 'li2s_s2_read/v1'
 
@@ -220,6 +222,72 @@ def large(ctx, T, t, s, A, B, b0, lower):
     return out
 
 
+def saddle(C, j, base, other, bad, what):
+    """안장점의 단일점 하나 → 떠나는 끝점에서 잰 높이 (eV) · 못 쓰면 None (까닭은 bad 에). other = 다른 끝점의 높이 (떠나는 끝점 = 0). 규칙 R2 의 셋을 다 본다."""
+    if state(C, j) != 'ok':
+        bad.append(f'{what}: 안장점을 못 쟀다'); return None
+    r = C[j]['result']; h = single(C, j) - base
+    if not (num(r['max_force_eV_A'], j) <= R2_MAX and num(r['force_l2_eV_A'], j) <= R2_L2):
+        bad.append(f'{what}: 안장점에 힘이 크게 남았다 (R2)'); return None
+    if not h > max(0.0, other):
+        bad.append(f'{what}: 안장점이 끝점보다 높지 않다 (R2)'); return None
+    return h
+
+
+def barrier(T, Tc, A, C, s, g):
+    """장벽 묶음 → {도펀트: {'확인_못_함' · '어긋남' · 값 …}}. 값은 두 셀의 먼 홉 (두 끝점의 가운데에서 잰 높이) 과 탈출 홉 (빈자리가 도펀트 곁을 떠나는 높이). 견줌 R1 은 부르는 쪽이 본다."""
+    out, by = {}, {t['key']: t for t in T['targets']}
+    for q in Tc['targets']:
+        k, x, t = q['key'], q['tag'].upper(), by[q['key']]; bad, off, v = [], [], {}
+        out[k] = {'확인_못_함': bad, '어긋남': off, '값_eV': v}
+        # 먼 홉 — 두 끝점은 DFT 로 이완했다
+        u, e0 = q['SF']['uma'], relaxed(A, q['R'])
+        if state(C, f'{x}_F') != 'ok':
+            bad.append('먼 홉: 끝점을 못 쟀다'); far = None
+        else:
+            d = relaxed(C, f'{x}_F') - e0; h = saddle(C, f'{x}_SF', e0, d, bad, '먼 홉'); far = None if h is None else h - d / 2
+        if far is not None:
+            v['먼_홉'] = {3: far, 4: far + num(q['uma4']['KRA_eV'], 'UMA') - num(u['KRA_eV'], 'UMA')}; v['먼_홉_차'] = far - num(u['KRA_eV'], 'UMA')
+            if abs(v['먼_홉_차']) > R3_BAR:
+                off.append('먼 홉')
+        # 탈출 홉 — 배치마다 (작은 셀 = DFT 가 낮다고 한 배치 · 큰 셀 = 거기서 센 첫째 배치). 다른 끝점은 이완하지 않았으므로 UMA 의 차로 견준다
+        trap4 = num(t['big']['uma_cost_eV'], 'UMA') + num(q['uma4']['KRA_eV'], 'UMA'); free = q['uma4']['escape_eV'] is None or num(q['uma4']['escape_eV'], 'UMA') < trap4 - FREE
+        out[k]['탈출_항이_열쇠를_정하나'] = not free; esc, why = {}, []
+        for a in sorted({int(c.split('_C')[1]) - 1 for c in q['C']}):
+            js = [j for j, e in enumerate(q['E']) if e['arr'] == a]; base = relaxed(A, f'{x}_C{a + 1}'); miss = []
+            hs = [saddle(C, f'{x}_SE{j + 1}', base, num(q['E'][j]['uma']['end_eV'], 'UMA'), miss, '탈출 홉') for j in js]
+            why += [m for m in miss if m not in why]
+            esc[a] = 'none' if not js else None if miss else min(hs)
+            if js and not miss:
+                w = esc[a] - min(num(q['E'][j]['uma']['escape_eV'], 'UMA') for j in js); v.setdefault('탈출_홉_차', {})[a + 1] = w
+                if abs(w) > R3_BAR and '탈출 홉' not in off:
+                    off.append('탈출 홉')
+        low = int(q['low'].split('_C')[1]) - 1 if '_C' in q['low'] else None
+        u3 = min((num(e['uma']['escape_eV'], 'UMA') for e in q['E'] if e['arr'] == 0), default=None)
+        v['탈출_홉'] = {3: None if low is None else esc[low], 4: 'none' if q['uma4']['escape_eV'] is None else None if not isinstance(esc[0], float) or u3 is None else esc[0] + num(q['uma4']['escape_eV'], 'UMA') - u3}
+        if low is None:
+            why.append('탈출 홉: ' + q['note'])
+        bad += [w + (' — 열쇠를 정하지 않는 항이다' if free else '') for w in why]
+        out[k]['걸린_수'] = (far is None) + (bool(why) and not free)
+        out[k]['홉_수'] = {n: S.hop_line(x_, 300.0) for n, x_ in (('먼 홉', far), ('탈출 홉', v['탈출_홉'][3])) if isinstance(x_, float)}
+    return out
+
+
+def ways(cost, bar, n):
+    """세는 법 셋의 DFT 값 (n = 3 작은 셀 · 4 큰 셀) → {세는 법: {도펀트: eV}}. 확인 못 한 항이 드는 값은 넣지 않는다."""
+    out = {w: {} for w in WAYS}
+    for k, c in cost.items():
+        out[WAYS[1]][k] = c
+        b = bar.get(k)
+        if not b or '먼_홉' not in b['값_eV']:
+            continue
+        far, esc = b['값_eV']['먼_홉'][n], b['값_eV']['탈출_홉'][n]
+        out[WAYS[2]][k] = c / 2 + far
+        if isinstance(esc, float) or esc == 'none' or not b['탈출_항이_열쇠를_정하나']:
+            out[WAYS[0]][k] = max(c + far, esc) if isinstance(esc, float) else c + far
+    return out
+
+
 def cross(rows):
     """큰 셀 · 도펀트 짝마다 Γ 의 어긋남의 차가 0.05 eV 를 넘는 짝 — 그 짝은 큰 셀에서 말하지 않는다."""
     g = {k: r['값_eV']['Γ_어긋남'] for k, r in rows.items() if not r['보류']}
@@ -246,8 +314,8 @@ def apart(val, keys=None):
     return {(a, b) for a, b in itertools.permutations(val if keys is None else keys, 2) if val[b] - val[a] > TIE}
 
 
-def judge(ctx, T, A, uma, B=None):
-    """기록 → 판독. A · B = {잡: 기록}. B 가 없으면 큰 셀은 '아직' 이다."""
+def judge(ctx, T, A, uma, B=None, bar=None):
+    """기록 → 판독. A · B = {잡: 기록}. B 가 없으면 큰 셀은 '아직' 이다. bar = (장벽의 대상 · {잡: 기록}) — A · B 를 다 읽은 뒤에만."""
     if [t['key'] for t in T['targets']] != list(Z.KEYS):
         raise Stop('대상이 비준한 여섯과 다르다')
     for name, done in (('A', A), ('B', B)):
@@ -269,12 +337,39 @@ def judge(ctx, T, A, uma, B=None):
         for v in uma['값'].values():
             stay &= apart(v)
     held = [k for k in Z.KEYS if s[k]['보류']]
+    # 장벽 — 규칙 R1 을 지나야 쓴다. 세는 법 셋을 두 셀에서 다시 세고, 끝까지 남는 말은 셋에서 다 성립하는 것만
+    W, dopant, r1 = None, None, None
+    if bar is not None:
+        Tc, C = bar
+        if g is None:
+            raise Stop('장벽은 A · B 를 다 읽은 뒤에 읽는다')
+        if set(C) != {j['job'] for j in Z.jobs_of(Tc, 'C')} or Tc['held'] != held or {q['key']: q['low'] for q in Tc['targets']} != {k: s[k]['가장_낮은_배치']['잡'] for k in Z.KEYS if k not in held}:
+            raise Stop('장벽 묶음이 이 판독에서 나온 대상을 돈 것이 아니다')
+        r1 = Z.r1(Tc, C)
+        if r1 is None:
+            dopant = barrier(T, Tc, A, C, s, g); W = {n: ways(cost[n], dopant, n) for n in (3, 4)}
+            for i, w in enumerate(WAYS):
+                order_ = {'작은 셀': pairs(uma['값'][3, w], s, W[3][w]), '큰 셀': pairs(uma['값'][4, w], g, W[4][w], block)}
+                if i != 1:
+                    order[w] = order_
+                stay &= apart(W[3][w]) & apart(W[4][w])          # 보류 · 층 3 · Γ 에서 막힌 짝은 위에서 이미 빠졌다
     ok3 = lambda k: '확인' if not s[k]['보류'] and not s[k]['어긋남'] and s[k].get('층') != 3 and (g is None or not g[k]['보류'] and not g[k]['어긋남']) else '확인 못 함' if s[k]['보류'] else '큰 셀에서 못 잼' if g and g[k]['보류'] else '층 3' if s[k].get('층') == 3 else '어긋남'      # noqa: E731
+
+    def word(k):
+        """도펀트마다의 말 (규칙 R5). 장벽 묶음을 읽었으면 '확인' 은 장벽까지 재고 맞아야 한다."""
+        w, b = ok3(k), (dopant or {}).get(k)
+        return w if bar is None or w != '확인' else '어긋남' if b and b['어긋남'] else '장벽을 못 잼' if not b or b['걸린_수'] else w
     first4 = lambda v: all(v[k] - v['Zn_8c'] > TIE for k in v if k != 'Zn_8c')      # noqa: E731
     zn = bool(g) and not g['Zn_8c']['보류'] and s['Zn_8c'].get('층') != 3 and all(first4(uma['값'][4, w]) for w in WAYS) and first4({k: cost[4][k] for k in cost[4] if s[k].get('층') != 3})
-    return {'schema': SCHEMA, 'manifest_sha256': T['manifest_sha256'], 'B_GPa': b0, 'B_까닭': why, '작은_셀': s, '큰_셀': g, '도펀트': {k: ok3(k) for k in Z.KEYS}, '짝 (떼어 내는 비용만)': order,
+    if zn and bar is not None:          # 장벽까지 — 자격이 남은 도펀트가 하나라도 값이 없으면 맨 앞이라고 못 쓴다
+        left = [k for k in in4 if s[k].get('층') != 3]
+        zn = W is not None and all(set(left) <= set(W[4][w]) and first4({k: W[4][w][k] for k in left}) for w in WAYS)
+    n2 = sum(b['걸린_수'] for b in (dopant or {}).values())
+    return {'schema': SCHEMA, 'manifest_sha256': T['manifest_sha256'], 'B_GPa': b0, 'B_까닭': why, '작은_셀': s, '큰_셀': g, '도펀트': {k: word(k) for k in Z.KEYS}, '짝 (떼어 내는 비용만)': {c: order[c] for c in ('작은 셀', '큰 셀') if c in order}, '짝_장벽': {w: order[w] for w in WAYS if w in order},
             '큰_셀에서_말하지_않는_짝 (Γ)': sorted('–'.join(p) for p in block), '끝까지_남는_짝': None if stay is None else sorted(f'{a} < {b}' for a, b in stay),
-            "Zn 이 맨 앞 (규칙 ㅁ)": zn, '보류': held, '멈추고_묻는다': len(held) > HOLD_MAX, '장벽': '아직 — 세는 법 셋 가운데 장벽이 드는 둘은 장벽 묶음 뒤에 센다'}
+            "Zn 이 맨 앞 (규칙 ㅁ)": zn, '보류': held, '멈추고_묻는다': len(held) > HOLD_MAX or bool(r1) or n2 >= R2_STOP,
+            '장벽': '아직 — 세는 법 셋 가운데 장벽이 드는 둘은 장벽 묶음 뒤에 센다' if bar is None else {'견줌 (R1)': r1 or '지났다', '도펀트': dopant, '열쇠를_정하는_항에서_걸린_수': n2,
+                                                                                            '세는_법': None if W is None else {{3: '작은 셀', 4: '큰 셀'}[n]: W[n] for n in W}}}
 
 
 # ---------------------------------------------------------------- 화면
@@ -292,21 +387,33 @@ def say(r):
         if g and not s['보류']:
             L.append('     큰 셀: ' + ('; '.join(g['보류']) if g['보류'] else f"층 {g['층']} · UMA 와의 차 {size(g['값_eV']['비용_차'])} · Γ 어긋남 {size(g['값_eV']['Γ_어긋남'])}"))
         L += [f'     {n}' for n in s['적어_둠'] + (g['적어_둠'] if g else [])]
-    for cell, p in r['짝 (떼어 내는 비용만)'].items():
-        c = {}
-        for w in p.values():
-            c[w] = c.get(w, 0) + 1
-        L.append(f'  {cell} · 짝 {len(p)}: ' + ' · '.join(f'{w} {n}' for w, n in sorted(c.items())))
-        L += [f'     뒤집힘: {q}' for q, w in p.items() if w.endswith('뒤집힘')]
-    L.append('  끝까지 남는 말: ' + ('큰 셀이 아직이다' if r['끝까지_남는_짝'] is None else ' · '.join(r['끝까지_남는_짝']) or '없다') + ' (장벽 전)')
-    L.append(f"  'Zn 이 맨 앞': {'쓸 수 있다' if r['Zn 이 맨 앞 (규칙 ㅁ)'] else '못 쓴다'}" + (' · ⛔ 보류가 둘을 넘는다 — 멈추고 묻는다' if r['멈추고_묻는다'] else ''))
+        b = (r['장벽'].get('도펀트') or {}).get(k) if isinstance(r['장벽'], dict) else None
+        if b:
+            u, d = b['값_eV'], []
+            if '먼_홉_차' in u:
+                d.append(f"먼 홉 {size(u['먼_홉_차'])}")
+            if u.get('탈출_홉_차'):
+                d.append(f"탈출 홉 {size(max(u['탈출_홉_차'].values(), key=abs))}")
+            L.append('     장벽: ' + ('UMA 와의 차 ' + ' · '.join(d) if d else '못 쟀다') + (' · 어긋남 ' + ' · '.join(b['어긋남']) if b['어긋남'] else ''))
+            L += [f'       확인 못 함 — {w}' for w in b['확인_못_함']]
+    for way in ('짝 (떼어 내는 비용만)', *(w for w in WAYS if w in r.get('짝_장벽', {}))):
+        for cell, p in (r[way] if way in r else r['짝_장벽'][way]).items():
+            c = {}
+            for w in p.values():
+                c[w] = c.get(w, 0) + 1
+            L.append(f"  {cell} · {'' if way in r else way + ' · '}짝 {len(p)}: " + ' · '.join(f'{w} {n}' for w, n in sorted(c.items())))
+            L += [f'     뒤집힘: {q}' for q, w in p.items() if w.endswith('뒤집힘')]
+    L.append('  끝까지 남는 말: ' + ('큰 셀이 아직이다' if r['끝까지_남는_짝'] is None else ' · '.join(r['끝까지_남는_짝']) or '없다') + ('' if isinstance(r['장벽'], dict) and r['장벽']['도펀트'] is not None else ' (장벽 전)'))
+    L.append(f"  'Zn 이 맨 앞': {'쓸 수 있다' if r['Zn 이 맨 앞 (규칙 ㅁ)'] else '못 쓴다'}" + (' · ⛔ 보류가 둘을 넘는다 — 멈추고 묻는다' if len(r['보류']) > HOLD_MAX else ''))
+    if isinstance(r['장벽'], dict) and r['멈추고_묻는다'] and len(r['보류']) <= HOLD_MAX:
+        L.append('  ⛔ ' + (f"견줌 R1 을 못 지났다 ({r['장벽']['견줌 (R1)']})" if r['장벽']['도펀트'] is None else f"열쇠를 정하는 항이 {r['장벽']['열쇠를_정하는_항에서_걸린_수']} 개 걸렸다 (R2)") + ' — 멈추고 묻는다')
     return L
 
 
 # ---------------------------------------------------------------- 명령줄
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('--selftest', action='store_true')
-    for x in ('--expect-seal', '--a', '--b', '--out'):
+    for x in ('--expect-seal', '--a', '--b', '--c', '--out'):
         ap.add_argument(x)
     a = ap.parse_args(argv)
     if a.selftest:
@@ -321,7 +428,12 @@ def main(argv=None):
             T2, B = load(ctx, a.b, 'B')
             if F.canon_sha(T2) != F.canon_sha(T):
                 raise Stop('두 묶음의 대상 파일이 다르다')
-        r = judge(ctx, T, A, uma_values(), B)
+        bar = None
+        if a.c:
+            if B is None:
+                raise Stop('--c 는 --b 와 함께 준다 (장벽은 A · B 를 다 읽은 뒤에 읽는다)')
+            bar = load(ctx, a.c, 'C')
+        r = judge(ctx, T, A, uma_values(), B, bar)
         print('\n'.join(say(r)))
         with open(a.out, 'w', encoding='utf-8') as fh:
             json.dump(r, fh, ensure_ascii=False, indent=1); fh.write('\n')
@@ -384,6 +496,41 @@ def _fake(T, move=(), state_=(), stress=None):
     for i, f in enumerate(T['eos']['fractions']):
         A[f'B0_{i + 1}'] = sp(f'B0_{i + 1}', -500. + 40. / S.EV_A3_TO_GPA * T['eos']['V_ref_A3'] / 2 * (f - 1.) ** 2)
     return A, B
+
+
+LEAVE = {'Zn_8c': (.36, .40), 'Al_8c': (.40, .44), 'Ga_8c': (.41, .45), 'Mg_8c': (.20, .22), 'Cl_4a': (.50, .53), 'Br_4a': (.55, .60)}      # 탈출 홉 (작은 셀 · 큰 셀) — 열쇠를 정하는 것은 Zn 과 Br 뿐이다 (비용 + 먼 홉에서 0.20 안)
+
+
+def _toy_c(T, held=(), low=None, end=None):
+    """만든 수로 지은 장벽의 대상 — 바뀐 셋은 작은 셀에서 앞의 배치 (둘째) 가 낮다. Zn 의 앞의 배치에는 탈출 홉이 없다 (빈자리가 도펀트에서 떨어져 있다)."""
+    out = []
+    for t in T['targets']:
+        k, g = t['key'], t['tag'].upper(); a, b = LEAVE[k]
+        if k in held:
+            continue
+        E = [{'arr': i, 'uma': {'escape_eV': a + .01 * i, 'KRA_eV': 0., 'end_eV': (end or {}).get(k, .05)}} for i in range(len(t['C'])) if not (k == 'Zn_8c' and i == 1)]
+        if k == 'Al_8c':
+            E.append({'arr': 1, 'uma': {'escape_eV': a + .04, 'KRA_eV': 0., 'end_eV': .05}})          # 0.05 eV 안의 둘째 홉
+        out.append({'tag': t['tag'], 'key': k, 'low': (low or {}).get(k, f"{g}_C{len(t['C'])}"), 'C': [f'{g}_C{i + 1}' for i in range(len(t['C']))], 'R': f'{g}_R1', 'E': E, 'note': '다른 배치' if '_X' in (low or {}).get(k, '') else None,
+                    'SF': {'uma': {'escape_eV': HOP, 'KRA_eV': HOP, 'end_eV': .02}}, 'uma4': {'KRA_eV': HOP + .01, 'escape_eV': b}})
+    return {'cal': [{'name': n, 'E_near_eV': -100., 'escape_eV': .4} for n in Z.CAL], 'held': list(held), 'targets': out}
+
+
+def _fake_c(Tc, A, move=(), state_=(), force=None):
+    """UMA 의 장벽이 그대로 나오는 가짜 DFT 기록 → {잡: 기록}. force = {잡: (최대 · 길이)}."""
+    mv, st, fo, C = dict(move), dict(state_), dict(force or {}), {}
+
+    def sp(j, e):
+        f = fo.get(j, (.1, .2)); C[j] = {'state': st.get(j, 'ok'), 'result': {'energy_eV': e + mv.get(j, 0.), 'max_force_eV_A': f[0], 'force_l2_eV_A': f[1]}}
+    for c in Tc['cal']:
+        sp('CAL_' + c['name'].upper(), c['E_near_eV'] + c['escape_eV'])
+    for q in Tc['targets']:
+        x, u, e0 = q['tag'].upper(), q['SF']['uma'], relaxed(A, q['R'])
+        C[f'{x}_F'] = {'state': st.get(f'{x}_F', 'ok'), 'result': {'energy': S.ok(e0 + u['end_eV'] + mv.get(f'{x}_F', 0.), 'eV/cell', source='시험')}}
+        sp(f'{x}_SF', e0 + u['end_eV'] / 2 + u['KRA_eV'])
+        for j, e in enumerate(q['E']):
+            sp(f'{x}_SE{j + 1}', relaxed(A, f"{x}_C{e['arr'] + 1}") + e['uma']['escape_eV'])
+    return C
 
 
 def _selftest():
@@ -457,6 +604,68 @@ def _selftest():
     A, B = _fake(T); A['T9_C1'] = A['T1_C1']; chk(stops(lambda: judge(ctx, T, A, U, B), '잡 이름이'), '⑬ ⛔음성: 모르는 잡이 섞이면 멈춘다')
     A, B = _fake(T); del B['T1_BC']; chk(stops(lambda: judge(ctx, T, A, U, B), '잡 이름이'), '⑬ ⛔음성: 잡이 빠진 묶음이면 멈춘다 (안 끝난 잡은 None 으로 온다)')
     T4 = dict(T, targets=T['targets'][:5]); chk(stops(lambda: judge(ctx, T4, *_fake(T4)[:1], U), '비준한 여섯'), '⑬ ⛔음성: 대상이 여섯이 아니면 멈춘다')
+    # 장벽 묶음 (C)
+    def bar(move=(), state_=(), force=None, held=(), low=None, ab=(), ab_st=(), u=None, T_=None, say_=False, end=None):
+        A, B = _fake(T_ or T, ab, ab_st); Tc = _toy_c(T_ or T, held, low, end); r_ = judge(ctx, T_ or T, A, u or U, B, (Tc, _fake_c(Tc, A, move, state_, force)))
+        return (r_, '\n'.join(say(r_))) if say_ else r_
+    UE = {q: dict(v) for q, v in U['값'].items()}          # 탈출 항까지 든 UMA 의 등록한 열쇠
+    for i, n in enumerate((3, 4)):
+        UE[n, WAYS[0]] = {k: max(TOY[k][i] + HOP + .01 * i, LEAVE[k][i]) for k in Z.KEYS}; UE[n, WAYS[2]] = {k: TOY[k][i] / 2 + HOP + .01 * i for k in Z.KEYS}
+    U = {'값': UE, '낮아진': U['낮아진']}
+    x = bar(); b = x['장벽']; d = b['도펀트']; w = b['세는_법']
+    chk(b['견줌 (R1)'] == '지났다' and all(not d[k]['확인_못_함'] and not d[k]['어긋남'] and near(d[k]['값_eV']['먼_홉'][3], HOP) and near(d[k]['값_eV']['먼_홉'][4], HOP + .01) for k in Z.KEYS) and not x['멈추고_묻는다'], '⑰ 장벽 — UMA 와 같은 DFT 면 먼 홉이 넣은 값 그대로 나온다 (두 끝점의 가운데에서 잰다 · 큰 셀은 UMA 의 셀 차를 더한다)')
+    chk([d[k]['값_eV']['탈출_홉'][3] for k in ('Zn_8c',)] == ['none'] and near(d['Al_8c']['값_eV']['탈출_홉'][3], .41) and near(d['Mg_8c']['값_eV']['탈출_홉'][3], .20) and near(d['Al_8c']['값_eV']['탈출_홉'][4], .44) and near(d['Zn_8c']['값_eV']['탈출_홉'][4], .40)
+        and [k for k in Z.KEYS if d[k]['탈출_항이_열쇠를_정하나']] == ['Zn_8c', 'Br_4a'], '⑰ 탈출 홉 — 작은 셀은 DFT 가 낮다고 한 배치에서, 큰 셀은 거기서 센 배치에서 · 탈출 홉이 없는 배치도 받는다 · 열쇠를 정하는 항을 가린다')
+    c3, c4 = ({k: x[c][k]['값_eV']['비용'] for k in Z.KEYS} for c in ('작은_셀', '큰_셀'))
+    chk(all(near(w['작은 셀'][WAYS[2]][k], c3[k] / 2 + HOP) and near(w['큰 셀'][WAYS[2]][k], c4[k] / 2 + HOP + .01) and near(w['작은 셀'][WAYS[1]][k], c3[k]) for k in Z.KEYS) and near(w['작은 셀'][WAYS[0]]['Zn_8c'], c3['Zn_8c'] + HOP)
+        and near(w['큰 셀'][WAYS[0]]['Br_4a'], max(c4['Br_4a'] + HOP + .01, .60)), '⑰ 세는 법 셋 — 등록한 열쇠 · 비용만 · 비용의 절반 + 먼 홉')
+    x0 = run(u=U); chk(set(x['끝까지_남는_짝']) <= set(x0['끝까지_남는_짝']) and 'Zn_8c < Al_8c' in x['끝까지_남는_짝'] and sorted(x['짝_장벽']) == sorted((WAYS[0], WAYS[2])) and all(len(x['짝_장벽'][q]['큰 셀']) == 15 for q in x['짝_장벽']) and x0['짝_장벽'] == {},
+        '⑰ 끝까지 남는 말은 장벽 뒤에 줄기만 한다 · 장벽이 드는 두 가지로도 짝 열다섯을 센다')
+    y = bar({'T1_SF': .30}); chk('Zn_8c < Br_4a' in x['끝까지_남는_짝'] and 'Zn_8c < Br_4a' not in y['끝까지_남는_짝'] and y['장벽']['도펀트']['Zn_8c']['어긋남'] == ['먼 홉'] and '뒤집힘' in y['짝_장벽'][WAYS[2]]['큰 셀']['Zn_8c–Br_4a'], '⑱ 먼 홉이 크게 다르면 어긋남 · 비용만으로 갈린 짝도 장벽에서 안 갈리면 빠진다')
+    chk(not bar({'T1_SF': .09})['장벽']['도펀트']['Zn_8c']['어긋남'] and bar({'T1_SF': -.11})['장벽']['도펀트']['Zn_8c']['어긋남'] == ['먼 홉'] and near(bar({'T1_F': .10})['장벽']['도펀트']['Zn_8c']['값_eV']['먼_홉'][3], HOP - .05), '⑱ R3 — 장벽의 폭은 0.10 eV · 먼 홉은 두 끝점의 가운데에서 잰다')
+    z = {n: bar(m, q_)['도펀트'] for n, (m, q_) in {'맞음': ((), ()), '먼 홉': ({'T1_SF': .11}, ()), '못 잼': ((), {'T1_F': 'failed'}), '안 정함': ((), {'T4_SE1': 'failed'}), '견줌': ({'CAL_CUI': .06}, ())}.items()}; same = lambda w_, **o_: {**dict.fromkeys(Z.KEYS, w_), **o_}      # noqa: E731
+    chk(z == {'맞음': same('확인'), '먼 홉': same('확인', Zn_8c='어긋남'), '못 잼': same('확인', Zn_8c='장벽을 못 잼'), '안 정함': same('확인'), '견줌': same('장벽을 못 잼')} and bar({'T1_SF': .11}, ab_st={'T1_BC': 'failed'})['도펀트']['Zn_8c'] == '큰 셀에서 못 잼',
+        '⑱ R5 — 장벽을 읽은 뒤의 확인은 장벽까지 재고 맞아야 한다 (열쇠를 정하지 않는 항은 막지 않는다)')
+    y = bar({'T6_SE1': .11}); chk(y['장벽']['도펀트']['Br_4a']['어긋남'] == ['탈출 홉'] and near(y['장벽']['도펀트']['Br_4a']['값_eV']['탈출_홉'][4], .71), '⑱ R3 — 탈출 홉도 0.10 eV')
+    y = bar({'T2_SE2': .10}); chk(near(y['장벽']['도펀트']['Al_8c']['값_eV']['탈출_홉'][3], .44), '⑱ 가까운 탈출 홉이 둘이면 DFT 로 낮은 쪽')
+    for j, f, word in (('T1_SF', (.2501, .3), '힘이 크게'), ('T1_SF', (.1, .4101), '힘이 크게')):
+        y = bar(force={j: f}); chk(any(word in q for q in y['장벽']['도펀트']['Zn_8c']['확인_못_함']) and 'Zn_8c' not in y['장벽']['세는_법']['큰 셀'][WAYS[2]] and 'Zn_8c' not in y['장벽']['세는_법']['큰 셀'][WAYS[0]] and all('Zn' not in p for p in y['끝까지_남는_짝']) and not y['멈추고_묻는다']
+            and y['장벽']['열쇠를_정하는_항에서_걸린_수'] == 1, f'⑲ ⛔음성: R2 — 힘의 문턱 ({f[0]} · {f[1]}) 을 넘으면 그 항은 확인 못 함이고 그 도펀트는 장벽이 드는 말에서 빠진다')
+    chk(not bar(force={'T1_SF': (.25, .41)})['장벽']['도펀트']['Zn_8c']['확인_못_함'], '⑲ 문턱 위의 값은 지난다')
+    y = bar({'T1_SF': -.32}); chk(any('높지 않다' in q for q in y['장벽']['도펀트']['Zn_8c']['확인_못_함']), '⑲ ⛔음성: R2 — 안장점이 끝점보다 낮으면 확인 못 함'); y = bar({'T1_F': .40}); chk(any('높지 않다' in q for q in y['장벽']['도펀트']['Zn_8c']['확인_못_함']), '⑲ ⛔음성: R2 — 다른 끝점보다 낮아도 확인 못 함')
+    y = bar({'T6_SE1': -.65}, end={'Br_4a': -.30}); chk(any('높지 않다' in q for q in y['장벽']['도펀트']['Br_4a']['확인_못_함']), '⑲ ⛔음성: R2 — 다른 끝점보다 높아도 떠나는 끝점보다 낮으면 확인 못 함')
+    y = bar(state_={'T2_SE3': 'failed'})['장벽']['도펀트']['Al_8c']; chk(y['값_eV']['탈출_홉'][3] is None and near(y['값_eV']['탈출_홉'][4], .44) and any('못 쟀다' in q for q in y['확인_못_함']), '⑲ ⛔음성: 가까운 탈출 홉이 둘일 때 하나라도 못 재면 낮은 쪽을 모른다')
+    y = bar({'T6_SE1': .30}); chk(near(y['장벽']['세는_법']['큰 셀'][WAYS[0]]['Br_4a'], .90) and near(y['장벽']['세는_법']['작은 셀'][WAYS[0]]['Br_4a'], .85), '⑲ 등록한 열쇠 — 탈출 홉이 더 높으면 그것이 열쇠다')
+    y = bar(ab={'T6_R1': -.10, 'T6_R1·첫': -.10, 'T6_GR': -.10}); z = bar(ab={'T6_BR': -.095})
+    chk(all('Zn_8c < Br_4a' not in q['끝까지_남는_짝'] and 'Zn_8c < Br_4a' in run(ab_, u=U)['끝까지_남는_짝'] for q, ab_ in ((y, {'T6_R1': -.10, 'T6_R1·첫': -.10, 'T6_GR': -.10}), (z, {'T6_BR': -.095}))) and near(y['큰_셀']['Br_4a']['값_eV']['비용'], .36) and near(z['작은_셀']['Br_4a']['값_eV']['비용'], .30),
+        '⑲ 한 셀에서만 · 세는 법 하나에서만 안 갈려도 끝까지 남는 말에서 빠진다')
+    y = bar(ab={'T1_GR': .04, 'T2_GR': -.04}); chk(all(y['짝_장벽'][q]['큰 셀']['Zn_8c–Al_8c'] == '보류' and y['짝_장벽'][q]['작은 셀']['Zn_8c–Al_8c'] != '보류' for q in (WAYS[0], WAYS[2])) and 'Zn_8c < Al_8c' not in y['끝까지_남는_짝'], '⑲ Γ 의 어긋남으로 막힌 짝은 장벽이 드는 세는 법에서도 큰 셀에서 막는다')
+    y = bar({'T6_SE1': -.51}); chk(any('높지 않다' in q for q in y['장벽']['도펀트']['Br_4a']['확인_못_함']) and 'Br_4a' in y['장벽']['세는_법']['큰 셀'][WAYS[2]] and 'Br_4a' not in y['장벽']['세는_법']['큰 셀'][WAYS[0]], '⑲ ⛔음성: 탈출 홉의 다른 끝점은 UMA 의 차로 견준다 · 열쇠를 정하는 탈출 항이 없으면 등록한 열쇠만 못 센다')
+    y = bar(state_={'T4_SE1': 'failed'}); m = y['장벽']; chk('Mg_8c' in m['세는_법']['큰 셀'][WAYS[0]] and any('정하지 않는 항' in q for q in m['도펀트']['Mg_8c']['확인_못_함']) and m['열쇠를_정하는_항에서_걸린_수'] == 0 and not y['멈추고_묻는다'], '⑲ 열쇠를 정하지 않는 탈출 항은 못 재도 막지 않고 세지도 않는다')
+    y = bar(state_={'T1_F': 'flagged', 'T6_SE1': 'failed'}); chk(y['장벽']['열쇠를_정하는_항에서_걸린_수'] == 2 and y['멈추고_묻는다'] and not bar(state_={'T1_F': 'flagged'})['멈추고_묻는다'], '⑲ 열쇠를 정하는 항이 둘 걸리면 멈추고 묻는다')
+    y = bar({'CAL_CUI': .051}); z = bar(state_={'CAL_ZR': 'missing'}); chk(all(q['장벽']['도펀트'] is None and q['장벽']['세는_법'] is None and q['멈추고_묻는다'] and q['짝_장벽'] == {} and q['끝까지_남는_짝'] == x0['끝까지_남는_짝'] for q in (y, z)) and bar({'CAL_CUI': .049})['장벽']['도펀트'] is not None, '⑳ ⛔음성: 견줌 R1 을 못 지나거나 하나가 비면 장벽을 쓰지 않고 멈추고 묻는다')
+    u2 = {'값': {q: dict(v, Mg_8c=v['Mg_8c'] + .3) for q, v in U['값'].items()}, '낮아진': U['낮아진']}; T5, _ = _toy(T0); m = T5['targets'][3]; m['R'][0]['uma_dE'] += .3; m['big']['uma_cost_eV'] += .3; zz = lambda **kw: bar(u=u2, T_=T5, **kw)['Zn 이 맨 앞 (규칙 ㅁ)']      # noqa: E731
+    chk(run(u=u2, T_=T5)['Zn 이 맨 앞 (규칙 ㅁ)'] and zz() and not zz(move={'T1_SF': .30}) and not zz(state_={'T2_SF': 'failed'}) and not zz(move={'CAL_ZR': 1.}) and zz(state_={'T2_SE1': 'failed'}), '⑳ 규칙 ㅁ — 큰 셀에서 세는 법 셋 모두 앞이어야 하고, 남은 도펀트의 값이 하나라도 비면 못 쓴다')
+    y = bar(held=('Ga_8c',), ab_st={'T3_C1': 'failed'}); chk('Ga_8c' not in y['장벽']['도펀트'] and y['짝_장벽'][WAYS[0]]['큰 셀']['Zn_8c–Ga_8c'] == '보류' and len(y['장벽']['도펀트']) == 5, '⑳ 보류된 도펀트는 장벽에서도 빠진다')
+    y = bar(ab={'T4_N1': -.15, 'T4_X1': -.15}, low={'Mg_8c': 'T4_X1'}); m = y['장벽']; chk('Mg_8c' in m['세는_법']['작은 셀'][WAYS[0]] and any('다른 배치' in q for q in m['도펀트']['Mg_8c']['확인_못_함']), '⑳ 다른 배치 (R4) 로 바뀐 도펀트는 탈출 항을 확인 못 함으로 적는다')
+    A, B = _fake(T); Tc = _toy_c(T); C_ = _fake_c(Tc, A); mis = 'A · B 를 다 읽은' if False else '대상을 돈 것이 아니다'
+    chk(stops(lambda: judge(ctx, T, A, U, None, (Tc, C_)), '다 읽은 뒤에') and stops(lambda: judge(ctx, T, A, U, B, (dict(Tc, held=['Zn_8c']), C_)), mis) and stops(lambda: judge(ctx, T, A, U, B, (Tc, {k: v for k, v in C_.items() if k != 'T1_SF'})), mis)
+        and stops(lambda: bar(low={'Zn_8c': 'T1_C1'}), mis), '⑳ ⛔음성: 큰 셀이 없거나 · 보류 명단이 다르거나 · 잡이 빠졌거나 · 다른 배치에서 만든 장벽 묶음이면 멈춘다')
+    for f in ('max_force_eV_A', 'force_l2_eV_A', 'energy_eV'):
+        C2 = json.loads(json.dumps(C_)); C2['T1_SF']['result'][f] = float('nan'); chk(stops(lambda: judge(ctx, T, A, U, B, (Tc, C2)), '수가 아니다'), f'⑳ ⛔음성: 안장점의 {f} 가 수가 아니면 멈춘다')
+    h = x['장벽']['도펀트']['Al_8c']['홉_수']; chk(set(h) == {'먼 홉', '탈출 홉'} and all(isinstance(q, str) and 's' in q for q in h.values()) and set(x['장벽']['도펀트']['Zn_8c']['홉_수']) == {'먼 홉'}, '⑳ 장벽마다 홉 수를 검산한 한 줄을 같이 적는다')
+    _, t1 = bar({'T1_SF': .30}, {'T6_SE1': 'failed'}, say_=True); _, t2 = bar({'CAL_CUI': .06}, say_=True); _, t3 = bar(state_={'T1_F': 'failed', 'T2_F': 'failed'}, say_=True); import re as re_
+    chk(all(not re_.search(r'-?\d+\.\d{3,}', q) for q in (t1, t2, t3)) and '장벽 전' not in t1 and '어긋남 먼 홉' in t1 and '확인 못 함 — 탈출 홉' in t1 and '장벽 전' in t2 and '견줌 R1 을 못 지났다' in t2 and '2 개 걸렸다' in t3, '㉑ 화면 — 장벽의 갈래와 멈춘 까닭만 찍고 값은 안 찍는다')
+    import tempfile as tf_
+    keep, seen, done_ = (load, judge), [], run(u=U)
+    try:
+        globals()['load'] = lambda c_, r_, b_: (seen.append((r_, b_)), (T, {}))[1]; globals()['judge'] = lambda *a_: (seen.append(len(a_)), done_)[1]
+        with tf_.TemporaryDirectory() as td:
+            o_ = os.path.join(td, 'o.json'); q1 = main(['--expect-seal', seal, '--a', 'x', '--c', 'z', '--out', o_]); s1 = list(seen); seen.clear(); q2 = main(['--expect-seal', seal, '--a', 'x', '--b', 'y', '--c', 'z', '--out', o_])
+    finally:
+        globals()['load'], globals()['judge'] = keep
+    chk(q1 == 1 and s1 == [('x', 'A')] and q2 == 0 and seen == [('x', 'A'), ('y', 'B'), ('z', 'C'), 6], '㉑ 명령줄 — 세 묶음을 제자리에서 읽는다 · ⛔음성: 큰 셀 없이 장벽만 주면 멈춘다')
+    U = _toy(T0)[1]
     real = uma_values(); old = D._read_json(os.path.join(S.ROOT, UMA[0])); chk(sorted(real['낮아진']) == ['Al_8c', 'Ga_8c', 'Zn_8c'] and {k for k, v in real['낮아진'].items() if v > 0} == set(real['낮아진']) and all((first_ := sorted(real['값'][4, w], key=real['값'][4, w].get)[0]) == 'Zn_8c' for w in WAYS), '⑭ 진짜 UMA 판독을 읽는다 (바뀐 배치 셋 · 큰 셀에서 Zn 이 가장 작다)')
     import tempfile
     with tempfile.TemporaryDirectory() as td:
