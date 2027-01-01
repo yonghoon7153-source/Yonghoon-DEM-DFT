@@ -171,16 +171,16 @@ def table(rows):
 
 # --- command line -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+def holds_csv(rows):
+    """The frames of the holds as CSV text, for a file NAME.holds.csv beside NAME.json: run_of() takes it in place of the frames."""
+    return "\n".join([",".join(COLUMNS)] + [",".join(str(q[k]) if k in ("steps", "stage", "phase") else f"{q[k]:.6g}" for k in COLUMNS) for q in rows if q["phase"] == "hold"]) + "\n"
+
+
 def keep(folder, receipts):
     folder.mkdir(parents=True, exist_ok=True)
     for f in map(Path, receipts):
         _, _, rows = run_of(f)
-        with open(folder / f"{f.stem}.holds.csv", "w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh, lineterminator="\n")
-            w.writerow(COLUMNS)
-            for q in rows:
-                if q["phase"] == "hold":
-                    w.writerow([q[k] if k in ("steps", "stage", "phase") else f"{q[k]:.6g}" for k in COLUMNS])
+        (folder / f"{f.stem}.holds.csv").write_text(holds_csv(rows), encoding="utf-8", newline="\n")
         shutil.copyfile(f, folder / f.name)
         print(f"{f.stem}: {sum(q['phase'] == 'hold' for q in rows)} frames of its holds")
     return 0
