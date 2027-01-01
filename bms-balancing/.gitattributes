@@ -421,3 +421,6 @@ reil_c6_opts2_20261223/** -text
 evidence/reil_opts2_impl_20261223/** -text
 # 2026-12-31: COBYQA 옵션 v2 구현 요청서 v6 의 정정 기록 2 (원장 §241) — 고친 판정 모형과 다시 돌린 계산 근거 — 바이트와 함께 — bytes 그대로
 evidence/reil_opts2_impl_correction2_v6_20261231/** -text
+# 2027-01-01: COBYQA 옵션 v2 구현 (순서의 2b) 의 결과 검토 (원장 §247 · §248) — 발송 자료와 두 창의 회신 — 바이트보다 먼저 또는 함께 — bytes 그대로
+evidence/reil_opts2_impl_result_send_20270101/** -text
+reviews/review_reil_cobyqa_opts_impl_result_20270101/** -text
