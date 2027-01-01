@@ -234,10 +234,10 @@
     "ma60": 242.27,
     "rsi14": 66.7,
     "vol_ratio": 0.57,
-    "avg_tval20": 574843444,
-    "median_tval20": 488696330,
+    "avg_tval20": 574957403,
+    "median_tval20": 489835919,
     "zero_vol_days_20d": 0,
-    "last_vol": 1629942,
+    "last_vol": 1637511,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -263,7 +263,7 @@
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.57배 (20일 추정 거래대금 중앙값 $488.7M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.57배 (20일 추정 거래대금 중앙값 $489.8M)"
       },
       {
         "key": "hl",
@@ -993,7 +993,7 @@
         "h": 310.58,
         "l": 296.31,
         "c": 301.12,
-        "v": 1629942,
+        "v": 1637511,
         "m5": 295.7,
         "m20": 280.93,
         "m60": 242.27,
@@ -1002,7 +1002,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "VOD": {
     "code": "VOD",
@@ -1239,10 +1239,10 @@
     "ma60": 15.28,
     "rsi14": 64.5,
     "vol_ratio": 0.61,
-    "avg_tval20": 69945140,
+    "avg_tval20": 69945145,
     "median_tval20": 68973142,
     "zero_vol_days_20d": 0,
-    "last_vol": 1974764,
+    "last_vol": 1974771,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -1998,7 +1998,7 @@
         "h": 16.12,
         "l": 15.99,
         "c": 16.05,
-        "v": 1974764,
+        "v": 1974771,
         "m5": 16.16,
         "m20": 15.29,
         "m60": 15.28,
@@ -2007,7 +2007,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "ILMN": {
     "code": "ILMN",
@@ -2249,10 +2249,10 @@
     "ma60": 232.53,
     "rsi14": 57.2,
     "vol_ratio": 0.47,
-    "avg_tval20": 257967310,
+    "avg_tval20": 258046051,
     "median_tval20": 259858142,
     "zero_vol_days_20d": 0,
-    "last_vol": 609325,
+    "last_vol": 616098,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -3008,7 +3008,7 @@
         "h": 234.7,
         "l": 229.69,
         "c": 232.52,
-        "v": 609325,
+        "v": 616098,
         "m5": 233.45,
         "m20": 221.94,
         "m60": 232.53,
@@ -3017,7 +3017,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "VTRS": {
     "code": "VTRS",
@@ -3102,10 +3102,10 @@
     "ma60": 19.32,
     "rsi14": 41.8,
     "vol_ratio": 0.64,
-    "avg_tval20": 164741226,
+    "avg_tval20": 164741783,
     "median_tval20": 148928493,
     "zero_vol_days_20d": 0,
-    "last_vol": 4632971,
+    "last_vol": 4633556,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -3861,7 +3861,7 @@
         "h": 19.14,
         "l": 18.92,
         "c": 19.05,
-        "v": 4632971,
+        "v": 4633556,
         "m5": 19.28,
         "m20": 19.61,
         "m60": 19.32,
@@ -3870,7 +3870,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "MKSI": {
     "code": "MKSI",
@@ -3955,10 +3955,10 @@
     "ma60": 208.34,
     "rsi14": 40.7,
     "vol_ratio": 0.68,
-    "avg_tval20": 205167473,
+    "avg_tval20": 205364610,
     "median_tval20": 194851487,
     "zero_vol_days_20d": 0,
-    "last_vol": 751203,
+    "last_vol": 772574,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -4714,7 +4714,7 @@
         "h": 188.02,
         "l": 182.86,
         "c": 184.49,
-        "v": 751203,
+        "v": 772574,
         "m5": 188.16,
         "m20": 199.32,
         "m60": 208.34,
@@ -4723,7 +4723,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "NTNX": {
     "code": "NTNX",
@@ -4808,10 +4808,10 @@
     "ma60": 58.16,
     "rsi14": 57.4,
     "vol_ratio": 0.62,
-    "avg_tval20": 153660732,
+    "avg_tval20": 153664350,
     "median_tval20": 148783046,
     "zero_vol_days_20d": 0,
-    "last_vol": 3507978,
+    "last_vol": 3509341,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -5567,7 +5567,7 @@
         "h": 53.21,
         "l": 52.05,
         "c": 53.09,
-        "v": 3507978,
+        "v": 3509341,
         "m5": 51.24,
         "m20": 48.64,
         "m60": 58.16,
@@ -5576,7 +5576,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "FUTU": {
     "code": "FUTU",
@@ -5661,10 +5661,10 @@
     "ma60": 95.71,
     "rsi14": 41.9,
     "vol_ratio": 0.78,
-    "avg_tval20": 86868711,
+    "avg_tval20": 86946989,
     "median_tval20": 92474929,
     "zero_vol_days_20d": 0,
-    "last_vol": 585134,
+    "last_vol": 603069,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -6420,7 +6420,7 @@
         "h": 87.45,
         "l": 86.32,
         "c": 87.29,
-        "v": 585134,
+        "v": 603069,
         "m5": 88.5,
         "m20": 89.61,
         "m60": 95.71,
@@ -6429,7 +6429,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "GSAT": {
     "code": "GSAT",
@@ -6514,10 +6514,10 @@
     "ma60": 85.38,
     "rsi14": 59.5,
     "vol_ratio": 0.55,
-    "avg_tval20": 55118119,
+    "avg_tval20": 55120128,
     "median_tval20": 49042900,
     "zero_vol_days_20d": 0,
-    "last_vol": 401430,
+    "last_vol": 401889,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -7273,7 +7273,7 @@
         "h": 87.62,
         "l": 87.06,
         "c": 87.54,
-        "v": 401430,
+        "v": 401889,
         "m5": 87.61,
         "m20": 87.03,
         "m60": 85.38,
@@ -7282,7 +7282,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "QLYS": {
     "code": "QLYS",
@@ -7524,10 +7524,10 @@
     "ma60": 212.13,
     "rsi14": 61.9,
     "vol_ratio": 0.76,
-    "avg_tval20": 192086455,
+    "avg_tval20": 192087773,
     "median_tval20": 162532725,
     "zero_vol_days_20d": 0,
-    "last_vol": 640312,
+    "last_vol": 640417,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -8283,7 +8283,7 @@
         "h": 258.2,
         "l": 244.86,
         "c": 250.96,
-        "v": 640312,
+        "v": 640417,
         "m5": 247.08,
         "m20": 238.31,
         "m60": 212.13,
@@ -8292,7 +8292,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "RGTI": {
     "code": "RGTI",
@@ -8529,10 +8529,10 @@
     "ma60": 10.92,
     "rsi14": 45.0,
     "vol_ratio": 0.8,
-    "avg_tval20": 267206994,
+    "avg_tval20": 267260462,
     "median_tval20": 218123407,
     "zero_vol_days_20d": 0,
-    "last_vol": 17045105,
+    "last_vol": 17153120,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -9288,7 +9288,7 @@
         "h": 10.54,
         "l": 9.76,
         "c": 9.9,
-        "v": 17045105,
+        "v": 17153120,
         "m5": 10.39,
         "m20": 10.95,
         "m60": 10.92,
@@ -9297,7 +9297,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "DRH": {
     "code": "DRH",
@@ -9381,11 +9381,11 @@
     "ma20": 14.42,
     "ma60": 14.14,
     "rsi14": 41.4,
-    "vol_ratio": 0.59,
-    "avg_tval20": 41236502,
+    "vol_ratio": 0.6,
+    "avg_tval20": 41388308,
     "median_tval20": 37940949,
     "zero_vol_days_20d": 0,
-    "last_vol": 1937219,
+    "last_vol": 2155960,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -9411,7 +9411,7 @@
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.59배 (20일 추정 거래대금 중앙값 $37.9M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.60배 (20일 추정 거래대금 중앙값 $37.9M)"
       },
       {
         "key": "hl",
@@ -10141,7 +10141,7 @@
         "h": 13.97,
         "l": 13.8,
         "c": 13.88,
-        "v": 1937219,
+        "v": 2155960,
         "m5": 14.09,
         "m20": 14.42,
         "m60": 14.14,
@@ -10150,7 +10150,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "COAG": {
     "code": "COAG",
@@ -10333,10 +10333,10 @@
     "ma60": 40.97,
     "rsi14": 50.7,
     "vol_ratio": 0.49,
-    "avg_tval20": 19420114,
+    "avg_tval20": 19420118,
     "median_tval20": 17324901,
     "zero_vol_days_20d": 0,
-    "last_vol": 277216,
+    "last_vol": 277218,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -11092,7 +11092,7 @@
         "h": 46.25,
         "l": 44.31,
         "c": 45.81,
-        "v": 277216,
+        "v": 277218,
         "m5": 47.61,
         "m20": 46.45,
         "m60": 40.97,
@@ -11101,7 +11101,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "FBNC": {
     "code": "FBNC",
@@ -11186,10 +11186,10 @@
     "ma60": 60.09,
     "rsi14": 30.5,
     "vol_ratio": 0.59,
-    "avg_tval20": 13171534,
+    "avg_tval20": 13171540,
     "median_tval20": 10741555,
     "zero_vol_days_20d": 0,
-    "last_vol": 164271,
+    "last_vol": 164273,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -11945,7 +11945,7 @@
         "h": 53.46,
         "l": 52.87,
         "c": 53.24,
-        "v": 164271,
+        "v": 164273,
         "m5": 54.28,
         "m20": 55.11,
         "m60": 60.09,
@@ -11954,7 +11954,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "ALM": {
     "code": "ALM",
@@ -12170,10 +12170,10 @@
     "ma60": 8.59,
     "rsi14": 66.4,
     "vol_ratio": 0.91,
-    "avg_tval20": 65956031,
+    "avg_tval20": 65965324,
     "median_tval20": 48285881,
     "zero_vol_days_20d": 0,
-    "last_vol": 5797188,
+    "last_vol": 5816447,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -12929,7 +12929,7 @@
         "h": 9.86,
         "l": 9.46,
         "c": 9.65,
-        "v": 5797188,
+        "v": 5816447,
         "m5": 9.49,
         "m20": 8.18,
         "m60": 8.59,
@@ -12938,7 +12938,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "CRCT": {
     "code": "CRCT",
@@ -13022,11 +13022,11 @@
     "ma20": 10.03,
     "ma60": null,
     "rsi14": null,
-    "vol_ratio": 0.77,
-    "avg_tval20": 12807307,
+    "vol_ratio": 0.78,
+    "avg_tval20": 12808864,
     "median_tval20": 11874978,
     "zero_vol_days_20d": 0,
-    "last_vol": 992785,
+    "last_vol": 995868,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -13601,14 +13601,14 @@
         "h": 10.32,
         "l": 10.04,
         "c": 10.1,
-        "v": 992785,
+        "v": 995868,
         "m5": 10.36,
         "m20": 10.03,
         "chg": -2.6
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "BULL": {
     "code": "BULL",
@@ -13692,11 +13692,11 @@
     "ma20": 3.85,
     "ma60": 4.76,
     "rsi14": 36.1,
-    "vol_ratio": 0.74,
-    "avg_tval20": 42028606,
+    "vol_ratio": 0.75,
+    "avg_tval20": 42048719,
     "median_tval20": 35695538,
     "zero_vol_days_20d": 0,
-    "last_vol": 7837058,
+    "last_vol": 7946365,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -13722,7 +13722,7 @@
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.74배 (20일 추정 거래대금 중앙값 $35.7M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.75배 (20일 추정 거래대금 중앙값 $35.7M)"
       },
       {
         "key": "hl",
@@ -14452,7 +14452,7 @@
         "h": 3.8,
         "l": 3.65,
         "c": 3.68,
-        "v": 7837058,
+        "v": 7946365,
         "m5": 3.81,
         "m20": 3.85,
         "m60": 4.76,
@@ -14461,7 +14461,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "TYRA": {
     "code": "TYRA",
@@ -14546,10 +14546,10 @@
     "ma60": 22.13,
     "rsi14": 48.0,
     "vol_ratio": 0.66,
-    "avg_tval20": 19094832,
+    "avg_tval20": 19094835,
     "median_tval20": 15035801,
     "zero_vol_days_20d": 0,
-    "last_vol": 548181,
+    "last_vol": 548184,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -15305,7 +15305,7 @@
         "h": 25.98,
         "l": 23.37,
         "c": 23.75,
-        "v": 548181,
+        "v": 548184,
         "m5": 24.57,
         "m20": 24.96,
         "m60": 22.13,
@@ -15314,7 +15314,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "LMRI": {
     "code": "LMRI",
@@ -16167,7 +16167,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "HSBC": {
     "code": "HSBC",
@@ -16404,10 +16404,10 @@
     "ma60": 85.11,
     "rsi14": 36.8,
     "vol_ratio": 0.6,
-    "avg_tval20": 134695228,
+    "avg_tval20": 134696190,
     "median_tval20": 115548360,
     "zero_vol_days_20d": 0,
-    "last_vol": 780791,
+    "last_vol": 781041,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -17163,7 +17163,7 @@
         "h": 77.5,
         "l": 76.67,
         "c": 76.93,
-        "v": 780791,
+        "v": 781041,
         "m5": 77.73,
         "m20": 78.52,
         "m60": 85.11,
@@ -17172,7 +17172,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "MCO": {
     "code": "MCO",
@@ -17419,10 +17419,10 @@
     "ma60": 484.71,
     "rsi14": 45.1,
     "vol_ratio": 0.77,
-    "avg_tval20": 367735934,
+    "avg_tval20": 367737689,
     "median_tval20": 332361952,
     "zero_vol_days_20d": 0,
-    "last_vol": 612862,
+    "last_vol": 612936,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -18178,7 +18178,7 @@
         "h": 479.34,
         "l": 471.6,
         "c": 474.39,
-        "v": 612862,
+        "v": 612936,
         "m5": 481.82,
         "m20": 480.12,
         "m60": 484.71,
@@ -18187,7 +18187,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "KMI": {
     "code": "KMI",
@@ -18434,10 +18434,10 @@
     "ma60": 32.51,
     "rsi14": 55.8,
     "vol_ratio": 0.77,
-    "avg_tval20": 389931314,
+    "avg_tval20": 390017649,
     "median_tval20": 389601475,
     "zero_vol_days_20d": 0,
-    "last_vol": 19512566,
+    "last_vol": 19564310,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -19193,7 +19193,7 @@
         "h": 34.3,
         "l": 33.31,
         "c": 33.37,
-        "v": 19512566,
+        "v": 19564310,
         "m5": 33.87,
         "m20": 32.75,
         "m60": 32.51,
@@ -19202,7 +19202,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "LYV": {
     "code": "LYV",
@@ -19444,10 +19444,10 @@
     "ma60": 182.18,
     "rsi14": 44.3,
     "vol_ratio": 0.84,
-    "avg_tval20": 533361503,
+    "avg_tval20": 533642009,
     "median_tval20": 480647507,
     "zero_vol_days_20d": 0,
-    "last_vol": 5336266,
+    "last_vol": 5366310,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -20203,7 +20203,7 @@
         "h": 194.03,
         "l": 186.4,
         "c": 186.73,
-        "v": 5336266,
+        "v": 5366310,
         "m5": 193.43,
         "m20": 192.7,
         "m60": 182.18,
@@ -20212,7 +20212,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "ARES": {
     "code": "ARES",
@@ -20459,10 +20459,10 @@
     "ma60": 127.78,
     "rsi14": 43.7,
     "vol_ratio": 0.56,
-    "avg_tval20": 208708112,
+    "avg_tval20": 208779499,
     "median_tval20": 211475075,
     "zero_vol_days_20d": 0,
-    "last_vol": 1018559,
+    "last_vol": 1029867,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -21218,7 +21218,7 @@
         "h": 127.3,
         "l": 124.49,
         "c": 126.26,
-        "v": 1018559,
+        "v": 1029867,
         "m5": 129.63,
         "m20": 130.0,
         "m60": 127.78,
@@ -21227,7 +21227,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "HUBB": {
     "code": "HUBB",
@@ -21312,10 +21312,10 @@
     "ma60": 441.14,
     "rsi14": 46.2,
     "vol_ratio": 0.56,
-    "avg_tval20": 173466839,
-    "median_tval20": 169764258,
+    "avg_tval20": 173474725,
+    "median_tval20": 169843120,
     "zero_vol_days_20d": 0,
-    "last_vol": 403889,
+    "last_vol": 404257,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -22071,7 +22071,7 @@
         "h": 437.51,
         "l": 424.69,
         "c": 428.6,
-        "v": 403889,
+        "v": 404257,
         "m5": 441.32,
         "m20": 435.01,
         "m60": 441.14,
@@ -22080,7 +22080,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "WPC": {
     "code": "WPC",
@@ -22165,10 +22165,10 @@
     "ma60": 64.89,
     "rsi14": 34.2,
     "vol_ratio": 0.72,
-    "avg_tval20": 108343706,
-    "median_tval20": 102827511,
+    "avg_tval20": 108565447,
+    "median_tval20": 104446054,
     "zero_vol_days_20d": 0,
-    "last_vol": 1604289,
+    "last_vol": 1675577,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -22194,7 +22194,7 @@
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 0.72배 (20일 추정 거래대금 중앙값 $102.8M)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 0.72배 (20일 추정 거래대금 중앙값 $104.4M)"
       },
       {
         "key": "hl",
@@ -22924,7 +22924,7 @@
         "h": 63.55,
         "l": 62.04,
         "c": 62.21,
-        "v": 1604289,
+        "v": 1675577,
         "m5": 64.91,
         "m20": 65.05,
         "m60": 64.89,
@@ -22933,7 +22933,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "TXT": {
     "code": "TXT",
@@ -23018,10 +23018,10 @@
     "ma60": 80.78,
     "rsi14": 44.4,
     "vol_ratio": 0.66,
-    "avg_tval20": 146031703,
+    "avg_tval20": 146080252,
     "median_tval20": 139121216,
     "zero_vol_days_20d": 0,
-    "last_vol": 1036626,
+    "last_vol": 1048815,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -23777,7 +23777,7 @@
         "h": 81.13,
         "l": 78.97,
         "c": 79.66,
-        "v": 1036626,
+        "v": 1048815,
         "m5": 81.43,
         "m20": 80.85,
         "m60": 80.78,
@@ -23786,7 +23786,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "LEN": {
     "code": "LEN",
@@ -23871,10 +23871,10 @@
     "ma60": 78.27,
     "rsi14": 23.4,
     "vol_ratio": 0.64,
-    "avg_tval20": 414318729,
+    "avg_tval20": 414349647,
     "median_tval20": 360466719,
     "zero_vol_days_20d": 0,
-    "last_vol": 4020018,
+    "last_vol": 4030232,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -24630,7 +24630,7 @@
         "h": 60.72,
         "l": 59.73,
         "c": 60.54,
-        "v": 4020018,
+        "v": 4030232,
         "m5": 62.32,
         "m20": 69.47,
         "m60": 78.27,
@@ -24639,7 +24639,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "MLI": {
     "code": "MLI",
@@ -24724,10 +24724,10 @@
     "ma60": 54.44,
     "rsi14": 39.9,
     "vol_ratio": 0.75,
-    "avg_tval20": 79983249,
+    "avg_tval20": 79983532,
     "median_tval20": 68792678,
     "zero_vol_days_20d": 0,
-    "last_vol": 1577312,
+    "last_vol": 1577423,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -25483,7 +25483,7 @@
         "h": 51.82,
         "l": 50.59,
         "c": 51.06,
-        "v": 1577312,
+        "v": 1577423,
         "m5": 52.04,
         "m20": 51.94,
         "m60": 54.44,
@@ -25492,7 +25492,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "GMED": {
     "code": "GMED",
@@ -25734,10 +25734,10 @@
     "ma60": 76.36,
     "rsi14": 55.0,
     "vol_ratio": 0.61,
-    "avg_tval20": 97491553,
+    "avg_tval20": 97491569,
     "median_tval20": 89778321,
     "zero_vol_days_20d": 0,
-    "last_vol": 715695,
+    "last_vol": 715699,
     "is_low_liquidity": false,
     "rebound_score": 4,
     "rebound_checks": [
@@ -26493,7 +26493,7 @@
         "h": 79.07,
         "l": 77.5,
         "c": 78.68,
-        "v": 715695,
+        "v": 715699,
         "m5": 79.51,
         "m20": 77.63,
         "m60": 76.36,
@@ -26502,7 +26502,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "FHN": {
     "code": "FHN",
@@ -26587,10 +26587,10 @@
     "ma60": 22.15,
     "rsi14": 33.1,
     "vol_ratio": 0.57,
-    "avg_tval20": 165310682,
+    "avg_tval20": 165310694,
     "median_tval20": 169569126,
     "zero_vol_days_20d": 0,
-    "last_vol": 6436139,
+    "last_vol": 6436151,
     "is_low_liquidity": false,
     "rebound_score": 1,
     "rebound_checks": [
@@ -27346,7 +27346,7 @@
         "h": 20.18,
         "l": 19.89,
         "c": 20.04,
-        "v": 6436139,
+        "v": 6436151,
         "m5": 20.31,
         "m20": 20.48,
         "m60": 22.15,
@@ -27355,7 +27355,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "EGO": {
     "code": "EGO",
@@ -27440,10 +27440,10 @@
     "ma60": 31.5,
     "rsi14": 37.9,
     "vol_ratio": 0.84,
-    "avg_tval20": 55672521,
+    "avg_tval20": 55729247,
     "median_tval20": 52280133,
     "zero_vol_days_20d": 0,
-    "last_vol": 1634179,
+    "last_vol": 1675935,
     "is_low_liquidity": false,
     "rebound_score": 0,
     "rebound_checks": [
@@ -28199,7 +28199,7 @@
         "h": 27.82,
         "l": 27.13,
         "c": 27.17,
-        "v": 1634179,
+        "v": 1675935,
         "m5": 27.58,
         "m20": 29.28,
         "m60": 31.5,
@@ -28208,7 +28208,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "BYD": {
     "code": "BYD",
@@ -28293,10 +28293,10 @@
     "ma60": 74.97,
     "rsi14": 48.9,
     "vol_ratio": 0.68,
-    "avg_tval20": 66299892,
+    "avg_tval20": 66299915,
     "median_tval20": 55077910,
     "zero_vol_days_20d": 0,
-    "last_vol": 552936,
+    "last_vol": 552942,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -29052,7 +29052,7 @@
         "h": 76.8,
         "l": 75.71,
         "c": 76.12,
-        "v": 552936,
+        "v": 552942,
         "m5": 77.33,
         "m20": 76.38,
         "m60": 74.97,
@@ -29061,7 +29061,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "TRX": {
     "code": "TRX",
@@ -29145,11 +29145,11 @@
     "ma20": 0.7462,
     "ma60": 0.8677,
     "rsi14": 40.7,
-    "vol_ratio": 1.02,
-    "avg_tval20": 676875,
+    "vol_ratio": 1.03,
+    "avg_tval20": 677731,
     "median_tval20": 674093,
     "zero_vol_days_20d": 0,
-    "last_vol": 761333,
+    "last_vol": 785894,
     "is_low_liquidity": true,
     "rebound_score": 2,
     "rebound_checks": [
@@ -29175,7 +29175,7 @@
         "key": "vol",
         "label": "거래량 비율 1.05x+",
         "passed": false,
-        "detail": "최근 5일 거래량 = 20일 평균 대비 1.02배 (20일 추정 거래대금 중앙값 $674K)"
+        "detail": "최근 5일 거래량 = 20일 평균 대비 1.03배 (20일 추정 거래대금 중앙값 $674K)"
       },
       {
         "key": "hl",
@@ -29905,7 +29905,7 @@
         "h": 0.72,
         "l": 0.68,
         "c": 0.697,
-        "v": 761333,
+        "v": 785894,
         "m5": 0.7077,
         "m20": 0.7462,
         "m60": 0.8677,
@@ -29913,7 +29913,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "FTF": {
     "code": "FTF",
@@ -29998,10 +29998,10 @@
     "ma60": 5.34,
     "rsi14": 33.9,
     "vol_ratio": 0.99,
-    "avg_tval20": 1575800,
-    "median_tval20": 1489740,
+    "avg_tval20": 1575813,
+    "median_tval20": 1489874,
     "zero_vol_days_20d": 0,
-    "last_vol": 285436,
+    "last_vol": 285488,
     "is_low_liquidity": true,
     "rebound_score": 0,
     "rebound_checks": [
@@ -30757,7 +30757,7 @@
         "h": 5.23,
         "l": 5.17,
         "c": 5.17,
-        "v": 285436,
+        "v": 285488,
         "m5": 5.23,
         "m20": 5.25,
         "m60": 5.34,
@@ -30766,7 +30766,7 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   },
   "TAN": {
     "code": "TAN",
@@ -30833,10 +30833,10 @@
     "ma60": 39.95,
     "rsi14": 45.8,
     "vol_ratio": 0.94,
-    "avg_tval20": 26157054,
+    "avg_tval20": 26159066,
     "median_tval20": 21192620,
     "zero_vol_days_20d": 0,
-    "last_vol": 928086,
+    "last_vol": 929154,
     "is_low_liquidity": false,
     "rebound_score": 2,
     "rebound_checks": [
@@ -31592,7 +31592,7 @@
         "h": 38.11,
         "l": 37.35,
         "c": 37.69,
-        "v": 928086,
+        "v": 929154,
         "m5": 38.26,
         "m20": 37.86,
         "m60": 39.95,
@@ -31601,6 +31601,6 @@
       }
     ],
     "is_stale": false,
-    "release_tag": "run46_20270101074626"
+    "release_tag": "run48_20270102073157"
   }
 }
