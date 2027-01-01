@@ -1,0 +1,314 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_ENGINE_V2",
+ "physics_result": false,
+ "name": "low",
+ "walls": "Coulomb friction: floor 1, lid 1; sideways program of the lid: {'a_gpa': 0.1, 'a_steps': 22000, 'a_shear': 0.2, 'b_shear': 0.0, 'speed': 0.25, 'angle_deg': 0.0, 'servo_mean_frames': 160}; plates of PLATE, 3 cells thick, friction with the grains 1",
+ "bed": {
+  "kind": "packing",
+  "n_am": 8,
+  "n_se": 47,
+  "seed": 101,
+  "cells_per_d_se": 6,
+  "d_se_um": 1.0,
+  "dens_gen": "lab20261014",
+  "pack_sha256": "c546821df63b3f82a8af512b292629307bb9fe55f0b67172a31742008a5cd44b",
+  "porosity_start": 0.6380968131852467,
+  "plate_cells": 3,
+  "mu_plate": 1.0
+ },
+ "bed_sha256": "f86aa29c80ff6e9bb55116747eb3463d95c04d10cce67b97fd21d09db5691340",
+ "grid": [
+  24,
+  24,
+  79
+ ],
+ "points": 128411,
+ "surface_points": 23149,
+ "materials": [
+  "AM",
+  "SE",
+  "PLATE"
+ ],
+ "status": "OK",
+ "exit_code": 0,
+ "go_on_from": "low.part2.state_end_stage_B.npz",
+ "parts": [
+  {
+   "part": 1,
+   "run": "rough",
+   "id": "b4b758555ac6",
+   "frames": "rough.part1.frames.jsonl",
+   "status": "see rough.json beside the state",
+   "exit_code": null,
+   "go_on_from": null,
+   "first_step": 1,
+   "last_step": 28940,
+   "used_to_step": 28840,
+   "stop_after": "hold",
+   "started_from": null,
+   "changed": {},
+   "reason": null,
+   "settings": {
+    "contact": "simultaneous",
+    "touch": "local_gap",
+    "wall_touch": "local_gap",
+    "transfer": "double",
+    "leads": [
+     0.235,
+     0.35
+    ],
+    "dt": 0.0011056382588707043,
+    "damping": 0.0,
+    "max_sweeps": 200,
+    "tol": 1e-06,
+    "book_stops": false,
+    "friction": [
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "code_sha256": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
+    "old_program_sha256": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "material_0_AM_e_gpa": 140.0,
+    "material_0_AM_nu": 0.25,
+    "material_0_AM_sigma_y_gpa": 10.0,
+    "material_0_AM_rho": 2.9573170731707314,
+    "material_1_SE_e_gpa": 22.06,
+    "material_1_SE_nu": 0.36,
+    "material_1_SE_sigma_y_gpa": 0.426,
+    "material_1_SE_rho": 1.0,
+    "material_2_PLATE_e_gpa": 140.0,
+    "material_2_PLATE_nu": 0.25,
+    "material_2_PLATE_sigma_y_gpa": 1000000.0,
+    "material_2_PLATE_rho": 2.9573170731707314,
+    "mu_floor": 1.0,
+    "mu_lid": 1.0,
+    "side": {
+     "a_gpa": 0.1,
+     "a_steps": 22000,
+     "a_shear": 0.0,
+     "b_shear": 0.0,
+     "speed": 0.25,
+     "angle_deg": 0.0,
+     "servo_mean_frames": 160
+    },
+    "shear_code_sha256": "7acc2833825d1f7cd1bb5dd1f0e74ec4963eeac4c86e2adba2026343e00b465f",
+    "target_gpa": 0.3,
+    "platen_mach": 0.01,
+    "hold_steps": 10200,
+    "slow_at": 0.3,
+    "slow_factor": 0.25,
+    "servo_kp": 40.0,
+    "damp_load": 0.0,
+    "damp_hold": 0.02,
+    "damp_unload": null
+   },
+   "damping_per_step": {
+    "load": 0.0,
+    "hold": 0.00015329971327709247,
+    "unload": 0.0
+   },
+   "n_colours": [
+    8,
+    24,
+    1
+   ],
+   "list_fraction": 0.9,
+   "v_wall": 0.060889761251051756,
+   "max_load_steps": 95200,
+   "taichi": "1.7.3",
+   "arch": "x64",
+   "cpu_threads": 1
+  },
+  {
+   "part": 2,
+   "run": "low",
+   "id": "484cffa65251",
+   "frames": "low.part2.frames.jsonl",
+   "status": "OK",
+   "exit_code": 0,
+   "go_on_from": "low.part2.state_end_stage_B.npz",
+   "first_step": 28841,
+   "last_step": 73378,
+   "used_to_step": 73378,
+   "stop_after": "hold",
+   "started_from": {
+    "state": "rough.part1.state_end_load_A.npz",
+    "step": 28840,
+    "part": "b4b758555ac6"
+   },
+   "changed": {
+    "side": [
+     {
+      "a_gpa": 0.1,
+      "a_steps": 22000,
+      "a_shear": 0.0,
+      "b_shear": 0.0,
+      "speed": 0.25,
+      "angle_deg": 0.0,
+      "servo_mean_frames": 160
+     },
+     {
+      "a_gpa": 0.1,
+      "a_steps": 22000,
+      "a_shear": 0.2,
+      "b_shear": 0.0,
+      "speed": 0.25,
+      "angle_deg": 0.0,
+      "servo_mean_frames": 160
+     }
+    ]
+   },
+   "reason": "arm 2",
+   "settings": {
+    "contact": "simultaneous",
+    "touch": "local_gap",
+    "wall_touch": "local_gap",
+    "transfer": "double",
+    "leads": [
+     0.235,
+     0.35
+    ],
+    "dt": 0.0011056382588707043,
+    "damping": 0.0,
+    "max_sweeps": 200,
+    "tol": 1e-06,
+    "book_stops": false,
+    "friction": [
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "code_sha256": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d",
+    "old_program_sha256": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "material_0_AM_e_gpa": 140.0,
+    "material_0_AM_nu": 0.25,
+    "material_0_AM_sigma_y_gpa": 10.0,
+    "material_0_AM_rho": 2.9573170731707314,
+    "material_1_SE_e_gpa": 22.06,
+    "material_1_SE_nu": 0.36,
+    "material_1_SE_sigma_y_gpa": 0.426,
+    "material_1_SE_rho": 1.0,
+    "material_2_PLATE_e_gpa": 140.0,
+    "material_2_PLATE_nu": 0.25,
+    "material_2_PLATE_sigma_y_gpa": 1000000.0,
+    "material_2_PLATE_rho": 2.9573170731707314,
+    "mu_floor": 1.0,
+    "mu_lid": 1.0,
+    "side": {
+     "a_gpa": 0.1,
+     "a_steps": 22000,
+     "a_shear": 0.2,
+     "b_shear": 0.0,
+     "speed": 0.25,
+     "angle_deg": 0.0,
+     "servo_mean_frames": 160
+    },
+    "shear_code_sha256": "7acc2833825d1f7cd1bb5dd1f0e74ec4963eeac4c86e2adba2026343e00b465f",
+    "target_gpa": 0.3,
+    "platen_mach": 0.01,
+    "hold_steps": 10200,
+    "slow_at": 0.3,
+    "slow_factor": 0.25,
+    "servo_kp": 40.0,
+    "damp_load": 0.0,
+    "damp_hold": 0.02,
+    "damp_unload": null
+   },
+   "damping_per_step": {
+    "load": 0.0,
+    "hold": 0.00015329971327709247,
+    "unload": 0.0
+   },
+   "n_colours": [
+    8,
+    24,
+    1
+   ],
+   "list_fraction": 0.9,
+   "v_wall": 0.060889761251051756,
+   "max_load_steps": 95200,
+   "taichi": "1.7.3",
+   "arch": "x64",
+   "cpu_threads": 1,
+   "schedule": {
+    "ended": "hold",
+    "reached_target": true,
+    "steps_load": 33520,
+    "steps_hold": 12626,
+    "steps_unload": 0,
+    "max_load_steps": 95200,
+    "slow_from_step": 28840,
+    "detached": false,
+    "detach_step": null,
+    "recontacts": 0,
+    "stages": [
+     {
+      "stage": "A",
+      "target_gpa": 0.1,
+      "load_steps": 28840,
+      "load_end_gpa": [
+       0.10225958008036456,
+       0.10080904599690992,
+       0.10102683169937561
+      ],
+      "steps": 27232,
+      "asked": 0.2,
+      "shear": 0.1999948006036072,
+      "done": true,
+      "bed_shear_moving": 0.10655297618659898,
+      "bed_shear": 0.1037540790260861,
+      "p_mean_gpa": 0.09918812418626179,
+      "p_low_gpa": 0.001652119659670677,
+      "p_high_gpa": 0.17003817841694607
+     },
+     {
+      "stage": "B",
+      "target_gpa": 0.3,
+      "load_steps": 4680,
+      "load_end_gpa": [
+       0.30336172239486275,
+       0.30407520455192427,
+       0.30408585579345365
+      ],
+      "steps": 12626,
+      "asked": 0.0,
+      "shear": 0.0,
+      "done": true,
+      "bed_shear_moving": 0.0,
+      "bed_shear": -0.002457716630037854,
+      "p_mean_gpa": 0.2986773937006171,
+      "p_low_gpa": 0.11534806857907996,
+      "p_high_gpa": 0.31070943347258817
+     }
+    ]
+   },
+   "wall_s": 8387.1,
+   "s_per_step": 0.18831252206169993
+  }
+ ]
+}
