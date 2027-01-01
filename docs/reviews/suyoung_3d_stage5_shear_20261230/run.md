@@ -2,7 +2,7 @@
 
 > `DEVELOPMENT_DATA_ONLY` · `physics_result: false`.  무엇을 왜 돌리나 = `docs/reviews/suyoung_3d_stage5_shear_20261230/registration_draft.md`.  ⬜ **봉인과 1저자 GO 전 — 내지 않는다** (남은 것 = 좁은 재확인 · 카드 점검).
 > 서버에 들어가기 · 붙이기 · 파일 옮기기는 1저자만 한다.  `<포트>` · `<계정>` · `<주소>` · `<저장소>` 는 빈칸이다 — 리포에 적지 않는다.
-> 지문 (저장소 이름을 채우기 전) — `block5s.txt` md5 `492d99f656dfdd9022ce1184f80baaa3` · `plan.json` sha256 `8df071ad91c4dfec96d37b7315d8733be9575d24bdb5bd429bdbcbc4cfb413b6` · 코드를 받는 커밋 `bbbe5988747068fa7e0febfa48e05cc084ef409e`
+> 지문 (저장소 이름을 채우기 전) — `block5s.txt` md5 `e82bdd64153097f7de42b5c67d111623` · `plan.json` sha256 `6e65890dd1bb33a71013ed4c4890b3f5d6f91a31e990793fecd3b8b21a47cc6a` · 코드를 받는 커밋 `bbbe5988747068fa7e0febfa48e05cc084ef409e`
 
 1. 블록을 통째로 붙인다 (둘째 줄에 저장소 이름).  붙이면 점검만 한다 → **✅ 점검 모두 통과**.  ⛔ 이면 그 줄이 까닭이다.
 2. 낸다: `bash ~/suyoung3d_stage5_shear_20270101/s5s_tool.sh start` (카드 하나) 또는 `… start 2` (둘).

@@ -41,7 +41,7 @@ OTHERS = ("scripts/suyoung_3d_stage3_run.py", "scripts/suyoung_3d_stage4_run.py"
 HOURS, DISK_GB, MEM_GB = 24, 60, 40                 # time limit of a job; free disk (a state has 1.6 GB: sixteen stay for good, up to seven of every run on its way); memory (three flows beside the bed)
 LINKS = {1: 6, 2: 3, 3: 2}                          # jobs of 24 hours that follow each other in one line, by the number of lines: enough for the 126 hours of the registration and some 5 of reading
 
-YIELD, YIELD_MU0 = 0.426, 0.556                     # stage 3: friction 0.5 and friction 0 between SE grains
+YIELD, YIELD_MU0 = 0.482, 0.629                     # stage 4b: fitted again on 8 cells for friction 0.5 between SE grains; for friction 0 that of stage 3 (0.556 on 12 cells) in the same ratio
 BOX = dict(four.BOX, d_am_um=4.0, n_am_target=54)   # the bed of stage 4 with other grains of AM: the same volume of them, 2.5 instead of 1.6 between the plates
 PACKS = {f"s{seed}": dict(seed=seed, n_am=54, n_se=2555, sha256=sha) for seed, sha in ((101, "0d95d616e157ecc5e6c111003b3aa3ff4a954bf0dda726caa23212f59ae638dc"),
          (202, "d3835c2acc7429a27eb50881c436cc90ae88b13df94b40a7a042538ede3f5a04"), (303, "364322b442c2acf2fcfdb9ad6b0c3266835e6d110b68436d29b37898cfd80196"))}

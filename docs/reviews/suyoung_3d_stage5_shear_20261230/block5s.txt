@@ -343,22 +343,22 @@ cat > "$S5S_DIR/plan.json" <<'S5S_PLAN_JSON_END'
  "walk": {
   "tries": 1,
   "runs": [
-   {"run": "s101_rough", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
-   {"run": "s101_low", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s101_rough", "A"], "twin": "s101_rough"},
-   {"run": "s101_high", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "high", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.1, "from": ["s101_rough", "B"], "twin": "s101_rough"},
-   {"run": "s101_smooth", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "smooth", "mu_plate": 0.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": "s101_rough"},
-   {"run": "s202_rough", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
-   {"run": "s202_low", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s202_rough", "A"], "twin": "s202_rough"},
-   {"run": "s202_high", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "high", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.1, "from": ["s202_rough", "B"], "twin": "s202_rough"},
-   {"run": "s202_smooth", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "smooth", "mu_plate": 0.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": "s202_rough"},
-   {"run": "s303_rough", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
-   {"run": "s303_low", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s303_rough", "A"], "twin": "s303_rough"},
-   {"run": "s303_high", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "high", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.1, "from": ["s303_rough", "B"], "twin": "s303_rough"},
-   {"run": "s303_smooth", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.426, "shift": [0.0, 0.0], "arm": "smooth", "mu_plate": 0.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": "s303_rough"},
-   {"run": "s202_rough_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.556, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
-   {"run": "s202_low_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.556, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s202_rough_mu00", "A"], "twin": "s202_rough_mu00"},
-   {"run": "s202_rough_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.426, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
-   {"run": "s202_low_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.426, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s202_rough_am025", "A"], "twin": "s202_rough_am025"}
+   {"run": "s101_rough", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
+   {"run": "s101_low", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s101_rough", "A"], "twin": "s101_rough"},
+   {"run": "s101_high", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "high", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.1, "from": ["s101_rough", "B"], "twin": "s101_rough"},
+   {"run": "s101_smooth", "pack": "s101", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "smooth", "mu_plate": 0.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": "s101_rough"},
+   {"run": "s202_rough", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
+   {"run": "s202_low", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s202_rough", "A"], "twin": "s202_rough"},
+   {"run": "s202_high", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "high", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.1, "from": ["s202_rough", "B"], "twin": "s202_rough"},
+   {"run": "s202_smooth", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "smooth", "mu_plate": 0.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": "s202_rough"},
+   {"run": "s303_rough", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
+   {"run": "s303_low", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s303_rough", "A"], "twin": "s303_rough"},
+   {"run": "s303_high", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "high", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.1, "from": ["s303_rough", "B"], "twin": "s303_rough"},
+   {"run": "s303_smooth", "pack": "s303", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": 0.482, "shift": [0.0, 0.0], "arm": "smooth", "mu_plate": 0.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": "s303_rough"},
+   {"run": "s202_rough_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.629, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
+   {"run": "s202_low_mu00", "pack": "s202", "cells": 8, "mu": 0.0, "mu_am": 0.5, "sy": 0.629, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s202_rough_mu00", "A"], "twin": "s202_rough_mu00"},
+   {"run": "s202_rough_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.482, "shift": [0.0, 0.0], "arm": "rough", "mu_plate": 1.0, "a_shear": 0.0, "b_shear": 0.0, "from": null, "twin": null},
+   {"run": "s202_low_am025", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.25, "sy": 0.482, "shift": [0.0, 0.0], "arm": "low", "mu_plate": 1.0, "a_shear": 1.0, "b_shear": 0.0, "from": ["s202_rough_am025", "A"], "twin": "s202_rough_am025"}
   ]
  }
 }
@@ -366,5 +366,5 @@ S5S_PLAN_JSON_END
 S5S_SUMS='d09ac9e8cb2a37db7f47a5dccfd98cee  s5s_tool.sh
 561106d7ec6bf3531a7c99ce6b6ad888  s5s_job.sh
 66372f80a83609325f330b6a8e710e83  s3_run.py
-0eee41ff2b237334934dbb4c6e29d589  plan.json'
+4bacb04f10761c95153a20f2c61a2aa1  plan.json'
 if (cd "$S5S_DIR" && printf '%s\n' "$S5S_SUMS" | md5sum -c --quiet -) > /dev/null 2>&1; then printf '%s\n' "$S5S_REPO" > "$S5S_DIR/code_source.txt"; bash "$S5S_DIR/s5s_tool.sh" check; else echo "⛔ 붙여넣기가 깨짐 (지문 다름) — 아무것도 하지 않음.  블록을 처음부터 다시 붙이기"; fi

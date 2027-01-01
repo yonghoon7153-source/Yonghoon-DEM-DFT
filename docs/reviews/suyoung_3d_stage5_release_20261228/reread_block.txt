@@ -1,24 +1,27 @@
 set +H
 R5_REPO='<계정>/<저장소>'
-# 수영 3D 단계 ⑤ 놓기 — 다 놓은 침대의 접촉 넓이와 이온 · 전자의 길을 1-1 에 고친 도구로 다시 읽는다 (다시 붙이면 새로 끝난 런만 더 읽는다) · 카드 없이 코어 넷 · 놓기의 폴더는 읽기만 한다 · 개발 자료
+# 수영 3D 단계 ⑤ 놓기 — 읽기 줄: 카드가 끝까지 연 침대를 카드 없이 고친 도구로 읽어 놓기의 폴더에 돌려준다 → 카드는 곧바로 다음 침대를 연다 · 코드와 상태 파일은 건드리지 않는다 · 다시 붙여도 됨 · 개발 자료
 R5_FROM="$HOME/suyoung3d_stage5_release_20261231"
 R5_DIR="$HOME/suyoung3d_stage5_reread_20270101"
-R5_URL="https://raw.githubusercontent.com/$R5_REPO/7aef5e82ce408c4ea8f69dca90035513ed58eb5d/scripts"
+R5_URL="https://raw.githubusercontent.com/$R5_REPO/0000000000000000000000000000000000000000/scripts"
 R5_SUMS='aef952c7c174b91ce04bb6fe058a740847571d60d892983763b57df3fcd9f545  suyoung_3d_contact_area.py
 351d2eabdf46a0248e483aef35a5e17790adf8e88bf800b066fedc4a2050864b  suyoung_3d_transport.py
-ced907099b8006cdf05fbc1a3c4abfbc8bded8270c8044d54b23f0a8b02a4c56  suyoung_3d_stage5_reread.py'
+d8bed37a704bf406c3ae0482eced43c1fd9c6193abadb8d186e67865a9ae2328  suyoung_3d_stage5_reread.py'
 r5_get(){ for f in suyoung_3d_contact_area.py suyoung_3d_transport.py suyoung_3d_stage5_reread.py; do curl -fsSL --retry 3 --max-time 120 -o "$R5_DIR/$f" "$R5_URL/$f" || return 1; done; }
 r5_right(){ (cd "$R5_DIR" 2> /dev/null && printf '%s\n' "$R5_SUMS" | sha256sum -c --quiet - > /dev/null 2>&1); }
 r5_go(){
+  local n used
   mkdir -p "$R5_DIR" || return
-  r5_right || r5_get
-  if r5_right; then echo "✅ 읽는 도구 셋 · 지문 맞음"; else echo "⛔ 읽는 도구를 받지 못했거나 지문이 다름 — 아무것도 내지 않음"; return; fi
   if [ -f "$R5_FROM/plan.json" ]; then echo "✅ 놓기의 폴더 있음"; else echo "⛔ 놓기의 폴더가 없음 — 내지 않음"; return; fi
   if "$HOME/gpu-venv/bin/python" -c 'import numpy, scipy.spatial, scipy.sparse.linalg, taichi' > /dev/null 2>&1; then echo "✅ 파이썬 (numpy · scipy · taichi)"; else echo "⛔ gpu-venv 에 없는 것이 있음 — 내지 않음"; return; fi
-  if [ -n "$(squeue -h -u "$USER" -n s5_again -o %i 2> /dev/null)" ]; then echo "· 이미 읽는 잡이 있음 — 새로 내지 않음"; return; fi
-  printf '%s\n' '#!/bin/bash' "for k in 0 1 2 3; do \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage5_reread.py \"$R5_FROM\" . \$k/4 > part_\$k.txt 2>&1 & done; wait" \
-    'grep -hv "Taichi" part_?.txt; tar czf reread_return.tgz out/readings part_?.txt && echo "✅ 묶음 = $PWD/reread_return.tgz"' > "$R5_DIR/read.sh"
-  cd "$R5_DIR" && sbatch --job-name=s5_again --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=4 --mem=64G --time=24:00:00 --output=again_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
+  if [ -n "$(squeue -h -u "$USER" -n s5_read -o %i 2> /dev/null)" ]; then echo "· 읽기 줄이 이미 있음 — 새로 내지 않음"; return; fi
+  if [ -n "$(squeue -h -u "$USER" -n s5_again -o %i 2> /dev/null)" ]; then scancel -u "$USER" -n s5_again && echo "· 앞서 낸 읽기 잡 (s5_again) 을 멈춤 — 이 줄이 그 일을 이어서 한다"; sleep 5; fi
+  r5_right || r5_get
+  if r5_right; then echo "✅ 읽는 도구 셋 · 지문 맞음"; else echo "⛔ 읽는 도구를 받지 못했거나 지문이 다름 — 아무것도 내지 않음"; return; fi
+  used=$(squeue -h -u "$USER" -t R -o '%P %C' 2> /dev/null | awk '$1 ~ /^cpu/ {n += $2} END {print n + 0}')
+  n=$((60 - ${used:-0})); [ "$n" -gt 8 ] && n=8; [ "$n" -lt 4 ] && n=4
+  printf '%s\n' '#!/bin/bash' "exec \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage5_reread.py \"$R5_FROM\" . --at-once $n --stay > reader.txt 2>&1" > "$R5_DIR/read.sh"
+  cd "$R5_DIR" && sbatch --job-name=s5_read --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=$n --mem=$((16 * n))G --time=3-00:00:00 --output=read_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
   cd
 }
 r5_go

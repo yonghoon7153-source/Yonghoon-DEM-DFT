@@ -1,6 +1,6 @@
 # 단계 ④ 덧붙임 (8 칸의 항복) — 내는 법
 
-- 등록 = `docs/reviews/suyoung_3d_stage4b_yield8_20261231/registration.md` · 상태 = **낸 적 없음** (봉인과 GO 는 1저자).
+- 등록 = `docs/reviews/suyoung_3d_stage4b_yield8_20261231/registration.md` · 상태 = **끝** (1저자가 2027-01-01 07:36 에 냄 · 잡 452454 · 11:20 에 끝남 · 결과 `docs/data/suyoung_3d_stage4b_20270101/README.md`).
 - 붙일 블록 = `docs/reviews/suyoung_3d_stage4b_yield8_20261231/block4b.txt` (둘째 줄의 저장소 이름을 채우면 점검까지만 한다).
 - 지금 블록: `block4b.txt` md5 `8c58e498029d3d19777e20f734136442` · `plan.json` sha256 `d7916d4e834cde481f4196286a6b5c088d914a291c93bdb645fb0719f5f3aa13` · 코드 = 커밋 `4f02d5178b67e4565892cea372fc99ffcc581a37`.
 

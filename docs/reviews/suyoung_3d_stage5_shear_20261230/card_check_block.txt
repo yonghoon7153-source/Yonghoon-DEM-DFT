@@ -22,7 +22,7 @@ fi
 grep '^ON \|^FAIL\|^ERROR' tests.txt
 if [ "$WHERE" = cuda ]; then ARCH="--arch cuda --gpu-mem-gb 22"; else ARCH="--arch cpu --threads 2"; fi
 BED="--seed 101 --d-am 4 --n-am 54 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mu-plate 1 --transfer double --list-fraction ${A5_LISTS:-0.5}"
-MAT="--sigma-y-se 0.426 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap"
+MAT="--sigma-y-se 0.482 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap"
 LID="--mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 40 --servo-mean-frames 160 --damp-hold 0.02 --target-gpa 0.3 --hold-steps 22000"
 WAY="--stage-a-gpa 0.1 --stage-a-steps 150000 --stage-speed 0.25 --state-every-steps 0"
 for c in ${A5_CELLS:-8 12}; do

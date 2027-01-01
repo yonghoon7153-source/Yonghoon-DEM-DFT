@@ -74,7 +74,7 @@
 
 ## ⑤ 의 네 팔을 돌리는 줄 (초안 · 등록 전)
 
-`COMMON` = `RUN --out OUT --arch cuda --cells 8 --seed 101 --d-am 4 --n-am 54 --sigma-y-se 0.426 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap --transfer double --list-fraction 0.5 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 40 --servo-mean-frames 160 --damp-hold 0.02 --stage-a-gpa 0.1 --stage-a-steps 150000 --target-gpa 0.3 --hold-steps 22000 --stage-speed 0.25`
+`COMMON` = `RUN --out OUT --arch cuda --cells 8 --seed 101 --d-am 4 --n-am 54 --sigma-y-se 0.482 --mu-am-am 0.5 --mu-am-se 0.5 --mu-se-se 0.5 --touch local_gap --wall-touch local_gap --transfer double --list-fraction 0.5 --plate-cells 3 --mu-floor 1 --mu-lid 1 --mach 0.01 --slow-at 0.3 --slow-factor 0.25 --servo-kp 40 --servo-mean-frames 160 --damp-hold 0.02 --stage-a-gpa 0.1 --stage-a-steps 150000 --target-gpa 0.3 --hold-steps 22000 --stage-speed 0.25`
 
 | 팔 | 더하는 말 |
 |---|---|

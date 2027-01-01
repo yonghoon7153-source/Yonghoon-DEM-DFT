@@ -1,0 +1,37 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / SUYOUNG3D_STAGE4B_YIELD_ON_8_CELLS",
+ "stage": "4b",
+ "physics_result": false,
+ "arch": "cuda",
+ "threads": null,
+ "versions": ["3.10", "1.26.4", "1.7.3"],
+ "env": {"TI_FAST_MATH": "0"},
+ "engine": {"contact_rule": "simultaneous", "touch_rule": "local_gap", "wall_touch_rule": "local_gap", "transfer": "double"},
+ "pace": {"beat_s": 60, "poll_s": 60, "lost_s": 900},
+ "state_every_steps": 10000,
+ "target_gpa": 0.3,
+ "damp_hold": 0.05,
+ "lost_share": 0.03,
+ "servo_mean_frames": 20,
+ "lids": {
+  "main": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.5, "servo_kp": 4.0},
+  "half": {"mach": 0.01, "slow_at": 0.1, "slow_factor": 0.25, "servo_kp": 8.0}
+ },
+ "memory_mib": 23000,
+ "disk_gb": 10,
+ "code": {"commit": "4f02d5178b67e4565892cea372fc99ffcc581a37", "files": {"scripts/suyoung_3d_engine_v2.py": "4ba7bd102d4f0c7c94b6cf37213822f9fa0dfd1021606f8c2d394b83f629414d", "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de", "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "scripts/suyoung_3d_stage3_run.py": "80e54ca00fd41e22d82ee06b404bfecaa8313e0cebc4293dbce042ad2a06bac3", "scripts/suyoung_3d_stage4_run.py": "f239f1ae08b1bbc4b42cc07ceb5d7c4f2de949c2cf4c380df6aeeca4ba08c31f", "scripts/suyoung_3d_stage4b_run.py": "bf366c52ef07a899b7b67db55e37d9d9542b1d4bfdc19334a01f0195af8f4ce6"}},
+ "lid_of": "봉인한 단계 ③ · 둘째 안 · 유지의 되먹임 두 배 (1 % 모자라면 Mach 2 × 10⁻⁴ · 스무 프레임쯤의 평균)",
+ "walk": {
+  "tries": 1,
+  "goal_pct": 11.5,
+  "near_pct": 1.5,
+  "lines": {"share": 0.05, "solid": 0.01},
+  "known": {"run": "q_side10", "sy": 0.4, "porosity_pct": 7.748933155579563},
+  "beside": {"s202_c8": {"words": "항복 0.426 · 8 칸 (단계 ④)", "share": 0.920635682276274, "solid": 0.7740780019589105, "porosity_pct": 22.35482551830229}, "s202_c12": {"words": "항복 0.426 · 12 칸 (단계 ④)", "share": 0.9138459414030062, "solid": 0.7725423825519347, "porosity_pct": 22.50309918911929}},
+  "runs": [
+   {"run": "p1_c8", "kind": "se", "pack": "p1", "cells": 8, "mu": 0.5, "sy": 0.49, "lid": "main"},
+   {"run": "s202_c8", "pack": "s202", "cells": 8, "mu": 0.5, "mu_am": 0.5, "sy": null, "shift": [0.0, 0.0], "lid": "main", "kind": "am"}
+  ]
+ },
+ "of": {"se": {"start_solid": 0.3, "hold_most": 200000, "still": {"steps": 10000, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1}, "cut_um": 2.0, "packs": {"p1": {"n": 1690, "side_um": 10.0, "seed": 200003, "sha256": "f958da4a451f3f6f0b7c8b79b3a978164d5ddc7e4bf75a5ca47f50c57852e53f"}}, "beds": {"p1@8": {"colours": 23, "list_fraction": 0.8, "pool_gb": 12, "points_m": 3.62, "steps_load": 99000, "steps_half_more": 42000, "steps_hold": 41000, "ms": 21.2, "porosity_at_slow_pct": 42.0}}}, "am": {"box": {"lx_um": 20.0, "ly_um": 20.0, "lz_um": 18.0, "d_am_um": 6.0, "d_se_um": 1.0, "am_wt_frac": 0.8, "n_am_target": 16, "dens_gen": "lab20261014"}, "hold_steps": 100000, "still": {"8": {"steps": 8260, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1}, "12": {"steps": 12380, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1}, "14": {"steps": 14440, "pressure_mpa": [297, 303], "apart_mpa": 3, "porosity_pct": 0.1}}, "read_if": {"recount": 0.001, "inside": 0.01}, "map_voxel_um": 0.125, "pairs_within": 1.2, "packs": {"s202": {"seed": 202, "n_am": 16, "n_se": 2555, "sha256": "99f8d3601eb82bd3646490025cf2d06a758e9712cca34eb153d7509fb842ce68"}}, "beds": {"s202@8": {"points": 12802895, "marks": 1286457, "grid": [160, 160, 158], "lid_cells": 149, "colours": [8, 18], "list_fraction": 0.35, "lists_later": 0.35, "pool_gb": 12, "bodies": 2571, "solid_um": 7.86838, "um_per_step": 0.00020196614883799722, "porosity_at_slow_pct": 43.0, "porosity_end_pct": 20.0, "steps_load": 60000, "steps_half_more": 39000, "steps_hold": 39000, "ms": 98.8}}}}
+}

@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -26,6 +27,7 @@ sys.path.insert(0, str(HERE))
 import make_suyoung_3d_stage5_release_block as m  # noqa: E402
 import suyoung_3d_stage3_run as s3  # noqa: E402
 import suyoung_3d_stage5_release_run as rn  # noqa: E402
+import suyoung_3d_stage5_reread as rr  # noqa: E402
 
 TAICHI = importlib.util.find_spec("taichi") is not None and importlib.util.find_spec("scipy") is not None
 
@@ -282,6 +284,152 @@ class Screen(unittest.TestCase):
             self.assertIn("읽는 중", rn.progress(p, spec)[0])
 
 
+class ReadingLane(unittest.TestCase):
+    """suyoung_3d_stage5_reread.py --stay beside the lanes of the cards: which runs it takes, what the lanes then see, what stays."""
+    RUNS = ("se_p1_none", "se_p1_never", "am_s101_c8_none", "am_s101_c8_se", "am_s101_c8_never")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.top = Path(self.tmp.name)
+        self.run_, self.here = self.top / "release", self.top / "here"
+        p = copy.deepcopy(m.plan())
+        p["walk"]["runs"], p["pace"], p["disk_gb"] = [q for q in p["walk"]["runs"] if q["run"] in self.RUNS], dict(beat_s=0.1, poll_s=0.1, lost_s=30.0), 0
+        self.assertEqual([q["run"] for q in p["walk"]["runs"]], list(self.RUNS))
+        self.run_.mkdir()
+        (self.run_ / "plan.json").write_text(m.b3.plan_text(p), encoding="utf-8")
+        self.p = p
+        inside = in_folder(self.run_)
+        inside.__enter__()
+        self.addCleanup(inside.__exit__, None, None, None)
+        #  one that a card still opens · one that a card reads at this moment · one whose reading broke down twice · one that broke down and will not be read by us either · one that a card has read
+        for run, receipt, ends in zip(self.RUNS, ("RUNNING", "OK", "OK", "OK", "OK"), ([None], [None], ["CRASHED", "CRASHED"], ["CRASHED"], ["DONE"])):
+            for k, how in enumerate(ends, 1):
+                d = s3.take(run, k, "1")
+                s3.write(d / "end.json", dict(status=how)) if how else None
+            s3.write(s3.BEDS / f"{run}.json", dict(status=receipt, parts=[]))
+            (s3.BEDS / f"{run}.part1.state_end_stop_3MPa.npz").write_bytes(b"state")
+            s3.note(dict(s3.ledger(run), spec=dict(run=run), status=ends[-1] or "RUNNING", why="NOT_READ" if ends[-1] == "CRASHED" else "", attempts=[dict(claim=k, job=None, log=f"{run}.{k}.log") for k in range(1, len(ends) + 1)]))
+        s3.write(s3.OUT / "readings" / f"{self.RUNS[4]}.json", dict(inner_pct=9.0, by="a card"))
+        self.reader = rr.Reader(self.run_, self.here, 1, True, way=lambda folder: (None, None, rn, s3))
+
+    def fake(self, spec):
+        """In the place of Reader.read: a reading, but for one run."""
+        run = spec["run"]
+        self.asked.append((run, s3.stands(self.p, run, None)))
+        if run == self.RUNS[3]:
+            self.reader.failed[run] = "ValueError: of the test"
+            return False
+        s3.write(self.reader.target(run), dict(inner_pct=10.0, by="the reading lane"))
+        s3.write(self.here / "out/marks" / f"{run}.start.npz", "marks")
+        return True
+
+    def test_what_it_takes_and_what_it_leaves(self):
+        said(self.reader.look, True)
+        self.assertEqual({q: d.name for q, d in self.reader.mine.items()}, {"se_p1_never": "se_p1_never.2", "am_s101_c8_none": "am_s101_c8_none.3", "am_s101_c8_se": "am_s101_c8_se.2"})
+        self.assertEqual({s3.read(d / "who.json")["lane"] for d in self.reader.mine.values()}, {"reader"})
+        self.assertEqual([s3.ledger(q)["status"] for q in self.RUNS], ["RUNNING", "RUNNING", "RUNNING", "RUNNING", "DONE"])
+        #  a lane finds nothing that it could begin: one run is open in the hands of another, three are ours, one is read
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(s3.pick(self.p, "2", {})[0], "GO")
+        self.assertTrue((s3.CLAIMS / "se_p1_never.2").exists())                          # what the lane that reads it looks for at every beat: it lets go
+        beat = self.reader.mine["se_p1_never"] / "beat"
+        os.utime(beat, (1.0, 1.0))
+        said(self.reader.look, True)
+        self.assertEqual(s3.newest("se_p1_never")[0], 2)                                 # taken once
+        self.assertGreater(beat.stat().st_mtime, 1e9)                                    # a sign of life, for a lane that gets no word from the queue
+        #  without --stay nothing is taken
+        other = rr.Reader(self.run_, self.top / "other", 1, False, way=lambda folder: (None, None, rn, s3))
+        other.look(True)
+        self.assertEqual(other.mine, {})
+
+    def test_from_the_first_claim_to_the_last_word(self):
+        self.asked, self.reader.read, self.reader.cards_work = [], self.fake, lambda: False
+        said(self.reader.look, True)
+        #  the lane that was reading writes its own last word over ours, before it has seen our claim
+        s3.note(dict(s3.ledger("se_p1_never"), status="CRASHED", why="NOT_READ", attempts=[dict(claim=1, job=None, log="se_p1_never.1.log")]))
+        text = said(self.reader.work)
+        self.assertEqual([q for q, _ in self.asked], ["se_p1_never", "am_s101_c8_none", "am_s101_c8_se", "am_s101_c8_never"])                # what no one has read comes first
+        self.assertEqual([how for _, how in self.asked], [(2, "RUNNING"), (3, "RUNNING"), (2, "RUNNING"), (1, "DONE")])
+        for run, k in (("se_p1_never", 2), ("am_s101_c8_none", 3)):
+            rec = s3.ledger(run)
+            self.assertEqual((rec["status"], rec["why"], [q["claim"] for q in rec["attempts"]], rec["attempts"][-1]["status"]), ("DONE", "", list(range(1, k + 1)), "DONE"), run)
+            self.assertEqual((s3.reading_of(run)["by"], s3.stands(self.p, run, None)), ("the reading lane", (k, "DONE")))
+            self.assertEqual((s3.OUT / "marks" / f"{run}.start.npz").read_text(), "marks")
+            self.assertTrue((s3.OUT / "curves" / f"{run}.csv").is_file())
+        self.assertEqual(s3.seen_so_far()["se_p1_never"]["porosity_pct"], 10.0)          # the runner counts it as read
+        rec = s3.ledger("am_s101_c8_se")
+        self.assertEqual((rec["status"], rec["why"], s3.stands(self.p, "am_s101_c8_se", None), s3.reading_of("am_s101_c8_se")), ("CRASHED", "ValueError: of the test", (2, "CRASHED"), None))
+        self.assertEqual(s3.reading_of("am_s101_c8_never")["by"], "a card")              # read again, but only here
+        self.assertEqual(s3.read(self.reader.target("am_s101_c8_never"))["by"], "the reading lane")
+        self.assertEqual(s3.stands(self.p, "se_p1_none", None), (1, "RUNNING"))
+        self.assertEqual(len(list(s3.BEDS.glob("*.npz"))), 5)                            # no state is put away
+        self.assertIn("se_p1_none: 아직 다 놓지 않음 (RUNNING)", text)
+        self.assertIn("READ 3 of 5 · out/readings\n", text)
+        with tarfile.open(self.here / "reread_return.tgz") as tf:
+            self.assertEqual(sorted(tf.getnames()), [f"out/readings/{q}.json" for q in sorted(self.RUNS) if not q in ("se_p1_none", "am_s101_c8_se")])
+
+    def test_a_reading_that_lies_here_already_is_given(self):
+        self.asked, self.reader.read, self.reader.cards_work = [], self.fake, lambda: False
+        s3.write(self.reader.target("am_s101_c8_none"), dict(inner_pct=11.0, by="an older reading"))
+        said(self.reader.work)
+        self.assertFalse("am_s101_c8_none" in [q for q, _ in self.asked])
+        self.assertEqual((s3.reading_of("am_s101_c8_none")["by"], s3.ledger("am_s101_c8_none")["status"]), ("an older reading", "DONE"))
+
+    def test_it_stays_while_cards_work_and_lets_go_when_it_is_cut(self):
+        self.asked, self.reader.read, seen = [], self.fake, []
+
+        def cards():                                                                     # the card finishes the run it opens; after that the job is asked to end
+            seen.append(1)
+            if len(seen) == 1:
+                s3.write(s3.BEDS / "se_p1_none.json", dict(status="OK", parts=[]))
+            return True
+        self.reader.cards_work = cards
+        said(self.reader.work)
+        self.assertEqual(self.asked[-1], ("se_p1_none", (2, "RUNNING")))
+        self.assertEqual((s3.ledger("se_p1_none")["status"], len(seen)), ("DONE", 1))
+        #  cut in the middle of a reading: the claims go back to the lanes
+        again = rr.Reader(self.run_, self.top / "second", 1, True, way=lambda folder: (None, None, rn, s3))
+        said(again.look, True)
+        self.assertEqual(list(again.mine), ["am_s101_c8_se"])
+        again.end("am_s101_c8_se", "CUT")
+        self.assertEqual((s3.stands(self.p, "am_s101_c8_se", None), s3.ledger("am_s101_c8_se")["status"]), ((3, "CUT"), "CUT"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(s3.pick(self.p, "2", {})[:3:2], ("TAKE", 4))
+
+    def test_are_cards_at_work(self):
+        r = self.reader
+        said(r.look, True)
+        self.assertTrue(r.cards_work())                                                  # no queue here, and a card gave a sign of life just now
+        os.utime(s3.CLAIMS / "se_p1_none.1/beat", (1.0, 1.0))
+        self.assertFalse(r.cards_work())
+        with tempfile.TemporaryDirectory() as d:
+            for words, want in (("echo 452455", True), ("true", False), ("exit 1", True)):
+                (Path(d) / "squeue").write_text(f"#!/bin/sh\n{words}\n")
+                os.chmod(Path(d) / "squeue", 0o755)
+                before = os.environ["PATH"]
+                os.environ["PATH"] = f"{d}:{before}"
+                try:
+                    self.assertEqual(r.cards_work(), want, words)
+                finally:
+                    os.environ["PATH"] = before
+
+    def test_every_state_its_own_process_and_one_that_fails(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as d:
+            script = Path(d) / "one.py"
+            script.write_text("import json, sys, time\nf, t = sys.argv[2:4]\nif 'bad' in f:\n    sys.exit('NOT_READ: of the test')\ntime.sleep(0.3)\njson.dump(dict(contacts=dict(coverage=1.0), flow=dict(SE=dict(f_z=f[-5]))), open(t, 'w'))\n")
+            (Path(d) / "voxels.json").write_text('{"SE": 0.1}')
+            before, rr.__file__ = rr.__file__, str(script)
+            try:
+                got = rr.answers({k: Path(d) / f"{k}.npz" for k in ("1", "bad", "2")}, 2, lambda: calls.append(1))
+            finally:
+                rr.__file__ = before
+        self.assertEqual({k: q["flow"]["SE"] for k, q in got.items()}, {"1": dict(f_z="1"), "2": dict(f_z="2"), "bad": dict(not_read=dict(all="NOT_READ: of the test"))})
+        self.assertEqual(got["bad"]["contacts"], dict(not_read="NOT_READ: of the test"))
+        self.assertGreater(len(calls), 1)
+
+
 class Block(unittest.TestCase):
     def test_rules_and_the_added_check(self):
         f = m.files()
@@ -373,6 +521,40 @@ class Tiny(unittest.TestCase):
         now, was = json.loads((top / "again3/out/readings/se_p1_energy.json").read_text()), first["se_p1_energy"]
         near([kept(q) for q in [now["start"], *now["stops"]]], [kept(q) for q in [was["start"], *was["stops"]]])
         self.assertEqual([q["stretch_pct"] for q in now["stops"]], [q["stretch_pct"] for q in was["stops"]])
+        self.beside_a_lane(top, run, p, first, near, kept, good)
+
+    def beside_a_lane(self, top, run, p, first, near, kept, good):
+        """A card lane whose reading would never end, and the reading lane beside it: every run is taken over as soon as it is open, the lane goes on to the next, and all comes out as before."""
+        both = top / "both"
+        shutil.copytree(run, both, ignore=shutil.ignore_patterns("out"))
+        plan, reader = copy.deepcopy(p), both / "code/scripts/suyoung_3d_contact_area.py"
+        reader.write_text(good.replace("def read(points_um", "def read(*a, **k):\n    import sys, time\n    if sys._getframe(1).f_code.co_name == 'contacts_of':\n        time.sleep(3000)\n    return read_(*a, **k)\n\n\ndef read_(points_um"))
+        plan["code"]["files"]["scripts/suyoung_3d_contact_area.py"] = hashlib.sha256(reader.read_bytes()).hexdigest()
+        (both / "plan.json").write_text(m.b3.plan_text(plan), encoding="utf-8")
+        with open(top / "lane.txt", "w") as a, open(top / "reader.txt", "w") as b:
+            lane = subprocess.Popen([sys.executable, "-B", "s3_run.py", "lane", "1"], cwd=both, stdout=a, stderr=subprocess.STDOUT)
+            try:
+                while not (both / "out/claims/se_p1_energy.1").exists() and lane.poll() is None:
+                    time.sleep(0.2)
+                staying = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/suyoung_3d_stage5_reread.py"), str(both), str(top / "stay"), "--at-once", "2", "--stay"], stdout=b, stderr=subprocess.STDOUT, timeout=3000)
+                self.assertEqual(lane.wait(60), 0)                                       # it had let go of every run; otherwise it would sleep
+            finally:
+                lane.kill()
+        told, text = (top / "lane.txt").read_text(), (top / "reader.txt").read_text()
+        self.assertEqual(staying.returncode, 0, text)
+        self.assertEqual(told.count("another lane has taken it over"), 3, told)
+        self.assertEqual(text.count("taken over for its reading (claim 2)"), 3, text)
+        self.assertIn("READ 3 of 3 · out/readings · 끝", text)
+        for name, was in first.items():
+            now = json.loads((both / f"out/readings/{name}.json").read_text())
+            near([kept(q) for q in [now["start"], *now["stops"]]], [kept(q) for q in [was["start"], *was["stops"]]], name)
+            self.assertEqual([q["stretch_pct"] for q in now["stops"]], [q["stretch_pct"] for q in was["stops"]])
+            self.assertEqual((sorted(f.name for f in (both / "out/marks").glob(f"{name}.*")), (both / f"out/curves/{name}.csv").read_text().count("\n")),
+                             (sorted(f.name for f in (run / "out/marks").glob(f"{name}.*")), (run / f"out/curves/{name}.csv").read_text().count("\n")))
+            self.assertGreater(len(list((both / "out/beds").glob(f"{name}.*.npz"))), 2)  # the states stay
+        go = lambda *a: subprocess.run([sys.executable, "-B", "s3_run.py", *a], cwd=both, capture_output=True, text=True, timeout=600)
+        self.assertIn("더 시작할 런이 없다", go("status").stdout)
+        self.assertIn("끝:", go("pack", str(both / "r.tgz")).stdout)
 
     def test_a_lane_from_the_door_to_the_tar_file(self):
         with tempfile.TemporaryDirectory() as d:

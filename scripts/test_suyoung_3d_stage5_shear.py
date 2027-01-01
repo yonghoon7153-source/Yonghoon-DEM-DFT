@@ -144,7 +144,7 @@ class Plan(unittest.TestCase):
             self.assertEqual((q["twin"], q["from"]), (None if q["arm"] == "rough" else rough, dict(low=[rough, "A"], high=[rough, "B"]).get(q["arm"])))
             self.assertEqual([q[k] for k in same], [self.runs[rough][k] for k in same])
             self.assertEqual((q["mu_plate"], q["a_shear"], q["b_shear"]), dict(rough=(1.0, 0.0, 0.0), low=(1.0, 1.0, 0.0), high=(1.0, 0.0, 0.1), smooth=(0.0, 0.0, 0.0))[q["arm"]])
-            self.assertEqual((q["mu"], q["mu_am"], q["sy"]), (0.0, 0.5, 0.556) if "mu00" in q["run"] else (0.5, 0.25, 0.426) if "am025" in q["run"] else (0.5, 0.5, 0.426))
+            self.assertEqual((q["mu"], q["mu_am"], q["sy"]), (0.0, 0.5, 0.629) if "mu00" in q["run"] else (0.5, 0.25, 0.482) if "am025" in q["run"] else (0.5, 0.5, 0.482))
             self.assertEqual((q["pack"], q["cells"], q["shift"]), (q["run"][:4], 8, [0.0, 0.0]))
 
     def test_the_lid_is_that_of_COMMON(self):
@@ -172,11 +172,23 @@ class Plan(unittest.TestCase):
                 self.assertEqual((o["--resume"], o["--may-change"]), (f"OUT/rough.part1.state_end_load_{q['from'][1]}.npz", f"side.{q['from'][1].lower()}_shear"))
             self.assertEqual("--resume" in o, q["from"] is not None)
 
+    def test_the_yield_is_that_of_the_rule(self):
+        """docs/reviews/suyoung_3d_stage4b_yield8_20261231/registration.md 3, from the readings that are kept: the line between the two beds of SE, and then the nearer to the solid part on 12 cells."""
+        of = lambda f: json.loads((ROOT / "docs/data" / f).read_text())
+        old = json.loads((m.four.FOLDER / "fill.json").read_text())
+        low, high, again = (of(f) for f in ("suyoung_3d_stage3_20261229/returned/out/readings/q_side10.json", "suyoung_3d_stage4b_20270101/returned/readings/p1_c8.json", "suyoung_3d_stage4b_20270101/returned/readings/s202_c8.json"))
+        fitted = round(low["spec"]["sy"] + (11.5 - low["inner_pct"]) / (high["inner_pct"] - low["inner_pct"]) * (high["spec"]["sy"] - low["spec"]["sy"]), 3)
+        self.assertEqual((fitted, again["spec"]["sy"]), (0.482, 0.482))
+        beds = of("suyoung_3d_stage4_20261231/judge_stage4.json")["readings"]
+        far = {old["mu05"]: abs(beds["s202_c8"]["solid"] - beds["s202_c12"]["solid"]), fitted: abs(again["window"]["solid"] - beds["s202_c12"]["solid"])}
+        self.assertEqual(m.YIELD, min(far, key=far.get))
+        self.assertEqual(m.YIELD_MU0, round(old["mu00"] * m.YIELD / old["mu05"], 3))
+
     def test_the_draft_says_the_same(self):
         text = DRAFT.read_text(encoding="utf-8")
         plain = text.replace("**", "")
-        for words in ("상자 20 × 20 × 18 µm · 80 : 20 wt%", "전해질 1 µm 2,555 알", "6 µm 16 알 → 4 µm 54 알", "씨앗 101 · 202 · 303", "격자 8 칸 · 항복 0.426 GPa · 모든 쌍 마찰 0.5",
-                      "얇은 활물질 판 (3 칸)", "전해질끼리 마찰 0 (항복 0.556", "활물질이 낀 마찰 0.25", "칸 0.0625 µm", "칸 0.125 µm", "50 · 100 nm",
+        for words in ("상자 20 × 20 × 18 µm · 80 : 20 wt%", "전해질 1 µm 2,555 알", "6 µm 16 알 → 4 µm 54 알", "씨앗 101 · 202 · 303", "격자 8 칸 · 항복 0.482 GPa · 모든 쌍 마찰 0.5",
+                      "얇은 활물질 판 (3 칸)", "전해질끼리 마찰 0 (항복 0.629", "활물질이 낀 마찰 0.25", "칸 0.0625 µm", "칸 0.125 µm", "50 · 100 nm",
                       "비례 40 · 하중은 160 장면의 평균 · 머묾의 감쇠 0.02", "`--stage-a-steps 150000`", "`--hold-steps 22000`", "200 MPa 에서의 같은 값", "높이 1/4–3/4 의 안쪽",
                       "충전 101 의 ③ → ② → ④ → ① (여기서 윤곽이 보인다) → 202 → 303 → 마찰의 두 짝"):
             self.assertIn(words, plain)
@@ -230,7 +242,7 @@ class Plan(unittest.TestCase):
         for k in ("arch", "threads", "versions", "env", "engine", "pace", "lost_share"):
             self.assertEqual(p[k], q[k])
         self.assertEqual((p["bands_um"], p["flow"]["voxel_um"], p["on_the_way_gpa"], p["walk"]["tries"]), ([0.05, 0.1], dict(SE=0.0625, AM=0.125), 0.2, 1))
-        self.assertEqual((p["still_steps"], m.YIELD, m.YIELD_MU0), (rd.STILL["steps"], *(json.loads((m.four.FOLDER / "fill.json").read_text())[k] for k in ("mu05", "mu00"))))
+        self.assertEqual(p["still_steps"], rd.STILL["steps"])
         self.assertGreaterEqual(min(n * k * m.HOURS for k, n in m.LINKS.items()), 126.5 + 16 * p["time"]["reading_h"])         # the chain does not end before the work does
 
     def test_the_words(self):
@@ -1567,7 +1579,7 @@ class Registered(Temp):
                 self.assertEqual({k: v for k, v in a.items() if k not in own}, {k: v for k, v in b.items() if k not in own | {"max_frames"}}, run)
                 self.assertEqual((a["resume"] is None, b["resume"] is None, a["may_change"], isinstance(b["side"], S.PathProgram)), (born is None, born is None, b["may_change"], True))
             # the other packings are where the plan has them; the two pairs with other friction have the friction and the yield that their names say
-            for run, rub, sy in (("s303_rough", [[0.5, 0.5], [0.5, 0.5]], 0.426), ("s202_rough_mu00", [[0.5, 0.5], [0.5, 0.0]], 0.556), ("s202_low_am025", [[0.25, 0.25], [0.25, 0.5]], 0.426)):
+            for run, rub, sy in (("s303_rough", [[0.5, 0.5], [0.5, 0.5]], 0.482), ("s202_rough_mu00", [[0.5, 0.5], [0.5, 0.0]], 0.629), ("s202_low_am025", [[0.25, 0.25], [0.25, 0.5]], 0.482)):
                 spec = the_run(p, run)
                 b = rn.s4.make_bed(eng, p, spec)
                 self.assertEqual((b.friction.tolist(), b.materials[1].sigma_y_gpa, b.materials[1].name, b.info["pack_sha256"]), (rub, sy, "SE", m.PACKS[spec["pack"]]["sha256"]))
