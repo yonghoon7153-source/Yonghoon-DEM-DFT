@@ -1,0 +1,36 @@
+{
+ "bundle": "https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz",
+ "tar_sha256": "4ebfeaa4c9d916c1ac2da6e89ec888fdffce096714f1956db01fea5ec9c9e4f0",
+ "elements": {
+  "Al": {
+   "file": "al_pbe_v1.uspp.F.UPF",
+   "sha256": "0fdd0d7cf85ffb2b872041de4a9626c1f70646c4b81181b7dba92beb61f5811d",
+   "md5": "0a6289f5291fc8f409219462bc851e1f"
+  },
+  "Br": {
+   "file": "br_pbe_v1.4.uspp.F.UPF",
+   "sha256": "611dc0ac2804aed2e5b8a3c138f272b2a4e131009aad5279454170f948176951",
+   "md5": "d3ffb7b29f6225aa16fe06858fb2a80b"
+  },
+  "Cl": {
+   "file": "cl_pbe_v1.4.uspp.F.UPF",
+   "sha256": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+   "md5": "fc6f6913ecf08c9257cb748ef0700058"
+  },
+  "Ga": {
+   "file": "ga_pbe_v1.4.uspp.F.UPF",
+   "sha256": "fad177bcfecf1afc8eed2c76d4b865882da32e895874cf2156aea4ce100d33d1",
+   "md5": "ccd671392a58a050fbb373893b4fcd66"
+  },
+  "Mg": {
+   "file": "mg_pbe_v1.4.uspp.F.UPF",
+   "sha256": "84a2ce998da82ed0d4e82253bbad1ee281cae4c3001fceba688e54f450c096bf",
+   "md5": "8ffbd8f729fef71095aac5bd8316fb1f"
+  },
+  "Zn": {
+   "file": "zn_pbe_v1.uspp.F.UPF",
+   "sha256": "7710c776159022cdfa14188f04942712811d9a24ad0e74db5ce7c3bdfb95dbbf",
+   "md5": "df62231357ef9e81f77b2b3087fa5675"
+  }
+ }
+}

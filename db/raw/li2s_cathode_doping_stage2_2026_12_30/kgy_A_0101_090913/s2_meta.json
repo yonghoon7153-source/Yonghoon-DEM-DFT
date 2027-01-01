@@ -1,0 +1,9 @@
+{
+ "schema": "li2s_s2_run/v2",
+ "mode": "S2",
+ "bundle": "A",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "plan_sha256": "0ed3b80e3f6b3ab1d7c9dabc7e1f5caf2adcd8fab358fb6c875e2ca59f06d793",
+ "tool": "c5cdb3e969b53a9f",
+ "created": "2026-12-31T16:18:13"
+}
