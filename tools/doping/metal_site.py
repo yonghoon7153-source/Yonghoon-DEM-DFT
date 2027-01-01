@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """도펀트 금속이 앉는 자리 (P 자리 ↔ Li 자리) 를 가르는 계산의 도구 — 시작 배치 · UMA 찾기와 진동 · DFT 입력과 줄 세우기 · 판독.
-(트랙 cascade · 논문 2 · 1저자 = 사용자 · 카드 db/properties/cascade_metal_site_dft_estimand_2026_12_29.json · 결정 D-2026-12-29-cascade-metal-site-dft 와 그 개정 1 · 2 (…-amend1 · -amend2) ·
+(트랙 cascade · 논문 2 · 1저자 = 사용자 · 카드 db/properties/cascade_metal_site_dft_estimand_2026_12_29.json · 결정 D-2026-12-29-cascade-metal-site-dft 와 그 개정 1 · 2 · 3 (…-amend1 · -amend2 · -amend3) ·
  카드의 말을 도구가 어떻게 읽는지 = db/properties/cascade_metal_site_dft_prereg_2026_12_29.json)
 
   python3 tools/doping/metal_site.py --selftest
@@ -61,6 +61,7 @@ CARD_SHA = '55d33af04603b555a2a0582f493d864182c6412e03176daba95a2b1cb88e1ccf'
 RULE = 'D-2026-12-29-cascade-metal-site-dft'
 AMEND = RULE + '-amend1'                                                          # 결과 전 개정 (반박 HA 를 반영한 글 · 사용자 확인 12-29)
 AMEND2 = RULE + '-amend2'                                                         # 눈금을 본 뒤, 금속 전의 개정 (반박 HB 를 반영한 글 · 사용자 확인 12-31)
+AMEND3 = RULE + '-amend3'                                                         # 허수 모드를 어디서 보고 멈추나 — 셀 안의 것만 (사용자 확인 01-01)
 HOST = ('db/structures/comp1_V0_k444.xyz', '9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332')
 REF = ('db/properties/b2o3_site_dft_stage2_read_2026_12_22.json', '10ea0508bcd0200a1b6dfc9badd6c73caeb81fb391fbd5372f18feed82e73a04')     # Li2S 의 DFT 값 (같은 PP · 컷오프 · 번짐)
 REF_OUT = 'db/raw/b2o3_site_dft_stage2_2026_12_22/ref_dft'                       # 그 기준상들의 출력 (Li2S · β 의 구조)
@@ -624,7 +625,7 @@ def vib_task(at, calc, reps, free=False):
     d = at.get_scaled_positions(wrap=False) - s0
     d = (d - np.round(d)) @ at.cell.array
     far = float(np.linalg.norm(d - np.median(d, axis=0), axis=1).max())
-    state = 'unconverged' if fm >= FMAX_TIGHT * 1.0001 else 'ok' if not free else 'imag' if min(x.min() for x in F) < -IMAG_THZ else 'moved' if far > STEP_A else 'ok'
+    state = 'unconverged' if fm >= FMAX_TIGHT * 1.0001 else 'ok' if not free else 'imag' if F[0].min() < -IMAG_THZ else 'moved' if far > STEP_A else 'ok'      # 밀 수 있는 것은 셀 안의 모드 (Γ) 뿐이다 — 다른 파수 점의 허수는 세어 적는다 (stand)
     return dict(dict(dV=float(at.get_volume()) / v0 - 1, moved=far) if free else {}, state=state, E=e, P=pressure(at), fmax=fm, steps=n, reps=list(reps), freq_THz=[[round(float(x), 4) for x in b] for b in F], push=push)
 
 
@@ -1113,10 +1114,18 @@ def k_gauge(run):
 GCELLS = ('Li7', 'host', 'beta', 'Li2S', 'LiCl')                 # 눈금에 드는 셀
 
 
+def stand(r):
+    """기록의 지위. 'imag' 는 셀 안의 모드 (Γ) 에 0.5 THz 넘는 허수가 남았을 때뿐이다. 다른 파수 점의 허수는 이웃 셀끼리 어긋나게 흔들리는 것이라 이 셀 안에서는 밀 수 없다 — 수를 적고 0.5 THz 로 센다 (개정 1 ㅁ · 개정 3).
+    12-31 의 판은 모든 파수 점을 보고 'imag' 라고 적었다. 그래서 적힌 말을 그대로 믿지 않고 진동수에서 다시 정한다."""
+    if r['state'] != 'imag' or min(r['freq_THz'][0]) < -IMAG_THZ:
+        return r['state']
+    return 'moved' if r['moved'] > STEP_A else 'ok'
+
+
 def shaky(run, cells):
     """진동의 기록 가운데 못 쓰는 것 → [(부호, 말)]. 찾기의 것 (r h x y) 은 pool 이, 셀 크기의 것 (t b) 은 size 가 거른다."""
-    why = dict(imag=f'{PUSH_MAX} 번 밀어도 {IMAG_THZ} THz 넘는 허수 모드가 남는다', moved=f'부피를 옮기자 원자가 {STEP_A} Å 넘게 움직였다 (다른 배치다)')
-    return [('state:' + t, f"{t}: {why.get(r['state'], '이완이 끝까지 가지 않았다')}") for t, r in sorted(run.uma.items()) if t.split('/')[0] in cells and t.split('/')[1][0] in 'vz' and r['state'] != 'ok']
+    why = dict(imag=f'셀 안에 {IMAG_THZ} THz 넘는 허수 모드가 남는다 (많아야 {PUSH_MAX} 번 민다)', moved=f'부피를 옮기자 원자가 {STEP_A} Å 넘게 움직였다 (다른 배치다)')
+    return [('state:' + t, f"{t}: {why.get(stand(r), '이완이 끝까지 가지 않았다')}") for t, r in sorted(run.uma.items()) if t.split('/')[0] in cells and t.split('/')[1][0] in 'vz' and stand(r) != 'ok']
 
 
 def step_bad(run, c):
@@ -1766,9 +1775,9 @@ DOOR = ('db/raw/b2o3_bo_stage11a_phonon_2026_11_23/s11a_relax', 'cfg0015_E-2254.
 
 
 def ledger_ok(root=REPO, rules=None):
-    """결정이 active 이고 카드의 지문이 원장에 적힌 것 (그리고 여기 박아 둔 것) 과 같은가 → (참 · 거짓, 말). rules 를 주면 (시작할 때) 개정 1 · 2 도 active 이고 그 수가 도구와 rules.json 의 것과 같은지까지 본다."""
+    """결정이 active 이고 카드의 지문이 원장에 적힌 것 (그리고 여기 박아 둔 것) 과 같은가 → (참 · 거짓, 말). rules 를 주면 (시작할 때) 개정 1 · 2 · 3 도 active 이고 그 수가 도구와 rules.json 의 것과 같은지까지 본다."""
     L = {x['id']: x for x in read_json(os.path.join(root, 'db/governance/decisions.json'))['decisions']}
-    for i in (RULE, AMEND, AMEND2) if rules is not None else (RULE,):
+    for i in (RULE, AMEND, AMEND2, AMEND3) if rules is not None else (RULE,):
         if i not in L or L[i].get('status') != 'active' or L[i].get('decision_state') != 'active':
             return False, f'{i} 가 active 가 아니다'
     d = L[RULE]
@@ -1781,7 +1790,9 @@ def ledger_ok(root=REPO, rules=None):
         return False, '개정 1 의 수가 입력 폴더의 규칙과 다르다'
     if rules is not None and L[AMEND2].get('machine') != machine2():
         return False, '개정 2 의 수가 도구와 다르다'
-    return True, f"{RULE} · active{'' if rules is None else ' · 개정 1 · 2 active'} · 카드 {s[:12]}…"
+    if rules is not None and L[AMEND3].get('machine') != machine3():
+        return False, '개정 3 의 수가 도구와 다르다'
+    return True, f"{RULE} · active{'' if rules is None else ' · 개정 1 · 2 · 3 active'} · 카드 {s[:12]}…"
 
 
 def machine(rules):
@@ -1794,6 +1805,11 @@ def machine(rules):
 def machine2():
     """개정 2 가 정한 수 — 진동을 내는 셀에 남겨도 되는 압력 · 눈금의 셀이 부피를 옮기는 압력 · 차례를 말하는 차 · 어디까지 하고 늘 멈추나."""
     return dict(vibration_P_left_GPa=P_FREE, gauge_step_GPa=P_GAUGE, order_eV=TIE_EV, metals=list(STAGES['A']), then='stop_and_ask')
+
+
+def machine3():
+    """개정 3 이 정한 것 — 멈추게 하는 허수 모드의 자리와, 다른 파수 점의 것을 세는 법."""
+    return dict(imag_stop_at='gamma_of_the_cell', imag_stop_THz=IMAG_THZ, elsewhere='count_and_floor', floor_THz=[IMAG_THZ, FLOOR2])
 
 
 def door_of(root):
@@ -2039,7 +2055,10 @@ def cmd_uma(R, make_calc, t0=None, log=print, workers=1):
 
 def status(R):
     """화면 — 값 (에너지) 은 찍지 않는다."""
-    run, _ = load_run(R)
+    return status_of(load_run(R)[0])
+
+
+def status_of(run):
     kind, what, st = next_step(run)
     L = [f"{'셀':<8}{'시작':>6}{'사슬':>6}{'진동':>5}{'맞춘 부피':>5}{'크기':>6}{'바꾼 셀':>6}{'단일점':>6}{'이완':>5}{'촘촘한 k':>7}{'부피':>5}"]
     for c in ['Li7', 'host', 'beta', 'Li2S', 'LiCl'] + [c for m in ('Zn', 'Ge', 'Al', 'La', 'Ga', 'In', 'Y') for c in pair(m)]:
@@ -2047,7 +2066,7 @@ def status(R):
         d = Counter(re.sub(r'\d', '', j.split('/')[1]) for j in run.dft if j.startswith(c + '/'))
         if u or d:
             L.append(f"{c:<10}" + ''.join(f'{x or "·":>7}' for x in (u['r'], u['h'], u['v'], u['z'], u['t'] + u['b'], sum(u[k] for k in 'xyXY'), d['s'] + d['p'], d['x'], d['kd'], d['w'])))
-    n = sum(r['state'] != 'ok' for r in run.uma.values())
+    n = sum(stand(r) != 'ok' for r in run.uma.values())
     h = {s: run.cost.get(s, 0) for s in 'GABC'}
     L.append(f"GPU 시간 {sum(h.values()):.1f} / {CAP_ALL:.0f} (눈금과 대조 {h['G'] + h['A']:.1f} / {CAP_A:.0f})" + (f' · ⚠ 버린 UMA 이완 {n}' if n else ''))
     name = {'G': '눈금', 'A': '대조 (Zn · Ge)', 'B': '양 끝 (Al · La)', 'C': '가운데 (Ga · In · Y)'}[st]
@@ -2294,6 +2313,7 @@ def read_out(run, inp):
             r['structures'][c] = dict(left=gone, how=how, order_uma=[x['task'] for x in v], order_dft=[f'{c}/v{i}' for _, i in run.sp(c)], push=[x['push'] for x in v],
                                       soft=soft(run.uma[run.shaken(c)]), free=dict(dV=run.uma[run.shaken(c)]['dV'], moved_A=run.uma[run.shaken(c)]['moved']), P_GPa=f['P'], fmax=f['fmax'], moved_A=moved(run, c), moved_far=moved(run, c) > MOVE_A)
         away = [f"{'P' if c.endswith('_P') else 'Li'} 자리에 넣은 것: {x['how']}" for c, x in r['structures'].items() if x['left']]      # 카드 3 절: 설계한 자리로 부르지 않는다
+        r['soft_text'] = ' · '.join(f"{c.split('_')[1]} 자리 셀은 이웃 셀끼리 어긋나는 허수 모드 {x['soft']['left']} 개를 {IMAG_THZ} THz 로 셌다" for c, x in r['structures'].items() if x['soft']['left'])
         r['text'] = ('값만 적는다 — 판정의 말을 쓰지 않는다' if stop else f"금속이 넣은 자리에 있지 않다 ({' / '.join(away)}) — 자리의 이름으로 말하지 않고 값만 적는다" if away else
                      f"값만 적는다 — {r['hold']}" if r['hold'] else say(r['line'], HOST2_KO.format(' · '.join(map(str, out['gauge']['host_out']))) if out['gauge']['host_out'] else g['needs_host'], r['line_by_end']))
         if stop or away or r['hold']:
@@ -2332,12 +2352,18 @@ def say(line, needs_host, ends=(0, 0)):
     return f"{HEAD_KO}, {LINE_KO[line]}" + (f" ({' · '.join(c)})" if c else '') + more
 
 
-def read_raw(inp, raw):
+def read_raw(inp, raw, root=REPO):
     with tempfile.TemporaryDirectory() as t:
         R = os.path.join(t, 'run')
         os.makedirs(R)
         unpack(raw, inp, R)
-        return read_out(*recheck(R))
+        run, x = recheck(R)
+        late = sorted(t for t, r in run.uma.items() if stand(r) != r['state'])      # 12-31 의 판이 멈추라고 적은 것 가운데 개정 3 이 살린 것
+        if late:
+            ok, why = ledger_ok(root, x['rules'])
+            if not ok:
+                raise Stop(f"{' · '.join(late)}: 셀 밖의 허수 모드 때문에 멈춘 기록이다 — 개정 3 이 있어야 읽는다 ({why})")
+        return dict(read_out(run, x), imag_outside_the_cell=late)
 
 
 def plain(o):
@@ -2482,6 +2508,9 @@ class _World:
             if c in CRYST:
                 box = np.asarray(crystal(self.inp, run, c)['cell'], float)
             r.update(freq_THz=self.freqs(c, len(sym), reps), reps=list(reps), push=[], dV=-0.03, moved=0.1)
+            if str(r['state']).startswith('imag'):                # imag = 셀 안의 허수 · imag_out = 다른 파수 점에만 · imag_far = 다른 파수 점에만인데 자리까지 떠났다
+                r['freq_THz'][0 if r['state'] == 'imag' else -1][0] = -0.6
+                r.update(state='imag', moved=1.4 if r['state'] == 'imag_far' else 0.1)
         elif a == 't':
             r['src'] = unlike(run.pool(c, mine()))[k // NPAT][2]
             sym, pos = self.inp['cells']['host']['sym'], self.inp['cells']['host']['pos']
@@ -2879,6 +2908,17 @@ def _test_parts(t, stops, h, inp):
     finally:
         PUSH_MAX, STEP_A = push, step
     t('부피 맞추기: 밀어도 허수 모드가 남았거나 원자가 정한 거리보다 많이 움직였으면 그렇게 적는다 (자유에너지에 안 쓰는 기록은 해당 없다)', a == ['imag', 'ok'] and b == ['moved', 'ok'])
+
+    def row(y, k1=1.0, j1=0.6):                                   # x 쪽으로 늘어선 칸마다 S 하나와 Li 하나 — Li 은 제 S 에 매여 있고 (k1), 이웃 칸의 Li 과 반대로 움직이려 한다 (j1)
+        u = (y[0::2] - y[1::2]) - [4.0, 4.0, 4.0]
+        g = k1 * u + j1 * (np.roll(u, 1, 0) + np.roll(u, -1, 0))
+        return 0.5 * k1 * float((u ** 2).sum()) + j1 * float((u * np.roll(u, -1, 0)).sum()), np.stack([-g, g], 1).reshape(-1, 3)
+    r = vib_task(atoms(['Li', 'S'], [[5.0, 5, 5], [1.0, 1, 1]], np.eye(3) * 10), _toy_pot('fn', f=row, P=lambda v: 0.0), (2, 1, 1), True)
+    t('진동: 셀 안은 안정하고 이웃 칸끼리 어긋날 때만 허수면 밀지도 멈추지도 않는다 (개정 3) · 수를 적는다', r['state'] == 'ok' and r['push'] == [] and r['freq_THz'][0][0] > 1 and r['freq_THz'][1][0] < -2 and soft(r)['left'] == 3)
+    far3 = dict(r, state='imag', moved=STEP_A + 0.1)
+    low3 = dict(r, state='imag', freq_THz=[[-0.51] + r['freq_THz'][0][1:], r['freq_THz'][1]])
+    t('12-31 의 판이 적은 imag 를 진동수에서 다시 정한다 — 셀 밖만이면 산다 · 자리를 떠났으면 moved · 셀 안이면 그대로 · 다른 말은 안 건드린다',
+      [stand(x) for x in (dict(r, state='imag'), far3, low3, dict(low3, freq_THz=[[-0.49] + r['freq_THz'][0][1:], r['freq_THz'][1]]), dict(r, state='unconverged'), dict(r, state='moved'))] == ['ok', 'moved', 'imag', 'ok', 'unconverged', 'moved'])
 
     # ---- Li 을 하나씩 옮기는 찾기 — 답을 아는 우물 여덟 (깊이 0.30 – 0.51 eV) 에 Li 둘 · 금속 자리에는 들어가면 안 되는 깊은 우물
     pits = np.array(list(itertools.product((3.0, 7.0), repeat=3)) + [[5.0, 5.0, 5.0], [1.0, 1.0, 2.5]])      # 아홉째 = 금속 자리 · 열째 = S 에서 1.5 Å
@@ -3408,6 +3448,12 @@ def _test_stops(t, stops, h, inp):
     for a, w in (('unconverged', '끝까지'), ('imag', '허수 모드'), ('moved', '다른 배치')):
         ends(f'압력이 없는 부피의 진동을 못 쓰면 멈춘다 — {w}', _World(inp, base, bad={'host/z0': a}), 'state:host/z0', 'G', also=lambda r, s: w in shaky(r, GCELLS)[0][1])
     ends('… 금속에서도', _World(inp, base, bad={'Ge_P/z0': 'imag'}), 'state:Ge_P/z0', 'A')
+    ends('다른 파수 점에만 허수가 있어도 자리를 떠났으면 멈춘다', _World(inp, base, bad={'Ge_P/z0': 'imag_far'}), 'state:Ge_P/z0', 'A', also=lambda r, s: '다른 배치' in shaky(r, ('Ge_P',))[0][1])
+    a, b = (_simulate(_World(inp, base, bad=x), rules) for x in ({'Ge_P/z0': 'imag_out', 'host/z0': 'imag_out'}, {}))
+    t('다른 파수 점에만 허수가 있는 기록은 멈추지 않는다 (개정 3) · 같은 일을 하고 끝까지 간다 · 그 모드는 0.5 THz 로 센다', a[1] == b[1] == 'END' and a[4] == b[4] and all(a[0].uma[x]['state'] == 'imag' for x in ('Ge_P/z0', 'host/z0'))
+      and abs(a[0].F('Ge_P', 823) - b[0].F('Ge_P', 823) - (_f1(0.5, 823.0) - _f1(5.0, 823.0)) / 7) < 1e-9 and all(stand(r) == 'ok' for r in a[0].uma.values()) and '버린' not in status_of(a[0]))      # 8 이 아니라 7 — Γ 의 빈 세 자리를 다른 일곱 점의 낮은 세 모드의 평균으로 채우기 때문이다
+    o = read_out(a[0], inp)['metals']
+    t('읽은 결과에 몇 개를 그렇게 셌는지 적는다', o['Ge']['soft_text'] == 'P 자리 셀은 이웃 셀끼리 어긋나는 허수 모드 1 개를 0.5 THz 로 셌다' and o['Zn']['soft_text'] == '' and o['Ge']['structures']['Ge_P']['soft']['left'] == 1)
     q = _simulate(_World(inp, base), rules)
     n = [x for x in q[4] if x.split('/')[1][0] == 'z']
     t('압력이 없는 부피의 진동은 DFT 가 고른 구조에서만 낸다 (셀마다 하나) · DFT 의 이완이 끝난 뒤에', sorted(n) == sorted(f'{c}/z0' for c in [*GCELLS, *(c for m in Q for c in pair(m))]) and all(q[4].index(f'{c}/x0') < q[4].index(f'{c}/z0') for c in ['Li7', 'host', 'beta', 'Zn_P', 'Y_Li']))
@@ -3473,7 +3519,7 @@ def _test_stops(t, stops, h, inp):
 
 def _test_disk(t, stops, h, inp):
     """폴더에 쓰고 읽는 길 — init · prep · done · export · read, 끊김과 어긋남 · 원장."""
-    global PP, TOUCH
+    global PP, TOUCH, recheck, unpack
     keep, base, touch = PP, _BASE, TOUCH
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -3755,12 +3801,15 @@ def _test_disk(t, stops, h, inp):
         good = dict(inp['rules'], allow=[])
         m, m2 = machine(good), machine2()
         t('원장의 개정 2 의 수가 도구와 같다', next((x.get('machine') for x in d['decisions'] if x['id'] == AMEND2), None) == m2)
+        m3 = machine3()
+        t('원장의 개정 3 의 수가 도구와 같다', next((x.get('machine') for x in d['decisions'] if x['id'] == AMEND3), None) == m3)
 
-        def led(start=False, amend=None, second={}, **k):
+        def led(start=False, amend=None, second={}, third={}, **k):
             c = open(os.path.join(REPO, CARD), encoding='utf-8').read() + k.pop('card', '')
             open(os.path.join(tmp, CARD), 'w', encoding='utf-8').write(c)
             am = [] if amend is None else [dict(dict(id=AMEND, status='active', decision_state='active', machine=m), **amend)]
             am += [] if second is None else [dict(dict(id=AMEND2, status='active', decision_state='active', machine=m2), **second)]
+            am += [] if third is None else [dict(dict(id=AMEND3, status='active', decision_state='active', machine=m3), **third)]
             write_json(os.path.join(tmp, 'db/governance/decisions.json'), dict(decisions=[dict(e, **k)] + am))
             return ledger_ok(tmp, good if start else None)[0]
         t('원장: 비준 전 · 카드가 바뀜 · 상한이 다름이면 만들지 않는다', led() and not led(status='proposed') and not led(card=' ') and not led(machine=dict(cap_gpu_h=200, cap_gpu_h_controls=50, on_exceed='stop_and_ask')))
@@ -3768,6 +3817,21 @@ def _test_disk(t, stops, h, inp):
           and all(not led(True, dict(machine=dict(m, **{k: 9}))) for k in m) and led())
         t('원장: 개정 2 가 없거나 · 비준 전이거나 · 수가 다르면 시작하지 않는다 (만들기는 된다)', not led(True, {}, None) and not led(True, {}, dict(status='proposed')) and not led(True, {}, dict(decision_state='proposed'))
           and all(not led(True, {}, dict(machine=dict(m2, **{k: 9}))) for k in m2) and led(False, None, None))
+        t('원장: 개정 3 이 없거나 · 비준 전이거나 · 수가 다르면 시작하지 않는다 (만들기는 된다)', led(True, {}) and not led(True, {}, {}, None) and not led(True, {}, {}, dict(status='proposed')) and not led(True, {}, {}, dict(decision_state='proposed'))
+          and all(not led(True, {}, {}, dict(machine=dict(m3, **{k: 9}))) for k in m3) and led(False, None, None, None))
+        r3 = _simulate(_World(inp, dict(_BASE), bad={'host/z0': 'imag_out'}), good)[0]
+        keep = recheck, unpack
+        try:
+            recheck, unpack = (lambda R: (r3, dict(inp, rules=good))), (lambda *a: None)
+            led(True, {}, {}, None)
+            stops('read: 셀 밖의 허수 때문에 멈췄던 기록은 개정 3 이 있어야 읽는다', lambda: read_raw('x', 'y', tmp), '개정 3 이 있어야 읽는다')
+            led(True, {})
+            t('read: 개정 3 이 있으면 읽고, 어느 기록이었는지 적는다', read_raw('x', 'y', tmp)['imag_outside_the_cell'] == ['host/z0'])
+            r3.uma['host/z0']['state'] = 'ok'
+            led(True, {}, {}, None)
+            t('read: 그런 기록이 없으면 앞 판의 결정으로도 읽는다', read_raw('x', 'y', tmp)['imag_outside_the_cell'] == [])
+        finally:
+            recheck, unpack = keep
         stops('make: 모르는 규칙이 섞이면 만들지 않는다', lambda: make(os.path.join(tmp, 'x'), dict(good, hops=2)), '규칙의 이름')
 
 
