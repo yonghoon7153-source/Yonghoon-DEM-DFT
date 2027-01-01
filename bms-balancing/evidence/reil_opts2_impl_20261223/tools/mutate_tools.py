@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REAL = HERE.parents[2]
-RUN, CHECK = "run_stage.py", "check_records.py"
+RUN, CHECK, LONG = "run_stage.py", "check_records.py", "run_m8.py"
 MUTATIONS = [  # 파일 · 지금 글 · 망가뜨린 글 · 알아채야 하는 시나리오의 앞머리
     (RUN, "if timed_out or rc is None or rc < 0:", "if timed_out:", None),                          # 신호로 끝난 것은 종료 값이 0 이 아니라 뒤에서도 보류다
     (RUN, "if timed_out or rc is None or rc < 0:", "if False:", "게이트 late"),
@@ -97,6 +97,11 @@ MUTATIONS = [  # 파일 · 지금 글 · 망가뜨린 글 · 알아채야 하는
     (CHECK, '''    if len(index) > S.DEV_MAX or used > S.DEV_TOTAL_S:''', '''    if len(index) > S.DEV_MAX:''', "기록: 개발 실행의 합이"),
     (CHECK, '''        if start.get("argv") != line["argv"]:''', '''        if False:''', "기록: 개발 실행의 명령이"),
     (CHECK, '''        out += [f"dev/{k}: {x}" for x in''', '''        out += [] and [f"dev/{k}: {x}" for x in''', "기록: 개발 실행의 게이트가"),
+    (LONG, "LIMIT_S = 28800", "LIMIT_S = 15000", "M8 을 승인한"),
+    (LONG, '''if k == "m8" else v''', '''if k in ("m7", "m8") else v''', "M8 을 승인한"),
+    (LONG, "dict(v, limit_s=LIMIT_S)", "dict(v, limit_s=LIMIT_S, expect_rc=1)", "M8 을 승인한"),
+    (LONG, '''if argv not in ([], ["--detach"]):''', "if False:", None),                                # 다른 인자는 뒤의 단계 실행기도 같은 값으로 거부한다
+    (CHECK, "return M8.approved(S.production_plan())", "return S.production_plan()", "M8 의 상한"),
 ]
 
 
@@ -107,7 +112,7 @@ def one(job):
         tools.mkdir(parents=True)
         (Path(tmp) / "bms-balancing/reil_c6_rebuild_20261124").symlink_to(REAL / "reil_c6_rebuild_20261124")
         (tools.parents[1] / "reil_opts2_impl_request_20261223").symlink_to(REAL / "evidence/reil_opts2_impl_request_20261223")
-        for n in (RUN, CHECK, "selftest.py"):
+        for n in (RUN, CHECK, LONG, "selftest.py"):
             shutil.copyfile(HERE / n, tools / n)
         if old is not None:
             text = (tools / name).read_text(encoding="utf-8")

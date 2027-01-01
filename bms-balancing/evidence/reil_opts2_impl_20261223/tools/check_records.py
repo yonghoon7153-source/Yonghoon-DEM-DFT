@@ -16,14 +16,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def runner():
-    spec = importlib.util.spec_from_file_location("run_stage", HERE / "run_stage.py")
+def beside(name):
+    """옆에 있는 도구를 모듈로 읽는다."""
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-S = runner()
+S, M8 = beside("run_stage"), beside("run_m8")
 BASE = "d20393f0d0180c7f1974a5e6a2cb9f97386c991f"                           # 승인을 적은 커밋 (원장 §239) — 여기서부터 바뀐 파일을 본다
 SEAL = {"COBYQA_OPTIONS.json": "c678341e71db1818379304dbc0fde9e517643f9e4dddf97ebd48f3188478acff", "MANIFEST.json": "dc4a6d04b23ea839d8a11080299811cdc0920ceacd67f72b1155c5128138d473"}      # §4-2 의 사전 등록
 N_NAMES, N_POINTS = 642, 368
@@ -343,8 +344,13 @@ def stage_problems(p, name, facts):
     return out
 
 
+def plan():
+    """단계 실행기의 계획 — M8 의 시간 상한만 1저자가 다시 정한 값이다 (AO1 · 원장 §246)."""
+    return M8.approved(S.production_plan())
+
+
 def main(argv, p=None):
-    p, facts, bad = S.production_plan() if p is None else p, {}, 0
+    p, facts, bad = plan() if p is None else p, {}, 0
     if argv == ["w1"]:                                                      # 차이표를 만든다 (M5 의 뒤 한 번) — 판정은 seal_problems 가 다시 만들어 견준다
         S.put(p["ev"] / "m5/W1_DIFF.json", seal_difference(p["cwd"] / S.NS, p["cwd"] / S.SEAL_V2))
         return 0

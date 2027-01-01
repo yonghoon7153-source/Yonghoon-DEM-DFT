@@ -501,6 +501,26 @@ def _():
     return same((dev, w.problems("m0", "m2", "m3", "m5", "m6", "m7", "m8", "end", "dev", "frozen")), ((0, 1, 1, None), []))
 
 
+@case("M8 을 승인한 상한으로 — 그 상한 하나만 다르다 (AO1)")
+def _():
+    w = World().font().pinned().through("m7")
+    rc = w.run("m8", "--approved")
+    w.commit()
+    a, b, start = w.p, C.M8.approved(w.p), json.loads((w.p["ev"] / "m8/start.json").read_text())
+    x, y = a["stages"](a), b["stages"](b)
+    moved = {k: {n for n in y[k] if n != "argv" and y[k][n] != x[k][n]} for k in y if {n for n in y[k] if n != "argv" and y[k][n] != x[k][n]}}
+    return same((rc, start["limit_s"], start["argv"] == x["m8"]["argv"](), moved, {n for n in b if n != "stages" and b[n] != a[n]}, list(x) == list(y), C.stage_problems(b, "m8", {}), w.problems("m8")),
+                (0, 28800, True, {"m8": {"limit_s"}}, set(), True, [], ["고정한 명령이 아니다"]))
+
+
+@case("M8 의 상한 — 확인 도구의 진짜 계획과 부르는 파일 (AO1)")
+def _():
+    a, b = S.production_plan(), C.plan()
+    told = subprocess.run([PY, "-I", "-B", str(HERE / "run_m8.py"), "m3"], capture_output=True, text=True)
+    return same(({k: v["limit_s"] for k, v in b["stages"](b).items()}, {n for n in b if n != "stages" and b[n] != a[n]}, told.returncode, told.stdout),
+                ({"m0": 120, "m2": 120, "m3": 600, "m5": 180, "m6": 180, "m7": 180, "m8": 28800}, set(), 2, ""))
+
+
 @case("떼어서 돌린 것도 끝 기록을 남김")
 def _():
     w = World()
@@ -593,6 +613,8 @@ record("끝 게이트가 GREEN 보다 앞", "end", lambda w: (w.rewrite("m8/end.
 def main(argv):
     if argv[:1] == ["--one"]:
         root = Path(argv[1])
+        if argv[-1] == "--approved":
+            return S.main(argv[2:-1], C.M8.approved(plan(root)))
         return S.main(argv[2:], plan(root))
     names = [n for n in CASES if not argv or any(n.startswith(a) for a in argv)]
 

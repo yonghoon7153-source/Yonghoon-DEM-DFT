@@ -84,4 +84,9 @@
 같음 83 check_records.py · if len(index) > S.DEV_MAX or used > S.DEV_TOTAL_S: — 다름 기록: 개발 실행의 합이 60 분을 넘음 — 0 — []
 같음 84 check_records.py · if start.get("argv") != line["argv"]: — 다름 기록: 개발 실행의 명령이 색인과 다름 — 0 — []
 같음 85 check_records.py · out += [f"dev/{k}: {x}" for x in — 다름 기록: 개발 실행의 게이트가 통과가 아님 — 0 — []
-망가뜨린 것 85 — 알아챈 것 76 · 알아챌 수 없다고 적어 둔 것 9 · 모두 기대대로
+같음 86 run_m8.py · LIMIT_S = 28800 — 다름 M8 을 승인한 상한으로 — 그 상한 하나만 다르다 (AO1) — (0, 15000, True, {}, set(), True, [], []) · 기대 (0, 28800, True, {'m8': {'limit_s'}}, set(), True, [], ['고정한 명령
+같음 87 run_m8.py · if k == "m8" else v — 다름 M8 을 승인한 상한으로 — 그 상한 하나만 다르다 (AO1) — (0, 28800, True, {'m7': {'limit_s'}, 'm8': {'limit_s'}}, set(), True, [], ['고정한 명령이 아니다']) · 기대 (0, 28800, Tru
+같음 88 run_m8.py · dict(v, limit_s=LIMIT_S) — 다름 M8 을 승인한 상한으로 — 그 상한 하나만 다르다 (AO1) — (1, 28800, True, {'m8': {'limit_s', 'expect_rc'}}, set(), True, ["기대한 끝이 아니다 — 종료 값 0 · ['종료 값 0 (기대 1)']"], [
+같음 89 run_m8.py · if argv not in ([], ["--detach"]): — 알아챌 수 없는 것 (까닭은 이 파일에 적음) · 떨어진 것 0
+같음 90 check_records.py · return M8.approved(S.production_plan()) — 다름 M8 의 상한 — 확인 도구의 진짜 계획과 부르는 파일 (AO1) — ({'m0': 120, 'm2': 120, 'm3': 600, 'm5': 180, 'm6': 180, 'm7': 180, 'm8': 15000}, set(), 2, '') · 기대 ({'m0':
+망가뜨린 것 90 — 알아챈 것 80 · 알아챌 수 없다고 적어 둔 것 10 · 모두 기대대로
