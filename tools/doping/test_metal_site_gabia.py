@@ -238,6 +238,7 @@ class Box:
     def push(self):
         D = self.env['FAKE_TREE']
         self.git('-C', D, 'commit', '-qam', 'x')
+        self.git('-C', D, 'pull', '-q', '--no-rebase', '--no-edit', self.T + '/origin.git', BR)      # 올린 뒤에는 원격이 앞서 있다
         self.git('-C', D, 'push', '-q', self.T + '/origin.git', BR)
 
     def allow(self, *codes):
@@ -320,6 +321,22 @@ def full(n):
         rc, o = b.sh(f'{sys.executable} -B -W ignore {b.env["FAKE_TREE"]}/{DRV} read --inp {b.env["FAKE_TREE"]}/{IN} --raw {up} --json {b.T}/r.json')
         r = json.loads(rd(b.T + '/r.json')) if rc == 0 else {}
         chk(n, rc == 0 and r['state']['kind'] == 'STOP' and r['gauge']['needs_host'] in (True, False) and set(r['metals']) == {'Zn', 'Ge'} and r['controls'] == [r['state']['what'][0][1]], '올린 묶음을 저장소의 판독이 출력에서 다시 읽는다', o)
+        import metal_site as tool
+        b.allow('gauge', 'mix')
+        rc, o = b.start()
+        chk(n, rc == 0 and '개정 1 · 2 · 3 · 4 active' in o and '있던 폴더에서 이어서 한다' in o and '✅ 시작했다' in o, '섞은 셀로 가는 판의 줄을 붙이면 같은 폴더에서 이어 돈다', o)
+        ok = b.until(lambda: b.has('STOPPED.txt') or b.has('END.txt'), 200)
+        K = [json.loads(z)['job'] for z in rd(b.R + '/dft.jsonl').splitlines()]
+        rc, o = b.do('watch')
+        chk(n, ok and b.has('END.txt') and K == [z['job'] for z in J] + tool.mix_jobs() and len(rd(b.R + '/uma.jsonl').splitlines()) == len(U), '섞은 셀 여덟만 차례대로 더 돌고 끝난다 (UMA 는 더 안 돈다)', b.logs() + str(K[len(J):]))
+        chk(n, '[끝] S 와 Cl 을 섞은 셀 여덟이 다 끝났다' in o and re.search(r'섞은 셀 \d+\.\d / 6', o) and not re.search(r'-\d{3,}\.\d', o) and {json.loads(z)['stage'] for z in rd(b.R + '/cost.jsonl').splitlines() if '/u' in z} == {'D'}, '화면: 끝 · 섞은 셀의 시간을 따로 센다 · 에너지는 안 찍는다', o)
+        rc, o = b.do('upload')
+        new = sorted({x.split('/')[3] for x in b.git('-C', b.T + '/origin.git', 'ls-tree', '-r', '--name-only', BR, RAW + '/').split()} - {tree[0].split('/')[3]})
+        chk(n, rc == 0 and '✅ 올렸다' in o and len(new) == 1, '새 폴더 하나로 올린다', o)
+        b.git('-C', b.T + '/look', 'pull', '-q')
+        rc, o = b.sh(f'{sys.executable} -B -W ignore {b.env["FAKE_TREE"]}/{DRV} read --inp {b.env["FAKE_TREE"]}/{IN} --raw {b.T}/look/{RAW}/{new[0]} --json {b.T}/r2.json')
+        r = json.loads(rd(b.T + '/r2.json')) if rc == 0 else {}
+        chk(n, rc == 0 and r['state']['kind'] == 'END' and set(r['mix']) == {'Zn', 'Ge'} and all(len(x['dD_dft']) == 2 and x['text'] for x in r['mix'].values()) and '섞은 무늬 둘에서 바뀌는 양' in o, '올린 묶음에서 섞은 셀의 판독이 나온다', o)
         f = b.R + '/dft/host__x0/x.out'
         put(f, rd(f) + '/root/secret\n')
         rc, o = b.do('upload')

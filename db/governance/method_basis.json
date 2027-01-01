@@ -1818,6 +1818,57 @@
    "action": "시작 배치 하나만 이완한 옛 계산 (B · Nd · Y 의 자리 비교) 과 견줄 때는 찾은 정도가 다르다고 적는다. 새 argyrodite 셀은 이 줄부터 본다."
   },
   {
+   "id": "site.anion_mixing",
+   "track": "공통 · argyrodite",
+   "kind": "방법",
+   "what": "자리 비교에서 S 와 Cl 의 섞임",
+   "ours": "Li6PS5Cl 의 금속 자리는 S 와 Cl 이 안 섞인 셀에서 견준다 (케이지 가운데 자리에 S 만). 두 쌍을 맞바꾼 무늬 둘 (그 자리의 Cl 50 %) 에서 두 자리의 차가 얼마나 바뀌는지 UMA 로 보고, 대조 금속 둘은 DFT 로 확인한다",
+   "where": [
+    "db/properties/cascade_metal_site_dft_prereg_2026_12_29.json",
+    "db/properties/cascade_metal_site_dft_reading_2027_01_01.json"
+   ],
+   "range": "실제 Li6PS5Cl 은 그 자리의 62 % 가 Cl 이다 (중성자 회절). 치환이 섞임을 바꾸기도 한다: Zn 은 Br 계를 12.65 → 33.5 % 로, P 자리의 Ge 는 요오드 계를 섞이게 한다. Ca 는 안 바꿨다. 두 자리를 견주면서 무늬를 바꿔 본 argyrodite 계산은 못 찾았다",
+   "verdict": "다름",
+   "refs": [
+    {
+     "slug": "kraft2017_lattice_polarizability_argyrodite_Li6PS5X",
+     "line": 50,
+     "how": "잰 값",
+     "lit": "케이지 가운데 자리의 Cl 62 % (중성자 회절)",
+     "quote": "**Cl 62 % → I 0 %로 단조 소멸**"
+    },
+    {
+     "slug": "adeli2021_aliovalent_cation_substitution_mechanical_compression_argyrodite",
+     "line": 136,
+     "how": "잰 값",
+     "lit": "61.5 % · Ca 를 넣어도 62.8 %",
+     "quote": "무질서 (4c 의 Cl 비율) 62.8 % (y 0.15) ↔ 모체 61.5 % (p.3)"
+    },
+    {
+     "slug": "nosrati2026_anion_engineering_sulfide_se_review",
+     "line": 197,
+     "how": "서술",
+     "lit": "P 자리의 Ge 가 S 와 I 를 섞이게 한다 (Kraft 2018 을 정리한 리뷰)",
+     "quote": "**Ge → P 로 S/I 무질서 유도**"
+    },
+    {
+     "slug": "shanbhag2026_zn_incorporation_li6ps5x_argyrodite",
+     "line": 372,
+     "how": "잰 값",
+     "lit": "Zn 이 Br 계의 섞임을 12.65 → 33.5 % 로",
+     "quote": "Br 계는 Zn 이 자리 섞임을 12.65 → 33.5 % 로 같이 바꿔"
+    },
+    {
+     "slug": "hartel2024_transition_metal_substitution_argyrodite_structure_transport",
+     "line": 271,
+     "how": "서술",
+     "lit": "정돈된 셀 하나로는 섞임이 바뀌는 효과가 안 보인다",
+     "quote": "정렬 셀 하나로 계산하면 Br 계열의 '무질서 증가' 같은 효과는 안 보인다."
+    }
+   ],
+   "action": "자리 에너지를 적을 때 'S 와 Cl 이 안 섞인 셀' 이라고 붙인다. 새 자리 카드는 섞은 무늬 둘을 처음부터 넣고, 섞은 셀의 값이 처음 셀과 다르면 처음 셀의 값을 자리의 근거로 쓰지 않는다."
+  },
+  {
    "id": "site.temperature_share",
    "track": "공통 · argyrodite",
    "kind": "방법",

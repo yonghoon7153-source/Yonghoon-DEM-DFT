@@ -9,18 +9,18 @@
 # ⛔ 못 하는 것: 판정하지 않는다 (저장소에서 읽는다) · 묻고 멈출 때 (STOP) 대신 고르지 않는다 · 도는 중에 다른 잡이 GPU 에 붙는 것은 못 막는다 · 계산 폴더를 지우지 않는다.
 set +H; set -o pipefail; export GIT_TERMINAL_PROMPT=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
 T=metal; IN=db/inputs/cascade_metal_site_2026_12_29; WORKERS=3      # UMA 일꾼 셋이 GPU 한 장을 나눠 쓴다 (54 원자라 하나로는 GPU 가 논다)
-PINS="705d19aa1bf3dc00234c5bcdb05d3584998ae7559d7312b6a53d828fe687f9e7  tools/doping/metal_site.py
+PINS="bc5005f63d6a84e717f21382cd6781a62c996fbdd53ab8f7ed1983f3b0828af2  tools/doping/metal_site.py
 d12e120ffc4b78358e856341b030a36c8f7e9e5c5f4087746998bfebbce5e2cf  tools/doping/run_anneal.py
 f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05  tools/doping/_provenance.py
 ba7c2888509ba01f537c8162156395e44dc41433e87492d0f50170983e2e98bb  tools/doping/li2s_stage0_run.py
 ffa4357d6e719d72d8863cadded7dbc81e9367b6740937dab6692a0988322613  tools/doping/li2s_stage0_refs.py
 ba898d41d72815f828ac68c866204a6fdca7fa824b6a2f2d2fa1cbf00700b853  tools/doping/li2s_stage0_gap.py
 3a75299e103eeaf4761f3b9ce70046103cc462ed1c4c8781506aa39645f4b478  tools/doping/li2s_stage1.py
-c5cdb3e969b53a9f0c5e85a3b5c33563895fcda6a5e61c2adacbfce496dd99ce  tools/doping/li2s_stage2.py
+ea2dcc43b84939de06c1aa631107d4658dcd5efaac58826bbae77b3fd4d6cdee  tools/doping/li2s_stage2.py
 6a46488d0b2a2dab1597b8fdfa151d50f4f48df171f12ba95e698302b27368b0  tools/doping/b2o3_enumerate.py
 5b5ee674f88871329af1ccb72301a32ec18d4419255e2927db2f854e3618fa7b  tools/doping/li2s_screen.py
 9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py
-6de23ea9042d903ffe61a84c0f2ef6212b25e7e792ba9de36f88f0237e6bc7d1  tools/doping/run_li2s_stage0_kgy.sh
+16cefac2b5f1214baa6c4fa37c31a708df088a6c9dcb35eea83fa9e775fff2ec  tools/doping/run_li2s_stage0_kgy.sh
 59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa  tools/cascade/dissolution_energy.py
 0369973016775f06511149da2778d2c6ffb85878a0ff239799dc60f540af6580  tools/cascade/element_effects.py
 40306eaea0ed76d733d9fd46c8c9cff920bdc71f79de9d1107385433e1200163  tools/sei/build_neb_inputs.py
@@ -28,7 +28,7 @@ fbf62b7ec9744fed9309d9684901e1ee2e4bb40904cb91c3ec4994fc3cf7a464  tools/sei/elec
 de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53  tools/lib/qe_gpu_runtime.sh
 ea8b39c66e3f0baffaa49e6d59d79fdad92f4d4daab5cd2c832854896e6a17df  tools/zn/zn_collect.py
 55d33af04603b555a2a0582f493d864182c6412e03176daba95a2b1cb88e1ccf  db/properties/cascade_metal_site_dft_estimand_2026_12_29.json
-459604634af9bce929a0467097a3a34e85d14819a864d30972da975fa9436c37  db/inputs/cascade_metal_site_2026_12_29/SHA256SUMS"
+d1df4729b8e8c096d9c250dd86fa072a363f10c82129493b4f546f9943e54e8a  db/inputs/cascade_metal_site_2026_12_29/SHA256SUMS"
 M=/data/work/repo; K=/data/work; A=/data/apps        # gabia 의 저장소 · 작업 자리 · 프로그램 자리
 PY=$A/miniforge3/envs/uma/bin/python; PWX=$A/qe-7.4.1-gpu/bin/pw.x; PPD=$K/pseudo; TAR=$K/pseudo_gbrv/all_pbe_UPF_v1.5.tar.gz
 TAR_URL=https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz; TAR_SHA=4ebfeaa4c9d916c1ac2da6e89ec888fdffce096714f1956db01fea5ec9c9e4f0
@@ -86,7 +86,7 @@ fin() { say "$2"; printf '%s\n%s\n' "$(date '+%m-%d %H:%M:%S')" "$2" > "$G/$1.tx
 
 case "${1:-start}" in
   start)
-    echo "gabia — GPU run (UMA → DFT 이온 이완 · 하나씩 · 모두 150 GPU 시간 안) · 다른 프로그램은 건드리지 않는다"
+    echo "gabia — GPU run (이번에는 S 와 Cl 을 섞은 셀 여덟의 DFT 이온 이완 · 하나씩 · 6 GPU 시간 안) · 다른 프로그램은 건드리지 않는다"
     has $T && stop "tmux $T 가 이미 있다 — 새로 시작하지 않는다 (watch 줄로 본다)"
     prep; arm; echo "✅ 시작했다 — 저절로 이어지고 저절로 끝난다. 볼 때:"
     echo "watch -n 30 'bash $ME watch'";;

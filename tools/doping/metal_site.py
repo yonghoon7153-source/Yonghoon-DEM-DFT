@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """도펀트 금속이 앉는 자리 (P 자리 ↔ Li 자리) 를 가르는 계산의 도구 — 시작 배치 · UMA 찾기와 진동 · DFT 입력과 줄 세우기 · 판독.
-(트랙 cascade · 논문 2 · 1저자 = 사용자 · 카드 db/properties/cascade_metal_site_dft_estimand_2026_12_29.json · 결정 D-2026-12-29-cascade-metal-site-dft 와 그 개정 1 · 2 · 3 (…-amend1 · -amend2 · -amend3) ·
+(트랙 cascade · 논문 2 · 1저자 = 사용자 · 카드 db/properties/cascade_metal_site_dft_estimand_2026_12_29.json · 결정 D-2026-12-29-cascade-metal-site-dft 와 그 개정 1 – 4 (…-amend1 … -amend4) ·
  카드의 말을 도구가 어떻게 읽는지 = db/properties/cascade_metal_site_dft_prereg_2026_12_29.json)
 
   python3 tools/doping/metal_site.py --selftest
@@ -18,11 +18,12 @@
 어긋나면 STOP 과 까닭을 낸다 (다음 단계로 넘어가지 않는다). 같은 셈 (next_step · metal) 을 gabia 의 러너와 저장소의 판독이 함께 쓴다.
 배치 찾기 (셀마다 · 개정 1 ㄹ): 시작 12 개가 한 묶음 — 이완 (r) → 낮은 여섯을 온도 여섯에 하나씩 놓은 사슬 (h · 한 걸음 = Li 하나를 빈자리로 옮기고 이완) → 서른 걸음마다 이웃한 온도끼리 배치를 바꾸며 여덟 세대 →
 서로 다른 두 묶음이 찾은 가장 낮은 값이 도핑 셀 0.10 · 눈금의 셀 0.20 eV 안이면 그만, 아니면 두 자리에 12 개씩 더한다 (48 까지).
-과제 이름 = <셀>/<글자><번호>: r x X 시작 번호 · h y Y 세대 한 자리 + 묶음의 첫 번호와 온도 단 · v 단단한 이완과 그 부피의 진동 · z 압력이 없는 부피에서 낸 진동 (개정 2 · 자유에너지는 이것만 쓴다 · DFT 가 고른 구조에서 낸다) · t 금속만 뺀 호스트 · b 416 원자 (x y 는 S 와 Cl 의 첫 무늬를, X Y 는 둘째 무늬를 바꾼 셀).
+과제 이름 = <셀>/<글자><번호>: r x X 시작 번호 · h y Y 세대 한 자리 + 묶음의 첫 번호와 온도 단 · v 단단한 이완과 그 부피의 진동 · z 압력이 없는 부피에서 낸 진동 (개정 2 · 자유에너지는 이것만 쓴다 · DFT 가 고른 구조에서 낸다) · t 금속만 뺀 호스트 · b 416 원자 (x y 는 S 와 Cl 의 첫 무늬를, X Y 는 둘째 무늬를 바꾼 셀). DFT 잡 u1 · u2 = 그 두 무늬에서 UMA 로 가장 낮은 배치의 이완 (개정 4).
 
 ⛔ 이 도구가 못 하는 것
   · pw.x 를 돌리지 않고 GPU 가 비었는지 보지 않는다 (러너 tools/doping/metal_site_gabia.sh 의 몫).
   · 찾은 것 가운데 가장 낮은 배치가 정말 바닥인지 모른다. 두 묶음이 맞아도 둘 다 놓친 것이 있을 수 있다.
+  · S 와 Cl 을 섞은 셀은 무늬 둘만, 무늬마다 UMA 로 가장 낮은 배치 하나만 DFT 로 본다. 실제 시료의 무늬 모두를 대신하지 못한다.
   · Li 배치의 몫을 재지 않는다 — 두 자리를 같은 잣대로 센 값의 양 끝에서 다 성립하는 말만 한다. 고온꼴의 몫과 Kam 2023 의 값도 개정 1 의 숫자를 그대로 쓴다.
   · selftest 의 퍼텐셜과 QE 출력은 가짜다 — UMA 의 정확도 · 실제 수렴 · 시간 · 메모리는 못 본다.
 """
@@ -62,6 +63,7 @@ RULE = 'D-2026-12-29-cascade-metal-site-dft'
 AMEND = RULE + '-amend1'                                                          # 결과 전 개정 (반박 HA 를 반영한 글 · 사용자 확인 12-29)
 AMEND2 = RULE + '-amend2'                                                         # 눈금을 본 뒤, 금속 전의 개정 (반박 HB 를 반영한 글 · 사용자 확인 12-31)
 AMEND3 = RULE + '-amend3'                                                         # 허수 모드를 어디서 보고 멈추나 — 셀 안의 것만 (사용자 확인 01-01)
+AMEND4 = RULE + '-amend4'                                                         # S 와 Cl 을 섞은 셀 여덟을 DFT 로 확인한다 (사용자 확인 01-01)
 HOST = ('db/structures/comp1_V0_k444.xyz', '9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332')
 REF = ('db/properties/b2o3_site_dft_stage2_read_2026_12_22.json', '10ea0508bcd0200a1b6dfc9badd6c73caeb81fb391fbd5372f18feed82e73a04')     # Li2S 의 DFT 값 (같은 PP · 컷오프 · 번짐)
 REF_OUT = 'db/raw/b2o3_site_dft_stage2_2026_12_22/ref_dft'                       # 그 기준상들의 출력 (Li2S · β 의 구조)
@@ -93,6 +95,8 @@ ALIKE = 0.01                                                                    
 SECOND_EV, K_EV, SIZE_EV, SWAP_EV, TIE_EV, IMAG_THZ = 0.30, 0.02, 0.10, 0.10, 0.10, 0.5
 CAP_ALL, CAP_A = 150.0, 50.0                                                     # GPU 시간
 CLOSE_H = 0.1                                                                    # 상한보다 이만큼 (여섯 분) 앞에서 새로 시작하지 않는다 — 돌던 것을 닫는 데도 시간이 들어서, 모두 합쳐 상한 안에 들게
+MIX, CAP_MIX = 'mix', 6.0                                                         # allow 의 부호 — 판정이 막힌 자리를 지나 S 와 Cl 을 섞은 셀로 간다 · 그 일의 GPU 상한 (시간 · 눈금과 대조의 상한과 따로 센다)
+MIX_BIG, MIX_SMALL = 0.50, 0.10                                                   # eV · 두 무늬 가운데 더 크게 바뀐 것이 이보다 크면 '무늬에 달렸다' 로 닫는다 · 이보다 작으면 다시 판정한다 · 그 사이면 값만 적는다
 K_MAIN, K_DENSE = ((2, 2, 2), (1, 1, 1)), ((3, 3, 3), (0, 0, 0))
 K_REF = dict(LiCl=((6, 6, 6), (1, 1, 1)), Li2S=((6, 6, 6), (1, 1, 1)), beta=((4, 3, 2), (0, 0, 0)))      # 기준 결정 — 도핑 셀의 간격 (0.312 Å⁻¹) 에 맞춘 것 (개정 1 ㅇ)
 FLOOR2 = 1.0                                                                     # 진동의 바닥을 이만큼으로 바꿔도 줄이 같아야 한다 (THz · 개정 1 ㅁ)
@@ -1066,8 +1070,8 @@ def size_dD(run, m):
     return None if a is None or b is None else a - b
 
 
-def metal(run, m, B=None, dense=False, floor=IMAG_THZ):
-    """금속 하나 → D · 온도의 몫 · 눈금을 맞춘 값 · 줄. B = 두 셀 (P 자리 · Li 자리) 의 부피 탄성률 (None 이면 두 값의 가운데 — 눈금의 셀은 늘 가운데)."""
+def metal(run, m, B=None, dense=False, floor=IMAG_THZ, swap=None):
+    """금속 하나 → D · 온도의 몫 · 눈금을 맞춘 값 · 줄. B = 두 셀 (P 자리 · Li 자리) 의 부피 탄성률 (None 이면 두 값의 가운데 — 눈금의 셀은 늘 가운데). swap = S 와 Cl 의 무늬마다 D 가 바뀌는 양 (None 이면 UMA 로 잰 것 · 개정 4 의 DFT 값을 넣을 때만 준다)."""
     g = gauge(run, None, dense, floor)
     P, L = pair(m)
     q, (bp, bl) = Q[m], B or (None, None)
@@ -1076,9 +1080,9 @@ def metal(run, m, B=None, dense=False, floor=IMAG_THZ):
     size = size_dD(run, m)
     used = size is not None and abs(size) > SIZE_EV
     D = D0 + (size if used else 0.0)
-    sw = swap_dD(run, m) if m in SWAP else None
+    sw = swap if swap is not None else swap_dD(run, m) if m in SWAP else None
     if sw is not None:
-        add9 = max(0.0, swap_far(run, m) - SWAP_EV)
+        add9 = max(0.0, max(map(abs, sw)) - SWAP_EV)
     else:                                                       # 가운데 셋 — 양 끝 (Al · La) 의 몫 가운데 큰 것
         add9 = max(max(0.0, swap_far(run, x) - SWAP_EV) for x in STAGES['B'])
     W = W_REST + g['add_W'] + add9
@@ -1170,13 +1174,13 @@ def unfit(run, m):
     return [x for _, x in shaky(run, pair(m)) + press_stop(run, pair(m))]
 
 
-def judge_metal(run, m, dense=False):
+def judge_metal(run, m, dense=False, swap=None):
     """판정 → (metal() 의 값, 멈출 까닭). hold = 말하지 않는 까닭 ('' 이면 말한다) — 48 번을 찾아도 두 묶음이 안 맞는 것 · 진동의 바닥을 1.0 THz 로 바꾸면 줄이 달라지는 것 · 금속이 넣은 자리를 떠난 것 (멈추지는 않는다 — 대조와 양 끝이면 다음 걸음이 거기서 묻는다)."""
-    r = metal(run, m, dense=dense)
+    r = metal(run, m, dense=dense, swap=swap)
     stop = []
     if r['W'] > W_MAX + 1e-9:
         stop.append(f"{m}: 판정 폭 W 가 {r['W']:.2f} eV 로 {W_MAX} 을 넘는다")
-    r['line_floor2'] = metal(run, m, dense=dense, floor=FLOOR2)['line']
+    r['line_floor2'] = metal(run, m, dense=dense, floor=FLOOR2, swap=swap)['line']
     away = [f"{'P' if c.endswith('_P') else 'Li'} 자리에 넣은 것: {how}" for c in pair(m) for gone, how in [strayed(run, c)] if gone]
     bad = unfit(run, m)
     r['hold'] = (f"금속이 넣은 자리에 있지 않다 ({' / '.join(away)})" if away else
@@ -1290,7 +1294,10 @@ def whole(run):
 
 
 def stage_of(name):
-    """셀 이름 → 단계 (시간을 어디에 달아 두나)."""
+    """셀 이름이나 잡 이름 → 단계 (시간을 어디에 달아 두나). 섞은 셀의 DFT (u) 는 D 에 따로 단다."""
+    name, _, j = name.partition('/')
+    if j[:1] == 'u':
+        return 'D'
     m = cell_info(name)[0]
     return next((s for s, ms in STAGES.items() if m in ms), 'G')
 
@@ -1376,6 +1383,16 @@ def dft_open(run, c, dense):
     return None
 
 
+def mix_jobs():
+    """섞은 셀의 DFT 잡 여덟 — 금속마다 두 자리 × 두 무늬. 먼저 알고 싶은 Ge 부터."""
+    return [f'{c}/u{k}' for m in reversed(STAGES['A']) for c in pair(m) for k in (1, 2)]
+
+
+def mix_src(run, c, k):
+    """S 와 Cl 을 맞바꾼 무늬 k (1 · 2) 에서 UMA 로 찾은 가장 낮은 배치의 이름 — ⑨ 가 UMA 로 견준 그 구조다."""
+    return run.pool(c, run.search(pair(cell_info(c)[0]))[1], ('xy', 'XY')[k - 1])[0][2]
+
+
 def need_dense(run):
     """⑤ 가 걸렸나 — 눈금이나 잰 금속 가운데 하나라도 0.02 eV 를 넘으면 모든 셀을 촘촘한 격자로."""
     if all(c + '/kd' in run.dft for c in ('Li7', 'host')) and max(map(abs, k_gauge(run))) > K_EV:
@@ -1404,6 +1421,8 @@ def next_step(run):
             s.append(('cap_all', f'GPU 시간이 모두 {t:.1f} 시간으로 상한 {CAP_ALL:.0f} 에 닿았다'))
         if st in 'GA' and a >= CAP_A - CLOSE_H:
             s.append(('cap_A', f'눈금과 대조에 쓴 GPU 시간이 {a:.1f} 시간으로 상한 {CAP_A:.0f} 에 닿았다'))
+        if st == 'D' and run.cost.get('D', 0) >= CAP_MIX - CLOSE_H:
+            s.append(('cap_mix', f"섞은 셀에 쓴 GPU 시간이 {run.cost['D']:.1f} 시간으로 상한 {CAP_MIX:.0f} 에 닿았다"))
         s = stop(s)
         return ('STOP', s, st) if s else (kind, what, st)
 
@@ -1469,6 +1488,9 @@ def next_step(run):
         bad = stop(bad)
         if bad:
             return 'STOP', bad, st
+        if st == 'A' and MIX in allow:                           # 개정 4 — 판정으로 가지 않고 S 와 Cl 을 섞은 셀을 DFT 로 본 뒤 끝낸다
+            j = next((x for x in mix_jobs() if x not in run.dft), None)
+            return capped('DFT', j, 'D') if j else ('END', 'S 와 Cl 을 섞은 셀 여덟이 다 끝났다', 'D')
         J = {m: judge_metal(run, m, dense) for m in ms}
         for m, (r, w) in J.items():
             lines[m] = None if r['hold'] else r['line']
@@ -1645,6 +1667,10 @@ def job_def(run, inp, job):
     if c == 'beta':
         x = inp['cells']['beta'] if j == 'x0' else run.uma['beta/v0']
         return dict(sym=x['sym'], pos=x['pos'], cell=inp['cells']['beta']['cell'], k=K_REF['beta'], relax=True, src=None)
+    if j[0] == 'u':                                              # S 와 Cl 을 두 쌍 맞바꾼 무늬 (개정 4) — 같은 셀 · 같은 설정으로 이온만 이완한다
+        src = mix_src(run, c, int(j[1:]))
+        v = run.struct(src)
+        return dict(sym=v['sym'], pos=v['pos'], cell=cell, k=K_MAIN, relax=True, src=src)
     i = int(j[1:]) if j[0] == 's' else run.sp(c)[int(j[1:])][1]
     v = run.uma[f'{c}/v{i}']
     return dict(sym=v['sym'], pos=v['pos'], cell=cell, k=K_MAIN, relax=j[0] == 'x', src=i)
@@ -1738,6 +1764,8 @@ def left_s(run):
     h = [CAP_ALL - sum(run.cost.values())] if 'cap_all' not in allow else []
     if st in 'GA' and 'cap_A' not in allow:
         h.append(CAP_A - run.cost.get('G', 0) - run.cost.get('A', 0))
+    if st == 'D' and 'cap_mix' not in allow:
+        h.append(CAP_MIX - run.cost.get('D', 0))
     return math.ceil(max(0.0, round(min(h) - CLOSE_H, 9)) * 3600) if h else 10 ** 9
 
 
@@ -1749,7 +1777,7 @@ def close_cost(R, job):
         return
     t0, o = float(open(p).read()), os.path.join(d, 'x.out')
     t1 = os.path.getmtime(o) if os.path.exists(o) else t0
-    add_line(os.path.join(R, 'cost.jsonl'), dict(stage=stage_of(job.split('/')[0]), what=job, s=round(max(0.0, t1 - t0), 1)))
+    add_line(os.path.join(R, 'cost.jsonl'), dict(stage=stage_of(job), what=job, s=round(max(0.0, t1 - t0), 1)))
     os.remove(p)
 
 
@@ -1775,9 +1803,10 @@ DOOR = ('db/raw/b2o3_bo_stage11a_phonon_2026_11_23/s11a_relax', 'cfg0015_E-2254.
 
 
 def ledger_ok(root=REPO, rules=None):
-    """결정이 active 이고 카드의 지문이 원장에 적힌 것 (그리고 여기 박아 둔 것) 과 같은가 → (참 · 거짓, 말). rules 를 주면 (시작할 때) 개정 1 · 2 · 3 도 active 이고 그 수가 도구와 rules.json 의 것과 같은지까지 본다."""
+    """결정이 active 이고 카드의 지문이 원장에 적힌 것 (그리고 여기 박아 둔 것) 과 같은가 → (참 · 거짓, 말). rules 를 주면 (시작할 때) 개정 1 · 2 · 3 도 (섞은 셀로 가는 판이면 4 도) active 이고 그 수가 도구와 rules.json 의 것과 같은지까지 본다."""
     L = {x['id']: x for x in read_json(os.path.join(root, 'db/governance/decisions.json'))['decisions']}
-    for i in (RULE, AMEND, AMEND2, AMEND3) if rules is not None else (RULE,):
+    mix = rules is not None and MIX in rules.get('allow', [])
+    for i in (RULE, AMEND, AMEND2, AMEND3) + (AMEND4,) * mix if rules is not None else (RULE,):
         if i not in L or L[i].get('status') != 'active' or L[i].get('decision_state') != 'active':
             return False, f'{i} 가 active 가 아니다'
     d = L[RULE]
@@ -1792,7 +1821,9 @@ def ledger_ok(root=REPO, rules=None):
         return False, '개정 2 의 수가 도구와 다르다'
     if rules is not None and L[AMEND3].get('machine') != machine3():
         return False, '개정 3 의 수가 도구와 다르다'
-    return True, f"{RULE} · active{'' if rules is None else ' · 개정 1 · 2 · 3 active'} · 카드 {s[:12]}…"
+    if mix and L[AMEND4].get('machine') != machine4():
+        return False, '개정 4 의 수가 도구와 다르다'
+    return True, f"{RULE} · active{'' if rules is None else ' · 개정 1 · 2 · 3' + ' · 4' * mix + ' active'} · 카드 {s[:12]}…"
 
 
 def machine(rules):
@@ -1810,6 +1841,11 @@ def machine2():
 def machine3():
     """개정 3 이 정한 것 — 멈추게 하는 허수 모드의 자리와, 다른 파수 점의 것을 세는 법."""
     return dict(imag_stop_at='gamma_of_the_cell', imag_stop_THz=IMAG_THZ, elsewhere='count_and_floor', floor_THz=[IMAG_THZ, FLOOR2])
+
+
+def machine4():
+    """개정 4 가 정한 것 — 돌 잡 여덟 · 상한 · 결과를 읽는 두 선."""
+    return dict(jobs=mix_jobs(), cap_gpu_h=CAP_MIX, big_eV=MIX_BIG, small_eV=MIX_SMALL, then='read_and_ask')
 
 
 def door_of(root):
@@ -2060,16 +2096,16 @@ def status(R):
 
 def status_of(run):
     kind, what, st = next_step(run)
-    L = [f"{'셀':<8}{'시작':>6}{'사슬':>6}{'진동':>5}{'맞춘 부피':>5}{'크기':>6}{'바꾼 셀':>6}{'단일점':>6}{'이완':>5}{'촘촘한 k':>7}{'부피':>5}"]
+    L = [f"{'셀':<8}{'시작':>6}{'사슬':>6}{'진동':>5}{'맞춘 부피':>5}{'크기':>6}{'바꾼 셀':>6}{'단일점':>6}{'이완':>5}{'촘촘한 k':>7}{'부피':>5}{'섞은 셀':>6}"]
     for c in ['Li7', 'host', 'beta', 'Li2S', 'LiCl'] + [c for m in ('Zn', 'Ge', 'Al', 'La', 'Ga', 'In', 'Y') for c in pair(m)]:
         u = Counter(t.split('/')[1][0] for t in run.uma if t.startswith(c + '/'))
         d = Counter(re.sub(r'\d', '', j.split('/')[1]) for j in run.dft if j.startswith(c + '/'))
         if u or d:
-            L.append(f"{c:<10}" + ''.join(f'{x or "·":>7}' for x in (u['r'], u['h'], u['v'], u['z'], u['t'] + u['b'], sum(u[k] for k in 'xyXY'), d['s'] + d['p'], d['x'], d['kd'], d['w'])))
+            L.append(f"{c:<10}" + ''.join(f'{x or "·":>7}' for x in (u['r'], u['h'], u['v'], u['z'], u['t'] + u['b'], sum(u[k] for k in 'xyXY'), d['s'] + d['p'], d['x'], d['kd'], d['w'], d['u'])))
     n = sum(stand(r) != 'ok' for r in run.uma.values())
-    h = {s: run.cost.get(s, 0) for s in 'GABC'}
-    L.append(f"GPU 시간 {sum(h.values()):.1f} / {CAP_ALL:.0f} (눈금과 대조 {h['G'] + h['A']:.1f} / {CAP_A:.0f})" + (f' · ⚠ 버린 UMA 이완 {n}' if n else ''))
-    name = {'G': '눈금', 'A': '대조 (Zn · Ge)', 'B': '양 끝 (Al · La)', 'C': '가운데 (Ga · In · Y)'}[st]
+    h = {s: run.cost.get(s, 0) for s in 'GABCD'}
+    L.append(f"GPU 시간 {sum(h.values()):.1f} / {CAP_ALL:.0f} (눈금과 대조 {h['G'] + h['A']:.1f} / {CAP_A:.0f}" + (f" · 섞은 셀 {h['D']:.1f} / {CAP_MIX:.0f}" if MIX in run.rules.get('allow', []) else '') + ')' + (f' · ⚠ 버린 UMA 이완 {n}' if n else ''))
+    name = {'G': '눈금', 'A': '대조 (Zn · Ge)', 'B': '양 끝 (Al · La)', 'C': '가운데 (Ga · In · Y)', 'D': '섞은 셀 (S 와 Cl)'}[st]
     L.append(f'지금 단계: {name} · ' + (f'UMA {len(what)} 개 남음 ({what[0]} …)' if kind == 'UMA' else f'DFT {what}' if kind == 'DFT' else
                                      '멈춤 — ' + ' / '.join(x for _, x in what) if kind == 'STOP' else what))
     return '\n'.join(L)
@@ -2320,6 +2356,7 @@ def read_out(run, inp):
             r['line'] = None
         rows[m] = r
     out['metals'] = rows
+    out['mix'] = mix_out(run, dense)
     if 'Zn' in rows and 'Ge' in rows:
         out['controls'] = controls(*(judge_metal(run, m, dense)[0] for m in ('Zn', 'Ge')))
     if 'controls' in out:                                         # 말의 조건 (개정 2 ㄷ): 두 온도 · 두 끝에서 다 자리가 갈릴 때만 '방향을 되살렸다'
@@ -2332,6 +2369,52 @@ def read_out(run, inp):
     gap = {(a, b): [tri[a][T] - tri[b][T] for T in (723, 823)] for a, b in itertools.combinations(tri, 2)}
     out['trivalent_clear'] = [[a, b] if max(g) < 0 else [b, a] for (a, b), g in gap.items() if max(g) < -TIE_EV - 1e-9 or min(g) > TIE_EV + 1e-9]      # [낮은 쪽, 높은 쪽] — 두 온도에서 같은 쪽으로 0.10 넘게 벌어진 짝만 (개정 2 ㄹ)
     out['trivalent_ties'] = [[a, b] for a, b in gap if [a, b] not in out['trivalent_clear'] and [b, a] not in out['trivalent_clear']]
+    return out
+
+
+def eased(r, B=None):
+    """이온만 이완한 기록의 에너지에서 압력의 몫 −P²V/(2B) 을 뺀 것 (eV/셀 · Run.E 가 쓰는 식)."""
+    s = [r['P'] ** 2 * r['V'] / (2 * b) / 160.21766 for b in (B_GPA if B is None else (B,))]
+    return r['E'] - sum(s) / len(s)
+
+
+def s_around(r, cell, far=2.8):
+    """금속에서 far Å 안에 있는 S 와 Cl 의 거리 (가까운 것부터) → [(원소, Å)]."""
+    i = next(k for k, s in enumerate(r['sym']) if s in Q)
+    x = np.asarray(r['pos'], float)
+    f = (x - x[i]) @ np.linalg.inv(np.asarray(cell, float))
+    d = np.linalg.norm((f - np.round(f)) @ np.asarray(cell, float), axis=1)
+    return [(r['sym'][k], round(float(d[k]), 2)) for k in np.argsort(d) if r['sym'][k] in ('S', 'Cl') and d[k] <= far]
+
+
+MIX_KO = {'big': 'S 와 Cl 이 섞인 무늬에 따라 두 자리의 차가 {:.2f} eV 바뀐다 (DFT). 정돈된 셀 하나로는 이 금속의 자리를 정하지 못한다', 'between': 'S 와 Cl 이 섞인 무늬에 따라 두 자리의 차가 {:.2f} eV 바뀐다 (DFT). 값만 적는다',
+          'small': 'S 와 Cl 의 무늬에 거의 안 달렸다 (DFT 로 {:.2f} eV)'}
+
+
+def mix_out(run, dense=False):
+    """개정 4 — 섞은 셀의 DFT 를 읽는다 → {금속: 무늬마다 두 자리의 차가 바뀌는 양 (DFT · UMA) · 셀마다의 몫 · 둘레의 S 와 Cl · 어느 갈래인가 · 말}. 다 안 끝났으면 {}.
+    갈래는 두 무늬 가운데 더 크게 바뀐 쪽으로 정한다. 작으면 무늬의 몫을 DFT 값으로 바꿔 다시 판정한다. 금속이 자리를 떠났거나 압력이 P_MAX 를 넘은 셀이 하나라도 있으면 그 금속은 읽지 않는다."""
+    if MIX not in run.rules.get('allow', []) or any(j not in run.dft for j in mix_jobs()):
+        return {}
+    out, h = {}, np.asarray(run.cells['frame_pos'], float)
+    for m in reversed(STAGES['A']):
+        c2 = P, L = pair(m)
+        own = {c: [eased(run.dft[f'{c}/u{k}']) - eased(run.final(c)) for k in (1, 2)] for c in c2}
+        dD = [a - b for a, b in zip(own[P], own[L])]
+        why = [f'{c}/u{k}: {w}' for c in c2 for k in (1, 2) for r in [run.dft[f'{c}/u{k}']]
+               for w in [x for ok, x in ((not left_site(r['sym'], r['pos'], run.cells['cell'], h[4:28], h[:4], c.split('_')[1])[0], '금속이 넣은 자리를 떠났다'), (abs(r['P']) <= P_MAX, f"압력이 {r['P']:+.1f} GPa 다")) if not ok]]
+        big = max(map(abs, dD))
+        kind = None if why else 'big' if big > MIX_BIG + 1e-9 else 'small' if big < MIX_SMALL - 1e-9 else 'between'
+        o = dict(dD_dft=dD, dD_uma=swap_dD(run, m), by_cell=own, src={c: [run.dft[f'{c}/u{k}']['src'] for k in (1, 2)] for c in c2}, P_GPa={c: [run.dft[f'{c}/u{k}']['P'] for k in (1, 2)] for c in c2},
+                 around={c: [s_around(r, run.cells['cell']) for r in [run.final(c)] + [run.dft[f'{c}/u{k}'] for k in (1, 2)]] for c in c2}, kind=kind, why=why, text='읽지 않는다 — ' + ' / '.join(why) if why else MIX_KO[kind].format(big))
+        o['D_star_mixed'] = {T: [[x + d for x in metal(run, m, dense=dense)['at'][T]['D_star']] for d in dD] for T in (723, 823)}      # 섞은 무늬에서 읽었다면의 값 — 판정에는 안 쓴다
+        if kind == 'small':                                      # 무늬의 몫이 작다 — DFT 값으로 폭을 다시 세어 판정한다
+            g = gauge(run, dense=dense)
+            r, stop = judge_metal(run, m, dense, swap=dD)
+            out_of = [T for T in (723, 823) if g['eps'][T]['hi'] < G_KAM[T] / 2]
+            o.update(W=r['W'], line=None if stop or r['hold'] else r['line'], again='값만 적는다 — ' + ' · '.join(stop + [r['hold']] * bool(r['hold'])) if stop or r['hold'] else
+                     say(r['line'], HOST2_KO.format(' · '.join(map(str, out_of))) if out_of else g['needs_host'], r['line_by_end']))
+        out[m] = o
     return out
 
 
@@ -2432,6 +2515,8 @@ def main(argv=None):
             for m, x in r.get('metals', {}).items():
                 d = {T: ' … '.join(f'{y:+.2f}' for y in x['at'][T]['D_star']) for T in ('723', '823')}
                 print(f"{m}: 0 K {x['D0'] + x['vib0']:+.2f} · 723 K {d['723']} · 823 K {d['823']} eV · W {x['W']:.2f} · {x['text']}")
+            for m, x in r.get('mix', {}).items():
+                print(f"{m} · 섞은 무늬 둘에서 바뀌는 양: DFT {' · '.join(f'{v:+.2f}' for v in x['dD_dft'])} · UMA {' · '.join(f'{v:+.2f}' for v in x['dD_uma'])} eV · {x['text']}" + (f" → {x['again']}" if 'again' in x else ''))
         else:
             ap.print_help()
             return 2
@@ -2453,7 +2538,8 @@ def _bm4(v0, B):
 class _World:
     """셀마다 에너지 · 압력 · 진동수를 정해 두고 과제와 잡의 답을 낸다. ex = {셀: DFT 에 더할 에너지 (eV/셀)}."""
 
-    def __init__(self, inp, ex=None, P=None, B=None, dk=None, size=None, swap=None, delta=None, freq=None, ued=None, bad=None, jump=(), res=None, slip=None, stray=None):
+    def __init__(self, inp, ex=None, P=None, B=None, dk=None, size=None, swap=None, delta=None, freq=None, ued=None, bad=None, jump=(), res=None, slip=None, stray=None, mix=None):
+        self.mix = mix or {}                                      # 섞은 셀의 DFT 에너지에 더할 것 {셀: (무늬 1, 무늬 2)} (eV/셀)
         self.inp, self.ex, self.P, self.B, self.dk, self.res = inp, ex or {}, P or {}, B or {}, dk or {}, res or {}
         self.size, self.sw, self.delta, self.fr, self.ued = size or {}, swap or {}, delta or {}, dict(_FREQ, **(freq or {})), ued or {}
         self.stray = stray or {}                                  # DFT 가 이완하면서 금속이 옮겨 가는 거리 (Å)
@@ -2545,6 +2631,8 @@ class _World:
             return a['E'] + u(v) - u(a['V']) + self.res.get(c, 0.0), p(v)
         if j[0] == 's':
             e += 0.5 + 0.1 * D['src']
+        elif j[0] == 'u':
+            e += self.mix.get(c, (0.0, 0.0))[int(j[1:]) - 1]
         elif j == 'x1':
             e += 0.05
         elif j == 'kd':
@@ -3454,6 +3542,7 @@ def _test_stops(t, stops, h, inp):
       and abs(a[0].F('Ge_P', 823) - b[0].F('Ge_P', 823) - (_f1(0.5, 823.0) - _f1(5.0, 823.0)) / 7) < 1e-9 and all(stand(r) == 'ok' for r in a[0].uma.values()) and '버린' not in status_of(a[0]))      # 8 이 아니라 7 — Γ 의 빈 세 자리를 다른 일곱 점의 낮은 세 모드의 평균으로 채우기 때문이다
     o = read_out(a[0], inp)['metals']
     t('읽은 결과에 몇 개를 그렇게 셌는지 적는다', o['Ge']['soft_text'] == 'P 자리 셀은 이웃 셀끼리 어긋나는 허수 모드 1 개를 0.5 THz 로 셌다' and o['Zn']['soft_text'] == '' and o['Ge']['structures']['Ge_P']['soft']['left'] == 1)
+    _test_mix(t, inp, rules, base)
     q = _simulate(_World(inp, base), rules)
     n = [x for x in q[4] if x.split('/')[1][0] == 'z']
     t('압력이 없는 부피의 진동은 DFT 가 고른 구조에서만 낸다 (셀마다 하나) · DFT 의 이완이 끝난 뒤에', sorted(n) == sorted(f'{c}/z0' for c in [*GCELLS, *(c for m in Q for c in pair(m))]) and all(q[4].index(f'{c}/x0') < q[4].index(f'{c}/z0') for c in ['Li7', 'host', 'beta', 'Zn_P', 'Y_Li']))
@@ -3515,6 +3604,63 @@ def _test_stops(t, stops, h, inp):
     q3 = p2.copy()
     q3[0] += [1.5, 0, 0]                                          # 금속은 제자리인데 P 가 밀려났다
     t('Li 자리: 금속이 P 를 밀어내고 들어가면 떠난 것 · P 만 밀려나도', al(q2, 'Li', s2) and not al(p2, 'Li', s2) and al(q3, 'Li', s2))
+
+
+def _test_mix(t, inp, rules, base):
+    """개정 4 — S 와 Cl 을 섞은 셀 여덟: 언제 도나 · 무엇에서 출발하나 · 상한 · 읽는 법."""
+    X = dict(rules, allow=['gauge', 'pair', MIX])
+    r, kind, what, st, seq = _simulate(_World(inp, base, mix={'Ge_P': (-0.05, -0.05), 'Ge_Li': (-1.25, -1.15), 'Zn_P': (-0.29, -0.30), 'Zn_Li': (-0.26, -0.31)}), X)
+    t('섞은 셀: 대조의 계산이 다 끝난 뒤에 여덟을 차례대로 돌고 끝낸다 · 다음 금속으로 안 간다', (kind, st) == ('END', 'D') and seq[-8:] == mix_jobs() == [f'{c}/u{k}' for c in ('Ge_P', 'Ge_Li', 'Zn_P', 'Zn_Li') for k in (1, 2)]
+      and not any(x.startswith(('Al', 'La')) for x in seq) and '여덟이 다 끝났다' in what and replay(r) == [])
+    b = _simulate(_World(inp, base, swap={'Ge_Li': (-1.2, -1.1)}), dict(rules, allow=['gauge']))
+    t('섞은 셀: 표지가 없으면 하나도 안 돌고, 폭이 넘은 자리에서 전처럼 멈춘다', not any('/u' in x for x in b[4]) and b[1] == 'STOP' and b[2][0][0] == 'W:Ge')
+
+    def lowest(c, k):                                             # 그 무늬의 기록 (시작과 사슬) 가운데 가장 낮은 에너지 — 도구의 pool 을 안 쓰고
+        return min(e for n, v in r.uma.items() if n.startswith(c + '/') and n.split('/')[1][0] in ('xy', 'XY')[k - 1] for e in [v['E']] + [q['E'] for q in v.get('q', [])])
+    J = {j: job_def(r, inp, j) for j in mix_jobs()}
+    t('섞은 셀: 그 무늬에서 UMA 로 가장 낮은 배치에서 출발한다 · S 와 Cl 이 두 쌍 바뀌어 있다 · 셀과 k 격자는 그대로고 이온만 이완한다',
+      all(abs(r.struct(D['src'])['E'] - lowest(j.split('/')[0], int(j[-1]))) < 1e-9 and D['sym'] == with_symbols(inp, j.split('/')[0], 0, int(j[-1])) != with_symbols(inp, j.split('/')[0], 0) and D['cell'] == inp['cells']['cell'] and D['k'] == K_MAIN and D['relax'] for j, D in J.items())
+      and all(sum(a != b for a, b in zip(D['sym'], with_symbols(inp, j.split('/')[0], 0))) == 4 for j, D in J.items()))
+
+    def cut(cost, gone=('Zn_Li/u2',), allow=()):
+        return Run(r.uma, {k: v for k, v in r.dft.items() if k not in gone}, dict(X, allow=X['allow'] + list(allow)), cost, r.cells)
+    a = [next_step(cut(c)) for c in (dict(D=5.89), dict(D=5.91), dict(A=49.95), dict(A=40.0, B=104.0, D=5.0, C=0.95))]
+    t('섞은 셀: 상한 6 시간은 따로 센다 (대조의 상한에는 안 걸리고 모두 합친 상한에는 걸린다)', [x[0] for x in a] == ['DFT', 'STOP', 'DFT', 'STOP'] and a[0][1] == 'Zn_Li/u2' and a[1][1][0][0] == 'cap_mix' and a[3][1][0][0] == 'cap_all' and {x[2] for x in a} == {'D'})
+    t('섞은 셀: 남은 시간', [left_s(cut(dict(D=5.0))), left_s(cut(dict(D=5.0, A=44.0, B=100.5))), left_s(cut(dict(D=5.99), allow=['cap_mix']))] == [3240, 1440, round((150 - 5.99 - 0.1) * 3600)])
+    t('섞은 셀의 시간은 D 에 단다', [stage_of(x) for x in ('Ge_P/u1', 'Ge_P/x1', 'Ge_P', 'host/x0', 'LiCl/p0', 'Al_P/u1')] == ['D', 'A', 'A', 'G', 'G', 'D'])
+    s = status_of(cut(dict(G=4.0, A=16.0, D=0.5), gone=()))
+    t('섞은 셀: 화면에 센 것과 따로 센 시간이 나온다', '섞은 셀 0.5 / 6' in s and '20.5 / 150' in s and '20.0 / 50' in s and re.search(r'^Ge_P .* 2$', s, re.M) and re.search(r'^host .* ·$', s, re.M) and '지금 단계: 섞은 셀' in s and '섞은 셀 0.0 / 6' not in status_of(b[0]))
+
+    o = read_out(r, inp)['mix']
+    t('섞은 셀: 두 자리의 차가 바뀌는 양 · 셀마다의 몫 · 갈래', np.allclose(o['Ge']['dD_dft'], [1.20, 1.10]) and np.allclose(o['Zn']['dD_dft'], [-0.03, 0.01]) and np.allclose(o['Ge']['by_cell']['Ge_Li'], [-1.25, -1.15]) and [o[m]['kind'] for m in ('Ge', 'Zn')] == ['big', 'small']
+      and '1.20 eV 바뀐다 (DFT)' in o['Ge']['text'] and '정하지 못한다' in o['Ge']['text'] and 'again' not in o['Ge'] and 'again' in o['Zn'])
+    D0 = metal(r, 'Ge')['at'][823]['D_star']
+    t('섞은 셀: 섞은 무늬에서 읽었다면의 값을 따로 적는다', np.allclose(o['Ge']['D_star_mixed'][823], [[x + 1.20 for x in D0], [x + 1.10 for x in D0]]))
+    q = _simulate(_World(inp, base, swap={'Ge_Li': (-1.2, -1.1)}), X)[0]
+    a, z = read_out(q, inp), metal(_simulate(_World(inp, base), rules)[0], 'Ge')
+    t('섞은 셀: UMA 로는 크고 DFT 로는 작으면 폭을 DFT 값으로 다시 세어 판정한다 · 처음 판독은 그대로 둔다', a['metals']['Ge']['line'] is None and a['metals']['Ge']['W'] > 1 and a['mix']['Ge']['kind'] == 'small' and a['mix']['Ge']['line'] == z['line'] != 3
+      and abs(a['mix']['Ge']['W'] - z['W']) < 1e-9 and LINE_KO[z['line']] in a['mix']['Ge']['again'] and np.allclose(a['mix']['Ge']['dD_uma'], [1.2, 1.1]))
+
+    def put(**k):                                                 # 섞은 셀의 기록 하나씩만 고쳐 읽는다 (Ge 의 P 자리 · 두 무늬)
+        d = dict(r.dft)
+        for j in mix_jobs()[:4]:
+            d[j] = dict(d[j], E=r.final(j.split('/')[0])['E'])
+        for j, v in k.items():
+            n = f'Ge_{j[:-1]}/u{j[-1]}'
+            d[n] = dict(d[n], **v)
+        return mix_out(Run(r.uma, d, r.rules, None, r.cells))['Ge']
+    E = r.final('Ge_P')['E']
+    t('섞은 셀: 두 무늬 가운데 크게 바뀐 쪽의 크기로 갈린다 · 선에 놓인 값은 사이로 친다', [put(P1=dict(E=E + a), P2=dict(E=E + b))['kind'] for a, b in ((0.51, 0), (0, -0.51), (0.50, 0.2), (0.11, 0), (0, -0.10), (0.09, -0.09), (0, 0))] == ['big', 'big', 'between', 'between', 'between', 'small', 'small'])
+    a = put(P1=dict(P=1.5))
+    V = r.dft['Ge_P/u1']['V']
+    t('섞은 셀: 압력의 몫을 처음 셀과 똑같이 뺀다', abs(a['dD_dft'][0] + 1.5 ** 2 * V / 160.21766 / 2 * (1 / 21.7 + 1 / 32.5) / 2) < 1e-6 and a['dD_dft'][1] == 0)
+    far = np.array(r.dft['Ge_Li/u2']['pos'])
+    far[r.dft['Ge_Li/u2']['sym'].index('Ge')] = np.asarray(inp['cells']['frame_pos'])[0]
+    a, c = put(P1=dict(P=2.1)), put(Li2=dict(pos=far.tolist()))
+    t('섞은 셀: 압력이 2 GPa 를 넘거나 금속이 자리를 떠난 셀이 있으면 그 금속은 읽지 않는다', a['kind'] is None and 'Ge_P/u1: 압력이 +2.1 GPa' in a['text'] and c['kind'] is None and 'Ge_Li/u2: 금속이 넣은 자리를 떠났다' in c['text'] and 'again' not in a)
+    t('섞은 셀: 여덟이 다 있을 때만 읽는다 · 표지가 없어도 안 읽는다', mix_out(cut({})) == {} and mix_out(Run(r.uma, r.dft, rules, None, r.cells)) == {})
+    x = s_around(dict(sym=['S', 'Ge', 'Cl', 'Li', 'S'], pos=[[9.9, 0, 0], [0.1, 0, 0], [0.1, 2.5, 0], [1, 0, 0], [0.1, 0, 3.0]]), np.eye(3) * 10)
+    t('금속 둘레의 S 와 Cl 을 센다 (셀을 건너서도 · 2.8 Å 까지)', x == [('S', 0.2), ('Cl', 2.5)])
 
 
 def _test_disk(t, stops, h, inp):
@@ -3801,17 +3947,19 @@ def _test_disk(t, stops, h, inp):
         good = dict(inp['rules'], allow=[])
         m, m2 = machine(good), machine2()
         t('원장의 개정 2 의 수가 도구와 같다', next((x.get('machine') for x in d['decisions'] if x['id'] == AMEND2), None) == m2)
-        m3 = machine3()
+        m3, m4 = machine3(), machine4()
+        t('원장의 개정 4 의 수가 도구와 같다', next((x.get('machine') for x in d['decisions'] if x['id'] == AMEND4), None) == m4)
         t('원장의 개정 3 의 수가 도구와 같다', next((x.get('machine') for x in d['decisions'] if x['id'] == AMEND3), None) == m3)
 
-        def led(start=False, amend=None, second={}, third={}, **k):
+        def led(start=False, amend=None, second={}, third={}, fourth=None, mixed=False, **k):
             c = open(os.path.join(REPO, CARD), encoding='utf-8').read() + k.pop('card', '')
             open(os.path.join(tmp, CARD), 'w', encoding='utf-8').write(c)
             am = [] if amend is None else [dict(dict(id=AMEND, status='active', decision_state='active', machine=m), **amend)]
             am += [] if second is None else [dict(dict(id=AMEND2, status='active', decision_state='active', machine=m2), **second)]
             am += [] if third is None else [dict(dict(id=AMEND3, status='active', decision_state='active', machine=m3), **third)]
+            am += [] if fourth is None else [dict(dict(id=AMEND4, status='active', decision_state='active', machine=m4), **fourth)]
             write_json(os.path.join(tmp, 'db/governance/decisions.json'), dict(decisions=[dict(e, **k)] + am))
-            return ledger_ok(tmp, good if start else None)[0]
+            return ledger_ok(tmp, dict(good, allow=[MIX] * mixed) if start else None)[0]
         t('원장: 비준 전 · 카드가 바뀜 · 상한이 다름이면 만들지 않는다', led() and not led(status='proposed') and not led(card=' ') and not led(machine=dict(cap_gpu_h=200, cap_gpu_h_controls=50, on_exceed='stop_and_ask')))
         t('원장: 개정 1 이 없거나 · 비준 전이거나 · 수가 다르면 시작하지 않는다 (만들기는 된다)', led(True, {}) and not led(True) and not led(True, dict(status='proposed')) and not led(True, dict(decision_state='proposed'))
           and all(not led(True, dict(machine=dict(m, **{k: 9}))) for k in m) and led())
@@ -3819,6 +3967,8 @@ def _test_disk(t, stops, h, inp):
           and all(not led(True, {}, dict(machine=dict(m2, **{k: 9}))) for k in m2) and led(False, None, None))
         t('원장: 개정 3 이 없거나 · 비준 전이거나 · 수가 다르면 시작하지 않는다 (만들기는 된다)', led(True, {}) and not led(True, {}, {}, None) and not led(True, {}, {}, dict(status='proposed')) and not led(True, {}, {}, dict(decision_state='proposed'))
           and all(not led(True, {}, {}, dict(machine=dict(m3, **{k: 9}))) for k in m3) and led(False, None, None, None))
+        t('원장: 섞은 셀로 가는 판은 개정 4 가 비준되고 수가 같아야 시작한다 · 다른 판은 그것 없이도 된다', led(True, {}, {}, {}, {}, True) and not led(True, {}, {}, {}, None, True) and not led(True, {}, {}, {}, dict(status='proposed'), True) and not led(True, {}, {}, {}, dict(decision_state='proposed'), True)
+          and all(not led(True, {}, {}, {}, dict(machine=dict(m4, **{k: 9})), True) for k in m4) and led(True, {}, {}, {}, None))
         r3 = _simulate(_World(inp, dict(_BASE), bad={'host/z0': 'imag_out'}), good)[0]
         keep = recheck, unpack
         try:

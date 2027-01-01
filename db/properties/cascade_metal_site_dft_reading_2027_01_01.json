@@ -4,7 +4,7 @@
  "record_kind": "reading",
  "date": "2027-01-01",
  "citable": false,
- "status": "✅ 읽었다 — 두 대조 다 판정이 서지 않는다 (Zn: 823 K 에서 0.03 eV 가 모자라 못 가른다 · Ge: S 와 Cl 의 무늬에 따라 값이 1.2 eV 바뀌어 도구가 판정을 막았다). 방향은 실험과 어긋나지 않는다 → ⏭ 무늬의 차를 DFT 로 확인할지, 여기서 닫을지 사용자에게 여쭌다",
+ "status": "✅ 읽었다 — 두 대조 다 판정이 서지 않는다 (Zn: 823 K 에서 0.03 eV 가 모자라 못 가른다 · Ge: S 와 Cl 의 무늬에 따라 값이 1.2 eV 바뀌어 도구가 판정을 막았다). 방향은 실험과 어긋나지 않는다 → ⏭ 무늬의 차를 DFT 로 확인한다 (사용자 01-01 16:26 *'DFT로 확인'* · 개정 4). 그 결과를 읽고 닫는다",
  "track": "cascade · 논문 2 — 1저자 = 사용자",
  "card": "db/properties/cascade_metal_site_dft_estimand_2026_12_29.json",
  "registration": "db/properties/cascade_metal_site_dft_prereg_2026_12_29.json",
@@ -12,7 +12,8 @@
  "amendments": [
   "D-2026-12-29-cascade-metal-site-dft-amend1",
   "D-2026-12-29-cascade-metal-site-dft-amend2",
-  "D-2026-12-29-cascade-metal-site-dft-amend3"
+  "D-2026-12-29-cascade-metal-site-dft-amend3",
+  "D-2026-12-29-cascade-metal-site-dft-amend4"
  ],
  "무엇을_했나": "Li6PS5Cl 화학식 넷에 금속 하나를 넣은 셀 둘 (P 자리 · Li 자리) 의 에너지를 [M 이 Li 자리] + 4 Li2S → [M 이 P 자리] + Li3PS4 로 견줬다. 값이 양수면 Li 자리가 낮다. 범위의 두 끝은 Li 이 여러 배치를 오가는 몫을 작게 본 것과 크게 본 것이다 (재지 않았다)",
  "값 (eV · 금속 하나)": {
@@ -146,7 +147,7 @@
  },
  "다시_내는_법": "python3 tools/doping/metal_site.py read --inp db/inputs/cascade_metal_site_2026_12_29 --raw db/raw/cascade_metal_site_2026_12_29/gabia_0101_132448 --json <판독 파일>",
  "다음": [
-  "사용자에게 여쭌다: 무늬를 바꾼 셀 여덟을 DFT 로 확인할지 (gabia GPU 두세 시간) · 여기서 닫을지",
-  "3가 금속 (Al · La · Ga · In · Y) 으로는 가지 않기를 권한다 — 대조 둘이 서지 않았다"
+  "S 와 Cl 을 섞은 셀 여덟을 DFT 로 이완해 무늬의 몫을 다시 잰다 (gabia GPU 한 시간 반쯤 · D-2026-12-29-cascade-metal-site-dft-amend4 · 읽는 법은 결과 전에 정했다)",
+  "3가 금속 (Al · La · Ga · In · Y) 으로는 가지 않는다 — 대조 둘이 서지 않았다"
  ]
 }
