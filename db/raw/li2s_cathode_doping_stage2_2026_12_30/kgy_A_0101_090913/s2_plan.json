@@ -1,0 +1,407 @@
+{
+ "schema": "li2s_s2_plan/v2",
+ "mode": "S2",
+ "bundle": "A",
+ "manifest_sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+ "decision": "D-2026-12-28-li2s-stage2-dft-check",
+ "targets_sha256": "8578d27d0125ae024bad5ee2c1b591747c70c8005588f2079aaa9edb0a67979c",
+ "jobs": [
+  {
+   "job": "T1_C1",
+   "kind": "relax",
+   "dir": "t1_c1",
+   "deps": []
+  },
+  {
+   "job": "T1_C2",
+   "kind": "relax",
+   "dir": "t1_c2",
+   "deps": []
+  },
+  {
+   "job": "T1_R1",
+   "kind": "relax",
+   "dir": "t1_r1",
+   "deps": [
+    "T1_C1"
+   ]
+  },
+  {
+   "job": "T2_C1",
+   "kind": "relax",
+   "dir": "t2_c1",
+   "deps": []
+  },
+  {
+   "job": "T2_C2",
+   "kind": "relax",
+   "dir": "t2_c2",
+   "deps": []
+  },
+  {
+   "job": "T2_R1",
+   "kind": "relax",
+   "dir": "t2_r1",
+   "deps": [
+    "T2_C1"
+   ]
+  },
+  {
+   "job": "T2_R2",
+   "kind": "relax",
+   "dir": "t2_r2",
+   "deps": [
+    "T2_C2"
+   ]
+  },
+  {
+   "job": "T3_C1",
+   "kind": "relax",
+   "dir": "t3_c1",
+   "deps": []
+  },
+  {
+   "job": "T3_C2",
+   "kind": "relax",
+   "dir": "t3_c2",
+   "deps": []
+  },
+  {
+   "job": "T3_R1",
+   "kind": "relax",
+   "dir": "t3_r1",
+   "deps": [
+    "T3_C1"
+   ]
+  },
+  {
+   "job": "T3_R2",
+   "kind": "relax",
+   "dir": "t3_r2",
+   "deps": [
+    "T3_C2"
+   ]
+  },
+  {
+   "job": "T4_C1",
+   "kind": "relax",
+   "dir": "t4_c1",
+   "deps": []
+  },
+  {
+   "job": "T4_R1",
+   "kind": "relax",
+   "dir": "t4_r1",
+   "deps": [
+    "T4_C1"
+   ]
+  },
+  {
+   "job": "T5_C1",
+   "kind": "relax",
+   "dir": "t5_c1",
+   "deps": []
+  },
+  {
+   "job": "T5_R1",
+   "kind": "relax",
+   "dir": "t5_r1",
+   "deps": [
+    "T5_C1"
+   ]
+  },
+  {
+   "job": "T6_C1",
+   "kind": "relax",
+   "dir": "t6_c1",
+   "deps": []
+  },
+  {
+   "job": "T6_R1",
+   "kind": "relax",
+   "dir": "t6_r1",
+   "deps": [
+    "T6_C1"
+   ]
+  },
+  {
+   "job": "T1_N1",
+   "kind": "sp",
+   "dir": "t1_n1",
+   "deps": [
+    "T1_C1"
+   ]
+  },
+  {
+   "job": "T1_X1",
+   "kind": "relax",
+   "dir": "t1_x1",
+   "deps": [
+    "T1_N1",
+    "T1_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T2_N1",
+   "kind": "sp",
+   "dir": "t2_n1",
+   "deps": [
+    "T2_C1"
+   ]
+  },
+  {
+   "job": "T2_X1",
+   "kind": "relax",
+   "dir": "t2_x1",
+   "deps": [
+    "T2_N1",
+    "T2_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T2_N2",
+   "kind": "sp",
+   "dir": "t2_n2",
+   "deps": [
+    "T2_C1"
+   ]
+  },
+  {
+   "job": "T2_X2",
+   "kind": "relax",
+   "dir": "t2_x2",
+   "deps": [
+    "T2_N2",
+    "T2_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T2_N3",
+   "kind": "sp",
+   "dir": "t2_n3",
+   "deps": [
+    "T2_C1"
+   ]
+  },
+  {
+   "job": "T2_X3",
+   "kind": "relax",
+   "dir": "t2_x3",
+   "deps": [
+    "T2_N3",
+    "T2_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T3_N1",
+   "kind": "sp",
+   "dir": "t3_n1",
+   "deps": [
+    "T3_C1"
+   ]
+  },
+  {
+   "job": "T3_X1",
+   "kind": "relax",
+   "dir": "t3_x1",
+   "deps": [
+    "T3_N1",
+    "T3_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T3_N2",
+   "kind": "sp",
+   "dir": "t3_n2",
+   "deps": [
+    "T3_C1"
+   ]
+  },
+  {
+   "job": "T3_X2",
+   "kind": "relax",
+   "dir": "t3_x2",
+   "deps": [
+    "T3_N2",
+    "T3_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T4_N1",
+   "kind": "sp",
+   "dir": "t4_n1",
+   "deps": [
+    "T4_C1"
+   ]
+  },
+  {
+   "job": "T4_X1",
+   "kind": "relax",
+   "dir": "t4_x1",
+   "deps": [
+    "T4_N1",
+    "T4_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T5_N1",
+   "kind": "sp",
+   "dir": "t5_n1",
+   "deps": [
+    "T5_C1"
+   ]
+  },
+  {
+   "job": "T5_X1",
+   "kind": "relax",
+   "dir": "t5_x1",
+   "deps": [
+    "T5_N1",
+    "T5_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "T6_N1",
+   "kind": "sp",
+   "dir": "t6_n1",
+   "deps": [
+    "T6_C1"
+   ]
+  },
+  {
+   "job": "T6_X1",
+   "kind": "relax",
+   "dir": "t6_x1",
+   "deps": [
+    "T6_N1",
+    "T6_C1"
+   ],
+   "when": "R4"
+  },
+  {
+   "job": "B0_1",
+   "kind": "sp",
+   "dir": "b0_1",
+   "deps": []
+  },
+  {
+   "job": "B0_2",
+   "kind": "sp",
+   "dir": "b0_2",
+   "deps": []
+  },
+  {
+   "job": "B0_3",
+   "kind": "sp",
+   "dir": "b0_3",
+   "deps": []
+  },
+  {
+   "job": "B0_4",
+   "kind": "sp",
+   "dir": "b0_4",
+   "deps": []
+  },
+  {
+   "job": "B0_5",
+   "kind": "sp",
+   "dir": "b0_5",
+   "deps": []
+  },
+  {
+   "job": "B0_6",
+   "kind": "sp",
+   "dir": "b0_6",
+   "deps": []
+  },
+  {
+   "job": "B0_7",
+   "kind": "sp",
+   "dir": "b0_7",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_10695",
+   "kind": "vcrelax",
+   "dir": "vc_mp_10695",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_13032",
+   "kind": "vcrelax",
+   "dir": "vc_mp_13032",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_1315",
+   "kind": "vcrelax",
+   "dir": "vc_mp_1315",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_1185319",
+   "kind": "vcrelax",
+   "dir": "vc_mp_1185319",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_1185942",
+   "kind": "vcrelax",
+   "dir": "vc_mp_1185942",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_976280",
+   "kind": "vcrelax",
+   "dir": "vc_mp_976280",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_22905",
+   "kind": "vcrelax",
+   "dir": "vc_mp_22905",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_1106183",
+   "kind": "vcrelax",
+   "dir": "vc_mp_1106183",
+   "deps": []
+  },
+  {
+   "job": "VC_mp_3647",
+   "kind": "vcrelax",
+   "dir": "vc_mp_3647",
+   "deps": []
+  }
+ ],
+ "pp": {
+  "url": "https://www.physics.rutgers.edu/gbrv/all_pbe_UPF_v1.5.tar.gz",
+  "sha256": "4ebfeaa4c9d916c1ac2da6e89ec888fdffce096714f1956db01fea5ec9c9e4f0",
+  "new": [
+   "Al",
+   "Br",
+   "Cl",
+   "Ga",
+   "Mg",
+   "Zn"
+  ]
+ },
+ "rules": {
+  "CAP_GPUH": 30,
+  "ARR_EV": "0.05",
+  "NEAR_EV": "0.1",
+  "ALT_EV": "0.05",
+  "MAX_NAT": 81,
+  "MAX_ELEC": 400,
+  "MAX_VC": 10
+ }
+}

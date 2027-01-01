@@ -1,0 +1,42 @@
+&CONTROL
+    calculation     = 'scf'
+    prefix          = 's2_b0_6'
+    outdir          = './tmp'
+    pseudo_dir      = '../pseudo'
+    tprnfor         = .true.
+    tstress         = .true.
+    verbosity       = 'high'
+/
+&SYSTEM
+    ibrav           = 0
+    nat             = 3
+    ntyp            = 2
+    ecutwfc         = 60.0
+    ecutrho         = 480.0
+    tot_charge      = 0.0
+    occupations     = 'smearing'
+    smearing        = 'gaussian'
+    degauss         = 0.005
+/
+&ELECTRONS
+    conv_thr        = 1.0d-8
+    mixing_beta     = 0.3
+    electron_maxstep = 200
+/
+
+ATOMIC_SPECIES
+  Li     6.940  li_pbe_v1.4.uspp.F.UPF
+  S     32.060  s_pbe_v1.4.uspp.F.UPF
+
+CELL_PARAMETERS angstrom
+      3.5396643800     0.0000005500     2.0436269600
+      1.1798879600     3.3372272800     2.0436269600
+     -0.0000000000    -0.0000000000     4.0872529100
+
+ATOMIC_POSITIONS angstrom
+  Li      1.1798880000     0.8343070000     2.0436270000
+  Li      3.5396640000     2.5029210000     6.1308800000
+  S       0.0000000000     0.0000000000     0.0000000000
+
+K_POINTS automatic
+  8 8 8 0 0 0

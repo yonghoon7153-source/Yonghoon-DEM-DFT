@@ -1,0 +1,62 @@
+&CONTROL
+    calculation     = 'vc-relax'
+    prefix          = 's2_vc_mp_1106183'
+    outdir          = './tmp'
+    pseudo_dir      = '../pseudo'
+    tprnfor         = .true.
+    tstress         = .true.
+    forc_conv_thr   = 1.0d-3
+/
+&SYSTEM
+    ibrav           = 0
+    nat             = 16
+    ntyp            = 3
+    ecutwfc         = 60.0
+    ecutrho         = 480.0
+    tot_charge      = 0.0
+    occupations     = 'smearing'
+    smearing        = 'gaussian'
+    degauss         = 0.005
+/
+&ELECTRONS
+    conv_thr        = 1.0d-8
+    mixing_beta     = 0.3
+    electron_maxstep = 200
+/
+&IONS
+    ion_dynamics    = 'bfgs'
+/
+&CELL
+    cell_dofree     = 'all'
+/
+
+ATOMIC_SPECIES
+  Al    26.982  al_pbe_v1.uspp.F.UPF
+  Li     6.940  li_pbe_v1.4.uspp.F.UPF
+  S     32.060  s_pbe_v1.4.uspp.F.UPF
+
+CELL_PARAMETERS angstrom
+      6.2046547700     0.0000000000     0.0000000000
+      0.0000000000     6.4956127600     0.0000000000
+      0.0000000000     0.0000000000     7.8560090600
+
+ATOMIC_POSITIONS angstrom
+  Li      0.7309722400     5.9541348400     2.9672582200
+  Li      3.8332996200     0.5414779200     4.8887508400
+  Li      3.8332996200     3.7892843000     6.8952627500
+  Li      0.7309722400     2.7063284600     0.9607463100
+  Al      3.8554100400     3.7269125100     2.9372030200
+  Al      0.7530826500     2.7687002500     4.9188060400
+  Al      0.7530826500     6.0165066300     6.8652075500
+  Al      3.8554100400     0.4791061300     0.9908015100
+  S       6.1145887500     3.6663517700     3.0360671200
+  S       3.0122613600     2.8292609900     4.8199419400
+  S       3.0122613600     6.0770673700     6.9640716500
+  S       6.1145887500     0.4185453900     0.8919374100
+  S       0.0641112700     3.8664941400     6.7662750200
+  S       3.1664386600     2.6291186200     1.0897340400
+  S       3.1664386600     5.8769250000     2.8382704900
+  S       0.0641112700     0.6186877600     5.0177385700
+
+K_POINTS automatic
+  5 4 4 0 0 0
