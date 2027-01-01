@@ -3,7 +3,7 @@ R5_REPO='<계정>/<저장소>'
 # 수영 3D 단계 ⑤ 놓기 — 읽기 줄: 카드가 끝까지 연 침대를 카드 없이 고친 도구로 읽어 놓기의 폴더에 돌려준다 → 카드는 곧바로 다음 침대를 연다 · 코드와 상태 파일은 건드리지 않는다 · 다시 붙여도 됨 · 개발 자료
 R5_FROM="$HOME/suyoung3d_stage5_release_20261231"
 R5_DIR="$HOME/suyoung3d_stage5_reread_20270101"
-R5_URL="https://raw.githubusercontent.com/$R5_REPO/0000000000000000000000000000000000000000/scripts"
+R5_URL="https://raw.githubusercontent.com/$R5_REPO/15626b571ac92c048212b5f5df1b93ecb974b901/scripts"
 R5_SUMS='aef952c7c174b91ce04bb6fe058a740847571d60d892983763b57df3fcd9f545  suyoung_3d_contact_area.py
 351d2eabdf46a0248e483aef35a5e17790adf8e88bf800b066fedc4a2050864b  suyoung_3d_transport.py
 d8bed37a704bf406c3ae0482eced43c1fd9c6193abadb8d186e67865a9ae2328  suyoung_3d_stage5_reread.py'
@@ -21,7 +21,7 @@ r5_go(){
   used=$(squeue -h -u "$USER" -t R -o '%P %C' 2> /dev/null | awk '$1 ~ /^cpu/ {n += $2} END {print n + 0}')
   n=$((60 - ${used:-0})); [ "$n" -gt 8 ] && n=8; [ "$n" -lt 4 ] && n=4
   printf '%s\n' '#!/bin/bash' "exec \"$HOME/gpu-venv/bin/python\" suyoung_3d_stage5_reread.py \"$R5_FROM\" . --at-once $n --stay > reader.txt 2>&1" > "$R5_DIR/read.sh"
-  cd "$R5_DIR" && sbatch --job-name=s5_read --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=$n --mem=$((16 * n))G --time=3-00:00:00 --output=read_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
+  cd "$R5_DIR" && sbatch --job-name=s5_read --partition=cpu --qos=cpu-60 -n 1 --cpus-per-task=$n --mem=$((32 + 8 * n))G --time=3-00:00:00 --output=read_%j.out --export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,PYTHONDONTWRITEBYTECODE=1 read.sh
   cd
 }
 r5_go

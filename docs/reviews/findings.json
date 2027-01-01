@@ -34597,12 +34597,13 @@
   {
    "id": "SELF-294",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "1저자의 ibb 화면 (2027-01-01 16:25) 을 읽다가",
    "opened_in": "docs/session_20260923_progress.md",
    "title": "놓기의 실행기가 '읽다가 멈춘' 런을 카드 줄마다 두 번 · 새 잡마다 또 두 번 다시 읽게 하고, 읽는 동안 카드가 논다 → 값은 틀리지 않지만 카드 시간이 샌다 (얼마인지는 서버의 장부를 보기 전 [미확인])",
    "note": "실행기 (단계 ③ 의 것을 물려받음) 는 프로그램이 죽은 런을 먼저 다시 잡는다: 끊긴 계산에는 맞지만, 계산이 끝나고 읽기만 멈춘 런에는 헛일이다.  고침 = 읽기를 카드에서 떼어 냄 (scripts/suyoung_3d_stage5_reread.py --stay · 줄끼리 쓰던 이어받기 규약 그대로).  배운 것 = 카드 잡에 카드가 필요 없는 긴 일을 넣지 않는다 (전단의 실행기는 한 장면을 읽지 못해도 나머지를 남기고 런을 끝낸다 · 확인함).",
+   "claimed_fixed_sha": "15626b571",
    "evidence_tests": [
     "scripts/test_suyoung_3d_stage5_release.py"
    ]
