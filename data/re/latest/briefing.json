@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2027-01-01",
-  "generated_at": "2027-01-01 23:57:58",
+  "as_of_date": "2027-01-02",
+  "generated_at": "2027-01-02 10:01:04",
   "headline": "서울 평균 16.40억 · 국고채 5년 3.57% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-12) 아파트 평균 매매가 서울 16.40억(-0.10%) · 경기 6.50억(+0.61%).",
@@ -200,21 +200,94 @@
     }
   ],
   "comic": {
-    "date": "2027-01-01",
-    "episode_date": "2027-01-01",
-    "title": "집값 내리니 대출이 두 배? 잠실 입성의 역설",
-    "subtitle": "1월 1일 수도권 부동산 브리핑 · 6컷 시황 만화",
-    "storyline_summary": "강남권(잠실) 아파트값 하락으로 시가 25억 이하 구간에 들어가며 주담대 한도가 2억에서 4억으로 두 배 늘었다는 소식에 들떴던 민수와 서연이, 정작 내 현금이 부족해 강 건너 구경만 하다 통장 잔고 하락을 자조하는 6컷 풍자 만화",
-    "panels": [
-      "1컷(출근길 지하철 안 · 민수·서연): 야, 잠실 아파트 주담대 한도가 두 배로 늘었대! / 진짜? 정부가 대출 규제를 확 풀어준 거야?",
-      "2컷(공인중개사 앞 거리 · 민수·중개사): 사장님, 한도 뛴 그 잠실 단지 어디예요? / 25억 밑으로 내려와서 구간이 바뀐 거예요.",
-      "3컷(은행 대출 상담 창구 · 서연·은행원): 그럼 저희도 최대 4억까지는 빌릴 수 있겠네요? / 원래 2억이던 게 집값 빠져서 올라간 거죠.",
-      "4컷(은행 대기석 만화적 과장 컷 · 민수·서연): 잠깐, 그래도 내 현금이 택도 없이 부족하잖아! / 집값이 내렸는데 내 계산기는 왜 연기가 나냐…",
-      "5컷(한강변 산책로 난간 · 서연·민수): 결국 현금 많은 사람들만 부담이 줄어든 거네. / 우린 강 건너 잠실 아파트 구경만 실컷 하네.",
-      "6컷(저녁 동네 붕어빵 벤치 · 서연·민수): 집값이 내려야 대출을 더 준다니 참 묘한 규칙이야. / 내 통장도 매일 줄어드는데 왜 한도는 그대로냐!"
-    ]
+    "date": "2027-01-02",
+    "episode_date": "2027-01-02",
+    "title": "한강뷰 꿈꾸다 DSR 3.0%p에 한강 건넌 날",
+    "subtitle": "수도권 스트레스 DSR 3.0%p · 시가별 6·4·2억 한도 · 5년 주기형 실전 편",
+    "storyline_summary": "현금 4억·연봉 1억 신혼부부가 2026-12 수도권 3.0%p 스트레스 DSR과 규제지역 LTV를 계산하며 5년 주기형으로 예산 내 역세권 단지를 찾는 6컷 스토리",
+    "panels": []
   },
   "news": [
+    {
+      "title": "구로구 럭키 59.98㎡ 6억9천만원 거래… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247951",
+      "published": "Sat, 02 Jan 2027 09:39:30",
+      "summary": "MAI 부동산 2027년 1월 1일 국토부 실거래가 시스템에 신규 등록된 서울 구로구 구로동 럭키 전용 59.98㎡가 6억 9,000만 원에 거래되며 동일 단지·동일 전용면적 기준..",
+      "origin": "rss"
+    },
+    {
+      "title": "강서구 등촌동 우성 66.9㎡ 8억 6300만원 거래… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247950",
+      "published": "Sat, 02 Jan 2027 09:39:30",
+      "summary": "MAI 부동산 2027년 1월 1일 국토부 실거래가 시스템에 신규 등록된 서울 강서구 등촌동 우성아파트 전용 66.9㎡가 8억 6,300만 원에 거래되며 최근 3년 내 신고가를 기..",
+      "origin": "rss"
+    },
+    {
+      "title": "강동구 천호동삼성아파트 114.65㎡ 14억 8500만원 거래…최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247954",
+      "published": "Sat, 02 Jan 2027 09:39:30",
+      "summary": "MAI 부동산 2027년 1월 1일 국토부 실거래가 시스템에 신규 등록된 서울 강동구 천호동삼성아파트 전용 114.65㎡가 14억 8500만원에 거래되며 동일 단지·동일 전용면적 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "구로구 신도림태영타운 59.88㎡ 13억 6천만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247952",
+      "published": "Sat, 02 Jan 2027 09:39:30",
+      "summary": "MAI 부동산 2027년 1월 1일 국토교통부 실거래가 시스템에 신규 등록된 서울 구로구 구로동 신도림태영타운 전용 59.88㎡ 거래가 13억 6천만원에 체결되며 동일 면적 기준 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "영등포구 문래힐스테이트 137.82㎡ 21억 5500만원 거래… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247953",
+      "published": "Sat, 02 Jan 2027 09:39:30",
+      "summary": "MAI 부동산 2027년 1월 1일 국토부 실거래가 시스템에 신규 등록된 서울 영등포구 문래동3가 문래힐스테이트 전용 137.82㎡가 21억 5500만원에 거래되며 최근 3년 신고..",
+      "origin": "rss"
+    },
+    {
+      "title": "노원구 월계주공2단지 59.97㎡, 7억 2500만원 `최근 3년 신고가` [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247949",
+      "published": "Sat, 02 Jan 2027 09:39:26",
+      "summary": "MAI 부동산 서울 노원구 월계동 주공2단지에서 전용 59.97㎡ 아파트가 7억 2,500만 원에 거래되며 최근 3년 내 신고가를 기록했다. 항목 내용 항목 내용 준공 1992년 ..",
+      "origin": "rss"
+    },
+    {
+      "title": "광진구 광장동 현대3 59.67㎡ 17억 9천만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247946",
+      "published": "Sat, 02 Jan 2027 09:39:16",
+      "summary": "MAI 부동산 2027년 1월 1일 국토교통부 실거래가 시스템에 신규 등록된 서울 광진구 광장동 현대3단지아파트 전용 59.67㎡가 17억 9천만원에 거래되며 최근 3년 내 신고가..",
+      "origin": "rss"
+    },
+    {
+      "title": "동대문구 휘경베스트빌현대 59.92㎡ 8억 2천만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247947",
+      "published": "Sat, 02 Jan 2027 09:39:16",
+      "summary": "MAI 부동산 서울 동대문구 휘경동 휘경베스트빌현대에서 전용 59.92㎡가 8억 2천만원에 거래되며 최근 3년 내 신고가를 기록했다. 항목 내용 항목 내용 준공 2000년 5월 세..",
+      "origin": "rss"
+    },
+    {
+      "title": "강북구 번동 신원 59.96㎡ 4억 9천만원… 최근 3년 신고가 [MAI부동산]",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247948",
+      "published": "Sat, 02 Jan 2027 09:39:16",
+      "summary": "MAI 부동산 2027년 1월 1일 국토부 실거래가 시스템에 신규 등록된 서울 강북구 번동 신원 전용 59.96㎡ 거래가 4억 9천만원으로 최근 3년 신고가를 기록했다. 항목 내용..",
+      "origin": "rss"
+    },
+    {
+      "title": "“그런 아파트를 왜 사요?” 196명 중 1명 청약 … 17년 뒤 290억 된 ‘성수 대장’",
+      "source": "매일경제 부동산",
+      "url": "https://www.mk.co.kr/news/realestate/12247733",
+      "published": "Sat, 02 Jan 2027 04:30:00",
+      "summary": "⑦ 아크로서울포레스트2008년 3월 서울 성동구 뚝섬에서 분양한 한 주상복합아파트의 청약자 명단에 낯익은 이름이 셋 있었다. 이준용 대림산업 명예회장과 장남인 이해욱 당시 부사장,..",
+      "origin": "rss"
+    },
     {
       "title": "‘스타일난다 신화’ 김소희, 이번엔 성수동 빌딩 매입…부동산 자산만 무려",
       "source": "매일경제 부동산",
@@ -326,86 +399,6 @@
       "published": "Fri, 01 Jan 2027 10:49:28",
       "summary": "MAI 부동산 2026년 12월 31일 국토부 실거래가 시스템에 신규 등록된 서울 강동구 천호동 천호롯데아파트 전용 59.99㎡가 7억 6,500만 원에 거래되며 동일 단지·동일 ..",
       "origin": "rss"
-    },
-    {
-      "title": "강남구 압구정동 현대7차 69억원 거래… 서울 아파트 실거래가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247653",
-      "published": "Fri, 01 Jan 2027 10:49:18",
-      "summary": "MAI 부동산 2026년 12월 31일 국토부 실거래가 시스템에 신규 등록된 서울 아파트 거래 중 강남구 압구정동 현대7차(73~77,82,85동) 전용 157.36㎡가 69억원에..",
-      "origin": "rss"
-    },
-    {
-      "title": "노원구 태강아파트(아이파크) 49.6㎡ 7억 4750만원 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247656",
-      "published": "Fri, 01 Jan 2027 10:49:18",
-      "summary": "MAI 부동산 2026년 12월 31일 국토부 실거래가 시스템에 신규 등록된 서울 노원구 공릉동 태강아파트(아이파크) 전용 49.6㎡ 거래가 7억 4,750만 원에 체결되며 동일 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "노원구 삼익4단지아파트 39.6㎡ 4억 8천만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247655",
-      "published": "Fri, 01 Jan 2027 10:49:18",
-      "summary": "MAI 부동산 2026년 12월 31일 국토부 실거래가 시스템에 신규 등록된 서울 노원구 공릉동 삼익4단지아파트 전용 39.6㎡가 4억 8천만원에 거래되며 동일 면적 기준 최근 3..",
-      "origin": "rss"
-    },
-    {
-      "title": "중구 신당동파라다이스 59.9㎡ 9억 9900만원… 최근 3년 신고가 [MAI부동산]",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247654",
-      "published": "Fri, 01 Jan 2027 10:49:18",
-      "summary": "MAI 부동산 2026년 12월 31일 국토부 실거래가 시스템에 신규 등록된 서울 중구 신당동파라다이스 전용 59.9㎡ 거래가 9억 9,900만 원에 체결돼 최근 3년 신고가를 기..",
-      "origin": "rss"
-    },
-    {
-      "title": "“일단 시작해” 하더니 문화청 하나 옮기고 끝 … 일본 부처 지방 이전의 교훈",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/world/12246972",
-      "published": "Fri, 01 Jan 2027 04:47:00",
-      "summary": "‘용두사미’로 끝난 일본의 중앙부처 이전중앙부처 지방 이전은 일본에서도 2000년대 이후 주요 과제로 제기돼 왔다. 도쿄를 비롯한 수도권 집중화를 막고, 언제 있을지 모를 대형 자..",
-      "origin": "rss"
-    },
-    {
-      "title": "무주택은 ‘숏’ 다주택은 ‘롱’ … 2027년 내 집 포지션 점검표",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12246919",
-      "published": "Fri, 01 Jan 2027 04:45:00",
-      "summary": "기로에 선 당신에게, 손품노트 새해 편지지금 집을 매수할까, 아니면 더 기다릴까. 강남 집값이 떨어졌다는데 갈아타야 할까. 아니면 있는 것을 지키면서 관망하는 편이 나을까. 새해 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "내년 6.5만가구 갱신계약 만료…서울시 “전월세 안정 총력”",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247451",
-      "published": "Thu, 31 Dec 2026 20:13:19",
-      "summary": "서울시, 전월세 안정 위한 4대 대책 발표 정비사업 이주 관리 대상 67곳→137곳 청년·신혼부부에 1.2만가구 공공주택 공급 소형 오피스텔 주택 수 산정 제외 등 정부에 건의서울..",
-      "origin": "rss"
-    },
-    {
-      "title": "[부고] 이성희(서희건설 재무본부 수석전무) 시부상",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247325",
-      "published": "Thu, 31 Dec 2026 18:23:45",
-      "summary": "▲ 김일암씨 별세, 김성원(인천지방법원 수석부장판사)·김성훈씨 부친상, 이성희(서희건설 재무본부 수석전무)·김현애씨 시부상 = 30일, 울산 좋은삼정병원 장례식장 VIP실, 발인 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "수도권 매수 열기 식었다 … '경기 핵심지' 분당·광명·하남도 꺾여",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247198",
-      "published": "Thu, 31 Dec 2026 17:09:55",
-      "summary": "2026년 수도권 부동산 시장에서 가파른 상승세를 보였던 경기 성남 분당과 광명, 하남의 아파트값이 연말 들어 급격히 둔화하고 있다. 고강도 대출 규제와 금리 인상으로 매수심리가 ..",
-      "origin": "rss"
-    },
-    {
-      "title": "LH \"6조 이익\"이라더니 , 감사원 \"4조 손실\"",
-      "source": "매일경제 부동산",
-      "url": "https://www.mk.co.kr/news/realestate/12247189",
-      "published": "Thu, 31 Dec 2026 17:08:56",
-      "summary": "한국토지주택공사(LH)가 2029년까지 4년간 세전 기준으로 6조원가량의 이익이 발생할 것으로 전망했지만 실제로는 4조원 손실일 것으로 예상된다는 감사 결과가 나왔다. 정부의 주택..",
-      "origin": "rss"
     }
   ],
   "youtube": [
@@ -416,6 +409,15 @@
       "video_id": "O19IpbIGDzM",
       "url": "https://www.youtube.com/watch?v=O19IpbIGDzM",
       "thumbnail": "https://i.ytimg.com/vi/O19IpbIGDzM/hqdefault.jpg",
+      "published": "2027-01-01"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "\"더 이상 우리가 알던 시장이 아닙니다\" 금리 인상부터 서울 집값의 딜레마까지, 2027년 부동산은 어떻게 될까? [주간머니이슈 · 부동산 BEST3]",
+      "video_id": "KG7dOuvZbwQ",
+      "url": "https://www.youtube.com/watch?v=KG7dOuvZbwQ",
+      "thumbnail": "https://i.ytimg.com/vi/KG7dOuvZbwQ/hqdefault.jpg",
       "published": "2027-01-01"
     },
     {
@@ -455,6 +457,24 @@
       "published": "2026-12-31"
     },
     {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "\"모은 돈 없어도 1만원이라도 넣어두세요\" 빨리 만들수록 유리한 통장입니다 (구해줘월급 베스트 | 풀버전)",
+      "video_id": "Nmpl5V9VUuU",
+      "url": "https://www.youtube.com/watch?v=Nmpl5V9VUuU",
+      "thumbnail": "https://i.ytimg.com/vi/Nmpl5V9VUuU/hqdefault.jpg",
+      "published": "2026-12-31"
+    },
+    {
+      "channel": "월급쟁이부자들TV",
+      "focus": "실전 내집마련",
+      "title": "1,300원 대 환율인 지금 당장 해야할 일!",
+      "video_id": "YVXn9wpIjSY",
+      "url": "https://www.youtube.com/watch?v=YVXn9wpIjSY",
+      "thumbnail": "https://i.ytimg.com/vi/YVXn9wpIjSY/hqdefault.jpg",
+      "published": "2026-12-31"
+    },
+    {
       "channel": "집코노미",
       "focus": "한국경제 부동산",
       "title": "서울에 스타벅스 도대체 몇 개일까🤔",
@@ -462,33 +482,6 @@
       "url": "https://www.youtube.com/watch?v=ERvk42Xop68",
       "thumbnail": "https://i.ytimg.com/vi/ERvk42Xop68/hqdefault.jpg",
       "published": "2026-12-31"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "\"올해 초만 해도 이럴 줄 몰랐습니다\" 부동산부터 금·비트코인까지, 2026년 자산시장의 반전과 2027년 재테크 전략 [주간머니이슈 · 총결산]",
-      "video_id": "LG1CcTXK7BM",
-      "url": "https://www.youtube.com/watch?v=LG1CcTXK7BM",
-      "thumbnail": "https://i.ytimg.com/vi/LG1CcTXK7BM/hqdefault.jpg",
-      "published": "2026-12-30"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "1,827세대 아파트에 전세가 0개? 세입자들이 결국 매수하는 이유",
-      "video_id": "aSrO83WRzb8",
-      "url": "https://www.youtube.com/watch?v=aSrO83WRzb8",
-      "thumbnail": "https://i.ytimg.com/vi/aSrO83WRzb8/hqdefault.jpg",
-      "published": "2026-12-30"
-    },
-    {
-      "channel": "월급쟁이부자들TV",
-      "focus": "실전 내집마련",
-      "title": "“저층도 괜찮지 않나요?” 팔 때 피눈물 나는 아파트 특징",
-      "video_id": "pUPARZGJOGo",
-      "url": "https://www.youtube.com/watch?v=pUPARZGJOGo",
-      "thumbnail": "https://i.ytimg.com/vi/pUPARZGJOGo/hqdefault.jpg",
-      "published": "2026-12-30"
     },
     {
       "channel": "땅집고",
