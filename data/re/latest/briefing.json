@@ -1,6 +1,6 @@
 {
   "as_of_date": "2027-01-02",
-  "generated_at": "2027-01-02 10:01:04",
+  "generated_at": "2027-01-02 10:10:00",
   "headline": "서울 평균 16.40억 · 국고채 5년 3.57% — 수도권 입지·금리·규제 브리핑",
   "summary_3lines": [
     "KB 월간(2026-12) 아파트 평균 매매가 서울 16.40억(-0.10%) · 경기 6.50억(+0.61%).",
@@ -405,10 +405,28 @@
     {
       "channel": "부읽남TV",
       "focus": "거시·시장 분석",
-      "title": "지금 부동산 분위기 묘하다, 강남 집값 잡았더니 벌어진 일들 [고종완 원장 풀버전]",
-      "video_id": "O19IpbIGDzM",
-      "url": "https://www.youtube.com/watch?v=O19IpbIGDzM",
-      "thumbnail": "https://i.ytimg.com/vi/O19IpbIGDzM/hqdefault.jpg",
+      "title": "내년 집값 전망 의미 없습니다, 부동산 시장 완전히 뒤집힙니다 [박원갑 수석전문위원 풀버전]",
+      "video_id": "HIcT2dAz2P4",
+      "url": "https://www.youtube.com/watch?v=HIcT2dAz2P4",
+      "thumbnail": "https://i.ytimg.com/vi/HIcT2dAz2P4/hqdefault.jpg",
+      "published": "2027-01-02"
+    },
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "비트코인 끝났다며 사람들 다 던지면 결국 '이렇게' 될 겁니다 [윤수목 대표]",
+      "video_id": "GIXIqnvLFOM",
+      "url": "https://www.youtube.com/watch?v=GIXIqnvLFOM",
+      "thumbnail": "https://i.ytimg.com/vi/GIXIqnvLFOM/hqdefault.jpg",
+      "published": "2027-01-01"
+    },
+    {
+      "channel": "부읽남TV",
+      "focus": "거시·시장 분석",
+      "title": "환율 내려온 지금이 기회입니다, 저라면 현금 '여기로' 옮깁니다 [홍익희 교수 3부]",
+      "video_id": "zXvaLTwXcyc",
+      "url": "https://www.youtube.com/watch?v=zXvaLTwXcyc",
+      "thumbnail": "https://i.ytimg.com/vi/zXvaLTwXcyc/hqdefault.jpg",
       "published": "2027-01-01"
     },
     {
@@ -437,24 +455,6 @@
       "url": "https://www.youtube.com/watch?v=83pxDzN7DEs",
       "thumbnail": "https://i.ytimg.com/vi/83pxDzN7DEs/hqdefault.jpg",
       "published": "2027-01-01"
-    },
-    {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "17% 오른 현대차가 아직 비싸지 않은 진짜 이유 [이화진 차장]",
-      "video_id": "1Gh5X5iTckU",
-      "url": "https://www.youtube.com/watch?v=1Gh5X5iTckU",
-      "thumbnail": "https://i.ytimg.com/vi/1Gh5X5iTckU/hqdefault.jpg",
-      "published": "2026-12-31"
-    },
-    {
-      "channel": "부읽남TV",
-      "focus": "거시·시장 분석",
-      "title": "\"경착륙해도 떠받치지 않겠다\" 앞으로 부동산 시장에 벌어질 일들",
-      "video_id": "jBoBik6GYQE",
-      "url": "https://www.youtube.com/watch?v=jBoBik6GYQE",
-      "thumbnail": "https://i.ytimg.com/vi/jBoBik6GYQE/hqdefault.jpg",
-      "published": "2026-12-31"
     },
     {
       "channel": "월급쟁이부자들TV",
